@@ -1,0 +1,39 @@
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import { recipes } from "../app/src/recipes.js";
+import { specs } from "../app/src/spec.js";
+export const sha = (v) => createHash("sha256").update(v).digest("hex");
+export const lock = {
+  engine: Object.fromEntries(
+    [
+      "core",
+      "tone",
+      "spatial",
+      "draw",
+      "blur",
+      "spec",
+      "graph",
+      "render",
+      "recipes",
+      "io",
+    ].map((k) => [k, sha(fs.readFileSync("app/src/" + k + ".js"))]),
+  ),
+  recipes: sha(JSON.stringify(recipes)),
+  controls: sha(JSON.stringify(specs)),
+  comparator: sha(fs.readFileSync("scripts/chart.js")),
+  checks: {
+    rgbaMismatch: 0,
+    widthMismatch: 0,
+    heightMismatch: 0,
+    restorationMismatch: 0,
+    reference: "BLOCKED_REFERENCE",
+    holdout:
+      "384x512. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical.",
+  },
+};
+if (process.argv.includes("--freeze"))
+  fs.writeFileSync(
+    "qa/lock.json",
+    JSON.stringify({ ...lock, frozenAt: new Date().toISOString() }, null, 2),
+    { flag: "wx" },
+  );

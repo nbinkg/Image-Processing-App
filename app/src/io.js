@@ -1,0 +1,93 @@
+import { decode, encode } from "fast-png";
+import { rgb } from "./core.js";
+export const limit = 16777216;
+export function dimensions(w, h) {
+  if (!w || !h || w * h > limit || w > 16384 || h > 16384)
+    throw Error("Image exceeds 16 MP or 16,384 px per side.");
+}
+export async function sourceFile(file) {
+  if (!file || file.size > 64 * 1024 * 1024)
+    throw Error("Choose a PNG or JPEG up to 64 MiB.");
+  let sig = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+  let type =
+    sig[0] === 137 && sig[1] === 80
+      ? "png"
+      : sig[0] === 255 && sig[1] === 216
+        ? "jpeg"
+        : "";
+  if (!type) throw Error("Expected a PNG or JPEG image.");
+  let data = await new Promise((resolve, reject) => {
+    let reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+  return {
+    name: file.name,
+    data: "data:image/" + type + ";base64," + data.split(",")[1],
+  };
+}
+export async function pixels(source) {
+  if (!/^data:image\/(png|jpeg);base64,/.test(source.data))
+    throw Error("Missing or invalid image · " + source.name);
+  let bytes = Uint8Array.from(atob(source.data.split(",")[1]), (c) =>
+    c.charCodeAt(0),
+  );
+  if (source.data.startsWith("data:image/png")) {
+    let view = new DataView(bytes.buffer);
+    dimensions(view.getUint32(16), view.getUint32(20));
+    if (bytes[24] === 8 && [2, 6].includes(bytes[25]) && !bytes[28]) {
+      let png = decode(bytes, { checkCrc: true });
+      if (!png.iccEmbeddedProfile && !png.transparency) {
+        let { width, height, data, channels } = png;
+        if (channels === 4)
+          return { width, height, data: new Uint8ClampedArray(data) };
+        if (channels === 3) {
+          let rgba = new Uint8ClampedArray(width * height * 4).fill(255);
+          for (let i = 0, j = 0; i < data.length; i += 3, j += 4) {
+            rgba[j] = data[i];
+            rgba[j + 1] = data[i + 1];
+            rgba[j + 2] = data[i + 2];
+          }
+          return { width, height, data: rgba };
+        }
+      }
+    }
+  }
+  const bitmap = await createImageBitmap(new Blob([bytes]), {
+    imageOrientation: "from-image",
+  });
+  let { width, height } = bitmap;
+  try {
+    dimensions(width, height);
+    let c = new OffscreenCanvas(width, height).getContext("2d", {
+      willReadFrequently: true,
+    });
+    c.drawImage(bitmap, 0, 0);
+    return { width, height, data: c.getImageData(0, 0, width, height).data };
+  } finally {
+    bitmap.close();
+  }
+}
+export function flatten(data, matte) {
+  let d = data.slice(),
+    color = rgb(matte);
+  for (let i = 0; i < d.length; i += 4) {
+    let a = d[i + 3] / 255;
+    for (let k = 0; k < 3; k++) d[i + k] = color[k] * (1 - a) + d[i + k] * a;
+    d[i + 3] = 255;
+  }
+  return d;
+}
+export async function output(img, { format, matte, quality }) {
+  if (format === "png")
+    return new Blob([encode({ ...img, channels: 4, depth: 8 })], {
+      type: "image/png",
+    });
+  let { width, height } = img,
+    canvas = new OffscreenCanvas(width, height);
+  canvas
+    .getContext("2d")
+    .putImageData(new ImageData(flatten(img.data, matte), width, height), 0, 0);
+  return canvas.convertToBlob({ type: "image/jpeg", quality });
+}

@@ -1,0 +1,221 @@
+import { defaults, specs } from "./spec.js";
+export const modes = [
+  "Normal",
+  "Multiply",
+  "Screen",
+  "Overlay",
+  "Lighten",
+  "Darken",
+  "Difference",
+  "Soft light",
+  "Add",
+];
+const common = (name) => ({
+  name,
+  enabled: true,
+  opacity: 1,
+  blend: "Normal",
+  masks: [],
+});
+export const layer = (id, params = {}, wrapper = {}) => ({
+  ...common(specs[id].name),
+  id,
+  params: { ...defaults(id), ...params },
+  ...wrapper,
+});
+export const group = (name, layers) => ({ ...common(name), layers });
+export const mask = (type = "Shape", props = {}) => ({
+  type,
+  operation: "Add",
+  invert: false,
+  opacity: 1,
+  x: 0.5,
+  y: 0.5,
+  size: 0.35,
+  aspect: 1,
+  feather: 0.1,
+  angle: 0,
+  low: 0.25,
+  high: 0.75,
+  color: "#ff5533",
+  ...props,
+});
+export const full = [0, 0, 1, 1];
+export const graph = (layers = [], crop = full) => ({
+  version: 1,
+  renderer: "raster-1",
+  layers,
+  crop: [...crop],
+});
+export const pack = (g, source) =>
+  source
+    ? { kind: "project", ...g, source }
+    : {
+        kind: "preset",
+        version: g.version,
+        renderer: g.renderer,
+        layers: g.layers,
+      };
+const num = (v, l = 0, h = 1) => Number.isFinite(v) && v >= l && v <= h;
+const check = (ok, key) => {
+  if (!ok) throw Error("Invalid or unsupported " + key);
+};
+export function valid(c, v) {
+  switch (c.type) {
+    case "number":
+      return num(v, c.min, c.max) && (c.step !== 1 || Number.isInteger(v));
+    case "boolean":
+      return typeof v === "boolean";
+    case "select":
+      return c.options.includes(v);
+    case "color":
+      return typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v);
+    case "text":
+      return typeof v === "string" && v.length <= 500;
+    case "curve":
+      return (
+        Array.isArray(v) &&
+        v.length >= 2 &&
+        v.length <= 32 &&
+        v.every(
+          (q, j) =>
+            Array.isArray(q) &&
+            q.length === 2 &&
+            q.every((x) => num(x, 0, 100)) &&
+            (!j || q[0] > v[j - 1][0]),
+        )
+      );
+  }
+}
+export function validate(g) {
+  check(g.version === 1 && g.renderer === "raster-1", "graph version");
+  let [x, y, w, h] = g.crop;
+  check(
+    g.crop.length === 4 &&
+      g.crop.every((t) => num(t)) &&
+      w > 0 &&
+      h > 0 &&
+      x + w <= 1.000001 &&
+      y + h <= 1.000001,
+    "crop",
+  );
+  let count = 0;
+  function visit(layers, level) {
+    check(level < 9 && Array.isArray(layers), "group");
+    for (let l of layers) {
+      check(
+        ++count <= 250 &&
+          typeof l.name === "string" &&
+          l.name.length < 300 &&
+          typeof l.enabled === "boolean" &&
+          num(l.opacity) &&
+          modes.includes(l.blend),
+        "layer",
+      );
+      check(
+        Object.keys(l).every((k) =>
+          [
+            "name",
+            "enabled",
+            "opacity",
+            "blend",
+            "masks",
+            ...(l.layers ? ["layers"] : ["id", "params"]),
+          ].includes(k),
+        ),
+        "layer field or external asset in " + l.name,
+      );
+      check(Array.isArray(l.masks) && l.masks.length <= 32, "mask list");
+      for (let m of l.masks)
+        check(
+          Object.keys(m).every((k) => Object.hasOwn(mask(), k)) &&
+            ["Shape", "Range", "Gradient", "Color"].includes(m.type) &&
+            ["Add", "Subtract", "Intersect"].includes(m.operation) &&
+            typeof m.invert === "boolean" &&
+            [m.x, m.y, m.opacity, m.feather, m.low, m.high].every((t) =>
+              num(t),
+            ) &&
+            num(m.aspect, 0.1, 5) &&
+            num(m.angle, -180, 180) &&
+            num(m.size, 0, 2) &&
+            valid({ type: "color" }, m.color),
+          "mask",
+        );
+      if (l.layers) {
+        visit(l.layers, level + 1);
+        continue;
+      }
+      check(Number.isInteger(l.id) && specs[l.id], "effect " + l.id);
+      let c = specs[l.id].controls;
+      if (l.id === 35)
+        check(
+          typeof l.params.Offsets === "string" &&
+            l.params.Offsets.trim()
+              .split(/ +/)
+              .every(
+                (q) =>
+                  q.split(",").length === 2 &&
+                  q.split(",").every((v) => v !== "" && num(Number(v), -5, 5)),
+              ),
+          "tile offsets",
+        );
+      for (let [k, v] of Object.entries(c))
+        check(valid(v, l.params[k]), l.name + " / " + k);
+      for (let k of Object.keys(l.params))
+        check(Object.hasOwn(c, k), "control " + k);
+    }
+  }
+  visit(g.layers, 0);
+  return g;
+}
+export function unpack(data) {
+  check(["project", "preset"].includes(data.kind), "file");
+  const { version, renderer, layers, kind } = data;
+  const source = data.source ?? { name: "Original image (unnamed)" };
+  let g = validate({
+    version,
+    renderer,
+    layers,
+    crop: kind === "preset" ? full : data.crop,
+  });
+  if (kind === "project")
+    check(
+      typeof source?.name === "string" && source.name.length <= 512,
+      "source record",
+    );
+  return { kind, g, source };
+}
+export function timeline(initial) {
+  let past = [],
+    future = [],
+    now = initial;
+  return {
+    get value() {
+      return now;
+    },
+    get back() {
+      return past.length > 0;
+    },
+    get forward() {
+      return future.length > 0;
+    },
+    commit(next) {
+      past.push(now);
+      if (past.length > 50) past.shift();
+      future = [];
+      now = next;
+    },
+    undo() {
+      if (past.length) {
+        future.push(now);
+        now = past.pop();
+      }
+    },
+    redo() {
+      if (future.length) {
+        past.push(now);
+        now = future.pop();
+      }
+    },
+  };
+}

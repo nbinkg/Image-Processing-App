@@ -1,0 +1,2 @@
+# Đối chiếu handoff v2
+README.md ở gốc effect-still-codex-handoff-v2-qa. CSV control là mô tả, thiếu log 77 lượt kèm vùng đo, giá trị A/B, seed và ảnh lặp. Không gán phân bố 66/2/3/5/1 cho từng ID. CSV recipe Explore có 16 A, 43 B, 72 C, 9 D, 1 E. Footer thêm Pinkish Off-White A. Chỉ Shift và Abstract Comics có ghi chú mở trực tiếp, cần thêm bốn biên bản có tên, thứ tự, mask và trạng thái. Hai PNG native trên chart không có log xuất. Mọi giá trị thiết kế là quyết định độc lập. Không để reference vào app, loại ROI manifest ở phép đo, giữ holdout tới lúc khóa.

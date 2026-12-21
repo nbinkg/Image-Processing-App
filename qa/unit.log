@@ -1,0 +1,25 @@
+
+> raster-still@1.0.0 test
+> node --test tests/*.test.js
+
+pitch coverage [ 16, 0.26953125 ] [ 8, 0.328125 ] [ 16, 0.42578125 ]
+x64 source offsets 64 89 89
+✔ chart → four passes → decoded RGBA (114.776834ms)
+✔ Curves & threshold on ramp (1.847667ms)
+✔ Halftone pitch and ink (42.257292ms)
+✔ Grid UV, guide width and shared edges (92.725792ms)
+semi-transparent samples per matte 85743
+✔ Pixel sort by contiguous selection, both directions and rotated axes (1.865208ms)
+✔ Wrapper, group, inverse, intersections and mask opacity (0.766375ms)
+✔ Tone landmark does not move and order matters (1.893834ms)
+✔ Repeatable seed, A B A, graph integrity (0.6415ms)
+✔ Alpha glyphs roundtrip and premultiplied blur on black and white (134.05625ms)
+✔ Independent complete recipe structures (2.355584ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.582292

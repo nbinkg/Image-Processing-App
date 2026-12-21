@@ -1,0 +1,2 @@
+# Raster Still
+Nam cần phối công thức cho artwork A, chuyển sang B, mở lại và tin được ảnh tĩnh xuất ra. App web desktop cục bộ, không tài khoản, không máy chủ ảnh, không triển khai production. Phạm vi gồm PNG/JPEG, preset chỉnh được, crop, mask nhóm và lớp, so sánh, xuất và kiểm kê từng ID. Timeline, MP4 và phân phối tài sản hãng nằm ngoài phạm vi. Nam quyết định chấp nhận ngoại hình sau đối chiếu. Xem [dữ kiện](../research/RESEARCH.md).

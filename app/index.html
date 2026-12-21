@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Raster — Still image studio</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23cefe65' rx='7'/%3E%3Cpath d='M6 6h5v20H6zm8 0h5v20h-5zm8 0h5v20h-5z'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="31" height="30" viewBox="0 0 31 30" fill="currentColor">
+          <path
+            d="M0 24 9 3h6L6 24zm8 0 9-21h6l-9 21zm8 0 9-21h6l-9 21z"
+          /></svg
+        >Raster
+      </div>
+      <button id="open" title="Open image, preset or project">
+        <i data-lucide="folder-open"></i>Open
+      </button>
+      <button id="save">
+        <i data-lucide="save"></i>Save <span>project</span>
+      </button>
+      <div class="spacer"></div>
+      <button id="undo" title="Undo (⌘Z)" aria-label="Undo">
+        <i data-lucide="undo-2"></i>
+      </button>
+      <button id="redo" title="Redo (⇧⌘Z)" aria-label="Redo">
+        <i data-lucide="redo-2"></i>
+      </button>
+      <div class="divider"></div>
+      <button id="batch" title="Batch export">
+        <i data-lucide="files"></i><span>Batch</span>
+      </button>
+      <button class="accent" id="export">
+        <i data-lucide="download"></i>Export
+      </button>
+    </header>
+    <main>
+      <aside id="library">
+        <div class="tabs">
+          <button class="on" id="presets">Presets</button
+          ><button id="effects">Effects</button>
+        </div>
+        <label class="search"
+          ><i data-lucide="search"></i
+          ><input
+            type="search"
+            id="query"
+            placeholder="Search presets"
+            aria-label="Search library"
+        /></label>
+        <div id="filters">
+          <select aria-label="Category" id="category"></select
+          ><small id="count"></small>
+        </div>
+        <div id="tiles"></div>
+        <footer>
+          <button id="loadpreset" title="Import preset">
+            <i data-lucide="folder-input"></i>Load</button
+          ><button id="savepreset">
+            <i data-lucide="bookmark-plus"></i>Save preset
+          </button>
+        </footer>
+      </aside>
+      <section id="center">
+        <div class="toolbar">
+          <button class="mobile" id="browse" aria-label="Browse">
+            <i data-lucide="layout-grid"></i>
+          </button>
+          <button id="replace" title="Replace source, keep edits">
+            <i data-lucide="image-plus"></i><b id="filename">Open image</b
+            ><i data-lucide="chevron-down"></i>
+          </button>
+          <div class="spacer"></div>
+          <button id="crop"><i data-lucide="crop"></i>Crop</button
+          ><button id="compare" title="Compare with source (Space)">
+            <i data-lucide="columns-2"></i>Compare</button
+          ><button id="edit" class="mobile" aria-label="Layers">
+            <i data-lucide="sliders-horizontal"></i>
+          </button>
+        </div>
+        <div id="stage">
+          <div id="frame">
+            <canvas id="result"></canvas><canvas id="before" hidden></canvas
+            ><input
+              id="wipe"
+              aria-label="Before after split"
+              type="range"
+              value="50"
+              hidden
+            />
+          </div>
+        </div>
+        <div id="drop">
+          <i data-lucide="image-plus"></i>Replace artwork · Keep edits
+        </div>
+        <div class="status">
+          <span id="size"></span>
+          <div class="zoom">
+            <button id="minus" aria-label="Zoom out">
+              <i data-lucide="minus"></i></button
+            ><button id="fit">Fit</button
+            ><button id="plus" aria-label="Zoom in">
+              <i data-lucide="plus"></i></button
+            ><button id="one" title="Actual pixels">1:1</button>
+          </div>
+          <button id="backdrop" title="Change preview background">
+            <i data-lucide="blend"></i>
+          </button>
+        </div>
+        <div id="activity" role="status" hidden></div>
+      </section>
+      <aside id="right">
+        <div class="row bar">
+          <strong>Layers</strong><small id="nLayers"></small>
+          <div class="spacer"></div>
+          <button
+            id="clear"
+            title="Clear all layers"
+            aria-label="Clear all layers"
+          >
+            <i data-lucide="list-restart"></i></button
+          ><button id="add"><i data-lucide="plus"></i>Effect</button>
+        </div>
+        <div id="layers"></div>
+        <div id="inspector"></div>
+      </aside>
+    </main>
+    <input id="file" hidden type="file" />
+    <dialog id="modal"></dialog>
+    <div id="toast" role="alert" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

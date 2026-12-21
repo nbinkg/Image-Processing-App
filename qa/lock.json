@@ -1,0 +1,26 @@
+{
+  "engine": {
+    "core": "9851a03f0b4c848c86aba15223b419e2524ad873dbf007ad75d5e6d96beb4b0f",
+    "tone": "a8a4a1b18b7a7fc3da0c3e1d69fe6f308a288e2870f9eb4452a847e8ce67a950",
+    "spatial": "f8907cdee24b4227cce6e24c059a3249b847d738d3f85f63c695e300932b40c0",
+    "draw": "7874da247b49bf5715fd303680d49928ee563057fcb2989ff3702ec11962422e",
+    "blur": "46034ab126b55f8941870015955f61df5501b43ffe2059c7bb781c3911ff8b5b",
+    "spec": "b26a507205475abde76c94470f6be9900c248c48f30a4ef1d053f2d33c2c8224",
+    "graph": "eede39b2a49744d79931b5b334297f5756bad4c5ea3a45d9c628f0f92c2619c5",
+    "render": "ada1451f8ae6ddf22449c81763f40d1212dd2836b91d247d0923fd27fbb9f75a",
+    "recipes": "7b18d4e49c299ed33ebbecca30cc1f89aa58490ec1ef1d197417f1cd06de2863",
+    "io": "ae5930b50df5bd302463968510167a141e938fe59543e13a6d2bfb9a4eb2c6d9"
+  },
+  "recipes": "c5b6c3cc101f6f5feedd8b5873797a0a3f5f513f22842f145de6c63853b96a25",
+  "controls": "30e121b67bf05eeb96ed06bbcf71aff7256f2a79aed942c9b0f7b2d342cf9b30",
+  "comparator": "0fbca9ef761fd540f7de963c588c5230d5d61b69ed8c1a39696dab4747650136",
+  "checks": {
+    "rgbaMismatch": 0,
+    "widthMismatch": 0,
+    "heightMismatch": 0,
+    "restorationMismatch": 0,
+    "reference": "BLOCKED_REFERENCE",
+    "holdout": "384x512. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
+  },
+  "frozenAt": "2026-12-21T16:29:11.891Z"
+}

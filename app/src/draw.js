@@ -1,0 +1,197 @@
+import { lum, clamp, rgb, rand, rad } from "./core.js";
+import { mix } from "./tone.js";
+const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+export function bitmap(id, d, w, h, p) {
+  let o = d.slice(),
+    n = p.Scale,
+    colors =
+      id === 26
+        ? (p.Mode === "Color"
+            ? ["#130924", "#692fff", "#e74e20", "#43b922", "#44d9ff", "#fffbf0"]
+            : ["#031c0b", "#74ff90"]
+          ).map(rgb)
+        : null;
+  let [a, b] = {
+    Custom: [p.Dark, p.Light],
+    Sunset: ["#301040", "#ffb466"],
+    Game: ["#0c3426", "#ccde69"],
+    Forest: ["#11221a", "#c1eeaa"],
+    Mono: ["#101010", "#ffffff"],
+    Ocean: ["#101037", "#37ebff"],
+  }[p.Palette || "Mono"].map(rgb);
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      let u = (x / n) | 0,
+        v = (y / n) | 0,
+        j = (v * n * w + u * n) * 4,
+        t = lum(d, j) / 255,
+        q = (bayer[(u % 4) + 4 * (v % 4)] + 0.5) / 16;
+      if (id === 27) {
+        let thr =
+          p.Pattern === "Weave"
+            ? q
+            : p.Pattern === "Dots"
+              ? Math.hypot((u % 4) - 1.5, (v % 4) - 1.5) / 2.3
+              : (u % 4) / 4;
+        o[i] = o[i + 1] = o[i + 2] = mix(0.5, t, p.Contrast) > thr ? 255 : 0;
+      }
+      if (id === 26)
+        o.set(
+          colors[
+            Math.round(
+              clamp(t + (q - 0.5) * p.Dither * 0.6) * (colors.length - 1),
+            )
+          ],
+          i,
+        );
+      if (id === 30) {
+        let f =
+          p.Pattern === "Bayer"
+            ? q
+            : p.Pattern === "Random"
+              ? rand(u, v, p.Seed)
+              : ((u + v) % 4) * 0.25 + 0.125;
+        let l = clamp(
+          Math.round(
+            t ** (1 / p.Gamma) * (p.Colors - 1) + (f - 0.5) * p.Strength,
+          ) /
+            (p.Colors - 1),
+        );
+        for (let k = 0; k < 3; k++) o[i + k] = mix(a[k], b[k], l);
+      }
+    }
+  return o;
+}
+export function draw(id, d, w, h, p) {
+  const canvas = new OffscreenCanvas(w, h),
+    c = canvas.getContext("2d");
+  if (id === 73 || id === 74) {
+    let a = c.createImageData(w, h);
+    a.data.set(d);
+    c.putImageData(a, 0, 0);
+  } else {
+    c.fillStyle = p.Paper;
+    c.fillRect(0, 0, w, h);
+  }
+  if (id === 73) {
+    c.translate(w * p.CenterX, h * p.CenterY);
+    c.rotate(p.Rotation * rad);
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.font = "bold " + p.Size + "px " + p.Font;
+    c.fillStyle = p.Color;
+    c.strokeStyle = p.Outline;
+    if (p.Stroke) {
+      c.lineWidth = p.Stroke;
+      c.strokeText(p.Text, 0, 0);
+    }
+    c.fillText(p.Text, 0, 0);
+  } else if (id === 74) {
+    const stride = Math.max(2, Math.ceil(Math.max(w, h) / 512)),
+      nx = Math.ceil(w / stride),
+      ny = Math.ceil(h / stride),
+      bits = new Uint8Array(nx * ny),
+      key = rgb(p.Key);
+    for (let j = 0; j < bits.length; j++) {
+      let i = ((j % nx) + ((j / nx) | 0) * w) * stride * 4;
+      bits[j] =
+        d[i + 3] > 0 &&
+        Math.hypot(d[i] - key[0], d[i + 1] - key[1], d[i + 2] - key[2]) <
+          442 * p.Tolerance
+          ? 1
+          : 0;
+    }
+    c.lineWidth = p.Stroke;
+    c.strokeStyle = c.fillStyle = p.Color;
+    for (let j = 0; j < bits.length; j++)
+      if (bits[j]) {
+        let list = [j],
+          l = nx,
+          t = ny,
+          r = 0,
+          b = 0;
+        bits[j] = 0;
+        for (let q of list) {
+          let x = q % nx,
+            y = (q / nx) | 0;
+          l = Math.min(l, x);
+          r = Math.max(r, x);
+          t = Math.min(t, y);
+          b = Math.max(b, y);
+          for (let z of [
+            x ? q - 1 : -1,
+            x < nx - 1 ? q + 1 : -1,
+            q - nx,
+            q + nx,
+          ])
+            if (bits[z]) {
+              bits[z] = 0;
+              list.push(z);
+            }
+        }
+        if (list.length >= p.Minimum) {
+          c.strokeRect(
+            l * stride,
+            t * stride,
+            (r - l + 1) * stride,
+            (b - t + 1) * stride,
+          );
+          if (p.Markers)
+            c.fillRect(
+              ((l + r) * stride) / 2 - 2,
+              ((t + b) * stride) / 2 - 2,
+              5,
+              5,
+            );
+        }
+      }
+  } else {
+    let step = p.Pitch || p.Size,
+      stepX = id === 29 ? Math.max(2, Math.round(step * 0.6)) : step;
+    c.font = "bold " + step + "px monospace";
+    c.textBaseline = "middle";
+    c.textAlign = "center";
+    for (let y = 0; y < h; y += step)
+      for (let x = 0; x < w; x += stepX) {
+        let i = (y * w + x) * 4,
+          t = lum(d, i) / 255;
+        c.fillStyle = p.Original
+          ? "rgb(" + d[i] + "," + d[i + 1] + "," + d[i + 2] + ")"
+          : p.Ink;
+        if (id === 29) {
+          let chars = p.Glyphs || " .#";
+          c.fillText(
+            chars[
+              Math.round(clamp(mix(0.5, t, p.Contrast)) * (chars.length - 1))
+            ],
+            x + stepX / 2,
+            y + step / 2,
+          );
+          continue;
+        }
+        let u = x + step * (0.5 + (rand(x, y, p.Seed) - 0.5) * p.Spread),
+          v = y + step * (0.5 + (rand(y, x, p.Seed + 1) - 0.5) * p.Spread),
+          r = step * p.Size * 0.6 * Math.sqrt(p.Original ? 0.66 : 1 - t);
+        c.beginPath();
+        if (p.Shape === "Star")
+          for (let j = 0; j < 10; j++) {
+            let a = (j * Math.PI) / 5,
+              len = j % 2 ? r * 0.4 : r;
+            c.lineTo(u + Math.sin(a) * len, v - Math.cos(a) * len);
+          }
+        else if (p.Shape === "Square") c.rect(u - r, v - r, r * 2, r * 2);
+        else
+          c.ellipse(
+            u,
+            v,
+            r,
+            p.Shape === "Brush" ? r * 0.32 : r,
+            -0.6,
+            0,
+            Math.PI * 2,
+          );
+        c.fill();
+      }
+  }
+  return new Uint8ClampedArray(c.getImageData(0, 0, w, h).data);
+}
