@@ -1,6 +1,7 @@
 import { pixels, output } from "./io.js";
 import { render } from "./render.js";
 import { specs } from "./spec.js";
+import { shrink } from "./proxy.js";
 let last, small;
 const scans = new Map();
 function proxy(src, g) {
@@ -21,17 +22,7 @@ function proxy(src, g) {
         }
   }
   scale(g.layers);
-  if (!small) {
-    let width = Math.round(src.width * ratio) || 1,
-      height = Math.round(src.height * ratio) || 1,
-      data = new Uint8ClampedArray(width * height * 4);
-    for (let y = 0, i = 0; y < height; y++)
-      for (let x = 0; x < width; x++, i += 4) {
-        let j = (Math.floor(y / ratio) * src.width + Math.floor(x / ratio)) * 4;
-        for (let k = 0; k < 4; k++) data[i + k] = src.data[j + k];
-      }
-    small = { width, height, data };
-  }
+  small ??= shrink(src, Math.round(1 / ratio));
   return small;
 }
 self.onmessage = async ({
@@ -42,9 +33,12 @@ self.onmessage = async ({
       last = await pixels(source);
       small = null;
     }
+    for (let [key, scan] of scans)
+      if (assets[key]?.data !== scan.dataURL) scans.delete(key);
     let decoded = {};
     for (let [k, s] of Object.entries(assets)) {
-      if (!scans.has(k)) scans.set(k, await pixels(s));
+      if (!scans.has(k))
+        scans.set(k, { ...(await pixels(s)), dataURL: s.data });
       decoded[k] = scans.get(k);
     }
     let src = draft && !options ? proxy(last, graph) : last;

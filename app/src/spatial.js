@@ -49,14 +49,67 @@ export function sort(d, w, h, p) {
     let run = [];
     const flush = () => {
       if (run.length > 1) {
-        let indices = run
-          .map((j) => [j, score(d, j, p.SortBy, key)])
-          .sort(
-            (x, y) =>
-              (x[1] - y[1]) * Math.sign(row ? c : s) * (p.Reverse ? -1 : 1),
-          );
+        const cells = [];
+        for (let z = 0; z < run.length; z += p.CellSize) {
+          let block = run.slice(z, z + p.CellSize);
+          cells.push({
+            block,
+            value:
+              block.reduce((sum, j) => sum + score(d, j, p.SortBy, key), 0) /
+              block.length,
+          });
+        }
+        const patch = (salt) => {
+          if (!p.PatchAmount) return;
+          for (let i = 0; i < cells.length; i++) {
+            let k = Math.floor((i * p.CellSize) / p.PatchSize),
+              f = rand(k, b, p.Seed + salt);
+            if (f >= p.PatchAmount) continue;
+            let j =
+              (i +
+                1 +
+                Math.floor(
+                  rand(k, b, p.Seed + salt + 1) * (cells.length - 1),
+                )) %
+              cells.length;
+            if (p.PatchMode === "Swap")
+              [cells[i], cells[j]] = [cells[j], cells[i]];
+            else
+              cells[i].value = mix(
+                cells[i].value,
+                cells[j].value,
+                p.PatchAmount,
+              );
+          }
+        };
+        if (p.Stage !== "After sort") patch(11);
+        cells.sort(
+          (x, y) =>
+            (x.value - y.value) * Math.sign(row ? c : s) * (p.Reverse ? -1 : 1),
+        );
+        if (p.Stage !== "Before sort") patch(17);
+        const indices = cells.flatMap(({ block, value }, z) =>
+          block.map((j, i) => [
+            j,
+            cells[(z + 1) % cells.length].block[
+              i % cells[(z + 1) % cells.length].block.length
+            ],
+          ]),
+        );
         for (let j = 0; j < run.length; j++)
-          for (let k = 0; k < 4; k++) o[run[j] + k] = d[indices[j][0] + k];
+          for (let k = 0; k < 4; k++)
+            o[run[j] + k] =
+              p.PatchMode === "Mix" &&
+              p.Stage !== "Before sort" &&
+              p.PatchAmount &&
+              k < 3
+                ? mix(
+                    d[indices[j][0] + k],
+                    d[indices[j][1] + k],
+                    p.PatchAmount *
+                      rand(Math.floor(j / p.PatchSize), b, p.Seed),
+                  )
+                : d[indices[j][0] + k];
       }
       run = [];
     };
@@ -203,8 +256,8 @@ export function spatial(id, d, w, h, p, base, assets) {
           V = Math.floor(y / q) * q;
           if (f < p.Corruption) {
             U += (rand(dx, dy, 1 + p.Seed) - 0.5) * w * 0.45;
-            off = p.Mismatch;
           }
+          off = p.Mismatch * p.QuantDamage;
           break;
         }
         case 39: {
@@ -251,7 +304,11 @@ export function spatial(id, d, w, h, p, base, assets) {
           break;
         }
         case 46: {
-          let q = clamp(1 - Math.hypot(X, Y) / unit / p.Radius) * p.Strength;
+          const pin = clamp(
+            Math.min(x, y, w - 1 - x, h - 1 - y) / Math.max(1, unit * 0.08),
+          );
+          let q =
+            pin * clamp(1 - Math.hypot(X, Y) / unit / p.Radius) * p.Strength;
           U += Math.sin((y / h) * p.GridY * 6.28) * q;
           V += Math.sin((x / w) * p.GridX * 6.28) * q;
           break;
@@ -464,7 +521,8 @@ export function print(id, d, w, h, p, base, assets, blend) {
     ic = p.InkC && rgb(p.InkC);
   const density = (q, j, noise) =>
     p["Enable" + q]
-      ? clamp(
+      ? (d[j + 3] / 255) *
+        clamp(
           0.5 +
             (0.5 -
               (d[j] * p[q + "Red"] +
@@ -478,6 +536,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
       let t = lum(d, i) / 255;
+      if (id === 55 && p.Opaque) t = mix(lum(back, 0) / 255, t, d[i + 3] / 255);
       if (id === 57) {
         let u = (x / w) * p.Columns,
           v = (y / h) * p.Rows,

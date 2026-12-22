@@ -50,11 +50,12 @@ export function core(id, src, w, h, p) {
       for (let k = 0; k < 3; k++)
         out[i + k] = channels[k][Math.round(master[src[i + k]])];
   } else if (id === 13) {
+    const visibleLuma = (i) => 255 + ((lum(src, i) - 255) * src[i + 3]) / 255;
     let dark = rgb(p.Ink),
       paper = rgb(p.Paper),
       v = new Uint8Array(w * h);
     for (let j = 0; j < v.length; j++)
-      v[j] = Math.round(lum(src, j * 4)) < p.Threshold;
+      v[j] = Math.round(visibleLuma(j * 4)) < p.Threshold;
     for (let j = 0; j < v.length; j++) {
       let on = v[j],
         x = j % w,
@@ -76,7 +77,7 @@ export function core(id, src, w, h, p) {
         let r = p.Outline + 1 + p.Distance,
           max = 0;
         for (let q of [at(x - r, y), at(x + r, y), at(x, y - r), at(x, y + r)])
-          max = Math.max(max, Math.abs(lum(src, q) - lum(src, j * 4)));
+          max = Math.max(max, Math.abs(visibleLuma(q) - visibleLuma(j * 4)));
         on = max > p.Threshold * p.EdgeCutoff;
       }
       if (
@@ -121,10 +122,62 @@ export function core(id, src, w, h, p) {
     const cols = Array.from({ length: w }, (_, x) => cell(x, dx, 0)),
       rows = Array.from({ length: h }, (_, y) => cell(y, dy, 1)),
       nx = Math.ceil(w / dx);
+    // Merge contiguous horizontal runs whose mean feature passes the cutoff.
+    const merged = new Map();
+    if (p.MergeCutoff && p.MergeDepth) {
+      const signals = new Map();
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4,
+            key = rows[y][0] * (nx + 2) + cols[x][0];
+          let a = signals.get(key);
+          if (!a) {
+            a = [0, 0];
+            signals.set(key, a);
+          }
+          let l = visible(i),
+            peak = Math.max(src[i], src[i + 1], src[i + 2]);
+          a[0] +=
+            p.MergeSource === "Edges"
+              ? Math.max(
+                  Math.abs(l - visible(at(x + 1, y))),
+                  Math.abs(l - visible(at(x, y + 1))),
+                )
+              : p.MergeSource === "Saturation"
+                ? ((src[i + 3] / 255) *
+                    (peak - Math.min(src[i], src[i + 1], src[i + 2]))) /
+                  (peak || 1)
+                : l;
+          a[1]++;
+        }
+      function visible(i) {
+        return ((lum(src, i) / 255 - 1) * src[i + 3]) / 255 + 1;
+      }
+      for (let [key, [sum, n]] of signals) {
+        if (sum / n < p.MergeCutoff === p.MergeInvert) continue;
+        let a = key % (nx + 2),
+          prev = a && merged.get(key - 1);
+        let rect =
+          prev && prev.count < 2 ** p.MergeDepth
+            ? prev
+            : { a, start: edgePos(a, dx, 0), count: 0 };
+        rect.count++;
+        rect.end = Math.min(w, edgePos(a + 1, dx, 0));
+        merged.set(key, rect);
+      }
+    }
     for (let y = 0, i = 0; y < h; y++)
       for (let x = 0; x < w; x++, i += 4) {
         let [a, u, dx] = cols[x],
           [b, v, dy] = rows[y];
+        if (merged.size) {
+          let rect = merged.get(b * (nx + 2) + a);
+          if (rect) {
+            a = rect.a;
+            dx = rect.end - rect.start;
+            u = x + 0.5 - rect.start - dx / 2;
+          }
+        }
         let edge = Math.min(
           dx / 2 - Math.abs(u),
           dy / 2 - Math.abs(v),

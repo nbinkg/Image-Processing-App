@@ -4,7 +4,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import { lock, sha } from "../scripts/lock.js";
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v2/lock.json"),
+  fs.readFileSync("qa/v3/lock.json"),
 );
 assert.deepEqual(lock, expected);
 const server = await createServer({
@@ -19,7 +19,7 @@ try {
   page.on("console", (m) => console.log(m.text()));
   await page.goto(server.resolvedUrls.local[0]);
   let rows = {};
-  for (let name of ["offset", "orbital"]) {
+  for (let name of ["offset", "orbital", "atlas3"]) {
     let bytes = fs.readFileSync("samples/" + name + ".png");
     const results = await page.evaluate(
       async (data) => {
@@ -80,12 +80,12 @@ try {
       "data:image/png;base64," + bytes.toString("base64"),
     );
     rows[name] = { source: sha(bytes), ...results };
-    assert.equal(Object.keys(results.results).length, 219);
+    assert.equal(Object.keys(results.results).length, 220);
     assert.ok(Object.values(results.results).every((r) => !r.delta));
-    console.log(name, "219 preview / PNG byte checks");
+    console.log(name, "220 preview / PNG byte checks");
   }
   fs.writeFileSync(
-    "qa/v2/workers.json",
+    "qa/v3/workers.json",
     JSON.stringify({ chrome: browser.version(), frozenAt, rows }, null, 2),
   );
 } finally {

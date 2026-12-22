@@ -1,0 +1,92 @@
+
+added 26 packages in 1s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> raster-still@1.0.0 test
+> node --test tests/*.test.js
+
+pitch coverage [ 16, 0.26953125 ] [ 8, 0.328125 ] [ 16, 0.42578125 ]
+x64 source offsets 64 89 89
+✔ chart → four passes → decoded RGBA (170.317333ms)
+✔ Curves & threshold on ramp (2.149416ms)
+✔ Halftone pitch and ink (108.506ms)
+✔ Grid UV, guide width and shared edges (147.931958ms)
+semi-transparent samples per matte 85743
+✔ Pixel sort by contiguous selection, both directions and rotated axes (2.379834ms)
+✔ Wrapper, group, inverse, intersections and mask opacity (1.637333ms)
+✔ Tone landmark does not move and order matters (1.650875ms)
+✔ Repeatable seed, A B A, graph integrity (0.884333ms)
+✔ Alpha glyphs roundtrip and premultiplied blur on black and white (136.112875ms)
+✔ Independent complete recipe structures (3.919083ms)
+✔ Observed sequences of 16 Explore recipes and the footer (0.762416ms)
+✔ 43 documented partial sequences and selected masks, modes, counts (0.242125ms)
+K phase sweep 15.76078431372549 21.964705882352938
+✔ neutral HSV and exposure, hue wrap, primaries, CMY, ramp (5.64675ms)
+✔ hidden RGB does not tint visible edges, ink, paper or bypass (22.076584ms)
+✔ JPEG mismatch only with quantization damage, pinned elastic perimeter, Soft light (16.49775ms)
+✔ Halftone 256 phases, fixed K plate. Bound ink relative to the input mark only (243.933958ms)
+✔ Draft integrates one-pixel stripes and ignores hidden channels in partial blocks (0.214167ms)
+✔ Keyboard layout punctuation and IME guard (0.107708ms)
+✔ V2 converts a copy, keeps saved exposure and does not resolve factory by name (0.843708ms)
+✔ Checkpoints and live UI order across 142 observed groups (11.737208ms)
+✔ Grid merge, Zoom Blur sampling and Pixel Sort cells alter different structures (38.835416ms)
+integrated black area [ 15.76078431372549, 15.76078431372549 ]
+✔ 4×4 mark translated two pixels keeps ink within the cell (33.974458ms)
+✔ Hidden RGB, fractional edges, both mattes and paper modes (219.505209ms)
+✔ Masks work on the input to their owner. Overlay never modifies output. (1.528208ms)
+✔ Mapped UV ignores seed and hard light uses the upper channel (65.092334ms)
+✔ Portrait comparator uses actual dimensions, explicit ID and half-open exclusion (9.8895ms)
+✔ Empty stacks, independent instances and v1 migration (9.445125ms)
+✔ v1 catalog migration, per-channel curve points do not alias (10.860041ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 540.906958
+
+> raster-still@1.0.0 build
+> vite build app --outDir ../dist --emptyOutDir && node scripts/offline.js
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 2242 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   7.39 kB │ gzip:  2.15 kB
+dist/assets/worker-C98yDrVu.js  102.57 kB
+dist/assets/index-DEW-4fj0.css   16.51 kB │ gzip:  5.06 kB
+dist/assets/index-D6ElQlbP.js   155.49 kB │ gzip: 52.81 kB
+
+✓ built in 285ms
+Offline HTML built. Distribution excludes both native references.
+
+> raster-still@1.0.0 e2e
+> node tests/browser.js
+
+loaded Raster — Still image studio
+decoded export equals engine 720 1200
+PASS browser A/B/A, nested edits, crop, undo, masks, relink, batch isolation, reload, PNG, JPEG, narrow layout
+
+> raster-still@1.0.0 offline
+> node tests/browser.js --offline
+
+loaded Raster — Still image studio
+decoded export equals engine 720 1200
+PASS browser A/B/A, nested edits, crop, undo, masks, relink, batch isolation, reload, PNG, JPEG, narrow layout
+PASS keyboard group moves, focus, menu, help, zoom, IME guards, rename, reopen, keyboard and button PNG e2697439899fe9d0b3d7c7111e8b6edba4012b1ad6080dc39601c06807d6946c
+PASS crop A → B replaced C → A, remove/undo, ZIP crop, Esc batch 1
+PASS H, paste event (editable and canvas), crop Shift+Alt and Escape, keyboard JPEG
+Downloaded chart 1 512 512 adde5946f6b1375593b2f3074af882f855d03665b636697ce3fdc1adee9d13e7
+Downloaded chart 5 512 512 5d90407abe6b476570b3f63eaf0b4e11466ce74c41269d60bd0b3bb976c5730f
+PASS ordering, duplicate, selection, cancel, undo
+PASS media A/B/A, red overlay, ZIP 2/3, cancel 1/2
+PASS local storage favorite, save and update
+PASS curves, stops, perspective, scan, relink
+PASS mobile trial, commit, add, discard and layout
+PASS_CLEAN

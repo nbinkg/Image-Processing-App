@@ -1,6 +1,7 @@
 import { defaults, specs } from "./spec.js";
 export const modes = [
   "Normal",
+  "Luminosity",
   "Multiply",
   "Screen",
   "Overlay",
@@ -51,8 +52,8 @@ export const mask = (type = "Shape", props = {}) => ({
 });
 export const full = [0, 0, 1, 1];
 export const graph = (layers = [], crop = full) => ({
-  version: 2,
-  renderer: "raster-2",
+  version: 3,
+  renderer: "raster-3",
   layers,
   crop: [...crop],
 });
@@ -113,7 +114,7 @@ export function valid(c, v) {
   }
 }
 export function validate(g) {
-  check(g.version === 2 && g.renderer === "raster-2", "graph version");
+  check(g.version === 3 && g.renderer === "raster-3", "graph version");
   let [x, y, w, h] = g.crop;
   check(
     g.crop.length === 4 &&
@@ -133,6 +134,7 @@ export function validate(g) {
           typeof l.name === "string" &&
           l.name.length < 300 &&
           typeof l.enabled === "boolean" &&
+          (l.archived === undefined || typeof l.archived === "boolean") &&
           num(l.opacity) &&
           modes.includes(l.blend),
         "layer",
@@ -141,6 +143,7 @@ export function validate(g) {
         Object.keys(l).every((k) =>
           [
             "uid",
+            "archived",
             "name",
             "enabled",
             "opacity",
@@ -208,7 +211,7 @@ export function validate(g) {
 export function unpack(data) {
   check(["project", "preset"].includes(data.kind), "file");
   let { version, renderer, layers, kind } = structuredClone(data);
-  if (version === 1 && renderer === "raster-1") {
+  if ([1, 2].includes(version) && renderer === "raster-" + version) {
     function migrate(list, level = 0) {
       check(level < 9 && Array.isArray(list), "legacy group");
       for (let l of list) {
@@ -218,16 +221,26 @@ export function unpack(data) {
             Number.isInteger(l.id) && specs[l.id] && l.params,
             "legacy module",
           );
+          if (l.id === 10 && Number.isFinite(l.params.Contrast)) {
+            l.params.Contrast = l.params.Contrast - 1;
+          }
           for (let [k, v] of Object.entries(specs[l.id].controls))
-            if (v.since === 2 && !Object.hasOwn(l.params, k))
-              l.params[k] = structuredClone(v.value);
+            if (v.since > version && !Object.hasOwn(l.params, k))
+              l.params[k] = structuredClone(
+                {
+                  3: { Gamma: 1 },
+                  4: { PreserveLightness: false },
+                  10: { Gamma: 1, OutputMapping: 0 },
+                  70: { Samples: 17, Box: true },
+                }[l.id]?.[k] ?? v.value,
+              );
         }
         l.masks = l.masks.map((a) => mask(a.type, a));
       }
     }
     migrate(layers);
-    version = 2;
-    renderer = "raster-2";
+    version = 3;
+    renderer = "raster-3";
   }
   const source = data.source ?? { name: "Original image (unnamed)" };
   let g = validate({

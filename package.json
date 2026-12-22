@@ -7,7 +7,7 @@
     "dev": "vite app --host 127.0.0.1",
     "build": "vite build app --outDir ../dist --emptyOutDir && node scripts/offline.js",
     "test": "node --test tests/*.test.js",
-    "qa": "node scripts/probe.js && node scripts/audit.js && node tests/workers.js && node scripts/report.js",
+    "qa": "node scripts/probe.js && node scripts/audit.js && node tests/workers.js && node scripts/round3.js",
     "editor": "node tests/editor.js && node scripts/chart.js --downloads",
     "workers": "node tests/workers.js",
     "e2e": "node tests/browser.js",

@@ -193,10 +193,20 @@ export function tone(id, d, w, h, p) {
         case 4:
           v =
             val *
-            (1 - sat * clamp(2 - Math.abs(((shift + [5, 3, 1][k]) % 6) - 3)));
+            (1 - sat * clamp(2 - Math.abs(((shift + [0, 4, 2][k]) % 6) - 3)));
           break;
         case 3:
-          v *= 2 ** p.Exposure;
+          {
+            let gain = 2 ** (p.Exposure / p.Gamma);
+            v *= gain;
+            let peak = Math.max(r, g, b) * gain;
+            if (p.ShowClipping && (peak >= 255 || Math.min(r, g, b) === 0)) {
+              v = k === (peak >= 255 ? 0 : 2) ? 255 : 0;
+              break;
+            }
+            if (peak > 255) v = mix(v, (v * 255) / peak, p.GamutMapping);
+            if (p.Reinhard) v = v / (1 + (v / 255) ** p.Gamma) ** (1 / p.Gamma);
+          }
           break;
         case 5:
           v +=
@@ -224,7 +234,14 @@ export function tone(id, d, w, h, p) {
           v += l * 70 * p.Warmth + (k === 1 ? 48 : -20) * p.Tint;
           break;
         case 10:
-          v = mix(p.Pivot * 255, v, p.Contrast);
+          {
+            let pivot = p.Pivot ** p.Gamma;
+            let z = mix(pivot, u ** p.Gamma, 1 + p.Contrast);
+            let compressed =
+              z / (1 + Math.abs(z - pivot) * Math.abs(p.Contrast));
+            v =
+              255 * clamp(mix(z, compressed, p.OutputMapping)) ** (1 / p.Gamma);
+          }
           break;
         case 11: {
           if (stops.length) {
@@ -301,7 +318,19 @@ export function tone(id, d, w, h, p) {
           v = mix(
             v,
             mix(128, q, p.Contrast) +
-              l * { Soft: 0, Warm: 20, Cool: -24 }[p.Stock],
+              l *
+                {
+                  Soft: 0,
+                  Warm: 20,
+                  Cool: -24,
+                  "Faded amber": 24 - 12 * t,
+                  "Warm portrait": 12 * t,
+                }[p.Stock] +
+              (p.Stock === "Faded amber"
+                ? 20 * (1 - u)
+                : p.Stock === "Warm portrait"
+                  ? 8 * Math.sin(u * Math.PI)
+                  : 0),
             p.Amount,
           );
           break;
@@ -373,6 +402,11 @@ export function tone(id, d, w, h, p) {
           throw Error("Unknown tone");
       }
       o[i + k] = v;
+    }
+    if (id === 4) {
+      let delta = p.PreserveLightness ? y - lum(o, i) : 0;
+      for (let k = 0; k < 3; k++)
+        o[i + k] = p.InvertColors ? 255 - o[i + k] - delta : o[i + k] + delta;
     }
   }
   return o;

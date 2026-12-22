@@ -38,3 +38,13 @@ Phạm vi được yêu cầu trực tiếp trên code hiện có. Giữ visual,
 - P2 giữ [khóa ban đầu](../../../../qa/v2/initial-lock.json), tách menu Scan bị lặp, không thay đổi thuật toán sau khi mở poster. [Bản khóa kiểm lại](../../../../qa/v2/lock.json) qua npm test (19), npm run build, npm run e2e, npm run offline, npm run editor, node tests/editor.js --offline, npm run qa, node scripts/bench.js và kiểm build lại không cần QA. Hai ảnh gốc không vào app. Kết quả [theo ID](../../../../qa/v2/index.html), [hạn chế và phép đo](../../../../qa/v2/README.md). Trạng thái verification. Chưa phát hành.
 
 [Kiểm bổ sung HTML offline](../../../../qa/v2/catalog.json) bằng node tests/catalog.js. Đọc Blob của 218 project và PNG ở nút tải do chạy hàng trăm lượt liên tiếp bị timeout sự kiện trình duyệt. Frame Drop disabled. Node tests/artwork.js kiểm thêm [sáu file tải thật](../../../../qa/v2/artwork.log) trên OFFSET và ORBITAL, cả hai sample JSON v2. [Bảng bốn cột](../../../../qa/v2/matrix.csv).
+
+### Bảo trì 03 · 22/12/2026 · verification
+
+Yêu cầu trực tiếp từ e36fae0 trên Raster ảnh tĩnh. Giữ nhận diện và khả năng đọc file cũ. Chỉnh engine, recipe, crop từng nguồn, khôi phục media, kiểm ngân sách lưu/mở, bảo vệ bản gốc khi chuyển v3, phím tắt và Help. Chưa phát hành.
+
+- [Bản sạch](../../../../qa/v3/clean.log) qua npm ci, npm test 28/28, npm run build, cmp HTML với workspace, npm run e2e, npm run offline và node tests/editor.js --offline có và không có --keys. Không kèm bộ riêng.
+- [Editor](../../../../qa/v3/editor.log), [QA đầy đủ](../../../../qa/v3/qa.log), [catalog offline](../../../../qa/v3/catalog.json), [artwork và sample](../../../../qa/v3/artwork.log) đã chạy. 219 cặp project và PNG qua Chrome, Frame Drop khóa ở Add. 660 ca worker PNG giải mã cùng RGBA. Kéo 4K xuất ngay trùng bản hoàn thiện ở ca đã thử. P95 ảnh nháp còn 322,8 ms.
+- [Ma trận](../../../../qa/v3/index.html) tách UX, Control, Recipe, Output. 77 panel Add/Reset, 142 thứ tự Explore và 1 footer chưa mở được. 129 nhóm trùng thêm trạng thái con và blend/opacity ngoài. Chưa xác minh hết setting, mode, mask và asset. Hai PNG hãng chỉ đo ngoại hình, 0 PNG xác nhận cùng trạng thái. [Bằng chứng, sai khác và capture cần thêm](../../../../qa/v3/README.md). Chưa kiểm Windows thật.
+
+Kiểm bổ sung [node tests/reset.js](../../../../qa/v3/reset.json) trên logo ORBITAL. 76/76 effect cho đổi canvas với một control và Reset trả lại giá trị cùng hash. Khi stack trống, lần đọc canvas đầu lệch 53 giá trị RGB bán trong suốt tối đa 1/255, alpha giữ nguyên. PNG tải ngay khớp RGBA nguồn.

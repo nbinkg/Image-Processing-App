@@ -6,18 +6,27 @@ import { specs } from "../app/src/spec.js";
 import { layer, unpack } from "../app/src/graph.js";
 import assert from "node:assert/strict";
 import { sha } from "../scripts/lock.js";
-const browser = await chromium.launch({
+let browser = await chromium.launch({
   channel: process.env.CHANNEL || "chrome",
 });
 try {
   const fixture = "samples/orbital.png";
-  const { source, results } = JSON.parse(fs.readFileSync("qa/v2/workers.json"))
+  const { source, results } = JSON.parse(fs.readFileSync("qa/v3/workers.json"))
     .rows.orbital;
   assert.equal(source, sha(fs.readFileSync(fixture)));
   let checks = {},
     items = [...recipes, ...specs];
-  for (let start = 0; start < items.length; start += 40) {
-    const p = await browser.newPage({ viewport: { width: 1400, height: 850 } });
+  for (let start = 0; start < items.length; start += 12) {
+    if (start && start % 36 === 0) {
+      await browser.close();
+      browser = await chromium.launch({
+        channel: process.env.CHANNEL || "chrome",
+      });
+    }
+    const p = await browser.newPage({
+      acceptDownloads: true,
+      viewport: { width: 1400, height: 850 },
+    });
     await p.context().setOffline(true);
     let errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
@@ -27,31 +36,25 @@ try {
         .locator(s)
         .first()
         .evaluate((el) => el.click());
-    // Capture each final Blob at the offline download boundary. Separate
-    // Playwright suites verify actual filesystem downloads and media ZIPs.
-    await p.evaluate(() => {
-      HTMLAnchorElement.prototype.click = function () {
-        if (!this.download) throw Error("Unexpected navigation");
-        window.pendingOutput = fetch(this.href)
-          .then((r) => r.blob())
-          .then(
-            (blob) =>
-              new Promise((resolve) => {
-                let reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
-                reader.readAsDataURL(blob);
-              }),
-          );
-      };
-    });
+    // Exercise the browser download, including the object URL and file bytes.
     const download = async (selector) => {
-      await p.evaluate(() => (window.pendingOutput = null));
-      await click(selector);
-      await p.waitForFunction(() => !!window.pendingOutput, null, {
-        timeout: 8000,
-      });
-      const result = await p.evaluate(() => window.pendingOutput);
-      return Buffer.from(result.split(",")[1], "base64");
+      let file;
+      for (let attempt = 0; attempt < 3 && !file; attempt++) {
+        let event = p
+          .waitForEvent("download", { timeout: 5000 })
+          .catch(() => null);
+        await p.locator(selector).first().click();
+        file = await event;
+        if (!file) {
+          console.log("retry", selector, attempt);
+          if (selector === "#go" && !(await p.locator("#modal").isVisible()))
+            await click("#export");
+        }
+      }
+      assert.ok(file, "Missing download " + selector);
+      const result = fs.readFileSync(await file.path());
+      await file.delete();
+      return result;
     };
     const wait = () =>
       p.waitForFunction(
@@ -68,8 +71,8 @@ try {
     );
     await wait();
     await click("[data-tool=explore]");
-    for (let r of items.slice(start, start + 40)) {
-      if (Object.keys(checks).length % 10 === 0) console.log("checking", r.ref);
+    for (let r of items.slice(start, start + 12)) {
+      console.log("checking", r.ref);
       if (r.id === 0 || (start >= recipes.length && r === items[start]))
         await click("#effects");
       const selector =
@@ -80,7 +83,7 @@ try {
         continue;
       }
       await click("#clear");
-      await click(selector);
+      await p.locator(selector).first().click();
       await wait();
       let project = JSON.parse(await download("#save"));
       let { g } = unpack(project);
@@ -113,10 +116,16 @@ try {
     await p.close();
   }
   fs.writeFileSync(
-    "qa/v2/catalog.json",
-    JSON.stringify({ chrome: browser.version(), source, checks }, null, 2),
+    "qa/v3/catalog.json",
+    JSON.stringify(
+      { downloads: true, chrome: browser.version(), source, checks },
+      null,
+      2,
+    ),
   );
-  console.log("PASS 218 project blobs, 218 PNG blobs, 1 motion-only disabled");
+  console.log(
+    "PASS 219 project downloads, 219 PNG downloads, 1 motion-only disabled",
+  );
 } finally {
   await browser.close();
 }

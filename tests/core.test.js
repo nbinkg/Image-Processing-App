@@ -1,14 +1,11 @@
+import { chartPath } from "../scripts/inputs.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { core } from "../app/src/core.js";
 import { defaults } from "../app/src/spec.js";
 import { decode, encode } from "fast-png";
 import fs from "node:fs";
-const chart = decode(
-  fs.readFileSync(
-    "effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png",
-  ),
-);
+const chart = decode(fs.readFileSync(chartPath()));
 const go = (id, d, p = {}, w = 512, h = w) =>
   core(id, d, w, h, { ...defaults(id), ...p });
 test("chart → four passes → decoded RGBA", () => {
@@ -45,16 +42,22 @@ test("Curves & threshold on ramp", () => {
 });
 test("Halftone pitch and ink", () => {
   function measure(Frequency, Gain) {
-    let d = go(60, new Uint8ClampedArray(512 ** 2 * 4).map((_,i)=>i%4===3?255:180), {
-      C: false,
-      M: false,
-      Y: false,
-      KAngle: 0,
-      KInk: "#000000",
-      Paper: "#ffffff",
-      Frequency,
-      Gain,
-    });
+    let d = go(
+      60,
+      new Uint8ClampedArray(512 ** 2 * 4).map((_, i) =>
+        i % 4 === 3 ? 255 : 180,
+      ),
+      {
+        C: false,
+        M: false,
+        Y: false,
+        KAngle: 0,
+        KInk: "#000000",
+        Paper: "#ffffff",
+        Frequency,
+        Gain,
+      },
+    );
     let starts = [],
       count = 0;
     for (let i = 0; i < d.length; i += 4)

@@ -41,7 +41,7 @@ export function gaussian(d, w, h, r) {
   }
   return o;
 }
-export function blur(id, d, w, h, p, base, assets) {
+export function blur(id, d, w, h, p, base, assets, blend) {
   const map = id === 65 ? sampler(w, h, p, assets) : null;
   let o = d.slice(),
     cx = w * (p.CenterX ?? 0.5),
@@ -68,7 +68,19 @@ export function blur(id, d, w, h, p, base, assets) {
       let glow = gaussian(src, w, h, p.GlobalDiffusion);
       for (let i = 0; i < b.length; i++) b[i] = mix(b[i], glow[i], 0.5);
     }
-    if (id === 72) return b;
+    if (id === 72) {
+      if (p.BlurOpacity === 1) return b;
+      for (let i = 0; i < b.length; i += 4) {
+        const f = p.BlurOpacity,
+          alpha = mix(d[i + 3], b[i + 3], f);
+        for (let k = 0; k < 3; k++)
+          b[i + k] = alpha
+            ? mix(d[i + k] * d[i + 3], b[i + k] * b[i + 3], f) / alpha
+            : 0;
+        b[i + 3] = alpha;
+      }
+      return b;
+    }
     for (let i = 0; i < d.length; i += 4) {
       let x = (i / 4) % w,
         y = (i / 4 / w) | 0,
@@ -123,7 +135,13 @@ export function blur(id, d, w, h, p, base, assets) {
       4 * (clamp(Math.round(y), h - 1) * w + clamp(Math.round(x), w - 1));
   const end = p.EndTint && rgb(p.EndTint);
   const steps =
-    id === 23 ? p.Rays * p.SampleDensity : id === 64 ? p.Copies : 17;
+    id === 23
+      ? p.Rays * p.SampleDensity
+      : id === 64
+        ? p.Copies
+        : id === 70
+          ? p.Samples
+          : 17;
   const offsets = Array.from({ length: steps }, (_, j) => {
     let phi =
       id === 23
@@ -139,7 +157,8 @@ export function blur(id, d, w, h, p, base, assets) {
           ? j + 1
           : id === 67
             ? 1
-            : j / (steps - 1) - 0.5;
+            : j / Math.max(1, steps - 1) -
+              (id === 68 && !p.BothDirections ? 0 : 0.5);
     return [
       Math.cos(phi) * n * (p.Length ?? 1),
       Math.sin(phi) * n * (p.Length ?? 1),
@@ -202,6 +221,7 @@ export function blur(id, d, w, h, p, base, assets) {
           }
           if (id === 64) o[i + 3] = Math.max(o[i + 3], 255 * f);
         } else {
+          if (id === 70 && !p.Box) alpha *= (2 * (steps - j)) / (steps + 1);
           aa += alpha;
           rr += d[z] * alpha;
           gg += d[z + 1] * alpha;
@@ -213,6 +233,22 @@ export function blur(id, d, w, h, p, base, assets) {
         o[i + 1] = gg / aa;
         o[i + 2] = bb / aa;
         o[i + 3] = (255 * aa) / steps;
+        if (id === 68) {
+          let a = d[i + 3],
+            b = o[i + 3],
+            alpha = mix(a, b, p.BlurOpacity);
+          for (let k = 0; k < 3; k++) {
+            let top = mix(
+              o[i + k],
+              blend(d[i + k], o[i + k], p.InternalBlend),
+              a / 255,
+            );
+            o[i + k] = alpha
+              ? mix(a * d[i + k], b * top, p.BlurOpacity) / alpha
+              : 0;
+          }
+          o[i + 3] = alpha;
+        }
       }
     }
   return o;

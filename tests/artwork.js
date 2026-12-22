@@ -7,9 +7,13 @@ import assert from "node:assert/strict";
 const browser = await chromium.launch({
   channel: process.env.CHANNEL || "chrome",
 });
-const expected = JSON.parse(fs.readFileSync("qa/v2/workers.json")).rows;
+const expected = JSON.parse(fs.readFileSync("qa/v3/workers.json")).rows;
 try {
   let page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  page.on("dialog", async (d) => {
+    assert.match(d.message(), /converted copy/);
+    await d.accept();
+  });
   await page.context().setOffline(true);
   await page.goto(new URL("../Raster.html", import.meta.url).href);
   const click = (s) => page.locator(s).first().click();
@@ -25,28 +29,51 @@ try {
         document.getElementById("activity").hidden,
     );
   await ready();
-  for (let key of ["offset", "orbital"]) {
+  fs.mkdirSync(".private", { recursive: true });
+  for (const [selector, sample, ref] of [
+    ["#open", "Echo-v3.project.json", "preset:echo"],
+    ["#loadpreset", "Shift-v3.preset.json", "preset:shift"],
+  ]) {
+    if (selector === "#loadpreset") await click("#clear");
+    await upload(selector, sample);
+    await page.waitForSelector('[data-path="0.0"]');
+    await page.waitForFunction(
+      () => document.getElementById("filename").textContent === "atlas3.png",
+    );
+    await ready();
+    await click("#export");
+    const req = page.waitForEvent("download");
+    await click("#go");
+    const file = await req;
+    const img = decode(fs.readFileSync(await file.path()));
+    assert.equal(sha(img.data), expected.atlas3.results[ref].hash);
+    console.log("PASS sample", sample, sha(img.data));
+  }
+  for (let key of ["offset", "orbital", "atlas3"]) {
     let src = expected[key];
     if (key === "offset") {
       await upload("#open", "Echo-v2.project.json");
       await page.waitForSelector("[data-handle=Move]");
     } else {
-      await upload("#replace", "orbital.png");
+      await upload("#replace", key + ".png");
     }
     await page.waitForFunction(
       (key) => document.getElementById("filename").textContent === key + ".png",
       key,
     );
     await ready();
-    for (let i of [6, 1, 5]) {
+    if (key === "offset") {
+      // Validate legacy masks and scan conversion separately from today's factories.
+      await click("#clear");
+      await upload("#loadpreset", "Abstract-Comics-v2.preset.json");
+      await page.waitForSelector('[data-path="0.0.4"]');
+      await ready();
+    }
+    for (let i of [6, 1, 5, 2, 3, 4]) {
       let r = recipes[i - 1];
-      if (i !== 6 || key === "orbital") {
-        await click("#clear");
-        if (i === 5) {
-          await upload("#loadpreset", "Abstract-Comics-v2.preset.json");
-          await page.waitForSelector('[data-path="0.0.4"]');
-        } else await click("[data-key=p" + i + "]");
-      }
+      await click("#clear");
+      await click("[data-tool=explore]");
+      await click("[data-key=p" + i + "]");
       await ready();
       await click("#export");
       const req = page.waitForEvent("download");
@@ -56,7 +83,7 @@ try {
       assert.equal(img.width, src.width);
       assert.equal(img.height, src.height);
       assert.equal(sha(img.data), src.results[r.ref].hash);
-      await file.saveAs("qa/v2/" + key + "-" + i + ".png");
+      await file.saveAs(".private/" + key + "-" + i + ".png");
       console.log(key, r.ref, sha(img.data));
     }
   }

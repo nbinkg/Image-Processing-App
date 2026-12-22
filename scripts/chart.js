@@ -6,7 +6,13 @@ import { recipes } from "../app/src/recipes.js";
 import { graph } from "../app/src/graph.js";
 import { compare } from "./measure.js";
 const dir = "effect-still-codex-handoff-v2-qa/",
-  manifest = JSON.parse(fs.readFileSync(dir + "reference-manifest.json"));
+  manifest =
+    fs.existsSync(dir + "reference-manifest.json") &&
+    JSON.parse(fs.readFileSync(dir + "reference-manifest.json"));
+if (!manifest) {
+  console.log("BLOCKED_REFERENCE: missing private manifest");
+  process.exit(0);
+}
 const read = (file, hash) => {
   let b = fs.readFileSync(dir + file);
   if (createHash("sha256").update(b).digest("hex") !== hash) throw Error(file);
@@ -22,7 +28,21 @@ for (let [file, rec] of Object.entries(manifest.records)) {
     native = read(file, rec.sha256);
   let downloaded = process.argv.includes("--downloads");
   let bytes = downloaded
-    ? fs.readFileSync(".private/export-" + r.number + ".png")
+    ? fs.readFileSync(
+        ".private/" +
+          r.number +
+          "-" +
+          rec.input_sha256 +
+          "-" +
+          src.width +
+          "x" +
+          src.height +
+          "-" +
+          createHash("sha256")
+            .update(JSON.stringify(graph([r.node])))
+            .digest("hex") +
+          "-1.png",
+      )
     : encode(render(src, graph([r.node])));
   if (!downloaded) fs.writeFileSync(".private/" + r.number + ".png", bytes);
   let row = compare(
@@ -33,7 +53,21 @@ for (let [file, rec] of Object.entries(manifest.records)) {
     rec.input_sha256 ===
       manifest.documentation["inputs/effect-calibration-v1.png"].sha256,
   );
-  report[id] = {
+  let state = createHash("sha256")
+    .update(JSON.stringify(graph([r.node])))
+    .digest("hex");
+  let key = [
+    r.ref,
+    rec.input_sha256,
+    state,
+    rec.repeat ?? rec.sha256,
+    src.width + "x" + src.height,
+  ].join("|");
+  if (report[key]) throw Error("Duplicate case " + key);
+  report[key] = {
+    state,
+    referenceState: "UNKNOWN",
+    verdict: "APPEARANCE_ONLY",
     ...row,
     path: downloaded ? "Chrome PNG download" : "engine PNG",
     source: rec.input_sha256,
@@ -42,7 +76,7 @@ for (let [file, rec] of Object.entries(manifest.records)) {
   console.log(id, row.native, row.local);
 }
 fs.writeFileSync(
-  "qa/v2/" +
+  "qa/v3/" +
     (process.argv.includes("--downloads") ? "downloads" : "chart") +
     ".json",
   JSON.stringify(report, null, 2),

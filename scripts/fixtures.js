@@ -4,7 +4,7 @@ import { createCanvas } from "@napi-rs/canvas";
 import { lock } from "./lock.js";
 import assert from "node:assert/strict";
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v2/lock.json"),
+  fs.readFileSync("qa/v3/lock.json"),
 );
 assert.deepEqual(lock, expected);
 for (let logo of [false, true]) {

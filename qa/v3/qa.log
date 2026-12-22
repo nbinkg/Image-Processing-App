@@ -1,0 +1,71 @@
+
+> raster-still@1.0.0 qa
+> node scripts/probe.js && node scripts/audit.js && node tests/workers.js && node scripts/round3.js
+
+77 [ 'Exposure', 'Hue/saturation', 'Frame drop' ]
+25
+50
+75
+100
+125
+inspect 0 Exposure 0 0 255
+inspect 1 Exposure 0 0 231.189
+inspect 0 Hue/saturation 0 0 255
+inspect 1 Hue/saturation 0 0 231.189
+150
+175
+inspect 1 Pixel sort 0 0 231.189
+inspect 0 Frame drop 0 0 255
+inspect 1 Frame drop 0 0 231.189
+200
+PASS full-size PNG and A/B/A restoration 220
+[vite] connecting...
+[vite] connected.
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:frame drop 0 0
+offset 220 preview / PNG byte checks
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:halation 0 0
+effect:star glow 0 0
+effect:bloom 0 0
+effect:frame drop 0 0
+orbital 220 preview / PNG byte checks
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:frame drop 0 0
+atlas3 220 preview / PNG byte checks
+{
+  catalog: 220,
+  referencePanel: 219,
+  addReset: 77,
+  probeEffects: 71,
+  restored: 723,
+  changedStable: 565,
+  ordered: 142,
+  orderSame: 142,
+  wrappersSame: 129,
+  nativeAppearance: 2,
+  matchedStatePNG: 0,
+  referenceExact: 0,
+  engine: 220,
+  uiFiles: 219,
+  newIDs: [ 'preset:dry brush' ],
+  missingIDs: [],
+  addRows: 973,
+  sameReset: 75,
+  probeAttempts: 730,
+  previewEffects: 65,
+  probeVerdicts: {
+    CHANGED_RESTORED: 565,
+    RESIDUAL: 50,
+    NO_RESPONSE: 108,
+    INCOMPLETE: 7
+  },
+  transitions: 65,
+  presetInstances: 832,
+  unknownPlayheads: 102,
+  maskPanels: 5,
+  caseCount: 660
+}

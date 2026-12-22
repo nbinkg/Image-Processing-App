@@ -1,0 +1,6611 @@
+[
+  {
+    "id": 0,
+    "name": "Color grading",
+    "category": "Adjust",
+    "ref": "effect:color grading",
+    "description": "Tint shadows, mids and highlights independently and adjust overall exposure.",
+    "mode": "direct",
+    "controls": {
+      "Shadows": {
+        "value": "#254062",
+        "type": "color",
+        "label": "Shadows"
+      },
+      "Mids": {
+        "value": "#fa9979",
+        "type": "color",
+        "label": "Mids"
+      },
+      "Highlights": {
+        "value": "#ffeeac",
+        "type": "color",
+        "label": "Highlights"
+      },
+      "Strength": {
+        "value": 0.26,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Strength"
+      },
+      "Exposure": {
+        "value": 0,
+        "min": -4,
+        "max": 4,
+        "step": 0.05,
+        "unit": "EV",
+        "type": "number",
+        "label": "Exposure"
+      },
+      "Saturation": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Saturation"
+      },
+      "Blacks": {
+        "value": "#808080",
+        "type": "color",
+        "label": "Blacks",
+        "since": 2
+      },
+      "Specular": {
+        "value": "#808080",
+        "type": "color",
+        "label": "Specular",
+        "since": 2
+      },
+      "ZoneMix": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Zone Mix",
+        "since": 2
+      },
+      "Falloff": {
+        "value": 0.24,
+        "min": 0.05,
+        "max": 0.6,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Falloff",
+        "since": 2
+      },
+      "ShowZones": {
+        "value": false,
+        "type": "boolean",
+        "label": "Show Zones",
+        "since": 2
+      },
+      "BlacksEV": {
+        "value": 0,
+        "min": -4,
+        "max": 4,
+        "step": 0.01,
+        "unit": "EV",
+        "type": "number",
+        "label": "Blacks EV",
+        "since": 2
+      },
+      "BlacksSat": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Blacks Sat",
+        "since": 2
+      },
+      "ShadowsEV": {
+        "value": 0,
+        "min": -4,
+        "max": 4,
+        "step": 0.01,
+        "unit": "EV",
+        "type": "number",
+        "label": "Shadows EV",
+        "since": 2
+      },
+      "ShadowsSat": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Shadows Sat",
+        "since": 2
+      },
+      "MidsEV": {
+        "value": 0,
+        "min": -4,
+        "max": 4,
+        "step": 0.01,
+        "unit": "EV",
+        "type": "number",
+        "label": "Mids EV",
+        "since": 2
+      },
+      "MidsSat": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Mids Sat",
+        "since": 2
+      },
+      "HighlightsEV": {
+        "value": 0,
+        "min": -4,
+        "max": 4,
+        "step": 0.01,
+        "unit": "EV",
+        "type": "number",
+        "label": "Highlights EV",
+        "since": 2
+      },
+      "HighlightsSat": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Highlights Sat",
+        "since": 2
+      },
+      "SpecularEV": {
+        "value": 0,
+        "min": -4,
+        "max": 4,
+        "step": 0.01,
+        "unit": "EV",
+        "type": "number",
+        "label": "Specular EV",
+        "since": 2
+      },
+      "SpecularSat": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Specular Sat",
+        "since": 2
+      },
+      "Pivot": {
+        "value": 0.5,
+        "min": 0.15,
+        "max": 0.85,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Pivot",
+        "since": 2
+      },
+      "Tint": {
+        "value": "#808080",
+        "type": "color",
+        "label": "Tint",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 1,
+    "name": "Hue curves",
+    "category": "Adjust",
+    "ref": "effect:hue curves",
+    "description": "Shift hue in a selected hue band with feathered edges.",
+    "mode": "direct",
+    "controls": {
+      "Target": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Target"
+      },
+      "Width": {
+        "value": 105,
+        "min": 5,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Width"
+      },
+      "Shift": {
+        "value": 65,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Shift"
+      },
+      "Saturation": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Saturation"
+      },
+      "Light": {
+        "value": 0.18,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Light"
+      },
+      "Model": {
+        "value": "HSV",
+        "options": [
+          "HSV",
+          "OKLab"
+        ],
+        "type": "select",
+        "label": "Model",
+        "since": 2
+      },
+      "HueVsHue": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            50
+          ],
+          [
+            100,
+            50
+          ]
+        ],
+        "label": "Hue Vs Hue",
+        "since": 2
+      },
+      "HueVsSaturation": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            50
+          ],
+          [
+            100,
+            50
+          ]
+        ],
+        "label": "Hue Vs Saturation",
+        "since": 2
+      },
+      "HueVsLight": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            50
+          ],
+          [
+            100,
+            50
+          ]
+        ],
+        "label": "Hue Vs Light",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 2,
+    "name": "Curves",
+    "category": "Adjust",
+    "ref": "effect:curves",
+    "description": "Map tone through master, then RGB curves.",
+    "mode": "direct",
+    "controls": {
+      "Master": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            28,
+            18
+          ],
+          [
+            75,
+            84
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "label": "Master"
+      },
+      "Red": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "label": "Red"
+      },
+      "Green": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "label": "Green"
+      },
+      "Blue": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "label": "Blue"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "name": "Exposure",
+    "category": "Adjust",
+    "ref": "effect:exposure",
+    "description": "Adjust stops in gamma-corrected space. Gamma 1 doubles the signal per stop.",
+    "mode": "direct",
+    "controls": {
+      "Exposure": {
+        "value": 0,
+        "min": -5,
+        "max": 5,
+        "step": 0.01,
+        "unit": "EV",
+        "type": "number",
+        "label": "Exposure"
+      },
+      "Gamma": {
+        "value": 2.2,
+        "min": 0.5,
+        "max": 10,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Gamma",
+        "since": 3
+      },
+      "GamutMapping": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Gamut Mapping",
+        "since": 3
+      },
+      "Reinhard": {
+        "value": false,
+        "type": "boolean",
+        "label": "Reinhard",
+        "since": 3
+      },
+      "ShowClipping": {
+        "value": false,
+        "type": "boolean",
+        "label": "Show Clipping",
+        "since": 3
+      }
+    }
+  },
+  {
+    "id": 4,
+    "name": "Hue/saturation",
+    "category": "Adjust",
+    "ref": "effect:hue/saturation",
+    "description": "Rotate hue and scale saturation.",
+    "mode": "direct",
+    "controls": {
+      "Hue": {
+        "value": 0,
+        "min": -180,
+        "max": 360,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Hue"
+      },
+      "Saturation": {
+        "value": 1,
+        "min": 0,
+        "max": 5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Saturation"
+      },
+      "InvertColors": {
+        "value": false,
+        "type": "boolean",
+        "label": "Invert Colors",
+        "since": 3
+      },
+      "PreserveLightness": {
+        "value": true,
+        "type": "boolean",
+        "label": "Preserve Lightness",
+        "since": 3
+      }
+    }
+  },
+  {
+    "id": 5,
+    "name": "Color balance",
+    "category": "Adjust",
+    "ref": "effect:color balance",
+    "description": "Balance red, green and blue in a tonal range.",
+    "mode": "direct",
+    "controls": {
+      "Zone": {
+        "value": "All",
+        "options": [
+          "All",
+          "Shadows",
+          "Highlights",
+          "Mids"
+        ],
+        "type": "select",
+        "label": "Zone"
+      },
+      "Red": {
+        "value": 0.18,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Red"
+      },
+      "Green": {
+        "value": 0,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Green"
+      },
+      "Blue": {
+        "value": -0.12,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Blue"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "name": "Color matrix",
+    "category": "Adjust",
+    "ref": "effect:color matrix",
+    "description": "Mix input RGB into each output channel.",
+    "mode": "direct",
+    "controls": {
+      "RR": {
+        "value": 0.8,
+        "min": -2,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "RR"
+      },
+      "RG": {
+        "value": 0.12,
+        "min": -2,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "RG"
+      },
+      "RB": {
+        "value": 0.5,
+        "min": -2,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "RB"
+      },
+      "GR": {
+        "value": 0.12,
+        "min": -2,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "GR"
+      },
+      "GG": {
+        "value": 0.8,
+        "min": -2,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "GG"
+      },
+      "GB": {
+        "value": 0.12,
+        "min": -2,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "GB"
+      },
+      "BR": {
+        "value": 0.12,
+        "min": -2,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "BR"
+      },
+      "BG": {
+        "value": 0.12,
+        "min": -2,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "BG"
+      },
+      "BB": {
+        "value": 0.8,
+        "min": -2,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "BB"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "name": "Levels",
+    "category": "Adjust",
+    "ref": "effect:levels",
+    "description": "Stretch input range with midpoint gamma and optional inversion.",
+    "mode": "direct",
+    "controls": {
+      "Black": {
+        "value": 24,
+        "min": 0,
+        "max": 254,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Black"
+      },
+      "White": {
+        "value": 235,
+        "min": 1,
+        "max": 255,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "White"
+      },
+      "Gamma": {
+        "value": 1,
+        "min": 0.1,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Gamma"
+      },
+      "Invert": {
+        "value": false,
+        "type": "boolean",
+        "label": "Invert"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "name": "RGB Gain",
+    "category": "Adjust",
+    "ref": "effect:rgb gain",
+    "description": "Adjust per-channel gain and common gamma.",
+    "mode": "direct",
+    "controls": {
+      "Red": {
+        "value": 1.2,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Red"
+      },
+      "Green": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Green"
+      },
+      "Blue": {
+        "value": 0.85,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Blue"
+      },
+      "Gamma": {
+        "value": 1,
+        "min": 0.1,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Gamma"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "name": "Color temperature",
+    "category": "Adjust",
+    "ref": "effect:color temperature",
+    "description": "Warm or cool the image and adjust tint.",
+    "mode": "direct",
+    "controls": {
+      "Warmth": {
+        "value": 0.4,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Warmth"
+      },
+      "Tint": {
+        "value": 0,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Tint"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "name": "Contrast",
+    "category": "Adjust",
+    "ref": "effect:contrast",
+    "description": "Change contrast about a pivot.",
+    "mode": "direct",
+    "controls": {
+      "Contrast": {
+        "value": 0.2,
+        "min": -2,
+        "max": 3,
+        "step": 0.1,
+        "unit": "",
+        "type": "number",
+        "label": "Contrast strength"
+      },
+      "Pivot": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Pivot point"
+      },
+      "Gamma": {
+        "value": 2.2,
+        "min": 0.2,
+        "max": 5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Gamma",
+        "since": 3
+      },
+      "OutputMapping": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Output Mapping",
+        "since": 3
+      }
+    }
+  },
+  {
+    "id": 11,
+    "name": "Gradient map",
+    "category": "Color",
+    "ref": "effect:gradient map",
+    "description": "Map luminance to three color stops.",
+    "mode": "direct",
+    "controls": {
+      "Shadows": {
+        "value": "#15214a",
+        "type": "color",
+        "label": "Shadows"
+      },
+      "Highlights": {
+        "value": "#ffb760",
+        "type": "color",
+        "label": "Highlights"
+      },
+      "Middle": {
+        "value": "#ff4669",
+        "type": "color",
+        "label": "Middle"
+      },
+      "Pivot": {
+        "value": 0.5,
+        "min": 0.01,
+        "max": 0.99,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Pivot"
+      },
+      "Shift": {
+        "value": 0,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Shift"
+      },
+      "Mode": {
+        "value": "Linear",
+        "options": [
+          "Linear",
+          "Smooth",
+          "Constant"
+        ],
+        "type": "select",
+        "label": "Mode"
+      },
+      "Stops": {
+        "type": "stops",
+        "value": [],
+        "label": "Stops",
+        "since": 2
+      },
+      "Repeat": {
+        "value": 1,
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Repeat",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 12,
+    "name": "Thermal",
+    "category": "Color",
+    "ref": "effect:thermal",
+    "description": "False color from brightness with adjustable phase.",
+    "mode": "direct",
+    "controls": {
+      "Strength": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Strength"
+      },
+      "Phase": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Phase"
+      },
+      "Reverse": {
+        "value": false,
+        "type": "boolean",
+        "label": "Reverse"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "name": "Threshold",
+    "category": "Color",
+    "ref": "effect:threshold",
+    "description": "Cut at a luminance level or outline its crossings.",
+    "mode": "direct",
+    "controls": {
+      "Mode": {
+        "value": "Fill",
+        "options": [
+          "Fill",
+          "Edge",
+          "Contour"
+        ],
+        "type": "select",
+        "label": "Mode"
+      },
+      "Threshold": {
+        "value": 128,
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "unit": "/255",
+        "type": "number",
+        "label": "Threshold"
+      },
+      "Outline": {
+        "value": 1,
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Outline",
+        "any": [
+          [
+            "Mode",
+            "Edge",
+            "Contour"
+          ]
+        ]
+      },
+      "Ink": {
+        "value": "#101016",
+        "type": "color",
+        "label": "Ink"
+      },
+      "Paper": {
+        "value": "#ffffff",
+        "type": "color",
+        "label": "Paper"
+      },
+      "EdgeCutoff": {
+        "value": 0.31,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Edge Cutoff",
+        "since": 2,
+        "when": [
+          "Mode",
+          "Contour"
+        ]
+      },
+      "Distance": {
+        "value": 0,
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Distance",
+        "since": 2,
+        "any": [
+          [
+            "Mode",
+            "Edge",
+            "Contour"
+          ]
+        ]
+      },
+      "Offset": {
+        "value": 0,
+        "min": -10,
+        "max": 10,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Offset",
+        "since": 2,
+        "any": [
+          [
+            "Mode",
+            "Edge",
+            "Contour"
+          ]
+        ]
+      },
+      "OutlineType": {
+        "value": "Both",
+        "options": [
+          "Both",
+          "Inside",
+          "Outside"
+        ],
+        "type": "select",
+        "label": "Outline Type",
+        "since": 2,
+        "any": [
+          [
+            "Mode",
+            "Edge",
+            "Contour"
+          ]
+        ]
+      },
+      "OutlineStrength": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Outline Strength",
+        "since": 2,
+        "any": [
+          [
+            "Mode",
+            "Edge",
+            "Contour"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": 14,
+    "name": "Monochrome",
+    "category": "Color",
+    "ref": "effect:monochrome",
+    "description": "Mix channels into a tinted grayscale.",
+    "mode": "direct",
+    "controls": {
+      "Red": {
+        "value": 0.3,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Red"
+      },
+      "Green": {
+        "value": 0.59,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Green"
+      },
+      "Blue": {
+        "value": 0.11,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Blue"
+      },
+      "Tint": {
+        "value": "#ffffff",
+        "type": "color",
+        "label": "Tint"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "name": "Duotone",
+    "category": "Color",
+    "ref": "effect:duotone",
+    "description": "Interpolate two inks through a gamma curve.",
+    "mode": "direct",
+    "controls": {
+      "Shadows": {
+        "value": "#15214a",
+        "type": "color",
+        "label": "Shadows"
+      },
+      "Highlights": {
+        "value": "#ffb760",
+        "type": "color",
+        "label": "Highlights"
+      },
+      "Gamma": {
+        "value": 1,
+        "min": 0.1,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Gamma"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "name": "Instant Film",
+    "category": "Film",
+    "ref": "effect:instant film",
+    "description": "Lift blacks with a warm cream cast.",
+    "mode": "direct",
+    "controls": {
+      "Stock": {
+        "value": "Soft",
+        "options": [
+          "Soft",
+          "Warm",
+          "Cool",
+          "Faded amber"
+        ],
+        "type": "select",
+        "label": "Stock"
+      },
+      "Amount": {
+        "value": 0.9,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Amount"
+      },
+      "Contrast": {
+        "value": 1.1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Contrast"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "name": "Infrared Film",
+    "category": "Film",
+    "ref": "effect:infrared film",
+    "description": "Remap green into red and suppress blue.",
+    "mode": "direct",
+    "controls": {
+      "Stock": {
+        "value": "Soft",
+        "options": [
+          "Soft",
+          "Warm",
+          "Cool"
+        ],
+        "type": "select",
+        "label": "Stock"
+      },
+      "Amount": {
+        "value": 0.9,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Amount"
+      },
+      "Contrast": {
+        "value": 1.1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Contrast"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "name": "Classic Film",
+    "category": "Film",
+    "ref": "effect:classic film",
+    "description": "Apply an S curve with warm highlights.",
+    "mode": "direct",
+    "controls": {
+      "Stock": {
+        "value": "Soft",
+        "options": [
+          "Soft",
+          "Warm",
+          "Cool",
+          "Warm portrait"
+        ],
+        "type": "select",
+        "label": "Stock"
+      },
+      "Amount": {
+        "value": 0.9,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Amount"
+      },
+      "Contrast": {
+        "value": 1.1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Contrast"
+      }
+    }
+  },
+  {
+    "id": 19,
+    "name": "Halation",
+    "category": "Film",
+    "ref": "effect:halation",
+    "description": "Diffuse highlights into a warm halo.",
+    "mode": "direct",
+    "controls": {
+      "Threshold": {
+        "value": 160,
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Threshold"
+      },
+      "Radius": {
+        "value": 8,
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Intensity": {
+        "value": 1,
+        "min": 0,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Intensity"
+      },
+      "Color": {
+        "value": "#ff4922",
+        "type": "color",
+        "label": "Color"
+      },
+      "Knee": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Knee",
+        "since": 2
+      },
+      "Boost": {
+        "value": 1,
+        "min": 0,
+        "max": 5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Boost",
+        "since": 2
+      },
+      "BackgroundGain": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Background Gain",
+        "since": 2
+      },
+      "Spread": {
+        "value": 0,
+        "min": 0,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Spread",
+        "since": 2
+      },
+      "Composite": {
+        "value": "Screen",
+        "options": [
+          "Screen",
+          "Add",
+          "Lighten"
+        ],
+        "type": "select",
+        "label": "Composite",
+        "since": 2
+      },
+      "GlobalDiffusion": {
+        "value": 0,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Global Diffusion",
+        "since": 2
+      },
+      "Compensation": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Compensation",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 20,
+    "name": "Film Grain",
+    "category": "Film",
+    "ref": "effect:film grain",
+    "description": "Add coarse emulsion grain weighted toward midtones.",
+    "mode": "seed",
+    "controls": {
+      "Amount": {
+        "value": 0.32,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Amount"
+      },
+      "Size": {
+        "value": 1,
+        "min": 0.5,
+        "max": 12,
+        "step": 0.5,
+        "unit": "px",
+        "type": "number",
+        "label": "Size"
+      },
+      "Chroma": {
+        "value": 0.2,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Chroma"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Midtones": {
+        "value": 0.7,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Midtones"
+      },
+      "Shadows": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Shadows",
+        "since": 2
+      },
+      "Mids": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Mids",
+        "since": 2
+      },
+      "Highlights": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Highlights",
+        "since": 2
+      },
+      "Format": {
+        "value": "Digital",
+        "options": [
+          "Digital",
+          "8 mm",
+          "16 mm",
+          "35 mm"
+        ],
+        "type": "select",
+        "label": "Format",
+        "since": 2
+      },
+      "Crystals": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Crystals",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 21,
+    "name": "Black & White",
+    "category": "Film",
+    "ref": "effect:black & white",
+    "description": "Convert to silver tones with contrast.",
+    "mode": "direct",
+    "controls": {
+      "Stock": {
+        "value": "Soft",
+        "options": [
+          "Soft",
+          "Warm",
+          "Cool"
+        ],
+        "type": "select",
+        "label": "Stock"
+      },
+      "Amount": {
+        "value": 0.9,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Amount"
+      },
+      "Contrast": {
+        "value": 1.1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Contrast"
+      }
+    }
+  },
+  {
+    "id": 22,
+    "name": "Vintage Film",
+    "category": "Film",
+    "ref": "effect:vintage film",
+    "description": "Fade shadows into a cool tint.",
+    "mode": "direct",
+    "controls": {
+      "Stock": {
+        "value": "Soft",
+        "options": [
+          "Soft",
+          "Warm",
+          "Cool"
+        ],
+        "type": "select",
+        "label": "Stock"
+      },
+      "Amount": {
+        "value": 0.9,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Amount"
+      },
+      "Contrast": {
+        "value": 1.1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Contrast"
+      }
+    }
+  },
+  {
+    "id": 23,
+    "name": "Star glow",
+    "category": "Film",
+    "ref": "effect:star glow",
+    "description": "Radiate tinted rays from bright pixels.",
+    "mode": "direct",
+    "controls": {
+      "Threshold": {
+        "value": 192,
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Threshold"
+      },
+      "Rays": {
+        "value": 6,
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Rays"
+      },
+      "Angle": {
+        "value": 10,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      },
+      "Length": {
+        "value": 36,
+        "min": 0,
+        "max": 150,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Length"
+      },
+      "Intensity": {
+        "value": 1.8,
+        "min": 0,
+        "max": 6,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Intensity"
+      },
+      "Tint": {
+        "value": "#fff5e0",
+        "type": "color",
+        "label": "Tint"
+      },
+      "Knee": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Knee",
+        "since": 2
+      },
+      "SampleDensity": {
+        "value": 8,
+        "min": 2,
+        "max": 60,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Sample Density",
+        "since": 2
+      },
+      "AlternateLength": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Alternate Length",
+        "since": 2
+      },
+      "Falloff": {
+        "value": 1,
+        "min": 0.1,
+        "max": 5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Falloff",
+        "since": 2
+      },
+      "EndTint": {
+        "value": "#ffffff",
+        "type": "color",
+        "label": "End Tint",
+        "since": 2
+      },
+      "GradientShift": {
+        "value": 0,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Gradient Shift",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 24,
+    "name": "Bloom",
+    "category": "Film",
+    "ref": "effect:bloom",
+    "description": "Bloom highlights with a soft screen blend.",
+    "mode": "direct",
+    "controls": {
+      "Threshold": {
+        "value": 160,
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Threshold"
+      },
+      "Radius": {
+        "value": 12,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Intensity": {
+        "value": 1,
+        "min": 0,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Intensity"
+      },
+      "Knee": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Knee",
+        "since": 2
+      },
+      "Boost": {
+        "value": 1,
+        "min": 0,
+        "max": 5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Boost",
+        "since": 2
+      },
+      "BackgroundGain": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Background Gain",
+        "since": 2
+      },
+      "Spread": {
+        "value": 0,
+        "min": 0,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Spread",
+        "since": 2
+      },
+      "Composite": {
+        "value": "Screen",
+        "options": [
+          "Screen",
+          "Add",
+          "Lighten"
+        ],
+        "type": "select",
+        "label": "Composite",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 25,
+    "name": "Vignette",
+    "category": "Film",
+    "ref": "effect:vignette",
+    "description": "Shade the frame perimeter or fade to transparency.",
+    "mode": "direct",
+    "controls": {
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Radius": {
+        "value": 0.6,
+        "min": 0,
+        "max": 1.6,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Softness": {
+        "value": 0.4,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Softness"
+      },
+      "Strength": {
+        "value": 0.65,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Strength"
+      },
+      "Color": {
+        "value": "#100820",
+        "type": "color",
+        "label": "Color"
+      },
+      "Transparent": {
+        "value": false,
+        "type": "boolean",
+        "label": "Transparent"
+      },
+      "Shape": {
+        "value": "Ellipse",
+        "options": [
+          "Ellipse",
+          "Rectangle",
+          "Diamond"
+        ],
+        "type": "select",
+        "label": "Shape",
+        "since": 2
+      },
+      "Aspect": {
+        "value": 1,
+        "min": 0.1,
+        "max": 5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Aspect",
+        "since": 2
+      },
+      "Angle": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle",
+        "since": 2
+      },
+      "Composite": {
+        "value": "Normal",
+        "options": [
+          "Normal",
+          "Multiply",
+          "Screen"
+        ],
+        "type": "select",
+        "label": "Composite",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 26,
+    "name": "Apple II",
+    "category": "Retro",
+    "ref": "effect:apple ii",
+    "description": "Quantize a coarse raster to a small retro palette.",
+    "mode": "direct",
+    "controls": {
+      "Mode": {
+        "value": "Color",
+        "options": [
+          "Color",
+          "Mono",
+          "Double Hi-Res"
+        ],
+        "type": "select",
+        "label": "Mode"
+      },
+      "Scale": {
+        "value": 3,
+        "min": 1,
+        "max": 16,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Scale"
+      },
+      "Dither": {
+        "value": 0.65,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Dither"
+      },
+      "Raster43": {
+        "value": false,
+        "type": "boolean",
+        "label": "Raster43",
+        "since": 2
+      },
+      "Priority": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Priority",
+        "since": 2
+      },
+      "Pattern": {
+        "value": "Bayer",
+        "options": [
+          "Bayer",
+          "Lines",
+          "Checker"
+        ],
+        "type": "select",
+        "label": "Pattern",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 27,
+    "name": "MacPaint",
+    "category": "Retro",
+    "ref": "effect:macpaint",
+    "description": "Black and white patterned bitmap cells.",
+    "mode": "direct",
+    "controls": {
+      "Scale": {
+        "value": 2,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Scale"
+      },
+      "Contrast": {
+        "value": 1.25,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Contrast"
+      },
+      "Pattern": {
+        "value": "Weave",
+        "options": [
+          "Weave",
+          "Dots",
+          "Bars"
+        ],
+        "type": "select",
+        "label": "Pattern"
+      },
+      "Threshold": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Threshold",
+        "since": 2
+      },
+      "Grain": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Grain",
+        "since": 2
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 28,
+    "name": "VHS",
+    "category": "Retro",
+    "ref": "effect:vhs",
+    "description": "Warp tracking lines with chroma delay and tape dropouts.",
+    "mode": "seed",
+    "controls": {
+      "Wobble": {
+        "value": 7,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Wobble"
+      },
+      "Bleed": {
+        "value": 5,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Bleed"
+      },
+      "Dropout": {
+        "value": 0.07,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Dropout"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Tracking": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Tracking",
+        "since": 2
+      },
+      "Crease": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Crease",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 29,
+    "name": "ASCII",
+    "category": "Retro",
+    "ref": "effect:ascii",
+    "description": "Convert tiles to characters by local brightness.",
+    "mode": "direct",
+    "controls": {
+      "Size": {
+        "value": 11,
+        "min": 4,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Size"
+      },
+      "Glyphs": {
+        "value": " .:-=+*#%@",
+        "type": "text",
+        "label": "Glyphs"
+      },
+      "Original": {
+        "value": true,
+        "type": "boolean",
+        "label": "Original"
+      },
+      "Ink": {
+        "value": "#91ff81",
+        "type": "color",
+        "when": [
+          "Original",
+          false
+        ],
+        "label": "Ink"
+      },
+      "Paper": {
+        "value": "#131418",
+        "type": "color",
+        "label": "Paper"
+      },
+      "Contrast": {
+        "value": 1.2,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Contrast"
+      },
+      "Aspect": {
+        "value": 0.6,
+        "min": 0.2,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Aspect",
+        "since": 2
+      },
+      "Threshold": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Threshold",
+        "since": 2
+      },
+      "Invert": {
+        "value": false,
+        "type": "boolean",
+        "label": "Invert",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 30,
+    "name": "Dither",
+    "category": "Retro",
+    "ref": "effect:dither",
+    "description": "Ordered or seeded palette quantization.",
+    "mode": "seed",
+    "controls": {
+      "Colors": {
+        "value": 4,
+        "min": 2,
+        "max": 18,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Colors"
+      },
+      "Palette": {
+        "value": "Ocean",
+        "options": [
+          "Ocean",
+          "Mono",
+          "Forest",
+          "Sunset",
+          "Game",
+          "Custom",
+          "Adaptive"
+        ],
+        "type": "select",
+        "label": "Palette"
+      },
+      "Dark": {
+        "value": "#152348",
+        "type": "color",
+        "when": [
+          "Palette",
+          "Custom"
+        ],
+        "label": "Dark"
+      },
+      "Light": {
+        "value": "#faf6a2",
+        "type": "color",
+        "when": [
+          "Palette",
+          "Custom"
+        ],
+        "label": "Light"
+      },
+      "Strength": {
+        "value": 0.65,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Strength"
+      },
+      "Gamma": {
+        "value": 1,
+        "min": 0.1,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Gamma"
+      },
+      "Scale": {
+        "value": 2,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Scale"
+      },
+      "Pattern": {
+        "value": "Bayer",
+        "options": [
+          "Bayer",
+          "Random",
+          "Cross",
+          "Dots",
+          "Lines",
+          "Checker",
+          "Bayer 2",
+          "Bayer 8",
+          "Columns",
+          "Diagonal",
+          "Zigzag",
+          "Grid",
+          "Brick",
+          "Basket",
+          "Rings",
+          "Sine",
+          "Spiral",
+          "Diamond",
+          "Wave",
+          "Woven",
+          "Hatch",
+          "Steps",
+          "Cluster"
+        ],
+        "type": "select",
+        "label": "Pattern"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "Pattern",
+          "Random"
+        ],
+        "label": "Seed"
+      },
+      "Distance": {
+        "value": "Luma",
+        "options": [
+          "Luma",
+          "RGB",
+          "Perceptual"
+        ],
+        "type": "select",
+        "label": "Distance",
+        "since": 2
+      },
+      "Invert": {
+        "value": false,
+        "type": "boolean",
+        "label": "Invert",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 31,
+    "name": "CRT screen",
+    "category": "Retro",
+    "ref": "effect:crt screen",
+    "description": "Curve the raster and modulate RGB phosphor lines.",
+    "mode": "direct",
+    "controls": {
+      "Curvature": {
+        "value": 0.22,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Curvature"
+      },
+      "Scanlines": {
+        "value": 0.48,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Scanlines"
+      },
+      "Pitch": {
+        "value": 3,
+        "min": 1,
+        "max": 14,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Pitch"
+      },
+      "Phosphor": {
+        "value": 0.3,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Phosphor"
+      },
+      "ShadowMask": {
+        "value": "Stripe",
+        "options": [
+          "Stripe",
+          "Slot",
+          "Triad"
+        ],
+        "type": "select",
+        "label": "Shadow Mask",
+        "since": 2
+      },
+      "Brightness": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Brightness",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 32,
+    "name": "NTSC",
+    "category": "Retro",
+    "ref": "effect:ntsc",
+    "description": "Simulate analog color delay and luma ringing.",
+    "mode": "seed",
+    "controls": {
+      "Bleed": {
+        "value": 5,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Bleed"
+      },
+      "Ringing": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Ringing"
+      },
+      "Noise": {
+        "value": 0.2,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Noise"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Scanlines": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Scanlines",
+        "since": 2
+      },
+      "Warp": {
+        "value": 0,
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Warp",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 33,
+    "name": "LED screen",
+    "category": "Retro",
+    "ref": "effect:led screen",
+    "description": "Sample a matrix of luminous cells.",
+    "mode": "direct",
+    "controls": {
+      "Scale": {
+        "value": 9,
+        "min": 2,
+        "max": 60,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Scale"
+      },
+      "Gap": {
+        "value": 0.15,
+        "min": 0,
+        "max": 0.95,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Gap"
+      },
+      "Round": {
+        "value": true,
+        "type": "boolean",
+        "label": "Round"
+      },
+      "Brightness": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Brightness",
+        "since": 2
+      },
+      "GridColor": {
+        "value": "#0a0a0a",
+        "type": "color",
+        "label": "Grid Color",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 34,
+    "name": "Pixel sort",
+    "category": "Glitch",
+    "ref": "effect:pixel sort",
+    "description": "Sort only contiguous eligible pixels along the selected direction.",
+    "mode": "direct",
+    "controls": {
+      "Angle": {
+        "value": 180,
+        "min": 0,
+        "max": 360,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      },
+      "MaskBy": {
+        "value": "Brightness",
+        "options": [
+          "Brightness",
+          "Hue",
+          "Saturation",
+          "Key"
+        ],
+        "type": "select",
+        "label": "Mask By"
+      },
+      "Low": {
+        "value": 0.18,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Low"
+      },
+      "High": {
+        "value": 0.86,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "High"
+      },
+      "Invert": {
+        "value": false,
+        "type": "boolean",
+        "label": "Invert"
+      },
+      "SortBy": {
+        "value": "Brightness",
+        "options": [
+          "Brightness",
+          "Hue",
+          "Saturation",
+          "Key"
+        ],
+        "type": "select",
+        "label": "Sort By"
+      },
+      "Key": {
+        "value": "#ff0033",
+        "type": "color",
+        "label": "Key",
+        "any": [
+          [
+            "SortBy",
+            "Key"
+          ],
+          [
+            "MaskBy",
+            "Key"
+          ]
+        ]
+      },
+      "Reverse": {
+        "value": false,
+        "type": "boolean",
+        "label": "Reverse",
+        "since": 2
+      },
+      "Segment": {
+        "value": 0,
+        "min": 0,
+        "max": 1000,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Segment",
+        "since": 2
+      },
+      "Breaks": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Breaks",
+        "since": 2
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed",
+        "since": 2
+      },
+      "CellSize": {
+        "value": 1,
+        "min": 1,
+        "max": 32,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Cell Size",
+        "since": 3
+      },
+      "PatchAmount": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Patch Amount",
+        "since": 3
+      },
+      "Stage": {
+        "value": "Before sort",
+        "options": [
+          "Before sort",
+          "After sort",
+          "Both"
+        ],
+        "type": "select",
+        "label": "Stage",
+        "since": 3
+      },
+      "PatchMode": {
+        "value": "Mix",
+        "options": [
+          "Mix",
+          "Swap"
+        ],
+        "type": "select",
+        "label": "Patch Mode",
+        "since": 3
+      },
+      "PatchSize": {
+        "value": 48,
+        "min": 1,
+        "max": 512,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Patch Size",
+        "since": 3
+      }
+    }
+  },
+  {
+    "id": 35,
+    "name": "Grid split",
+    "category": "Glitch",
+    "ref": "effect:grid split",
+    "description": "Resample inside tiles. Guides stay fixed.",
+    "mode": "seed",
+    "controls": {
+      "Density": {
+        "value": 4,
+        "min": 1,
+        "max": 64,
+        "step": 1,
+        "unit": "cells",
+        "type": "number",
+        "label": "Density"
+      },
+      "Aspect": {
+        "value": 0,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Aspect"
+      },
+      "UVx": {
+        "value": 0.35,
+        "min": -3,
+        "max": 3,
+        "step": 0.01,
+        "unit": "tiles",
+        "type": "number",
+        "label": "UVx"
+      },
+      "UVy": {
+        "value": -0.4,
+        "min": -3,
+        "max": 3,
+        "step": 0.01,
+        "unit": "tiles",
+        "type": "number",
+        "label": "UVy"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Scale": {
+        "value": 1,
+        "min": 0.1,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Scale"
+      },
+      "Rotate": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Rotate"
+      },
+      "Wrap": {
+        "value": true,
+        "type": "boolean",
+        "label": "Wrap"
+      },
+      "Layout": {
+        "value": "Random",
+        "options": [
+          "Random",
+          "Mapped"
+        ],
+        "type": "select",
+        "label": "Layout"
+      },
+      "Offsets": {
+        "value": "0,0",
+        "type": "text",
+        "when": [
+          "Layout",
+          "Mapped"
+        ],
+        "label": "Offsets"
+      },
+      "Guide": {
+        "value": "Lattice",
+        "options": [
+          "Lattice",
+          "Frames",
+          "Off"
+        ],
+        "type": "select",
+        "label": "Guide"
+      },
+      "Stroke": {
+        "value": 2,
+        "min": 0,
+        "max": 30,
+        "step": 0.1,
+        "unit": "px",
+        "type": "number",
+        "label": "Stroke",
+        "any": [
+          [
+            "Guide",
+            "Lattice",
+            "Frames"
+          ]
+        ]
+      },
+      "Gap": {
+        "value": 4,
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "Guide",
+          "Frames"
+        ],
+        "label": "Gap"
+      },
+      "Color": {
+        "value": "#ffffff",
+        "type": "color",
+        "label": "Color",
+        "any": [
+          [
+            "Guide",
+            "Lattice",
+            "Frames"
+          ]
+        ]
+      },
+      "StretchX": {
+        "value": 1,
+        "min": 0.1,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Stretch X",
+        "since": 2
+      },
+      "StretchY": {
+        "value": 1,
+        "min": 0.1,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Stretch Y",
+        "since": 2
+      },
+      "Irregularity": {
+        "value": 0,
+        "min": 0,
+        "max": 0.85,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Irregularity",
+        "since": 2
+      },
+      "Variation": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Variation",
+        "since": 2
+      },
+      "Hidden": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Hidden",
+        "since": 2
+      },
+      "Background": {
+        "value": "#181818",
+        "type": "color",
+        "label": "Background",
+        "since": 2
+      },
+      "Reveal": {
+        "value": false,
+        "type": "boolean",
+        "label": "Reveal",
+        "since": 2
+      },
+      "Marker": {
+        "value": "Off",
+        "options": [
+          "Off",
+          "Circle",
+          "Square",
+          "Cross",
+          "Diamond",
+          "Triangle",
+          "Ring"
+        ],
+        "type": "select",
+        "label": "Marker",
+        "since": 2
+      },
+      "MarkerColor": {
+        "value": "#ff3654",
+        "type": "color",
+        "label": "Marker Color",
+        "since": 2
+      },
+      "MarkerSize": {
+        "value": 4,
+        "min": 1,
+        "max": 42,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Marker Size",
+        "since": 2
+      },
+      "MergeCutoff": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Merge Cutoff",
+        "since": 3
+      },
+      "MergeSource": {
+        "value": "Lightness",
+        "options": [
+          "Lightness",
+          "Saturation",
+          "Edges"
+        ],
+        "type": "select",
+        "label": "Merge Source",
+        "since": 3
+      },
+      "MergeInvert": {
+        "value": false,
+        "type": "boolean",
+        "label": "Merge Invert",
+        "since": 3
+      },
+      "MergeDepth": {
+        "value": 5,
+        "min": 0,
+        "max": 8,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Merge Depth",
+        "since": 3
+      }
+    }
+  },
+  {
+    "id": 36,
+    "name": "JPEG glitch",
+    "category": "Glitch",
+    "ref": "effect:jpeg glitch",
+    "description": "Simulate damaged compression blocks and quantized channel levels.",
+    "mode": "seed",
+    "controls": {
+      "Compression": {
+        "value": 0.6,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Compression"
+      },
+      "Corruption": {
+        "value": 0.2,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Corruption"
+      },
+      "Mismatch": {
+        "value": 12,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Mismatch"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "QuantDamage": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Quant Damage",
+        "since": 2
+      },
+      "Block": {
+        "value": 8,
+        "min": 2,
+        "max": 64,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Block",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 37,
+    "name": "Frame drop",
+    "category": "Glitch",
+    "ref": "effect:frame drop",
+    "description": "Holding one frame leaves it unchanged. No still equivalent.",
+    "mode": "motion",
+    "controls": {}
+  },
+  {
+    "id": 38,
+    "name": "Modulation",
+    "category": "Glitch",
+    "ref": "effect:modulation",
+    "description": "Modulate a carrier wave with local signal levels.",
+    "mode": "seed",
+    "controls": {
+      "Frequency": {
+        "value": 45,
+        "min": 1,
+        "max": 300,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Frequency"
+      },
+      "Amplitude": {
+        "value": 0.7,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Amplitude"
+      },
+      "Phase": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Phase"
+      },
+      "Angle": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      },
+      "Sensitivity": {
+        "value": 2,
+        "min": 0,
+        "max": 10,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Sensitivity"
+      },
+      "Wave": {
+        "value": "Sine",
+        "options": [
+          "Sine",
+          "Square",
+          "Triangle",
+          "Saw"
+        ],
+        "type": "select",
+        "label": "Wave",
+        "since": 2
+      },
+      "Red": {
+        "value": true,
+        "type": "boolean",
+        "label": "Red",
+        "since": 2
+      },
+      "Green": {
+        "value": true,
+        "type": "boolean",
+        "label": "Green",
+        "since": 2
+      },
+      "Blue": {
+        "value": true,
+        "type": "boolean",
+        "label": "Blue",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 39,
+    "name": "Glitch",
+    "category": "Glitch",
+    "ref": "effect:glitch",
+    "description": "Displace random strips with a channel offset.",
+    "mode": "seed",
+    "controls": {
+      "Angle": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      },
+      "Strength": {
+        "value": 45,
+        "min": 0,
+        "max": 200,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Strength"
+      },
+      "Threshold": {
+        "value": 0.62,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Threshold"
+      },
+      "Height": {
+        "value": 9,
+        "min": 1,
+        "max": 90,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Height"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      }
+    }
+  },
+  {
+    "id": 40,
+    "name": "RGB Shift",
+    "category": "Glitch",
+    "ref": "effect:rgb shift",
+    "description": "Separate red and blue along an angle.",
+    "mode": "direct",
+    "controls": {
+      "Distance": {
+        "value": 6,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Distance"
+      },
+      "Angle": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      }
+    }
+  },
+  {
+    "id": 41,
+    "name": "Stripe",
+    "category": "Glitch",
+    "ref": "effect:stripe",
+    "description": "Draw straight bands or concentric rings.",
+    "mode": "direct",
+    "controls": {
+      "Mode": {
+        "value": "Straight",
+        "options": [
+          "Straight",
+          "Circle"
+        ],
+        "type": "select",
+        "label": "Mode"
+      },
+      "Pitch": {
+        "value": 10,
+        "min": 2,
+        "max": 120,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Pitch"
+      },
+      "Width": {
+        "value": 0.4,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Width"
+      },
+      "Angle": {
+        "value": 45,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "when": [
+          "Mode",
+          "Straight"
+        ],
+        "label": "Angle"
+      },
+      "Color": {
+        "value": "#181521",
+        "type": "color",
+        "label": "Color"
+      },
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X",
+        "since": 2,
+        "when": [
+          "Mode",
+          "Circle"
+        ]
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y",
+        "since": 2,
+        "when": [
+          "Mode",
+          "Circle"
+        ]
+      },
+      "Offset": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Offset",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 42,
+    "name": "Crystal prism",
+    "category": "Distort",
+    "ref": "effect:crystal prism",
+    "description": "Mirror sectors and offset the refracted channels.",
+    "mode": "direct",
+    "controls": {
+      "Facets": {
+        "value": 7,
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Facets"
+      },
+      "Spin": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Spin"
+      },
+      "Scale": {
+        "value": 1,
+        "min": 0.2,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Scale"
+      },
+      "Chroma": {
+        "value": 4,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Chroma"
+      },
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Irregularity": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Irregularity",
+        "since": 2
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed",
+        "since": 2
+      },
+      "TiltX": {
+        "value": 0,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Tilt X",
+        "since": 2
+      },
+      "TiltY": {
+        "value": 0,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Tilt Y",
+        "since": 2
+      },
+      "Roundness": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Roundness",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 43,
+    "name": "Scatter",
+    "category": "Distort",
+    "ref": "effect:scatter",
+    "description": "Scatter shapes whose size follows image brightness.",
+    "mode": "seed",
+    "controls": {
+      "Pitch": {
+        "value": 12,
+        "min": 3,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Pitch"
+      },
+      "Spread": {
+        "value": 0.45,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Spread"
+      },
+      "Size": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Size"
+      },
+      "Shape": {
+        "value": "Circle",
+        "options": [
+          "Circle",
+          "Square",
+          "Star",
+          "Brush"
+        ],
+        "type": "select",
+        "label": "Shape"
+      },
+      "Original": {
+        "value": false,
+        "type": "boolean",
+        "label": "Original"
+      },
+      "Ink": {
+        "value": "#12131c",
+        "type": "color",
+        "when": [
+          "Original",
+          false
+        ],
+        "label": "Ink"
+      },
+      "Paper": {
+        "value": "#fff9ec",
+        "type": "color",
+        "label": "Paper"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Threshold": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Threshold",
+        "since": 2
+      },
+      "Rotation": {
+        "value": -34,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Rotation",
+        "since": 2
+      },
+      "Variation": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Variation",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 44,
+    "name": "Displacement",
+    "category": "Distort",
+    "ref": "effect:displacement",
+    "description": "Offset texture coordinates with a procedural map.",
+    "mode": "seed",
+    "controls": {
+      "Map": {
+        "value": "Fold",
+        "options": [
+          "Fold",
+          "Grain",
+          "Glass",
+          "Wave",
+          "Luma",
+          "Lines",
+          "Scan"
+        ],
+        "type": "select",
+        "label": "Map"
+      },
+      "Scale": {
+        "value": 48,
+        "min": 1,
+        "max": 240,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Scale",
+        "any": [
+          [
+            "Map",
+            "Glass",
+            "Grain",
+            "Fold",
+            "Wave",
+            "Lines"
+          ]
+        ]
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed",
+        "any": [
+          [
+            "Map",
+            "Glass",
+            "Grain"
+          ]
+        ]
+      },
+      "Amount": {
+        "value": 11,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Amount"
+      },
+      "Angle": {
+        "value": 28,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      },
+      "Scan": {
+        "type": "scan",
+        "value": "",
+        "when": [
+          "Map",
+          "Scan"
+        ],
+        "label": "Scan",
+        "since": 2
+      },
+      "Fit": {
+        "value": "Fill",
+        "options": [
+          "Fill",
+          "Stretch",
+          "Tile"
+        ],
+        "type": "select",
+        "when": [
+          "Map",
+          "Scan"
+        ],
+        "label": "Fit",
+        "since": 2
+      },
+      "Zoom": {
+        "value": 1,
+        "min": 0.05,
+        "max": 5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "Map",
+          "Scan"
+        ],
+        "label": "Zoom",
+        "since": 2
+      },
+      "MapCurve": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "label": "Map Curve",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 45,
+    "name": "Reeded glass",
+    "category": "Distort",
+    "ref": "effect:reeded glass",
+    "description": "Refract through parallel ridges.",
+    "mode": "direct",
+    "controls": {
+      "Pitch": {
+        "value": 19,
+        "min": 2,
+        "max": 160,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Pitch"
+      },
+      "Refraction": {
+        "value": 10,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Refraction"
+      },
+      "Angle": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      },
+      "Chroma": {
+        "value": 2,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Chroma"
+      },
+      "Pattern": {
+        "value": "Sine",
+        "options": [
+          "Sine",
+          "Triangle",
+          "Saw"
+        ],
+        "type": "select",
+        "label": "Pattern",
+        "since": 2
+      },
+      "Reflection": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Reflection",
+        "since": 2
+      },
+      "Phase": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Phase",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 46,
+    "name": "Elastic grid",
+    "category": "Distort",
+    "ref": "effect:elastic grid",
+    "description": "Bend a grid within a soft radius.",
+    "mode": "direct",
+    "controls": {
+      "GridX": {
+        "value": 4,
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Grid X"
+      },
+      "GridY": {
+        "value": 3,
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Grid Y"
+      },
+      "Strength": {
+        "value": 24,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Strength"
+      },
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Radius": {
+        "value": 0.6,
+        "min": 0.01,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Radius"
+      }
+    }
+  },
+  {
+    "id": 47,
+    "name": "Cubify",
+    "category": "Distort",
+    "ref": "effect:cubify",
+    "description": "Shift square blocks by seeded offsets.",
+    "mode": "seed",
+    "controls": {
+      "Scale": {
+        "value": 18,
+        "min": 2,
+        "max": 150,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Scale"
+      },
+      "Strength": {
+        "value": 21,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Strength"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      }
+    }
+  },
+  {
+    "id": 48,
+    "name": "Ripple",
+    "category": "Distort",
+    "ref": "effect:ripple",
+    "description": "Distort with radial waves at a fixed phase.",
+    "mode": "seed",
+    "controls": {
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Frequency": {
+        "value": 8,
+        "min": 1,
+        "max": 80,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Frequency"
+      },
+      "Phase": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Phase"
+      },
+      "Intensity": {
+        "value": 9,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Intensity"
+      }
+    }
+  },
+  {
+    "id": 49,
+    "name": "Transform",
+    "category": "Distort",
+    "ref": "effect:transform",
+    "description": "Place, rotate and mirror the source.",
+    "mode": "direct",
+    "controls": {
+      "Scale": {
+        "value": 0.87,
+        "min": 0.05,
+        "max": 6,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Scale"
+      },
+      "Rotation": {
+        "value": -8,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Rotation"
+      },
+      "Mirror": {
+        "value": false,
+        "type": "boolean",
+        "label": "Mirror"
+      },
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "InputX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Input X"
+      },
+      "InputY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Input Y"
+      },
+      "Transparent": {
+        "value": true,
+        "type": "boolean",
+        "label": "Transparent"
+      }
+    }
+  },
+  {
+    "id": 50,
+    "name": "Polar to rectangular",
+    "category": "Distort",
+    "ref": "effect:polar to rectangular",
+    "description": "Unwrap a circular image.",
+    "mode": "direct",
+    "controls": {
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Radius": {
+        "value": 0.58,
+        "min": 0.05,
+        "max": 1.5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Angle": {
+        "value": 10,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      }
+    }
+  },
+  {
+    "id": 51,
+    "name": "Pinch",
+    "category": "Distort",
+    "ref": "effect:pinch",
+    "description": "Compress the image near a point.",
+    "mode": "direct",
+    "controls": {
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Radius": {
+        "value": 0.58,
+        "min": 0.05,
+        "max": 1.5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Pinch": {
+        "value": 0.65,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Pinch"
+      }
+    }
+  },
+  {
+    "id": 52,
+    "name": "Perspective",
+    "category": "Distort",
+    "ref": "effect:perspective",
+    "description": "Adjust vanishing perspective and shear.",
+    "mode": "direct",
+    "controls": {
+      "TiltX": {
+        "value": 0.35,
+        "min": -0.8,
+        "max": 0.8,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Tilt X"
+      },
+      "TiltY": {
+        "value": 0.15,
+        "min": -0.8,
+        "max": 0.8,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Tilt Y"
+      },
+      "Shear": {
+        "value": 0.12,
+        "min": -0.75,
+        "max": 0.75,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Shear"
+      },
+      "TLX": {
+        "value": 0,
+        "min": -0.5,
+        "max": 1.5,
+        "step": 0.001,
+        "unit": "",
+        "type": "number",
+        "label": "TLX",
+        "since": 2
+      },
+      "TLY": {
+        "value": 0,
+        "min": -0.5,
+        "max": 1.5,
+        "step": 0.001,
+        "unit": "",
+        "type": "number",
+        "label": "TLY",
+        "since": 2
+      },
+      "TRX": {
+        "value": 1,
+        "min": -0.5,
+        "max": 1.5,
+        "step": 0.001,
+        "unit": "",
+        "type": "number",
+        "label": "TRX",
+        "since": 2
+      },
+      "TRY": {
+        "value": 0,
+        "min": -0.5,
+        "max": 1.5,
+        "step": 0.001,
+        "unit": "",
+        "type": "number",
+        "label": "TRY",
+        "since": 2
+      },
+      "BRX": {
+        "value": 1,
+        "min": -0.5,
+        "max": 1.5,
+        "step": 0.001,
+        "unit": "",
+        "type": "number",
+        "label": "BRX",
+        "since": 2
+      },
+      "BRY": {
+        "value": 1,
+        "min": -0.5,
+        "max": 1.5,
+        "step": 0.001,
+        "unit": "",
+        "type": "number",
+        "label": "BRY",
+        "since": 2
+      },
+      "BLX": {
+        "value": 0,
+        "min": -0.5,
+        "max": 1.5,
+        "step": 0.001,
+        "unit": "",
+        "type": "number",
+        "label": "BLX",
+        "since": 2
+      },
+      "BLY": {
+        "value": 1,
+        "min": -0.5,
+        "max": 1.5,
+        "step": 0.001,
+        "unit": "",
+        "type": "number",
+        "label": "BLY",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 53,
+    "name": "Swirl",
+    "category": "Distort",
+    "ref": "effect:swirl",
+    "description": "Twist near a point.",
+    "mode": "direct",
+    "controls": {
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Radius": {
+        "value": 0.58,
+        "min": 0.05,
+        "max": 1.5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Angle": {
+        "value": 130,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      }
+    }
+  },
+  {
+    "id": 54,
+    "name": "Rectangular to polar",
+    "category": "Distort",
+    "ref": "effect:rectangular to polar",
+    "description": "Wrap the image into a disk.",
+    "mode": "direct",
+    "controls": {
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Radius": {
+        "value": 0.58,
+        "min": 0.05,
+        "max": 1.5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Angle": {
+        "value": 10,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      }
+    }
+  },
+  {
+    "id": 55,
+    "name": "Paper texture",
+    "category": "Print",
+    "ref": "effect:paper texture",
+    "description": "Tint the sheet with fibrous texture. Solid paper fills alpha.",
+    "mode": "seed",
+    "controls": {
+      "Paper": {
+        "value": "#f2eded",
+        "type": "color",
+        "label": "Paper"
+      },
+      "Sheet": {
+        "value": 209,
+        "min": 32,
+        "max": 900,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Sheet"
+      },
+      "Grain": {
+        "value": 0.34,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Grain"
+      },
+      "Fiber": {
+        "value": 0.4,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Fiber"
+      },
+      "Opaque": {
+        "value": true,
+        "type": "boolean",
+        "label": "Opaque"
+      },
+      "Backing": {
+        "value": "#ffffff",
+        "type": "color",
+        "label": "Backing",
+        "any": [
+          [
+            "Opaque",
+            true
+          ]
+        ]
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Direction": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Direction",
+        "since": 2
+      },
+      "FiberLength": {
+        "value": 4,
+        "min": 1,
+        "max": 64,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Fiber Length",
+        "since": 2
+      },
+      "Curl": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Curl",
+        "since": 2
+      },
+      "Density": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Density",
+        "since": 2
+      },
+      "Mottling": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Mottling",
+        "since": 2
+      },
+      "CloudSize": {
+        "value": 24,
+        "min": 2,
+        "max": 160,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Cloud Size",
+        "since": 2
+      },
+      "Pattern": {
+        "value": "Off",
+        "options": [
+          "Off",
+          "Wire",
+          "Laid",
+          "Linen",
+          "Canvas",
+          "Hammered"
+        ],
+        "type": "select",
+        "label": "Pattern",
+        "since": 2
+      },
+      "PatternSize": {
+        "value": 8,
+        "min": 2,
+        "max": 64,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Pattern Size",
+        "since": 2,
+        "any": [
+          [
+            "Pattern",
+            "Wire",
+            "Laid",
+            "Linen",
+            "Canvas",
+            "Hammered"
+          ]
+        ]
+      },
+      "Relief": {
+        "value": 0.4,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Relief",
+        "since": 2,
+        "any": [
+          [
+            "Pattern",
+            "Wire",
+            "Laid",
+            "Linen",
+            "Canvas",
+            "Hammered"
+          ]
+        ]
+      },
+      "LightAngle": {
+        "value": 45,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Light Angle",
+        "since": 2,
+        "any": [
+          [
+            "Pattern",
+            "Wire",
+            "Laid",
+            "Linen",
+            "Canvas",
+            "Hammered"
+          ]
+        ]
+      },
+      "Sheen": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Sheen",
+        "since": 2
+      },
+      "InkTexture": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Ink Texture",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 56,
+    "name": "Bevel",
+    "category": "Print",
+    "ref": "effect:bevel",
+    "description": "Light a raised ridge from a luma or alpha contour.",
+    "mode": "direct",
+    "controls": {
+      "From": {
+        "value": "Luma",
+        "options": [
+          "Luma",
+          "Alpha"
+        ],
+        "type": "select",
+        "label": "From"
+      },
+      "Size": {
+        "value": 3,
+        "min": 1,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Size"
+      },
+      "Depth": {
+        "value": 2,
+        "min": 0,
+        "max": 8,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Depth"
+      },
+      "Angle": {
+        "value": 40,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      },
+      "Invert": {
+        "value": false,
+        "type": "boolean",
+        "label": "Invert",
+        "since": 2
+      },
+      "Direction": {
+        "value": "Both",
+        "options": [
+          "Both",
+          "Inner",
+          "Outer"
+        ],
+        "type": "select",
+        "label": "Direction",
+        "since": 2
+      },
+      "Profile": {
+        "value": "Linear",
+        "options": [
+          "Linear",
+          "Round",
+          "Cove",
+          "Ridge",
+          "Cone"
+        ],
+        "type": "select",
+        "label": "Profile",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 57,
+    "name": "Paper cutout",
+    "category": "Print",
+    "ref": "effect:paper cutout",
+    "description": "Cut shifted fragments with ragged edges.",
+    "mode": "seed",
+    "controls": {
+      "Columns": {
+        "value": 3,
+        "min": 1,
+        "max": 32,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Columns"
+      },
+      "Rows": {
+        "value": 4,
+        "min": 1,
+        "max": 32,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Rows"
+      },
+      "Missing": {
+        "value": 0.13,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Missing"
+      },
+      "Tear": {
+        "value": 5,
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Tear"
+      },
+      "Shift": {
+        "value": 8,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Shift"
+      },
+      "Paper": {
+        "value": "#fff7ed",
+        "type": "color",
+        "label": "Paper"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Chunk": {
+        "value": 2,
+        "min": 1,
+        "max": 48,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Chunk",
+        "since": 2
+      },
+      "ColorVariation": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Color Variation",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 58,
+    "name": "Risograph",
+    "category": "Print",
+    "ref": "effect:risograph",
+    "description": "Print two noisy plates with independent registration.",
+    "mode": "seed",
+    "controls": {
+      "InkA": {
+        "value": "#ff305c",
+        "type": "color",
+        "label": "Ink A"
+      },
+      "InkB": {
+        "value": "#1441c9",
+        "type": "color",
+        "label": "Ink B"
+      },
+      "Paper": {
+        "value": "#fff7df",
+        "type": "color",
+        "label": "Paper"
+      },
+      "ShiftX": {
+        "value": 3,
+        "min": -30,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Shift X"
+      },
+      "ShiftY": {
+        "value": 1,
+        "min": -30,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Shift Y"
+      },
+      "Grain": {
+        "value": 0.17,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Grain"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "GrainSize": {
+        "value": 1,
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Grain Size",
+        "since": 2
+      },
+      "Contrast": {
+        "value": 1,
+        "min": 0.1,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Contrast",
+        "since": 2
+      },
+      "EnableA": {
+        "value": true,
+        "type": "boolean",
+        "label": "Enable A",
+        "since": 2
+      },
+      "EnableB": {
+        "value": true,
+        "type": "boolean",
+        "label": "Enable B",
+        "since": 2
+      },
+      "EnableC": {
+        "value": false,
+        "type": "boolean",
+        "label": "Enable C",
+        "since": 2
+      },
+      "InkC": {
+        "value": "#f7c739",
+        "type": "color",
+        "when": [
+          "EnableC",
+          true
+        ],
+        "label": "Ink C",
+        "since": 2
+      },
+      "ShiftCX": {
+        "value": 0,
+        "min": -32,
+        "max": 32,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "EnableC",
+          true
+        ],
+        "label": "Shift CX",
+        "since": 2
+      },
+      "ShiftCY": {
+        "value": 0,
+        "min": -32,
+        "max": 32,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "EnableC",
+          true
+        ],
+        "label": "Shift CY",
+        "since": 2
+      },
+      "ShiftAX": {
+        "value": 0,
+        "min": -32,
+        "max": 32,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Shift AX",
+        "since": 2
+      },
+      "ShiftAY": {
+        "value": 0,
+        "min": -32,
+        "max": 32,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Shift AY",
+        "since": 2
+      },
+      "ARed": {
+        "value": 0,
+        "min": -1,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "EnableA",
+          true
+        ],
+        "label": "ARed",
+        "since": 2
+      },
+      "AGreen": {
+        "value": 1,
+        "min": -1,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "EnableA",
+          true
+        ],
+        "label": "AGreen",
+        "since": 2
+      },
+      "ABlue": {
+        "value": 0,
+        "min": -1,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "EnableA",
+          true
+        ],
+        "label": "ABlue",
+        "since": 2
+      },
+      "BRed": {
+        "value": 1,
+        "min": -1,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "EnableB",
+          true
+        ],
+        "label": "BRed",
+        "since": 2
+      },
+      "BGreen": {
+        "value": 0,
+        "min": -1,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "EnableB",
+          true
+        ],
+        "label": "BGreen",
+        "since": 2
+      },
+      "BBlue": {
+        "value": 0,
+        "min": -1,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "EnableB",
+          true
+        ],
+        "label": "BBlue",
+        "since": 2
+      },
+      "CRed": {
+        "value": 0,
+        "min": -1,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "EnableC",
+          true
+        ],
+        "label": "CRed",
+        "since": 2
+      },
+      "CGreen": {
+        "value": 0,
+        "min": -1,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "EnableC",
+          true
+        ],
+        "label": "CGreen",
+        "since": 2
+      },
+      "CBlue": {
+        "value": 1,
+        "min": -1,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "EnableC",
+          true
+        ],
+        "label": "CBlue",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 59,
+    "name": "Ink bleed",
+    "category": "Print",
+    "ref": "effect:ink bleed",
+    "description": "Spread darker ink through a seeded absorption field.",
+    "mode": "seed",
+    "controls": {
+      "Spread": {
+        "value": 4,
+        "min": 1,
+        "max": 36,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Spread"
+      },
+      "Intensity": {
+        "value": 0.8,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Intensity"
+      },
+      "Roughness": {
+        "value": 0.6,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Roughness"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Decay": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Decay",
+        "since": 2
+      },
+      "Direction": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Direction",
+        "since": 2
+      },
+      "NoiseSize": {
+        "value": 1,
+        "min": 1,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Noise Size",
+        "since": 2
+      },
+      "Grain": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Grain",
+        "since": 2
+      },
+      "GrainSize": {
+        "value": 1,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Grain Size",
+        "since": 2
+      },
+      "Map": {
+        "value": "None",
+        "options": [
+          "None",
+          "Scan"
+        ],
+        "type": "select",
+        "label": "Map",
+        "since": 2
+      },
+      "Scan": {
+        "type": "scan",
+        "value": "",
+        "when": [
+          "Map",
+          "Scan"
+        ],
+        "label": "Scan",
+        "since": 2
+      },
+      "Fit": {
+        "value": "Fill",
+        "options": [
+          "Fill",
+          "Stretch",
+          "Tile"
+        ],
+        "type": "select",
+        "when": [
+          "Map",
+          "Scan"
+        ],
+        "label": "Fit",
+        "since": 2
+      },
+      "Zoom": {
+        "value": 1,
+        "min": 0.05,
+        "max": 5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "Map",
+          "Scan"
+        ],
+        "label": "Zoom",
+        "since": 2
+      },
+      "MapCurve": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "when": [
+          "Map",
+          "Scan"
+        ],
+        "label": "Map Curve",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 60,
+    "name": "Halftone screen",
+    "category": "Print",
+    "ref": "effect:halftone screen",
+    "description": "Screen process inks at independent angles. Frequency counts cells along the short side.",
+    "mode": "direct",
+    "controls": {
+      "Frequency": {
+        "value": 55,
+        "min": 2,
+        "max": 600,
+        "step": 1,
+        "unit": "cells",
+        "type": "number",
+        "label": "Frequency"
+      },
+      "InkMix": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Ink Mix"
+      },
+      "Gain": {
+        "value": 0.05,
+        "min": -0.25,
+        "max": 0.25,
+        "step": 0.005,
+        "unit": "",
+        "type": "number",
+        "label": "Gain"
+      },
+      "Shape": {
+        "value": "Round",
+        "options": [
+          "Round",
+          "Square",
+          "Line",
+          "Hatch",
+          "Diamond",
+          "Elliptical",
+          "Euclidean"
+        ],
+        "type": "select",
+        "label": "Shape"
+      },
+      "Paper": {
+        "value": "#f0f2f5",
+        "type": "color",
+        "label": "Paper"
+      },
+      "Opaque": {
+        "value": true,
+        "type": "boolean",
+        "label": "Opaque"
+      },
+      "Black": {
+        "value": 0.84,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Black"
+      },
+      "C": {
+        "value": true,
+        "type": "boolean",
+        "label": "C"
+      },
+      "CAngle": {
+        "value": 15,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "when": [
+          "C",
+          true
+        ],
+        "label": "CAngle"
+      },
+      "CInk": {
+        "value": "#1174bc",
+        "type": "color",
+        "when": [
+          "C",
+          true
+        ],
+        "label": "CInk"
+      },
+      "M": {
+        "value": true,
+        "type": "boolean",
+        "label": "M"
+      },
+      "MAngle": {
+        "value": 75,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "when": [
+          "M",
+          true
+        ],
+        "label": "MAngle"
+      },
+      "MInk": {
+        "value": "#fa2784",
+        "type": "color",
+        "when": [
+          "M",
+          true
+        ],
+        "label": "MInk"
+      },
+      "Y": {
+        "value": true,
+        "type": "boolean",
+        "label": "Y"
+      },
+      "YAngle": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "when": [
+          "Y",
+          true
+        ],
+        "label": "YAngle"
+      },
+      "YInk": {
+        "value": "#ffdb18",
+        "type": "color",
+        "when": [
+          "Y",
+          true
+        ],
+        "label": "YInk"
+      },
+      "K": {
+        "value": true,
+        "type": "boolean",
+        "label": "K"
+      },
+      "KAngle": {
+        "value": 45,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "when": [
+          "K",
+          true
+        ],
+        "label": "KAngle"
+      },
+      "KInk": {
+        "value": "#171619",
+        "type": "color",
+        "when": [
+          "K",
+          true
+        ],
+        "label": "KInk"
+      },
+      "InkLimit": {
+        "value": 4,
+        "min": 0.1,
+        "max": 4,
+        "step": 0.01,
+        "unit": "plates",
+        "type": "number",
+        "label": "Ink Limit",
+        "since": 2
+      },
+      "Ragged": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Ragged",
+        "since": 2
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed",
+        "since": 2
+      },
+      "COffsetX": {
+        "value": 0,
+        "min": -40,
+        "max": 40,
+        "step": 0.1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "C",
+          true
+        ],
+        "label": "COffset X",
+        "since": 2
+      },
+      "COffsetY": {
+        "value": 0,
+        "min": -40,
+        "max": 40,
+        "step": 0.1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "C",
+          true
+        ],
+        "label": "COffset Y",
+        "since": 2
+      },
+      "CCoverage": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "C",
+          true
+        ],
+        "label": "CCoverage",
+        "since": 2
+      },
+      "MOffsetX": {
+        "value": 0,
+        "min": -40,
+        "max": 40,
+        "step": 0.1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "M",
+          true
+        ],
+        "label": "MOffset X",
+        "since": 2
+      },
+      "MOffsetY": {
+        "value": 0,
+        "min": -40,
+        "max": 40,
+        "step": 0.1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "M",
+          true
+        ],
+        "label": "MOffset Y",
+        "since": 2
+      },
+      "MCoverage": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "M",
+          true
+        ],
+        "label": "MCoverage",
+        "since": 2
+      },
+      "YOffsetX": {
+        "value": 0,
+        "min": -40,
+        "max": 40,
+        "step": 0.1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "Y",
+          true
+        ],
+        "label": "YOffset X",
+        "since": 2
+      },
+      "YOffsetY": {
+        "value": 0,
+        "min": -40,
+        "max": 40,
+        "step": 0.1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "Y",
+          true
+        ],
+        "label": "YOffset Y",
+        "since": 2
+      },
+      "YCoverage": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "Y",
+          true
+        ],
+        "label": "YCoverage",
+        "since": 2
+      },
+      "KOffsetX": {
+        "value": 0,
+        "min": -40,
+        "max": 40,
+        "step": 0.1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "K",
+          true
+        ],
+        "label": "KOffset X",
+        "since": 2
+      },
+      "KOffsetY": {
+        "value": 0,
+        "min": -40,
+        "max": 40,
+        "step": 0.1,
+        "unit": "px",
+        "type": "number",
+        "when": [
+          "K",
+          true
+        ],
+        "label": "KOffset Y",
+        "since": 2
+      },
+      "KCoverage": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "K",
+          true
+        ],
+        "label": "KCoverage",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 61,
+    "name": "Paper scan",
+    "category": "Print",
+    "ref": "effect:paper scan",
+    "description": "Blend scanned paper grain and low frequency shading.",
+    "mode": "seed",
+    "controls": {
+      "Mode": {
+        "value": "White",
+        "options": [
+          "White",
+          "Black"
+        ],
+        "type": "select",
+        "label": "Mode"
+      },
+      "Amount": {
+        "value": 0.4,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Amount"
+      },
+      "Scale": {
+        "value": 35,
+        "min": 1,
+        "max": 180,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Scale"
+      },
+      "Contrast": {
+        "value": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Contrast"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Brightness": {
+        "value": 0,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Brightness",
+        "since": 2
+      },
+      "Distortion": {
+        "value": 0,
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Distortion",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 62,
+    "name": "Emboss",
+    "category": "Print",
+    "ref": "effect:emboss",
+    "description": "Shade relief with a directional derivative.",
+    "mode": "direct",
+    "controls": {
+      "Angle": {
+        "value": 45,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      },
+      "Depth": {
+        "value": 1.7,
+        "min": 0,
+        "max": 8,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Depth"
+      },
+      "Size": {
+        "value": 2,
+        "min": 1,
+        "max": 32,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Size"
+      },
+      "Color": {
+        "value": 0.16,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Color"
+      },
+      "Highlight": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Highlight",
+        "since": 2
+      },
+      "Shadow": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Shadow",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 63,
+    "name": "Camera shake",
+    "category": "Blur",
+    "ref": "effect:camera shake",
+    "description": "Freeze a random pan and rotation.",
+    "mode": "seed",
+    "controls": {
+      "Pan": {
+        "value": 14,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Pan"
+      },
+      "Rotation": {
+        "value": 4,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Rotation"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Scale": {
+        "value": 1,
+        "min": 0.25,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Scale",
+        "since": 2
+      },
+      "TiltX": {
+        "value": 0,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Tilt X",
+        "since": 2
+      },
+      "TiltY": {
+        "value": 0,
+        "min": -1,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Tilt Y",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 64,
+    "name": "Motion trails",
+    "category": "Blur",
+    "ref": "effect:motion trails",
+    "description": "Accumulate shifted copies of this frame. Actual history is unavailable.",
+    "mode": "history",
+    "controls": {
+      "Angle": {
+        "value": 15,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      },
+      "Length": {
+        "value": 20,
+        "min": 0,
+        "max": 120,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Length"
+      },
+      "Copies": {
+        "value": 6,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Copies"
+      },
+      "Decay": {
+        "value": 0.82,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Decay"
+      },
+      "Threshold": {
+        "value": 72,
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Threshold"
+      },
+      "Mode": {
+        "value": "Screen",
+        "options": [
+          "Screen",
+          "Lighten",
+          "Mix"
+        ],
+        "type": "select",
+        "label": "Mode"
+      },
+      "Knee": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Knee",
+        "since": 2
+      },
+      "Intensity": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Intensity",
+        "since": 2
+      },
+      "SourceDim": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Source Dim",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 65,
+    "name": "Texture Blur",
+    "category": "Blur",
+    "ref": "effect:texture blur",
+    "description": "Vary blur with a procedural depth field.",
+    "mode": "seed",
+    "controls": {
+      "Map": {
+        "value": "Fold",
+        "options": [
+          "Fold",
+          "Grain",
+          "Glass",
+          "Wave",
+          "Luma",
+          "Lines",
+          "Scan"
+        ],
+        "type": "select",
+        "label": "Map"
+      },
+      "Scale": {
+        "value": 48,
+        "min": 1,
+        "max": 240,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Scale",
+        "any": [
+          [
+            "Map",
+            "Glass",
+            "Grain",
+            "Fold",
+            "Wave",
+            "Lines"
+          ]
+        ]
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed",
+        "any": [
+          [
+            "Map",
+            "Glass",
+            "Grain"
+          ]
+        ]
+      },
+      "Radius": {
+        "value": 8,
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Strength": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Strength"
+      },
+      "HighlightBoost": {
+        "value": 0,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Highlight Boost",
+        "since": 2
+      },
+      "Scan": {
+        "type": "scan",
+        "value": "",
+        "when": [
+          "Map",
+          "Scan"
+        ],
+        "label": "Scan",
+        "since": 2
+      },
+      "Fit": {
+        "value": "Fill",
+        "options": [
+          "Fill",
+          "Stretch",
+          "Tile"
+        ],
+        "type": "select",
+        "when": [
+          "Map",
+          "Scan"
+        ],
+        "label": "Fit",
+        "since": 2
+      },
+      "Zoom": {
+        "value": 1,
+        "min": 0.05,
+        "max": 5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "Map",
+          "Scan"
+        ],
+        "label": "Zoom",
+        "since": 2
+      },
+      "MapCurve": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "label": "Map Curve",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 66,
+    "name": "Depth of field",
+    "category": "Blur",
+    "ref": "effect:depth of field",
+    "description": "Keep a focus ellipse sharp against a blurred field.",
+    "mode": "direct",
+    "controls": {
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Radius": {
+        "value": 0.22,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Feather": {
+        "value": 0.2,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Feather"
+      },
+      "Aspect": {
+        "value": 1,
+        "min": 0.1,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Aspect"
+      },
+      "Strength": {
+        "value": 8,
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Strength"
+      },
+      "Rotation": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Rotation",
+        "since": 2
+      },
+      "Focus": {
+        "value": "Ellipse",
+        "options": [
+          "Ellipse",
+          "Band",
+          "Rectangle"
+        ],
+        "type": "select",
+        "label": "Focus",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 67,
+    "name": "Circular blur",
+    "category": "Blur",
+    "ref": "effect:circular blur",
+    "description": "Blend towards a circularly sampled soft edge.",
+    "mode": "direct",
+    "controls": {
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Radius": {
+        "value": 0.24,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Strength": {
+        "value": 14,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Strength"
+      },
+      "Falloff": {
+        "value": 3,
+        "min": 0.1,
+        "max": 10,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Falloff",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 68,
+    "name": "Motion blur",
+    "category": "Blur",
+    "ref": "effect:motion blur",
+    "description": "Average samples along a line.",
+    "mode": "direct",
+    "controls": {
+      "Angle": {
+        "value": 15,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      },
+      "Length": {
+        "value": 20,
+        "min": 0,
+        "max": 120,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Length"
+      },
+      "BlurOpacity": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Blur Opacity",
+        "since": 3
+      },
+      "BothDirections": {
+        "value": true,
+        "type": "boolean",
+        "label": "Both Directions",
+        "since": 3
+      },
+      "InternalBlend": {
+        "value": "Normal",
+        "options": [
+          "Normal",
+          "Lighten",
+          "Darken",
+          "Screen",
+          "Multiply"
+        ],
+        "type": "select",
+        "label": "Internal Blend",
+        "since": 3
+      }
+    }
+  },
+  {
+    "id": 69,
+    "name": "Radial blur",
+    "category": "Blur",
+    "ref": "effect:radial blur",
+    "description": "Average rotated samples around a point.",
+    "mode": "direct",
+    "controls": {
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Angle": {
+        "value": 16,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Angle"
+      }
+    }
+  },
+  {
+    "id": 70,
+    "name": "Zoom blur",
+    "category": "Blur",
+    "ref": "effect:zoom blur",
+    "description": "Average samples towards a vanishing point.",
+    "mode": "direct",
+    "controls": {
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Strength": {
+        "value": 0.21,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Strength"
+      },
+      "Samples": {
+        "value": 45,
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Samples",
+        "since": 3
+      },
+      "Box": {
+        "value": false,
+        "type": "boolean",
+        "label": "Box",
+        "since": 3
+      }
+    }
+  },
+  {
+    "id": 71,
+    "name": "Blur/sharp",
+    "category": "Blur",
+    "ref": "effect:blur/sharp",
+    "description": "Soften or accentuate local contrast.",
+    "mode": "direct",
+    "controls": {
+      "Radius": {
+        "value": 2,
+        "min": 0,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Radius"
+      },
+      "Strength": {
+        "value": 1,
+        "min": -1,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Strength"
+      }
+    }
+  },
+  {
+    "id": 72,
+    "name": "Gaussian blur",
+    "category": "Blur",
+    "ref": "effect:gaussian blur",
+    "description": "Blur premultiplied RGBA with a separable Gaussian approximation.",
+    "mode": "direct",
+    "controls": {
+      "Radius": {
+        "value": 2,
+        "min": 0,
+        "max": 60,
+        "step": 0.01,
+        "unit": "px",
+        "type": "number",
+        "label": "Radius"
+      },
+      "BlurOpacity": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Blur Opacity",
+        "since": 3
+      }
+    }
+  },
+  {
+    "id": 73,
+    "name": "Text",
+    "category": "Overlay",
+    "ref": "effect:text",
+    "description": "Typeset a caption with system fonts.",
+    "mode": "direct",
+    "controls": {
+      "Text": {
+        "value": "STILL",
+        "type": "text",
+        "label": "Text"
+      },
+      "Size": {
+        "value": 72,
+        "min": 6,
+        "max": 650,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Size"
+      },
+      "Font": {
+        "value": "sans-serif",
+        "options": [
+          "sans-serif",
+          "serif",
+          "monospace"
+        ],
+        "type": "select",
+        "label": "Font"
+      },
+      "Color": {
+        "value": "#ffffff",
+        "type": "color",
+        "label": "Color"
+      },
+      "Stroke": {
+        "value": 0,
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Stroke"
+      },
+      "Outline": {
+        "value": "#121212",
+        "type": "color",
+        "label": "Outline"
+      },
+      "Rotation": {
+        "value": 0,
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "unit": "°",
+        "type": "number",
+        "label": "Rotation"
+      },
+      "CenterX": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center X"
+      },
+      "CenterY": {
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Center Y"
+      },
+      "Alignment": {
+        "value": "Center",
+        "options": [
+          "Center",
+          "Left",
+          "Right"
+        ],
+        "type": "select",
+        "label": "Alignment",
+        "since": 2
+      },
+      "LineHeight": {
+        "value": 1.15,
+        "min": 0.25,
+        "max": 4,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Line Height",
+        "since": 2
+      },
+      "LetterSpacing": {
+        "value": 0,
+        "min": -10,
+        "max": 60,
+        "step": 0.1,
+        "unit": "px",
+        "type": "number",
+        "label": "Letter Spacing",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 74,
+    "name": "Blob Tracker",
+    "category": "Overlay",
+    "ref": "effect:blob tracker",
+    "description": "Outline connected regions near a key color.",
+    "mode": "direct",
+    "controls": {
+      "Key": {
+        "value": "#ffffff",
+        "type": "color",
+        "label": "Key"
+      },
+      "Tolerance": {
+        "value": 0.28,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Tolerance"
+      },
+      "Minimum": {
+        "value": 5,
+        "min": 1,
+        "max": 150,
+        "step": 1,
+        "unit": "cells",
+        "type": "number",
+        "label": "Minimum"
+      },
+      "Color": {
+        "value": "#c9ff36",
+        "type": "color",
+        "label": "Color"
+      },
+      "Stroke": {
+        "value": 2,
+        "min": 1,
+        "max": 15,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Stroke"
+      },
+      "Markers": {
+        "value": true,
+        "type": "boolean",
+        "label": "Markers"
+      },
+      "DebugMask": {
+        "value": false,
+        "type": "boolean",
+        "label": "Debug Mask",
+        "since": 2
+      },
+      "Box": {
+        "value": "Rectangle",
+        "options": [
+          "Rectangle",
+          "Circle",
+          "Corners"
+        ],
+        "type": "select",
+        "label": "Box",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 75,
+    "name": "Layer Mix",
+    "category": "Overlay",
+    "ref": "effect:layer mix",
+    "description": "Mix a procedural surface or the cropped input by luminance.",
+    "mode": "seed",
+    "controls": {
+      "Source": {
+        "value": "Grain",
+        "options": [
+          "Grain",
+          "Base",
+          "Fold",
+          "Wave",
+          "Glass",
+          "Lines",
+          "Frame",
+          "Scan"
+        ],
+        "type": "select",
+        "label": "Source"
+      },
+      "Scale": {
+        "value": 35,
+        "min": 1,
+        "max": 200,
+        "step": 1,
+        "unit": "px",
+        "type": "number",
+        "label": "Scale",
+        "any": [
+          [
+            "Source",
+            "Grain",
+            "Glass",
+            "Fold",
+            "Wave",
+            "Lines",
+            "Frame"
+          ]
+        ]
+      },
+      "Mix": {
+        "value": 0.35,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Mix"
+      },
+      "Low": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Low"
+      },
+      "High": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "High"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed",
+        "any": [
+          [
+            "Source",
+            "Grain",
+            "Glass"
+          ]
+        ]
+      },
+      "Scan": {
+        "type": "scan",
+        "value": "",
+        "when": [
+          "Source",
+          "Scan"
+        ],
+        "label": "Scan",
+        "since": 2
+      },
+      "Fit": {
+        "value": "Fill",
+        "options": [
+          "Fill",
+          "Stretch",
+          "Tile"
+        ],
+        "type": "select",
+        "when": [
+          "Source",
+          "Scan"
+        ],
+        "label": "Fit",
+        "since": 2
+      },
+      "Zoom": {
+        "value": 1,
+        "min": 0.05,
+        "max": 5,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "when": [
+          "Source",
+          "Scan"
+        ],
+        "label": "Zoom",
+        "since": 2
+      },
+      "BlendIf": {
+        "value": "Luminance",
+        "options": [
+          "Luminance",
+          "Red",
+          "Green",
+          "Blue",
+          "Alpha"
+        ],
+        "type": "select",
+        "label": "Blend If",
+        "since": 2
+      },
+      "UnderLow": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Under Low",
+        "since": 2
+      },
+      "UnderHigh": {
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Under High",
+        "since": 2
+      },
+      "Shoulder": {
+        "value": 0,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Shoulder",
+        "since": 2
+      },
+      "InternalBlend": {
+        "value": "Normal",
+        "options": [
+          "Normal",
+          "Hard Light",
+          "Screen",
+          "Multiply",
+          "Overlay",
+          "Color Dodge",
+          "Darken",
+          "Lighten",
+          "Soft light"
+        ],
+        "type": "select",
+        "label": "Internal Blend",
+        "since": 2
+      },
+      "MixCurve": {
+        "type": "curve",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "label": "Mix Curve",
+        "since": 2
+      }
+    }
+  },
+  {
+    "id": 76,
+    "name": "Noise",
+    "category": "Overlay",
+    "ref": "effect:noise",
+    "description": "Add seeded monochrome or chromatic noise.",
+    "mode": "seed",
+    "controls": {
+      "Amount": {
+        "value": 0.35,
+        "min": 0,
+        "max": 2,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Amount"
+      },
+      "Size": {
+        "value": 1,
+        "min": 0.5,
+        "max": 12,
+        "step": 0.5,
+        "unit": "px",
+        "type": "number",
+        "label": "Size"
+      },
+      "Chroma": {
+        "value": 0.2,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Chroma"
+      },
+      "Seed": {
+        "value": 27,
+        "min": 0,
+        "max": 9999,
+        "step": 1,
+        "unit": "",
+        "type": "number",
+        "label": "Seed"
+      },
+      "Shadows": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Shadows",
+        "since": 2
+      },
+      "Mids": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Mids",
+        "since": 2
+      },
+      "Highlights": {
+        "value": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.01,
+        "unit": "",
+        "type": "number",
+        "label": "Highlights",
+        "since": 2
+      }
+    }
+  }
+]

@@ -85,7 +85,7 @@ add(
   35,
   "Resample inside tiles. Guides stay fixed.",
   {
-    Density: int(4, 1, 40, "cells"),
+    Density: int(4, 1, 64, "cells"),
     Aspect: n(0, -1, 1),
     UVx: n(0.35, -3, 3, 0.01, "tiles"),
     UVy: n(-0.4, -3, 3, 0.01, "tiles"),
@@ -169,12 +169,16 @@ add(1, "Shift hue in a selected hue band with feathered edges.", {
   Saturation: amount,
   Light: bias,
 });
-add(3, "Multiply the signal by two per stop.", {
-  Exposure: n(0.55, -5, 5, 0.05, "EV"),
-});
+add(
+  3,
+  "Adjust stops in gamma-corrected space. Gamma 1 doubles the signal per stop.",
+  {
+    Exposure: n(0, -5, 5, 0.05, "EV"),
+  },
+);
 add(4, "Rotate hue and scale saturation.", {
-  Hue: hue,
-  Saturation: n(1.25, 0, 3),
+  Hue: int(0, -180, 360, "°"),
+  Saturation: n(1, 0, 5),
 });
 add(5, "Balance red, green and blue in a tonal range.", {
   Zone: opt("All|Shadows|Highlights|Mids"),
@@ -211,7 +215,7 @@ add(9, "Warm or cool the image and adjust tint.", {
   Tint: n(0, -1, 1),
 });
 add(10, "Change contrast about a pivot.", {
-  Contrast: n(1.4, 0, 4),
+  Contrast: n(0.2, -2, 3, 0.1),
   Pivot: n(0.5),
 });
 add(11, "Map luminance to three color stops.", {
@@ -264,7 +268,7 @@ add(
 );
 add(23, "Radiate tinted rays from bright pixels.", {
   Threshold: int(192, 0, 255),
-  Rays: int(6, 2, 12),
+  Rays: int(6, 1, 12),
   Angle: angle(10),
   Length: px(36, 150),
   Intensity: n(1.8, 0, 6),
@@ -608,7 +612,7 @@ add(71, "Soften or accentuate local contrast.", {
   Strength: n(1, -1, 4),
 });
 add(72, "Blur premultiplied RGBA with a separable Gaussian approximation.", {
-  Radius: n(2, 0, 60, 0.1, "px"),
+  Radius: n(2, 0, 60, 0.01, "px"),
 });
 add(73, "Typeset a caption with system fonts.", {
   Text: "STILL",
@@ -683,12 +687,12 @@ export function visible(c, p) {
 }
 
 // Raster 2 controls. Neutral extension values are also used when opening v1.
-function extend(id, params) {
+function extend(id, params, since = 2) {
   for (const [key, definition] of Object.entries(params))
     specs[id].controls[key] = {
       ...field(definition),
       label: key.replace(/([a-z])([A-Z])/g, "$1 $2"),
-      since: 2,
+      since,
     };
 }
 const choices = (id, key, values) =>
@@ -782,6 +786,8 @@ extend(75, {
   InternalBlend: opt("Normal|Hard Light|Screen|Multiply|Overlay"),
 });
 export function inactive(id, key, p) {
+  if (id === 36 && key === "Mismatch" && !p.QuantDamage)
+    return "Increase Quant Damage in the quantization table first.";
   if (id === 25 && key === "Angle" && p.Shape === "Ellipse" && p.Aspect === 1)
     return "Change Aspect or Shape to rotate an asymmetric vignette.";
   if (
@@ -796,7 +802,8 @@ export function inactive(id, key, p) {
     (id === 59 && key === "GrainSize" && !p.Grain)
   )
     return "Increase Grain first.";
-  if (id === 34 && key === "Seed" && !p.Breaks) return "Increase Breaks first.";
+  if (id === 34 && key === "Seed" && !p.Breaks && !p.PatchAmount)
+    return "Increase Breaks first.";
   if (id === 42 && key === "Seed" && !p.Irregularity)
     return "Increase Irregularity first.";
   if (id === 43 && key === "Rotation" && p.Shape !== "Brush")
@@ -827,6 +834,18 @@ export function inactive(id, key, p) {
       (!p.EnableB && ["InkB", "ShiftX", "ShiftY"].includes(key)))
   )
     return "Enable this ink to adjust it.";
+  if (
+    id === 34 &&
+    ["Stage", "PatchSize", "PatchMode"].includes(key) &&
+    !p.PatchAmount
+  )
+    return "Increase Patch Amount first.";
+  if (
+    id === 35 &&
+    ["MergeDepth", "MergeSource", "MergeInvert"].includes(key) &&
+    !p.MergeCutoff
+  )
+    return "Increase Merge Cutoff first.";
   if (id === 35) {
     if (p.Layout === "Mapped" && key === "Seed")
       return "Mapped uses the saved offsets. Choose Random to use Seed.";
@@ -867,7 +886,7 @@ for (let id of [20, 76])
 extend(20, { Format: opt("Digital|8 mm|16 mm|35 mm"), Crystals: n(0) });
 extend(23, {
   Knee: n(0),
-  SampleDensity: int(8, 2, 32),
+  SampleDensity: int(8, 2, 60),
   AlternateLength: n(1, 0, 2),
   Falloff: n(1, 0.1, 5),
   EndTint: "#ffffff",
@@ -992,3 +1011,63 @@ extend(1, {
     [100, 50],
   ],
 });
+
+extend(
+  3,
+  {
+    Gamma: n(2.2, 0.5, 10),
+    GamutMapping: n(0),
+    Reinhard: false,
+    ShowClipping: false,
+  },
+  3,
+);
+extend(10, { Gamma: n(2.2, 0.2, 5), OutputMapping: n(1) }, 3);
+extend(70, { Samples: int(45, 1, 100), Box: false }, 3);
+
+extend(
+  35,
+  {
+    MergeCutoff: n(0),
+    MergeSource: opt("Lightness|Saturation|Edges"),
+    MergeInvert: false,
+    MergeDepth: int(5, 0, 8),
+  },
+  3,
+);
+extend(
+  34,
+  {
+    CellSize: int(1, 1, 32, "px"),
+    PatchAmount: n(0),
+    Stage: opt("Before sort|After sort|Both"),
+    PatchMode: opt("Mix|Swap"),
+    PatchSize: int(48, 1, 512, "px"),
+  },
+  3,
+);
+choices(30, "Palette", "Adaptive");
+choices(
+  30,
+  "Pattern",
+  "Bayer 2|Bayer 8|Columns|Diagonal|Zigzag|Grid|Brick|Basket|Rings|Sine|Spiral|Diamond|Wave|Woven|Hatch|Steps|Cluster",
+);
+choices(75, "InternalBlend", "Color Dodge|Darken|Lighten|Soft light");
+choices(16, "Stock", "Faded amber");
+choices(18, "Stock", "Warm portrait");
+
+extend(72, { BlurOpacity: n(1) }, 3);
+extend(
+  68,
+  {
+    BlurOpacity: n(1),
+    BothDirections: true,
+    InternalBlend: opt("Normal|Lighten|Darken|Screen|Multiply"),
+  },
+  3,
+);
+
+extend(4, { InvertColors: false, PreserveLightness: true }, 3);
+specs[10].controls.Contrast.label = "Contrast strength";
+specs[10].controls.Pivot.label = "Pivot point";
+specs[30].controls.Strength.max = 2;

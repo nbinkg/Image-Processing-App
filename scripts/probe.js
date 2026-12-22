@@ -1,3 +1,4 @@
+import { chartPath } from "../scripts/inputs.js";
 import { createCanvas } from "@napi-rs/canvas";
 import { specs } from "../app/src/spec.js";
 import { graph, layer } from "../app/src/graph.js";
@@ -5,11 +6,7 @@ import { render } from "../app/src/render.js";
 import { decode } from "fast-png";
 import fs from "node:fs";
 globalThis.OffscreenCanvas = createCanvas;
-let chart = decode(
-  fs.readFileSync(
-    "effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png",
-  ),
-);
+let chart = decode(fs.readFileSync(chartPath()));
 const small = {
   width: 128,
   height: 128,
@@ -51,6 +48,17 @@ for (let s of specs) {
     if (c.options && new Set(c.options).size !== c.options.length)
       throw Error(s.name + " duplicate " + key);
     let a = structuredClone(l);
+    if (s.id === 4 && key === "PreserveLightness") a.params.Hue = 95;
+    if (s.id === 3 && ["Gamma", "GamutMapping"].includes(key))
+      a.params.Exposure = 1.6;
+    if (s.id === 36 && key === "Mismatch") a.params.QuantDamage = 0.6;
+    if (s.id === 34 && ["Stage", "PatchSize", "PatchMode"].includes(key))
+      a.params.PatchAmount = 0.8;
+    if (
+      s.id === 35 &&
+      ["MergeDepth", "MergeSource", "MergeInvert"].includes(key)
+    )
+      a.params.MergeCutoff = 0.58;
     if (c.when) a.params[c.when[0]] = c.when[1];
     if (s.id === 13 && key === "Outline") a.params.Mode = "Edge";
     if (s.id === 34 && key === "Key") a.params.MaskBy = "Key";
@@ -117,6 +125,7 @@ for (let s of specs) {
                     : c.step === 1
                       ? Math.round(c.min + (c.max - c.min) * 0.78)
                       : c.min + (c.max - c.min) * 0.78;
+    if (s.id === 35 && key === "MergeDepth") b.params.MergeDepth = 0;
     if (s.id === 34 && key === "High") b.params.High = 0.3;
     if (s.id === 34 && key === "Segment") b.params.Segment = 5;
     if (c.type === "scan") b.params[s.id === 75 ? "Source" : "Map"] = "Scan";
@@ -155,7 +164,7 @@ for (let s of specs) {
   }
   rows.push(row);
 }
-fs.writeFileSync("qa/v2/controls.json", JSON.stringify(rows, null, 2));
+fs.writeFileSync("qa/v3/controls.json", JSON.stringify(rows, null, 2));
 console.log(
   rows.length,
   rows.filter((x) => !x.defaultChange || x.noise).map((x) => x.name),

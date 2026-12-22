@@ -39,7 +39,7 @@ for (let [width, height] of [
   }
 }
 fs.writeFileSync(
-  "qa/v2/bench.json",
+  "qa/v3/bench.json",
   JSON.stringify(
     { cpu: os.cpus()[0].model, node: process.version, rows },
     null,

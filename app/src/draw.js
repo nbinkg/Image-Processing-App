@@ -34,6 +34,7 @@ export function bitmap(id, d, w, h, p) {
           ).map(rgb)
         : null;
   let [a, b] = {
+    Adaptive: ["#000000", "#ffffff"],
     Custom: [p.Dark, p.Light],
     Sunset: ["#301040", "#ffb466"],
     Game: ["#0c3426", "#ccde69"],
@@ -41,6 +42,21 @@ export function bitmap(id, d, w, h, p) {
     Mono: ["#101010", "#ffffff"],
     Ocean: ["#101037", "#37ebff"],
   }[p.Palette || "Mono"].map(rgb);
+  let palette;
+  if (p.Palette === "Adaptive") {
+    let samples = [];
+    const stride = Math.max(1, Math.ceil((w * h) / 32000));
+    for (let i = 0; i < d.length; i += 4 * stride)
+      if (d[i + 3]) samples.push(i);
+    samples.sort((i, j) => lum(d, i) - lum(d, j));
+    palette = Array.from({ length: p.Colors }, (_, i) => {
+      let j =
+        samples[Math.floor((i * (samples.length - 1)) / (p.Colors - 1))] || 0;
+      return d.subarray(j, j + 3);
+    });
+    a = palette[0];
+    b = palette.at(-1);
+  }
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
       let u = (x / n) | 0,
@@ -114,14 +130,17 @@ export function bitmap(id, d, w, h, p) {
                   ? q
                   : p.Pattern === "Random"
                     ? rand(u, v, p.Seed)
-                    : ((u + v) % 4) * 0.25 + 0.125;
+                    : threshold(p.Pattern, u, v, q);
         let l = clamp(
           Math.round(
             t ** (1 / p.Gamma) * (p.Colors - 1) + (f - 0.5) * p.Strength,
           ) /
             (p.Colors - 1),
         );
-        for (let k = 0; k < 3; k++) o[i + k] = mix(a[k], b[k], l);
+        for (let k = 0; k < 3; k++)
+          o[i + k] = palette
+            ? palette[Math.round(l * (p.Colors - 1))][k]
+            : mix(a[k], b[k], l);
       }
     }
   return o;
@@ -308,4 +327,53 @@ export function draw(id, d, w, h, p) {
       }
   }
   return new Uint8ClampedArray(c.getImageData(0, 0, w, h).data);
+}
+
+function threshold(pattern, x, y, q) {
+  const a = (x % 8) - 3.5,
+    b = (y % 8) - 3.5,
+    frac = (t) => t - Math.floor(t);
+  switch (pattern) {
+    case "Bayer 2":
+      return [1, 5, 7, 3][(x % 2) + 2 * (y % 2)] / 8;
+    case "Bayer 8":
+      return (
+        (Math.floor(q * 16) * 4 +
+          [0, 2, 3, 1][((x >> 2) % 2) + 2 * ((y >> 2) % 2)] +
+          0.5) /
+        64
+      );
+    case "Columns":
+      return (x % 4) / 4;
+    case "Diagonal":
+      return frac((x - y) / 8);
+    case "Zigzag":
+      return frac((Math.abs(a) + y) / 5);
+    case "Grid":
+      return Math.min(Math.abs(a), Math.abs(b)) / 4;
+    case "Brick":
+      return frac((x + 4 * ((y >> 1) % 2)) / 8 + (y % 2) * 0.25);
+    case "Basket":
+      return ((x >> 2) + (y >> 2)) % 2 ? (x % 4) / 4 : (y % 4) / 4;
+    case "Rings":
+      return frac(Math.hypot(a, b) / 2);
+    case "Sine":
+      return 0.5 + 0.5 * Math.sin(x * 0.9 + y * 0.5);
+    case "Spiral":
+      return frac(Math.hypot(a, b) / 4 + Math.atan2(b, a) / (2 * Math.PI));
+    case "Diamond":
+      return (Math.abs(a) + Math.abs(b)) / 8;
+    case "Wave":
+      return frac(y / 5 + Math.sin(x / 2) * 0.4);
+    case "Woven":
+      return 0.5 + 0.49 * Math.cos(x * 1.57) * Math.sin(y * 0.78);
+    case "Hatch":
+      return Math.min(frac((x + y) / 6), frac((x - y) / 6));
+    case "Steps":
+      return frac((x + (y >> 1)) / 6);
+    case "Cluster":
+      return (a * a + b * b) / 25;
+    default:
+      return ((x + y) % 4) * 0.25 + 0.125;
+  }
 }

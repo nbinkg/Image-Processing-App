@@ -146,7 +146,13 @@ export function cropEditor({ src, rect, modal, dialog, apply }) {
     close();
   };
   dialog.onkeydown = (e) => {
-    if (e.key === "Enter" && e.target.tagName !== "BUTTON") {
+    if (
+      !e.isComposing &&
+      e.keyCode !== 229 &&
+      !e.repeat &&
+      e.key === "Enter" &&
+      e.target.tagName !== "BUTTON"
+    ) {
       e.preventDefault();
       e.target.blur();
       $("applycrop").click();

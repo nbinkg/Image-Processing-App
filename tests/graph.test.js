@@ -35,7 +35,7 @@ test("Pixel sort by contiguous selection, both directions and rotated axes", () 
 });
 test("Wrapper, group, inverse, intersections and mask opacity", () => {
   const s = row([60, 60, 60, 60, 60], 128),
-    f = layer(3, { Exposure: 1 }),
+    f = layer(3, { Exposure: 1, Gamma: 1 }),
     m = mask("Shape", { size: 0.25, feather: 0 });
   for (let w of [{ enabled: false }, { opacity: 0 }])
     assert.deepEqual(out(s, { ...f, ...w }), s.data);
@@ -138,11 +138,11 @@ test("Alpha glyphs roundtrip and premultiplied blur on black and white", () => {
 });
 test("Independent complete recipe structures", () => {
   assert.equal(specs.length, 77);
-  assert.equal(recipes.length, 142);
+  assert.equal(recipes.length, 143);
   for (let r of recipes) validate(graph([r.node]));
   assert.equal(
     new Set(recipes.map((r) => JSON.stringify(r.node.layers))).size,
-    142,
+    143,
   );
   assert.equal(recipes[4].node.layers.filter((l) => l.enabled).length, 6);
 });

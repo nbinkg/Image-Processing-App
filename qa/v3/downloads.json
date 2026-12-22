@@ -1,0 +1,186 @@
+{
+  "preset:shift|33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46|27e9a5540df0b1ebbe4e8f55018df2926f7ad280a2d8357fbd0385e101d7b4ed|c2253667a4eae5cad837507e4859ef2a77c30d6be4ebb0c39b0135a0389cb917|512x512": {
+    "state": "27e9a5540df0b1ebbe4e8f55018df2926f7ad280a2d8357fbd0385e101d7b4ed",
+    "referenceState": "UNKNOWN",
+    "verdict": "APPEARANCE_ONLY",
+    "id": "preset:shift",
+    "excluded": [
+      148,
+      463,
+      365,
+      489
+    ],
+    "native": {
+      "w": 512,
+      "h": 512,
+      "n": 256502,
+      "black": 48806,
+      "colored": 131534,
+      "mean": 101.64179226672493,
+      "runs": 5642,
+      "medianGuide": 2,
+      "greenPeakSpacing": 3.6666666666666665,
+      "textureSD": 4.6145977468202,
+      "landmarks": [
+        {
+          "hits": 24,
+          "centroid": [
+            5.5,
+            63.666666666666664
+          ]
+        },
+        {
+          "hits": 23,
+          "centroid": [
+            69.6086956521739,
+            64
+          ]
+        },
+        {
+          "hits": 42,
+          "centroid": [
+            133,
+            155.16666666666666
+          ]
+        },
+        {
+          "hits": 33,
+          "centroid": [
+            260.42424242424244,
+            292.1515151515151
+          ]
+        }
+      ]
+    },
+    "local": {
+      "w": 512,
+      "h": 512,
+      "n": 256502,
+      "black": 50491,
+      "colored": 131573,
+      "mean": 117.43847611324853,
+      "runs": 3152,
+      "medianGuide": 2,
+      "greenPeakSpacing": 3.6,
+      "textureSD": 7.862001707413433,
+      "landmarks": [
+        {
+          "hits": 46,
+          "centroid": [
+            5.239130434782608,
+            63.26086956521739
+          ]
+        },
+        {
+          "hits": 46,
+          "centroid": [
+            69.23913043478261,
+            63.26086956521739
+          ]
+        },
+        {
+          "hits": 46,
+          "centroid": [
+            132.2391304347826,
+            155.2608695652174
+          ]
+        },
+        {
+          "hits": 31,
+          "centroid": [
+            261.3225806451613,
+            293.35483870967744
+          ]
+        }
+      ]
+    },
+    "path": "Chrome PNG download",
+    "source": "33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46",
+    "reference": "c2253667a4eae5cad837507e4859ef2a77c30d6be4ebb0c39b0135a0389cb917"
+  },
+  "preset:abstract comics|33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46|7bc5596d6213dec371d9415e42f721a771363e72a983991eedbf13b07cf12297|8cb50c47602c398a86414eb58d470c3a232959763a862b3b97ffda0b648772fd|512x512": {
+    "state": "7bc5596d6213dec371d9415e42f721a771363e72a983991eedbf13b07cf12297",
+    "referenceState": "UNKNOWN",
+    "verdict": "APPEARANCE_ONLY",
+    "id": "preset:abstract comics",
+    "excluded": [
+      148,
+      463,
+      365,
+      489
+    ],
+    "native": {
+      "w": 512,
+      "h": 512,
+      "n": 256502,
+      "black": 43622,
+      "colored": 0,
+      "mean": 189.61022006317603,
+      "runs": 2894,
+      "medianGuide": 4,
+      "greenPeakSpacing": null,
+      "textureSD": 3.768198816237656,
+      "landmarks": [
+        {
+          "hits": 142,
+          "centroid": [
+            312.09859154929575,
+            50.2887323943662
+          ]
+        },
+        {
+          "hits": 140,
+          "centroid": [
+            14.142857142857142,
+            176.18571428571428
+          ]
+        },
+        {
+          "hits": 142,
+          "centroid": [
+            279.1619718309859,
+            278.1267605633803
+          ]
+        }
+      ]
+    },
+    "local": {
+      "w": 512,
+      "h": 512,
+      "n": 256502,
+      "black": 45708,
+      "colored": 0,
+      "mean": 187.7444113496061,
+      "runs": 3255,
+      "medianGuide": 4,
+      "greenPeakSpacing": null,
+      "textureSD": 3.865208620352597,
+      "landmarks": [
+        {
+          "hits": 167,
+          "centroid": [
+            310.7365269461078,
+            49.287425149700596
+          ]
+        },
+        {
+          "hits": 175,
+          "centroid": [
+            12.72,
+            177.33714285714285
+          ]
+        },
+        {
+          "hits": 192,
+          "centroid": [
+            279.140625,
+            276.8645833333333
+          ]
+        }
+      ]
+    },
+    "path": "Chrome PNG download",
+    "source": "33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46",
+    "reference": "8cb50c47602c398a86414eb58d470c3a232959763a862b3b97ffda0b648772fd"
+  }
+}

@@ -24,3 +24,15 @@ Ngày kiểm 21/12/2026, macOS arm64. Trạng thái chung **verification**. [Pac
 [Tra cứu bản hiện tại](../../qa/v2/index.html). Các dòng ngày 21/12 là kết quả lịch sử v1. Chưa phát hành.
 
 [Menu HTML offline](../../qa/v2/catalog.json) đã qua 218 cặp Blob project và PNG từ stack trống cùng một mục motion bị khóa. [Sáu file tải thật trên hai ảnh mới](../../qa/v2/artwork.log) qua kiểm hash RGBA. [Bảng bốn cột](../../qa/v2/matrix.csv).
+
+## Bảo trì 03 · 22/12/2026
+
+| Phần | Đã kiểm | Còn lại |
+|---|---|---|
+| Editor và lưu mở | [Chrome offline](../../qa/v3/clean.log) qua nhập, phím, chọn theo UID, mask, crop A/B/Replace, Undo, ZIP, relink, xuất và đọc lại. [Sample](../../qa/v3/artwork.log) v3 tải PNG đúng hash. V2 có cảnh báo chuyển bản sao. | V1/V2 có thể khác màu và viền. Chưa kiểm Windows, bộ gõ và clipboard thật. |
+| Cơ chế ảnh | 28 test, [QA](../../qa/v3/qa.log) 220 ID, 660 ca worker khớp RGBA giải mã nội bộ. [4K](../../qa/v3/drag.json) xuất ngay khớp ảnh cuối, p95 nháp 322,8 ms. | Độ trễ ảnh nháp, kiểm thêm thiết bị. |
+| Đối chiếu | [Bảng từng ID](../../qa/v3/index.html) có 77 panel Add/Reset, 723 lượt đọc lại hợp lệ trên 71 effect, 142 thứ tự nhóm Explore, 129 khớp thêm trạng thái ngoài. | [Giới hạn](../../qa/v3/README.md) gồm Pinkish Off-White, mode và asset bị khóa, thiếu ảnh trung gian. 2 mẫu ngoại hình, 0 cặp PNG hãng xác nhận cùng trạng thái. |
+
+Trạng thái verification. Không phát hành.
+
+[Reset trên ORBITAL](../../qa/v3/reset.json) đổi và phục hồi canvas cho 76 effect, mỗi effect thử một input. PNG stack trống đúng RGBA nguồn. Lần đọc canvas đầu còn sai khác tối đa một mức RGB trên phần bán trong suốt.

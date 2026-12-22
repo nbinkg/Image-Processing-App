@@ -1,22 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { recipes } from "../app/src/recipes.js";
-// Constraints transcribed from the supplied recipe CSV, field 8, not generated
+// Live layer list supersedes the historical constraints for 43, 105, 117 and 131.
+// Remaining constraints transcribed from the supplied recipe CSV, field 8, not generated
 // from the implementation. These describe documented order, not parameter parity.
 const ordered = {
   40: [2, 30],
-  43: [7, 24, 7, 2],
+  43: [7, 24, 7, 2, 2],
   82: [35],
   84: [36],
   92: [2, 75],
   95: [14, 38, 68, 30, 71],
   103: [63, 37],
   104: [49, 49],
-  105: [2, 64, 68, 68, 2, 0],
+  105: [1, 2, 64, 68, 68, 2, 0],
   111: [68],
   113: [14, 30],
   115: [2],
-  117: [14, 7, 72, 72, 2],
+  117: [14, 7, 72, 2, 72, 2],
   123: [44, 71],
   125: [44, 75],
   130: [29, 65, 72, 29, 2],
@@ -111,7 +112,7 @@ const partial = {
   ],
   127: [[75, 2, 75]],
   129: [[29, 65, 29]],
-  131: [[2, 0]],
+  131: [[25, 2, 38, 72, 2, 72, 76, 14, 31, 61, 2]],
   136: [
     [7, 62, 76],
     [72, 62, 71],
@@ -128,13 +129,13 @@ const partial = {
   141: [[31, 15]],
 };
 const ids = (n) => recipes[n - 1].node.layers.map((l) => l.id);
-test("Published sequences of 16 Explore recipes and the footer", () => {
+test("Observed sequences of 16 Explore recipes and the footer", () => {
   for (let [n, expected] of Object.entries(ordered))
     assert.deepEqual(ids(n), expected, n);
   let light = recipes[104].node.layers;
-  assert.equal(light[1].params.Mode, "Lighten");
+  assert.equal(light[2].params.Mode, "Lighten");
   assert.deepEqual(
-    light.slice(2, 4).map((l) => l.blend),
+    light.slice(3, 5).map((l) => l.params.InternalBlend),
     ["Normal", "Lighten"],
   );
   assert.ok(

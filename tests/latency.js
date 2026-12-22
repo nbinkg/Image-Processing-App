@@ -1,3 +1,4 @@
+import { chartPath } from "../scripts/inputs.js";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
@@ -17,11 +18,7 @@ try {
   await ready();
   const file = page.waitForEvent("filechooser");
   await page.click("#open");
-  await (
-    await file
-  ).setFiles(
-    "effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png",
-  );
+  await (await file).setFiles(chartPath());
   await page.waitForFunction(() =>
     document.querySelector("#size").textContent.startsWith("512"),
   );

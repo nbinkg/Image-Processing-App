@@ -829,11 +829,9 @@ dialog > .row:last-child {
 
 /* Dedicated editor panels reuse the studio typography, palette and icons. */
 main {
-  grid-template-columns: 65px clamp(205px, 17vw, 295px) clamp(
-      209px,
-      16vw,
-      290px
-    ) minmax(0, 1fr) clamp(293px, 22vw, 378px);
+  grid-template-columns:
+    65px clamp(205px, 17vw, 295px) clamp(209px, 16vw, 290px)
+    minmax(0, 1fr) clamp(293px, 22vw, 378px);
 }
 #rail {
   display: flex;
@@ -1350,4 +1348,31 @@ fieldset:disabled .control {
   header .brand {
     width: 24px;
   }
+}
+#help {
+  font-size: 14px;
+  min-width: 26px;
+}
+.keys {
+  width: 100%;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+.keys td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.keys td:first-child {
+  color: var(--sub);
+}
+.keys td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+#menu button {
+  white-space: pre;
+}
+.layer button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
 }

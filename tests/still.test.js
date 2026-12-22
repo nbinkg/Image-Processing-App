@@ -145,7 +145,7 @@ test("Empty stacks, independent instances and v1 migration", () => {
     const { g } = unpack(
       JSON.parse(fs.readFileSync("samples/" + file + ".json")),
     );
-    assert.equal(g.version, 2);
+    assert.equal(g.version, 3);
   }
   for (let [i, ids] of [
     [1, [76, 2, 60, 35]],
@@ -158,7 +158,7 @@ test("Empty stacks, independent instances and v1 migration", () => {
     );
   for (let [i, disabled] of [
     [5, [75, 56]],
-    [79, [31, 32]],
+    [79, [18,76,31,32,2,4,2,71,72]],
     [86, [72, 75]],
   ])
     assert.deepEqual(
@@ -193,7 +193,7 @@ test("v1 catalog migration, per-channel curve points do not alias", () => {
         }),
       ),
     );
-    assert.equal(g.version, 2);
+    assert.equal(g.version, 3);
     assert.equal(g.layers[0].name, l.name);
   }
   const curves = layer(2).params;

@@ -23,6 +23,7 @@ try {
     viewport: { width: 1440, height: 900 },
     acceptDownloads: true,
   });
+  page.on("dialog",d=>d.accept());
   page.setDefaultTimeout(15000);
   page.on("pageerror", (e) => {
     console.log(e);

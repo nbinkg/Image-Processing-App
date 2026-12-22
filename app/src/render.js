@@ -46,8 +46,11 @@ export function blend(a, b, mode) {
       return a < 128
         ? (2 * a * b) / 255
         : 255 - (2 * (255 - a) * (255 - b)) / 255;
-    case "Soft light":
-      return a + ((2 * b) / 255 - 1) * a * (1 - a / 255);
+    case "Soft light": {
+      const x = a / 255;
+      const d = x <= 0.25 ? ((16 * x - 12) * x + 4) * x : Math.sqrt(x);
+      return a + (2 * b - 255) * (b < 128 ? x * (1 - x) : d - x);
+    }
     case "Add":
       return Math.min(255, a + b);
     default:
@@ -169,10 +172,17 @@ export function render(src, g, show = null, assets = {}) {
           b = top[i + 3],
           alpha = mix(a, b, f);
         out[i + 3] = alpha;
+        let delta = l.blend === "Luminosity" ? lum(top, i) - lum(d, i) : 0;
         for (let k = 0; k < 3; k++) {
           let x = d[i + k],
             y = top[i + k],
-            v = mix(y, blend(x, y, l.blend), a / 255);
+            v = mix(
+              y,
+              l.blend === "Luminosity"
+                ? clamp(x + delta, 255)
+                : blend(x, y, l.blend),
+              a / 255,
+            );
           out[i + k] =
             alpha === 0 ? mix(x, v, f) : ((1 - f) * a * x + f * b * v) / alpha;
         }

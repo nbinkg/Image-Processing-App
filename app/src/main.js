@@ -39,6 +39,7 @@ import {
   Ellipsis,
   Shuffle,
 } from "lucide";
+import { commands, shortcut, binding } from "./commands.js";
 import { zipSync } from "fflate";
 import { specs, defaults, visible, inactive } from "./spec.js";
 import {
@@ -242,7 +243,6 @@ function fit() {
   $("frame").style.width = Math.max(1, ratio * c.width) + "px";
   $("frame").style.height = Math.max(1, ratio * c.height) + "px";
   $("fit").textContent = Math.round(ratio * 100) + "%";
-  $("fit").title = "Fit to window";
 }
 new ResizeObserver(fit).observe($("stage"));
 $("plus").onclick = () => {
@@ -367,6 +367,7 @@ function sync() {
   $("frame").hidden = !src;
   if (!src) $("size").textContent = "";
   if (src && !tray.includes(src)) tray.push(src);
+  state().media = { tray: tray.slice(), picked: new Set(picked) };
   $("sourceRow").textContent = src ? "↳  " + src.name : "Add media";
   drawTray();
   $("batch").textContent = picked.size
@@ -411,11 +412,13 @@ function change(fn, sel = selected) {
 }
 $("undo").onclick = () => {
   history.undo();
+  restoreTray();
   selected = locate(state().g, state().selection) ?? "";
   refresh();
 };
 $("redo").onclick = () => {
   history.redo();
+  restoreTray();
   selected = locate(state().g, state().selection) ?? "";
   refresh();
 };
@@ -492,6 +495,11 @@ function drawTray() {
       )
       .join("") || "<p>Drop PNG or JPEG files here, or paste an image.</p>";
 }
+function restoreTray() {
+  let media = state().media;
+  tray = media?.tray.slice() || (state().source ? [state().source] : []);
+  picked = new Set(media?.picked);
+}
 function useMedia(s) {
   let prev = state();
   if (s !== prev.source) {
@@ -517,6 +525,7 @@ $("tray").onclick = (e) => {
     s = tray[i],
     op = e.target.closest("[data-media]")?.dataset.media;
   if (op === "remove") {
+    if (state().source !== s) history.commit({ ...state() });
     tray.splice(i, 1);
     picked.delete(s);
     if (state().source === s) useMedia(tray[i] || tray.at(-1) || null);
@@ -580,11 +589,14 @@ $("new").onclick = () => {
   };
 };
 document.onpaste = (e) => {
-  if (dialog.open || e.target.closest("input,textarea,select")) return;
+  if (dialog.open || editable(e)) return;
   let images = [...e.clipboardData.files].filter((f) =>
     f.type.startsWith("image/"),
   );
-  if (images.length) ingest(images);
+  if (images.length) {
+    e.preventDefault();
+    ingest(images);
+  }
 };
 function saveLocal(index = -1) {
   const current = saved[index];
@@ -776,7 +788,9 @@ $("tiles").onclick = catchIt(async (e) => {
   if (!k) return;
   if (k[0] === "u") {
     let r = saved.find((x) => "u" + x.id === k);
-    return attachPreset(r.name, unpack(r.data).g, k);
+    let { g } = unpack(r.data);
+    if (r.data.version < g.version && !legacyCopy(r.data)) return;
+    return attachPreset(r.name, g, k);
   }
   append(k[0] === "p" ? recipes[+k.slice(1) - 1].node : layer(+k.slice(1)), k);
 });
@@ -830,6 +844,7 @@ function tree() {
           (l.layers ? icon("folder") : "") +
           "<b>" +
           esc(l.name) +
+          (l.archived ? " · archived" : "") +
           "</b>" +
           (l.masks.length ? icon("scan") : "") +
           "</button><small>" +
@@ -839,7 +854,10 @@ function tree() {
             ? ""
             : btn(
                 "eye",
-                l.enabled ? "Disable" : "Enable",
+                (l.enabled ? "Disable" : "Enable") +
+                  " (" +
+                  shortcut(command("eye"), mac) +
+                  ")",
                 l.enabled ? "eye" : "eye-off",
               )) +
           btn("more", "Layer menu", "ellipsis") +
@@ -856,23 +874,29 @@ function tree() {
   $("nLayers").textContent = count;
   icons();
 }
-function scanKeys(g) {
+function scanKeys(g, all = false) {
   let keys = new Set();
   function visit(list) {
     for (let l of list)
       if (l.layers) visit(l.layers);
-      else if (l.params.Source === "Scan" || l.params.Map === "Scan")
+      else if (
+        (all && l.params.Scan) ||
+        l.params.Source === "Scan" ||
+        l.params.Map === "Scan"
+      )
         keys.add(l.params.Scan);
   }
   visit(g.layers);
   return [...keys];
 }
-function usedAssets(g) {
-  return Object.fromEntries(scanKeys(g).map((k) => [k, state().assets?.[k]]));
+function usedAssets(g, all = false) {
+  return Object.fromEntries(
+    scanKeys(g, all).map((k) => [k, state().assets?.[k]]),
+  );
 }
 async function resolveAssets(g, existing) {
   let assets = {};
-  for (let key of scanKeys(g)) {
+  for (let key of scanKeys(g, true)) {
     try {
       await pixels(existing[key]);
       assets[key] = existing[key];
@@ -1172,12 +1196,26 @@ function menu(e, entries) {
     panel.hidePopover();
     entries[i][1]();
   };
+  const uid = get()?.uid;
+  panel.restoreFocus = () => focusLayer("more", uid);
   panel.showPopover();
+  panel.querySelector("button")?.focus();
   panel.style.left =
-    Math.max(0, Math.min(e.clientX, innerWidth - panel.offsetWidth - 5)) + "px";
+    Math.max(
+      0,
+      Math.min(
+        e.clientX || e.anchor?.left || 0,
+        innerWidth - panel.offsetWidth - 5,
+      ),
+    ) + "px";
   panel.style.top =
-    Math.max(0, Math.min(e.clientY, innerHeight - panel.offsetHeight - 5)) +
-    "px";
+    Math.max(
+      0,
+      Math.min(
+        e.clientY || e.anchor?.bottom || 0,
+        innerHeight - panel.offsetHeight - 5,
+      ),
+    ) + "px";
 }
 const maskMenu = (e) =>
   menu(
@@ -1222,6 +1260,7 @@ function select(k, mi = null) {
   if (mobile()) panel("right");
 }
 function layerAction(e) {
+  e.anchor = e.target.closest("button")?.getBoundingClientRect();
   let row = e.target.closest(".layer");
   if (!row) return;
   let { parent, path, mi } = row.dataset,
@@ -1280,10 +1319,14 @@ function layerAction(e) {
     return;
   }
   select(k);
+  if (op === "select") focusLayer();
   if (op === "more")
     menu(e, [
       ...(get().id === 37 ? [] : [["Add mask", () => maskMenu(e)]]),
-      ["Duplicate", duplicate],
+      ...["duplicate", "lower", "raise", "bottom", "top"].map((id) => [
+        caption(command(id)),
+        () => execute(command(id)),
+      ]),
       [
         "Rename",
         () => {
@@ -1291,7 +1334,7 @@ function layerAction(e) {
           $("rename")?.select();
         },
       ],
-      ["Delete", removeLayer],
+      [caption(command("remove")), () => execute(command("remove"))],
     ]);
 }
 $("layers").onclick = $("layers").oncontextmenu = layerAction;
@@ -1302,7 +1345,7 @@ $("layers").ondblclick = (e) => {
 function move(to) {
   let [parent, i] = parts(),
     list = get(parent).layers;
-  if (to < 0 || to >= list.length) return;
+  if (i === to || to < 0 || to >= list.length) return;
   change(
     (g) => {
       let a = get(parent, g).layers;
@@ -1834,14 +1877,22 @@ function pick(accept, onFiles, multiple = false) {
 }
 const images = "image/png,image/jpeg";
 let loadVersion = 0;
+function legacyCopy(record) {
+  return confirm(
+    "Open a converted copy of Raster v" +
+      record.version +
+      "? Colors, textures, edges and blending may differ. Your original file or saved preset stays unchanged.",
+  );
+}
 async function open(file, mode = "open") {
   if (trial && mode !== "preset") endTrial(false);
   const token = ++loadVersion;
   if (file.name.toLowerCase().endsWith(".json")) {
     if (mode === "replace") throw Error("Select an image.");
-    if (file.size > 256 * 1024 * 1024) throw Error("Project too large.");
+    checkBudget(file);
     let record = JSON.parse(await file.text()),
       { kind, g, source } = unpack(record);
+    if (record.version < g.version && !legacyCopy(record)) return;
     if (token !== loadVersion) return;
     if (kind === "preset") {
       await attachPreset(file.name.slice(0, 100), g);
@@ -1893,10 +1944,32 @@ async function open(file, mode = "open") {
 }
 function restore(source, g, keep = false, assets = keep ? state().assets : {}) {
   identify(g.layers);
-  if (!tray.includes(source)) tray.push(source);
+  const prev = state(),
+    crops = new Map(prev.crops);
+  if (prev.source) crops.set(prev.source, prev.g.crop);
+  if (!keep) {
+    const same = tray.find(
+      (item) => item.name === source.name && item.data === source.data,
+    );
+    if (same) {
+      cache.set(same, cache.get(source));
+      source = same;
+    }
+  }
+  if (keep && tray.includes(prev.source)) {
+    tray[tray.indexOf(prev.source)] = source;
+    if (picked.delete(prev.source)) picked.add(source);
+  } else if (!tray.includes(source)) tray.push(source);
   if (!state().source)
     history = timeline({ source, g, assets, demo: source.demo === true });
-  else history.commit({ source, g, assets });
+  else
+    history.commit({
+      source,
+      g,
+      assets,
+      crops,
+      selection: keep ? get()?.uid : undefined,
+    });
   if (!keep) {
     selected = "";
     folds.clear();
@@ -1948,27 +2021,36 @@ function download(blob, name) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
+function checkBudget(file) {
+  if (file.size > 256 * 1024 * 1024)
+    throw Error(
+      "Over 256 MiB. Reduce source or scans. Save the preset separately.",
+    );
+}
 function save(project) {
   let { g, source } = state();
   validate(g);
-  download(
-    new Blob(
-      [
-        JSON.stringify(
-          project
-            ? {
-                ...pack(g, source),
-                assets: usedAssets(g),
-                selection: selected,
-                maskIndex,
-              }
-            : pack(g),
-        ),
-      ],
-      { type: "application/json" },
-    ),
-    project ? stem() + ".project.json" : "Raster.preset.json",
+  const blob = new Blob(
+    [
+      JSON.stringify(
+        project
+          ? {
+              ...pack(g, source),
+              assets: usedAssets(g, true),
+              selection: selected,
+              maskIndex,
+            }
+          : pack(g),
+      ),
+    ],
+    { type: "application/json" },
   );
+  checkBudget(blob);
+  if (project)
+    toast(
+      "Project includes current image, crop and scans only. Other Media items stay in this session.",
+    );
+  download(blob, project ? stem() + ".project.json" : "Raster.preset.json");
 }
 $("save").onclick = catchIt(() => save(true));
 $("savepreset").onclick = catchIt(() => save(false));
@@ -2008,6 +2090,8 @@ function exportWindow(batch = false) {
         : "Download PNG") +
       "</button></div>",
   );
+  let finishCurrent = false,
+    running = false;
   let stopped = false,
     runner,
     links = [];
@@ -2029,6 +2113,7 @@ function exportWindow(batch = false) {
     })();
   }
   cancel = () => {
+    dialog.oncancel = null;
     stopped = true;
     interrupted?.(Error("Canceled"));
     archive();
@@ -2045,7 +2130,15 @@ function exportWindow(batch = false) {
   };
   $("format").value = $("quickFormat").value;
   $("format").onchange();
+  dialog.oncancel = (e) => {
+    if (batch && running) {
+      e.preventDefault();
+      finishCurrent = true;
+      $("cancel").textContent = "Stopping after current image…";
+    }
+  };
   const start = async (files) => {
+    running = true;
     let options = {
       format: $("format").value,
       quality: +$("quality").value / 100,
@@ -2067,6 +2160,10 @@ function exportWindow(batch = false) {
     for (let [i, f] of files.entries()) {
       if (stopped) return;
       let el = $("job" + i);
+      if (finishCurrent) {
+        el.textContent = "Canceled";
+        continue;
+      }
       el.textContent = "Rendering…";
       try {
         let item = batch ? (f.data ? f : await sourceFile(f)) : source;
@@ -2109,6 +2206,7 @@ function exportWindow(batch = false) {
         runner?.terminate();
       }
     }
+    running = false;
     if (!stopped) {
       archive();
       $("cancel").textContent = "Done";
@@ -2124,45 +2222,104 @@ function exportWindow(batch = false) {
 }
 $("export").onclick = () => exportWindow();
 $("batch").onclick = () => exportWindow(true);
-document.onkeydown = (e) => {
-  if (dialog.open || ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName))
-    return;
-  if (e.code === "Space" && e.target.tagName !== "BUTTON") {
-    e.preventDefault();
-    if (!e.repeat) {
-      $("before").hidden = false;
-      $("before").style.clipPath = "none";
-      $("result").style.clipPath = "inset(100%)";
-    }
+const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+const command = (id) => commands.find((c) => c.id === id);
+const caption = (c) => c.label + "  " + shortcut(c, mac);
+const editable = (e) =>
+  e.target?.isContentEditable ||
+  e.target?.closest?.("input,textarea,select,[role=textbox]");
+function focusLayer(op = "select", uid = get()?.uid) {
+  let k = locate(state().g, uid);
+  if (k != null)
+    $("layers")
+      .querySelector('[data-path="' + k + '"] [data-op="' + op + '"]')
+      ?.focus({ preventScroll: false });
+}
+let holding = false;
+function release() {
+  if (holding) {
+    holding = false;
+    comparison(compare);
   }
-  if (e.metaKey || e.ctrlKey) {
-    if (e.key.toLowerCase() === "z") {
+}
+const actions = {
+  duplicate,
+  remove: removeLayer,
+  eye: () => {
+    if (get().id !== 37)
+      change((g) => (get(selected, g).enabled = !get(selected, g).enabled));
+  },
+  lower: () => move(parts()[1] - 1),
+  raise: () => move(parts()[1] + 1),
+  bottom: () => move(0),
+  top: () => move(get(parts()[0]).layers.length - 1),
+  compare: () => {
+    if (!state().source) return;
+    holding = true;
+    $("before").hidden = false;
+    $("before").style.clipPath = "none";
+    $("result").style.clipPath = "inset(100%)";
+  },
+  help: () =>
+    modal(
+      "Help · Phím tắt",
+      '<table class="keys">' +
+        commands
+          .map(
+            (c) =>
+              "<tr><td>" +
+              c.scope +
+              "</td><td>" +
+              c.label +
+              "</td><td><kbd>" +
+              shortcut(c, mac) +
+              "</kbd></td></tr>",
+          )
+          .join("") +
+        "</table>",
+    ),
+};
+function execute(c) {
+  if (c.scope === "Layer" && (!selected || trial || maskIndex != null)) return;
+  if (actions[c.id]) actions[c.id]();
+  else $(c.id)?.click();
+  if (c.scope === "Layer") focusLayer();
+}
+for (let c of commands) if ($(c.id)) $(c.id).title = caption(c);
+$("help").onclick = actions.help;
+document.onkeydown = (e) => {
+  if (dialog.open || editable(e) || e.isComposing || e.keyCode === 229) return;
+  if ($("menu").matches(":popover-open")) {
+    if (e.key === "Escape") {
       e.preventDefault();
-      $(e.shiftKey ? "redo" : "undo").click();
+      $("menu").hidePopover();
+      $("menu").restoreFocus?.();
     }
-    if (e.key.toLowerCase() === "s") {
-      e.preventDefault();
-      $("save").click();
-    }
+    return;
   }
   if (e.key === "Escape") {
     if (trial) endTrial(false);
     panel();
+    return;
   }
-  if (trial || !selected) return;
-  if (e.metaKey || e.ctrlKey) {
-    if (["[", "]", "d"].includes(e.key.toLowerCase())) {
-      e.preventDefault();
-      if (e.key.toLowerCase() === "d") duplicate();
-      else move(parts()[1] + (e.key === "]" ? 1 : -1));
-    }
-  } else if (e.key.toLowerCase() === "h")
-    change((g) => (get(selected, g).enabled = !get(selected, g).enabled));
-  else if (["Delete", "Backspace"].includes(e.key)) removeLayer();
+  let c = binding(e);
+  if (
+    !c ||
+    c.id === "paste" ||
+    c.scope === "Crop" ||
+    c.scope === "Batch" ||
+    c.scope === "Layers" ||
+    (c.id === "compare" && e.target.closest?.("button,a"))
+  )
+    return;
+  e.preventDefault();
+  if (!e.repeat) execute(c);
 };
+window.addEventListener("blur", release);
 document.onkeyup = (e) => {
-  if (e.code === "Space") comparison(compare);
+  if (e.code === "Space") release();
 };
+
 icons();
 library(1);
 document.querySelector('[data-tool="explore"]').classList.add("active");
