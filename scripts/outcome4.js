@@ -11,12 +11,12 @@ import { hash, identity, report, artifact } from "./case.js";
 import { privateChart } from "./inputs.js";
 globalThis.OffscreenCanvas = createCanvas;
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v5/lock.json"),
+  fs.readFileSync("qa/v6/lock.json"),
 );
 assert.deepEqual(lock, expected);
-const root = "../.private/base04/app/src/";
+const root = "../.private/base05/app/src/";
 let old = null;
-if (fs.existsSync(".private/base04/app/src/render.js"))
+if (fs.existsSync(".private/base05/app/src/render.js"))
   old = Object.assign(
     {},
     ...(await Promise.all(
@@ -30,6 +30,7 @@ let set = new Set(
     "smudged scan",
     "neon split",
     "receipt",
+    "receipt scans",
     "shift",
     "abstract comics",
     "echo",
@@ -43,6 +44,7 @@ const rows = [];
 for (const file of [
   "samples/tidal4.png",
   "samples/arc5.png",
+  "samples/kite6.png",
   "samples/orbital.png",
   privateChart,
 ]) {
@@ -93,8 +95,8 @@ for (const file of [
       if (!roi.changed) roi.box = null;
       const previous =
         old && old.render(src, old.graph(oldNode.layers.slice(0, j + 1)));
-      const sameV4 = previous ? hash(previous.data) === hash(step.data) : null;
-      if (firstDelta === null && sameV4 === false) firstDelta = j + 1;
+      const sameV5 = previous ? hash(previous.data) === hash(step.data) : null;
+      if (firstDelta === null && sameV5 === false) firstDelta = j + 1;
       prefix.push({
         render: j + 1,
         effect: top.name,
@@ -102,22 +104,22 @@ for (const file of [
         state: hash(JSON.stringify(partial)),
         hash: hash(step.data),
         roi,
-        sameV4,
+        sameV5,
       });
     }
-    let v4 = null;
+    let v5 = null;
     if (old) {
       const previous = old.render(src, old.graph([oldNode]));
       const diff = new Uint8Array(width * height * 4);
       const m = compare(previous, baseline, ref, undefined, false, { diff });
-      v4 = {
+      v5 = {
         firstDelta,
         changed: m.pixels,
         features: m.features,
         dark: [m.native.black, m.local.black],
         runs: [m.native.runs, m.local.runs],
       };
-      artifact(meta, "v4diff", encode({ width, height, data: diff }));
+      artifact(meta, "v5diff", encode({ width, height, data: diff }));
     }
     for (const [repeat, image] of [
       [1, baseline],
@@ -132,7 +134,7 @@ for (const file of [
         fixture: file.split("/").at(-1),
         hash: b,
         prefix: repeat === 1 ? prefix : undefined,
-        v4: repeat === 1 ? v4 : undefined,
+        v5: repeat === 1 ? v5 : undefined,
         status: "LOCAL_PASS",
         native: "BLOCKED_REFERENCE",
       });

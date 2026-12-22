@@ -11,7 +11,7 @@ export const rendererLock = hash(
 );
 export const run = process.env.RASTER_RUN || randomUUID().slice(0, 12);
 if (!/^[a-zA-Z0-9_-]{1,24}$/.test(run)) throw Error("Invalid RASTER_RUN");
-export const root = "qa/v5/runs/" + run + "/",
+export const root = "qa/v6/runs/" + run + "/",
   scratch = ".private/runs/" + run + "/";
 export function report(file, value) {
   fs.mkdirSync(root, { recursive: true });

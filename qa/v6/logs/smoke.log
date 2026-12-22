@@ -1,0 +1,287 @@
+7966d31295863ca477367cfa8b3cb1ea25fe07e1
+v24.22.1
+
+added 26 packages, and audited 27 packages in 982ms
+
+11 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> raster-still@1.0.0 test
+> node --test tests/*.test.js
+
+✔ arbitrary IDs, two sources, ROI, alpha and exactness require verified state (13.405959ms)
+✔ missing manifest invalidates an old receipt in both CLIs (782.573459ms)
+✔ synthetic CLI through matrix, summary and HTML keeps ROI, unknown state and native counts distinct (763.723417ms)
+pitch coverage [ 16, 0.26953125 ] [ 8, 0.328125 ] [ 16, 0.42578125 ]
+x64 source offsets 64 89 89
+✔ chart → four passes → decoded RGBA (181.237916ms)
+✔ Curves & threshold on ramp (2.021916ms)
+✔ Halftone pitch and ink (113.988792ms)
+✔ Grid UV, guide width and shared edges (196.356458ms)
+semi-transparent samples per matte 85743
+✔ Pixel sort by contiguous selection, both directions and rotated axes (1.950417ms)
+✔ Wrapper, group, inverse, intersections and mask opacity (2.241875ms)
+✔ Tone landmark does not move and order matters (1.818625ms)
+✔ Repeatable seed, A B A, graph integrity (1.020208ms)
+✔ Alpha glyphs roundtrip and premultiplied blur on black and white (135.514209ms)
+✔ Independent complete recipe structures (5.195541ms)
+✔ Observed sequences of 16 Explore recipes and the footer (1.0195ms)
+✔ 43 documented partial sequences and selected masks, modes, counts (0.293959ms)
+K phase sweep 15.76078431372549 21.964705882352938
+✔ neutral HSV and exposure, hue wrap, primaries, CMY, ramp (5.663542ms)
+✔ hidden RGB does not tint visible edges, ink, paper or bypass (39.57575ms)
+✔ JPEG mismatch only with quantization damage, pinned elastic perimeter, Soft light (30.391833ms)
+✔ Halftone 256 phases, fixed K plate. Bound ink relative to the input mark only (259.923ms)
+✔ Draft integrates one-pixel stripes and ignores hidden channels in partial blocks (0.2105ms)
+✔ Keyboard layout punctuation and IME guard (0.118708ms)
+✔ V2 converts a copy, keeps saved exposure and does not resolve factory by name (0.911625ms)
+✔ Checkpoints and live UI order across 142 observed groups (9.787208ms)
+✔ Grid merge, Zoom Blur sampling and Pixel Sort cells alter different structures (46.14975ms)
+integrated black area [ 15.76078431372549, 15.76078431372549 ]
+✔ 4×4 mark translated two pixels keeps ink within the cell (30.796ms)
+✔ Hidden RGB, fractional edges, both mattes and paper modes (228.403ms)
+✔ Masks work on the input to their owner. Overlay never modifies output. (1.46625ms)
+✔ Mapped UV ignores seed and hard light uses the upper channel (25.84125ms)
+✔ Portrait comparator uses actual dimensions, explicit ID and half-open exclusion (25.559333ms)
+✔ Empty stacks, independent instances and v1 migration (11.447042ms)
+✔ v1 catalog migration, per-channel curve points do not alias (13.588375ms)
+portrait pitch and ink [ [ 12, 0.3125 ], [ 6, 0.25 ], [ 12, 0.4236111111111111 ] ]
+✔ transparent RGB immunity 30 (5.167542ms)
+✔ transparent RGB immunity 56 (7.113667ms)
+✔ transparent RGB immunity 62 (4.921625ms)
+✔ transparent RGB immunity 28 (6.707209ms)
+✔ transparent RGB immunity 32 (5.005125ms)
+✔ W3C opaque endpoints (0.247375ms)
+✔ Gaussian aspect, internal Screen and zero opacity (16.981458ms)
+✔ smooth gradient is independent of reflection (2.498625ms)
+✔ blur edge, threshold, ringing, motion mask and direction (69.406625ms)
+✔ palette, cells, swirl and camera (67.215ms)
+✔ observed recipes (0.133875ms)
+✔ orthonormal DCT round trip, DC and quantizer gating (8.165625ms)
+✔ EV pivots, Oklab neutral and nonlinear knots (0.553292ms)
+✔ 2D grid merge removes both inner strokes. Frame-relative grain repeats at 2x (25.874292ms)
+✔ portrait halftone separates pitch from plate coverage and translation (186.060625ms)
+✔ PNG sprite stays inside the keyed region and shadow extends the mark (254.69125ms)
+✔ two blobs produce a caption above and a connection only between boxes (8.622708ms)
+✔ smooth masks restrict edited ROI through subtract, intersect and invert (7.544542ms)
+✔ Zoom Box changes impulse falloff along the radial line (8.2525ms)
+✔ all 220 saved 0.3 graphs migrate by copy without reapplying revised factory settings (25.987917ms)
+✔ Star glow retains faint taps along the selected ray and respects silhouette (52.565708ms)
+✔ Neutral grading, independent zone controls (4.527125ms)
+✔ Perspective neutral on odd and even aspects and valid edge-on (11.211167ms)
+✔ all modules visible RGBA invariant under hidden values, exact bypass and zero opacity (601.578208ms)
+✔ W3C SetLum clips white, hard mix is binary and used five times (0.3325ms)
+✔ Scatter keyed white is visible, film format controls color grain (19.167458ms)
+✔ all 220 archived v4 graphs migrate as copies, retaining recorded fields (19.858542ms)
+✔ Levels output lifts black, Red pad preserves Blue, thermal edges and debug are independent (6.39675ms)
+✔ six- versus three-blade response is off-focus, with fixed focal center (7.699125ms)
+✔ yellow plate separation leaves pure cyan, blue and magenta intact (0.529125ms)
+✔ Blob tracker all three regions, clear fourth quadrant (1.930083ms)
+✔ Double Hi-Res samples 560 horizontal addresses and resolves 16 independent swatches (11.169291ms)
+✔ key selection separates equal-luma colors and ignores luminance for fixed sprites (4.66625ms)
+✔ Pixel Sort colors gray only inside threshold and Before mask is a distinct stage (6.532084ms)
+✔ color grain format 120, relative scale and seed remain deterministic (28.069083ms)
+✔ mask previews and group Range ignore transparent RGB (9.894375ms)
+✔ grade strength mixes global and zonal response (39.598708ms)
+✔ Gradient map chromatic midpoint and achromatic path (2.055833ms)
+✔ overlay blends leave non-glyph pixels unchanged (295.413333ms)
+✔ blend list covers all modes and clipping (0.158ms)
+✔ narrow DOF ring changes far impulse (11.864708ms)
+✔ MacPaint Ink contour follows quantization (1.741417ms)
+✔ Pixel sort and Grid Split gates track kernel (0.29025ms)
+✔ Dither 18 swatches, strength and gamma 4 roundtrip (1.025292ms)
+✔ prefix cache reuse and invalidation (17.800084ms)
+✔ Combined ranges intersect with wraparound hue and shape is metric only on request (7.6315ms)
+✔ Layer Mix gate uses image and scan separately; outer opacity is independent (6.126834ms)
+✔ Three exact white islands yield two links and independent size cutoff; equal key with fixed size (2.450833ms)
+✔ Prism modes respond to pose controls, with seed coupled to irregularity (37.307375ms)
+✔ Text footprint and Star Glow keep uncovered alpha (21.552916ms)
+ℹ tests 81
+ℹ suites 0
+ℹ pass 81
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1637.207875
+
+> raster-still@1.0.0 build
+> vite build app --outDir ../dist --emptyOutDir && node scripts/offline.js
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 2246 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   7.54 kB │ gzip:  2.21 kB
+dist/assets/worker-BLkVwQW_.js  141.91 kB
+dist/assets/index-BaR5HHje.css   20.48 kB │ gzip:  6.08 kB
+dist/assets/index-DOF58Cij.js   206.28 kB │ gzip: 69.41 kB
+
+✓ built in 293ms
+Offline HTML built. Distribution excludes both native references.
+HTML_IDENTICAL
+npm run e2e
+
+> raster-still@1.0.0 e2e
+> node tests/browser.js
+
+3:48:13 PM [vite] (client) dependency optimized: fflate
+3:48:13 PM [vite] (client) optimized dependencies changed. reloading
+loaded Raster — Still image studio
+decoded export equals engine 720 1200
+PASS browser A/B/A, nested edits, crop, undo, masks, relink, batch isolation, reload, PNG, JPEG, narrow layout
+npm run offline
+
+> raster-still@1.0.0 offline
+> node tests/browser.js --offline
+
+loaded Raster — Still image studio
+decoded export equals engine 720 1200
+PASS browser A/B/A, nested edits, crop, undo, masks, relink, batch isolation, reload, PNG, JPEG, narrow layout
+node tests/editor.js --offline --keys
+PASS keyboard group moves, focus, menu, help, zoom, IME guards, rename, reopen, keyboard and button PNG e2697439899fe9d0b3d7c7111e8b6edba4012b1ad6080dc39601c06807d6946c
+PASS crop A → B replaced C → A, remove/undo, ZIP crop, Esc batch 1
+PASS H, paste event (editable and canvas), crop Shift+Alt and Escape, keyboard JPEG
+node tests/editor.js --offline
+Downloaded chart 1 512 512 adde5946f6b1375593b2f3074af882f855d03665b636697ce3fdc1adee9d13e7
+Downloaded chart 5 512 512 5d90407abe6b476570b3f63eaf0b4e11466ce74c41269d60bd0b3bb976c5730f
+PASS ordering, duplicate, selection, cancel, undo
+PASS media A/B/A, red overlay, ZIP 2/3, cancel finishes current
+PASS local storage favorite, save and update
+PASS curves, stops, perspective, scan, relink
+PASS mobile trial, commit, add, discard and layout
+npm run flows
+
+> raster-still@1.0.0 flows
+> node tests/flows4.js
+
+PASS Media A-D and D-A, Escape and empty space
+PASS Update B excludes A, no extra wrapper, Duplicate
+PASS Fold, eye, Escape on mask menu
+PASS Relink restores mask selection
+PASS Mobile repeated effect, cancel and single undo
+node tests/flows5.js
+PASS Neutral Add, six wheels and Undo
+PASS Curve point X to Y Tab and Escape without extra Undo
+PASS Midpoint click isolated to one segment, single Undo
+PASS B1 +0.5 B2 +2.0, reload and update B1 by origin then revision 2
+PASS Picker A, selection B before file acceptance, asset only A, Undo
+PASS 4:5 reciprocal, locked width then swap back
+PASS Shift range and clear, Mod A/D/B ZIP order
+node tests/boundaries.js
+browser 77 boundaries 1647
+npm run qa
+
+> raster-still@1.0.0 qa
+> node scripts/run4.js
+
+RUN 41791f69-a66 qa/v6/runs/41791f69-a66/
+27 MacPaint Edges 0 0
+27 MacPaint EdgeThreshold 0 0
+77 [
+  'Color grading',
+  'Exposure',
+  'Hue/saturation',
+  'Frame drop',
+  'Perspective'
+]
+BLOCKED_REFERENCE · private chart and poster unavailable
+BLOCKED_REFERENCE: missing private manifest 41791f69-a66
+[vite] connecting...
+[vite] connected.
+effect:color grading 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+offset 220 preview / PNG byte checks
+effect:color grading 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:halation 0 0
+effect:star glow 0 0
+effect:bloom 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+effect:blob tracker 0 0
+orbital 220 preview / PNG byte checks
+effect:color grading 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+atlas3 220 preview / PNG byte checks
+{
+  run: '41791f69-a66',
+  ids: 220,
+  explorePresets: 142,
+  footer: [ 'preset:pinkish off-white' ],
+  uiVerifiedDescriptors: 0,
+  historicalOverrides: 114,
+  unknownOverrideFrame: 80,
+  observedInstances: 832,
+  independentInstances: 833,
+  explore: 219,
+  added: [],
+  missing: [ 'preset:pinkish off-white' ],
+  activeBrowser: 0,
+  workerPNG: 0,
+  previewOnly: 0,
+  restoredBrowser: 0,
+  nodeDifferences: 0,
+  localCases: 660,
+  uiDownloads: 0,
+  localFields: 846,
+  localChanged: 844,
+  addRows: 973,
+  unknownAdd: 256,
+  settingRows: 10747,
+  unknownBindings: 3902,
+  blockedBindings: 176,
+  dropdowns: 88,
+  dropdownsWithSomeObserved: 88,
+  completeOptionLists: 0,
+  blockedOptionLists: 0,
+  unknownOptionLists: 88,
+  review: 165,
+  reviewWithProbe: 100,
+  previewsFromV3: 219,
+  resets: 0,
+  kiteDownloads: 0,
+  kitePreviewPass: 0,
+  kiteNodeDifferences: [],
+  domFields: 0,
+  rendererLock: '0b700a1b7184119bd07b8edf2b02f52cafb8735645339fd0c358be14d141f52a',
+  tidalDownloads: 0,
+  tidalPreviewPass: 0,
+  tidalNodeDifferences: [],
+  outcomeRepeats: 0,
+  prefixChecks: 0,
+  prefixUnchanged: 0,
+  appearance: 0,
+  reference: 'BLOCKED_REFERENCE',
+  referenceExact: 0,
+  matchedStatePNG: 0,
+  synthetic: [],
+  verifiedVendorState: 0
+}
+node tests/panels5.js
+PASS 846 descriptors 136 panels and locked controls
+node tests/interactions6.js
+PASS Preset highlight follows undo/redo/clear
+PASS Zero renders rename, tab and fold. Red direct point + Undo
+PASS Independent X/Y rotations and BR outside image after reopen
+PASS 10 hovers, 0 full. Custom #9/18, gamma 4 save/open, Strength 0 and Fishnet, actual PNG
+PASS 8/32 stops, clamped readout, 1px midpoint and undo
+PASS Same asset target slow A/fast B, B wins, one Undo
+PASS 1 success + 2 retries. ZIP before/after retry, links preserved
+node tests/state6.js
+PASS 3 synthetic Shift states and 3 rejected swaps
+CLEAN_OK

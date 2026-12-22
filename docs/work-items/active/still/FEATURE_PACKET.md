@@ -60,3 +60,11 @@ Yêu cầu trực tiếp về alpha, blend, blur, mask, màu, in, biến dạng,
 Phạm vi bảo trì được yêu cầu trên 13cbc1e, graph 5, còn mở v1–v4 qua bản sao. Không đổi skin, không video, không deploy. [Bàn giao](../../../../qa/v5/README.md) và [matrix](../../../../qa/v5/runs/qa5-13cbc1e-01/index.html) tách quan sát và quyết định độc lập.
 
 Trong clone có áp diff và không có QA riêng, npm ci, test, build, e2e, offline, editor, phím tắt, flows và qa chạy thành công. [CI local](../../../../qa/v5/logs/ci05.log) và [bổ sung 66/66](../../../../qa/v5/logs/supp05.log). 842 descriptor trên 135 trạng thái panel. 1.622 ca biên trong Chrome. 219 lượt tải project và PNG, 660 so sánh Worker, ARC và TIDAL mỗi ảnh 12/12 canvas trùng PNG Chrome. Giữ hạn chế Receipt Node, vân giấy và vật liệu thay thế. Hai PNG hãng thiếu state, không xác nhận parity. Xem phần capture trong báo cáo.
+
+## Raster 0.6 · 22/12/2026 · kiểm chứng local
+
+Bảo trì trong phạm vi người dùng giao trên 7966d31. Giữ editor ảnh tĩnh, nhận diện, HTML offline và cơ chế bản sao cho v1–v5. Không thêm video, không deploy. [Báo cáo, giới hạn và cách tái lập](../../../../qa/v6/README.md) và [bảng 220 ID](../../../../qa/v6/runs/qa6-7966d31-01/index.html).
+
+- [Clone độc lập](../../../../qa/v6/logs/release.log) qua npm ci, test 81/81, build, cmp HTML và npm run qa:full. [Kiểm cuối](../../../../qa/v6/logs/final.log) qua phím, e2e, offline, PNG, JPEG, asset và state. [Smoke](../../../../qa/v6/logs/smoke.log) có npm run qa. Không dùng gói riêng để build.
+- Kiểm 219 cặp project và PNG, 660 lượt Worker, 76 Add/Reset, 846 field giao diện, 267 lượt đổi mode và 27 tổ hợp panel × viewport. Bốn field chỉ preview không xuất. Có 56 khác biệt Node trong lượt field và 22 trong lượt mode. KITE và TIDAL mỗi ảnh 13/13 canvas full trùng PNG Chrome, Receipt khác Node.
+- [Kéo 4K](../../../../qa/v6/clean/drag.json) PNG xuất ngay trùng full. [Batch](../../../../qa/v6/runs/qa6-7966d31-01/multipart.json) 20 ảnh, 4 phần kiểm hash theo thứ tự. [Migration](../../../../qa/v6/runs/qa6-7966d31-01/migration-4.png) vẫn có khác biệt. Hai reference cũ APPEARANCE_ONLY. Cần snapshot, cặp PNG lặp và prefix đúng state. Không xác nhận parity.

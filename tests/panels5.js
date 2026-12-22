@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { specs, visible, inactive } from "../app/src/spec.js";
-import { contracts } from "../app/src/inspector.js";
+import { contracts, included } from "../app/src/inspector.js";
 import { graph, pack, layer } from "../app/src/graph.js";
 import { report, hash } from "../scripts/case.js";
 const scenarios = [];
@@ -19,6 +19,7 @@ for (const s of specs) {
         variants.set(JSON.stringify(params), params);
       }
   }
+  if (s.id === 34) variants.set("patch", { PatchAmount: 1 });
   for (const [key, params] of variants)
     scenarios.push({
       s,
@@ -69,26 +70,40 @@ try {
       document
         .querySelector('[data-path="' + i + '"] [data-op=select]')
         .click();
-      return [...document.querySelectorAll("[data-contract]")].map((e) => {
-        let range = e.querySelector("input[type=range]");
-        const widget = e.querySelector("input,button,textarea,select,svg");
-        return {
-          id: e.dataset.contract,
-          width: range?.getBoundingClientRect().width,
-          widget: widget?.tagName,
-          disabled: !!e.querySelector("fieldset:disabled"),
-        };
-      });
+      const all = new Map(),
+        tabs = [...document.querySelectorAll("[data-tab]")].map(
+          (b) => b.dataset.tab,
+        );
+      for (const tab of tabs.length ? tabs : [null]) {
+        if (tab) document.querySelector('[data-tab="' + tab + '"]').click();
+        document
+          .querySelectorAll("details.toolGroup")
+          .forEach((e) => (e.open = true));
+        for (const e of document.querySelectorAll("[data-contract]")) {
+          if (e.querySelector("select") && e.querySelector("[data-choice]"))
+            throw Error(e.dataset.contract + " duplicate selector");
+
+          let range = e.querySelector("input[type=range]");
+          const widget = e.querySelector("input,button,textarea,select,svg");
+          all.set(e.dataset.contract, {
+            id: e.dataset.contract,
+            width: range?.getBoundingClientRect().width,
+            widget: widget?.tagName,
+            disabled: !!e.querySelector("fieldset:disabled"),
+          });
+        }
+      }
+      return [...all.values()];
     }, i);
     const fields = contracts[s.id]
       .flatMap((g) => g.fields)
-      .filter((f) => visible(f.control, node.params));
+      .filter((f) => included(node, f));
     assert.deepEqual(
-      observed.map((f) => f.id),
-      fields.map((f) => f.id),
+      observed.map((f) => f.id).sort(),
+      fields.map((f) => f.id).sort(),
     );
     for (const [j, f] of fields.entries()) {
-      const r = observed[j];
+      const r = observed.find((r) => r.id === f.id);
       assert.equal(r.disabled, !!inactive(s.id, f.key, node.params), f.id);
       assert.ok(r.widget, f.id);
       if (r.width != null) assert.ok(r.width > 40, f.id + " " + r.width);

@@ -19,6 +19,8 @@ export const lock = {
       "io",
       "worker",
       "proxy",
+      "accelerate",
+      "gpu",
     ].map((k) => [k, sha(fs.readFileSync("app/src/" + k + ".js"))]),
   ),
   recipes: sha(JSON.stringify(recipes)),
@@ -32,12 +34,12 @@ export const lock = {
     restorationMismatch: 0,
     reference: "BLOCKED_REFERENCE",
     holdout:
-      "ARC 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical.",
+      "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical.",
   },
 };
 if (process.argv.includes("--freeze"))
   fs.writeFileSync(
-    "qa/v5/lock.json",
+    "qa/v6/lock.json",
     JSON.stringify({ ...lock, frozenAt: new Date().toISOString() }, null, 2),
     { flag: "wx" },
   );

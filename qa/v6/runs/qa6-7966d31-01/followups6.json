@@ -1,0 +1,226 @@
+{
+  "cases": [
+    {
+      "source": "363445bea8ee713778b77ae9b5976a9c850d4905cd8ac0117477414adc7ddde8",
+      "id": 32,
+      "key": "Signal",
+      "a": "RGB",
+      "b": "Chroma",
+      "ctx": {
+        "Warp": 0
+      },
+      "count": 0,
+      "changed": false,
+      "before": "2820c9e0dfaa9145aad176d88dc92b0671773bd7ed0d5cebcc7d9775a2fb4db6",
+      "after": "2820c9e0dfaa9145aad176d88dc92b0671773bd7ed0d5cebcc7d9775a2fb4db6"
+    },
+    {
+      "source": "363445bea8ee713778b77ae9b5976a9c850d4905cd8ac0117477414adc7ddde8",
+      "id": 32,
+      "key": "Signal",
+      "a": "RGB",
+      "b": "Chroma",
+      "ctx": {
+        "Warp": 11
+      },
+      "count": 5886,
+      "changed": true,
+      "before": "40da11e91f33cb15720cabc84991e71a4430b63504839e380d0991b68428b975",
+      "after": "1cbf3dbcb0478457f8ed207a64ec015715ef5fe651456809b25a64512dfa5271"
+    },
+    {
+      "source": "363445bea8ee713778b77ae9b5976a9c850d4905cd8ac0117477414adc7ddde8",
+      "id": 42,
+      "key": "Stone",
+      "a": "Prism",
+      "b": "Kaleidoscope",
+      "ctx": {
+        "Spin": 0
+      },
+      "count": 0,
+      "changed": false,
+      "before": "3f1f2a55d774d16b8ec274dbe2098c19468d79d4c788d641249b5ab950cd14c5",
+      "after": "3f1f2a55d774d16b8ec274dbe2098c19468d79d4c788d641249b5ab950cd14c5"
+    },
+    {
+      "source": "363445bea8ee713778b77ae9b5976a9c850d4905cd8ac0117477414adc7ddde8",
+      "id": 42,
+      "key": "Stone",
+      "a": "Prism",
+      "b": "Kaleidoscope",
+      "ctx": {
+        "Spin": -75
+      },
+      "count": 6143,
+      "changed": true,
+      "before": "d5af741cd913ab82034b8617544e952aa8522ba3647721723a9701652b964d11",
+      "after": "24a7513ced9582a4e1251451e31078346b3972a2af5ea66c2ecdbc9dcd1f0485"
+    },
+    {
+      "source": "1df8949b2e345ab8c00cb81fb6b83686e20a4080f969e5cd8b8d520a07cdaba2",
+      "id": 43,
+      "key": "Key",
+      "a": "#ffffff",
+      "b": "#28fc14",
+      "ctx": {
+        "ColorKey": true,
+        "SizeMode": "Fixed"
+      },
+      "count": 5821,
+      "changed": true,
+      "before": "222e36ebc515c39ed4f8d5416920f01ae016785b6b95a90a71649550921e35fa",
+      "after": "d1e8e1cc9dbe0ee5287e605211e41a75514fd1a84d881808f4873179406d82ba"
+    },
+    {
+      "source": "c6a83abf6afe8856f5cf54881716dfbca2bbddb491bf641fdfed4617476574bf",
+      "id": 74,
+      "key": "Minimum",
+      "a": 5,
+      "b": 117,
+      "ctx": {
+        "Connections": "Solid",
+        "Tolerance": 0,
+        "Markers": false
+      },
+      "count": 432,
+      "changed": true,
+      "before": "f973f43f42a2a80735c36025367fbc78e5e7b8d3ee0d34c1e7dbadb70071fe1e",
+      "after": "c6a83abf6afe8856f5cf54881716dfbca2bbddb491bf641fdfed4617476574bf"
+    },
+    {
+      "source": "c6a83abf6afe8856f5cf54881716dfbca2bbddb491bf641fdfed4617476574bf",
+      "id": 74,
+      "key": "LineWidth",
+      "a": 2,
+      "b": 13,
+      "ctx": {
+        "Connections": "Solid",
+        "Tolerance": 0,
+        "Markers": false
+      },
+      "count": 848,
+      "changed": true,
+      "before": "f973f43f42a2a80735c36025367fbc78e5e7b8d3ee0d34c1e7dbadb70071fe1e",
+      "after": "3f8b587ee01b71f4cec3cfe1ba61bda3975a87b487dbc7c3bae75d66c226e28d"
+    },
+    {
+      "source": "c6a83abf6afe8856f5cf54881716dfbca2bbddb491bf641fdfed4617476574bf",
+      "id": 74,
+      "key": "LineColor",
+      "a": "#c9ff36",
+      "b": "#28fc14",
+      "ctx": {
+        "Connections": "Solid",
+        "Tolerance": 0,
+        "Markers": false
+      },
+      "count": 176,
+      "changed": true,
+      "before": "f973f43f42a2a80735c36025367fbc78e5e7b8d3ee0d34c1e7dbadb70071fe1e",
+      "after": "d9dba8a201e8429e4c90271b1531722001e63a3918b422a74f2ac39eaad3abea"
+    },
+    {
+      "source": "c6a83abf6afe8856f5cf54881716dfbca2bbddb491bf641fdfed4617476574bf",
+      "id": 74,
+      "key": "Connections",
+      "a": "None",
+      "b": "Solid",
+      "ctx": {
+        "Connections": "Solid",
+        "Tolerance": 0,
+        "Markers": false
+      },
+      "count": 152,
+      "changed": true,
+      "before": "c58ca1688b0f608667f5514158761a56b26b4c85116a3813b3fe96895b4695d3",
+      "after": "f973f43f42a2a80735c36025367fbc78e5e7b8d3ee0d34c1e7dbadb70071fe1e"
+    },
+    {
+      "source": "c6a83abf6afe8856f5cf54881716dfbca2bbddb491bf641fdfed4617476574bf",
+      "id": 74,
+      "key": "Connections",
+      "a": "None",
+      "b": "Dashed",
+      "ctx": {
+        "Connections": "Solid",
+        "Tolerance": 0,
+        "Markers": false
+      },
+      "count": 84,
+      "changed": true,
+      "before": "c58ca1688b0f608667f5514158761a56b26b4c85116a3813b3fe96895b4695d3",
+      "after": "d4d98ef31ac3b839d3758824507f4774c13281dd502bf21e9dbc210c26e014b1"
+    }
+  ],
+  "ramps": [
+    {
+      "colors": [
+        "#ff0000",
+        "#00ff00"
+      ],
+      "quarters": [
+        [
+          228,
+          123,
+          0
+        ],
+        [
+          216,
+          164,
+          0
+        ],
+        [
+          191,
+          204,
+          0
+        ]
+      ]
+    },
+    {
+      "colors": [
+        "#000000",
+        "#ffffff"
+      ],
+      "quarters": [
+        [
+          34,
+          34,
+          34
+        ],
+        [
+          99,
+          99,
+          99
+        ],
+        [
+          174,
+          174,
+          174
+        ]
+      ]
+    },
+    {
+      "colors": [
+        "#ff0055",
+        "#ff5500"
+      ],
+      "quarters": [
+        [
+          255,
+          41,
+          71
+        ],
+        [
+          255,
+          60,
+          56
+        ],
+        [
+          255,
+          74,
+          38
+        ]
+      ]
+    }
+  ]
+}

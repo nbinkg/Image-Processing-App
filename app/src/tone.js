@@ -124,7 +124,79 @@ function grade(d, o, p, co, names) {
   return o;
 }
 // The inspector samples the same piecewise transfer as render.
-export function gradient(stops) {
+function polarColor(hex) {
+  const [L, a, b] = lab(...rgb(hex).map((x) => linear[x]));
+  return [L, Math.hypot(a, b), Math.atan2(b, a)];
+}
+function perceptual(a, b, t) {
+  const L = mix(a[0], b[0], t),
+    C = mix(a[1], b[1], t);
+  const h0 = a[1] < 1e-5 ? b[2] : a[2],
+    h1 = b[1] < 1e-5 ? h0 : b[2];
+  const h = h0 + t * Math.atan2(Math.sin(h1 - h0), Math.cos(h1 - h0));
+  const ab = Math.cos(h),
+    bb = Math.sin(h);
+  const linearRGB = (c) => {
+    const A = c * ab,
+      B = c * bb,
+      l = (L + 0.39633778 * A + 0.21580376 * B) ** 3,
+      m = (L - 0.10556135 * A - 0.06385417 * B) ** 3,
+      s = (L - 0.08948418 * A - 1.29148555 * B) ** 3;
+    return [
+      4.07674166 * l - 3.30771159 * m + 0.23096993 * s,
+      -1.268438 * l + 2.6097574 * m - 0.3413194 * s,
+      -0.00419609 * l - 0.70341861 * m + 1.7076147 * s,
+    ];
+  };
+  const outside = (x) => x.some((v) => v < -1e-6 || v > 1.000001);
+  let out = linearRGB(C);
+  if (outside(out)) {
+    let lo = 0,
+      hi = C;
+    for (let i = 0; i < 14; i++) {
+      const mid = (lo + hi) / 2;
+      if (outside(linearRGB(mid))) hi = mid;
+      else lo = mid;
+    }
+    out = linearRGB(lo);
+  }
+  return out.map((x) => encode(clamp(x)));
+}
+export function gradient(stops, model = "sRGB") {
+  if (model === "OKLCH") {
+    const polar = stops.map((s) => polarColor(s.color)),
+      cache = new Map();
+    return (t, k) => {
+      const q = Math.round(clamp(t) * 4096);
+      if (!cache.has(q)) {
+        const u = q / 4096,
+          i = stops.findIndex((s) => s.at >= u);
+        if (i <= 0)
+          cache.set(q, rgb(stops[i < 0 ? stops.length - 1 : 0].color));
+        else {
+          const a = stops[i - 1],
+            b = stops[i],
+            v = (u - a.at) / (b.at - a.at),
+            f =
+              v < a.mid ? (0.5 * v) / a.mid : 1 - (0.5 * (1 - v)) / (1 - a.mid);
+          cache.set(
+            q,
+            perceptual(
+              polar[i - 1],
+              polar[i],
+              a.mode === "Smooth"
+                ? f * f * (3 - 2 * f)
+                : a.mode === "Constant"
+                  ? Math.round(f)
+                  : f,
+            ),
+          );
+        }
+      }
+      return cache.get(q)[k];
+    };
+  }
+
   const points = stops.map((s) => ({ ...s, rgb: rgb(s.color) }));
   return (t, k) => {
     const i = points.findIndex((s) => s.at >= t);
@@ -144,7 +216,15 @@ export function gradient(stops) {
     );
   };
 }
-export function tone(id, d, w, h, p, base, assets, blend) {
+export function tone(id, d, w, h, p, ...args) {
+  if (id !== 0 || p.ShowZones || p.Strength === 1)
+    return composeTone(id, d, w, h, p, ...args);
+  if (!p.Strength) return d;
+  const out = composeTone(id, d, w, h, { ...p, Strength: 1 }, ...args);
+  for (let i = 0; i < out.length; i++) out[i] = mix(d[i], out[i], p.Strength);
+  return out;
+}
+function composeTone(id, d, w, h, p, base, assets, blend) {
   let o = d.slice(),
     co = Object.fromEntries(
       Object.entries(p)
@@ -203,7 +283,20 @@ export function tone(id, d, w, h, p, base, assets, blend) {
     id === 1
       ? [p.HueVsHue, p.HueVsSaturation, p.HueVsLight].map(transfer)
       : null;
-  const lut = id === 11 && p.Stops.length ? gradient(p.Stops) : null;
+  const lut =
+    id === 11
+      ? gradient(
+          p.Stops.length
+            ? p.Stops
+            : [p.Shadows, p.Middle, p.Highlights].map((color, i) => ({
+                color,
+                at: [0, p.Pivot, 1][i],
+                mode: p.Mode,
+                mid: 0.5,
+              })),
+          p.Interpolation,
+        )
+      : null;
   const heat =
     id === 12 && p.Gradient !== "Heat"
       ? gradient(

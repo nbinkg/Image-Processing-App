@@ -1,0 +1,85 @@
+import { chromium } from "playwright";
+import { createServer } from "vite";
+import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+const before = process.argv.includes("--before"),
+  root = before ? fs.mkdtempSync("profileBaseline6-") + "/" : "",
+  tag = before ? "before" : "after";
+if (before) {
+  const archive = execFileSync("git", ["archive", "7966d31", "app"], {
+    maxBuffer: 128 * 1024 * 1024,
+  });
+  execFileSync("tar", ["-xf", "-", "-C", root], { input: archive });
+  const f = root + "app/src/render.js";
+  const code = fs.readFileSync(f, "utf8");
+  fs.writeFileSync(
+    f,
+    code
+      .replace(
+        "let top = l.layers",
+        "const started=performance.now();let top = l.layers",
+      )
+      .replace(
+        "if (l.opacity === 1 && l.blend",
+        "if(!l.layers)globalThis.times?.push({id:l.id,ms:performance.now()-started});if (l.opacity === 1 && l.blend",
+      ),
+  );
+}
+const server = await createServer({
+  root: process.cwd() + "/" + root + "app",
+  optimizeDeps: { include: ["fflate"] },
+  server: { host: "127.0.0.1", hmr: false, watch: null },
+});
+const browser = await chromium.launch({
+  channel: process.env.CHANNEL || "chrome",
+});
+try {
+  await server.listen();
+  const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await p.goto(server.resolvedUrls.local[0]);
+  const results = await p.evaluate(async () => {
+    const { render } = await import("/src/render.js"),
+      { layer, graph } = await import("/src/graph.js"),
+      { recipes } = await import("/src/recipes.js");
+    const start = performance.now(),
+      img = new Image();
+    img.src = "/Fluxform.png";
+    await img.decode();
+    const canvas = new OffscreenCanvas(3840, 2160),
+      ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, 3840, 2160);
+    const src = ctx.getImageData(0, 0, 3840, 2160),
+      decodeDrawReadMs = performance.now() - start;
+    const rows = [];
+    for (const id of ["Shift", 30, 35, 60, 66, 72, "Abstract Comics"]) {
+      const g = graph([
+        typeof id === "number"
+          ? layer(id)
+          : recipes.find((r) => r.ref === "preset:" + id.toLowerCase()).node,
+      ]);
+      const passes = [];
+      globalThis.times = passes;
+      const t = performance.now();
+      const out = render(src, g, null, {}, null, { profile: passes });
+      rows.push({
+        id,
+        ms: performance.now() - t,
+        passes,
+        hash: [
+          ...new Uint8Array(await crypto.subtle.digest("SHA-256", out.data)),
+        ]
+          .map((n) => n.toString(16).padStart(2, "0"))
+          .join(""),
+      });
+    }
+    return { decodeDrawReadMs, rows };
+  });
+  fs.writeFileSync(
+    (process.env.PROFILE_DIR || "qa/v6") + "/" + tag + ".json",
+    JSON.stringify({ browser: browser.version(), ...results }, null, 2),
+  );
+} finally {
+  await browser.close();
+  await server.close();
+  if (before) fs.rmSync(root, { recursive: true });
+}

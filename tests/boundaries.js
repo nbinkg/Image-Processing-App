@@ -84,6 +84,27 @@ try {
         if (delta || alpha || black || white) row.errors.push(name);
       };
       await verify("Add", node);
+      const { mask, group } = await import("/src/graph.js");
+      for (const outer of [false, true]) {
+        const target = outer ? group("mask", [node]) : structuredClone(node);
+        target.masks = [
+          mask("Range"),
+          mask("Color", { operation: "Subtract", color: "#ff3344" }),
+          mask("Shape", { operation: "Intersect" }),
+        ];
+        await verify(outer ? "group" : "layer", target);
+        const preview = (im) =>
+          render(im, graph([target]), { path: "0", index: null }, assets);
+        const p = await lossless(preview(a)),
+          q = await lossless(preview(b));
+        if (
+          p.some(
+            (v, i) =>
+              v !== q[i] && (i % 4 === 3 || p[(i & ~3) + 3] || q[(i & ~3) + 3]),
+          )
+        )
+          row.errors.push("mask preview");
+      }
       if ([34, 44, 61, 40, 43].includes(spec.id))
         await verify(
           "conditional",

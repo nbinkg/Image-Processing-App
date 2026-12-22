@@ -786,6 +786,24 @@ extend(75, {
   InternalBlend: opt("Normal|Hard Light|Screen|Multiply|Overlay"),
 });
 export function inactive(id, key, p) {
+  if (id === 42 && key === "Seed" && !p.Irregularity)
+    return "Increase irregularity first.";
+  if (
+    id === 34 &&
+    ["ColorAmount", "ColorStage"].includes(key) &&
+    p.ColorMode === "Original"
+  )
+    return "Select Random or Rainbow.";
+  if (id === 58 && key === "GrainSoftness" && !p.Grain)
+    return "Increase grain first.";
+  if (
+    id === 30 &&
+    key === "Colors" &&
+    p.Palette === "Custom" &&
+    p.Swatches?.length > 1
+  )
+    return "Add or remove a custom swatch.";
+
   if (
     id === 36 &&
     ["QPosition", "QValue", "Mismatch"].includes(key) &&
@@ -800,7 +818,12 @@ export function inactive(id, key, p) {
     return "Increase noise blend first.";
   if (id === 73 && key === "Size" && p.RelativeSize)
     return "Set relative size to zero for pixels.";
-  if (id === 34 && key === "ColorBands" && !p.StripeMix)
+  if (
+    id === 34 &&
+    key === "ColorBands" &&
+    !p.StripeMix &&
+    p.ColorMode !== "Rainbow"
+  )
     return "Increase stripe mix first.";
   if (
     id === 26 &&
@@ -823,7 +846,13 @@ export function inactive(id, key, p) {
     (id === 59 && key === "GrainSize" && !p.Grain)
   )
     return "Increase Grain first.";
-  if (id === 34 && key === "Seed" && !p.Breaks && !p.PatchAmount)
+  if (
+    id === 34 &&
+    key === "Seed" &&
+    !p.Breaks &&
+    !p.PatchAmount &&
+    p.ColorMode !== "Random"
+  )
     return "Increase Breaks first.";
   if (id === 42 && key === "Seed" && !p.Irregularity)
     return "Increase Irregularity first.";
@@ -871,9 +900,10 @@ export function inactive(id, key, p) {
   if (id === 35) {
     if (p.Layout === "Mapped" && key === "Seed")
       return "Mapped uses the saved offsets. Choose Random to use Seed.";
-    if (key === "Background" && (!p.Hidden || p.Reveal))
-      return "Set Hidden above zero and turn off Reveal.";
-    if (key === "Reveal" && !p.Hidden) return "Set Hidden above zero.";
+    const hidden = p.HideInvert ? p.Hidden < 1 : p.Hidden > 0;
+    if (key === "Background" && (!hidden || p.Reveal))
+      return "Enable hidden tiles and turn off Reveal.";
+    if (key === "Reveal" && !hidden) return "Enable hidden tiles.";
     if (key.startsWith("Marker") && key !== "Marker" && p.Marker === "Off")
       return "Choose a marker shape.";
   }
@@ -1399,3 +1429,27 @@ v5(75, {
   Matte: false,
   InvertMatte: when(false, "Matte", true),
 });
+
+// Raster 6, local domains. Retain supported older values.
+extend(11, { Interpolation: opt("OKLCH|sRGB") }, 6);
+extend(
+  30,
+  { Swatches: { type: "swatches", value: [], when: ["Palette", "Custom"] } },
+  6,
+);
+specs[30].controls.Gamma.max = 5;
+specs[27].controls.Pattern.label = "Weave style";
+specs[27].controls.Patterns.label = "Density tones";
+specs[75].controls.InternalBlend.label = "Texture blend";
+specs[75].controls.Mix.label = "Texture opacity";
+specs[75].controls.Low.label = "Image low";
+specs[75].controls.High.label = "Image high";
+specs[75].controls.UnderLow.label = "Texture low";
+specs[75].controls.UnderHigh.label = "Texture high";
+choices(30, "Pattern", "Bayer 16|XOR|Fishnet");
+choices(30, "Palette", "Elevate|Primaries|Neon|Glacier|Ochre|Carbon");
+extend(34, { ColorStage: opt("After sort|Before sort") }, 6);
+choices(42, "Stone", "Crystal|Diamond|Drop|Quartz|Ball|Rod|Lens|Melted glass");
+choices(43, "Shape", "Crescent|Mix");
+specs[43].controls.SizeMode.value = "Fixed";
+extend(58, { GrainSoftness: n(0) }, 6);

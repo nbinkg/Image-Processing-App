@@ -70,7 +70,10 @@ try {
   const base = await hash();
   await fx(0);
   assert.ok(base === (await hash()));
-  assert.equal(await p.locator(".wheel").count(), 6);
+  for (const tab of ["Shadow", "Light", "Highlight", "Specular", "Black"]) {
+    await p.click('[data-tab="' + tab + '"]');
+    assert.equal(await p.locator(".wheel").count(), 2);
+  }
   await p.locator("[data-pad=Tint]").click({ position: { x: 20, y: 34 } });
   assert.ok(base !== (await hash()));
   await c("#undo");

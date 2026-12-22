@@ -1,4 +1,4 @@
-import { contracts } from "../app/src/inspector.js";
+import { contracts, included, toolTabs } from "../app/src/inspector.js";
 import fs from "node:fs";
 import { parse } from "csv-parse/sync";
 import { root, report, run, identity, rendererLock, hash } from "./case.js";
@@ -66,12 +66,13 @@ if (
   downloads = blocked;
 if (downloads === blocked || !fs.existsSync(root + "downloads.json"))
   report("downloads.json", blocked);
+const active = current("active6", {}).rows || [];
 const w = current("workers", {}).rows || {},
   probes = current("controls", []),
   receipts = current("catalog", {}).checks || {},
   reset = current("reset", {}).rows || {},
   outcomes = current("outcome", []),
-  arc = current("arc-ui", {}).rows || [],
+  arc = current("kite-ui", {}).rows || [],
   tidal = current("tidal-ui", {}).rows || [];
 const ui = Object.values(obs).flatMap((e) => e.ui || []);
 const fields = [],
@@ -123,7 +124,10 @@ for (const s of specs) {
       display: c.display,
       reset: e.reset?.controls[order]?.inputs,
       observedOptions: [...opts],
-      fullOptions: unknown,
+      fullOptions:
+        Array.isArray(c.fullOptions) && c.fullOptions.length
+          ? c.fullOptions
+          : unknown,
       access: c.access,
       unit: order === 1 ? "%" : unknown,
       modeTransitions: e.probes
@@ -171,7 +175,7 @@ for (const s of specs) {
       control.value,
       control.options,
       control.when ?? control.any,
-      visible(control, layer(s.id).params),
+      included(layer(s.id), f),
       inactive(s.id, key, layer(s.id).params) || "",
       p?.A,
       p?.B,
@@ -313,6 +317,7 @@ for (let r of [...specs, ...recipes]) {
     ).length;
   const prefixes = outcomes.filter((c) => c.id === id && c.repeat === 1);
   const holdout = tidal.find((t) => t.id === id);
+  const tested = active.filter((a) => a.id === r.id && !preset);
   const rec = {
     id,
     ux: receipts[id]?.rgba
@@ -323,12 +328,18 @@ for (let r of [...specs, ...recipes]) {
     control: preset
       ? e
         ? "v3 panel · " + e.frame + " · saved UNKNOWN"
-        : "BLOCKED"
+        : "UNKNOWN_DENOMINATOR"
       : edits +
         "/" +
         Object.keys(r.controls).length +
         " local change + repeat" +
-        (reset[id] ? " · Reset UI" : ""),
+        (reset[id] ? " · Reset UI" : "") +
+        (tested.length
+          ? " · DOM → Worker → PNG " +
+            tested.filter((t) => t.pngRGBA && t.restored).length +
+            " · Node differs " +
+            tested.filter((t) => t.status === "NODE_DIFFERENCE").length
+          : ""),
     recipe: preset
       ? node.layers
           .map(
@@ -344,11 +355,18 @@ for (let r of [...specs, ...recipes]) {
       " · " +
       (native.length
         ? native
-            .map((n) => (n.synthetic ? "SYNTHETIC " : "") + n.verdict)
+            .map(
+              (n) =>
+                (n.synthetic
+                  ? "SYNTHETIC "
+                  : n.measurement === "NODE_ONLY"
+                    ? "NODE_ONLY "
+                    : "BROWSER ") + n.verdict,
+            )
             .join(", ")
         : "BLOCKED_REFERENCE") +
       (arc.some((a) => a.id === id && a.previewEqual)
-        ? " · ARC UI ↔ PNG LOCAL_PASS"
+        ? " · KITE UI ↔ PNG LOCAL_PASS"
         : "") +
       (holdout
         ? " · TIDAL UI ↔ PNG " +
@@ -356,7 +374,12 @@ for (let r of [...specs, ...recipes]) {
           (holdout.nodeEqual ? "" : " · Node differs")
         : ""),
     observation: e ? "REFERENCE_PREVIEW · v3" : "BLOCKED_REFERENCE",
-    state: native.some((n) => !n.synthetic && n.referenceState === "VERIFIED")
+    state: native.some(
+      (n) =>
+        !n.synthetic &&
+        n.measurement === "BROWSER_DOWNLOAD" &&
+        n.referenceState === "VERIFIED",
+    )
       ? "VERIFIED_CASES_ONLY"
       : "UNKNOWN",
     source: old.source,
@@ -367,7 +390,7 @@ for (let r of [...specs, ...recipes]) {
     prefixes: prefixes.map((o) => ({
       fixture: o.fixture,
       key: o.key,
-      firstDeltaVersus04: o.v4?.firstDelta,
+      firstDeltaVersus05: o.v5?.firstDelta,
       noResponse: o.prefix
         .filter((p) => !p.roi.changed)
         .map((p) => p.render + " " + p.effect),
@@ -496,6 +519,13 @@ const totals = {
   missing: inventory
     .filter((r) => !explore.ids.includes(r.id))
     .map((r) => r.id),
+  activeBrowser: active.length,
+  workerPNG: active.filter((r) => r.after === r.pngRGBA && r.pngRGBA).length,
+  previewOnly: active.filter(
+    (r) => r.status === "PREVIEW_ONLY" && r.pngRGBA === r.before,
+  ).length,
+  restoredBrowser: active.filter((r) => r.restored).length,
+  nodeDifferences: active.filter((r) => r.status === "NODE_DIFFERENCE").length,
   localCases: cases.length,
   uiDownloads: inventory.filter((r) => r.ux.startsWith("Offline")).length,
   localFields: local.length,
@@ -508,15 +538,21 @@ const totals = {
   dropdowns: addOnly.length,
   dropdownsWithSomeObserved: addOnly.filter((c) => c.observedOptions.length)
     .length,
-  completeOptionLists: 0,
+  completeOptionLists: addOnly.filter(
+    (c) => Array.isArray(c.fullOptions) && c.fullOptions.length,
+  ).length,
+  blockedOptionLists: addOnly.filter((c) => c.access === "BLOCKED").length,
+  unknownOptionLists: addOnly.filter(
+    (c) => c.access !== "BLOCKED" && !Array.isArray(c.fullOptions),
+  ).length,
   review: review.length,
   reviewWithProbe: review.filter((r) => r[11] != null).length,
   previewsFromV3: inventory.filter((r) => r.observation.startsWith("REFERENCE"))
     .length,
   resets: Object.keys(reset).length,
-  arcDownloads: arc.length,
-  arcPreviewPass: arc.filter((t) => t.previewEqual).length,
-  arcNodeDifferences: arc.filter((t) => !t.nodeEqual).map((t) => t.id),
+  kiteDownloads: arc.length,
+  kitePreviewPass: arc.filter((t) => t.previewEqual).length,
+  kiteNodeDifferences: arc.filter((t) => !t.nodeEqual).map((t) => t.id),
   domFields: local.filter((r) => r[26] === "DOM_AT_ADD").length,
   rendererLock,
   tidalDownloads: tidal.length,
@@ -530,18 +566,31 @@ const totals = {
   appearance: Object.values(downloads.cases).filter(
     (n) => !n.synthetic && n.verdict === "APPEARANCE_ONLY",
   ).length,
-  reference: downloads.status,
+  reference: Object.values(downloads.cases).some(
+    (r) => r.measurement === "NODE_ONLY",
+  )
+    ? "NODE_ONLY"
+    : downloads.status,
   referenceExact: Object.values(downloads.cases).filter(
-    (c) => !c.synthetic && c.verdict === "PIXEL_EXACT",
+    (c) =>
+      !c.synthetic &&
+      c.measurement === "BROWSER_DOWNLOAD" &&
+      c.verdict === "PIXEL_EXACT",
   ).length,
   matchedStatePNG: Object.values(downloads.cases).filter(
-    (c) => !c.synthetic && c.referenceState === "VERIFIED",
+    (c) =>
+      !c.synthetic &&
+      c.measurement === "BROWSER_DOWNLOAD" &&
+      c.referenceState === "VERIFIED",
   ).length,
   synthetic: Object.values(downloads.cases)
     .filter((c) => c.synthetic)
     .map((c) => c.verdict),
   verifiedVendorState: Object.values(downloads.cases).filter(
-    (c) => !c.synthetic && c.referenceState === "VERIFIED",
+    (c) =>
+      !c.synthetic &&
+      c.measurement === "BROWSER_DOWNLOAD" &&
+      c.referenceState === "VERIFIED",
   ).length,
 };
 report("summary.json", totals);
@@ -551,6 +600,11 @@ report(
     id: s.ref,
     still: s.mode,
     groups: contracts[s.id],
+    tabs: toolTabs(s.id),
+    interaction: active.filter((a) => a.id === s.id),
+    localVisibility:
+      "app/src/inspector.js included + app/src/spec.js visible / inactive. Mode and disabled observations in panels5.json",
+    localReset: layer(s.id).params,
     native: fields.filter((r) => r.source === s.ref),
     reset: reset[s.ref],
     modeScenarios: variants.filter((v) => v.id === s.ref),
@@ -643,7 +697,7 @@ const escape = (x) =>
     .replaceAll(">", "&gt;");
 fs.writeFileSync(
   root + "index.html",
-  `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raster · QA 05</title><style>body{background:#181818;color:#eee;font:14px/1.55 system-ui;margin:3vw}a,summary,th{color:#dbfd78}table{border-collapse:collapse}td,th{padding:10px;vertical-align:top;text-align:left;border-bottom:1px solid #444}th{position:sticky;top:0;background:#222}td:first-child{min-width:200px}td:nth-child(4){width:33%}input{padding:12px;width:300px;margin:16px 0}details{max-width:27vw;font-size:12px}summary{cursor:pointer}</style><h1>Raster · QA 05</h1><p>${run} · 220 ID · ${cases.length} ca nội bộ · ${totals.appearance} mẫu ngoại hình · ${totals.matchedStatePNG} PNG hãng cùng trạng thái · ${totals.referenceExact} PIXEL_EXACT. Synthetic ${totals.synthetic.join(", ")}</p><p>Panel tham chiếu từ v3. Mở từng ID để xem phần còn thiếu. LOCAL_PASS chỉ so RGBA preview đầy đủ với PNG Raster.</p>${["matrix", "instances", "fields", "settings", "controls", "review"].map((k) => '<a href="' + k + '.csv">' + k + ".csv</a>").join("　")}<p><a href="contract.json">Inspector</a> · <a href="cases.json">Ca Worker</a> · <a href="inventory.json">Graph và yêu cầu capture</a> · <a href="summary.json">Tổng hợp</a>${outcomes.length ? ' · <a href="outcome.json">Prefix và ROI</a>' : ""}</p><input placeholder="Lọc ID, tên hoặc trạng thái…" oninput="for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())"><table><thead><tr><th>ID</th><th>UX</th><th>Control</th><th>Recipe</th><th>Output</th></tr></thead><tbody>${inventory
+  `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raster · QA 06</title><style>body{background:#181818;color:#eee;font:14px/1.55 system-ui;margin:3vw}a,summary,th{color:#dbfd78}table{border-collapse:collapse}td,th{padding:10px;vertical-align:top;text-align:left;border-bottom:1px solid #444}th{position:sticky;top:0;background:#222}td:first-child{min-width:200px}td:nth-child(4){width:33%}input{padding:12px;width:300px;margin:16px 0}details{max-width:27vw;font-size:12px}summary{cursor:pointer}</style><h1>Raster · QA 06</h1><p>${run} · 220 ID · ${cases.length} ca nội bộ · ${totals.appearance} mẫu ngoại hình · ${totals.matchedStatePNG} PNG hãng cùng trạng thái · ${totals.referenceExact} PIXEL_EXACT. Synthetic ${totals.synthetic.join(", ")}</p><p>Panel tham chiếu từ v3. Mở từng ID để xem phần còn thiếu. LOCAL_PASS chỉ so RGBA preview đầy đủ với PNG Raster.</p>${["matrix", "instances", "fields", "settings", "controls", "review"].map((k) => '<a href="' + k + '.csv">' + k + ".csv</a>").join("　")}<p><a href="contract.json">Inspector</a> · <a href="cases.json">Ca Worker</a> · <a href="inventory.json">Graph và yêu cầu capture</a> · <a href="summary.json">Tổng hợp</a>${outcomes.length ? ' · <a href="outcome.json">Prefix và ROI</a>' : ""}</p><input placeholder="Lọc ID, tên hoặc trạng thái…" oninput="for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())"><table><thead><tr><th>ID</th><th>UX</th><th>Control</th><th>Recipe</th><th>Output</th></tr></thead><tbody>${inventory
     .map(
       (r) =>
         "<tr><td>" +

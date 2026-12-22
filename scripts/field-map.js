@@ -55,6 +55,12 @@ export function mapping(spec, c, panel) {
   }
   if (path?.split("+").some((k) => !k.startsWith("@") && !spec.controls[k]))
     path = null;
+  if (
+    [35, 59, 62, 64].includes(spec.id) &&
+    c.widget.includes("param-plane") &&
+    ["Irregularity", "Direction", "Angle"].includes(path)
+  )
+    path = null;
   const id =
     spec.ref + "." + (path || [group, signature].filter(Boolean).join("."));
   if (!path)

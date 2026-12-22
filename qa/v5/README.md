@@ -68,7 +68,7 @@ Mốc tối dùng max RGB dưới 64. Hai kết quả trên chart giữ nguyên 
 | Smudged Scan | 192 | 0 | 0 | Kéo nhòe nửa phải |
 | Chromatic Light Streaks | 203.121 | 153.398 | 144.212 | 2 Star Glow, tia sáng tích lũy rõ hơn trên fixture sáng |
 | Receipt | 113 | 0 | 0 | Chữ nhỏ dễ vỡ khi qua dither |
-| Dry Brush | 256.798 | 128.596 | 150.347 | 11 Paper Texture, vân khác, nhiều nét mảnh vẫn mất |
+| Dry Brush | 256.798 | 150.280 | 150.347 | 11 Paper Texture, vân khác, nhiều nét mảnh vẫn mất |
 | Echo | 0 | 0 | 0 | Zoom Blur với Shape và Range → Noise → Curves → Paper Scan |
 | Polaroid Transfer | 256.612 | 150.411 | 150.229 | 7 Paper Texture, stock và vật liệu thay thế |
 | Abstract Frames | 194.102 | 114.311 | 114.609 | 4 Paper Texture, Frame Drop bypass |

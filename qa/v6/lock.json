@@ -1,0 +1,32 @@
+{
+  "engine": {
+    "jpeg": "a3c8fe30e915231c638ff2e1fbc6da07b2f6e741a1aa307774f412d837fa3d7f",
+    "core": "20e3693233fdc78f5ec84b54db5882acaf16aadd69a83e30d1a2a562296b94eb",
+    "tone": "2d9cf8f064a4d7a8de0efecc2d630de4ac0f0003d16de7830e20963695502617",
+    "spatial": "a7ddb0eb5de114224a4f11fe9f9375a0143ad93412d66802b11b31c422c85841",
+    "draw": "5d0d59e265d2ba4921e0911434a45861004de6aec45d729bad96396a93d6c394",
+    "blur": "6c8242c7ecb14b7aa17384d02a544a37137a463bee01cad72fb6678ddf67df58",
+    "spec": "71bb0f4d368e7f85dab727a503a475b172aa0f134fde13799ea48baf9c3c1e20",
+    "graph": "ef7783087d68ddfab55e92451b716252664ea6b0000842bb3b8e5087987087cf",
+    "render": "2485a87db1dd6287578945a3f1c6f8a8bffa48d7ca39527d247615c7bb63eed0",
+    "recipes": "1bf436919e631454191f28796f1bf4f6b59d22f8d36f4331a9023c1da22622b7",
+    "io": "ae5930b50df5bd302463968510167a141e938fe59543e13a6d2bfb9a4eb2c6d9",
+    "worker": "24bed4be97b6c28cf1d9aa58cb60b1babc8ea1ac516bd3e2dbda0de7ad360908",
+    "proxy": "d59215a4d91c2f6a37726a1e13c3398b995d218977b8e2692e0e2b8d6ca06e2b",
+    "accelerate": "1a4659208336fa36f6e37ca263b02299f77f2ca4d44d08f2c88da1b921f02322",
+    "gpu": "d0680335091ec143b1e48126c70a4d23025399734e9c4c45c014daf05c3ec22f"
+  },
+  "recipes": "705d294312f3a448913aa15a86dcc799ec3916809d4eb8eb1bed31eeb52974f5",
+  "controls": "636bc21ba25eab0714582979b3054175af339fa2b00a965ff517b998cb11dce3",
+  "measure": "afee671e98691b9c55a64c1a127315d89d21b682d314aed82829205fa645910f",
+  "comparator": "8e78b865cb29817f39884d97d3183f0d74f5b337972d0ef935c71617c86342d4",
+  "checks": {
+    "rgbaMismatch": 0,
+    "widthMismatch": 0,
+    "heightMismatch": 0,
+    "restorationMismatch": 0,
+    "reference": "BLOCKED_REFERENCE",
+    "holdout": "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
+  },
+  "frozenAt": "2026-12-22T08:33:22.870Z"
+}

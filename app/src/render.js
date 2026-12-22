@@ -1,3 +1,4 @@
+import { mappedGrid, fastGrid } from "./accelerate.js";
 import { core, rgb, lum, clamp, rad } from "./core.js";
 import { tone, mix, hue } from "./tone.js";
 import { spatial, print, sort } from "./spatial.js";
@@ -22,6 +23,10 @@ function visibleData(d) {
 function run(l, d, w, h, base, assets) {
   let id = l.id,
     args = [id, d, w, h, l.params, base, assets, blend];
+  if (id === 35) {
+    const config = mappedGrid(w, h, l.params);
+    if (config) return fastGrid(d, w, h, l.params, config);
+  }
   if ([2, 13, 35, 60].includes(id)) return core(...args);
   if ([19, 23, 24, 64, 65, 66, 67, 68, 69, 70, 71, 72].includes(id))
     return blur(...args);
@@ -35,6 +40,20 @@ function run(l, d, w, h, base, assets) {
 }
 export function blend(a, b, mode) {
   switch (mode) {
+    case "Linear Burn":
+      return Math.max(0, a + b - 255);
+    case "Linear Dodge":
+      return Math.min(255, a + b);
+    case "Linear Light":
+      return clamp(a + 2 * b - 255, 255);
+    case "Pin Light":
+      return b < 128 ? Math.min(a, 2 * b) : Math.max(a, 2 * b - 255);
+    case "Vivid Light":
+      return b < 128
+        ? blend(a, 2 * b, "Color Burn")
+        : blend(a, 2 * b - 255, "Color Dodge");
+    case "Divide":
+      return b === 0 ? 255 : Math.min(255, (255 * a) / b);
     case "Hard Mix":
       return a + b >= 255 ? 255 : 0;
     case "Hard Light":
@@ -90,8 +109,9 @@ export function coverage(masks, d, i, w, h) {
   for (let m of masks) {
     if (m.enabled === false) continue;
     if (t === null) t = m.operation === "Add" ? 0 : 1;
-    let X = x - m.x,
-      Y = y - m.y,
+    const metric = m.type === "Shape" && m.geometry === "Circle";
+    let X = (x - m.x) * (metric ? w / Math.min(w, h) : 1),
+      Y = (y - m.y) * (metric ? h / Math.min(w, h) : 1),
       r = m.feather || 0.000001,
       a = 0;
     const c = Math.cos(m.angle * rad),
@@ -114,7 +134,24 @@ export function coverage(masks, d, i, w, h) {
     if (m.type === "Gradient")
       a = clamp(m.ramp === "Reflected" ? 1 - Math.abs(u) / r : u / r + 0.5);
     if (m.type === "Gradient" && m.curve === "Smooth") a = a * a * (3 - 2 * a);
-    if (m.type === "Range") {
+    if ((m.type === "Range" || m.type === "Color") && !d[i + 3]) a = 0;
+    else if (m.type === "Range" && m.channel === "Combined") {
+      const R = d[i],
+        G = d[i + 1],
+        B = d[i + 2],
+        mx = Math.max(R, G, B),
+        mn = Math.min(R, G, B);
+      const band = (v, lo, hi, soft, wrap = false) => {
+        let dist =
+          wrap && lo > hi ? Math.max(v - lo, hi - v) : Math.min(v - lo, hi - v);
+        if (lo === 0 && hi === 1) return 1;
+        return soft ? clamp(dist / soft + 0.5) : Number(dist >= 0);
+      };
+      a =
+        band((mx + mn) / 510, m.lightLow, m.lightHigh, m.lightSoft) *
+        band((mx - mn) / (mx || 1), m.satLow, m.satHigh, m.satSoft) *
+        band(hue(R, G, B), m.hueLow, m.hueHigh, m.hueSoft, true);
+    } else if (m.type === "Range") {
       let R = d[i],
         G = d[i + 1],
         B = d[i + 2],
@@ -130,8 +167,7 @@ export function coverage(masks, d, i, w, h) {
           ? Math.max(z - m.low, m.high - z)
           : Math.min(z - m.low, m.high - z);
       a = m.feather === 0 ? Number(diff >= 0) : clamp(diff / r + 0.5);
-    }
-    if (m.type === "Color") {
+    } else if (m.type === "Color") {
       let c = rgb(m.color);
       a = clamp(
         (m.size -
@@ -163,7 +199,37 @@ export function crop(src, rect) {
   }
   return { width, height, data };
 }
-export function render(src, g, show = null, assets = {}, debug = null) {
+// W3C non-separable blends use the backdrop lightness except for Luminosity.
+function componentBlend(d, t, i, mode) {
+  const lum = (v) => 0.3 * v[i] + 0.59 * v[i + 1] + 0.11 * v[i + 2],
+    span = (v) =>
+      Math.max(v[i], v[i + 1], v[i + 2]) - Math.min(v[i], v[i + 1], v[i + 2]);
+  const base = mode === "Saturation" || mode === "Luminosity" ? d : t;
+  const L = lum(base),
+    target = lum(mode === "Luminosity" ? t : d);
+  let scale =
+    mode === "Hue" || mode === "Saturation"
+      ? span(base)
+        ? span(base === d ? t : d) / span(base)
+        : 0
+      : 1;
+  const low = L - Math.min(base[i], base[i + 1], base[i + 2]),
+    high = Math.max(base[i], base[i + 1], base[i + 2]) - L;
+  if (low) scale = Math.min(scale, target / low);
+  if (high) scale = Math.min(scale, (255 - target) / high);
+  return [0, 1, 2].map((k) => target + scale * (base[i + k] - L));
+}
+export function render(
+  src,
+  g,
+  show = null,
+  assets = {},
+  debug = null,
+  ctx = {},
+) {
+  const cache = !debug && !show && ctx.cache;
+  if (cache) cache.begin(src, g, assets);
+
   validate(g);
   assets = Object.fromEntries(
     Object.entries(assets).map(([key, a]) => [
@@ -171,9 +237,16 @@ export function render(src, g, show = null, assets = {}, debug = null) {
       { ...a, data: visibleData(a.data) },
     ]),
   );
-  let { width: w, height: h, data: base } = crop(src, g.crop),
+  let {
+      width: w,
+      height: h,
+      data: base,
+    } = cache ? (cache.base ??= crop(src, g.crop)) : crop(src, g.crop),
     maskPreview;
-  function compose(list, d, path = "") {
+  const safeBase = cache
+    ? (cache.safe ??= visibleData(base))
+    : visibleData(base);
+  function compose(list, d, path = "", prefix = "") {
     for (let [j, l] of list.entries()) {
       let ref = path + j;
       if (ref === show || ref === show?.path) {
@@ -203,49 +276,74 @@ export function render(src, g, show = null, assets = {}, debug = null) {
         if (debug && debug.uid === l.uid) params[debug.key] = true;
         active = { ...l, params };
       }
+      const key = cache ? cache.key(prefix, active) : "";
+      const prior = cache && cache.get(key);
+      const start = ctx.profile && performance.now();
+      const overlay = l.id === 73 || l.id === 74;
+      if (prior) {
+        d = prior;
+        prefix = key;
+        ctx.profile?.push({ id: l.id, hit: true });
+        continue;
+      }
+      const oldPrefix = prefix;
+      prefix = key;
+      const store = (value) => {
+        if (cache) cache.set(key, value);
+        return value;
+      };
+      const safe = d === base ? safeBase : visibleData(d);
+      const gpu =
+        ctx.gpu &&
+        !l.layers &&
+        [35, 66].includes(l.id) &&
+        ctx.gpu(safe, w, h, l.params, l.id);
       let top = l.layers
-        ? compose(l.layers, d, ref + ".")
-        : run(active, visibleData(d), w, h, visibleData(base), assets);
-      if (l.opacity === 1 && l.blend === "Normal" && !l.masks.length) {
-        d = top;
+        ? compose(l.layers, d, ref + ".", oldPrefix)
+        : gpu || run(active, safe, w, h, safeBase, assets);
+      if (!l.layers)
+        ctx.profile?.push({
+          id: l.id,
+          ms: performance.now() - start,
+          backend: gpu ? "WebGL2" : "CPU",
+        });
+      if (
+        !overlay &&
+        l.opacity === 1 &&
+        l.blend === "Normal" &&
+        !l.masks.length
+      ) {
+        d = store(top);
         continue;
       }
       let out = d.slice();
+      const nonsep = ["Luminosity", "Hue", "Saturation", "Color"].includes(
+        l.blend,
+      );
       for (let i = 0; i < d.length; i += 4) {
         let f = l.opacity * coverage(l.masks, d, i, w, h);
-        if (!f) continue;
+        if (!f || (overlay && !top[i + 3])) continue;
         let a = d[i + 3],
           b = top[i + 3],
-          alpha = mix(a, b, f);
+          alpha = overlay ? a + f * b * (1 - a / 255) : mix(a, b, f);
         out[i + 3] = alpha;
-        const luminosity = l.blend === "Luminosity";
-        let L = 0,
-          target = 0,
-          scale = 1;
-        if (luminosity) {
-          const Y = (v) => 0.3 * v[i] + 0.59 * v[i + 1] + 0.11 * v[i + 2];
-          L = Y(d);
-          target = Y(top);
-          const lo = Math.min(d[i], d[i + 1], d[i + 2]) - L,
-            hi = Math.max(d[i], d[i + 1], d[i + 2]) - L;
-          if (target + lo < 0) scale = -target / lo;
-          if (target + hi > 255) scale = (255 - target) / hi;
-        }
+        const components = nonsep ? componentBlend(d, top, i, l.blend) : null;
         for (let k = 0; k < 3; k++) {
           let x = d[i + k],
             y = top[i + k],
             v = mix(
               y,
-              l.blend === "Luminosity"
-                ? target + (x - L) * scale
-                : blend(x, y, l.blend),
+              components ? components[k] : blend(x, y, l.blend),
               a / 255,
             );
           out[i + k] =
-            alpha === 0 ? mix(x, v, f) : ((1 - f) * a * x + f * b * v) / alpha;
+            alpha === 0
+              ? x
+              : ((1 - (overlay ? (f * b) / 255 : f)) * a * x + f * b * v) /
+                alpha;
         }
       }
-      d = out;
+      d = store(out);
     }
     return d;
   }
@@ -255,7 +353,11 @@ export function render(src, g, show = null, assets = {}, debug = null) {
     for (let i = 0; i < overlay.length; i += 4) {
       let a = (maskPreview[i] / 255) * 0.58;
       for (let k = 0; k < 3; k++)
-        overlay[i + k] = mix(result[i + k], k === 0 ? 255 : 28, a);
+        overlay[i + k] = mix(
+          result[i + 3] ? result[i + k] : 0,
+          k === 0 ? 255 : 28,
+          a,
+        );
       overlay[i + 3] = mix(result[i + 3], 255, a);
     }
     return { width: w, height: h, data: overlay };

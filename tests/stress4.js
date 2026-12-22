@@ -2,6 +2,8 @@ import { chromium } from "playwright";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { createCanvas } from "@napi-rs/canvas";
+import { graph, layer } from "../app/src/graph.js";
+import { render } from "../app/src/render.js";
 import { unzipSync } from "fflate";
 import { decode } from "fast-png";
 import assert from "node:assert/strict";
@@ -10,7 +12,8 @@ const server = await chromium.launchServer({
   channel: process.env.CHANNEL || "chrome",
 });
 const browser = await chromium.connect(server.wsEndpoint());
-const dir = scratch + "stress/";
+const multipart = process.argv.includes("--multipart"),
+  dir = scratch + (multipart ? "multi/" : "stress/");
 fs.mkdirSync(dir, { recursive: true });
 let stats = {
   browser: browser.version(),
@@ -107,8 +110,14 @@ try {
     await page.fill('input[type=number][data-field="params.Exposure"]', "0.6");
     await page.keyboard.press("Enter");
     await page.click("[data-key=e72]");
+    if (multipart) await page.click("[data-key=e61]");
     await page.click("[data-key=e76]");
-    stats.stack = ["Exposure .6", "Gaussian blur", "Noise"];
+    stats.stack = [
+      "Exposure .6",
+      "Gaussian blur",
+      ...(multipart ? ["Paper scan"] : []),
+      "Noise",
+    ];
     await ready();
     await page.click("[data-tool=media]");
     await page.click("#selectAll");
@@ -131,18 +140,40 @@ try {
       });
       window.begin = performance.now();
     });
-    const req = page.waitForEvent("download", { timeout: 650000 });
+    const parts = [],
+      names = [];
+    if (multipart)
+      await page.evaluate(() => {
+        const post = Worker.prototype.postMessage;
+        Worker.prototype.postMessage = function (m, ...args) {
+          if (m.archive) m.archive.limit = 128 * 1024 * 1024;
+          return post.call(this, m, ...args);
+        };
+      });
+    page.on("download", (d) => {
+      names.push(d.suggestedFilename());
+      parts.push(d.saveAs(dir + "part-" + parts.length + ".zip"));
+    });
     await page.click("#go");
-    const dl = await req;
-    const filePath = dir + "result.zip";
-    await dl.saveAs(filePath);
+    await page.waitForFunction(
+      () => document.querySelector("#jobs").dataset.closed,
+      null,
+      { timeout: 650000 },
+    );
+    await page.waitForTimeout(500);
+    await Promise.all(parts);
+    stats.parts = names;
+    if (multipart) assert.ok(parts.length > 1);
     Object.assign(
       stats,
       await page.evaluate(() => {
         let times = latency.sort((a, b) => a - b);
         return {
           elapsed: performance.now() - begin,
-          closeZipMs: performance.now() - done.at(-1),
+          closeZipMs:
+            Number(document.querySelector("#jobs").dataset.closed) -
+            Number(document.querySelector("#jobs").dataset.closing),
+          saveReturnedMs: performance.now() - done.at(-1),
           jobTimes: done.map((t, i) => t - (done[i - 1] || begin)),
           heartbeatP95: times[Math.floor(times.length * 0.95)],
           heartbeatMax: times.at(-1),
@@ -150,18 +181,36 @@ try {
       }),
     );
     stats.endKiB = rss();
-    const bytes = fs.readFileSync(filePath);
-    stats.zipBytes = bytes.length;
-    const list = Object.values(unzipSync(bytes));
+    const entries = {};
+    stats.zipBytes = 0;
+    for (const i of parts.keys()) {
+      const bytes = fs.readFileSync(dir + "part-" + i + ".zip");
+      stats.zipBytes += bytes.length;
+      Object.assign(entries, unzipSync(bytes));
+    }
+    const list = Object.values(entries);
+    stats.names = Object.keys(entries);
+    stats.expected = [];
     assert.equal(list.length, 20);
-    stats.hashes = list.map((b) => {
+    stats.hashes = list.map((b, i) => {
+      assert.equal(stats.names[i], i + 1 + "-" + i + "-raster.png");
+      const src = decode(fs.readFileSync(files[i])),
+        g = graph([
+          layer(3, { Exposure: 0.6 }),
+          layer(72),
+          ...(multipart ? [layer(61)] : []),
+          layer(76),
+        ]);
+      const expected = hash(render(src, g).data);
+      stats.expected.push({ input: hash(src.data), expected });
       let img = decode(b);
       assert.equal(img.width, 3840);
       assert.equal(img.height, 2160);
+      assert.equal(hash(img.data), expected);
       return hash(img.data);
     });
     assert.equal(new Set(stats.hashes).size, 20);
-    report("batch.json", stats);
+    report(multipart ? "multipart.json" : "batch.json", stats);
   }
   console.log("PASS", JSON.stringify(stats).slice(0, 380));
 } finally {

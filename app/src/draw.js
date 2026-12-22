@@ -40,13 +40,24 @@ export function bitmap(id, d, w, h, p) {
   let palette, a, b;
   if (id === 30) {
     const swatches = {
+      Elevate: "211641 5643cd fa6181 ffb55c fff4dd",
+      Primaries: "121219 253bea e72229 ffe117 ffffff",
+      Neon: "0a051a 8526fa ff2872 23fbd2 cafa03",
+      Glacier: "091731 354c83 68a3ca a8e5ef f1f5ff",
+      Ochre: "281b15 693512 d4832d f8c368 fff4dc",
+      Carbon: "0c1118 384250 657179 a5a8ac e9e7dc",
       Sunset: "210c32 462951 903354 d8495f ff8950 ffc566 ffe2ab",
       Game: "123834 2d574c 479671 84be58 d6ed87",
       Forest: "10221b 404229 12675a 4d874a 879e64 e3c57c dff3bc",
       Mono: "101010 303030 585858 777777 a0a0a0 d9d9d9 ffffff",
       Ocean: "101037 1e225e 513986 005e87 0084aa 1bafb5 37ebff",
     };
-    if (swatches[p.Palette]) {
+    if (p.Palette === "Custom" && p.Swatches?.length >= 2) {
+      palette = p.Swatches.map(rgb);
+      p = { ...p, Colors: palette.length };
+      a = palette[0];
+      b = palette.at(-1);
+    } else if (swatches[p.Palette]) {
       const base = swatches[p.Palette].split(" ").map((v) => rgb("#" + v));
       palette = Array.from({ length: p.Colors }, (_, i) => {
         const u = (i * (base.length - 1)) / (p.Colors - 1),
@@ -119,8 +130,7 @@ export function bitmap(id, d, w, h, p) {
           Math.abs(t - sample(sx + p.EdgeWidth, sy)) +
           Math.abs(t - sample(sx, sy + p.EdgeWidth));
         t = (p.Blur ? avg : t) + p.Sharpen * (t - avg);
-        if (p.Edges !== "Off" && edge > p.EdgeThreshold)
-          t = p.Edges === "Shade" ? t * 0.5 : 0;
+        if (p.Edges === "Shade" && edge > p.EdgeThreshold) t *= 0.5;
         q = (bayer[(u % 4) + 4 * (v % 4)] + 0.5) / 16;
         let thr =
           p.Pattern === "Weave"
@@ -145,7 +155,15 @@ export function bitmap(id, d, w, h, p) {
                 0.5) /
               64
             : thr;
-        o.set(rgb(density / 37 > pattern ? p.Paper : p.Ink), i);
+        o.set(
+          rgb(
+            !(p.Edges === "Ink" && edge > p.EdgeThreshold) &&
+              density / 37 > pattern
+              ? p.Paper
+              : p.Ink,
+          ),
+          i,
+        );
       }
       if (id === 26) {
         q =
@@ -257,11 +275,7 @@ export function bitmap(id, d, w, h, p) {
 export function draw(id, d, w, h, p, base, assets) {
   const canvas = new OffscreenCanvas(w, h),
     c = canvas.getContext("2d");
-  if (id === 73 || id === 74) {
-    let a = c.createImageData(w, h);
-    a.data.set(d);
-    c.putImageData(a, 0, 0);
-  } else {
+  if (id !== 73 && id !== 74) {
     c.fillStyle = p.Paper;
     c.fillRect(0, 0, w, h);
   }
@@ -301,7 +315,7 @@ export function draw(id, d, w, h, p, base, assets) {
       let i = ((j % nx) + ((j / nx) | 0) * w) * stride * 4;
       bits[j] =
         d[i + 3] > 0 &&
-        Math.hypot(d[i] - key[0], d[i + 1] - key[1], d[i + 2] - key[2]) <
+        Math.hypot(d[i] - key[0], d[i + 1] - key[1], d[i + 2] - key[2]) <=
           442 * p.Tolerance
           ? 1
           : 0;
@@ -484,9 +498,7 @@ export function draw(id, d, w, h, p, base, assets) {
             p.Size *
             0.6 *
             (1 - p.Variation * rand(x, y, p.Seed + 2)) *
-            (p.SizeMode === "Fixed" || p.ColorKey
-              ? 1
-              : Math.sqrt(p.Original ? 0.66 : 1 - t));
+            (p.SizeMode === "Fixed" ? 1 : Math.sqrt(p.Original ? 0.66 : 1 - t));
         c.beginPath();
         if (sprite) {
           c.save();
@@ -496,13 +508,22 @@ export function draw(id, d, w, h, p, base, assets) {
           c.restore();
           continue;
         }
-        if (p.Shape === "Star")
+        const shape =
+          p.Shape === "Mix"
+            ? ["Circle", "Star", "Square", "Crescent"][
+                Math.floor(rand(x, y, p.Seed + 9) * 4)
+              ]
+            : p.Shape;
+        if (shape === "Crescent") {
+          c.arc(u, v, r, Math.PI / 3, (5 * Math.PI) / 3);
+          c.arc(u + r, v, r, (4 * Math.PI) / 3, (2 * Math.PI) / 3, true);
+        } else if (shape === "Star")
           for (let j = 0; j < 10; j++) {
             let a = (j * Math.PI) / 5,
               len = j % 2 ? r * 0.4 : r;
             c.lineTo(u + Math.sin(a) * len, v - Math.cos(a) * len);
           }
-        else if (p.Shape === "Square") c.rect(u - r, v - r, r * 2, r * 2);
+        else if (shape === "Square") c.rect(u - r, v - r, r * 2, r * 2);
         else
           c.ellipse(
             u,
@@ -519,7 +540,7 @@ export function draw(id, d, w, h, p, base, assets) {
   return new Uint8ClampedArray(c.getImageData(0, 0, w, h).data);
 }
 
-function threshold(pattern, x, y, q) {
+export function threshold(pattern, x, y, q) {
   const a = (x % 8) - 3.5,
     b = (y % 8) - 3.5,
     frac = (t) => t - Math.floor(t);
@@ -534,6 +555,21 @@ function threshold(pattern, x, y, q) {
       return Math.hypot((x % 4) - 1.5, (y % 4) - 1.5) / 2.3;
     case "Bayer 2":
       return [1, 5, 7, 3][(x % 2) + 2 * (y % 2)] / 8;
+    case "Bayer 16": {
+      let idx = 0;
+      for (let s = 0; s < 4; s++)
+        idx = idx * 4 + [0, 2, 3, 1][((x >> s) & 1) + 2 * ((y >> s) & 1)];
+      return (idx + 0.5) / 256;
+    }
+    case "XOR":
+      return ((x ^ y) & 15) / 16;
+    case "Fishnet":
+      return (
+        Math.min(
+          Math.abs(((x + y) % 8) - 4),
+          Math.abs(((x - y + 8 * 10000) % 8) - 4),
+        ) / 4
+      );
     case "Bayer 8":
       return (
         (Math.floor(q * 16) * 4 +

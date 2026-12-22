@@ -1,0 +1,130 @@
+{
+  "browser": "159.0.8154.113",
+  "decodeDrawReadMs": 114.40000000037253,
+  "rows": [
+    {
+      "id": "Shift",
+      "ms": 2307.9000000003725,
+      "passes": [
+        {
+          "id": 76,
+          "ms": 309.5,
+          "backend": "CPU"
+        },
+        {
+          "id": 2,
+          "ms": 86,
+          "backend": "CPU"
+        },
+        {
+          "id": 60,
+          "ms": 1477.5,
+          "backend": "CPU"
+        },
+        {
+          "id": 35,
+          "ms": 98.19999999925494,
+          "backend": "CPU"
+        }
+      ],
+      "hash": "4b939895aaf23d46ca1cd9a0e09e4e7a43e1c6afb78fbd62baa25025cfaa538f"
+    },
+    {
+      "id": 30,
+      "ms": 364.40000000037253,
+      "passes": [
+        {
+          "id": 30,
+          "ms": 352,
+          "backend": "CPU"
+        }
+      ],
+      "hash": "a11212dc67283f189a94058cfb45e37f68878775efa85298c33f0b3d0a477acb"
+    },
+    {
+      "id": 35,
+      "ms": 1064.4000000003725,
+      "passes": [
+        {
+          "id": 35,
+          "ms": 1055.9000000003725,
+          "backend": "CPU"
+        }
+      ],
+      "hash": "10d2375dff1bc114c48b41ba415350568bc211a4ca672a48ea81ce349948ae91"
+    },
+    {
+      "id": 60,
+      "ms": 1884.1000000014901,
+      "passes": [
+        {
+          "id": 60,
+          "ms": 1874.1000000014901,
+          "backend": "CPU"
+        }
+      ],
+      "hash": "c37419c0c4cf6e12a721d53cd757561fa8a0e61952445c7552eb6144bf65b66f"
+    },
+    {
+      "id": 66,
+      "ms": 11408.300000000745,
+      "passes": [
+        {
+          "id": 66,
+          "ms": 11398.5,
+          "backend": "CPU"
+        }
+      ],
+      "hash": "f587aacb5a041d50e93e3ec16e169d763d3b9f9eac693be4e160f6e8fe5e0031"
+    },
+    {
+      "id": 72,
+      "ms": 2236.800000000745,
+      "passes": [
+        {
+          "id": 72,
+          "ms": 2228.2000000011176,
+          "backend": "CPU"
+        }
+      ],
+      "hash": "56e52efe2e4faa5e3f737b4420b0ff780c282cde2ad87d75d82ec5fb93b825df"
+    },
+    {
+      "id": "Abstract Comics",
+      "ms": 10848.900000000373,
+      "passes": [
+        {
+          "id": 72,
+          "ms": 2258.7999999988824,
+          "backend": "CPU"
+        },
+        {
+          "id": 2,
+          "ms": 83.59999999962747,
+          "backend": "CPU"
+        },
+        {
+          "id": 13,
+          "ms": 453,
+          "backend": "CPU"
+        },
+        {
+          "id": 35,
+          "ms": 93.70000000111759,
+          "backend": "CPU"
+        },
+        {
+          "id": 72,
+          "ms": 2611.9000000003725,
+          "backend": "CPU"
+        },
+        {
+          "id": 55,
+          "ms": 5009.799999998882,
+          "backend": "CPU"
+        }
+      ],
+      "hash": "50ed63b6f047c55beedfa81d210b202336881132f77f66ab06bbef43a5f101d8"
+    }
+  ]
+}

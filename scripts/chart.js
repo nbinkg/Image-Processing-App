@@ -5,7 +5,7 @@ import { decode, encode } from "fast-png";
 import { render } from "../app/src/render.js";
 import { recipes } from "../app/src/recipes.js";
 import { specs } from "../app/src/spec.js";
-import { graph, layer } from "../app/src/graph.js";
+import { graph, layer, validate } from "../app/src/graph.js";
 import { compare } from "./measure.js";
 import { artifact, run, report, identity, hash } from "./case.js";
 const dir =
@@ -46,8 +46,20 @@ for (const [file, rec] of Object.entries(manifest.records)) {
   }
   const src = read(rec.corresponding_input, rec.input_sha256),
     native = read(file, rec.sha256);
-  const g = graph([item.node ?? layer(item.id)]),
-    meta = identity(ref, rec.input_sha256, g, src.width, src.height, {
+  const g = rec.graph
+    ? validate(rec.graph)
+    : graph([item.node ?? layer(item.id)]);
+  if (rec.graph && hash(JSON.stringify(g)) !== rec.graphHash)
+    throw Error("Local graph hash mismatch " + ref);
+  const width = Math.min(
+      src.width - Math.min(src.width - 1, Math.round(src.width * g.crop[0])),
+      Math.max(1, Math.round(src.width * g.crop[2])),
+    ),
+    height = Math.min(
+      src.height - Math.min(src.height - 1, Math.round(src.height * g.crop[1])),
+      Math.max(1, Math.round(src.height * g.crop[3])),
+    ),
+    meta = identity(ref, rec.input_sha256, g, width, height, {
       frame: rec.frame ?? rec.playhead ?? "UNKNOWN",
       repeat: rec.repeat ?? 1,
     });
@@ -58,8 +70,20 @@ for (const [file, rec] of Object.entries(manifest.records)) {
     result.missing.push({ key, reason: "No current download" });
     continue;
   }
-  const local = downloaded ? decode(fs.readFileSync(png)) : render(src, g),
-    diff = new Uint8Array(src.width * src.height * 4);
+  const local = downloaded
+      ? decode(fs.readFileSync(png))
+      : render(
+          src,
+          g,
+          null,
+          Object.fromEntries(
+            Object.entries(rec.assets || {}).map(([key, a]) => [
+              key,
+              read(a.file, a.sha256),
+            ]),
+          ),
+        ),
+    diff = new Uint8Array(width * height * 4);
   const roi = rec.watermark?.comparison_exclusion_roi_xyxy_pixels_half_open;
   if (!roi && rec.watermark !== false) {
     result.missing.push({ key, reason: "Missing explicit watermark ROI" });
@@ -67,7 +91,30 @@ for (const [file, rec] of Object.entries(manifest.records)) {
   }
   // Explicit evidence binding is required. Matching pixels alone never proves state.
   const proof = rec.state;
+  const evidence = rec.nativeState;
+  if (rec.graph && proof && proof.graph !== meta.graph)
+    throw Error("State binding mismatch " + ref);
+  if (
+    evidence &&
+    (rec.nativeHash !== hash(JSON.stringify(evidence)) ||
+      evidence.graphHash !== meta.graph ||
+      evidence.input !== meta.input ||
+      evidence.output !== rec.sha256 ||
+      evidence.id !== ref ||
+      evidence.size !== meta.size ||
+      evidence.frame !== meta.frame ||
+      evidence.repeat !== meta.repeat ||
+      JSON.stringify(evidence.crop) !== JSON.stringify(meta.crop))
+  )
+    throw Error("Native snapshot mismatch " + ref);
   const verifiedState =
+    (manifest.synthetic === true ||
+      !!(
+        rec.graph &&
+        evidence?.layers?.length &&
+        evidence.seed != null &&
+        evidence.seed !== "UNKNOWN"
+      )) &&
     rec.referenceState === "VERIFIED" &&
     !!proof &&
     proof.run === meta.run &&
@@ -93,11 +140,14 @@ for (const [file, rec] of Object.entries(manifest.records)) {
   artifact(
     meta,
     (downloaded ? "ui" : "engine") + "-diff-" + rec.sha256,
-    encode({ width: src.width, height: src.height, data: diff }),
+    encode({ width, height, data: diff }),
   );
   result.cases[key] = {
     ...meta,
     ...score,
+    localHash: hash(local.data),
+    nativeSnapshotHash: rec.nativeHash,
+    measurement: downloaded ? "BROWSER_DOWNLOAD" : "NODE_ONLY",
     reference: rec.sha256,
     recordHash: hash(JSON.stringify(rec)),
     referenceState: verifiedState ? "VERIFIED" : "UNKNOWN",

@@ -15,6 +15,16 @@ export const modes = [
   "Color Burn",
   "Exclusion",
   "Subtract",
+  "Linear Burn",
+  "Linear Dodge",
+  "Vivid Light",
+  "Linear Light",
+  "Pin Light",
+  "Hard Mix",
+  "Divide",
+  "Hue",
+  "Saturation",
+  "Color",
 ];
 const common = (name) => ({
   name,
@@ -37,6 +47,16 @@ export const mask = (type = "Shape", props = {}) => ({
   ramp: "Linear",
   curve: "Linear",
   channel: "Luminance",
+  geometry: "Normalized",
+  lightLow: 0,
+  lightHigh: 1,
+  lightSoft: 0,
+  satLow: 0,
+  satHigh: 1,
+  satSoft: 0,
+  hueLow: 0,
+  hueHigh: 1,
+  hueSoft: 0,
   operation: "Add",
   invert: false,
   opacity: 1,
@@ -53,8 +73,8 @@ export const mask = (type = "Shape", props = {}) => ({
 });
 export const full = [0, 0, 1, 1];
 export const graph = (layers = [], crop = full) => ({
-  version: 5,
-  renderer: "raster-5",
+  version: 6,
+  renderer: "raster-6",
   layers,
   crop: [...crop],
 });
@@ -85,6 +105,12 @@ export function valid(c, v) {
       return typeof v === "string" && v.length <= 500;
     case "scan":
       return typeof v === "string" && v.length <= 512;
+    case "swatches":
+      return (
+        Array.isArray(v) &&
+        v.length <= 18 &&
+        v.every((q) => valid({ type: "color" }, q))
+      );
     case "patterns":
       return (
         Array.isArray(v) &&
@@ -123,7 +149,7 @@ export function valid(c, v) {
   }
 }
 export function validate(g) {
-  check(g.version === 5 && g.renderer === "raster-5", "graph version");
+  check(g.version === 6 && g.renderer === "raster-6", "graph version");
   let [x, y, w, h] = g.crop;
   check(
     g.crop.length === 4 &&
@@ -152,6 +178,7 @@ export function validate(g) {
         Object.keys(l).every((k) =>
           [
             "uid",
+            "look",
             "originPresetId",
             "originRevision",
             "archived",
@@ -184,7 +211,13 @@ export function validate(g) {
             ].includes(m.shape) &&
             ["Linear", "Smooth"].includes(m.curve ?? "Linear") &&
             ["Linear", "Reflected"].includes(m.ramp) &&
-            ["Luminance", "Saturation", "Hue"].includes(m.channel) &&
+            ["Combined", "Luminance", "Saturation", "Hue"].includes(
+              m.channel,
+            ) &&
+            ["Normalized", "Circle"].includes(m.geometry ?? "Normalized") &&
+            ["light", "sat", "hue"].every((k) =>
+              ["Low", "High", "Soft"].every((f) => num(m[k + f] ?? 0)),
+            ) &&
             typeof m.invert === "boolean" &&
             [m.x, m.y, m.opacity, m.feather, m.low, m.high].every((t) =>
               num(t),
@@ -225,7 +258,7 @@ export function validate(g) {
 export function unpack(data) {
   check(["project", "preset"].includes(data.kind), "file");
   let { version, renderer, layers, kind } = structuredClone(data);
-  if ([1, 2, 3, 4].includes(version) && renderer === "raster-" + version) {
+  if ([1, 2, 3, 4, 5].includes(version) && renderer === "raster-" + version) {
     function migrate(list, level = 0) {
       check(level < 9 && Array.isArray(list), "legacy group");
       for (let l of list) {
@@ -247,7 +280,9 @@ export function unpack(data) {
               l.params[k] = structuredClone(
                 {
                   0: { Model: "Classic" },
+                  11: { Interpolation: "sRGB" },
                   20: { RelativeScale: false },
+                  43: { SizeMode: "Luminance" },
                   68: { Box: true },
                   71: { Ringing: 0 },
                   3: { Gamma: 1 },
@@ -261,8 +296,8 @@ export function unpack(data) {
       }
     }
     migrate(layers);
-    version = 5;
-    renderer = "raster-5";
+    version = 6;
+    renderer = "raster-6";
   }
   const source = data.source ?? { name: "Original image (unnamed)" };
   let g = validate({

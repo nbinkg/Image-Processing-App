@@ -55,6 +55,34 @@ export function sort(d, w, h, p) {
           );
       }
   }
+  const colored = p.ColorMode !== "Original" && p.ColorStage === "Before sort";
+  let values = d;
+  if (colored) {
+    values = d.slice();
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const i = 4 * (y * w + x),
+          t =
+            p.ColorMode === "Random"
+              ? rand(
+                  Math.floor(x / p.CellSize),
+                  Math.floor(y / p.CellWidth),
+                  p.Seed,
+                )
+              : Math.floor(
+                  (Math.abs(Math.cos(p.Angle * rad)) >=
+                  Math.abs(Math.sin(p.Angle * rad))
+                    ? x / w
+                    : y / h) * p.ColorBands,
+                ) / p.ColorBands;
+        for (let k = 0; k < 3; k++)
+          values[i + k] = mix(
+            d[i + k],
+            127.5 * (1 + Math.cos(2 * Math.PI * (t - k / 3))),
+            p.ColorAmount,
+          );
+      }
+  }
   let o = d.slice(),
     a = p.Angle * rad,
     c = Math.cos(a),
@@ -86,7 +114,7 @@ export function sort(d, w, h, p) {
                   let t = score(d, pos, p.MaskBy, key);
                   if (!d[pos + 3] || (t >= p.Low && t <= p.High) === p.Invert)
                     continue;
-                  v += score(d, pos, p.SortBy, key);
+                  v += score(values, pos, p.SortBy, key);
                   count++;
                 }
                 return sum + v / (count || 1);
@@ -139,13 +167,13 @@ export function sort(d, w, h, p) {
               p.PatchAmount &&
               k < 3
                 ? mix(
-                    d[indices[j][0] + k],
-                    d[indices[j][1] + k],
+                    values[indices[j][0] + k],
+                    values[indices[j][1] + k],
                     p.PatchAmount *
                       rand(Math.floor(j / p.PatchSize), b, p.Seed),
                   )
-                : d[indices[j][0] + k];
-        if (p.ColorMode !== "Original")
+                : values[indices[j][0] + k];
+        if (!colored && p.ColorMode !== "Original")
           for (let j = 0; j < run.length; j++) {
             const z = Math.floor(j / p.CellSize),
               t =
@@ -354,16 +382,55 @@ export function spatial(id, d, w, h, p, base, assets) {
           U = cx + mix(len * Math.cos(theta), X, p.Roundness) + Y * p.TiltX;
           V = cy + mix(len * Math.sin(theta), Y, p.Roundness) + X * p.TiltY;
           if (p.Stone === "Strips") {
-            U = x + Math.sin(y * arc) * len * 0.15;
-            V = y;
+            U = x + Math.sin(y * arc + theta) * len * 0.15 + Y * p.TiltX;
+            V = y + X * p.TiltY + len * p.Roundness * Math.cos(theta) * 0.25;
           }
           if (p.Stone === "Kaleidoscope") {
             U = cx + Math.abs(U - cx);
             V = cy + Math.abs(V - cy);
           }
           if (p.Stone === "Wedge") {
-            U = x + Y * Math.sin(theta);
-            V = y + X * Math.cos(theta);
+            U = x + Y * (p.TiltX + Math.sin(theta) / p.Scale);
+            V =
+              y + X * (p.TiltY + Math.cos(theta) / p.Scale) + p.Roundness * len;
+          } else if (!["Prism", "Strips", "Kaleidoscope"].includes(p.Stone)) {
+            const u = U - cx,
+              v = V - cy,
+              t = len / Math.min(w, h),
+              q = Math.sin(theta);
+            switch (p.Stone) {
+              case "Crystal":
+                U += v * 0.22;
+                V -= u * q * 0.36;
+                break;
+              case "Diamond":
+                U += Math.abs(v) * 0.66;
+                V += Math.abs(u) * 0.66;
+                break;
+              case "Drop":
+                U += X * t;
+                V += len * t * 0.75;
+                break;
+              case "Quartz":
+                U -= Y * 0.4;
+                V += (Math.round((u * 6) / w) * h) / 6;
+                break;
+              case "Ball":
+                U = cx + u / (1 + t);
+                V = cy + v / (1 + t);
+                break;
+              case "Rod":
+                U = cx + u * q;
+                V += Y * 0.5;
+                break;
+              case "Lens":
+                U += X * t * t;
+                V += Y * t * t;
+                break;
+              case "Melted glass":
+                U += Math.sin(v * 0.03) * len * 0.31;
+                V += Math.cos(u * 0.04) * len * 0.35;
+            }
           }
           off = p.Chroma;
           break;
@@ -838,20 +905,34 @@ export function print(id, d, w, h, p, base, assets, blend) {
           case 58: {
             let X = (x / p.GrainSize) | 0,
               Y = (y / p.GrainSize) | 0;
+            const grain = (x, y, s) => {
+              const center = rand(x, y, s);
+              if (!p.GrainSoftness) return center;
+              return mix(
+                center,
+                (center * 4 +
+                  rand(x - 1, y, s) +
+                  rand(x + 1, y, s) +
+                  rand(x, y - 1, s) +
+                  rand(x, y + 1, s)) /
+                  8,
+                p.GrainSoftness,
+              );
+            };
             let a = density(
                 "A",
                 at(x + p.ShiftAX, y + p.ShiftAY),
-                rand(X, Y, p.Seed),
+                grain(X, Y, p.Seed),
               ),
               b = density(
                 "B",
                 at(x + p.ShiftX, y + p.ShiftY),
-                rand(Y, X, p.Seed),
+                grain(Y, X, p.Seed),
               ),
               c = density(
                 "C",
                 at(x + p.ShiftCX, y + p.ShiftCY),
-                rand(X, Y, p.Seed + 1),
+                grain(X, Y, p.Seed + 1),
               );
             v =
               paper[k] *
@@ -864,7 +945,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
                 density(
                   "D",
                   at(x + p.ShiftDX, y + p.ShiftDY),
-                  rand(X, Y, p.Seed + 2),
+                  grain(X, Y, p.Seed + 2),
                 ),
               );
             o[i + 3] = 255;

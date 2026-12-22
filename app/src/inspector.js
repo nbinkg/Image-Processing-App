@@ -18,6 +18,7 @@ const sections = {
       "Model Target Width Shift Saturation Light Amount HueSoftness LumaSoftness",
     Curves: "HueVsHue HueVsSaturation HueVsLight",
   },
+  2: { Curve: "Master Red Green Blue" },
   6: {
     "Red output": "RR RG RB OffsetR",
     "Green output": "GR GG GB OffsetG",
@@ -37,7 +38,7 @@ const sections = {
     ),
   },
   11: {
-    Gradient: "Stops Shift Repeat",
+    Gradient: "Stops Interpolation Shift Repeat",
     "Three color base": "Shadows Middle Highlights Pivot Mode",
   },
   12: {
@@ -59,14 +60,19 @@ const sections = {
       "BitmapWidth Scale Ink Paper Contrast Pattern Threshold Grain Seed Patterns",
     Edges: "Edges EdgeThreshold EdgeWidth Blur Sharpen",
   },
+  30: {
+    Print: "Palette Pattern Swatches Colors Strength Gamma Scale Dark Light",
+    Advanced: "Distance Invert Seed",
+  },
   34: {
     Selection: "MaskBy Low High Invert Key",
     Cells: "SortBy Angle Reverse CellWidth CellSize Segment Breaks Seed",
-    Patches: "Stage PatchMode PatchSize PatchAmount",
-    Color: "ColorMode ColorAmount StripeMix ColorBands",
+    Patches: "PatchAmount Stage PatchMode PatchSize",
+    Color: "ColorMode ColorStage ColorAmount StripeMix ColorBands",
   },
   35: {
-    Grid: "Density Aspect Seed MergeCutoff MergeSource MergeInvert MergeDepth",
+    Grid: "Density Aspect Seed",
+    Merge: "MergeCutoff MergeSource MergeInvert MergeDepth",
     Irregularity:
       "Irregularity Activation ActivationSource ActivationInvert ActivationSoftness NoiseSize",
     "Tile transforms":
@@ -104,7 +110,8 @@ const sections = {
   },
   52: {
     Camera: "FOV CameraZoom CameraX CameraY RotateX RotateY RotateZ",
-    Corners: "TLX TLY TRX TRY BRX BRY BLX BLY TiltX TiltY Shear",
+    Corners: "TLX TLY TRX TRY BRX BRY BLX BLY",
+    Skew: "TiltX TiltY Shear",
     Depth:
       "DepthKey DepthValue DepthRange DepthInvert BackgroundAlpha Background",
   },
@@ -117,7 +124,7 @@ const sections = {
     Light: "LightAngle LightHeight Sheen",
   },
   58: {
-    Print: "Solo Paper Grain GrainSize Contrast",
+    Print: "Solo Paper Grain GrainSize GrainSoftness Contrast Seed",
     ...Object.fromEntries(
       [..."ABCD"].map((q) => [
         "Plate " + q,
@@ -180,8 +187,58 @@ const sections = {
     Matte: "Matte InvertMatte",
   },
 };
-const advanced =
-  /Seed|Noise|Softness|Falloff|Ringing|StrengthMix|Decay|Threshold|Curve|Knee|Variation|Distortion|Compensation|Mapping|HighlightBoost|Bleed|Crystals|Phase|StrengthLimit/;
+// Additional adjustments chosen per tool. Unlisted keys stay primary.
+const secondary = {
+  3: "GamutMapping ShowClipping",
+  4: "PreserveLightness",
+  5: "KeepLuma Gamma",
+  9: "DarkKelvin HighlightKelvin Gamma",
+  10: "OutputMapping",
+  13: "EdgeCutoff Distance Offset OutlineType OutlineStrength",
+  14: "Normalize",
+  15: "RedGamma GreenGamma BlueGamma",
+  16: "Contrast",
+  17: "Contrast",
+  18: "Contrast",
+  19: "Knee Boost BackgroundGain Spread Composite GlobalDiffusion Compensation",
+  21: "Contrast",
+  22: "Contrast",
+  24: "Knee Boost BackgroundGain Spread Composite",
+  25: "Aspect Angle Composite Transparency Dither",
+  26: "Raster43 Priority Pattern Exposure Saturation Scanlines",
+  28: "Seed Tracking Crease Red Green Blue Noise Ringing Threshold Signal",
+  29: "Aspect Invert",
+  31: "ShadowMask Brightness",
+  32: "Seed Scanlines Warp Red Green Blue Threshold Signal",
+  33: "RGB Transparent PixelBlur",
+  37: "",
+  38: "Phase Sensitivity Red Green Blue",
+  39: "Seed Red Green Blue Noise Ringing Signal",
+  41: "Offset",
+  44: "Seed MapCurve",
+  45: "Reflection Phase",
+  46: "NoiseSize NoiseBlend Seed",
+  47: "Seed",
+  48: "Phase",
+  50: "",
+  51: "",
+  53: "Phase",
+  54: "",
+  56: "Profile LightX LightY Fill ShadowColor",
+  57: "Seed Chunk ColorVariation UVX UVY SizeX SizeY WhiteEdge Shadow BackgroundAlpha",
+  59: "Seed Decay Direction NoiseSize Grain GrainSize MapCurve",
+  61: "Seed Brightness Distortion",
+  62: "LightX LightY Fill ShadowColor",
+  63: "Seed TiltX TiltY Phase",
+  64: "Decay Threshold Knee Intensity SourceDim",
+  65: "Seed HighlightBoost MapCurve",
+  67: "Falloff Repetitions Passes Decay",
+  69: "Samples Box",
+  70: "Samples Box",
+  71: "Ringing",
+  72: "Aspect InternalBlend",
+  76: "Seed Shadows Mids Highlights",
+};
 const ranges = {
   Black: "White",
   OutputBlack: "OutputWhite",
@@ -201,9 +258,10 @@ export function describe(spec) {
   const c = spec.controls,
     keys = Object.keys(c),
     seen = new Set();
+  const more = (secondary[spec.id] || "").split(" ");
   const section = sections[spec.id] || {
-    [spec.name]: keys.filter((k) => !advanced.test(k)).join(" "),
-    Advanced: keys.filter((k) => advanced.test(k)).join(" "),
+    [spec.name]: keys.filter((k) => !more.includes(k)).join(" "),
+    Advanced: keys.filter((k) => more.includes(k)).join(" "),
   };
   return Object.entries({ ...section, Other: keys.join(" ") }).flatMap(
     ([title, order]) => {
@@ -215,28 +273,53 @@ export function describe(spec) {
           seen.add(key);
           const pair =
             ranges[key] ||
-            (/(?:X|UVx)$/.test(key)
+            (/^(?:Center|Input|Shift[A-D]?|[CMYK]Offset|Mask|Shadow|UV|Red|Blue|Light|Camera|Size)[Xx]$/.test(
+              key,
+            )
               ? key.slice(0, -1) + (key === "UVx" ? "y" : "Y")
               : null);
           const control = c[key],
             wheel = spec.id === 0 && control.type === "color";
           const widget = wheel
             ? "wheel"
-            : control.type === "number" && control.unit === "°"
+            : control.type === "number" &&
+                control.unit === "°" &&
+                control.min === -180 &&
+                control.max === 180
               ? "angle"
               : pair && c[pair]
                 ? ranges[key]
                   ? "range"
                   : "xy"
-                : control.type === "select" && control.options.length <= 4
-                  ? "segment"
-                  : control.type;
+                : spec.id === 30 && ["Palette", "Pattern"].includes(key)
+                  ? "gallery"
+                  : control.type === "select" &&
+                      !["Model", "Fit", "Source"].includes(key) &&
+                      control.options.length <= 4
+                    ? "segment"
+                    : control.type;
           return {
             id: spec.ref + "." + role + "." + key,
             key,
             axis: pair && c[pair] ? [key, pair] : [key],
             group: role,
             widget,
+            collapsed: [
+              "advanced",
+              "other",
+              "irregularity",
+              "merge",
+              "tile-transforms",
+              "background",
+              "hide-tiles",
+              "surface",
+              "ink",
+              "light",
+              "fiber",
+              "shadow",
+              "skew",
+              "depth",
+            ].includes(role),
             role: debugKeys.has(key)
               ? "preview"
               : control.type === "scan"
@@ -318,4 +401,35 @@ export function polar(value) {
     ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360,
     Math.min(1, Math.hypot(x, y) / 127),
   ];
+}
+export const toolTabs = (id) =>
+  ({
+    0: ["Black", "Shadow", "Light", "Highlight", "Specular", "Zones"],
+    2: ["Master", "Red", "Green", "Blue"],
+    52: ["TL", "TR", "BR", "BL"],
+    58: [..."ABCD"],
+    60: [..."CMYK"],
+  })[id];
+export function included({ id, params: p }, { key, control }) {
+  if (!visible(control, p)) return false;
+  if (
+    id === 11 &&
+    p.Stops.length &&
+    ["Middle", "Shadows", "Highlights", "Pivot", "Mode"].includes(key)
+  )
+    return false;
+  if (
+    id === 34 &&
+    !p.PatchAmount &&
+    ["Stage", "PatchMode", "PatchSize"].includes(key)
+  )
+    return false;
+  if (
+    id === 30 &&
+    p.Palette === "Custom" &&
+    p.Swatches.length &&
+    ["Dark", "Light", "Colors"].includes(key)
+  )
+    return false;
+  return true;
 }

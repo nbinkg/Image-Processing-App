@@ -39,11 +39,16 @@ try {
     console.log(e.message);
     errors.push(e.message);
   });
-  let offline = process.argv.includes("--offline");
+  const perf = process.argv.includes("--perf"),
+    before = process.argv.includes("--before");
+  let offline = perf || process.argv.includes("--offline");
   if (offline) await page.context().setOffline(true);
   await page.goto(
     offline
-      ? new URL("../Raster.html", import.meta.url).href
+      ? new URL(
+          before ? "../.private/base05/Raster.html" : "../Raster.html",
+          import.meta.url,
+        ).href
       : server.resolvedUrls.local[0],
   );
   const el = (s) => page.locator(s).first(),
@@ -371,239 +376,253 @@ try {
       "PASS H, paste event (editable and canvas), crop Shift+Alt and Escape, keyboard JPEG",
     );
   } else {
-    for (let n of [1, 5]) {
-      await click("[data-key=p" + n + "]");
-      await ready();
-      let img = await png("export-" + n);
-      let g = unpack(await project()).g;
-      const canonical = {
-        version: g.version,
-        renderer: g.renderer,
-        layers: [recipes[n - 1].node],
-        crop: g.crop,
-      };
-      artifact(
-        identity(
-          recipes[n - 1].ref,
-          sha(fs.readFileSync(chart)),
-          canonical,
+    if (!perf) {
+      for (let n of [1, 5]) {
+        await click("[data-key=p" + n + "]");
+        await ready();
+        let img = await png("export-" + n);
+        let g = unpack(await project()).g;
+        const canonical = {
+          version: g.version,
+          renderer: g.renderer,
+          layers: [recipes[n - 1].node],
+          crop: g.crop,
+        };
+        artifact(
+          identity(
+            recipes[n - 1].ref,
+            sha(fs.readFileSync(chart)),
+            canonical,
+            img.width,
+            img.height,
+          ),
+          "download",
+          fs.readFileSync(root + "export-" + n + ".png"),
+        );
+        assert.equal(g.layers.length, 1);
+        assert.deepEqual(
+          g.layers[0].layers.map((l) => l.id),
+          recipes[n - 1].node.layers.map((l) => l.id),
+        );
+        assert.equal(
+          sha(img.data),
+          sha(render(decode(fs.readFileSync(chart)), g).data),
+        );
+        assert.equal(await preview(), sha(img.data));
+        console.log(
+          "Downloaded chart",
+          n,
           img.width,
           img.height,
-        ),
-        "download",
-        fs.readFileSync(root + "export-" + n + ".png"),
-      );
-      assert.equal(g.layers.length, 1);
-      assert.deepEqual(
-        g.layers[0].layers.map((l) => l.id),
-        recipes[n - 1].node.layers.map((l) => l.id),
-      );
-      assert.equal(
-        sha(img.data),
-        sha(render(decode(fs.readFileSync(chart)), g).data),
-      );
-      assert.equal(await preview(), sha(img.data));
-      console.log("Downloaded chart", n, img.width, img.height, sha(img.data));
-      if (n === 1) {
-        await select("0.3");
-        assert.ok(await el('[data-field="params.Seed"]').isDisabled());
-        await click("#clear");
+          sha(img.data),
+        );
+        if (n === 1) {
+          await select("0.3");
+          assert.ok(await el('[data-field="params.Seed"]').isDisabled());
+          await click("#clear");
+        }
       }
-    }
-    await select("0.0");
-    await input("Radius", 2);
-    await select("0.4");
-    await input("Radius", 3);
-    let nodes = (await project()).layers[0].layers;
-    assert.deepEqual([nodes[0].params.Radius, nodes[4].params.Radius], [2, 3]);
-    await click("[data-key=p1]");
-    assert.equal(await top(), 2);
-    await click("#clear");
-    await click("#effects");
-    const effect = async (n) => {
-      await page.fill("#query", "");
-      await click("[data-key=e" + n + "]");
-    };
-    await effect(3);
-    await effect(10);
-    await ready();
-    assert.equal(await el(".layer").getAttribute("data-path"), "1");
-    let contrast = await selected();
-    assert.equal(await el(".chosen b").innerText(), "Contrast");
-    await select("0");
-    let exposure = await selected();
-    assert.equal(
-      await el('[data-field="params.Exposure"]').getAttribute("step"),
-      "0.01",
-    );
-    let before = await preview();
-    await click("#crop");
-    await page.selectOption("#ratio", "1:1");
-    await click("#cancelcrop");
-    assert.equal(await selected(), exposure);
-    assert.equal(await preview(), before);
-    await click("#undo");
-    assert.equal(await top(), 1);
-    await click("#redo");
-    await select("0");
-    await click("[data-op=duplicate]");
-    let dupe = await selected();
-    assert.notEqual(dupe, exposure);
-    await click("[data-op=up]");
-    assert.equal(await selected(), dupe);
-    await click('[data-path="2"] [data-op=eye]');
-    assert.equal(await selected(), dupe);
-    await click("#undo");
-    assert.equal(await selected(), dupe);
-    await click("#undo");
-    assert.equal(await selected(), dupe);
-    await click("#undo");
-    assert.equal(await selected(), exposure);
-    assert.equal(
-      await el('[data-path="1"]').getAttribute("data-uid"),
-      contrast,
-    );
-    console.log("PASS ordering, duplicate, selection, cancel, undo");
-    await click("[data-op=mask]");
-    await click("#menu button");
-    await drag("[data-handle=Move]", 30, 15);
-    await ready();
-    let a = await project();
-    assert.ok(a.layers[0].masks[0].x > 0.51);
-    let raw = sha(render(decode(fs.readFileSync(chart)), unpack(a).g).data),
-      normal = await preview();
-    await click("[data-op=preview]");
-    await ready();
-    assert.notEqual(await preview(), normal);
-    assert.equal(sha((await png("overlay-free")).data), raw);
-    await click("[data-op=toggle]");
-    await ready();
-    assert.equal((await project()).layers[0].masks[0].enabled, false);
-    await click("#undo");
-    await ready();
-    assert.notEqual(await preview(), normal);
-    assert.equal((await project()).maskIndex, 0);
-    await click("[data-op=preview]");
-    await ready();
-    assert.equal(await preview(), normal);
-    await click("[data-tool=media]");
-    for (let n of [1, 0]) {
-      await click('[data-i="' + n + '"] [data-media=show]');
+      await select("0.0");
+      await input("Radius", 2);
+      await select("0.4");
+      await input("Radius", 3);
+      let nodes = (await project()).layers[0].layers;
+      assert.deepEqual(
+        [nodes[0].params.Radius, nodes[4].params.Radius],
+        [2, 3],
+      );
+      await click("[data-key=p1]");
+      assert.equal(await top(), 2);
+      await click("#clear");
+      await click("#effects");
+      const effect = async (n) => {
+        await page.fill("#query", "");
+        await click("[data-key=e" + n + "]");
+      };
+      await effect(3);
+      await effect(10);
       await ready();
+      assert.equal(await el(".layer").getAttribute("data-path"), "1");
+      let contrast = await selected();
+      assert.equal(await el(".chosen b").innerText(), "Contrast");
+      await select("0");
+      let exposure = await selected();
+      assert.equal(
+        await el('[data-field="params.Exposure"]').getAttribute("step"),
+        "0.01",
+      );
+      let before = await preview();
+      await click("#crop");
+      await page.selectOption("#ratio", "1:1");
+      await click("#cancelcrop");
+      assert.equal(await selected(), exposure);
+      assert.equal(await preview(), before);
+      await click("#undo");
+      assert.equal(await top(), 1);
+      await click("#redo");
+      await select("0");
+      await click("[data-op=duplicate]");
+      let dupe = await selected();
+      assert.notEqual(dupe, exposure);
+      await click("[data-op=up]");
+      assert.equal(await selected(), dupe);
+      await click('[data-path="2"] [data-op=eye]');
+      assert.equal(await selected(), dupe);
+      await click("#undo");
+      assert.equal(await selected(), dupe);
+      await click("#undo");
+      assert.equal(await selected(), dupe);
+      await click("#undo");
+      assert.equal(await selected(), exposure);
+      assert.equal(
+        await el('[data-path="1"]').getAttribute("data-uid"),
+        contrast,
+      );
+      console.log("PASS ordering, duplicate, selection, cancel, undo");
+      await click("[data-op=mask]");
+      await click("#menu button");
+      await drag("[data-handle=Move]", 30, 15);
+      await ready();
+      let a = await project();
+      assert.ok(a.layers[0].masks[0].x > 0.51);
+      let raw = sha(render(decode(fs.readFileSync(chart)), unpack(a).g).data),
+        normal = await preview();
+      await click("[data-op=preview]");
+      await ready();
+      assert.notEqual(await preview(), normal);
+      assert.equal(sha((await png("overlay-free")).data), raw);
+      await click("[data-op=toggle]");
+      await ready();
+      assert.equal((await project()).layers[0].masks[0].enabled, false);
+      await click("#undo");
+      await ready();
+      assert.notEqual(await preview(), normal);
+      assert.equal((await project()).maskIndex, 0);
+      await click("[data-op=preview]");
+      await ready();
+      assert.equal(await preview(), normal);
+      await click("[data-tool=media]");
+      for (let n of [1, 0]) {
+        await click('[data-i="' + n + '"] [data-media=show]');
+        await ready();
+      }
+      assert.equal(await preview(), normal);
+      for (let n of [0, 2])
+        await click('[data-i="' + n + '"] [data-media=pick]');
+      await click("#runSelected");
+      let archive = unzipSync(await get("#go", "selected.zip"));
+      assert.equal(Object.keys(archive).length, 2);
+      assert.equal(sha(decode(Object.values(archive)[0]).data), raw);
+      assert.match(Object.keys(archive)[1], /Fluxform/);
+      await click("#cancel");
+      await click("#runSelected");
+      await click("#go");
+      await page.waitForSelector("#job0 a");
+      let partial = unzipSync(await get("#cancel", "partial.zip"));
+      assert.equal(Object.keys(partial).length, 2);
+      assert.equal(sha(decode(Object.values(partial)[0]).data), raw);
+      await click("#cancel");
+      assert.equal(await preview(), normal);
+      console.log(
+        "PASS media A/B/A, red overlay, ZIP 2/3, cancel finishes current",
+      );
+      await click("[data-tool=explore]");
+      await click("[data-star=e3]");
+      await click("#bookmark");
+      await page.fill("#lookName", "LOCAL");
+      await click("#storeLook");
+      await click("#clear");
+      await click("[data-key^=u]");
+      assert.equal(await top(), 1);
+      await click('[data-save="0"]');
+      await click("#storeLook");
+      let saved = await page.evaluate(
+        () => JSON.parse(localStorage.getItem("raster-saved"))[0].data,
+      );
+      assert.ok(
+        !saved.crop &&
+          !saved.source &&
+          !JSON.stringify(saved).includes("base64"),
+      );
+      assert.equal(saved.layers.length, 2);
+      await page.reload();
+      await ready();
+      await click("[data-tool=favorites]");
+      assert.ok(await el("[data-key=e3]").isVisible());
+      await click("[data-tool=mine]");
+      await click("[data-key^=u]");
+      assert.equal(await top(), 2);
+      console.log("PASS local storage favorite, save and update");
+      await click("#clear");
+      await click("[data-tool=explore]");
+      await click("#effects");
+      await effect(2);
+      await drag('[data-knot="1"]', 16, -14);
+      assert.notEqual((await project()).layers[0].params.Master[1][0], 28);
+      await effect(11);
+      await click("[data-op=addStop]");
+      await drag('[data-stop="1"]', 9, 0);
+      assert.equal((await project()).layers[1].params.Stops.length, 4);
+      await effect(52);
+      await drag("[data-handle=TL]", 20, 16);
+      assert.ok((await project()).layers[2].params.TLX > 0);
+      await effect(75);
+      let ask = page.waitForEvent("filechooser");
+      await page.selectOption('[data-field="params.Source"]', "Scan");
+      await (await ask).setFiles("samples/orbital.png");
+      await page.waitForSelector("[data-op=scan]");
+      await page.selectOption('[data-field="params.Fit"]', "Tile");
+      await page.selectOption(
+        '[data-field="params.InternalBlend"]',
+        "Hard Light",
+      );
+      await ready();
+      let scan = await project();
+      assert.equal(Object.keys(scan.assets).length, 1);
+      let p = JSON.parse(await get("#savepreset", "scan.json"));
+      assert.ok(!JSON.stringify(p).includes("base64"));
+      let scanHash = await preview();
+      await page.reload();
+      await ready();
+      await file("#open", root + "editor.json");
+      await page.waitForSelector("[data-op=scan]");
+      await ready();
+      assert.equal(await preview(), scanHash);
+      await page.reload();
+      await ready();
+      await click("#clear");
+      await file("#loadpreset", root + "scan.json");
+      await page.waitForSelector("#chooseScan");
+      await file("#chooseScan", "samples/orbital.png");
+      await page.waitForSelector('[data-path="0.3"]');
+      await ready();
+      assert.equal(await preview(), scanHash);
+      console.log("PASS curves, stops, perspective, scan, relink");
+      await click("#clear");
+      await page.setViewportSize({ width: 390, height: 844 });
+      await click("[data-tool=explore]");
+      await click("#presets");
+      await click("[data-key=p1]");
+      await click("[data-key=p5]");
+      assert.equal(await top(), 1);
+      await click("#commit");
+      assert.equal(await top(), 1);
+      assert.match(await el(".layer b").innerText(), /Abstract comics/i);
+      await click("[data-tool=explore]");
+      await click("[data-key=p1]");
+      await click("#commit");
+      assert.equal(await top(), 2);
+      await click("[data-tool=explore]");
+      await click("[data-key=p6]");
+      await click("#discard");
+      assert.equal(await top(), 2);
+      await ready();
+      let canvas = await el("#stage").boundingBox(),
+        layers = await el("#stack").boundingBox();
+      assert.ok(layers.y >= canvas.y + canvas.height - 1);
+      console.log("PASS mobile trial, commit, add, discard and layout");
     }
-    assert.equal(await preview(), normal);
-    for (let n of [0, 2]) await click('[data-i="' + n + '"] [data-media=pick]');
-    await click("#runSelected");
-    let archive = unzipSync(await get("#go", "selected.zip"));
-    assert.equal(Object.keys(archive).length, 2);
-    assert.equal(sha(decode(Object.values(archive)[0]).data), raw);
-    assert.match(Object.keys(archive)[1], /Fluxform/);
-    await click("#cancel");
-    await click("#runSelected");
-    await click("#go");
-    await page.waitForSelector("#job0 a");
-    let partial = unzipSync(await get("#cancel", "partial.zip"));
-    assert.equal(Object.keys(partial).length, 2);
-    assert.equal(sha(decode(Object.values(partial)[0]).data), raw);
-    await click("#cancel");
-    assert.equal(await preview(), normal);
-    console.log(
-      "PASS media A/B/A, red overlay, ZIP 2/3, cancel finishes current",
-    );
-    await click("[data-tool=explore]");
-    await click("[data-star=e3]");
-    await click("#bookmark");
-    await page.fill("#lookName", "LOCAL");
-    await click("#storeLook");
-    await click("#clear");
-    await click("[data-key^=u]");
-    assert.equal(await top(), 1);
-    await click('[data-save="0"]');
-    await click("#storeLook");
-    let saved = await page.evaluate(
-      () => JSON.parse(localStorage.getItem("raster-saved"))[0].data,
-    );
-    assert.ok(
-      !saved.crop && !saved.source && !JSON.stringify(saved).includes("base64"),
-    );
-    assert.equal(saved.layers.length, 2);
-    await page.reload();
-    await ready();
-    await click("[data-tool=favorites]");
-    assert.ok(await el("[data-key=e3]").isVisible());
-    await click("[data-tool=mine]");
-    await click("[data-key^=u]");
-    assert.equal(await top(), 2);
-    console.log("PASS local storage favorite, save and update");
-    await click("#clear");
-    await click("[data-tool=explore]");
-    await click("#effects");
-    await effect(2);
-    await drag('[data-knot="1"]', 16, -14);
-    assert.notEqual((await project()).layers[0].params.Master[1][0], 28);
-    await effect(11);
-    await click("[data-op=addStop]");
-    await drag('[data-stop="1"]', 9, 0);
-    assert.equal((await project()).layers[1].params.Stops.length, 4);
-    await effect(52);
-    await drag("[data-handle=TL]", 20, 16);
-    assert.ok((await project()).layers[2].params.TLX > 0);
-    await effect(75);
-    let ask = page.waitForEvent("filechooser");
-    await page.selectOption('[data-field="params.Source"]', "Scan");
-    await (await ask).setFiles("samples/orbital.png");
-    await page.waitForSelector("[data-op=scan]");
-    await page.selectOption('[data-field="params.Fit"]', "Tile");
-    await page.selectOption(
-      '[data-field="params.InternalBlend"]',
-      "Hard Light",
-    );
-    await ready();
-    let scan = await project();
-    assert.equal(Object.keys(scan.assets).length, 1);
-    let p = JSON.parse(await get("#savepreset", "scan.json"));
-    assert.ok(!JSON.stringify(p).includes("base64"));
-    let scanHash = await preview();
-    await page.reload();
-    await ready();
-    await file("#open", root + "editor.json");
-    await page.waitForSelector("[data-op=scan]");
-    await ready();
-    assert.equal(await preview(), scanHash);
-    await page.reload();
-    await ready();
-    await click("#clear");
-    await file("#loadpreset", root + "scan.json");
-    await page.waitForSelector("#chooseScan");
-    await file("#chooseScan", "samples/orbital.png");
-    await page.waitForSelector('[data-path="0.3"]');
-    await ready();
-    assert.equal(await preview(), scanHash);
-    console.log("PASS curves, stops, perspective, scan, relink");
-    await click("#clear");
-    await page.setViewportSize({ width: 390, height: 844 });
-    await click("[data-tool=explore]");
-    await click("#presets");
-    await click("[data-key=p1]");
-    await click("[data-key=p5]");
-    assert.equal(await top(), 1);
-    await click("#commit");
-    assert.equal(await top(), 1);
-    assert.match(await el(".layer b").innerText(), /Abstract comics/i);
-    await click("[data-tool=explore]");
-    await click("[data-key=p1]");
-    await click("#commit");
-    assert.equal(await top(), 2);
-    await click("[data-tool=explore]");
-    await click("[data-key=p6]");
-    await click("#discard");
-    assert.equal(await top(), 2);
-    await ready();
-    let canvas = await el("#stage").boundingBox(),
-      layers = await el("#stack").boundingBox();
-    assert.ok(layers.y >= canvas.y + canvas.height - 1);
-    console.log("PASS mobile trial, commit, add, discard and layout");
-    if (!offline) {
+    if (!offline || perf) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await click("#clear");
       let c = createCanvas(3840, 2160);
@@ -627,13 +646,28 @@ try {
       const slider = el('input[type=range][data-field="params.Stroke"]');
       await slider.scrollIntoViewIfNeeded();
       let bounds = await slider.boundingBox();
+      if (perf && !before && process.argv.includes("--warm")) {
+        await page.mouse.move(
+          bounds.x + bounds.width * 0.72,
+          bounds.y + bounds.height * 0.5,
+        );
+        await page.mouse.down();
+        await page.waitForFunction(
+          () => document.querySelector("#frame").dataset.resolution === "draft",
+        );
+        await page.mouse.up();
+        await ready();
+        await slider.scrollIntoViewIfNeeded();
+
+        bounds = await slider.boundingBox();
+      }
       assert.ok(bounds.width > 60);
       await page.evaluate(() => {
         const frame = document.querySelector("#frame"),
           control = document.querySelector(
             'input[type=range][data-field="params.Stroke"]',
           );
-        window.stats = { raf: [], draft: [], release: null };
+        window.stats = { raf: [], draft: [], release: null, passes: [] };
         let first = null;
         control.addEventListener("input", () => {
           let now = performance.now();
@@ -647,6 +681,7 @@ try {
         new MutationObserver(() => {
           if (frame.dataset.resolution === "draft" && first != null) {
             let since = first;
+            stats.passes.push(JSON.parse(frame.dataset.passes || "[]"));
             requestAnimationFrame(() =>
               stats.draft.push(performance.now() - since),
             );
@@ -688,7 +723,9 @@ try {
       await page.mouse.move(x + bounds.width * 0.28, y);
       await page.mouse.up();
       // No await ready() between release and requesting an export.
+      const exportStart = performance.now();
       let actual = await png("4k");
+      const exportMs = performance.now() - exportStart;
       await ready();
       let metrics = await page.evaluate(() => stats);
       function p95(a) {
@@ -696,6 +733,11 @@ try {
       }
       metrics.durationMs = elapsed;
       metrics.moves = moves;
+      metrics.exportAndDecodeMs = exportMs;
+      metrics.median = [...metrics.draft].sort((a, b) => a - b)[
+        Math.floor(metrics.draft.length / 2)
+      ];
+      metrics.paintRate = (metrics.draft.length * 1000) / elapsed;
       assert.ok(metrics.raf.length > 30 && metrics.draft.length > 2);
       metrics.inputToRafP95 = p95(metrics.raf);
       metrics.draftP95 = p95(metrics.draft);
@@ -705,7 +747,12 @@ try {
       metrics.stroke = project4k.layers[0].layers[3].params.Stroke;
       assert.notEqual(metrics.stroke, 2.9);
       fs.writeFileSync(
-        resultsRoot + "drag.json",
+        resultsRoot +
+          (before
+            ? "drag-before.json"
+            : process.argv.includes("--warm")
+              ? "drag-warm.json"
+              : "drag.json"),
         JSON.stringify(metrics, null, 2),
       );
       console.log(

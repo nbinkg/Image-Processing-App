@@ -8,13 +8,13 @@ import { recipes } from "../app/src/recipes.js";
 import { graph } from "../app/src/graph.js";
 import { identity, root, artifact, hash, report } from "../scripts/case.js";
 const fresh = process.argv.includes("--new"),
-  file = fresh ? "samples/arc5.png" : "samples/tidal4.png",
+  file = fresh ? "samples/kite6.png" : "samples/tidal4.png",
   input = hash(fs.readFileSync(file)),
   rows = [];
 const cases = JSON.parse(fs.readFileSync(root + "outcome.json")).filter(
   (c) => c.input === input && c.repeat === 1,
 );
-assert.equal(cases.length, 12);
+assert.equal(cases.length, 13);
 const browser = await chromium.launch({
   channel: process.env.CHANNEL || "chrome",
 });
@@ -78,7 +78,7 @@ try {
     });
     console.log(r.ref, "full canvas", same, "Node", row.hash === rgba);
   }
-  report(fresh ? "arc-ui.json" : "tidal-ui.json", {
+  report(fresh ? "kite-ui.json" : "tidal-ui.json", {
     browser: browser.version(),
     rows,
   });

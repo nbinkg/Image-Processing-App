@@ -169,8 +169,42 @@ let anchor = null;
 let generation = 0,
   gesture = null,
   debug = null;
-const folded = new Map(),
+import { bitmap } from "./draw.js";
+function restoreViews() {
+  try {
+    return new Map(JSON.parse(sessionStorage.rasterViews || "[]"));
+  } catch {
+    return new Map();
+  }
+}
+const folded = restoreViews(),
   tabMemory = new Map();
+function view(k, def) {
+  return folded.get(get().uid + ":" + k) ?? def;
+}
+function remember(k, value) {
+  folded.set(get().uid + ":" + k, value);
+  persistViews();
+}
+function persistViews() {
+  try {
+    sessionStorage.rasterViews = JSON.stringify([...folded].slice(-600));
+  } catch {}
+}
+const requests = new Map();
+function invalidateRequests() {
+  for (const [uid, a] of requests) {
+    const path = locate(state().g, uid),
+      p = path != null && get(path)?.params;
+    if (
+      !p ||
+      p[a.role] !== a.mode ||
+      p.Scan !== a.prev ||
+      generation !== a.start
+    )
+      requests.delete(uid);
+  }
+}
 let lastTab, lastTray, lastPicked, lastSource;
 function rememberMask() {
   const m = get()?.masks?.[maskIndex];
@@ -325,7 +359,51 @@ $("compare").onclick = () => comparison(!compare);
 // A committed edit always preempts it and renders the original dimensions.
 let draftPending = false,
   draftAgain = false;
+let lastImage,
+  lastFull,
+  pendingDraft = false,
+  hoverTimer;
 function preview(delay = 0) {
+  const { source: input, g: doc } = state();
+  const signature = () =>
+    JSON.stringify(
+      [doc, debug, previewMask ? [selected, maskIndex] : null],
+      (key, v) =>
+        ["name", "look", "originPresetId", "originRevision"].includes(key)
+          ? undefined
+          : v,
+    );
+  if (!delay && input) {
+    const sig = signature(),
+      assets = usedAssets(doc);
+    const same = (a) =>
+      a &&
+      a.source === input &&
+      a.sig === sig &&
+      Object.keys({ ...assets, ...a.assets }).every(
+        (k) => a.assets[k] === assets[k],
+      );
+    if (same(lastImage) && currentSource === input) return;
+    lastImage = { sig, source: input, assets };
+    if (
+      same(lastFull) &&
+      currentSource === input &&
+      $("before").dataset.crop === String(doc.crop)
+    ) {
+      ++rev;
+      clearTimeout(timer);
+      draftPending = draftAgain = false;
+      paint($("result"), lastFull.img);
+      $("frame").dataset.resolution = "full";
+      $("activity").hidden = true;
+      fit();
+      return;
+    }
+  } else {
+    lastImage = null;
+    if (!input) lastFull = null;
+  }
+
   if (delay && draftPending) {
     draftAgain = true;
     return;
@@ -349,7 +427,7 @@ function preview(delay = 0) {
   timer = setTimeout(
     catchIt(async () => {
       let { source, g } = state();
-      if (busy || !job || source !== currentSource) {
+      if ((busy && !pendingDraft) || !job || source !== currentSource) {
         job?.terminate();
         job = worker();
         currentSource = null;
@@ -361,8 +439,8 @@ function preview(delay = 0) {
           toast(e.message);
         };
         job.onmessage = ({ data }) => {
-          busy = false;
           if (data.token !== rev) return;
+          busy = false;
           draftPending = false;
           if (data.error) {
             currentSource = null;
@@ -370,6 +448,8 @@ function preview(delay = 0) {
             toast(data.error);
             return;
           }
+          if (!data.draft) lastFull = { ...lastImage, img: data.img };
+          $("frame").dataset.passes = JSON.stringify(data.profile);
           paint($("result"), data.img);
           $("frame").dataset.resolution = data.draft ? "draft" : "full";
           if (data.draft) $("activity").textContent = "Draft";
@@ -388,6 +468,7 @@ function preview(delay = 0) {
         $("size").textContent = $("before").width + " × " + $("before").height;
       }
       busy = true;
+      pendingDraft = !!delay;
       job.postMessage({
         source: changed ? source : null,
         graph: g,
@@ -422,6 +503,17 @@ function sync() {
     $(id).disabled = !!trial || !state().source;
 }
 function refresh() {
+  invalidateRequests();
+  activeLook = state().g.layers.findLast((l) => l.look)?.look ?? null;
+  document
+    .querySelectorAll(".card")
+    .forEach((c) =>
+      c.classList.toggle(
+        "applied",
+        c.querySelector(".tile")?.dataset.key === activeLook,
+      ),
+    );
+
   debug = null;
   if (!get() || !selected)
     selected = state().g.layers.length
@@ -500,7 +592,6 @@ function endTrial(ok) {
   trial = null;
   if (ok && t.draft) {
     history.commit(t.draft);
-    activeLook = t.key;
 
     panel();
   } else selected = t.path;
@@ -532,6 +623,11 @@ function drawTray() {
   lastSource = state().source;
   lastTray = tray.slice();
   lastPicked = new Set(picked);
+  $("saveScope").hidden = tray.length < 2;
+  $("save").title =
+    tray.length < 2
+      ? "Save project"
+      : "Save only this image, crop, layers and linked scans";
   $("tray").innerHTML =
     tray
       .map(
@@ -544,6 +640,7 @@ function drawTray() {
           '"><button data-media="show"><img alt="" src="' +
           s.data +
           '"><b>' +
+          (picked.has(s) ? "#" + ([...picked].indexOf(s) + 1) + " · " : "") +
           esc(s.name) +
           '</b></button><input aria-label="Select for batch" data-media="pick" type="checkbox" ' +
           (picked.has(s) ? "checked" : "") +
@@ -601,8 +698,13 @@ $("tray").onclick = (e) => {
     const a = tray.indexOf(anchor);
     picked = new Set(tray.slice(Math.min(a, i), Math.max(a, i) + 1));
   } else if (op === "pick" || e.metaKey || e.ctrlKey) {
-    if (op !== "pick" && !picked.size && tray.includes(anchor) && anchor !== s)
-      picked.add(anchor);
+    if (
+      op !== "pick" &&
+      !picked.size &&
+      tray.includes(state().source) &&
+      state().source !== s
+    )
+      picked.add(state().source);
     anchor = s;
     if (picked.has(s)) picked.delete(s);
     else picked.add(s);
@@ -888,6 +990,7 @@ $("query").oninput = $("category").onchange = tiles;
 function append(node, key) {
   const copy = structuredClone(node);
   identify([copy], true);
+  if (key) copy.look = key;
   if (key?.startsWith("u")) {
     copy.originPresetId = key.slice(1);
     copy.originRevision =
@@ -909,17 +1012,8 @@ function append(node, key) {
     refresh();
   } else {
     change((g) => g.layers.push(copy), String(state().g.layers.length));
-    activeLook = key;
   }
   $("layers").scrollTop = 0;
-  document
-    .querySelectorAll(".card")
-    .forEach((c) =>
-      c.classList.toggle(
-        "applied",
-        c.querySelector(".tile").dataset.key === key,
-      ),
-    );
 }
 $("tiles").onclick = catchIt(async (e) => {
   let b = e.target.closest("button");
@@ -1138,6 +1232,14 @@ async function attachPreset(name, g, key) {
     const copy = structuredClone(g.layers);
     identify(copy, true);
     validate(graph([...state().g.layers, ...copy]));
+    if (
+      key?.startsWith("u") &&
+      !confirm(
+        "At this limit the preset must be added ungrouped. Update will not be available for this copy. Continue?",
+      )
+    )
+      return;
+    if (key && copy.length) copy.at(-1).look = key;
     if (trial) {
       const next = structuredClone(trial.base.g);
       next.layers.push(...copy);
@@ -1175,7 +1277,7 @@ function gradientStops(p) {
       }));
 }
 function rampCSS(stops) {
-  const sample = gradient(stops);
+  const sample = gradient(stops, get().params.Interpolation);
   return (
     "linear-gradient(90deg," +
     Array.from(
@@ -1231,7 +1333,9 @@ function gradientUI() {
     stops
       .map(
         (s, i) =>
-          '<div class="row stop" data-index="' +
+          "<div " +
+          (i === Math.min(stops.length - 1, view("stop", 0)) ? "" : "hidden") +
+          ' class="row stop" data-index="' +
           i +
           '"><input data-prop="color" aria-label="Stop color" type="color" value="' +
           s.color +
@@ -1258,12 +1362,23 @@ function stopsEdit(fn) {
     let p = get(selected, g).params;
     p.Stops = gradientStops(p);
     fn(p.Stops);
+    const a = p.Stops,
+      i = Math.min(a.length - 1, view("stop", 0)),
+      old = a[i].at;
+    a[i].at = Math.min(
+      (a[i + 1]?.at ?? 1.001) - 0.001,
+      Math.max((a[i - 1]?.at ?? -0.001) + 0.001, old),
+    );
+    if (!Number.isFinite(a[i].at)) a[i].at = gradientStops(get().params)[i].at;
+    if (Math.abs(a[i].at - old) > 1e-10 || !Number.isFinite(old))
+      toast("Position limited by neighboring stops.");
   });
+  inspect(true);
 }
 function insertStop(x) {
   const list = gradientStops(get().params);
   if (list.length >= 64) return toast("Maximum 64 stops");
-  if (x != null && list.some((s) => Math.abs(s.at - x) < 1e-7)) return;
+  if (x != null && list.some((s) => Math.abs(s.at - x) < 0.001)) return;
   stopsEdit((a) => {
     let j = 1;
     for (let i = 2; i < a.length; i++)
@@ -1271,7 +1386,17 @@ function insertStop(x) {
     let pos = x ?? (a[j].at + a[j - 1].at) / 2;
     a.push({ at: pos, color: "#df7748", mode: "Linear", mid: 0.5 });
     a.sort((a, b) => a.at - b.at);
+    remember(
+      "stop",
+      a.findIndex((s) => s.at === pos),
+    );
   });
+}
+function metric(m) {
+  const { width: w, height: h } = $("before");
+  return m.type === "Shape" && m.geometry === "Circle"
+    ? [Math.min(w, h) / w, Math.min(w, h) / h]
+    : [1, 1];
 }
 function handles() {
   let el = $("handles"),
@@ -1296,19 +1421,23 @@ function handles() {
       const a = (m.angle * Math.PI) / 180,
         c = Math.cos(a),
         s = Math.sin(a);
+      const [dx, dy] = metric(m);
       let pts = [
         [-w, -h],
         [w, -h],
         [w, h],
         [-w, h],
-      ].map(([x, y]) => [m.x + x * c - y * s, m.y + x * s + y * c]);
+      ].map(([x, y]) => [
+        m.x + dx * (x * c - y * s),
+        m.y + dy * (x * s + y * c),
+      ]);
       html =
         '<svg viewBox="0 0 1 1" preserveAspectRatio="none"><polygon points="' +
         pts.map((q) => q.join(",")).join(" ") +
         '"/></svg>';
       html +=
         dot("Move", m.x, m.y) +
-        dot("Rotate", m.x + s * (h + 0.05), m.y - c * (h + 0.05));
+        dot("Rotate", m.x + dx * s * (h + 0.05), m.y - dy * c * (h + 0.05));
       for (let [i, q] of pts.entries()) html += dot("Resize" + i, ...q);
     } else if (!m && l.id === 52) {
       let a = ["TL", "TR", "BR", "BL"].map((k) => [
@@ -1321,7 +1450,11 @@ function handles() {
         a.map(([k, x, y]) => x + "," + y).join(" ") +
         '"/></svg>' +
         a.map((q) => dot(...q)).join("");
-    } else if (!m && l.params?.CenterX != null)
+    } else if (
+      !m &&
+      l.params?.CenterX != null &&
+      (l.id !== 41 || l.params.Mode === "Circle")
+    )
       html =
         dot("Center", l.params.CenterX, l.params.CenterY) +
         (l.id === 49 ? dot("Input", l.params.InputX, l.params.InputY) : "");
@@ -1338,6 +1471,7 @@ function settle(ok) {
   if (ok && next && JSON.stringify(next.g) !== JSON.stringify(state().g)) {
     if (trial) trial.draft = next;
     else history.commit(next);
+    invalidateRequests();
   }
 }
 function cancelGesture() {
@@ -1363,7 +1497,23 @@ document.addEventListener(
   },
   true,
 );
-document.addEventListener("pointercancel", cancelGesture, true);
+document.addEventListener(
+  "pointercancel",
+  (e) => {
+    if (!pointer || pointer === e.pointerId) cancelGesture();
+  },
+  true,
+);
+document.addEventListener(
+  "pointerdown",
+  (e) => {
+    if (pointer && pointer !== e.pointerId) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+  },
+  true,
+);
 function drag(element, e, fn) {
   if (e.button !== 0) return;
   e.preventDefault();
@@ -1378,7 +1528,7 @@ function drag(element, e, fn) {
       l = get(selected, g);
     let x = clamp((ev.clientX - rect.left) / rect.width),
       y = clamp((ev.clientY - rect.top) / rect.height);
-    fn(l, x, y, ev);
+    if (ev.pointerId !== pointer || fn(l, x, y, ev) === false) return;
     try {
       validate(g);
     } catch {
@@ -1410,7 +1560,13 @@ $("handles").onpointerdown = (e) => {
   if (!key) return;
   drag($("handles"), e, (l, x, y) => {
     let m = l.masks[maskIndex];
+    if (m && key !== "Move") {
+      const [dx, dy] = metric(m);
+      x = m.x + (x - m.x) / dx;
+      y = m.y + (y - m.y) / dy;
+    }
     if (!m) {
+      if (l.id === 52) remember("tab", key);
       let k = key === "Center" ? "Center" : key;
       l.params[k + "X"] = x;
       l.params[k + "Y"] = y;
@@ -1507,12 +1663,41 @@ $("inspector").onpointerdown = (e) => {
   const el = e.target.closest("[data-curve],#ramp");
   if (!el) return;
   const { knot, stop, mid } = e.target.dataset;
+  const curve = el.dataset.curve;
+  if (curve && knot == null) {
+    const rect = el.getBoundingClientRect(),
+      x = +(100 * clamp((e.clientX - rect.left) / rect.width)).toFixed(2),
+      y = +(100 * clamp(1 - (e.clientY - rect.top) / rect.height)).toFixed(2);
+    return change((g) => {
+      const a = get(selected, g).params[curve.slice(7)];
+      if (a.some((q) => Math.abs(x - q[0]) < 0.01)) return;
+      a.push([x, y]);
+      a.sort((a, b) => a[0] - b[0]);
+      remember(
+        curve,
+        a.findIndex((q) => q[0] === x),
+      );
+    });
+  }
+  if (knot != null) {
+    remember(curve, +knot);
+    el.parentElement
+      .querySelectorAll(".row")
+      .forEach((r, i) => (r.hidden = i !== +knot));
+  }
+  if (stop != null || mid != null) {
+    const j = +(stop ?? mid);
+    remember("stop", j);
+    $("inspector")
+      .querySelectorAll(".stop")
+      .forEach((r, i) => (r.hidden = i !== j));
+  }
   if (mid != null) {
     drag(el, e, (l, x, y, ev) => {
       const arr = (l.params.Stops = gradientStops(l.params)),
         a = arr[+mid],
         b = arr[+mid + 1];
-      if (Math.abs(e.clientX - ev.clientX) < 2) return;
+      if (Math.abs(e.clientX - ev.clientX) < 2 && !transient) return false;
       a.mid = Math.max(0.01, Math.min(0.99, (x - a.at) / (b.at - a.at)));
       e.target.style.left = 100 * (a.at + (b.at - a.at) * a.mid) + "%";
       el.style.background = rampCSS(arr);
@@ -1576,6 +1761,7 @@ $("inspector").addEventListener("keydown", (e) => {
   const i = e.target.dataset.stop,
     m = e.target.dataset.mid;
   if (i == null && m == null) return;
+  remember("stop", +(i ?? m));
   e.stopPropagation();
   if (m != null && e.key === "Enter") {
     e.preventDefault();
@@ -1867,9 +2053,35 @@ function field(key, c, v, label = c.label || key) {
       "></div>"
     );
   }
+  if (c.type === "swatches")
+    return (
+      '<div class="swatchList">' +
+      swatches(get().params)
+        .map(
+          (value, i) =>
+            '<input aria-label="Swatch ' +
+            (i + 1) +
+            '" type="color" data-swatch="' +
+            i +
+            '" value="' +
+            value +
+            '">',
+        )
+        .join("") +
+      '</div><div class="row">' +
+      btn("newColor", "Add swatch", "plus") +
+      btn("dropColor", "Remove selected swatch", "minus") +
+      "<small>Custom · " +
+      swatches(get().params).length +
+      "/18</small></div>"
+    );
   if (c.type === "patterns")
     return (
-      '<div class="patterns" aria-label="Density patterns">' +
+      '<details data-section="' +
+      get().uid +
+      '.tones"><summary>' +
+      v.length +
+      '/38 density tones</summary><div class="patterns" aria-label="Density patterns">' +
       Array.from(
         { length: 38 },
         (_, i) =>
@@ -1885,7 +2097,7 @@ function field(key, c, v, label = c.label || key) {
           (i + 1) +
           "</button>",
       ).join("") +
-      "</div>"
+      "</div></details>"
     );
   if (c.type === "scan")
     return (
@@ -1908,7 +2120,7 @@ function field(key, c, v, label = c.label || key) {
     );
     return (
       '<details class="curve" ' +
-      (key === "params.Master" ? "open" : "") +
+      (get()?.id === 2 ? "open" : "") +
       "><summary>" +
       name +
       '</summary><svg data-curve="' +
@@ -1928,11 +2140,13 @@ function field(key, c, v, label = c.label || key) {
             '" r="6"/>',
         )
         .join("") +
-      "</svg><small>Points · X, Y in %</small>" +
+      "</svg><small>Input / Output · %</small>" +
       v
         .map(
           ([x, y], i) =>
-            '<div class="row">' +
+            "<div " +
+            (i === Math.min(view(key, 1), v.length - 1) ? "" : "hidden") +
+            ' class="row">' +
             [x, y]
               .map(
                 (value, j) =>
@@ -1978,6 +2192,75 @@ const modeTitle = {
   history: "Simulated history",
   motion: "Motion only",
 };
+function swatches(p) {
+  if (p.Swatches.length >= 2) return p.Swatches.slice();
+  return Array.from(
+    { length: p.Colors },
+    (_, i) =>
+      "#" +
+      [1, 3, 5]
+        .map((j) =>
+          Math.round(
+            [p.Dark, p.Light].reduce(
+              (sum, h, u) =>
+                sum +
+                parseInt(h.slice(j, j + 2), 16) * (u ? i : p.Colors - i - 1),
+              0,
+            ) /
+              (p.Colors - 1),
+          )
+            .toString(16)
+            .padStart(2, "0"),
+        )
+        .join(""),
+  );
+}
+function editColors(fn) {
+  change((g) => {
+    const p = get(selected, g).params,
+      a = swatches(p);
+    fn(a);
+    if (a.length >= 2 && a.length <= 18) {
+      p.Colors = a.length;
+      p.Swatches = a;
+    }
+  });
+}
+const thumbs = new Map();
+function sampleOption(key, value, p) {
+  const palette = key === "Palette",
+    custom = value === "Custom";
+  const id = key + value + (custom ? swatches(p).join("") : "");
+  if (!thumbs.has(id)) {
+    const c = document.createElement("canvas"),
+      w = (c.width = 96),
+      h = (c.height = palette ? 12 : 40),
+      ctx = c.getContext("2d"),
+      img = ctx.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) {
+      const v = ((i % w) / (w - 1)) * 255;
+      img.data.set([v, v, v, 255], i * 4);
+    }
+    const settings = {
+      ...defaults(30),
+      Palette: "Mono",
+      Scale: 1,
+      Gamma: 1,
+      Strength: palette ? 0 : 1,
+      Colors: palette ? 8 : 2,
+      [key]: value,
+    };
+    if (custom) {
+      settings.Swatches = swatches(p);
+      settings.Colors = settings.Swatches.length;
+    }
+    img.data.set(bitmap(30, img.data, w, h, settings));
+    ctx.putImageData(img, 0, 0);
+    if (thumbs.size >= 80) thumbs.delete(thumbs.keys().next().value);
+    thumbs.set(id, c.toDataURL());
+  }
+  return '<img alt="" src="' + thumbs.get(id) + '">';
+}
 function tools(l, f) {
   const p = l.params,
     k = f.key,
@@ -2016,33 +2299,49 @@ function tools(l, f) {
       fraction(v) * 100 +
       '%"></div>'
     );
-  if (
-    f.widget === "segment" ||
-    (["Palette", "Pattern", "Font", "Stock"].includes(k) && c.options)
-  )
+  if (f.widget === "segment" || f.widget === "gallery") {
+    const gallery = f.widget === "gallery";
+    const options = c.options
+      .map(
+        (o, i) =>
+          '<button data-choice="' +
+          k +
+          '" data-opt="' +
+          i +
+          '" aria-pressed="' +
+          (o === a) +
+          '">' +
+          (gallery ? sampleOption(k, o, p) : "") +
+          esc(o) +
+          "</button>",
+      )
+      .join("");
+    if (gallery)
+      return (
+        '<details class="gallery" data-section="' +
+        l.uid +
+        "." +
+        k +
+        '"><summary>' +
+        esc(c.label || k) +
+        " · " +
+        esc(a) +
+        sampleOption(k, a, p) +
+        '</summary><div class="choiceGrid">' +
+        options +
+        "</div></details>"
+      );
     return (
-      '<div class="segments">' +
-      c.options
-        .map(
-          (o, i) =>
-            '<button data-choice="' +
-            k +
-            '" data-opt="' +
-            i +
-            '" aria-pressed="' +
-            (o === a) +
-            '" ' +
-            (k === "Font" ? 'style="font-family:' + esc(o) + '"' : "") +
-            ">" +
-            esc(o) +
-            "</button>",
-        )
-        .join("") +
+      "<small>" +
+      esc(c.label || k) +
+      '</small><div class="segments">' +
+      options +
       "</div>"
     );
+  }
   if (c.type === "color" && k.includes("Ink"))
     return (
-      '<div class="segments">' +
+      '<details><summary>Raster inks</summary><div class="segments">' +
       Object.entries(namesInk)
         .map(
           ([name, v]) =>
@@ -2057,15 +2356,49 @@ function tools(l, f) {
             "</button>",
         )
         .join("") +
-      "</div>"
+      "</div></details>"
     );
   return "";
 }
+import { toolTabs, included } from "./inspector.js";
 function inspectorFields(spec, l, p) {
-  let html = "";
+  const tabs = toolTabs(l.id),
+    active = view("tab", tabs?.[0]);
+  let html = tabs
+    ? '<div class="segments subTabs">' +
+      tabs
+        .map((k) => {
+          const plate = l.id === 60 || l.id === 58,
+            col = l.id === 60 ? p[k + "Ink"] : p["Ink" + k],
+            on = l.id === 60 ? p[k] : p["Enable" + k];
+          return (
+            '<button data-tab="' +
+            k +
+            '" aria-pressed="' +
+            (k === active) +
+            '" ' +
+            (plate ? 'style="border-top:4px solid ' + col + '"' : "") +
+            ">" +
+            k +
+            (plate && !on ? " · off" : "") +
+            "</button>"
+          );
+        })
+        .join("") +
+      "</div>"
+    : "";
   for (const group of contracts[l.id]) {
+    if (l.id === 0 && tabs.includes(group.title) && group.title !== active)
+      continue;
+    if (group.title.startsWith("Plate ") && group.title !== "Plate " + active)
+      continue;
     const contents = group.fields
-      .filter((f) => visible(f.control, p))
+      .filter(
+        (f) =>
+          included(l, f) &&
+          (l.id !== 2 || active === f.key) &&
+          (l.id !== 52 || group.role !== "corners" || f.key.startsWith(active)),
+      )
       .map((f) => {
         const k = f.key,
           reason = inactive(l.id, k, p),
@@ -2074,8 +2407,15 @@ function inspectorFields(spec, l, p) {
           "params." + k,
           c,
           debugKeys.has(k) ? debug?.uid === l.uid && debug.key === k : p[k],
+          l.id === 27 && k === "Pattern"
+            ? "Weave"
+            : l.id === 75 && k === "InternalBlend"
+              ? "Source ↔ image"
+              : c.label || k,
         );
-        const s = tools(l, f) + control;
+        const s =
+          tools(l, f) +
+          (["segment", "gallery"].includes(f.widget) ? "" : control);
         return (
           '<div data-contract="' +
           esc(f.id) +
@@ -2099,7 +2439,7 @@ function inspectorFields(spec, l, p) {
       '<details class="toolGroup" data-section="' +
       key +
       '" ' +
-      (folded.get(key) ? "" : "open") +
+      ((folded.get(key) ?? group.fields[0].collapsed) ? "" : "open") +
       "><summary>" +
       esc(group.title) +
       "</summary>" +
@@ -2125,10 +2465,21 @@ function inspectorFields(spec, l, p) {
 $("inspector").addEventListener(
   "toggle",
   (e) => {
-    if (e.target.dataset.section && e.target.isConnected)
+    if (e.target.dataset.section && e.target.isConnected) {
       folded.set(e.target.dataset.section, !e.target.open);
+      persistViews();
+    }
   },
   true,
+);
+$("inspector").addEventListener(
+  "scroll",
+  (e) => {
+    const el = e.currentTarget;
+    if (el.dataset.uid && get()?.uid)
+      remember("scroll." + el.dataset.uid, el.scrollTop);
+  },
+  { passive: true },
 );
 function inspect(keep = false) {
   const box = $("inspector"),
@@ -2141,6 +2492,9 @@ function inspect(keep = false) {
     box.innerHTML = "<p>Layer controls appear here.</p>";
     return;
   }
+  const scope = l.uid + "." + (maskIndex ?? "main");
+  keep ||= box.dataset.uid === scope;
+  box.dataset.uid = scope;
   let spec = specs[l.id],
     p = l.params;
   let html =
@@ -2159,9 +2513,27 @@ function inspect(keep = false) {
     icons();
     return;
   }
+  const wrapper = mobile() && spec;
+  if (wrapper)
+    html +=
+      '<details class="layerScope" data-section="' +
+      l.uid +
+      '.wrapper" ' +
+      (folded.get(l.uid + ".wrapper") === false ? "open" : "") +
+      "><summary>Layer · " +
+      esc(l.blend) +
+      " · " +
+      Math.round(l.opacity * 100) +
+      "% · Masks " +
+      l.masks.length +
+      "</summary>";
   html +=
-    field("blend", choose(modes), l.blend, "Blend") +
-    field("opacity", number(), l.opacity, "Opacity");
+    field(
+      "blend",
+      choose(modes.filter((k) => k !== "Add" || l.blend === "Add")),
+      l.blend,
+      "Layer ↔ stack",
+    ) + field("opacity", number(), l.opacity, "Opacity");
   html +=
     '<div class="section">Masks <small>' +
     l.masks.length +
@@ -2171,6 +2543,7 @@ function inspect(keep = false) {
       : "") +
     btn("mask", "Add mask", "plus") +
     "</div>";
+  if (wrapper) html += "</details>";
   if (maskIndex != null && l.masks[maskIndex]) {
     html =
       '<div class="row bar"><button data-op="parent">‹ ' +
@@ -2200,6 +2573,7 @@ function inspect(keep = false) {
         Object.assign(fields, { x: number(), y: number() });
       if (m.type === "Shape")
         Object.assign(fields, {
+          geometry: choose(["Normalized", "Circle"]),
           shape: choose([
             "Ellipse",
             "Rectangle",
@@ -2219,10 +2593,18 @@ function inspect(keep = false) {
       if (m.type === "Gradient") fields.angle = number(-180, 180, 1, "°");
       if (m.type === "Range")
         Object.assign(fields, {
-          channel: choose(["Luminance", "Saturation", "Hue"]),
+          channel: choose(["Luminance", "Saturation", "Hue", "Combined"]),
           low: number(),
           high: number(),
         });
+      if (m.type === "Range" && m.channel === "Combined") {
+        delete fields.low;
+        delete fields.high;
+        delete fields.feather;
+        for (const prefix of ["light", "sat", "hue"])
+          for (const suffix of ["Low", "High", "Soft"])
+            fields[prefix + suffix] = number();
+      }
       if (m.type === "Color")
         Object.assign(fields, { color: { type: "color" }, size: number(0, 1) });
       for (let [k, c] of Object.entries(fields))
@@ -2236,13 +2618,12 @@ function inspect(keep = false) {
     }
     box.innerHTML = html + "</div>";
     icons();
-    box.scrollTop = keep ? scroll : 0;
+    box.scrollTop = keep ? scroll : view("scroll." + scope, 0);
     return;
   }
   if (spec) {
     html +=
       '<div class="section">Parameters<div class="spacer"></div>' +
-      btn("compact", "Compact controls", "sliders-horizontal") +
       btn("random", "Randomize parameters", "shuffle") +
       (l.id !== 37
         ? btn("reset", "Reset module defaults", "rotate-ccw", "Reset")
@@ -2296,10 +2677,18 @@ function inspect(keep = false) {
   html += btn("wrap", "Wrap as group", "folder", "Wrap in group");
   box.innerHTML = html + "</div>";
   icons();
-  box.scrollTop = keep ? scroll : 0;
+  box.scrollTop = keep ? scroll : view("scroll." + scope, 0);
 }
 $("inspector").onclick = catchIt((e) => {
   const b = e.target.closest("button");
+  if (b?.dataset.tab) {
+    remember("tab", b.dataset.tab);
+    inspect(true);
+    $("inspector")
+      .querySelector('[data-tab="' + b.dataset.tab + '"]')
+      ?.focus({ preventScroll: true });
+    return;
+  }
   if (b?.dataset.ink)
     return change(
       (g) => (get(selected, g).params[b.dataset.target] = b.dataset.ink),
@@ -2307,9 +2696,17 @@ $("inspector").onclick = catchIt((e) => {
   if (b?.dataset.choice) {
     const k = b.dataset.choice;
     settle(false);
-    const el = $("inspector").querySelector('[data-field="params.' + k + '"]');
-    el.selectedIndex = +b.dataset.opt;
-    update({ target: el }, true);
+    update(
+      {
+        target: {
+          dataset: { field: "params." + k },
+          type: "select-one",
+          value: optionValue(b),
+        },
+      },
+      true,
+    );
+    preview();
     return;
   }
   let op = e.target.closest("button")?.dataset.op;
@@ -2336,6 +2733,7 @@ $("inspector").onclick = catchIt((e) => {
   if (action === "addStop") return insertStop();
   if (action === "eraseStop") return stopsEdit((a) => a.splice(+key, 1));
   if (action === "mask") return maskMenu(e);
+  if (action === "removeScan" || action === "reset") requests.delete(get().uid);
   if (action === "removeScan")
     return change((g) => {
       const l = get(selected, g),
@@ -2344,7 +2742,11 @@ $("inspector").onclick = catchIt((e) => {
       l.params[k] = defaults(l.id)[k];
     });
   if (action === "scan") return chooseScan();
-  if (action === "compact") return document.body.classList.toggle("compact");
+  if (action === "newColor") return editColors((a) => a.push("#888888"));
+  if (action === "dropColor")
+    return editColors((a) =>
+      a.splice(Math.min(view("swatch", a.length - 1), a.length - 1), 1),
+    );
   if (action === "parent") return select(selected);
   if (action === "duplicate") return duplicate();
   if (action === "remove") return removeLayer();
@@ -2372,6 +2774,7 @@ $("inspector").onclick = catchIt((e) => {
         for (let j = 2; j < arr.length; j++)
           if (arr[j][0] - arr[j - 1][0] > arr[index][0] - arr[index - 1][0])
             index = j;
+        remember(key, index);
         arr.splice(
           index,
           0,
@@ -2387,8 +2790,17 @@ function chooseScan() {
     start = generation,
     role = lKey(get().params);
   return pick(images, async ([file]) => {
+    const request = {
+      role,
+      start,
+      mode: get(locate(state().g, uid))?.params?.[role],
+      prev: get(locate(state().g, uid))?.params?.Scan,
+    };
+    requests.set(uid, request);
     let s = await sourceFile(file);
     await pixels(s);
+    if (requests.get(uid) !== request) return;
+    requests.delete(uid);
     const ref = crypto.randomUUID() + " · " + s.name.slice(0, 160),
       g = structuredClone(state().g);
     const path = locate(g, uid),
@@ -2509,6 +2921,16 @@ function update(e, finish) {
 $("inspector").addEventListener("keydown", (e) => {
   const b = e.target.closest("[data-choice]"),
     el = e.target;
+  if (b && e.key.startsWith("Arrow")) {
+    e.preventDefault();
+    const dir = ["ArrowLeft", "ArrowUp"].includes(e.key) ? -1 : 1;
+    const next = dir < 0 ? b.previousElementSibling : b.nextElementSibling;
+    if (next) {
+      next.focus();
+      tryOption(next.dataset.choice, optionValue(next));
+    }
+    return;
+  }
   if (el.dataset.point && e.key === "Tab") {
     e.preventDefault();
     const nodes = [
@@ -2560,7 +2982,10 @@ $("inspector").addEventListener("focusout", (e) => {
     preview();
   }
 });
+const optionValue = (b) =>
+  specs[get().id].controls[b.dataset.choice].options[+b.dataset.opt];
 function tryOption(k, v) {
+  clearTimeout(hoverTimer);
   if (["Scan", "Sprite"].includes(v) && !state().assets?.[get().params.Scan])
     return;
   if (staged || gesture) return;
@@ -2578,17 +3003,35 @@ $("inspector").onpointerover = (e) => {
     !b.disabled &&
     !b.closest("fieldset:disabled")
   )
-    tryOption(b.dataset.choice, b.textContent);
+    tryOption(b.dataset.choice, optionValue(b));
 };
 $("inspector").onpointerout = (e) => {
   if (e.target.closest("[data-choice]") && optionPreview) {
     settle(false);
-    preview();
+    hoverTimer = setTimeout(() => {
+      if (!optionPreview && !transient) preview();
+    }, 70);
   }
 };
+$("inspector").addEventListener("focusout", (e) => {
+  if (
+    e.target.dataset.choice &&
+    optionPreview &&
+    !e.relatedTarget?.dataset.choice
+  ) {
+    settle(false);
+    preview();
+  }
+});
+$("inspector").addEventListener("focusin", (e) => {
+  if (e.target.dataset.swatch != null)
+    remember("swatch", +e.target.dataset.swatch);
+});
 $("inspector").oninput = (e) => update(e, false);
 $("inspector").onchange = (e) => {
   const el = e.target;
+  if (el.dataset.swatch != null)
+    return editColors((a) => (a[+el.dataset.swatch] = el.value));
   if (el.dataset.prop)
     return stopsEdit(
       (a) =>
@@ -2873,10 +3316,25 @@ function exportWindow(batch = false) {
     completed = 0,
     errors = 0,
     skipped = 0;
-  const failed = [];
+  const failed = new Map(),
+    ledger = $("jobs"),
+    stats = document.createElement("p"),
+    zipStatus = document.createElement("small");
+  stats.setAttribute("role", "status");
+  let closing = 0,
+    zipError = false;
+  function status() {
+    zipStatus.textContent = closing
+      ? "Closing ZIP…"
+      : zipError
+        ? "ZIP failed · use individual downloads"
+        : completed
+          ? "ZIP ready"
+          : "";
+  }
   function addZip(entry) {
     if (!zip) {
-      zip = worker();
+      const writer = (zip = worker());
       zip.onmessage = ({ data }) => {
         if (data.blob)
           download(
@@ -2887,10 +3345,20 @@ function exportWindow(batch = false) {
               ".zip",
           );
         if (data.error) toast(data.error);
-        if (data.error || data.done) zip.terminate();
+        if (data.error || data.done) finish(data.error);
+        function finish(error) {
+          writer.terminate();
+          closing = Math.max(0, closing - 1);
+          zipError ||= !!error;
+          ledger.dataset.closed = performance.now();
+          status();
+        }
       };
       zip.onerror = () => {
-        zip.terminate();
+        writer.terminate();
+        zipError = true;
+        closing = Math.max(0, closing - 1);
+        status();
         toast("ZIP failed. Use the individual downloads.");
       };
     }
@@ -2899,6 +3367,9 @@ function exportWindow(batch = false) {
   function archive() {
     if (!archived && zip) {
       archived = true;
+      closing++;
+      ledger.dataset.closing = performance.now();
+      status();
       zip.postMessage({ archive: { end: true } });
     }
   }
@@ -2916,6 +3387,7 @@ function exportWindow(batch = false) {
   }
   $("cancel").onclick = $("close").onclick = () =>
     batch && running ? stopAfter() : dialog.close();
+  $("format").parentElement.hidden = !batch;
   $("format").onchange = () => {
     let png = $("format").value === "png";
     $("quickFormat").value = $("format").value;
@@ -2932,7 +3404,8 @@ function exportWindow(batch = false) {
       $("cancel").textContent = "Stopping after current image…";
     }
   };
-  const start = async (files) => {
+  const start = async (files, retryIndex = null) => {
+    if (running) return;
     running = true;
     let options = {
       format: $("format").value,
@@ -2942,17 +3415,19 @@ function exportWindow(batch = false) {
     $("go").disabled = true;
     $("quality").disabled = $("matte").disabled = true;
     $("format").disabled = true;
-    $("jobs").innerHTML = files
-      .map(
-        (f, i) =>
-          '<div class="row"><b>' +
-          esc(f.name) +
-          '</b><span class="spacer"></span><span id="job' +
-          i +
-          '">Queued</span></div>',
-      )
-      .join("");
+    if (retryIndex === null)
+      ledger.innerHTML = files
+        .map(
+          (f, i) =>
+            '<div class="row"><b>' +
+            esc(f.name) +
+            '</b><span class="spacer"></span><span id="job' +
+            i +
+            '">Queued</span></div>',
+        )
+        .join("");
     for (let [i, f] of files.entries()) {
+      if (retryIndex !== null) i = retryIndex;
       if (stopped) return;
       let el = $("job" + i);
       if (finishCurrent) {
@@ -2960,6 +3435,7 @@ function exportWindow(batch = false) {
         el.textContent = "Canceled";
         continue;
       }
+      el.className = "";
       el.textContent = "Rendering…";
       try {
         let item = batch ? (f.data ? f : await sourceFile(f)) : source;
@@ -2998,7 +3474,7 @@ function exportWindow(batch = false) {
         el.replaceChildren(a);
       } catch (e) {
         errors++;
-        failed.push(f);
+        failed.set(i, f);
         el.textContent = e.message;
         el.className = "error";
       } finally {
@@ -3009,7 +3485,7 @@ function exportWindow(batch = false) {
     if (!stopped) {
       archive();
       $("cancel").textContent = "Done";
-      const stats = document.createElement("p");
+
       stats.setAttribute("role", "status");
       stats.textContent =
         completed +
@@ -3018,19 +3494,21 @@ function exportWindow(batch = false) {
         " failed · " +
         skipped +
         " skipped";
-      $("jobs").append(stats);
-      for (const item of failed) {
+      ledger.append(stats, zipStatus);
+      ledger.querySelectorAll("[data-retry]").forEach((b) => b.remove());
+      for (const [index, item] of failed) {
         const retry = document.createElement("button");
+        retry.dataset.retry = index;
         retry.textContent = "Retry " + item.name;
         retry.onclick = () => {
-          batchSources = [item];
-          failed.length = 0;
-          completed = errors = skipped = 0;
+          if (running) return;
+          failed.delete(index);
+          errors--;
           finishCurrent = archived = false;
           zip = null;
-          start([item]);
+          start([item], index);
         };
-        $("jobs").append(retry);
+        ledger.append(retry);
       }
       $("go").hidden = true;
     }

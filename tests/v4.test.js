@@ -146,7 +146,7 @@ test("palette, cells, swirl and camera", () => {
       ),
     ),
   );
-  assert.equal(hs.size, 23);
+  assert.equal(hs.size, specs[30].controls.Pattern.options.length);
 });
 test("observed recipes", () => {
   let get = (name, id) =>
@@ -388,7 +388,7 @@ test("all 220 saved 0.3 graphs migrate by copy without reapplying revised factor
     };
     const saved = JSON.stringify(old);
     const { g } = unpack(old);
-    assert.equal(g.version, 5);
+    assert.equal(g.version, 6);
     assert.equal(saved, JSON.stringify(old));
     retains(local, g.layers[0]);
     assert.deepEqual(unpack(JSON.parse(JSON.stringify(pack(g)))).g, g);
@@ -396,7 +396,7 @@ test("all 220 saved 0.3 graphs migrate by copy without reapplying revised factor
   for (const file of ["Echo-v3.project.json", "Shift-v3.preset.json"]) {
     const saved = JSON.parse(fs.readFileSync("samples/" + file));
     const { g } = unpack(saved);
-    assert.equal(g.version, 5);
+    assert.equal(g.version, 6);
     assert.equal(saved.version, 3);
   }
 });

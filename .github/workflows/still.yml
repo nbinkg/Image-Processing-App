@@ -24,3 +24,8 @@ jobs:
       - run: node tests/flows5.js
       - run: node tests/boundaries.js
       - run: npm run qa
+      - run: node tests/panels5.js
+      - run: node tests/interactions6.js
+      - run: node tests/state6.js
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: npm run qa:full

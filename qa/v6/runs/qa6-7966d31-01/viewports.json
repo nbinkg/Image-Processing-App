@@ -1,0 +1,451 @@
+[
+  {
+    "id": 30,
+    "viewport": 1440,
+    "viewportHeight": 900,
+    "width": 315.796875,
+    "height": 792,
+    "visible": [
+      "effect:dither.print.Palette",
+      "effect:dither.print.Pattern",
+      "effect:dither.print.Colors",
+      "effect:dither.print.Strength",
+      "effect:dither.print.Gamma",
+      "effect:dither.print.Scale",
+      "effect:dither.advanced.Distance",
+      "effect:dither.advanced.Invert"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 30,
+    "viewport": 1280,
+    "viewportHeight": 720,
+    "width": 292,
+    "height": 612,
+    "visible": [
+      "effect:dither.print.Palette",
+      "effect:dither.print.Pattern",
+      "effect:dither.print.Colors",
+      "effect:dither.print.Strength",
+      "effect:dither.print.Gamma",
+      "effect:dither.print.Scale",
+      "effect:dither.advanced.Distance"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 30,
+    "viewport": 390,
+    "viewportHeight": 844,
+    "width": 389,
+    "height": 314.8125,
+    "visible": [
+      "effect:dither.print.Palette",
+      "effect:dither.print.Pattern",
+      "effect:dither.print.Colors"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 2,
+    "viewport": 1440,
+    "viewportHeight": 900,
+    "width": 315.796875,
+    "height": 792,
+    "visible": [
+      "effect:curves.curve.Master"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 2,
+    "viewport": 1280,
+    "viewportHeight": 720,
+    "width": 292,
+    "height": 612,
+    "visible": [
+      "effect:curves.curve.Master"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 2,
+    "viewport": 390,
+    "viewportHeight": 844,
+    "width": 389,
+    "height": 314.8125,
+    "visible": [
+      "effect:curves.curve.Master"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 11,
+    "viewport": 1440,
+    "viewportHeight": 900,
+    "width": 315.796875,
+    "height": 792,
+    "visible": [
+      "effect:gradient map.gradient.Stops",
+      "effect:gradient map.gradient.Interpolation",
+      "effect:gradient map.gradient.Shift",
+      "effect:gradient map.gradient.Repeat",
+      "effect:gradient map.three-color-base.Shadows",
+      "effect:gradient map.three-color-base.Middle",
+      "effect:gradient map.three-color-base.Highlights",
+      "effect:gradient map.three-color-base.Pivot"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 11,
+    "viewport": 1280,
+    "viewportHeight": 720,
+    "width": 292,
+    "height": 612,
+    "visible": [
+      "effect:gradient map.gradient.Stops",
+      "effect:gradient map.gradient.Interpolation",
+      "effect:gradient map.gradient.Shift",
+      "effect:gradient map.gradient.Repeat"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 11,
+    "viewport": 390,
+    "viewportHeight": 844,
+    "width": 389,
+    "height": 314.8125,
+    "visible": [
+      "effect:gradient map.gradient.Stops"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 35,
+    "viewport": 1440,
+    "viewportHeight": 900,
+    "width": 315.796875,
+    "height": 792,
+    "visible": [
+      "effect:grid split.grid.Density",
+      "effect:grid split.grid.Aspect",
+      "effect:grid split.grid.Seed",
+      "effect:grid split.merge.MergeCutoff",
+      "effect:grid split.merge.MergeSource",
+      "effect:grid split.merge.MergeInvert",
+      "effect:grid split.merge.MergeDepth",
+      "effect:grid split.irregularity.Irregularity",
+      "effect:grid split.irregularity.Activation",
+      "effect:grid split.irregularity.ActivationSource",
+      "effect:grid split.irregularity.ActivationInvert",
+      "effect:grid split.irregularity.ActivationSoftness",
+      "effect:grid split.irregularity.NoiseSize",
+      "effect:grid split.tile-transforms.Layout",
+      "effect:grid split.tile-transforms.TransformSource",
+      "effect:grid split.tile-transforms.UVx",
+      "effect:grid split.grid-guides.Guide",
+      "effect:grid split.grid-guides.Stroke",
+      "effect:grid split.grid-guides.Color",
+      "effect:grid split.grid-guides.Marker",
+      "effect:grid split.grid-guides.MarkerSize"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 35,
+    "viewport": 1280,
+    "viewportHeight": 720,
+    "width": 292,
+    "height": 612,
+    "visible": [
+      "effect:grid split.grid.Density",
+      "effect:grid split.grid.Aspect",
+      "effect:grid split.grid.Seed",
+      "effect:grid split.merge.MergeCutoff",
+      "effect:grid split.merge.MergeSource",
+      "effect:grid split.merge.MergeInvert",
+      "effect:grid split.irregularity.Irregularity",
+      "effect:grid split.irregularity.Activation",
+      "effect:grid split.irregularity.ActivationSource",
+      "effect:grid split.tile-transforms.Layout",
+      "effect:grid split.tile-transforms.TransformSource",
+      "effect:grid split.grid-guides.Guide"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 35,
+    "viewport": 390,
+    "viewportHeight": 844,
+    "width": 389,
+    "height": 314.8125,
+    "visible": [
+      "effect:grid split.grid.Density",
+      "effect:grid split.grid.Aspect",
+      "effect:grid split.grid.Seed"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 58,
+    "viewport": 1440,
+    "viewportHeight": 900,
+    "width": 315.796875,
+    "height": 792,
+    "visible": [
+      "effect:risograph.print.Solo",
+      "effect:risograph.print.Paper",
+      "effect:risograph.print.Grain",
+      "effect:risograph.print.GrainSize",
+      "effect:risograph.print.GrainSoftness",
+      "effect:risograph.print.Contrast",
+      "effect:risograph.print.Seed",
+      "effect:risograph.plate-a.EnableA",
+      "effect:risograph.plate-a.InkA",
+      "effect:risograph.plate-a.ARed"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 58,
+    "viewport": 1280,
+    "viewportHeight": 720,
+    "width": 292,
+    "height": 612,
+    "visible": [
+      "effect:risograph.print.Solo",
+      "effect:risograph.print.Paper",
+      "effect:risograph.print.Grain",
+      "effect:risograph.print.GrainSize",
+      "effect:risograph.print.GrainSoftness",
+      "effect:risograph.print.Contrast",
+      "effect:risograph.print.Seed"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 58,
+    "viewport": 390,
+    "viewportHeight": 844,
+    "width": 389,
+    "height": 314.8125,
+    "visible": [
+      "effect:risograph.print.Solo",
+      "effect:risograph.print.Paper",
+      "effect:risograph.print.Grain"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 60,
+    "viewport": 1440,
+    "viewportHeight": 900,
+    "width": 315.796875,
+    "height": 792,
+    "visible": [
+      "effect:halftone screen.screen.Shape",
+      "effect:halftone screen.screen.Frequency",
+      "effect:halftone screen.screen.Black",
+      "effect:halftone screen.screen.Gain",
+      "effect:halftone screen.screen.InkLimit",
+      "effect:halftone screen.screen.InkMix",
+      "effect:halftone screen.screen.Opaque",
+      "effect:halftone screen.screen.Paper",
+      "effect:halftone screen.screen.Ragged",
+      "effect:halftone screen.screen.Seed"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 60,
+    "viewport": 1280,
+    "viewportHeight": 720,
+    "width": 292,
+    "height": 612,
+    "visible": [
+      "effect:halftone screen.screen.Shape",
+      "effect:halftone screen.screen.Frequency",
+      "effect:halftone screen.screen.Black",
+      "effect:halftone screen.screen.Gain",
+      "effect:halftone screen.screen.InkLimit",
+      "effect:halftone screen.screen.InkMix",
+      "effect:halftone screen.screen.Opaque",
+      "effect:halftone screen.screen.Paper"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 60,
+    "viewport": 390,
+    "viewportHeight": 844,
+    "width": 389,
+    "height": 314.8125,
+    "visible": [
+      "effect:halftone screen.screen.Shape",
+      "effect:halftone screen.screen.Frequency",
+      "effect:halftone screen.screen.Black"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 52,
+    "viewport": 1440,
+    "viewportHeight": 900,
+    "width": 315.796875,
+    "height": 792,
+    "visible": [
+      "effect:perspective.camera.FOV",
+      "effect:perspective.camera.CameraZoom",
+      "effect:perspective.camera.CameraX",
+      "effect:perspective.camera.CameraY",
+      "effect:perspective.camera.RotateX",
+      "effect:perspective.camera.RotateY",
+      "effect:perspective.camera.RotateZ"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 52,
+    "viewport": 1280,
+    "viewportHeight": 720,
+    "width": 292,
+    "height": 612,
+    "visible": [
+      "effect:perspective.camera.FOV",
+      "effect:perspective.camera.CameraZoom",
+      "effect:perspective.camera.CameraX",
+      "effect:perspective.camera.CameraY",
+      "effect:perspective.camera.RotateX"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 52,
+    "viewport": 390,
+    "viewportHeight": 844,
+    "width": 389,
+    "height": 314.8125,
+    "visible": [
+      "effect:perspective.camera.FOV",
+      "effect:perspective.camera.CameraZoom"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 0,
+    "viewport": 1440,
+    "viewportHeight": 900,
+    "width": 315.796875,
+    "height": 792,
+    "visible": [
+      "effect:color grading.global.Model",
+      "effect:color grading.global.Tint",
+      "effect:color grading.global.Exposure",
+      "effect:color grading.global.Saturation",
+      "effect:color grading.global.Strength",
+      "effect:color grading.global.PreserveLightness"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 0,
+    "viewport": 1280,
+    "viewportHeight": 720,
+    "width": 292,
+    "height": 612,
+    "visible": [
+      "effect:color grading.global.Model",
+      "effect:color grading.global.Tint",
+      "effect:color grading.global.Exposure"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 0,
+    "viewport": 390,
+    "viewportHeight": 844,
+    "width": 389,
+    "height": 314.8125,
+    "visible": [
+      "effect:color grading.global.Model",
+      "effect:color grading.global.Tint"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 75,
+    "viewport": 1440,
+    "viewportHeight": 900,
+    "width": 315.796875,
+    "height": 792,
+    "visible": [
+      "effect:layer mix.edit.Source",
+      "effect:layer mix.edit.Rotation",
+      "effect:layer mix.edit.Scale",
+      "effect:layer mix.edit.Seed",
+      "effect:layer mix.edit.Channel",
+      "effect:layer mix.blend.InternalBlend",
+      "effect:layer mix.blend.Mix",
+      "effect:layer mix.blend.BlendIf",
+      "effect:layer mix.blend.Low"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 75,
+    "viewport": 1280,
+    "viewportHeight": 720,
+    "width": 292,
+    "height": 612,
+    "visible": [
+      "effect:layer mix.edit.Source",
+      "effect:layer mix.edit.Rotation",
+      "effect:layer mix.edit.Scale",
+      "effect:layer mix.edit.Seed",
+      "effect:layer mix.edit.Channel"
+    ],
+    "overflow": 0,
+    "inert": false
+  },
+  {
+    "id": 75,
+    "viewport": 390,
+    "viewportHeight": 844,
+    "width": 389,
+    "height": 314.8125,
+    "visible": [
+      "effect:layer mix.edit.Source",
+      "effect:layer mix.edit.Rotation"
+    ],
+    "overflow": 0,
+    "inert": false
+  }
+]

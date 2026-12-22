@@ -68,8 +68,8 @@ try {
       return fs.readFileSync(".private/" + name);
     };
     const png = async (name) => {
+      await page.selectOption("#quickFormat", "png");
       await click("#export");
-      await page.selectOption("#format", "png");
       return decode(await getFile("#go", name + ".png"));
     };
     const waitName = async (s) => {
@@ -113,8 +113,8 @@ try {
     };
     same(await png("bypass"), rgba);
     for (let color of ["#000000", "#ffffff"]) {
+      await page.selectOption("#quickFormat", "jpg");
       await click("#export");
-      await page.selectOption("#format", "jpg");
       await page.locator("#matte").fill(color);
       let bytes = await getFile("#go", color.slice(1) + ".jpg"),
         jpg = await loadImage(bytes);
@@ -191,8 +191,8 @@ try {
     await upload("#open", ".private/browser.project.json");
     await waitName("alpha.png");
     same(a, await png("reopened"));
+    await page.selectOption("#quickFormat", "jpg");
     await click("#export");
-    await page.selectOption("#format", "jpg");
     let jpg = await getFile("#go", "out.jpg");
     assert.equal(jpg[0], 255);
     assert.equal(jpg[1], 216);

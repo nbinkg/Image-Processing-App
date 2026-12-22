@@ -72,17 +72,52 @@ function aperture(d, w, h, p, debug) {
     return out;
   }
   if (!p.Strength) return out;
+  return samplePupil(d, w, h, out, pupil(p));
+}
+export function pupil(p) {
+  const r = Math.max(0.5, p.Strength),
+    taps = [],
+    arc = (2 * Math.PI) / p.Blades;
+  const extent = (a) =>
+    mix(
+      Math.cos(arc / 2) /
+        Math.cos(
+          ((a - p.BladeRotation * rad + Math.PI * 4 + arc / 2) % arc) - arc / 2,
+        ),
+      1,
+      p.Roundness,
+    );
   const span = Math.min(10, Math.ceil(r));
-  for (let u = -span; u <= span; u++)
-    for (let v = -span; v <= span; v++) {
-      const q = Math.hypot(u, v) / span / extent(Math.atan2(v, u));
-      if (q > 1 || q < p.Catadioptric) continue;
-      taps.push([
-        Math.round((u * r * p.Anamorphic) / span),
-        Math.round((v * r) / span),
-        clamp((1 - q) / Math.max(0.001, p.ApertureFeather) + 0.05),
-      ]);
+  if (p.Catadioptric > 0.75) {
+    // Angular strata cannot miss an annulus narrower than one Cartesian sample.
+    const count = span * 8;
+    for (let i = 0; i < count; i++) {
+      const a = (2 * Math.PI * (i + 0.5)) / count,
+        e = extent(a);
+      for (let j = 0; j < 2; j++) {
+        const q = Math.sqrt(mix(p.Catadioptric ** 2, 1, (j + 0.5) / 2)),
+          v = e * q * r;
+        taps.push([
+          Math.round(v * Math.cos(a) * p.Anamorphic),
+          Math.round(v * Math.sin(a)),
+          e * e * clamp((1 - q) / Math.max(0.001, p.ApertureFeather) + 0.05),
+        ]);
+      }
     }
+  } else
+    for (let u = -span; u <= span; u++)
+      for (let v = -span; v <= span; v++) {
+        const q = Math.hypot(u, v) / span / extent(Math.atan2(v, u));
+        if (q > 1 || q < p.Catadioptric) continue;
+        taps.push([
+          Math.round((u * r * p.Anamorphic) / span),
+          Math.round((v * r) / span),
+          clamp((1 - q) / Math.max(0.001, p.ApertureFeather) + 0.05),
+        ]);
+      }
+  return taps;
+}
+function samplePupil(d, w, h, out, taps) {
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
       let R = 0,

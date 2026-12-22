@@ -12,7 +12,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import { lock, sha } from "../scripts/lock.js";
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v5/lock.json"),
+  fs.readFileSync("qa/v6/lock.json"),
 );
 assert.deepEqual(lock, expected);
 const server = await createServer({

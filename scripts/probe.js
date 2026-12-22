@@ -253,36 +253,39 @@ for (let s of specs) {
         Tolerance: 0.4,
         Softness: 0.7,
       });
+    if (s.id === 34 && key === "ColorStage") a.params.ColorMode = "Rainbow";
     let b = structuredClone(a),
       v = c.value;
     b.params[key] =
-      c.type === "patterns"
-        ? [0, 18, 37]
-        : c.type === "stops"
-          ? [
-              { at: 0, color: "#fff000", mid: 0.4, mode: "Linear" },
-              { at: 1, color: "#000000", mid: 0.6, mode: "Smooth" },
-            ]
-          : c.type === "scan"
-            ? "probe"
-            : c.type === "select"
-              ? c.options.find((o) => o !== a.params[key])
-              : c.type === "color"
-                ? "#28fc14"
-                : c.type === "curve"
-                  ? [
-                      [0, 90],
-                      [100, 10],
-                    ]
-                  : c.type === "boolean"
-                    ? !v
-                    : c.type === "text"
-                      ? key === "Offsets"
-                        ? ".52,.2"
-                        : "1A7"
-                      : c.step === 1
-                        ? Math.round(c.min + (c.max - c.min) * 0.78)
-                        : c.min + (c.max - c.min) * 0.78;
+      c.type === "swatches"
+        ? ["#aa5500", "#00ffff", "#000000"]
+        : c.type === "patterns"
+          ? [0, 18, 37]
+          : c.type === "stops"
+            ? [
+                { at: 0, color: "#fff000", mid: 0.4, mode: "Linear" },
+                { at: 1, color: "#000000", mid: 0.6, mode: "Smooth" },
+              ]
+            : c.type === "scan"
+              ? "probe"
+              : c.type === "select"
+                ? c.options.find((o) => o !== a.params[key])
+                : c.type === "color"
+                  ? "#28fc14"
+                  : c.type === "curve"
+                    ? [
+                        [0, 90],
+                        [100, 10],
+                      ]
+                    : c.type === "boolean"
+                      ? !v
+                      : c.type === "text"
+                        ? key === "Offsets"
+                          ? ".52,.2"
+                          : "1A7"
+                        : c.step === 1
+                          ? Math.round(c.min + (c.max - c.min) * 0.78)
+                          : c.min + (c.max - c.min) * 0.78;
     if (s.id === 26 && key === "Saturation") b.params.Saturation = 0;
     if (s.id === 35 && key === "MergeDepth") b.params.MergeDepth = 0;
     if (s.id === 34 && key === "High") b.params.High = 0.3;

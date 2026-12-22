@@ -44,3 +44,7 @@ Trạng thái verification. Không phát hành.
 ## Raster 0.5 · 22/12/2026 · verification
 
 [CI local](../../qa/v5/logs/ci05.log) và [bộ test bổ sung](../../qa/v5/logs/supp05.log) qua trên macOS Chrome. Graph 5 mở 220 graph v4 qua bản sao. [Inspector](../../qa/v5/runs/qa5-13cbc1e-01/panels5.json) ghi 842 field, 135 trạng thái. Kiểm preset 249/250 layer, độ sâu 8, 4K xuất sau kéo, 20 PNG 4K nén gói ZIP, 219 project/PNG qua HTML. [Kết quả và giới hạn](../../qa/v5/README.md) gồm 2 ca đối chiếu ngoại hình, 0 reference cùng state. Chưa kiểm thiết bị thật, Windows, Safari hoặc parity hãng.
+
+## Raster 0.6 · 22/12/2026 · verification
+
+[Full release local](../../qa/v6/logs/release.log) và [kiểm cuối](../../qa/v6/logs/final.log) qua trên macOS Chrome. Nền 7966d31, graph 6, HTML trùng byte khi build không có gói QA. 81 test, 219 project + PNG tải qua HTML, 660 ca Worker. [846 field](../../qa/v6/runs/qa6-7966d31-01/active6.json) khôi phục đúng, 842 PNG trùng Worker full và 4 preview không xuất. 56 khác biệt với Node. [Shift 4K](../../qa/v6/clean/drag.json) p95 draft 35 ms, refine 122,4 ms, xuất tức thì trùng full. WebGL2 chỉ chạy proxy Grid Split và DOF khi đủ điều kiện. [Giới hạn](../../qa/v6/README.md) gồm sai khác migration, vật liệu thay thế, hai PNG cũ chỉ kiểm ngoại hình và 0 cặp cùng native state. Chưa deploy.

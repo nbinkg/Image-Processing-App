@@ -1,3 +1,8 @@
+import { PrefixCache } from "./accelerate.js";
+import { draftGPU } from "./gpu.js";
+const fullCache = new PrefixCache(),
+  draftCache = new PrefixCache(32 * 1024 * 1024),
+  gpu = draftGPU();
 import { Zip, ZipPassThrough } from "fflate";
 // One writer per batch worker. Process entries in arrival order even if stream reads yield.
 let queue = Promise.resolve(),
@@ -91,16 +96,29 @@ self.onmessage = async ({
       decoded[k] = scans.get(k);
     }
     let src = draft && !options ? proxy(last, graph) : last;
+    const profile = [];
+    const proxyMode = src !== last;
     let img = render(
       src,
       graph,
       options ? null : mask,
       decoded,
       options ? null : debug,
+      options
+        ? {}
+        : {
+            cache: proxyMode ? draftCache : fullCache,
+            profile,
+            gpu: proxyMode ? gpu : null,
+          },
     );
     if (options) self.postMessage({ blob: await output(img, options), token });
-    else
-      self.postMessage({ img, token, draft: src !== last }, [img.data.buffer]);
+    else {
+      img.data = img.data.slice();
+      self.postMessage({ img, token, draft: !!draft, profile }, [
+        img.data.buffer,
+      ]);
+    }
   } catch (err) {
     self.postMessage({ error: err.message, token });
   }
