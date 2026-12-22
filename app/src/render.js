@@ -21,18 +21,29 @@ function visibleData(d) {
   }
   return d;
 }
-function run(l, d, w, h, base, assets) {
+function run(l, d, w, h, base, assets, onPalette) {
   let id = l.id,
     args = [id, d, w, h, l.params, base, assets, blend];
   if (id === 35) {
     const config = mappedGrid(w, h, l.params);
     if (config) return fastGrid(d, w, h, l.params, config);
   }
+  if (id === 2 && ["Color", "Luminosity"].includes(l.params.ApplyMode)) {
+    // A local approximation of C/L inside Curves. Preserve the layer's
+    // separate outer blend, alpha, mask and opacity.
+    const top = core(...args);
+    for (let i = 0; i < top.length; i += 4) {
+      const components = componentBlend(d, top, i, l.params.ApplyMode);
+      for (let k = 0; k < 3; k++) top[i + k] = components[k];
+    }
+    return top;
+  }
   if ([2, 13, 35, 60].includes(id)) return core(...args);
   if ([19, 23, 24, 64, 65, 66, 67, 68, 69, 70, 71, 72].includes(id))
     return blur(...args);
   if ([29, 43, 73, 74].includes(id)) return draw(...args);
-  if ([26, 27, 30].includes(id)) return bitmap(...args);
+  if ([26, 27, 30].includes(id))
+    return bitmap(id, d, w, h, l.params, onPalette);
   if (id === 34) return sort(d, w, h, l.params);
   if (id === 37) return d;
   if ([55, 56, 57, 58, 61, 62, 75].includes(id)) return print(...args);
@@ -266,6 +277,8 @@ export function render(
   // Find reusable prefixes before a single cache write. Otherwise a cold
   // early layer can evict the only useful checkpoint later in the group.
   const keys = new WeakMap();
+  const needsPalette = new WeakSet();
+  let missingPalette = false;
   if (cache) {
     cache.pin = null;
     function plan(list, prefix = "") {
@@ -275,6 +288,12 @@ export function render(
         if (l.layers) plan(l.layers, prefix);
         prefix = cache.key(prefix, l);
         keys.set(l, prefix);
+        if (l.id === 30 && ctx.palettes && l.uid) {
+          const colors = cache.palettes.get(prefix);
+          if (colors) ctx.palettes[l.uid] = colors;
+          else missingPalette = true;
+        }
+        if (missingPalette) needsPalette.add(l);
       }
     }
     plan(g.layers);
@@ -284,7 +303,7 @@ export function render(
     if (cache)
       for (let j = list.length - 1; j >= 0; j--) {
         const key = keys.get(list[j]);
-        if (!key) continue;
+        if (!key || needsPalette.has(list[j])) continue;
         const prior = cache.get(key);
         if (prior) {
           first = j + 1;
@@ -359,7 +378,25 @@ export function render(
         ctx.gpu(safe, w, h, l.params, l.id);
       let top = l.layers
         ? compose(l.layers, d, ref + ".", oldPrefix)
-        : gpu || run(active, safe, w, h, safeBase, assets);
+        : gpu ||
+          run(
+            active,
+            safe,
+            w,
+            h,
+            safeBase,
+            assets,
+            l.id === 30 && ctx.palettes && l.uid
+              ? (colors) => {
+                  ctx.palettes[l.uid] = colors;
+                  if (cache) {
+                    if (cache.palettes.size >= 128)
+                      cache.palettes.delete(cache.palettes.keys().next().value);
+                    cache.palettes.set(key, colors);
+                  }
+                }
+              : undefined,
+          );
       if (!l.layers)
         ctx.profile?.push({
           id: l.id,

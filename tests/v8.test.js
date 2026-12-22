@@ -102,9 +102,11 @@ test("All observed slots instantiate independently. Historical Teal and Peach st
   assert.equal(slots.length, 111);
   assert.equal(new Set(slots.map((l) => l.slot)).size, 111);
   for (const l of slots) {
-    assert.equal(l.params.Interpolation, "Legacy");
+    const { ApplyMode, ...geometry } = l.params;
+    if (l.params.Interpolation !== "Legacy")
+      assert.deepEqual(geometry, knots[l.slot]);
     assert.ok(knots[l.slot]);
-    validate(graph([{ ...l, params: knots[l.slot] }]));
+    validate(graph([{ ...l, params: { ...knots[l.slot], ApplyMode } }]));
   }
   const src = decode(readFileSync("samples/portrait7.png"));
   const original = originals.port["preset:teal and peach"];

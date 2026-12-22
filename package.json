@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite app --host 127.0.0.1",
     "build": "vite build app --outDir ../dist --emptyOutDir && node scripts/offline.js",
-    "test": "node --test tests/*.test.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
     "qa": "node scripts/run4.js",
     "editor": "node scripts/run4.js --editor",
     "workers": "node tests/workers.js",

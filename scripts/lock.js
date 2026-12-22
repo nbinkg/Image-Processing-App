@@ -42,7 +42,7 @@ export const lock = {
 };
 if (process.argv.includes("--freeze"))
   fs.writeFileSync(
-    "qa/v8/lock.json",
+    "qa/v9/lock.json",
     JSON.stringify({ ...lock, frozenAt: new Date().toISOString() }, null, 2),
     { flag: "wx" },
   );

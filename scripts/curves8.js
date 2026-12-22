@@ -78,7 +78,7 @@ summary.geometry = Object.fromEntries(
 );
 console.log(summary);
 fs.writeFileSync(
-  "qa/v8/knots.json",
+  "qa/v9/knots.json",
   JSON.stringify({ summary, rows }, null, 2),
 );
 const paths = [
@@ -207,7 +207,7 @@ for (const size of [16, 64, 256, 1024, 4096]) {
 }
 console.log(Object.entries(tests).map(([k, v]) => [k, v.metrics[0]]));
 fs.writeFileSync(
-  "qa/v8/native-curves.json",
+  "qa/v9/native-curves.json",
   JSON.stringify(
     {
       status: "USER_RECALLED_STATE_UNCONFIRMED",

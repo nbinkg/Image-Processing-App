@@ -4,10 +4,23 @@ import { rand, clamp, lum, rgb, rad } from "./core.js";
 import { mix, hue } from "./tone.js";
 // Raster paper v2: texture coordinates are in material space. No blend,
 // image content or layer opacity participates in generating these plates.
-const materials = new Set(["Scratches", "Dust", "Fibres", "Deckle", "Cotton"]);
+const materials = new Set([
+  "Scratches",
+  "Dust",
+  "Specks",
+  "Fibres",
+  "Deckle",
+  "Cotton",
+]);
 function paperAlpha(mode, x, y, size, seed, w, h) {
   const u = x / size,
     v = y / size;
+  if (mode === "Specks") {
+    // Independent translucent paper flecks. A stationary distribution,
+    // with no periodic ridges along either axis.
+    const grain = rand(Math.floor(28 * u), Math.floor(28 * v), seed + 7);
+    return 0.012 + 0.09 * grain ** 3 + 0.14 * (grain > 0.994);
+  }
   if (mode === "Deckle")
     return clamp(
       6 *
@@ -33,6 +46,7 @@ export function surface(mode, x, y, size, seed, luma) {
       const p = rand(Math.floor(u * 29), Math.floor(v * 29), seed + 1);
       return 0.012 + 0.036 * a + 0.16 * p ** 6 + 0.64 * (p > 0.993);
     }
+    case "Specks":
     case "Scratches":
       return 0.82 + 0.18 * a;
     case "Fibres":
@@ -602,7 +616,17 @@ export function spatial(id, d, w, h, p, base, assets) {
             U += p.Pan * (rand(2, 0, p.Seed) * 2 - 1);
             V += p.Pan * (rand(3, 0, p.Seed) * 2 - 1);
           }
-          blank = p.Transparent && (U < 0 || U >= w || V < 0 || V >= h);
+          // Pixel centers in the new bounded transform are offset by half a
+          // pixel. Keep the old clamp/transparent behavior in old graphs.
+          if (id === 49 && p.BackgroundAlpha > 0) {
+            if (!p.Axes) {
+              U += (0.5 * (cs + sn) * (p.Mirror ? -1 : 1)) / z;
+              V += (0.5 * (cs - sn)) / z;
+            }
+            blank = U < 0 || V < 0 || U >= w || V >= h;
+            U -= 0.5;
+            V -= 0.5;
+          } else blank = p.Transparent && (U < 0 || U >= w || V < 0 || V >= h);
           break;
         }
         case 50: {
@@ -674,7 +698,7 @@ export function spatial(id, d, w, h, p, base, assets) {
       if (blank) {
         o.fill(0, i, i + 4);
         if (id === 31) o[i + 3] = 255;
-        if (id === 52 && p.BackgroundAlpha) {
+        if ((id === 52 || id === 49) && p.BackgroundAlpha) {
           o.set(rgb(p.Background), i);
           o[i + 3] = 255 * p.BackgroundAlpha;
         }
@@ -818,15 +842,19 @@ export function print(id, d, w, h, p, base, assets, blend) {
       b = d[j + 2] / 255;
     const chroma = (r, g, b) => Math.max(0, r - Math.max(g, b));
     const pair = (r, g, b) => Math.max(0, Math.min(r, g) - b);
+    // In the lightness model a positive slider lightens its hue on
+    // this plate. The two older separations retain density semantics.
+    const lightness = p.Separation === "Hue lightness";
+    const base = 1 - (lightness ? Math.min(r, g, b) : Math.max(r, g, b));
+    const gain = lightness ? -1 : 1;
     const response =
-      1 -
-      Math.max(r, g, b) +
-      chroma(r, g, b) * q.Red +
-      chroma(g, b, r) * q.Green +
-      chroma(b, r, g) * q.Blue +
-      pair(r, g, b) * q.Yellow +
-      pair(g, b, r) * q.Cyan +
-      pair(b, r, g) * q.Magenta;
+      base +
+      chroma(r, g, b) * gain * q.Red +
+      chroma(g, b, r) * gain * q.Green +
+      chroma(b, r, g) * gain * q.Blue +
+      pair(r, g, b) * gain * q.Yellow +
+      pair(g, b, r) * gain * q.Cyan +
+      pair(b, r, g) * gain * q.Magenta;
     return (
       (clamp(0.5 + (response - 0.5) * p.Contrast + (noise - 0.5) * p.Grain) *
         d[j + 3]) /
@@ -834,7 +862,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
     );
   };
   const density = (q, j, noise) =>
-    p.Separation === "Six hues"
+    p.Separation === "Six hues" || p.Separation === "Hue lightness"
       ? separated(q, j, noise)
       : (d[j + 3] / 255) *
         clamp(

@@ -86,7 +86,7 @@ try {
     return { decodeDrawReadMs, rows };
   });
   fs.writeFileSync(
-    (process.env.PROFILE_DIR || "qa/v8") + "/" + tag + ".json",
+    (process.env.PROFILE_DIR || "qa/v9") + "/" + tag + ".json",
     JSON.stringify({ browser: browser.version(), ...results }, null, 2),
   );
 } finally {

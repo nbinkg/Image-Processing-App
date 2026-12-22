@@ -19,12 +19,13 @@ const fx = (l, input = ramp, assets = {}) =>
   render(input, graph([l]), null, assets).data;
 const hash = (d) => createHash("sha256").update(d).digest("hex");
 const recipe = (n) => recipes.find((r) => r.ref === "preset:" + n).node;
-test("Teal and Peach retains 0.6 approved local baseline", () => {
+test("Saved Teal and Peach retains the 0.6 approved baseline after migration", () => {
+  const saved = unpack(JSON.parse(fs.readFileSync("samples/Teal-and-Peach-v7.preset.json"))).g.layers[0];
   for (const [f, h] of Object.entries(
     JSON.parse(fs.readFileSync("qa/v7/teal.json")),
   ))
     assert.equal(
-      hash(fx(recipe("teal and peach"), decode(fs.readFileSync(f)))),
+      hash(fx(saved, decode(fs.readFileSync(f)))),
       h,
     );
 });

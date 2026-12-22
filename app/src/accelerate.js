@@ -5,6 +5,7 @@ export class PrefixCache {
   constructor(limit = 160 * 1024 * 1024) {
     this.limit = limit;
     this.entries = new Map();
+    this.palettes = new Map();
     this.refs = new Map();
     this.bytes = 0;
   }
@@ -24,6 +25,7 @@ export class PrefixCache {
       )
     ) {
       this.entries.clear();
+      this.palettes.clear();
       this.refs.clear();
       this.bytes = 0;
       this.safe = null;

@@ -18,7 +18,7 @@ const sections = {
       "Model Target Width Shift Saturation Light Amount HueSoftness LumaSoftness",
     Curves: "HueVsHue HueVsSaturation HueVsLight",
   },
-  2: { Curve: "Master Red Green Blue Interpolation" },
+  2: { Curve: "Master Red Green Blue Interpolation ApplyMode" },
   6: {
     "Red output": "RR RG RB OffsetR",
     "Green output": "GR GG GB OffsetG",
@@ -105,7 +105,8 @@ const sections = {
   },
   49: {
     "Input center": "InputX InputY",
-    "Output center": "CenterX CenterY Scale Rotation Mirror Transparent",
+    "Output center":
+      "CenterX CenterY Scale Rotation Mirror Transparent Background BackgroundAlpha",
     Symmetry: "Axes AxisAngle",
   },
   52: {

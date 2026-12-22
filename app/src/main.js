@@ -169,7 +169,7 @@ let anchor = null;
 let generation = 0,
   gesture = null,
   debug = null;
-import { bitmap } from "./draw.js";
+import { bitmap, staticPalette } from "./draw.js";
 function restoreViews() {
   try {
     return new Map(JSON.parse(sessionStorage.rasterViews || "[]"));
@@ -419,6 +419,7 @@ function preview(delay = 0) {
       clearTimeout(timer);
       draftPending = draftAgain = false;
       paint($("result"), lastFull.img);
+      refreshPalette();
       $("frame").dataset.resolution = "full";
       $("activity").hidden = true;
       fit();
@@ -476,7 +477,14 @@ function preview(delay = 0) {
               toast(data.error);
               return;
             }
-            if (!data.draft) lastFull = { ...lastImage, img: data.img };
+            if (!data.draft && !optionPreview) {
+              lastFull = {
+                ...lastImage,
+                img: data.img,
+                palettes: data.palettes,
+              };
+              refreshPalette();
+            }
             $("frame").dataset.passes = JSON.stringify(data.profile);
             paint($("result"), data.img);
             $("frame").dataset.resolution = data.draft ? "draft" : "full";
@@ -2138,27 +2146,7 @@ function field(key, c, v, label = c.label || key) {
     );
   }
   if (c.type === "swatches")
-    return (
-      '<div class="swatchList">' +
-      swatches(get().params)
-        .map(
-          (value, i) =>
-            '<input aria-label="Swatch ' +
-            (i + 1) +
-            '" type="color" data-swatch="' +
-            i +
-            '" value="' +
-            value +
-            '">',
-        )
-        .join("") +
-      '</div><div class="row">' +
-      btn("newColor", "Add swatch", "plus") +
-      btn("dropColor", "Remove selected swatch", "minus") +
-      "<small>Custom · " +
-      swatches(get().params).length +
-      "/18</small></div>"
-    );
+    return "<div data-colors>" + colorFields(get().params) + "</div>";
   if (c.type === "patterns")
     return (
       '<details data-section="' +
@@ -2284,48 +2272,96 @@ const modeTitle = {
   motion: "Motion only",
 };
 function swatches(p) {
-  if (p.Swatches.length >= 2) return p.Swatches.slice();
-  return Array.from(
-    { length: p.Colors },
-    (_, i) =>
-      "#" +
-      [1, 3, 5]
-        .map((j) =>
-          Math.round(
-            [p.Dark, p.Light].reduce(
-              (sum, h, u) =>
-                sum +
-                parseInt(h.slice(j, j + 2), 16) * (u ? i : p.Colors - i - 1),
-              0,
-            ) /
-              (p.Colors - 1),
-          )
-            .toString(16)
-            .padStart(2, "0"),
-        )
-        .join(""),
+  if (!p.Palette.startsWith("Adaptive")) return staticPalette(p);
+  return lastFull?.source === state().source
+    ? (lastFull.palettes?.[get()?.uid]?.slice() ?? [])
+    : [];
+}
+function paletteBar(colors) {
+  return colors.length
+    ? '<span style="display:flex;height:12px;flex:1" aria-label="Resolved palette">' +
+        colors
+          .map((c) => '<i style="flex:1;background:' + c + '"></i>')
+          .join("") +
+        "</span>"
+    : "";
+}
+function colorFields(p) {
+  const colors = swatches(p);
+  if (!colors.length) return "<small>Waiting for active layer</small>";
+  const index = Math.min(view("swatch", 0), colors.length - 1);
+  return (
+    '<div class="swatchList">' +
+    colors
+      .map(
+        (v, i) =>
+          '<input type="color" aria-label="Swatch ' +
+          (i + 1) +
+          '" data-swatch="' +
+          i +
+          '" title="' +
+          v +
+          '" value="' +
+          v +
+          '">',
+      )
+      .join("") +
+    '</div><div class="row">' +
+    `<input type="text" style="min-width:0;flex:1" data-swatch-code="${index}" aria-label="HEX or RGB" title="#rrggbb or rgb(0, 0, 0)" value="${colors[index]}">` +
+    btn("newColor", "Add swatch", "plus") +
+    btn("dropColor", "Remove selected swatch", "minus") +
+    "<small>" +
+    colors.length +
+    "/18</small></div>"
   );
 }
+function refreshPalette() {
+  const p = get()?.params;
+  const el = $("inspector").querySelector("[data-colors]");
+  if (
+    !el ||
+    get()?.id !== 30 ||
+    optionPreview ||
+    el.contains(document.activeElement)
+  )
+    return;
+  el.innerHTML = colorFields(p);
+  const bar = $("inspector").querySelector("[data-active-palette]");
+  if (bar) bar.innerHTML = paletteBar(swatches(p));
+}
 function editColors(fn) {
+  if (
+    get()?.params?.Palette?.startsWith("Adaptive") &&
+    (busy || !lastFull || lastFull.sig !== lastImage?.sig)
+  ) {
+    toast("Wait for the full palette");
+    return;
+  }
+  const a = swatches(get().params);
+  if (!a.length) return;
+  fn(a);
+  if (a.length < 1 || a.length > 18) return;
   change((g) => {
-    const p = get(selected, g).params,
-      a = swatches(p);
-    fn(a);
-    if (a.length >= 2 && a.length <= 18) {
-      p.Colors = a.length;
-      p.Swatches = a;
-    }
+    const p = get(selected, g).params;
+    p.Palette = "Custom";
+    p.Colors = Math.max(2, a.length);
+    p.Swatches = a;
   });
 }
 const thumbs = new Map();
 function sampleOption(key, value, p) {
-  const palette = key === "Palette",
-    custom = value === "Custom";
-  const id = key + value + (custom ? swatches(p).join("") : "");
+  if (key === "Palette") {
+    const colors =
+      value === "Custom" && p.Palette !== "Custom"
+        ? swatches(p)
+        : staticPalette({ ...p, Palette: value });
+    return paletteBar(value === p.Palette ? swatches(p) : colors);
+  }
+  const id = key + value;
   if (!thumbs.has(id)) {
     const c = document.createElement("canvas"),
       w = (c.width = 96),
-      h = (c.height = palette ? 12 : 40),
+      h = (c.height = 40),
       ctx = c.getContext("2d"),
       img = ctx.createImageData(w, h);
     for (let i = 0; i < w * h; i++) {
@@ -2337,14 +2373,10 @@ function sampleOption(key, value, p) {
       Palette: "Mono",
       Scale: 1,
       Gamma: 1,
-      Strength: palette ? 0 : 1,
-      Colors: palette ? 8 : 2,
+      Strength: 1,
+      Colors: 2,
       [key]: value,
     };
-    if (custom) {
-      settings.Swatches = swatches(p);
-      settings.Colors = settings.Swatches.length;
-    }
     img.data.set(bitmap(30, img.data, w, h, settings));
     ctx.putImageData(img, 0, 0);
     if (thumbs.size >= 80) thumbs.delete(thumbs.keys().next().value);
@@ -2419,7 +2451,11 @@ function tools(l, f) {
         esc(c.label || k) +
         " · " +
         esc(a) +
-        sampleOption(k, a, p) +
+        (k === "Palette"
+          ? '<span data-active-palette style="display:flex;flex:1">' +
+            paletteBar(swatches(p)) +
+            "</span>"
+          : sampleOption(k, a, p)) +
         '</summary><div class="choiceGrid">' +
         options +
         "</div></details>"
@@ -2489,7 +2525,10 @@ function inspectorFields(spec, l, p) {
       .filter(
         (f) =>
           included(l, f) &&
-          (l.id !== 2 || active === f.key || f.key === "Interpolation") &&
+          (l.id !== 2 ||
+            active === f.key ||
+            f.key === "Interpolation" ||
+            f.key === "ApplyMode") &&
           (l.id !== 52 || group.role !== "corners" || f.key.startsWith(active)),
       )
       .map((f) => {
@@ -2553,7 +2592,15 @@ function inspectorFields(spec, l, p) {
         '">' +
         title +
         "</button>";
-  if (l.id === 2 && Object.hasOwn(observedKnots, l.slot))
+  if (
+    l.id === 2 &&
+    Object.hasOwn(observedKnots, l.slot) &&
+    Object.keys(observedKnots[l.slot]).some(
+      (k) =>
+        JSON.stringify(l.params[k]) !==
+        JSON.stringify(observedKnots[l.slot][k]),
+    )
+  )
     html += btn(
       "observedKnots",
       "Replace all four curves using panel measurements. Saved native state unknown.",
@@ -2894,7 +2941,7 @@ $("inspector").onclick = catchIt((e) => {
       a.id === 2 &&
       Object.hasOwn(observedKnots, a.slot)
     )
-      a.params = structuredClone(observedKnots[a.slot]);
+      Object.assign(a.params, structuredClone(observedKnots[a.slot]));
 
     if (
       action === "observedDither" &&
@@ -3007,6 +3054,17 @@ function update(e, finish) {
         if (c.step === 1) v = Math.round(v);
       }
       if (!valid(c, v)) throw Error("Value outside allowed range.");
+      if (
+        l.id === 30 &&
+        last === "Palette" &&
+        v === "Custom" &&
+        l.params.Palette !== "Custom"
+      ) {
+        const colors = swatches(l.params);
+        if (!colors.length) throw Error("Wait for palette");
+        l.params.Swatches = colors;
+        l.params.Colors = Math.max(2, colors.length);
+      }
       path.reduce((a, k) => a[k], l)[last] = v;
       if (el.type === "range") {
         el.nextElementSibling.value = v;
@@ -3133,6 +3191,14 @@ function tryOption(k, v) {
   if (staged || gesture) return;
   optionPreview = k;
   const g = structuredClone((trial?.draft || history.value).g);
+  if (k === "Palette" && v === "Custom") {
+    const colors = swatches(get(selected, g).params);
+    if (colors.length)
+      Object.assign(get(selected, g).params, {
+        Swatches: colors,
+        Colors: Math.max(2, colors.length),
+      });
+  }
   get(selected, g).params[k] = v;
   transient = { ...history.value, g };
   preview(12);
@@ -3190,12 +3256,32 @@ $("inspector").addEventListener("focusin", (e) => {
       .querySelectorAll(".row.stop")
       .forEach((r) => (r.hidden = r.dataset.index !== el.dataset.stop));
   }
-  if (e.target.dataset.swatch != null)
+  if (e.target.dataset.swatch != null) {
     remember("swatch", +e.target.dataset.swatch);
+    const code = $("inspector").querySelector("[data-swatch-code]");
+    code.dataset.swatchCode = e.target.dataset.swatch;
+    code.value = e.target.value;
+  }
 });
 $("inspector").oninput = (e) => update(e, false);
 $("inspector").onchange = (e) => {
   const el = e.target;
+  if (el.dataset.swatchCode != null) {
+    const text = el.value.trim().toLowerCase();
+    const rgb = text
+      .match(/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/)
+      ?.slice(1)
+      .map(Number);
+    const hex = rgb?.every((v) => v <= 255)
+      ? "#" + rgb.map((v) => v.toString(16).padStart(2, "0")).join("")
+      : text;
+    if (!/^#[a-f0-9]{6}$/.test(hex)) {
+      toast("Use #rrggbb or rgb(0, 0, 0)");
+      refreshPalette();
+      return;
+    }
+    return editColors((a) => (a[+el.dataset.swatchCode] = hex));
+  }
   if (el.dataset.swatch != null)
     return editColors((a) => (a[+el.dataset.swatch] = el.value));
   if (el.dataset.prop)

@@ -23,7 +23,7 @@ try {
     await p
       .locator("#inspector")
       .screenshot({
-        path: "qa/v8/panels/" + id + (before ? "-before" : "-after") + ".png",
+        path: "qa/v9/panels/" + id + (before ? "-before" : "-after") + ".png",
       });
   }
 } finally {

@@ -57,3 +57,7 @@ Trạng thái verification. Không phát hành.
 ### Raster 0.8 · 22/12/2026 · verification
 
 [QA và giới hạn](../../qa/v8/README.md) · [Lịch sử](../../qa/v8/history/index.html) · [Timing](../../qa/v8/timings.md). 111 test qua, build sạch trùng HTML, 660 ca Worker và 219 lượt UI xuất PNG kèm project. Đo 111 slot Curves, 17 slot Dither, 95 slot vật liệu. Hai ảnh mới kiểm 220 ID qua từng tầng nội bộ. Riso và Faded cùng graph v7 trùng RGBA ở 6 ca full và 6 lần sửa. 5 preset và 2 effect đã có PNG PRISM đối chiếu, chưa xác minh đủ state preset. Original 70/142 trùng v1 trên Portrait7 96×128. Cần capture theo [từng ID](../../qa/v8/runs/qa8-31a17e4-04/inventory.json). Chưa phát hành.
+
+### Raster 0.9 · 22/12/2026 · verification
+
+[QA](../../qa/v9/README.md) · [Ma trận](../../qa/v9/index.html) · [Build sạch](../../qa/v9/logs/clean.log). 121 test, offline, E2E, QA, 660 lượt Worker và 20 PNG batch 4K đã kiểm. Thay đổi Match ở năm preset, giữ Original Teal và mở lại v8 đúng trên hai fixture. 77 effect, 142 preset đọc được panel, thiếu thẻ Pinkish Off-White. 7 ID có PRISM hãng, chỉ Curves Add khớp ROI. Cần PNG từng tầng, mask, stock, seed và frame cùng trạng thái. Riso còn chậm và tối, Faded Copy còn thiếu hạt. Chưa phát hành.

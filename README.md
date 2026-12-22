@@ -1,6 +1,6 @@
 # Image-Processing-App
 
-## Raster 0.8 · Ảnh tĩnh
+## Raster 0.9 · Ảnh tĩnh
 
 Mở [Raster.html](Raster.html) bằng Chrome để dùng offline. Mọi phép tính chạy cục bộ. Nếu muốn sửa code, dùng Node 24 và npm trong thư mục này.
 
@@ -10,6 +10,12 @@ npm run dev
 ```
 
 Vite in URL loopback. `npm run build` tạo lại `dist/` và `Raster.html` từ app và scripts. Không cần gói QA cho build.
+
+[Báo cáo Raster 0.9](qa/v9/README.md) · [Tra 220 ID offline](qa/v9/index.html) · [Ảnh theo từng layer](qa/v9/prefix.png) · [CSV](qa/v9/matrix.csv)
+
+Năm preset Match có thay đổi trên ảnh thử là Echo, Riso Print, Gameboy Camera, Faded Copy và Teal and Peach. Khi mở file cũ, giữ bản gốc và lưu bản chuyển đổi thành file mới. Mở từng preset trong [gói thử nghiệm](qa/v9/trials.zip) bằng Load Preset sau khi giải nén nếu muốn so với Match. Các công thức thử này có thông số chưa xác minh.
+
+Với Dither, chờ bản full hiện đủ màu, chọn màu rồi sửa qua bộ chọn màu hệ thống hoặc nhập `#rrggbb` hay `rgb(3, 42, 255)`. Lần sửa đầu giữ nguyên các màu còn lại và chuyển sang Custom. Undo để trở về Adaptive. Curves có Apply mode độc lập với blend của layer.
 
 [Báo cáo Raster 0.8](qa/v8/README.md) · [Đối chiếu 220 ID](qa/v8/runs/qa8-31a17e4-04/index.html) · [Ảnh so sánh v1 đến v8](qa/v8/history/index.html) · [Thời gian đo](qa/v8/timings.md)
 

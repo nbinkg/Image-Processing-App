@@ -30,7 +30,7 @@ jobs:
       - name: Complete local outcome and release checks
         env:
           RASTER_RUN: ci-${{ github.run_id }}
-          RASTER_PARALLEL: "1"
+          RASTER_PARALLEL: "0"
         run: |
           npm run qa:full
           node scripts/review7.js
@@ -45,4 +45,4 @@ jobs:
           name: raster-offline-qa
           path: |
             Raster.html
-            qa/v8/
+            qa/v9/

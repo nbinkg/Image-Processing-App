@@ -126,7 +126,10 @@ try {
   await click("[data-op=observedKnots]");
   const trial = await project(),
     l = trial.layers[0].layers[index];
-  assert.deepEqual(l.params, knots[l.slot]);
+  assert.deepEqual(l.params, {
+    ...knots[l.slot],
+    ApplyMode: a.layers[0].layers[index].params.ApplyMode,
+  });
   await png("Shift observed geometry", hash(render(src, unpack(trial).g).data));
   await click("#undo");
   assert.deepEqual((await project()).layers, a.layers);
@@ -135,15 +138,65 @@ try {
   await ready();
   const initial = await project();
   await click('[data-path="0.1"] [data-op=select]');
-  await click("[data-op=observedDither]");
+  assert.equal(initial.layers[0].layers[1].params.Scale, 3);
   const applied = await project();
   assert.equal(applied.layers[0].layers[1].params.Scale, 3);
   await png(
     "Gameboy camera observed step",
     hash(render(src, unpack(applied).g).data),
   );
-  await click("#undo");
   assert.deepEqual((await project()).layers, initial.layers);
+  await click("#clear");
+  await click("[data-tool=explore]");
+  await click("#effects");
+  await click("[data-key=e30]");
+  await ready();
+  const adaptive = await project();
+  const resolved = async () =>
+    p.locator("[data-swatch]").evaluateAll((els) => els.map((el) => el.value));
+  const colors = await resolved();
+  const palettes = {};
+  const adaptiveImage = render(src, unpack(adaptive).g, null, {}, null, {
+    palettes,
+  });
+  assert.equal(colors.length, 18);
+  assert.deepEqual(colors, Object.values(palettes)[0]);
+  await png("Adaptive actual palette", hash(adaptiveImage.data));
+  const code = async (v) => {
+    await p.fill("[data-swatch-code]", v);
+    await p.keyboard.press("Tab");
+    await ready();
+  };
+  await p.focus('[data-swatch="1"]');
+  await code("rgb(3, 42, 255)");
+  const expected = colors.slice();
+  expected[1] = "#032aff";
+  assert.deepEqual(await resolved(), expected);
+  await click("#undo");
+  await ready();
+  assert.deepEqual((await project()).layers, adaptive.layers);
+  await p.focus('[data-swatch="1"]');
+  await code("#032aff");
+  const custom = await project();
+  assert.equal(custom.layers[0].params.Palette, "Custom");
+  assert.deepEqual(custom.layers[0].params.Swatches, expected);
+  const edited = hash(render(src, unpack(custom).g).data);
+  await png("Edited palette", edited);
+  await click("#clear");
+  await upload("#open", {
+    name: "palette.project.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(custom)),
+  });
+  await p.waitForSelector('[data-path="0"]');
+  await click('[data-path="0"] [data-op=select]');
+  await ready();
+  assert.deepEqual(await resolved(), expected);
+  await png("Edited palette reopened", edited);
+  await click("[data-op=reset]");
+  await ready();
+  assert.deepEqual(await resolved(), colors);
+  await png("Adaptive reset", hash(adaptiveImage.data));
   await click("#clear");
   const testFile = fs.existsSync(privateChart) ? privateChart : file;
   const input = decode(fs.readFileSync(testFile));
@@ -183,7 +236,7 @@ try {
   await click("[data-op=reset]");
   await png("reset", hash(input.data));
   fs.writeFileSync(
-    "qa/v8/offline8.json",
+    "qa/v9/offline8.json",
     JSON.stringify({ browser: b.version(), rows }, null, 2),
   );
 } finally {

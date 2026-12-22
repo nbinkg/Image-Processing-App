@@ -1,0 +1,41 @@
+{
+  "fixed": [
+    "s6cf12846455e"
+  ],
+  "patterns": {
+    "5": "Cross grid",
+    "21": "Staggered dots",
+    "0": "Random"
+  },
+  "hold": [
+    "s34cac7542666"
+  ],
+  "specks": [
+    "m1a7e414490e8",
+    "m7f8f51f5789a"
+  ],
+  "distances": {
+    "1": "Perceptual"
+  },
+  "release": [
+    "sac1687e6d7c4",
+    "s504fb6002a36",
+    "s44774d1ca4ec",
+    "sb38404d97c2a",
+    "s6cf12846455e",
+    "sd85c544c8523",
+    "s82b5b87dcae3",
+    "sf390e396e38a",
+    "s43243017c5b4",
+    "s13b3b7ff5bcb",
+    "s86357d86b1ae",
+    "sf4fd02f0dfd8",
+    "sac8cf4185cde",
+    "sc622cdec0006",
+    "sb10486ce7f4a",
+    "se32d58c67d11",
+    "sc9ddd3d989c0",
+    "sd4db67aef69d"
+  ],
+  "reason": "Only measured PRISM improvements and independently demonstrated Echo knots / Gameboy palette and pitch. All other slots candidate-only. Shift joint test regressed, retain both slots."
+}

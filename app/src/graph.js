@@ -73,8 +73,8 @@ export const mask = (type = "Shape", props = {}) => ({
 });
 export const full = [0, 0, 1, 1];
 export const graph = (layers = [], crop = full) => ({
-  version: 8,
-  renderer: "raster-8",
+  version: 9,
+  renderer: "raster-9",
   layers,
   crop: [...crop],
 });
@@ -149,7 +149,7 @@ export function valid(c, v) {
   }
 }
 export function validate(g) {
-  check(g.version === 8 && g.renderer === "raster-8", "graph version");
+  check(g.version === 9 && g.renderer === "raster-9", "graph version");
   let [x, y, w, h] = g.crop;
   check(
     g.crop.length === 4 &&
@@ -261,7 +261,7 @@ export function unpack(data) {
   check(["project", "preset"].includes(data.kind), "file");
   let { version, renderer, layers, kind } = structuredClone(data);
   if (
-    [1, 2, 3, 4, 5, 6, 7].includes(version) &&
+    [1, 2, 3, 4, 5, 6, 7, 8].includes(version) &&
     renderer === "raster-" + version
   ) {
     function migrate(list, level = 0) {
@@ -299,7 +299,7 @@ export function unpack(data) {
                 }[l.id]?.[k] ?? v.value,
               );
         }
-        if (l.id === 30) {
+        if (version < 8 && l.id === 30) {
           if (l.params.Distance === "Luma") l.params.Distance = "Indexed";
           if (l.params.Palette === "Adaptive") l.params.Palette = "Adaptive v7";
         }
@@ -307,8 +307,8 @@ export function unpack(data) {
       }
     }
     migrate(layers);
-    version = 8;
-    renderer = "raster-8";
+    version = 9;
+    renderer = "raster-9";
   }
   const source = data.source ?? { name: "Original image (unnamed)" };
   let g = validate({

@@ -1,0 +1,689 @@
+{
+  "cpu": "Apple M3 Max",
+  "node": "v24.22.1",
+  "source": "portrait7",
+  "size": 512,
+  "rgba": "aa6043d9e50acfa0d809ee0a2d1a14eec782c31cb0fad6ba07b2ba51a418c750",
+  "rows": [
+    {
+      "ref": "preset:riso print",
+      "timing": [
+        {
+          "label": "v8",
+          "graph": "54921521f44e9e0e3e37dfe50af7a845601a0b0ad7411255aa4e34777ff5448c",
+          "times": [
+            {
+              "ms": 286.834125,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            },
+            {
+              "ms": 264.733042,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            },
+            {
+              "ms": 255.44400000000007,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            },
+            {
+              "ms": 275.026916,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            },
+            {
+              "ms": 274.4772499999999,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            },
+            {
+              "ms": 265.5161249999999,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            }
+          ],
+          "cold": {
+            "ms": 267.168541,
+            "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+          },
+          "hit": {
+            "ms": 0.20854199999985212,
+            "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+          },
+          "median": 265.5161249999999,
+          "changed": {
+            "ms": 31.150666999999885,
+            "rgba": "5c260924309cb771168cf4c54964d4d4c91fc0adbdb679ceb97712fa3becf1de"
+          },
+          "profile": [
+            {
+              "id": 75,
+              "hit": true,
+              "depth": 9
+            },
+            {
+              "id": 2,
+              "ms": 6.630542000000332,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "label": "reopen",
+          "graph": "f65f68d54628a1d1d433c843ee6d32b52878972005927d49bad5984e127c5c79",
+          "times": [
+            {
+              "ms": 290.9515000000001,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            },
+            {
+              "ms": 298.1017499999998,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            },
+            {
+              "ms": 276.9981250000001,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            },
+            {
+              "ms": 300.5361250000001,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            },
+            {
+              "ms": 341.2162919999996,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            },
+            {
+              "ms": 268.7825839999996,
+              "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+            }
+          ],
+          "cold": {
+            "ms": 292.28729100000055,
+            "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+          },
+          "hit": {
+            "ms": 0.2358750000003056,
+            "rgba": "08ceef8095f1691a6763123858ba57b48633e8b189eb147fa529231dab38c47d"
+          },
+          "median": 298.1017499999998,
+          "changed": {
+            "ms": 26.98254199999974,
+            "rgba": "5c260924309cb771168cf4c54964d4d4c91fc0adbdb679ceb97712fa3becf1de"
+          },
+          "profile": [
+            {
+              "id": 75,
+              "hit": true,
+              "depth": 9
+            },
+            {
+              "id": 2,
+              "ms": 6.247000000000298,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "label": "factory",
+          "graph": "95905dddc22a40504835d1f9cc4f2483876da873394cff8a9c56d91b7859160c",
+          "times": [
+            {
+              "ms": 368.3005409999996,
+              "rgba": "3cc35e880458db7ff93875090d29e175e1b718534491b7ff017d31041a94f30f"
+            },
+            {
+              "ms": 316.469959,
+              "rgba": "3cc35e880458db7ff93875090d29e175e1b718534491b7ff017d31041a94f30f"
+            },
+            {
+              "ms": 311.174583,
+              "rgba": "3cc35e880458db7ff93875090d29e175e1b718534491b7ff017d31041a94f30f"
+            },
+            {
+              "ms": 309.5137500000001,
+              "rgba": "3cc35e880458db7ff93875090d29e175e1b718534491b7ff017d31041a94f30f"
+            },
+            {
+              "ms": 310.1918340000002,
+              "rgba": "3cc35e880458db7ff93875090d29e175e1b718534491b7ff017d31041a94f30f"
+            },
+            {
+              "ms": 297.0616659999996,
+              "rgba": "3cc35e880458db7ff93875090d29e175e1b718534491b7ff017d31041a94f30f"
+            }
+          ],
+          "cold": {
+            "ms": 302.3003749999998,
+            "rgba": "3cc35e880458db7ff93875090d29e175e1b718534491b7ff017d31041a94f30f"
+          },
+          "hit": {
+            "ms": 0.2318329999998241,
+            "rgba": "3cc35e880458db7ff93875090d29e175e1b718534491b7ff017d31041a94f30f"
+          },
+          "median": 310.1918340000002,
+          "changed": {
+            "ms": 27.11358299999938,
+            "rgba": "cf7d65207dd629333404d042d0e039344bc5fc708de22b54eb1832cd9c35a32c"
+          },
+          "profile": [
+            {
+              "id": 75,
+              "hit": true,
+              "depth": 9
+            },
+            {
+              "id": 2,
+              "ms": 1.7583329999997659,
+              "backend": "CPU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "preset:faded copy",
+      "timing": [
+        {
+          "label": "v8",
+          "graph": "47e32c4c50519426c756289f138c1b84cef03d667c36e32dd580a55fc77633b5",
+          "times": [
+            {
+              "ms": 212.52812500000073,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            },
+            {
+              "ms": 178.8834999999999,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            },
+            {
+              "ms": 180.675166,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            },
+            {
+              "ms": 189.64445799999976,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            },
+            {
+              "ms": 183.28129199999967,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            },
+            {
+              "ms": 343.85504199999923,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            }
+          ],
+          "cold": {
+            "ms": 356.2792500000014,
+            "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+          },
+          "hit": {
+            "ms": 0.16054200000144192,
+            "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+          },
+          "median": 183.28129199999967,
+          "changed": {
+            "ms": 72.62283399999978,
+            "rgba": "7d1f87c9912c3d6bc18fc720f36694f6c99eec72d8f0eefcb292b63085785252"
+          },
+          "profile": [
+            {
+              "id": 30,
+              "hit": true,
+              "depth": 3
+            },
+            {
+              "id": 75,
+              "ms": 47.40308300000106,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "label": "reopen",
+          "graph": "d56f389a2fff0531606a7739821c9392c4bca6033d3112d627de6519c76b750b",
+          "times": [
+            {
+              "ms": 220.76929200000086,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            },
+            {
+              "ms": 202.01487499999894,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            },
+            {
+              "ms": 180.4095410000009,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            },
+            {
+              "ms": 347.802040999999,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            },
+            {
+              "ms": 356.3709170000002,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            },
+            {
+              "ms": 177.41412500000115,
+              "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+            }
+          ],
+          "cold": {
+            "ms": 184.9594589999997,
+            "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+          },
+          "hit": {
+            "ms": 0.17554200000085984,
+            "rgba": "b098a2cafb1e5474de99cb32f3624ea6d5930887967a73c167f5479a7c274685"
+          },
+          "median": 202.01487499999894,
+          "changed": {
+            "ms": 73.77516599999944,
+            "rgba": "7d1f87c9912c3d6bc18fc720f36694f6c99eec72d8f0eefcb292b63085785252"
+          },
+          "profile": [
+            {
+              "id": 30,
+              "hit": true,
+              "depth": 3
+            },
+            {
+              "id": 75,
+              "ms": 48.92125000000124,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "label": "factory",
+          "graph": "368804c2b49b99616e25fa20f76a6844b5d7175cad1f580a14790bd0eb2a6849",
+          "times": [
+            {
+              "ms": 184.2066249999989,
+              "rgba": "02052c20b5ae7faecf84ae4e7086a42ed9901e657ca18ce37ad11d09b1b4c159"
+            },
+            {
+              "ms": 190.30208400000083,
+              "rgba": "02052c20b5ae7faecf84ae4e7086a42ed9901e657ca18ce37ad11d09b1b4c159"
+            },
+            {
+              "ms": 178.12062499999956,
+              "rgba": "02052c20b5ae7faecf84ae4e7086a42ed9901e657ca18ce37ad11d09b1b4c159"
+            },
+            {
+              "ms": 186.6810830000013,
+              "rgba": "02052c20b5ae7faecf84ae4e7086a42ed9901e657ca18ce37ad11d09b1b4c159"
+            },
+            {
+              "ms": 176.7638330000009,
+              "rgba": "02052c20b5ae7faecf84ae4e7086a42ed9901e657ca18ce37ad11d09b1b4c159"
+            },
+            {
+              "ms": 189.13824999999997,
+              "rgba": "02052c20b5ae7faecf84ae4e7086a42ed9901e657ca18ce37ad11d09b1b4c159"
+            }
+          ],
+          "cold": {
+            "ms": 178.25108300000102,
+            "rgba": "02052c20b5ae7faecf84ae4e7086a42ed9901e657ca18ce37ad11d09b1b4c159"
+          },
+          "hit": {
+            "ms": 0.1246659999997064,
+            "rgba": "02052c20b5ae7faecf84ae4e7086a42ed9901e657ca18ce37ad11d09b1b4c159"
+          },
+          "median": 186.6810830000013,
+          "changed": {
+            "ms": 76.74091699999917,
+            "rgba": "2c00eeae4d60712c7d01e838d65842adb62405a4ccd61509b802d9c5140f2841"
+          },
+          "profile": [
+            {
+              "id": 30,
+              "hit": true,
+              "depth": 3
+            },
+            {
+              "id": 75,
+              "ms": 51.7801670000008,
+              "backend": "CPU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "preset:echo",
+      "timing": [
+        {
+          "label": "v8",
+          "graph": "39b0789531eb91d0492404a9e000bfd356d44f358957c786a8dee7c1341c73ad",
+          "times": [
+            {
+              "ms": 147.0837500000016,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            },
+            {
+              "ms": 137.98120799999924,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            },
+            {
+              "ms": 127.25475000000006,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            },
+            {
+              "ms": 179.4578330000004,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            },
+            {
+              "ms": 164.3577920000007,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            },
+            {
+              "ms": 140.789041,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            }
+          ],
+          "cold": {
+            "ms": 149.83958299999904,
+            "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+          },
+          "hit": {
+            "ms": 0.1226249999999709,
+            "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+          },
+          "median": 140.789041,
+          "changed": {
+            "ms": 85.38387499999953,
+            "rgba": "e266327b42c93a779f0b09698cda48a001bf96ae378b6208adfd10df467655ea"
+          },
+          "profile": [
+            {
+              "id": 2,
+              "hit": true,
+              "depth": 3
+            },
+            {
+              "id": 61,
+              "ms": 62.15141600000061,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "label": "reopen",
+          "graph": "ef529c105efe0f7415c27e30b218403bcf664b6645ecc77163b2ebedb76f8117",
+          "times": [
+            {
+              "ms": 150.42050000000017,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            },
+            {
+              "ms": 145.79112499999974,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            },
+            {
+              "ms": 132.9105840000011,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            },
+            {
+              "ms": 129.6136660000011,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            },
+            {
+              "ms": 138.90541699999994,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            },
+            {
+              "ms": 147.00179099999878,
+              "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+            }
+          ],
+          "cold": {
+            "ms": 139.8049579999988,
+            "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+          },
+          "hit": {
+            "ms": 0.1279999999987922,
+            "rgba": "62aba7ed9255630a29e30ce5660749a0944a717d8b16bbdb3a4bd9d31f9fdc1f"
+          },
+          "median": 138.90541699999994,
+          "changed": {
+            "ms": 82.30249999999978,
+            "rgba": "e266327b42c93a779f0b09698cda48a001bf96ae378b6208adfd10df467655ea"
+          },
+          "profile": [
+            {
+              "id": 2,
+              "hit": true,
+              "depth": 3
+            },
+            {
+              "id": 61,
+              "ms": 59.77375000000029,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "label": "factory",
+          "graph": "ccf09818286ce84d6501219db79dd1e5277a96179f70b9ac0da20ccb94882d58",
+          "times": [
+            {
+              "ms": 151.00170799999978,
+              "rgba": "2e9a83ce61bc57391f3757dcabfd8cf3f320af2def101ac25aa9babffb7f8286"
+            },
+            {
+              "ms": 144.03329200000007,
+              "rgba": "2e9a83ce61bc57391f3757dcabfd8cf3f320af2def101ac25aa9babffb7f8286"
+            },
+            {
+              "ms": 152.7522910000007,
+              "rgba": "2e9a83ce61bc57391f3757dcabfd8cf3f320af2def101ac25aa9babffb7f8286"
+            },
+            {
+              "ms": 145.90495799999917,
+              "rgba": "2e9a83ce61bc57391f3757dcabfd8cf3f320af2def101ac25aa9babffb7f8286"
+            },
+            {
+              "ms": 145.08008300000074,
+              "rgba": "2e9a83ce61bc57391f3757dcabfd8cf3f320af2def101ac25aa9babffb7f8286"
+            },
+            {
+              "ms": 153.6832919999997,
+              "rgba": "2e9a83ce61bc57391f3757dcabfd8cf3f320af2def101ac25aa9babffb7f8286"
+            }
+          ],
+          "cold": {
+            "ms": 145.26162499999919,
+            "rgba": "2e9a83ce61bc57391f3757dcabfd8cf3f320af2def101ac25aa9babffb7f8286"
+          },
+          "hit": {
+            "ms": 0.11412500000005821,
+            "rgba": "2e9a83ce61bc57391f3757dcabfd8cf3f320af2def101ac25aa9babffb7f8286"
+          },
+          "median": 145.90495799999917,
+          "changed": {
+            "ms": 81.25666699999783,
+            "rgba": "10fc44bed74cbb528665f0203e29ac65ad1ae54f6ad94352473ad88ed80cc5be"
+          },
+          "profile": [
+            {
+              "id": 2,
+              "hit": true,
+              "depth": 3
+            },
+            {
+              "id": 61,
+              "ms": 59.22166700000162,
+              "backend": "CPU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "preset:gameboy camera",
+      "timing": [
+        {
+          "label": "v8",
+          "graph": "cba5eba2fedb0467285f7f9e93efea2a7c621a4d3c55ee0da0e0af0c588ca775",
+          "times": [
+            {
+              "ms": 21.183375000000524,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            },
+            {
+              "ms": 8.298208000000159,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            },
+            {
+              "ms": 8.375417000002926,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            },
+            {
+              "ms": 11.522041999996873,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            },
+            {
+              "ms": 8.407500000001164,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            },
+            {
+              "ms": 9.078292000001966,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            }
+          ],
+          "cold": {
+            "ms": 9.263082999998005,
+            "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+          },
+          "hit": {
+            "ms": 0.09991699999955017,
+            "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+          },
+          "median": 8.407500000001164,
+          "changed": {
+            "ms": 30.53229199999987,
+            "rgba": "fb5772f4d9a5b7a498da52f4ffec593e81b71ccddcdf523f1ae20b8004aa5109"
+          },
+          "profile": [
+            {
+              "id": 2,
+              "hit": true,
+              "depth": 1
+            },
+            {
+              "id": 30,
+              "ms": 6.1004160000011325,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "label": "reopen",
+          "graph": "03844ce9bc62ff6568853ac00eb38bc778eba9dc316f26e107a42a7ec1d2c153",
+          "times": [
+            {
+              "ms": 23.44695900000079,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            },
+            {
+              "ms": 8.869915999999648,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            },
+            {
+              "ms": 25.458666999998968,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            },
+            {
+              "ms": 8.540790999999444,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            },
+            {
+              "ms": 10.502666999997018,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            },
+            {
+              "ms": 10.637917000000016,
+              "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+            }
+          ],
+          "cold": {
+            "ms": 16.38495800000237,
+            "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+          },
+          "hit": {
+            "ms": 0.08966700000019046,
+            "rgba": "fdafc66654ea4b68722fab73fffea2bba025cdfdcf6b659bfe5d7c7ad762ac2c"
+          },
+          "median": 10.502666999997018,
+          "changed": {
+            "ms": 33.62975000000006,
+            "rgba": "fb5772f4d9a5b7a498da52f4ffec593e81b71ccddcdf523f1ae20b8004aa5109"
+          },
+          "profile": [
+            {
+              "id": 2,
+              "hit": true,
+              "depth": 1
+            },
+            {
+              "id": 30,
+              "ms": 9.285792000002402,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "label": "factory",
+          "graph": "a2122374a88e60b2f27dcfeef2ac54915db4e9fe571e342daf409b99a92cb3bd",
+          "times": [
+            {
+              "ms": 9.667958999998518,
+              "rgba": "c916c20a64e3129a0e94746fe9d5513a7a6aab006dc051bf5e9a81661221202a"
+            },
+            {
+              "ms": 6.768833000001905,
+              "rgba": "c916c20a64e3129a0e94746fe9d5513a7a6aab006dc051bf5e9a81661221202a"
+            },
+            {
+              "ms": 4.904290999998921,
+              "rgba": "c916c20a64e3129a0e94746fe9d5513a7a6aab006dc051bf5e9a81661221202a"
+            },
+            {
+              "ms": 5.089833999998518,
+              "rgba": "c916c20a64e3129a0e94746fe9d5513a7a6aab006dc051bf5e9a81661221202a"
+            },
+            {
+              "ms": 4.895042000000103,
+              "rgba": "c916c20a64e3129a0e94746fe9d5513a7a6aab006dc051bf5e9a81661221202a"
+            },
+            {
+              "ms": 5.705332999998063,
+              "rgba": "c916c20a64e3129a0e94746fe9d5513a7a6aab006dc051bf5e9a81661221202a"
+            }
+          ],
+          "cold": {
+            "ms": 7.884167000000161,
+            "rgba": "c916c20a64e3129a0e94746fe9d5513a7a6aab006dc051bf5e9a81661221202a"
+          },
+          "hit": {
+            "ms": 0.0377920000028098,
+            "rgba": "c916c20a64e3129a0e94746fe9d5513a7a6aab006dc051bf5e9a81661221202a"
+          },
+          "median": 5.089833999998518,
+          "changed": {
+            "ms": 27.227458000001207,
+            "rgba": "7d73980990250e54ee64b1f4f75254441a998f79a8054f3573a4a0cb0504819e"
+          },
+          "profile": [
+            {
+              "id": 2,
+              "hit": true,
+              "depth": 1
+            },
+            {
+              "id": 30,
+              "ms": 3.062625000002299,
+              "backend": "CPU"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

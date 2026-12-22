@@ -52,6 +52,7 @@ function proxy(src, g) {
       else
         for (let [key, c] of Object.entries(specs[l.id].controls)) {
           if (
+            !(l.id === 55 && ["PatternSize", "FiberLength"].includes(key)) &&
             !(key === "Scale" && [44, 65, 75].includes(l.id)) &&
             !(l.id === 20 && l.params.RelativeScale && key === "Size") &&
             c.unit === "px" &&
@@ -117,7 +118,8 @@ const processJob = async ({
       }
     }
     let src = draft && !options ? proxy(last, graph) : last;
-    const profile = [];
+    const profile = [],
+      palettes = Object.create(null);
     const proxyMode = src !== last;
     let img = render(
       src,
@@ -133,6 +135,7 @@ const processJob = async ({
               : 1,
             cache: proxyMode ? draftCache : fullCache,
             active,
+            palettes: draft ? undefined : palettes,
             profile,
             gpu: proxyMode ? gpu : null,
           },
@@ -140,7 +143,7 @@ const processJob = async ({
     if (options) self.postMessage({ blob: await output(img, options), token });
     else {
       img.data = img.data.slice();
-      self.postMessage({ img, token, draft: !!draft, profile }, [
+      self.postMessage({ img, token, draft: !!draft, profile, palettes }, [
         img.data.buffer,
       ]);
     }

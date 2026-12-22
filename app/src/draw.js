@@ -5,6 +5,18 @@ function ranked(score) {
     .forEach((i, rank) => (tile[i] = (rank + 0.5) / 64));
   return tile;
 }
+// Independent periodic screens ranked by distance. A second lattice
+// translated half a cell gives alternating rows without phase seams.
+const staggered = ranked((x, y) => {
+  const a = Math.min(x, 8 - x),
+    b = Math.min(y, 8 - y);
+  return Math.min(a * a + b * b, (4 - a) ** 2 + (4 - b) ** 2);
+});
+const crossGrid = ranked((x, y) => {
+  const a = Math.abs((x % 4) - 1.5),
+    b = Math.abs((y % 4) - 1.5);
+  return Math.abs(a - b) * 4 + a + b;
+});
 const tiles = {
   Dots: ranked((x, y) => (x - 3.5) ** 2 + (y - 3.5) ** 2),
   Bars: ranked((x, y) => x * 8 + y),
@@ -64,7 +76,79 @@ export function adaptivePalette(data, count) {
 }
 const byLuma = (a, b) =>
   lum(a, 0) - lum(b, 0) || a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
-export function bitmap(id, d, w, h, p) {
+// Resolve at this layer's input. Keep swatch order separate from the
+// luminance search order and never infer Adaptive from the final canvas.
+export function resolvePalette(p, d) {
+  let palette, a, b;
+  {
+    const swatches = {
+      Elevate: "211641 5643cd fa6181 ffb55c fff4dd",
+      Primaries: "121219 253bea e72229 ffe117 ffffff",
+      Neon: "0a051a 8526fa ff2872 23fbd2 cafa03",
+      Glacier: "091731 354c83 68a3ca a8e5ef f1f5ff",
+      Ochre: "281b15 693512 d4832d f8c368 fff4dc",
+      Carbon: "0c1118 384250 657179 a5a8ac e9e7dc",
+      Sunset: "210c32 462951 903354 d8495f ff8950 ffc566 ffe2ab",
+      Game: "123834 2d574c 479671 84be58 d6ed87",
+      Forest: "10221b 404229 12675a 4d874a 879e64 e3c57c dff3bc",
+      Mono: "101010 303030 585858 777777 a0a0a0 d9d9d9 ffffff",
+      Ocean: "101037 1e225e 513986 005e87 0084aa 1bafb5 37ebff",
+    };
+    if (p.Palette === "Custom" && p.Swatches?.length >= 1) {
+      palette = p.Swatches.map(rgb);
+
+      a = palette[0];
+      b = palette.at(-1);
+    } else if (swatches[p.Palette]) {
+      const base = swatches[p.Palette].split(" ").map((v) => rgb("#" + v));
+      palette = Array.from({ length: p.Colors }, (_, i) => {
+        const u = (i * (base.length - 1)) / (p.Colors - 1),
+          j = Math.floor(u);
+        return base[j].map((v, k) =>
+          Math.round(mix(v, base[Math.min(j + 1, base.length - 1)][k], u - j)),
+        );
+      });
+      a = palette[0];
+      b = palette.at(-1);
+    } else {
+      a = rgb(p.Dark);
+      b = rgb(p.Light);
+    }
+  }
+  if (p.Palette === "Adaptive") palette = adaptivePalette(d, p.Colors);
+  if (p.Palette === "Adaptive v7") {
+    let samples = [];
+    const stride = Math.max(1, Math.ceil(d.length / (4 * 32000)));
+    for (let i = 0; i < d.length; i += 4 * stride)
+      if (d[i + 3]) samples.push(i);
+    samples.sort((i, j) => lum(d, i) - lum(d, j));
+    palette = Array.from({ length: p.Colors }, (_, i) => {
+      let j =
+        samples[Math.floor((i * (samples.length - 1)) / (p.Colors - 1))] || 0;
+      return d.subarray(j, j + 3);
+    });
+    a = palette[0];
+    b = palette.at(-1);
+  }
+
+  return { palette, a, b };
+}
+function paletteHex(p, palette, a, b) {
+  const colors =
+    palette ??
+    Array.from({ length: p.Colors }, (_, i) =>
+      a.map((x, k) => Math.round(mix(x, b[k], i / (p.Colors - 1)))),
+    );
+  return colors.map(
+    (c) => "#" + Array.from(c, (n) => n.toString(16).padStart(2, "0")).join(""),
+  );
+}
+export function staticPalette(p) {
+  if (p.Palette.startsWith("Adaptive")) return [];
+  const { palette, a, b } = resolvePalette(p);
+  return paletteHex(p, palette, a, b);
+}
+export function bitmap(id, d, w, h, p, onPalette) {
   let o = d.slice(),
     n = p.Scale,
     colors =
@@ -102,54 +186,9 @@ export function bitmap(id, d, w, h, p) {
         : null;
   let palette, a, b;
   if (id === 30) {
-    const swatches = {
-      Elevate: "211641 5643cd fa6181 ffb55c fff4dd",
-      Primaries: "121219 253bea e72229 ffe117 ffffff",
-      Neon: "0a051a 8526fa ff2872 23fbd2 cafa03",
-      Glacier: "091731 354c83 68a3ca a8e5ef f1f5ff",
-      Ochre: "281b15 693512 d4832d f8c368 fff4dc",
-      Carbon: "0c1118 384250 657179 a5a8ac e9e7dc",
-      Sunset: "210c32 462951 903354 d8495f ff8950 ffc566 ffe2ab",
-      Game: "123834 2d574c 479671 84be58 d6ed87",
-      Forest: "10221b 404229 12675a 4d874a 879e64 e3c57c dff3bc",
-      Mono: "101010 303030 585858 777777 a0a0a0 d9d9d9 ffffff",
-      Ocean: "101037 1e225e 513986 005e87 0084aa 1bafb5 37ebff",
-    };
-    if (p.Palette === "Custom" && p.Swatches?.length >= 2) {
-      palette = p.Swatches.map(rgb);
-      p = { ...p, Colors: palette.length };
-      a = palette[0];
-      b = palette.at(-1);
-    } else if (swatches[p.Palette]) {
-      const base = swatches[p.Palette].split(" ").map((v) => rgb("#" + v));
-      palette = Array.from({ length: p.Colors }, (_, i) => {
-        const u = (i * (base.length - 1)) / (p.Colors - 1),
-          j = Math.floor(u);
-        return base[j].map((v, k) =>
-          Math.round(mix(v, base[Math.min(j + 1, base.length - 1)][k], u - j)),
-        );
-      });
-      a = palette[0];
-      b = palette.at(-1);
-    } else {
-      a = rgb(p.Dark);
-      b = rgb(p.Light);
-    }
-  }
-  if (p.Palette === "Adaptive") palette = adaptivePalette(d, p.Colors);
-  if (p.Palette === "Adaptive v7") {
-    let samples = [];
-    const stride = Math.max(1, Math.ceil((w * h) / 32000));
-    for (let i = 0; i < d.length; i += 4 * stride)
-      if (d[i + 3]) samples.push(i);
-    samples.sort((i, j) => lum(d, i) - lum(d, j));
-    palette = Array.from({ length: p.Colors }, (_, i) => {
-      let j =
-        samples[Math.floor((i * (samples.length - 1)) / (p.Colors - 1))] || 0;
-      return d.subarray(j, j + 3);
-    });
-    a = palette[0];
-    b = palette.at(-1);
+    ({ palette, a, b } = resolvePalette(p, d));
+    if (p.Palette === "Custom" && palette) p = { ...p, Colors: palette.length };
+    onPalette?.(paletteHex(p, palette, a, b));
   }
   if (id === 30 && p.Distance === "Luma") {
     if (!palette)
@@ -353,15 +392,17 @@ export function bitmap(id, d, w, h, p) {
                   : p.Pattern === "Random"
                     ? rand(u, v, p.Seed)
                     : threshold(p.Pattern, u, v, q);
-        let l = clamp(
-          Math.round(
-            t ** (1 / p.Gamma) * (p.Colors - 1) + (f - 0.5) * p.Strength,
-          ) /
-            (p.Colors - 1),
-        );
+        const last = (palette?.length ?? p.Colors) - 1;
+        let l =
+          last === 0
+            ? 0
+            : clamp(
+                Math.round(t ** (1 / p.Gamma) * last + (f - 0.5) * p.Strength) /
+                  last,
+              );
         for (let k = 0; k < 3; k++)
           o[i + k] = palette
-            ? palette[Math.round(l * (p.Colors - 1))][k]
+            ? palette[Math.round(l * last)][k]
             : mix(a[k], b[k], l);
       }
     }
@@ -662,6 +703,10 @@ export function threshold(pattern, x, y, q) {
     b = (y % 8) - 3.5,
     frac = (t) => t - Math.floor(t);
   switch (pattern) {
+    case "Staggered dots":
+      return staggered[(y % 8) * 8 + (x % 8)];
+    case "Cross grid":
+      return crossGrid[(y % 8) * 8 + (x % 8)];
     case "Bayer":
       return q;
     case "Checker":

@@ -798,6 +798,8 @@ export function inactive(id, key, p) {
     ["EdgeWidth", "EdgeThreshold"].includes(key)
   )
     return "Select Ink or Shade.";
+  if (id === 49 && key === "Background" && !p.BackgroundAlpha)
+    return "Increase background opacity.";
   if (id === 49 && key === "AxisAngle" && !p.Axes) return "Enable axes.";
   if (id === 40 && p.Stretch === 1 && ["CenterX", "CenterY"].includes(key))
     return "Change stretch.";
@@ -822,7 +824,7 @@ export function inactive(id, key, p) {
     id === 30 &&
     key === "Colors" &&
     p.Palette === "Custom" &&
-    p.Swatches?.length > 1
+    p.Swatches?.length > 0
   )
     return "Add or remove a custom swatch.";
 
@@ -1130,6 +1132,7 @@ Object.assign(specs[30].controls.Palette, { value: "Adaptive" });
 for (const [k, v] of Object.entries({ Colors: 18, Strength: 2, Gamma: 1.6 }))
   specs[30].controls[k].value = v;
 extend(2, { Interpolation: opt("Natural|Legacy") }, 8);
+extend(2, { ApplyMode: opt("Normal|Color|Luminosity") }, 9);
 choices(
   30,
   "Pattern",
@@ -1458,11 +1461,7 @@ v5(75, {
 
 // Raster 6, local domains. Retain supported older values.
 extend(11, { Interpolation: opt("OKLCH|sRGB") }, 6);
-extend(
-  30,
-  { Swatches: { type: "swatches", value: [], when: ["Palette", "Custom"] } },
-  6,
-);
+extend(30, { Swatches: { type: "swatches", value: [] } }, 6);
 specs[30].controls.Gamma.max = 5;
 specs[27].controls.Pattern.label = "Weave style";
 specs[27].controls.Patterns.label = "Density tones";
@@ -1500,3 +1499,35 @@ for (const key of ["FOV", "RotateX", "RotateY", "RotateZ"])
 specs[27].controls.Threshold.step = 0.001;
 extend(43, { KeySpace: when(opt("Hue + lightness|RGB"), "ColorKey", true) }, 7);
 specs[60].controls.Black.label = "Undercolor removal";
+
+// Since v9, a transform may fill the area outside its input instead of
+// extending the edge. Legacy files have zero background alpha.
+extend(49, { Background: "#ffffff", BackgroundAlpha: n(0) }, 9);
+for (const c of ["Red", "Green", "Blue"]) {
+  specs[8].controls[c].max = 5;
+  specs[8].controls[c + "Gamma"].max = 5;
+  specs[6].controls["Offset" + c[0]].min = -2;
+  specs[6].controls["Offset" + c[0]].max = 2;
+}
+for (const k of ["GridX", "GridY"]) specs[46].controls[k].max = 64;
+specs[46].controls.Strength.min = -100;
+specs[51].controls.Radius.max = 2;
+specs[61].controls.Contrast.max = 3;
+specs[76].controls.Amount.max = 3;
+specs[31].controls.Brightness.max = 10;
+specs[24].controls.Intensity.max = 5;
+specs[24].controls.Knee.max = 2;
+specs[20].controls.Size.max = 25;
+specs[61].controls.Distortion.step = 0.1;
+specs[67].controls.Strength.step = 0.01;
+Object.assign(specs[12].controls.Repeat, { step: 0.1, min: 0.1 });
+for (const k of ["Noise", "Tracking", "Crease"]) specs[28].controls[k].max = 2;
+
+choices(75, "Source", "Specks");
+for (const key of ["Scale", "Seed"])
+  specs[75].controls[key].any[0].push("Specks");
+choices(58, "Separation", "Hue lightness");
+for (const plate of "ABCD")
+  for (const field of ["Red", "Yellow", "Green", "Cyan", "Blue", "Magenta"])
+    Object.assign(specs[58].controls[plate + field], { min: -2, max: 3 });
+choices(30, "Pattern", "Staggered dots|Cross grid");

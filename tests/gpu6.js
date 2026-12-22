@@ -132,7 +132,7 @@ try {
   else assert.ok(rows.every((r) => r.profile.at(-1)?.backend === "WebGL2"));
   console.log(rows);
   assert.ok(rows.every((r) => r.max <= 1 && !r.alpha));
-  fs.writeFileSync("qa/v8/gpu.json", JSON.stringify(rows, null, 2));
+  fs.writeFileSync("qa/v9/gpu.json", JSON.stringify(rows, null, 2));
 } finally {
   await b.close();
   await server.close();

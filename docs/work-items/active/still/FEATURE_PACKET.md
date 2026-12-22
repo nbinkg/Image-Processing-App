@@ -79,3 +79,7 @@ Bảo trì cục bộ trên 05a2c4b theo yêu cầu người dùng. [Báo cáo](
 ### 0.8 · Kiểm chứng ngày 22/12/2026
 
 Bảo trì theo yêu cầu từ 31a17e4, giữ skin và ảnh tĩnh. [Kết quả, các trường hợp lệch và cách chạy](../../../../qa/v8/README.md). 111 test, build, E2E, offline, phím, editor và QA cơ bản qua trên bản sao không có QA riêng, HTML giống từng byte. QA tổng qua trên workspace. 143 graph v7 mở lại trùng RGBA trên Portrait7 96×128. Original Teal trùng v1 trên ba ảnh đục. So từng tầng Raster trên PRISM và LINE, 7 cặp xuất Effect.app trên PRISM. Chưa có preset xác minh đủ state hoặc prefix hãng. Cần panel và ảnh riêng từng tầng theo [ma trận](../../../../qa/v8/runs/qa8-31a17e4-04/index.html). Giữ trạng thái verification. Không phát hành.
+
+### 0.9 · Kiểm chứng ngày 22/12/2026
+
+Bảo trì ảnh tĩnh trên b0f54e2 theo yêu cầu người dùng. [Báo cáo](../../../../qa/v9/README.md) và [hồ sơ 220 ID](../../../../qa/v9/index.html). Sửa ánh xạ từng slot, Curves, tách mực, nền Transform, palette Dither và tỷ lệ draft giấy. Giữ các bản thử ngoài factory đang dùng. 121 test, build, E2E, offline, npm run qa, batch 20 PNG 4K, phím, relink và kiểm kéo 4K đã qua. [Bản sao sạch](../../../../qa/v9/logs/clean.log) tạo HTML trùng byte. 440 lượt mở lại graph 0.8 trên hai fixture khớp RGBA. 215/220 ID giữ nguyên trên từng ảnh chart và poster. Bảy ID so PRISM, một ROI_EXACT, ba gần hơn theo MAE RGB và ba giữ nguyên. Faded Copy còn giảm mật độ biên. Không có preset xác minh đủ state. Không deploy.

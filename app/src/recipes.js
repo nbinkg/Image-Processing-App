@@ -1,7 +1,7 @@
 import contract from "./recipe-settings.json" with { type: "json" };
 import { layer, group, graph, validate } from "./graph.js";
 import { names, specs, defaults } from "./spec.js";
-export const factoryVersion = 8;
+export const factoryVersion = 9;
 export const resetDefaults = (id) => defaults(id);
 export function resolveFactory(ref, book = contract, action = "add") {
   if (book.version !== factoryVersion)
@@ -25,7 +25,10 @@ export function resolveFactory(ref, book = contract, action = "add") {
       ["id", "params", "slot", "layers"].some((k) => Object.hasOwn(wrapper, k))
     )
       throw Error("Invalid slot or operator " + key);
-    const params = structuredClone(s.params);
+    // Panel measurements with no paired export can be rendered in QA
+    // without changing a published look. Never consulted by unpack().
+    const candidate = action === "candidate" ? s.candidate : null;
+    const params = structuredClone({ ...s.params, ...candidate?.params });
     if (s.paletteId)
       params.Swatches = structuredClone(book.palettes[s.paletteId]);
     if (
@@ -48,6 +51,7 @@ export function resolveFactory(ref, book = contract, action = "add") {
           semantic: operator + "/" + k,
           value,
           source:
+            candidate?.origin?.[k] ??
             origin[k] ??
             (Object.hasOwn(params, k) ? "APPROXIMATION" : "INHERITED_DEFAULT"),
         },
@@ -59,6 +63,8 @@ export function resolveFactory(ref, book = contract, action = "add") {
       instance,
       frame,
       saved: "UNKNOWN",
+      revision: s.wrapper?.archived ? "archived" : "current",
+      observed: s.observed,
       fields,
       material,
       palette: s.palette,

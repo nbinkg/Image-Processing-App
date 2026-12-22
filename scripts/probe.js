@@ -82,10 +82,12 @@ for (let s of specs) {
     if (c.options && new Set(c.options).size !== c.options.length)
       throw Error(s.name + " duplicate " + key);
     let a = structuredClone(l);
+    if (s.id === 49 && key === "Background") a.params.BackgroundAlpha = 1;
+    if (s.id === 30 && key === "Swatches") a.params.Palette = "Custom";
     if (s.id === 4 && key === "PreserveLightness") a.params.Hue = 95;
     if (s.id === 3 && ["Gamma", "GamutMapping"].includes(key))
       a.params.Exposure = 1.6;
-    if (s.id === 2 && key === "Interpolation")
+    if (s.id === 2 && ["ApplyMode", "Interpolation"].includes(key))
       a.params.Master = [
         [0, 0],
         [31, 62],

@@ -1,0 +1,3520 @@
+{
+  "width": 107,
+  "height": 151,
+  "stop": 130,
+  "input": "e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5",
+  "browser": "159.0.8154.113",
+  "signals": {
+    "raster": [
+      "#141222",
+      "#21182a",
+      "#1c4f71",
+      "#745559",
+      "#2a6a65",
+      "#1f7477",
+      "#b347e1",
+      "#ad47f5",
+      "#c34f98",
+      "#d45e54",
+      "#3c8a82",
+      "#c46ac0",
+      "#53ab83",
+      "#e59569",
+      "#8fbd8b",
+      "#e5bb87",
+      "#e4d798",
+      "#eeeabc"
+    ],
+    "native": [
+      "#181524",
+      "#333c50",
+      "#724c56",
+      "#1c5474",
+      "#455d89",
+      "#53a080",
+      "#cd5b73",
+      "#e1c48e",
+      "#b247ea",
+      "#ba4bc1",
+      "#bc4cba",
+      "#bc4cb9",
+      "#bc4cbb",
+      "#bc4cbc",
+      "#d095b4",
+      "#e9e5b8",
+      "#eeeabc",
+      "#eeeabc"
+    ],
+    "intersection": [
+      "#eeeabc"
+    ]
+  },
+  "observations": [
+    {
+      "ref": "effect:curves",
+      "graph": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Curves",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "id": 2,
+            "params": {
+              "Master": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ]
+              ],
+              "Red": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ]
+              ],
+              "Green": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ]
+              ],
+              "Blue": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ]
+              ],
+              "Interpolation": "Natural",
+              "ApplyMode": "Normal"
+            }
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "key": "effect:curves|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|d691f03fb61ddc26475b31cb9fe8f276ba72e4bfb5a1fae9119560030d8063f4|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|NA|UNKNOWN|1",
+          "nativeFile": "e249add2d203ca048ecf1b9c23b95c8cc30dd9e009dae165eb0cb6f9ded506b6",
+          "localFile": "b61e0549d8abcfff83c0b7a4ccde7b7bba07d08f652d2234278ce67d91ba213f",
+          "nativeRGBA": "fefb645d98afbff2e80ff4108189a4907c55084e1d78892118445406011a7e0c",
+          "localRGBA": "675f22aab112d85da18e65967870a569c3ac249c00dcd88d03e92d4b266e52f1",
+          "canvas": "675f22aab112d85da18e65967870a569c3ac249c00dcd88d03e92d4b266e52f1",
+          "roi": {
+            "pixels": 13910,
+            "changed": 0,
+            "max": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "key": "effect:curves|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|d691f03fb61ddc26475b31cb9fe8f276ba72e4bfb5a1fae9119560030d8063f4|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|NA|UNKNOWN|2",
+          "nativeFile": "e249add2d203ca048ecf1b9c23b95c8cc30dd9e009dae165eb0cb6f9ded506b6",
+          "localFile": "b61e0549d8abcfff83c0b7a4ccde7b7bba07d08f652d2234278ce67d91ba213f",
+          "nativeRGBA": "fefb645d98afbff2e80ff4108189a4907c55084e1d78892118445406011a7e0c",
+          "localRGBA": "675f22aab112d85da18e65967870a569c3ac249c00dcd88d03e92d4b266e52f1",
+          "canvas": "675f22aab112d85da18e65967870a569c3ac249c00dcd88d03e92d4b266e52f1",
+          "roi": {
+            "pixels": 13910,
+            "changed": 0,
+            "max": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mae": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "repeat": true,
+      "native": {
+        "dark": 4181,
+        "mean": [
+          129.50416966211006,
+          124.91315600288283,
+          115.22056074766442
+        ],
+        "meanChroma": 62.78533429187261,
+        "transitionsX": 7440,
+        "transitionsY": 8193,
+        "edgesX": 257,
+        "uniqueRGB": 2916
+      },
+      "raster": {
+        "dark": 4181,
+        "mean": [
+          129.50416966211006,
+          124.91315600288283,
+          115.22056074766442
+        ],
+        "meanChroma": 62.78533429187261,
+        "transitionsX": 7440,
+        "transitionsY": 8193,
+        "edgesX": 257,
+        "uniqueRGB": 2916
+      },
+      "scope": "OBSERVED_ADD",
+      "firstNativeDelta": "operator"
+    },
+    {
+      "ref": "effect:dither",
+      "graph": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Dither",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "id": 30,
+            "params": {
+              "Colors": 18,
+              "Palette": "Adaptive",
+              "Dark": "#152348",
+              "Light": "#faf6a2",
+              "Strength": 2,
+              "Gamma": 1.6,
+              "Scale": 2,
+              "Pattern": "Bayer",
+              "Seed": 27,
+              "Distance": "Perceptual",
+              "Invert": false,
+              "Swatches": []
+            }
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "key": "effect:dither|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|1532d22bd493096d71e2aee73287d556ec85edef82ac6716e0e1b9be5e3782f8|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|27|UNKNOWN|1",
+          "nativeFile": "4b47c8df4b2b47d0bd6818dcad7625f2ef1215990abb1034a0c1874a189ff3b8",
+          "localFile": "340d1999519a9db7bfa008d9ada5003c42d4d5681e534b88686fcfd0ee9ff1aa",
+          "nativeRGBA": "0085403eb8a63b82e0cefd99e98158a0107fc5ff10b02d440ed972bb33575e43",
+          "localRGBA": "7832e29b343b88198eb0790529350301aa7142cfcdc869c111bd9922781bb468",
+          "canvas": "7832e29b343b88198eb0790529350301aa7142cfcdc869c111bd9922781bb468",
+          "roi": {
+            "pixels": 13910,
+            "changed": 11702,
+            "max": [
+              197,
+              172,
+              138,
+              0
+            ],
+            "mae": [
+              21.489719626166924,
+              23.930409777138,
+              21.083249460819736,
+              0
+            ]
+          }
+        },
+        {
+          "key": "effect:dither|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|1532d22bd493096d71e2aee73287d556ec85edef82ac6716e0e1b9be5e3782f8|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|27|UNKNOWN|2",
+          "nativeFile": "4b47c8df4b2b47d0bd6818dcad7625f2ef1215990abb1034a0c1874a189ff3b8",
+          "localFile": "340d1999519a9db7bfa008d9ada5003c42d4d5681e534b88686fcfd0ee9ff1aa",
+          "nativeRGBA": "0085403eb8a63b82e0cefd99e98158a0107fc5ff10b02d440ed972bb33575e43",
+          "localRGBA": "7832e29b343b88198eb0790529350301aa7142cfcdc869c111bd9922781bb468",
+          "canvas": "7832e29b343b88198eb0790529350301aa7142cfcdc869c111bd9922781bb468",
+          "roi": {
+            "pixels": 13910,
+            "changed": 11702,
+            "max": [
+              197,
+              172,
+              138,
+              0
+            ],
+            "mae": [
+              21.489719626166924,
+              23.930409777138,
+              21.083249460819736,
+              0
+            ]
+          }
+        }
+      ],
+      "repeat": true,
+      "native": {
+        "dark": 3308,
+        "mean": [
+          151.2805176132272,
+          149.13961179007669,
+          137.16506110712538
+        ],
+        "meanChroma": 56.647591660673484,
+        "transitionsX": 3458,
+        "transitionsY": 4058,
+        "edgesX": 1034,
+        "uniqueRGB": 16
+      },
+      "raster": {
+        "dark": 2352,
+        "mean": [
+          143.65506829619872,
+          147.5795830337666,
+          133.54061826026026
+        ],
+        "meanChroma": 62.510999281090264,
+        "transitionsX": 3236,
+        "transitionsY": 3796,
+        "edgesX": 444,
+        "uniqueRGB": 15
+      },
+      "scope": "OBSERVED_ADD_UNMAPPED_MODES",
+      "firstNativeDelta": "operator"
+    },
+    {
+      "ref": "preset:teal and peach",
+      "graph": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Teal and peach",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      3.51
+                    ],
+                    [
+                      18,
+                      20.51
+                    ],
+                    [
+                      40,
+                      41.51
+                    ],
+                    [
+                      59.99,
+                      58.51
+                    ],
+                    [
+                      78,
+                      73.51
+                    ],
+                    [
+                      100,
+                      90
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Natural",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "sf4fd02f0dfd8"
+              },
+              {
+                "name": "Gaussian blur",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 72,
+                "params": {
+                  "Radius": 2.97,
+                  "BlurOpacity": 0.23,
+                  "Aspect": 0,
+                  "InternalBlend": "Normal"
+                },
+                "slot": "sb1ff70ef801a"
+              },
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      14.01
+                    ],
+                    [
+                      14,
+                      25
+                    ],
+                    [
+                      32,
+                      45
+                    ],
+                    [
+                      46.99,
+                      53.01
+                    ],
+                    [
+                      64,
+                      80
+                    ],
+                    [
+                      78,
+                      86.01
+                    ],
+                    [
+                      85.99,
+                      79.01
+                    ],
+                    [
+                      96,
+                      53.01
+                    ],
+                    [
+                      100,
+                      51.01
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      3.51
+                    ],
+                    [
+                      13,
+                      15
+                    ],
+                    [
+                      30,
+                      45
+                    ],
+                    [
+                      47.99,
+                      56.01
+                    ],
+                    [
+                      65,
+                      65
+                    ],
+                    [
+                      80,
+                      65
+                    ],
+                    [
+                      100,
+                      60
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      5.51
+                    ],
+                    [
+                      15,
+                      19.01
+                    ],
+                    [
+                      32,
+                      44.01
+                    ],
+                    [
+                      47.99,
+                      53.01
+                    ],
+                    [
+                      65,
+                      48.01
+                    ],
+                    [
+                      80,
+                      52
+                    ],
+                    [
+                      100,
+                      58.01
+                    ]
+                  ],
+                  "Interpolation": "Natural",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "sac8cf4185cde"
+              },
+              {
+                "name": "Film Grain",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 20,
+                "params": {
+                  "Amount": 0.48,
+                  "Size": 1,
+                  "Chroma": 0.2,
+                  "Seed": 27,
+                  "Midtones": 0.7,
+                  "Shadows": 0.6,
+                  "Mids": 0.85,
+                  "Highlights": 0.3,
+                  "Format": "Digital",
+                  "Crystals": 0,
+                  "RelativeScale": true,
+                  "Peak": 0.5,
+                  "Width": 0.5,
+                  "Red": 1,
+                  "Green": 1,
+                  "Blue": 1
+                },
+                "archived": true,
+                "slot": "sc622cdec0006"
+              },
+              {
+                "name": "Paper scan",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 61,
+                "params": {
+                  "Mode": "White",
+                  "Amount": 0.12,
+                  "Scale": 35,
+                  "Contrast": 1,
+                  "Seed": 27,
+                  "Brightness": 0,
+                  "Distortion": 0
+                },
+                "slot": "sb10486ce7f4a"
+              }
+            ]
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "key": "preset:teal and peach|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|9f78258fb482f24c1ae23f00eccfcdc166ebe185562d53630a26938c6895b5c0|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|27,27|UNKNOWN|1",
+          "nativeFile": "39517f6f4ce27f4f00a07a08c37dbf025d63043c45592fb72449aed376eeed4b",
+          "localFile": "347d04af4195784b95a6166184c295a455418ff062800cf02a008bf92f65f9b6",
+          "nativeRGBA": "b4be77de4c438b3e6a1f99c75d521d0586a06caea8f84d47dad0bf2165f89b9b",
+          "localRGBA": "8a5a3ca1ea651d313df6dc21339900600b66a9c34e80c3c17e75bc399ceab242",
+          "canvas": "8a5a3ca1ea651d313df6dc21339900600b66a9c34e80c3c17e75bc399ceab242",
+          "roi": {
+            "pixels": 13910,
+            "changed": 13907,
+            "max": [
+              34,
+              36,
+              34,
+              0
+            ],
+            "mae": [
+              9.154852624011532,
+              9.258519051042462,
+              9.233429187634842,
+              0
+            ]
+          }
+        },
+        {
+          "key": "preset:teal and peach|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|9f78258fb482f24c1ae23f00eccfcdc166ebe185562d53630a26938c6895b5c0|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|27,27|UNKNOWN|2",
+          "nativeFile": "39517f6f4ce27f4f00a07a08c37dbf025d63043c45592fb72449aed376eeed4b",
+          "localFile": "347d04af4195784b95a6166184c295a455418ff062800cf02a008bf92f65f9b6",
+          "nativeRGBA": "b4be77de4c438b3e6a1f99c75d521d0586a06caea8f84d47dad0bf2165f89b9b",
+          "localRGBA": "8a5a3ca1ea651d313df6dc21339900600b66a9c34e80c3c17e75bc399ceab242",
+          "canvas": "8a5a3ca1ea651d313df6dc21339900600b66a9c34e80c3c17e75bc399ceab242",
+          "roi": {
+            "pixels": 13910,
+            "changed": 13907,
+            "max": [
+              34,
+              36,
+              34,
+              0
+            ],
+            "mae": [
+              9.154852624011532,
+              9.258519051042462,
+              9.233429187634842,
+              0
+            ]
+          }
+        }
+      ],
+      "repeat": true,
+      "native": {
+        "dark": 3500,
+        "mean": [
+          146.85010783608794,
+          123.17893601725137,
+          111.29791516894356
+        ],
+        "meanChroma": 63.52588066139383,
+        "transitionsX": 13580,
+        "transitionsY": 13729,
+        "edgesX": 107,
+        "uniqueRGB": 9054
+      },
+      "raster": {
+        "dark": 3056,
+        "mean": [
+          149.09439252336313,
+          125.31337167505338,
+          112.8709561466572
+        ],
+        "meanChroma": 64.2483824586623,
+        "transitionsX": 13779,
+        "transitionsY": 13801,
+        "edgesX": 176,
+        "uniqueRGB": 12227
+      },
+      "scope": "APPEARANCE_ONLY",
+      "firstNativeDelta": "UNISOLATED_NO_PREFIX"
+    },
+    {
+      "ref": "preset:faded copy",
+      "graph": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Faded copy",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Gaussian blur",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 72,
+                "params": {
+                  "Radius": 4.31,
+                  "BlurOpacity": 1,
+                  "Aspect": -1.16,
+                  "InternalBlend": "Screen"
+                },
+                "slot": "sd117d81f6ced"
+              },
+              {
+                "name": "Layer Mix",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 75,
+                "params": {
+                  "Source": "Dust",
+                  "Scale": 36,
+                  "Mix": 1,
+                  "Low": 0,
+                  "High": 1,
+                  "Seed": 7422,
+                  "Scan": "",
+                  "Fit": "Fill",
+                  "Zoom": 1,
+                  "BlendIf": "Luminance",
+                  "UnderLow": 0,
+                  "UnderHigh": 1,
+                  "Shoulder": 0,
+                  "InternalBlend": "Screen",
+                  "MixCurve": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Rotation": 0,
+                  "Channel": "RGB",
+                  "KeyEnabled": false,
+                  "Key": "#00ff00",
+                  "Tolerance": 0.15,
+                  "Softness": 0.08,
+                  "Despill": 0,
+                  "Matte": false,
+                  "InvertMatte": false
+                },
+                "slot": "s85490c7f2701",
+                "material": "mbb8db95e449f"
+              },
+              {
+                "name": "Dither",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 30,
+                "params": {
+                  "Colors": 18,
+                  "Palette": "Custom",
+                  "Dark": "#152348",
+                  "Light": "#faf6a2",
+                  "Strength": 2,
+                  "Gamma": 0.6,
+                  "Scale": 1,
+                  "Pattern": "Staggered dots",
+                  "Seed": 27,
+                  "Distance": "Perceptual",
+                  "Invert": false,
+                  "Swatches": [
+                    "#a0d5c2",
+                    "#054b9c",
+                    "#013faf",
+                    "#bff698",
+                    "#52a297",
+                    "#d12b4c",
+                    "#4319aa",
+                    "#ea11a7",
+                    "#cb9045",
+                    "#fb7198",
+                    "#370107",
+                    "#107679",
+                    "#24243d",
+                    "#eaeacf",
+                    "#492a4d",
+                    "#555173",
+                    "#ab449e",
+                    "#d3d673"
+                  ]
+                },
+                "slot": "se32d58c67d11"
+              },
+              {
+                "name": "Layer Mix",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 75,
+                "params": {
+                  "Source": "Specks",
+                  "Scale": 36,
+                  "Mix": 1,
+                  "Low": 0,
+                  "High": 1,
+                  "Seed": 1860,
+                  "Scan": "",
+                  "Fit": "Fill",
+                  "Zoom": 1,
+                  "BlendIf": "Luminance",
+                  "UnderLow": 0,
+                  "UnderHigh": 1,
+                  "Shoulder": 0,
+                  "InternalBlend": "Screen",
+                  "MixCurve": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Rotation": 0,
+                  "Channel": "RGB",
+                  "KeyEnabled": false,
+                  "Key": "#00ff00",
+                  "Tolerance": 0.15,
+                  "Softness": 0.08,
+                  "Despill": 0,
+                  "Matte": false,
+                  "InvertMatte": false
+                },
+                "slot": "sc9ddd3d989c0",
+                "material": "m1a7e414490e8"
+              }
+            ]
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "key": "preset:faded copy|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|368804c2b49b99616e25fa20f76a6844b5d7175cad1f580a14790bd0eb2a6849|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|7422,27,1860|UNKNOWN|1",
+          "nativeFile": "40e426b88f963bb144eb5cd88ec26c5d71f1b20330fd56a362ce11616e51dffb",
+          "localFile": "8ecbf2f0ebb04fecb1bd7000b8eca291861c68656ade33bf9bbd11eac65c3771",
+          "nativeRGBA": "3181c626cfe80c6c7e32534683c68cafcec1c2daa6cbb2e8ae7a7dbdcbb2439a",
+          "localRGBA": "02edad813d4531877b4ddb12d7a6a175e7fda3677506897c907b6029d2c760c1",
+          "canvas": "02edad813d4531877b4ddb12d7a6a175e7fda3677506897c907b6029d2c760c1",
+          "roi": {
+            "pixels": 13910,
+            "changed": 13402,
+            "max": [
+              227,
+              206,
+              182,
+              0
+            ],
+            "mae": [
+              27.931200575125892,
+              30.643637670740237,
+              24.60956146657008,
+              0
+            ]
+          }
+        },
+        {
+          "key": "preset:faded copy|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|368804c2b49b99616e25fa20f76a6844b5d7175cad1f580a14790bd0eb2a6849|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|7422,27,1860|UNKNOWN|2",
+          "nativeFile": "40e426b88f963bb144eb5cd88ec26c5d71f1b20330fd56a362ce11616e51dffb",
+          "localFile": "8ecbf2f0ebb04fecb1bd7000b8eca291861c68656ade33bf9bbd11eac65c3771",
+          "nativeRGBA": "3181c626cfe80c6c7e32534683c68cafcec1c2daa6cbb2e8ae7a7dbdcbb2439a",
+          "localRGBA": "02edad813d4531877b4ddb12d7a6a175e7fda3677506897c907b6029d2c760c1",
+          "canvas": "02edad813d4531877b4ddb12d7a6a175e7fda3677506897c907b6029d2c760c1",
+          "roi": {
+            "pixels": 13910,
+            "changed": 13402,
+            "max": [
+              227,
+              206,
+              182,
+              0
+            ],
+            "mae": [
+              27.931200575125892,
+              30.643637670740237,
+              24.60956146657008,
+              0
+            ]
+          }
+        }
+      ],
+      "repeat": true,
+      "native": {
+        "dark": 177,
+        "mean": [
+          179.74867002156992,
+          182.16628324946598,
+          169.05176132279433
+        ],
+        "meanChroma": 57.44622573688466,
+        "transitionsX": 8472,
+        "transitionsY": 9303,
+        "edgesX": 4288,
+        "uniqueRGB": 217
+      },
+      "raster": {
+        "dark": 638,
+        "mean": [
+          159.47613227893225,
+          157.53644859813696,
+          154.99705248022605
+        ],
+        "meanChroma": 60.30093457944755,
+        "transitionsX": 9395,
+        "transitionsY": 9843,
+        "edgesX": 1016,
+        "uniqueRGB": 412
+      },
+      "scope": "APPEARANCE_ONLY",
+      "firstNativeDelta": "UNISOLATED_NO_PREFIX"
+    },
+    {
+      "ref": "preset:riso print",
+      "graph": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Riso print",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      19.64
+                    ],
+                    [
+                      20.09,
+                      54.46
+                    ],
+                    [
+                      39.72,
+                      78.58
+                    ],
+                    [
+                      87.05,
+                      100
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      20.09,
+                      57.14
+                    ],
+                    [
+                      74.11,
+                      73.21
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      24.11,
+                      16.08
+                    ],
+                    [
+                      66.96,
+                      69.64
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Natural",
+                  "ApplyMode": "Luminosity"
+                },
+                "slot": "sd85c544c8523"
+              },
+              {
+                "name": "Risograph",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 58,
+                "params": {
+                  "InkA": "#00955e",
+                  "InkB": "#ff484c",
+                  "Paper": "#f0ede6",
+                  "ShiftX": 0,
+                  "ShiftY": 0,
+                  "Grain": 0.17,
+                  "Seed": 27,
+                  "GrainSize": 1,
+                  "Contrast": 1,
+                  "EnableA": true,
+                  "EnableB": true,
+                  "EnableC": true,
+                  "InkC": "#181818",
+                  "ShiftCX": 0,
+                  "ShiftCY": 0,
+                  "ShiftAX": 0,
+                  "ShiftAY": 0,
+                  "ARed": 3,
+                  "AGreen": -2,
+                  "ABlue": -2,
+                  "BRed": -2,
+                  "BGreen": 3,
+                  "BBlue": -2,
+                  "CRed": 1.66,
+                  "CGreen": 3,
+                  "CBlue": 3,
+                  "Solo": "All",
+                  "EnableD": false,
+                  "InkD": "#181818",
+                  "ShiftDX": 0,
+                  "ShiftDY": 0,
+                  "DRed": 0.4,
+                  "DGreen": 0.4,
+                  "DBlue": 0.2,
+                  "AYellow": 3,
+                  "ACyan": -2,
+                  "AMagenta": -2,
+                  "BYellow": 3,
+                  "BCyan": -2,
+                  "BMagenta": -2,
+                  "CYellow": -1.69,
+                  "CCyan": 1.1,
+                  "CMagenta": 3,
+                  "DYellow": 0.6,
+                  "DCyan": 0.6,
+                  "DMagenta": 0.8,
+                  "GrainSoftness": 0,
+                  "Separation": "Hue lightness",
+                  "Opaque": true
+                },
+                "slot": "sd4db67aef69d"
+              },
+              {
+                "name": "Layer Mix",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 75,
+                "params": {
+                  "Source": "Dust",
+                  "Scale": 36,
+                  "Mix": 1,
+                  "Low": 0,
+                  "High": 1,
+                  "Seed": 2174,
+                  "Scan": "",
+                  "Fit": "Fill",
+                  "Zoom": 1,
+                  "BlendIf": "Luminance",
+                  "UnderLow": 0,
+                  "UnderHigh": 1,
+                  "Shoulder": 0,
+                  "InternalBlend": "Screen",
+                  "MixCurve": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Rotation": 0,
+                  "Channel": "RGB",
+                  "KeyEnabled": false,
+                  "Key": "#00ff00",
+                  "Tolerance": 0.15,
+                  "Softness": 0.08,
+                  "Despill": 0,
+                  "Matte": false,
+                  "InvertMatte": false
+                },
+                "slot": "sc69b80c4f877",
+                "material": "ma2da66de65a8"
+              },
+              {
+                "name": "Transform",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 49,
+                "params": {
+                  "Scale": 0.8066417592221263,
+                  "Rotation": 0,
+                  "Mirror": false,
+                  "CenterX": 0.5,
+                  "CenterY": 0.5,
+                  "InputX": 0.5,
+                  "InputY": 0.5,
+                  "Transparent": true,
+                  "Axes": 0,
+                  "AxisAngle": 0,
+                  "Background": "#f0ede6",
+                  "BackgroundAlpha": 1
+                },
+                "archived": true,
+                "slot": "s82b5b87dcae3"
+              },
+              {
+                "name": "Layer Mix",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 75,
+                "params": {
+                  "Source": "Specks",
+                  "Scale": 36,
+                  "Mix": 0.61,
+                  "Low": 0,
+                  "High": 1,
+                  "Seed": 9061,
+                  "Scan": "",
+                  "Fit": "Fill",
+                  "Zoom": 1,
+                  "BlendIf": "Luminance",
+                  "UnderLow": 0,
+                  "UnderHigh": 1,
+                  "Shoulder": 0,
+                  "InternalBlend": "Multiply",
+                  "MixCurve": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Rotation": 0,
+                  "Channel": "RGB",
+                  "KeyEnabled": false,
+                  "Key": "#00ff00",
+                  "Tolerance": 0.15,
+                  "Softness": 0.08,
+                  "Despill": 0,
+                  "Matte": false,
+                  "InvertMatte": false
+                },
+                "slot": "sf390e396e38a",
+                "material": "m7f8f51f5789a"
+              },
+              {
+                "name": "Layer Mix",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 75,
+                "params": {
+                  "Source": "Specks",
+                  "Scale": 36,
+                  "Mix": 0.83,
+                  "Low": 0,
+                  "High": 1,
+                  "Seed": 9061,
+                  "Scan": "",
+                  "Fit": "Fill",
+                  "Zoom": 1,
+                  "BlendIf": "Luminance",
+                  "UnderLow": 0,
+                  "UnderHigh": 1,
+                  "Shoulder": 0,
+                  "InternalBlend": "Screen",
+                  "MixCurve": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Rotation": 0,
+                  "Channel": "RGB",
+                  "KeyEnabled": false,
+                  "Key": "#00ff00",
+                  "Tolerance": 0.15,
+                  "Softness": 0.08,
+                  "Despill": 0,
+                  "Matte": false,
+                  "InvertMatte": false
+                },
+                "slot": "s43243017c5b4",
+                "material": "m7f8f51f5789a"
+              },
+              {
+                "name": "Hue curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 1,
+                "params": {
+                  "Target": 0,
+                  "Width": 105,
+                  "Shift": 0,
+                  "Saturation": 1,
+                  "Light": 0,
+                  "Model": "HSV",
+                  "HueVsHue": [
+                    [
+                      0,
+                      50
+                    ],
+                    [
+                      19.64,
+                      50
+                    ],
+                    [
+                      46.42,
+                      20.55
+                    ],
+                    [
+                      66.96,
+                      47.33
+                    ],
+                    [
+                      100,
+                      50
+                    ]
+                  ],
+                  "HueVsSaturation": [
+                    [
+                      0,
+                      58.05
+                    ],
+                    [
+                      27.67,
+                      61.62
+                    ],
+                    [
+                      46.88,
+                      55.37
+                    ],
+                    [
+                      100,
+                      58.05
+                    ]
+                  ],
+                  "HueVsLight": [
+                    [
+                      0,
+                      46.43
+                    ],
+                    [
+                      15.63,
+                      50
+                    ],
+                    [
+                      100,
+                      46.43
+                    ]
+                  ],
+                  "HueSoftness": 0.13,
+                  "LumaSoftness": 0.015,
+                  "Amount": 0.67
+                },
+                "slot": "s13b3b7ff5bcb"
+              },
+              {
+                "name": "Displacement",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 44,
+                "params": {
+                  "Map": "Fibres",
+                  "Scale": 36,
+                  "Seed": 9693,
+                  "Amount": 2,
+                  "Angle": 28,
+                  "Scan": "",
+                  "Fit": "Fill",
+                  "Zoom": 1,
+                  "MapCurve": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ]
+                },
+                "slot": "sba209ad476d2",
+                "material": "m957f059dc073"
+              },
+              {
+                "name": "Layer Mix",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 75,
+                "params": {
+                  "Source": "Fibres",
+                  "Scale": 36,
+                  "Mix": 1,
+                  "Low": 0,
+                  "High": 1,
+                  "Seed": 9693,
+                  "Scan": "",
+                  "Fit": "Fill",
+                  "Zoom": 1,
+                  "BlendIf": "Luminance",
+                  "UnderLow": 0,
+                  "UnderHigh": 1,
+                  "Shoulder": 0,
+                  "InternalBlend": "Hard Light",
+                  "MixCurve": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Rotation": 0,
+                  "Channel": "RGB",
+                  "KeyEnabled": false,
+                  "Key": "#00ff00",
+                  "Tolerance": 0.15,
+                  "Softness": 0.08,
+                  "Despill": 0,
+                  "Matte": false,
+                  "InvertMatte": false
+                },
+                "slot": "sfe8edd610211",
+                "material": "m957f059dc073"
+              },
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      28.13,
+                      19.64
+                    ],
+                    [
+                      62.5,
+                      61.62
+                    ],
+                    [
+                      100,
+                      98.21
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Natural",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "s86357d86b1ae"
+              }
+            ]
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "key": "preset:riso print|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|95905dddc22a40504835d1f9cc4f2483876da873394cff8a9c56d91b7859160c|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|27,2174,9061,9061,9693,9693|UNKNOWN|1",
+          "nativeFile": "16b50af452eb6f0f547ea00133a1ab28fd79e8368f957fcf31fd66627fb71fc5",
+          "localFile": "cb1aa3aba2bc5ed3710ad94db285e65848cc135327076aecb24bfc02b094eeef",
+          "nativeRGBA": "ff5754a8babd1adc940807e1b7141cdb80033d07ec6cc23fe46d04d573139ef4",
+          "localRGBA": "6fc18943ebce14906e3c805be2d948a393a883abeb2f8bf0c4147ec48440d974",
+          "canvas": "6fc18943ebce14906e3c805be2d948a393a883abeb2f8bf0c4147ec48440d974",
+          "roi": {
+            "pixels": 13910,
+            "changed": 13909,
+            "max": [
+              210,
+              197,
+              198,
+              0
+            ],
+            "mae": [
+              30.78806613946756,
+              30.55154565061064,
+              29.624802300503084,
+              0
+            ]
+          }
+        },
+        {
+          "key": "preset:riso print|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|95905dddc22a40504835d1f9cc4f2483876da873394cff8a9c56d91b7859160c|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|27,2174,9061,9061,9693,9693|UNKNOWN|2",
+          "nativeFile": "16b50af452eb6f0f547ea00133a1ab28fd79e8368f957fcf31fd66627fb71fc5",
+          "localFile": "cb1aa3aba2bc5ed3710ad94db285e65848cc135327076aecb24bfc02b094eeef",
+          "nativeRGBA": "ff5754a8babd1adc940807e1b7141cdb80033d07ec6cc23fe46d04d573139ef4",
+          "localRGBA": "6fc18943ebce14906e3c805be2d948a393a883abeb2f8bf0c4147ec48440d974",
+          "canvas": "6fc18943ebce14906e3c805be2d948a393a883abeb2f8bf0c4147ec48440d974",
+          "roi": {
+            "pixels": 13910,
+            "changed": 13909,
+            "max": [
+              210,
+              197,
+              198,
+              0
+            ],
+            "mae": [
+              30.78806613946756,
+              30.55154565061064,
+              29.624802300503084,
+              0
+            ]
+          }
+        }
+      ],
+      "repeat": true,
+      "native": {
+        "dark": 1826,
+        "mean": [
+          164.95643421998733,
+          159.1044572250212,
+          142.7217828900065
+        ],
+        "meanChroma": 28.03731128684323,
+        "transitionsX": 13066,
+        "transitionsY": 13022,
+        "edgesX": 277,
+        "uniqueRGB": 6098
+      },
+      "raster": {
+        "dark": 3608,
+        "mean": [
+          154.47419122933013,
+          146.86578001437678,
+          135.1907260963325
+        ],
+        "meanChroma": 22.023939611789444,
+        "transitionsX": 12903,
+        "transitionsY": 12751,
+        "edgesX": 1393,
+        "uniqueRGB": 6129
+      },
+      "scope": "APPEARANCE_ONLY",
+      "firstNativeDelta": "UNISOLATED_NO_PREFIX"
+    },
+    {
+      "ref": "preset:shift",
+      "graph": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Shift",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Noise",
+                "enabled": true,
+                "opacity": 0.095,
+                "blend": "Normal",
+                "masks": [],
+                "id": 76,
+                "params": {
+                  "Amount": 1.25,
+                  "Size": 0.5,
+                  "Chroma": 0.2,
+                  "Seed": 0,
+                  "Shadows": 1,
+                  "Mids": 1,
+                  "Highlights": 1
+                },
+                "slot": "s6eac005a6c4c"
+              },
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      10.56
+                    ],
+                    [
+                      28.97,
+                      21.77
+                    ],
+                    [
+                      61.68,
+                      64.76
+                    ],
+                    [
+                      80.37,
+                      83.46
+                    ],
+                    [
+                      100,
+                      99.34
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      5.61,
+                      0
+                    ],
+                    [
+                      53.27,
+                      55.42
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      3.27,
+                      0
+                    ],
+                    [
+                      55.61,
+                      53.55
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      4.21,
+                      0
+                    ],
+                    [
+                      24.77,
+                      23.64
+                    ],
+                    [
+                      67.76,
+                      75.98
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Legacy",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "s34cac7542666"
+              },
+              {
+                "name": "Halftone screen",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 60,
+                "params": {
+                  "Frequency": 145,
+                  "InkMix": 0.18,
+                  "Gain": 0.05,
+                  "Shape": "Round",
+                  "Paper": "#f0f2f5",
+                  "Opaque": true,
+                  "Black": 0.97,
+                  "C": true,
+                  "CAngle": 15,
+                  "CInk": "#345577",
+                  "M": true,
+                  "MAngle": 75,
+                  "MInk": "#d43871",
+                  "Y": true,
+                  "YAngle": 0,
+                  "YInk": "#f6b33c",
+                  "K": true,
+                  "KAngle": 45,
+                  "KInk": "#29282e",
+                  "InkLimit": 4,
+                  "Ragged": 0.045,
+                  "Seed": 27,
+                  "COffsetX": 0,
+                  "COffsetY": 0,
+                  "CCoverage": 0.71,
+                  "MOffsetX": 0,
+                  "MOffsetY": 0,
+                  "MCoverage": 0.84,
+                  "YOffsetX": 0,
+                  "YOffsetY": 0,
+                  "YCoverage": 0.76,
+                  "KOffsetX": 0,
+                  "KOffsetY": 0,
+                  "KCoverage": 1
+                },
+                "slot": "s3fb5b894ca11"
+              },
+              {
+                "name": "Grid split",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 35,
+                "params": {
+                  "Density": 4,
+                  "Aspect": 0,
+                  "UVx": 2,
+                  "UVy": -2,
+                  "Seed": 155,
+                  "Scale": 1,
+                  "Rotate": 0,
+                  "Wrap": false,
+                  "Layout": "Mapped",
+                  "Offsets": "0.02,-0.82 0.38,-0.18 -0.88,0 -0.06,0 0,0.5 0.023,-0.461 -0.58,0.14 -0.46,0 0.59,-0.652 0.35,-0.242 0.023,0.074 -0.027,-0.117 0.598,0.11 0.81,0.203 0.336,-0.113 -0.65,-0.18",
+                  "Guide": "Lattice",
+                  "Stroke": 2.9,
+                  "Gap": 4,
+                  "Color": "#ffffff",
+                  "StretchX": 1,
+                  "StretchY": 1,
+                  "Irregularity": 0,
+                  "Variation": 0,
+                  "Hidden": 0,
+                  "Background": "#181818",
+                  "Reveal": false,
+                  "Marker": "Off",
+                  "MarkerColor": "#ff3654",
+                  "MarkerSize": 4,
+                  "MergeCutoff": 0,
+                  "MergeSource": "Lightness",
+                  "MergeInvert": false,
+                  "MergeDepth": 5,
+                  "Activation": 1,
+                  "ActivationSource": "Random",
+                  "ActivationInvert": false,
+                  "ActivationSoftness": 0,
+                  "TransformSource": "Random",
+                  "HideSource": "Random",
+                  "HideInvert": false,
+                  "ShowHidden": true,
+                  "ShowVisible": true,
+                  "BackgroundSource": "Random",
+                  "BackgroundCutoff": 1,
+                  "BackgroundInvert": false,
+                  "NoiseSize": 1
+                },
+                "slot": "s98fe8c191e01"
+              }
+            ]
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "key": "preset:shift|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|677e5bd76fc89ba14b73a5a33be2ba0a79f5e0dd1bcfc1f2687fa78b1bf4570f|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|0,27,155|UNKNOWN|1",
+          "nativeFile": "48725bf6a63ac744c17f4f380f5899e3090dd1df0ceb09e51b797c91a49b031b",
+          "localFile": "49ec7f2598d61921bfcd577504dec273aea90afeb40e5a54a2ab7c8c40b11126",
+          "nativeRGBA": "92b6b82b0c025c808c4e5e88a7a0d556b5260dd7add199e8ff7672d7ec558f3b",
+          "localRGBA": "d495ab2508b07976bd7853f7887cccdd8d1bc656a2a95cf7d196b32081367ded",
+          "canvas": "d495ab2508b07976bd7853f7887cccdd8d1bc656a2a95cf7d196b32081367ded",
+          "roi": {
+            "pixels": 13910,
+            "changed": 12897,
+            "max": [
+              245,
+              242,
+              238,
+              0
+            ],
+            "mae": [
+              80.06405463695204,
+              80.2848310567938,
+              73.31128684399734,
+              0
+            ]
+          }
+        },
+        {
+          "key": "preset:shift|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|677e5bd76fc89ba14b73a5a33be2ba0a79f5e0dd1bcfc1f2687fa78b1bf4570f|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|0,27,155|UNKNOWN|2",
+          "nativeFile": "48725bf6a63ac744c17f4f380f5899e3090dd1df0ceb09e51b797c91a49b031b",
+          "localFile": "49ec7f2598d61921bfcd577504dec273aea90afeb40e5a54a2ab7c8c40b11126",
+          "nativeRGBA": "92b6b82b0c025c808c4e5e88a7a0d556b5260dd7add199e8ff7672d7ec558f3b",
+          "localRGBA": "d495ab2508b07976bd7853f7887cccdd8d1bc656a2a95cf7d196b32081367ded",
+          "canvas": "d495ab2508b07976bd7853f7887cccdd8d1bc656a2a95cf7d196b32081367ded",
+          "roi": {
+            "pixels": 13910,
+            "changed": 12897,
+            "max": [
+              245,
+              242,
+              238,
+              0
+            ],
+            "mae": [
+              80.06405463695204,
+              80.2848310567938,
+              73.31128684399734,
+              0
+            ]
+          }
+        }
+      ],
+      "repeat": true,
+      "native": {
+        "dark": 3476,
+        "mean": [
+          143.015959741192,
+          128.70460100647296,
+          138.2117181883535
+        ],
+        "meanChroma": 46.81976994967678,
+        "transitionsX": 11352,
+        "transitionsY": 11554,
+        "edgesX": 1059,
+        "uniqueRGB": 6435
+      },
+      "raster": {
+        "dark": 3985,
+        "mean": [
+          150.43026599568708,
+          134.4465132997832,
+          139.41675053918152
+        ],
+        "meanChroma": 40.145291157440596,
+        "transitionsX": 12575,
+        "transitionsY": 12492,
+        "edgesX": 1313,
+        "uniqueRGB": 6904
+      },
+      "scope": "APPEARANCE_ONLY",
+      "firstNativeDelta": "UNISOLATED_NO_PREFIX"
+    },
+    {
+      "ref": "preset:abstract comics",
+      "graph": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Abstract comics",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Gaussian blur",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 72,
+                "params": {
+                  "Radius": 0.53,
+                  "BlurOpacity": 1,
+                  "Aspect": 0,
+                  "InternalBlend": "Normal"
+                },
+                "slot": "s77a0d98ea4ea"
+              },
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      21.5,
+                      0
+                    ],
+                    [
+                      71.96,
+                      100
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Legacy",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "s557965e5763a"
+              },
+              {
+                "name": "Threshold",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 13,
+                "params": {
+                  "Mode": "Contour",
+                  "Threshold": 119,
+                  "Outline": 1,
+                  "Ink": "#000000",
+                  "Paper": "#ffffff",
+                  "EdgeCutoff": 0.53,
+                  "Distance": 0,
+                  "Offset": 0,
+                  "OutlineType": "Both",
+                  "OutlineStrength": 1
+                },
+                "slot": "sd940768d14e7"
+              },
+              {
+                "name": "Grid split",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 35,
+                "params": {
+                  "Density": 4,
+                  "Aspect": 0,
+                  "UVx": 1.4,
+                  "UVy": -1.85,
+                  "Seed": 352,
+                  "Scale": 1,
+                  "Rotate": 0,
+                  "Wrap": false,
+                  "Layout": "Mapped",
+                  "Offsets": "0,0 0,0 0.111,-0.946 -0.65,-0.44 -0.012,-0.405 0,0 -0.228,-0.565 -0.25,-0.72 0.09,-0.47 0.69,0.45 -1.143,0.017 -0.52,-0.442 0,-0.27 0.59,0.51 0,-0.27 -0.09,-0.17",
+                  "Guide": "Lattice",
+                  "Stroke": 4,
+                  "Gap": 4,
+                  "Color": "#000000",
+                  "StretchX": 1,
+                  "StretchY": 1,
+                  "Irregularity": 0,
+                  "Variation": 0,
+                  "Hidden": 0,
+                  "Background": "#181818",
+                  "Reveal": false,
+                  "Marker": "Off",
+                  "MarkerColor": "#ff3654",
+                  "MarkerSize": 4,
+                  "MergeCutoff": 0,
+                  "MergeSource": "Lightness",
+                  "MergeInvert": false,
+                  "MergeDepth": 5,
+                  "Activation": 1,
+                  "ActivationSource": "Random",
+                  "ActivationInvert": false,
+                  "ActivationSoftness": 0,
+                  "TransformSource": "Random",
+                  "HideSource": "Random",
+                  "HideInvert": false,
+                  "ShowHidden": true,
+                  "ShowVisible": true,
+                  "BackgroundSource": "Random",
+                  "BackgroundCutoff": 1,
+                  "BackgroundInvert": false,
+                  "NoiseSize": 1
+                },
+                "slot": "scd7d43c73de3"
+              },
+              {
+                "name": "Gaussian blur",
+                "enabled": true,
+                "opacity": 0.42,
+                "blend": "Multiply",
+                "masks": [],
+                "id": 72,
+                "params": {
+                  "Radius": 5.67,
+                  "BlurOpacity": 0.38,
+                  "Aspect": 0,
+                  "InternalBlend": "Normal"
+                },
+                "slot": "sdaf988b0c7d2"
+              },
+              {
+                "name": "Layer Mix",
+                "enabled": false,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 75,
+                "params": {
+                  "Source": "Scratches",
+                  "Scale": 36,
+                  "Mix": 0.11,
+                  "Low": 0,
+                  "High": 1,
+                  "Seed": 5779,
+                  "Scan": "",
+                  "Fit": "Fill",
+                  "Zoom": 1,
+                  "BlendIf": "Luminance",
+                  "UnderLow": 0,
+                  "UnderHigh": 1,
+                  "Shoulder": 0,
+                  "InternalBlend": "Multiply",
+                  "MixCurve": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Rotation": 0,
+                  "Channel": "RGB",
+                  "KeyEnabled": false,
+                  "Key": "#00ff00",
+                  "Tolerance": 0.15,
+                  "Softness": 0.08,
+                  "Despill": 0,
+                  "Matte": false,
+                  "InvertMatte": false
+                },
+                "slot": "sf093818192a0",
+                "material": "m83c8d0230212"
+              },
+              {
+                "name": "Bevel",
+                "enabled": false,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 56,
+                "params": {
+                  "From": "Luma",
+                  "Size": 3,
+                  "Depth": 2,
+                  "Angle": 40,
+                  "Invert": false,
+                  "Direction": "Both",
+                  "Profile": "Linear",
+                  "LightX": 0,
+                  "LightY": 0,
+                  "Fill": 1,
+                  "ShadowColor": "#000000"
+                },
+                "slot": "s9d2088890fc0"
+              },
+              {
+                "name": "Paper texture",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 55,
+                "params": {
+                  "Paper": "#f2eded",
+                  "Sheet": 209,
+                  "Grain": 0.15,
+                  "Fiber": 0.27,
+                  "Opaque": true,
+                  "Backing": "#08080c",
+                  "Seed": 27,
+                  "Direction": 28,
+                  "FiberLength": 4,
+                  "Curl": 0.15,
+                  "Density": 1,
+                  "Mottling": 0,
+                  "CloudSize": 24,
+                  "Pattern": "Off",
+                  "PatternSize": 8,
+                  "Relief": 0.4,
+                  "LightAngle": 45,
+                  "Sheen": 0,
+                  "InkTexture": 0,
+                  "FiberColor": "#c79b66",
+                  "FiberAmount": 0,
+                  "Felt": 0,
+                  "FeltSize": 8,
+                  "Coating": 0,
+                  "Smoothing": 0,
+                  "Feather": 0,
+                  "LightHeight": 45
+                },
+                "slot": "s7d03534da1ba"
+              }
+            ]
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "key": "preset:abstract comics|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|6581c7b5088346e0f7b2e90725e41ea77cc314241f45232b4192f42b676cf1ca|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|352,5779,27|UNKNOWN|1",
+          "nativeFile": "340853824c89625a4416e3112dedcaafbcb061c471f19bdd196861ff51bf05b1",
+          "localFile": "7d47e6bff39764ad4bc40d9ee2277bc8ea3641304b36455031779acbec0ed92e",
+          "nativeRGBA": "424831d4cad6d4d27a4bcb478654aa358b926310370225df753f3b7e2f15de64",
+          "localRGBA": "be50ac0a188e7c04938637c6786f255369645065f59450c10101ad61f69ee450",
+          "canvas": "be50ac0a188e7c04938637c6786f255369645065f59450c10101ad61f69ee450",
+          "roi": {
+            "pixels": 13910,
+            "changed": 13508,
+            "max": [
+              242,
+              237,
+              237,
+              0
+            ],
+            "mae": [
+              88.38993529834895,
+              86.57332854062099,
+              86.57332854062099,
+              0
+            ]
+          }
+        },
+        {
+          "key": "preset:abstract comics|e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|6581c7b5088346e0f7b2e90725e41ea77cc314241f45232b4192f42b676cf1ca|847032411e1ff9d93a942878c1053859746db3a1882e76f201c303a077b55741|0,0,1,1|107x151|prism9|352,5779,27|UNKNOWN|2",
+          "nativeFile": "340853824c89625a4416e3112dedcaafbcb061c471f19bdd196861ff51bf05b1",
+          "localFile": "7d47e6bff39764ad4bc40d9ee2277bc8ea3641304b36455031779acbec0ed92e",
+          "nativeRGBA": "424831d4cad6d4d27a4bcb478654aa358b926310370225df753f3b7e2f15de64",
+          "localRGBA": "be50ac0a188e7c04938637c6786f255369645065f59450c10101ad61f69ee450",
+          "canvas": "be50ac0a188e7c04938637c6786f255369645065f59450c10101ad61f69ee450",
+          "roi": {
+            "pixels": 13910,
+            "changed": 13508,
+            "max": [
+              242,
+              237,
+              237,
+              0
+            ],
+            "mae": [
+              88.38993529834895,
+              86.57332854062099,
+              86.57332854062099,
+              0
+            ]
+          }
+        }
+      ],
+      "repeat": true,
+      "native": {
+        "dark": 8039,
+        "mean": [
+          89.76491732566403,
+          87.87375988497399,
+          87.87375988497399
+        ],
+        "meanChroma": 1.8911574406900573,
+        "transitionsX": 5185,
+        "transitionsY": 6381,
+        "edgesX": 1462,
+        "uniqueRGB": 252
+      },
+      "raster": {
+        "dark": 7668,
+        "mean": [
+          97.77857656362488,
+          95.78008626887265,
+          95.78008626887265
+        ],
+        "meanChroma": 1.9984902947518057,
+        "transitionsX": 11296,
+        "transitionsY": 11527,
+        "edgesX": 1280,
+        "uniqueRGB": 205
+      },
+      "scope": "APPEARANCE_ONLY",
+      "firstNativeDelta": "UNISOLATED_NO_PREFIX"
+    }
+  ],
+  "localOnly": [
+    {
+      "ref": "preset:echo",
+      "prefix": "08",
+      "repeat": 1,
+      "rgba": "e02f62035ab6b8f1768892ffd69feda99a75803679e7ecc8c28b6a4bcfb36061",
+      "project": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Echo",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Zoom blur",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [
+                  {
+                    "type": "Shape",
+                    "enabled": true,
+                    "shape": "Ellipse",
+                    "ramp": "Linear",
+                    "curve": "Linear",
+                    "channel": "Luminance",
+                    "geometry": "Normalized",
+                    "lightLow": 0,
+                    "lightHigh": 1,
+                    "lightSoft": 0,
+                    "satLow": 0,
+                    "satHigh": 1,
+                    "satSoft": 0,
+                    "hueLow": 0,
+                    "hueHigh": 1,
+                    "hueSoft": 0,
+                    "operation": "Add",
+                    "invert": false,
+                    "opacity": 1,
+                    "x": 0.5,
+                    "y": 0.5,
+                    "size": 0.72,
+                    "aspect": 0.7569444444444445,
+                    "feather": 0.28,
+                    "angle": 0,
+                    "low": 0.25,
+                    "high": 0.75,
+                    "color": "#ff5533",
+                    "uid": "8c9b1eb1-0bd5-43e1-82b2-40cc50fa6a60"
+                  },
+                  {
+                    "type": "Range",
+                    "enabled": true,
+                    "shape": "Ellipse",
+                    "ramp": "Linear",
+                    "curve": "Linear",
+                    "channel": "Luminance",
+                    "geometry": "Normalized",
+                    "lightLow": 0,
+                    "lightHigh": 1,
+                    "lightSoft": 0,
+                    "satLow": 0,
+                    "satHigh": 1,
+                    "satSoft": 0,
+                    "hueLow": 0,
+                    "hueHigh": 1,
+                    "hueSoft": 0,
+                    "operation": "Intersect",
+                    "invert": false,
+                    "opacity": 1,
+                    "x": 0.5,
+                    "y": 0.5,
+                    "size": 0.35,
+                    "aspect": 1,
+                    "feather": 0.25,
+                    "angle": 0,
+                    "low": 0.53,
+                    "high": 1,
+                    "color": "#ff5533",
+                    "uid": "f82d6152-35b2-4dbd-936a-38275473de0c"
+                  }
+                ],
+                "id": 70,
+                "params": {
+                  "CenterX": 0.5,
+                  "CenterY": 0.5,
+                  "Strength": 0.41,
+                  "Samples": 3,
+                  "Box": false
+                },
+                "slot": "s8d12e19e7614",
+                "uid": "22c58fb0-cd3d-47cb-9c4a-40fe39a4a97c"
+              },
+              {
+                "name": "Noise",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 76,
+                "params": {
+                  "Amount": 1.25,
+                  "Size": 0.5,
+                  "Chroma": 0.46,
+                  "Seed": 27,
+                  "Shadows": 1,
+                  "Mids": 0.5,
+                  "Highlights": 0.8
+                },
+                "slot": "sac1687e6d7c4",
+                "uid": "2bf4451a-2bb0-4631-a69f-a43e9fef258c"
+              },
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      28,
+                      18
+                    ],
+                    [
+                      75,
+                      84
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      10
+                    ],
+                    [
+                      50,
+                      72
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      50,
+                      39
+                    ],
+                    [
+                      100,
+                      97
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      12
+                    ],
+                    [
+                      50,
+                      62
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Legacy",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "s504fb6002a36",
+                "uid": "75197adc-f287-49b3-8d53-091bad3ec3ea"
+              },
+              {
+                "name": "Paper scan",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 61,
+                "params": {
+                  "Mode": "White",
+                  "Amount": 0.77,
+                  "Scale": 35,
+                  "Contrast": 1.56,
+                  "Seed": 27,
+                  "Brightness": 0.09,
+                  "Distortion": 1
+                },
+                "slot": "s44774d1ca4ec",
+                "uid": "17be928b-b188-4f2b-a123-bb7f8c424c6c"
+              }
+            ],
+            "uid": "9ee884e8-fea5-411a-b33c-005677db3d64",
+            "look": "p6"
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "ref": "preset:echo",
+      "prefix": "08",
+      "repeat": 2,
+      "rgba": "e02f62035ab6b8f1768892ffd69feda99a75803679e7ecc8c28b6a4bcfb36061",
+      "project": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Echo",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Zoom blur",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [
+                  {
+                    "type": "Shape",
+                    "enabled": true,
+                    "shape": "Ellipse",
+                    "ramp": "Linear",
+                    "curve": "Linear",
+                    "channel": "Luminance",
+                    "geometry": "Normalized",
+                    "lightLow": 0,
+                    "lightHigh": 1,
+                    "lightSoft": 0,
+                    "satLow": 0,
+                    "satHigh": 1,
+                    "satSoft": 0,
+                    "hueLow": 0,
+                    "hueHigh": 1,
+                    "hueSoft": 0,
+                    "operation": "Add",
+                    "invert": false,
+                    "opacity": 1,
+                    "x": 0.5,
+                    "y": 0.5,
+                    "size": 0.72,
+                    "aspect": 0.7569444444444445,
+                    "feather": 0.28,
+                    "angle": 0,
+                    "low": 0.25,
+                    "high": 0.75,
+                    "color": "#ff5533",
+                    "uid": "8c9b1eb1-0bd5-43e1-82b2-40cc50fa6a60"
+                  },
+                  {
+                    "type": "Range",
+                    "enabled": true,
+                    "shape": "Ellipse",
+                    "ramp": "Linear",
+                    "curve": "Linear",
+                    "channel": "Luminance",
+                    "geometry": "Normalized",
+                    "lightLow": 0,
+                    "lightHigh": 1,
+                    "lightSoft": 0,
+                    "satLow": 0,
+                    "satHigh": 1,
+                    "satSoft": 0,
+                    "hueLow": 0,
+                    "hueHigh": 1,
+                    "hueSoft": 0,
+                    "operation": "Intersect",
+                    "invert": false,
+                    "opacity": 1,
+                    "x": 0.5,
+                    "y": 0.5,
+                    "size": 0.35,
+                    "aspect": 1,
+                    "feather": 0.25,
+                    "angle": 0,
+                    "low": 0.53,
+                    "high": 1,
+                    "color": "#ff5533",
+                    "uid": "f82d6152-35b2-4dbd-936a-38275473de0c"
+                  }
+                ],
+                "id": 70,
+                "params": {
+                  "CenterX": 0.5,
+                  "CenterY": 0.5,
+                  "Strength": 0.41,
+                  "Samples": 3,
+                  "Box": false
+                },
+                "slot": "s8d12e19e7614",
+                "uid": "22c58fb0-cd3d-47cb-9c4a-40fe39a4a97c"
+              },
+              {
+                "name": "Noise",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 76,
+                "params": {
+                  "Amount": 1.25,
+                  "Size": 0.5,
+                  "Chroma": 0.46,
+                  "Seed": 27,
+                  "Shadows": 1,
+                  "Mids": 0.5,
+                  "Highlights": 0.8
+                },
+                "slot": "sac1687e6d7c4",
+                "uid": "2bf4451a-2bb0-4631-a69f-a43e9fef258c"
+              },
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      28,
+                      18
+                    ],
+                    [
+                      75,
+                      84
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      10
+                    ],
+                    [
+                      50,
+                      72
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      50,
+                      39
+                    ],
+                    [
+                      100,
+                      97
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      12
+                    ],
+                    [
+                      50,
+                      62
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Legacy",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "s504fb6002a36",
+                "uid": "75197adc-f287-49b3-8d53-091bad3ec3ea"
+              },
+              {
+                "name": "Paper scan",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 61,
+                "params": {
+                  "Mode": "White",
+                  "Amount": 0.77,
+                  "Scale": 35,
+                  "Contrast": 1.56,
+                  "Seed": 27,
+                  "Brightness": 0.09,
+                  "Distortion": 1
+                },
+                "slot": "s44774d1ca4ec",
+                "uid": "17be928b-b188-4f2b-a123-bb7f8c424c6c"
+              }
+            ],
+            "uid": "9ee884e8-fea5-411a-b33c-005677db3d64",
+            "look": "p6"
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "ref": "preset:gameboy camera",
+      "prefix": "08",
+      "repeat": 1,
+      "rgba": "9b267aa043eab877db8efffdadb67912de8b21cdf77adbe459da2eff6f126e3d",
+      "project": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Gameboy camera",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      30,
+                      18
+                    ],
+                    [
+                      75,
+                      85
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Legacy",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "sb38404d97c2a",
+                "uid": "fd9075ad-49d0-4768-b0a0-3322757a57e4"
+              },
+              {
+                "name": "Dither",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 30,
+                "params": {
+                  "Colors": 4,
+                  "Palette": "Adaptive",
+                  "Dark": "#152348",
+                  "Light": "#faf6a2",
+                  "Strength": 2,
+                  "Gamma": 0.9,
+                  "Scale": 5,
+                  "Pattern": "Bayer",
+                  "Seed": 27,
+                  "Distance": "Luma",
+                  "Invert": false,
+                  "Swatches": []
+                },
+                "slot": "s6cf12846455e",
+                "uid": "5614f8c2-00b4-44bc-8b3f-da3bb2ce57c7"
+              }
+            ],
+            "uid": "ca93de82-82df-46c6-b609-0cb34fdc184f",
+            "look": "p40"
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "ref": "preset:gameboy camera",
+      "prefix": "08",
+      "repeat": 2,
+      "rgba": "9b267aa043eab877db8efffdadb67912de8b21cdf77adbe459da2eff6f126e3d",
+      "project": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Gameboy camera",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      30,
+                      18
+                    ],
+                    [
+                      75,
+                      85
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Legacy",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "sb38404d97c2a",
+                "uid": "fd9075ad-49d0-4768-b0a0-3322757a57e4"
+              },
+              {
+                "name": "Dither",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 30,
+                "params": {
+                  "Colors": 4,
+                  "Palette": "Adaptive",
+                  "Dark": "#152348",
+                  "Light": "#faf6a2",
+                  "Strength": 2,
+                  "Gamma": 0.9,
+                  "Scale": 5,
+                  "Pattern": "Bayer",
+                  "Seed": 27,
+                  "Distance": "Luma",
+                  "Invert": false,
+                  "Swatches": []
+                },
+                "slot": "s6cf12846455e",
+                "uid": "5614f8c2-00b4-44bc-8b3f-da3bb2ce57c7"
+              }
+            ],
+            "uid": "ca93de82-82df-46c6-b609-0cb34fdc184f",
+            "look": "p40"
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "ref": "preset:echo",
+      "prefix": "09",
+      "repeat": 1,
+      "rgba": "2609428d008d7fb6b9c802472625438bc8a4cc34261b2540ee6237248eb4f8e6",
+      "project": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Echo",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Zoom blur",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [
+                  {
+                    "type": "Shape",
+                    "enabled": true,
+                    "shape": "Ellipse",
+                    "ramp": "Linear",
+                    "channel": "Luminance",
+                    "operation": "Add",
+                    "invert": false,
+                    "opacity": 1,
+                    "x": 0.5,
+                    "y": 0.5,
+                    "size": 0.72,
+                    "aspect": 0.7569444444444445,
+                    "feather": 0.28,
+                    "angle": 0,
+                    "low": 0.25,
+                    "high": 0.75,
+                    "color": "#ff5533",
+                    "uid": "f40c7b10-e31b-4ef7-9457-67b79dc81554"
+                  },
+                  {
+                    "type": "Range",
+                    "enabled": true,
+                    "shape": "Ellipse",
+                    "ramp": "Linear",
+                    "channel": "Luminance",
+                    "operation": "Intersect",
+                    "invert": false,
+                    "opacity": 1,
+                    "x": 0.5,
+                    "y": 0.5,
+                    "size": 0.35,
+                    "aspect": 1,
+                    "feather": 0.25,
+                    "angle": 0,
+                    "low": 0.53,
+                    "high": 1,
+                    "color": "#ff5533",
+                    "uid": "00d1064f-d18f-49c4-a3ca-a534cf356c52"
+                  }
+                ],
+                "id": 70,
+                "params": {
+                  "CenterX": 0.5,
+                  "CenterY": 0.5,
+                  "Strength": 0.41,
+                  "Samples": 3,
+                  "Box": false
+                },
+                "slot": "s8d12e19e7614",
+                "uid": "cbd1c088-4475-4529-bf3a-37f6c73a5ab1"
+              },
+              {
+                "name": "Noise",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 76,
+                "params": {
+                  "Amount": 1.25,
+                  "Size": 0.5,
+                  "Chroma": 0.46,
+                  "Seed": 27,
+                  "Shadows": 1,
+                  "Mids": 0.5,
+                  "Highlights": 0.8
+                },
+                "slot": "sac1687e6d7c4",
+                "uid": "d248b3df-60d9-43ba-9958-decc4221df0a"
+              },
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      10.57
+                    ],
+                    [
+                      28.97,
+                      21.78
+                    ],
+                    [
+                      61.68,
+                      64.77
+                    ],
+                    [
+                      80.36,
+                      83.47
+                    ],
+                    [
+                      100,
+                      99.35
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      5.61,
+                      0
+                    ],
+                    [
+                      53.27,
+                      55.43
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      3.27,
+                      0
+                    ],
+                    [
+                      55.61,
+                      53.55
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      4.21,
+                      0
+                    ],
+                    [
+                      24.77,
+                      23.65
+                    ],
+                    [
+                      67.76,
+                      75.98
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Natural",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "s504fb6002a36",
+                "uid": "2102ca1d-a653-4bec-b5b1-c906e9cf31b9"
+              },
+              {
+                "name": "Paper scan",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 61,
+                "params": {
+                  "Mode": "White",
+                  "Amount": 0.77,
+                  "Scale": 35,
+                  "Contrast": 1.56,
+                  "Seed": 27,
+                  "Brightness": 0.09,
+                  "Distortion": 1
+                },
+                "slot": "s44774d1ca4ec",
+                "uid": "5d796893-57ce-4d07-8115-a07ebe5cc7ae"
+              }
+            ],
+            "uid": "3375fdd8-2072-449f-b049-8707e21efe81",
+            "look": "p6"
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "ref": "preset:echo",
+      "prefix": "09",
+      "repeat": 2,
+      "rgba": "2609428d008d7fb6b9c802472625438bc8a4cc34261b2540ee6237248eb4f8e6",
+      "project": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Echo",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Zoom blur",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [
+                  {
+                    "type": "Shape",
+                    "enabled": true,
+                    "shape": "Ellipse",
+                    "ramp": "Linear",
+                    "channel": "Luminance",
+                    "operation": "Add",
+                    "invert": false,
+                    "opacity": 1,
+                    "x": 0.5,
+                    "y": 0.5,
+                    "size": 0.72,
+                    "aspect": 0.7569444444444445,
+                    "feather": 0.28,
+                    "angle": 0,
+                    "low": 0.25,
+                    "high": 0.75,
+                    "color": "#ff5533",
+                    "uid": "f40c7b10-e31b-4ef7-9457-67b79dc81554"
+                  },
+                  {
+                    "type": "Range",
+                    "enabled": true,
+                    "shape": "Ellipse",
+                    "ramp": "Linear",
+                    "channel": "Luminance",
+                    "operation": "Intersect",
+                    "invert": false,
+                    "opacity": 1,
+                    "x": 0.5,
+                    "y": 0.5,
+                    "size": 0.35,
+                    "aspect": 1,
+                    "feather": 0.25,
+                    "angle": 0,
+                    "low": 0.53,
+                    "high": 1,
+                    "color": "#ff5533",
+                    "uid": "00d1064f-d18f-49c4-a3ca-a534cf356c52"
+                  }
+                ],
+                "id": 70,
+                "params": {
+                  "CenterX": 0.5,
+                  "CenterY": 0.5,
+                  "Strength": 0.41,
+                  "Samples": 3,
+                  "Box": false
+                },
+                "slot": "s8d12e19e7614",
+                "uid": "cbd1c088-4475-4529-bf3a-37f6c73a5ab1"
+              },
+              {
+                "name": "Noise",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 76,
+                "params": {
+                  "Amount": 1.25,
+                  "Size": 0.5,
+                  "Chroma": 0.46,
+                  "Seed": 27,
+                  "Shadows": 1,
+                  "Mids": 0.5,
+                  "Highlights": 0.8
+                },
+                "slot": "sac1687e6d7c4",
+                "uid": "d248b3df-60d9-43ba-9958-decc4221df0a"
+              },
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      0,
+                      10.57
+                    ],
+                    [
+                      28.97,
+                      21.78
+                    ],
+                    [
+                      61.68,
+                      64.77
+                    ],
+                    [
+                      80.36,
+                      83.47
+                    ],
+                    [
+                      100,
+                      99.35
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      5.61,
+                      0
+                    ],
+                    [
+                      53.27,
+                      55.43
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      3.27,
+                      0
+                    ],
+                    [
+                      55.61,
+                      53.55
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      4.21,
+                      0
+                    ],
+                    [
+                      24.77,
+                      23.65
+                    ],
+                    [
+                      67.76,
+                      75.98
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Natural",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "s504fb6002a36",
+                "uid": "2102ca1d-a653-4bec-b5b1-c906e9cf31b9"
+              },
+              {
+                "name": "Paper scan",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 61,
+                "params": {
+                  "Mode": "White",
+                  "Amount": 0.77,
+                  "Scale": 35,
+                  "Contrast": 1.56,
+                  "Seed": 27,
+                  "Brightness": 0.09,
+                  "Distortion": 1
+                },
+                "slot": "s44774d1ca4ec",
+                "uid": "5d796893-57ce-4d07-8115-a07ebe5cc7ae"
+              }
+            ],
+            "uid": "3375fdd8-2072-449f-b049-8707e21efe81",
+            "look": "p6"
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "ref": "preset:gameboy camera",
+      "prefix": "09",
+      "repeat": 1,
+      "rgba": "8cd99aeb61fa20f7f8a994fbfb66121ef19ba46a88285cc842709c7614b8e4d1",
+      "project": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Gameboy camera",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      3.93,
+                      0
+                    ],
+                    [
+                      24.01,
+                      14.3
+                    ],
+                    [
+                      70.01,
+                      60.71
+                    ],
+                    [
+                      93.22,
+                      100
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Natural",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "sb38404d97c2a",
+                "uid": "6803e6ae-9825-4c71-aad5-3333350df90d"
+              },
+              {
+                "name": "Dither",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 30,
+                "params": {
+                  "Colors": 4,
+                  "Palette": "Custom",
+                  "Dark": "#152348",
+                  "Light": "#faf6a2",
+                  "Strength": 2,
+                  "Gamma": 0.9,
+                  "Scale": 3,
+                  "Pattern": "Cross grid",
+                  "Seed": 27,
+                  "Distance": "Perceptual",
+                  "Invert": false,
+                  "Swatches": [
+                    "#0f0f0f",
+                    "#465d84",
+                    "#93ca61",
+                    "#f0f0f0"
+                  ]
+                },
+                "slot": "s6cf12846455e",
+                "uid": "193c8572-01d2-4572-845c-a292d74c4b53"
+              }
+            ],
+            "uid": "dfe1bb83-ed25-4429-9863-93cba1bbd9f3",
+            "look": "p40"
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "ref": "preset:gameboy camera",
+      "prefix": "09",
+      "repeat": 2,
+      "rgba": "8cd99aeb61fa20f7f8a994fbfb66121ef19ba46a88285cc842709c7614b8e4d1",
+      "project": {
+        "version": 9,
+        "renderer": "raster-9",
+        "layers": [
+          {
+            "name": "Gameboy camera",
+            "enabled": true,
+            "opacity": 1,
+            "blend": "Normal",
+            "masks": [],
+            "layers": [
+              {
+                "name": "Curves",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 2,
+                "params": {
+                  "Master": [
+                    [
+                      3.93,
+                      0
+                    ],
+                    [
+                      24.01,
+                      14.3
+                    ],
+                    [
+                      70.01,
+                      60.71
+                    ],
+                    [
+                      93.22,
+                      100
+                    ]
+                  ],
+                  "Red": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Green": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Blue": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      100,
+                      100
+                    ]
+                  ],
+                  "Interpolation": "Natural",
+                  "ApplyMode": "Normal"
+                },
+                "slot": "sb38404d97c2a",
+                "uid": "6803e6ae-9825-4c71-aad5-3333350df90d"
+              },
+              {
+                "name": "Dither",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 30,
+                "params": {
+                  "Colors": 4,
+                  "Palette": "Custom",
+                  "Dark": "#152348",
+                  "Light": "#faf6a2",
+                  "Strength": 2,
+                  "Gamma": 0.9,
+                  "Scale": 3,
+                  "Pattern": "Cross grid",
+                  "Seed": 27,
+                  "Distance": "Perceptual",
+                  "Invert": false,
+                  "Swatches": [
+                    "#0f0f0f",
+                    "#465d84",
+                    "#93ca61",
+                    "#f0f0f0"
+                  ]
+                },
+                "slot": "s6cf12846455e",
+                "uid": "193c8572-01d2-4572-845c-a292d74c4b53"
+              }
+            ],
+            "uid": "dfe1bb83-ed25-4429-9863-93cba1bbd9f3",
+            "look": "p40"
+          }
+        ],
+        "crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

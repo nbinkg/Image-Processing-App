@@ -21,6 +21,15 @@ for (let [name, node] of [
   ...recipes.map((r) => ["p" + r.number, r.node]),
   ...specs.filter((s) => s.id !== 37).map((s) => ["e" + s.id, layer(s.id)]),
 ]) {
+  if (
+    process.argv.includes("--updated") &&
+    !new Set(
+      JSON.parse(fs.readFileSync("qa/v9/mapping.json"))
+        .log.filter((i) => !i.held)
+        .map((i) => "p" + recipes.find((r) => r.ref === i.ref).number),
+    ).has(name)
+  )
+    continue;
   let o = render(src, graph([node])),
     buffer = ctx.createImageData(w, h);
   buffer.data.set(o.data);
