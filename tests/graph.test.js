@@ -95,7 +95,7 @@ test("Repeatable seed, A B A, graph integrity", () => {
   assert.deepEqual(unpack(JSON.parse(JSON.stringify(p))).g, g);
   let preset = pack(g);
   assert.ok(!preset.crop && !JSON.stringify(preset).includes("sensitive"));
-  assert.throws(() => unpack({ ...p, version: 2 }));
+  assert.throws(() => unpack({ ...p, version: 99 }));
   assert.throws(() => validate(graph([{ ...layer(1), id: 104 }])));
   assert.throws(() =>
     validate(graph([layer(35, { Offsets: "not an offset" })])),

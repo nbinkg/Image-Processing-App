@@ -53,7 +53,10 @@ const add = (id, description, controls, mode = "direct") => {
 export const defaults = (id) =>
   structuredClone(
     Object.fromEntries(
-      Object.entries(specs[id].controls).map(([k, v]) => [k, v.value]),
+      Object.entries(specs[id].controls).map(([k, v]) => [
+        k,
+        structuredClone(v.value),
+      ]),
     ),
   );
 const identity = [
@@ -678,3 +681,314 @@ export function visible(c, p) {
     (!c.any || c.any.some(([k, ...values]) => values.includes(p[k])))
   );
 }
+
+// Raster 2 controls. Neutral extension values are also used when opening v1.
+function extend(id, params) {
+  for (const [key, definition] of Object.entries(params))
+    specs[id].controls[key] = {
+      ...field(definition),
+      label: key.replace(/([a-z])([A-Z])/g, "$1 $2"),
+      since: 2,
+    };
+}
+const choices = (id, key, values) =>
+  (specs[id].controls[key].options = [
+    ...specs[id].controls[key].options,
+    ...values.split("|"),
+  ]);
+specs[3].controls.Exposure.step = 0.01;
+extend(13, {
+  EdgeCutoff: n(0.31),
+  Distance: px(0, 10),
+  Offset: int(0, -10, 10, "px"),
+  OutlineType: opt("Both|Inside|Outside"),
+  OutlineStrength: n(1),
+});
+for (let k of ["Distance", "Offset", "OutlineType", "OutlineStrength"])
+  specs[13].controls[k].any = [["Mode", "Edge", "Contour"]];
+extend(35, {
+  StretchX: n(1, 0.1, 4),
+  StretchY: n(1, 0.1, 4),
+  Irregularity: n(0, 0, 0.85),
+  Variation: n(0),
+  Hidden: n(0),
+  Background: "#181818",
+  Reveal: false,
+  Marker: opt("Off|Circle|Square|Cross|Diamond|Triangle|Ring"),
+  MarkerColor: "#ff3654",
+  MarkerSize: int(4, 1, 42, "px"),
+});
+delete specs[35].controls.Seed.any;
+choices(60, "Shape", "Diamond|Elliptical|Euclidean");
+extend(60, {
+  InkLimit: n(4, 0.1, 4, 0.01, "plates"),
+  Ragged: n(0),
+  Seed: seed,
+});
+for (let key of "CMYK")
+  extend(60, {
+    [key + "OffsetX"]: when(n(0, -40, 40, 0.1, "px"), key, true),
+    [key + "OffsetY"]: when(n(0, -40, 40, 0.1, "px"), key, true),
+    [key + "Coverage"]: when(n(1, 0, 2), key, true),
+  });
+extend(55, {
+  Direction: angle(),
+  FiberLength: int(4, 1, 64, "px"),
+  Curl: n(0),
+  Density: n(1),
+  Mottling: n(0),
+  CloudSize: int(24, 2, 160, "px"),
+  Pattern: opt("Off|Wire|Laid|Linen|Canvas|Hammered"),
+  PatternSize: int(8, 2, 64, "px"),
+  Relief: n(0.4),
+  LightAngle: angle(45),
+  Sheen: n(0),
+  InkTexture: n(0),
+});
+for (let key of ["PatternSize", "Relief", "LightAngle"])
+  specs[55].controls[key].any = [
+    ["Pattern", "Wire", "Laid", "Linen", "Canvas", "Hammered"],
+  ];
+
+specs[13].controls.EdgeCutoff.when = ["Mode", "Contour"];
+export const zones = ["Blacks", "Shadows", "Mids", "Highlights", "Specular"];
+extend(0, {
+  Blacks: "#808080",
+  Specular: "#808080",
+  ZoneMix: n(0),
+  Falloff: n(0.24, 0.05, 0.6),
+  ShowZones: false,
+});
+for (let name of zones)
+  extend(0, {
+    [name + "EV"]: n(0, -4, 4, 0.01, "EV"),
+    [name + "Sat"]: n(1, 0, 3),
+  });
+extend(11, { Stops: { type: "stops", value: [] }, Repeat: int(1, 1, 12) });
+for (let name of ["TL", "TR", "BR", "BL"])
+  extend(52, {
+    [name + "X"]: n(name.endsWith("R") ? 1 : 0, -0.5, 1.5, 0.001),
+    [name + "Y"]: n(name.startsWith("B") ? 1 : 0, -0.5, 1.5, 0.001),
+  });
+choices(75, "Source", "Scan");
+extend(75, {
+  Scan: { type: "scan", value: "", when: ["Source", "Scan"] },
+  Fit: when(opt("Fill|Stretch|Tile"), "Source", "Scan"),
+  Zoom: when(n(1, 0.05, 5), "Source", "Scan"),
+  BlendIf: opt("Luminance|Red|Green|Blue|Alpha"),
+  UnderLow: n(0),
+  UnderHigh: n(1),
+  Shoulder: n(0),
+  InternalBlend: opt("Normal|Hard Light|Screen|Multiply|Overlay"),
+});
+export function inactive(id, key, p) {
+  if (id === 25 && key === "Angle" && p.Shape === "Ellipse" && p.Aspect === 1)
+    return "Change Aspect or Shape to rotate an asymmetric vignette.";
+  if (
+    id === 66 &&
+    key === "Rotation" &&
+    p.Focus === "Ellipse" &&
+    p.Aspect === 1
+  )
+    return "Change Aspect or Focus first.";
+  if (
+    (id === 27 && key === "Seed" && !p.Grain) ||
+    (id === 59 && key === "GrainSize" && !p.Grain)
+  )
+    return "Increase Grain first.";
+  if (id === 34 && key === "Seed" && !p.Breaks) return "Increase Breaks first.";
+  if (id === 42 && key === "Seed" && !p.Irregularity)
+    return "Increase Irregularity first.";
+  if (id === 43 && key === "Rotation" && p.Shape !== "Brush")
+    return "Choose Brush to rotate the marks.";
+  if (
+    id === 0 &&
+    ["Falloff", "Pivot"].includes(key) &&
+    !p.ShowZones &&
+    !p.ZoneMix &&
+    zones.every((k) => p[k + "EV"] === 0 && p[k + "Sat"] === 1)
+  )
+    return "Set a zone adjustment or enable Show Zones first.";
+  if (
+    id === 75 &&
+    ["BlendIf", "Shoulder"].includes(key) &&
+    !p.Low &&
+    !p.UnderLow &&
+    p.High === 1 &&
+    p.UnderHigh === 1 &&
+    !p.Shoulder
+  )
+    return "Narrow the current or underlying range first.";
+  if (id === 25 && p.Transparent && ["Composite", "Color"].includes(key))
+    return "Turn off Transparent to tint.";
+  if (
+    id === 58 &&
+    ((!p.EnableA && ["InkA", "ShiftAX", "ShiftAY"].includes(key)) ||
+      (!p.EnableB && ["InkB", "ShiftX", "ShiftY"].includes(key)))
+  )
+    return "Enable this ink to adjust it.";
+  if (id === 35) {
+    if (p.Layout === "Mapped" && key === "Seed")
+      return "Mapped uses the saved offsets. Choose Random to use Seed.";
+    if (key === "Background" && (!p.Hidden || p.Reveal))
+      return "Set Hidden above zero and turn off Reveal.";
+    if (key === "Reveal" && !p.Hidden) return "Set Hidden above zero.";
+    if (key.startsWith("Marker") && key !== "Marker" && p.Marker === "Off")
+      return "Choose a marker shape.";
+  }
+  if (id === 60 && key === "Seed" && !p.Ragged)
+    return "Seed varies ragged edges. Increase Ragged first.";
+  if (id === 55 && key === "CloudSize" && !p.Mottling)
+    return "Increase Mottling first.";
+  if (id === 0 && ["Blacks", "Specular"].includes(key) && !p.ZoneMix)
+    return "Increase Zone Mix to use the outer tint swatches.";
+  if (
+    id === 11 &&
+    p.Stops.length &&
+    ["Shadows", "Highlights", "Middle", "Pivot", "Mode"].includes(key)
+  )
+    return "Edit the stops below, or reset the gradient.";
+  if (id === 73 && key === "Outline" && !p.Stroke)
+    return "Increase Stroke first.";
+}
+
+extend(0, { Pivot: n(0.5, 0.15, 0.85), Tint: "#808080" });
+for (let id of [19, 24])
+  extend(id, {
+    Knee: n(0),
+    Boost: n(1, 0, 5),
+    BackgroundGain: n(1, 0, 2),
+    Spread: n(0, 0, 4),
+    Composite: opt("Screen|Add|Lighten"),
+  });
+extend(19, { GlobalDiffusion: px(0), Compensation: n(0) });
+for (let id of [20, 76])
+  extend(id, { Shadows: n(1, 0, 3), Mids: n(1, 0, 3), Highlights: n(1, 0, 3) });
+extend(20, { Format: opt("Digital|8 mm|16 mm|35 mm"), Crystals: n(0) });
+extend(23, {
+  Knee: n(0),
+  SampleDensity: int(8, 2, 32),
+  AlternateLength: n(1, 0, 2),
+  Falloff: n(1, 0.1, 5),
+  EndTint: "#ffffff",
+  GradientShift: n(0, -1, 1),
+});
+extend(25, {
+  Shape: opt("Ellipse|Rectangle|Diamond"),
+  Aspect: n(1, 0.1, 5),
+  Angle: angle(),
+  Composite: opt("Normal|Multiply|Screen"),
+});
+extend(26, {
+  Raster43: false,
+  Priority: n(0),
+  Pattern: opt("Bayer|Lines|Checker"),
+});
+choices(26, "Mode", "Double Hi-Res");
+extend(27, { Threshold: n(0.5), Grain: n(0), Seed: seed });
+extend(28, { Tracking: n(0), Crease: n(0) });
+extend(29, { Aspect: n(0.6, 0.2, 2), Threshold: n(0.5), Invert: false });
+extend(30, { Distance: opt("Luma|RGB|Perceptual"), Invert: false });
+choices(30, "Pattern", "Dots|Lines|Checker");
+extend(31, { ShadowMask: opt("Stripe|Slot|Triad"), Brightness: n(1, 0, 2) });
+extend(32, { Scanlines: n(0), Warp: px(0, 20) });
+extend(33, { Brightness: n(1, 0, 2), GridColor: "#0a0a0a" });
+extend(34, { Reverse: false, Segment: px(0, 1000), Breaks: n(0), Seed: seed });
+extend(36, { QuantDamage: n(0), Block: int(8, 2, 64, "px") });
+extend(38, {
+  Wave: opt("Sine|Square|Triangle|Saw"),
+  Red: true,
+  Green: true,
+  Blue: true,
+});
+extend(41, { CenterX: n(0.5), CenterY: n(0.5), Offset: n(0) });
+for (let k of ["CenterX", "CenterY"])
+  specs[41].controls[k].when = ["Mode", "Circle"];
+specs[41].controls.Angle.when = ["Mode", "Straight"];
+extend(42, {
+  Irregularity: n(0),
+  Seed: seed,
+  TiltX: n(0, -1, 1),
+  TiltY: n(0, -1, 1),
+  Roundness: n(0),
+});
+extend(43, { Threshold: n(1), Rotation: angle(-34), Variation: n(0) });
+extend(45, {
+  Pattern: opt("Sine|Triangle|Saw"),
+  Reflection: n(0),
+  Phase: angle(),
+});
+extend(56, {
+  Invert: false,
+  Direction: opt("Both|Inner|Outer"),
+  Profile: opt("Linear|Round|Cove|Ridge|Cone"),
+});
+extend(57, { Chunk: int(2, 1, 48, "px"), ColorVariation: n(0) });
+extend(58, {
+  GrainSize: int(1, 1, 24, "px"),
+  Contrast: n(1, 0.1, 4),
+  EnableA: true,
+  EnableB: true,
+  EnableC: false,
+  InkC: when("#f7c739", "EnableC", true),
+  ShiftCX: when(int(0, -32, 32, "px"), "EnableC", true),
+  ShiftCY: when(int(0, -32, 32, "px"), "EnableC", true),
+  ShiftAX: int(0, -32, 32, "px"),
+  ShiftAY: int(0, -32, 32, "px"),
+});
+for (let k of ["A", "B", "C"])
+  for (let channel of ["Red", "Green", "Blue"])
+    extend(58, {
+      [k + channel]: when(
+        n({ A: "Green", B: "Red", C: "Blue" }[k] === channel ? 1 : 0, -1, 2),
+        "Enable" + k,
+        true,
+      ),
+    });
+extend(59, {
+  Decay: n(0),
+  Direction: angle(),
+  NoiseSize: int(1, 1, 50, "px"),
+  Grain: n(0),
+  GrainSize: int(1, 1, 20, "px"),
+});
+extend(61, { Brightness: n(0, -1, 1), Distortion: px(0, 20) });
+extend(62, { Highlight: n(1, 0, 3), Shadow: n(1, 0, 3) });
+extend(63, { Scale: n(1, 0.25, 4), TiltX: n(0, -1, 1), TiltY: n(0, -1, 1) });
+extend(64, { Knee: n(0), Intensity: n(1, 0, 3), SourceDim: n(1) });
+extend(65, { HighlightBoost: n(0, 0, 3) });
+extend(66, { Rotation: angle(), Focus: opt("Ellipse|Band|Rectangle") });
+extend(67, { Falloff: n(3, 0.1, 10) });
+extend(73, {
+  Alignment: opt("Center|Left|Right"),
+  LineHeight: n(1.15, 0.25, 4),
+  LetterSpacing: n(0, -10, 60, 0.1, "px"),
+});
+extend(74, { DebugMask: false, Box: opt("Rectangle|Circle|Corners") });
+
+for (let id of [44, 65, 59]) {
+  if (id === 59) extend(id, { Map: opt("None|Scan") });
+  else choices(id, "Map", "Scan");
+  extend(id, {
+    Scan: { type: "scan", value: "", when: ["Map", "Scan"] },
+    Fit: when(opt("Fill|Stretch|Tile"), "Map", "Scan"),
+    Zoom: when(n(1, 0.05, 5), "Map", "Scan"),
+    MapCurve: id === 59 ? when(identity, "Map", "Scan") : identity,
+  });
+}
+extend(75, { MixCurve: identity });
+extend(1, {
+  Model: opt("HSV|OKLab"),
+  HueVsHue: [
+    [0, 50],
+    [100, 50],
+  ],
+  HueVsSaturation: [
+    [0, 50],
+    [100, 50],
+  ],
+  HueVsLight: [
+    [0, 50],
+    [100, 50],
+  ],
+});

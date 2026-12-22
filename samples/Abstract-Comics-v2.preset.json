@@ -1,0 +1,222 @@
+{
+  "kind": "preset",
+  "version": 2,
+  "renderer": "raster-2",
+  "layers": [
+    {
+      "name": "Abstract comics",
+      "enabled": true,
+      "opacity": 1,
+      "blend": "Normal",
+      "masks": [],
+      "layers": [
+        {
+          "name": "Gaussian blur",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 72,
+          "params": {
+            "Radius": 0.47
+          }
+        },
+        {
+          "name": "Curves",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 2,
+          "params": {
+            "Master": [
+              [
+                21.5,
+                0
+              ],
+              [
+                71.96,
+                100
+              ]
+            ],
+            "Red": [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                100
+              ]
+            ],
+            "Green": [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                100
+              ]
+            ],
+            "Blue": [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                100
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Threshold",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 13,
+          "params": {
+            "Mode": "Contour",
+            "Threshold": 119,
+            "Outline": 1,
+            "Ink": "#000000",
+            "Paper": "#ffffff",
+            "EdgeCutoff": 0.53,
+            "Distance": 0,
+            "Offset": 0,
+            "OutlineType": "Both",
+            "OutlineStrength": 1
+          }
+        },
+        {
+          "name": "Grid split",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 35,
+          "params": {
+            "Density": 4,
+            "Aspect": 0,
+            "UVx": 1.4,
+            "UVy": -1.85,
+            "Seed": 352,
+            "Scale": 1,
+            "Rotate": 0,
+            "Wrap": false,
+            "Layout": "Mapped",
+            "Offsets": "0,0 0,0 0.111,-0.946 -0.65,-0.44 -0.012,-0.405 0,0 -0.228,-0.565 -0.25,-0.72 0.09,-0.47 0.69,0.45 -1.143,0.017 -0.52,-0.442 0,-0.27 0.59,0.51 0,-0.27 -0.09,-0.17",
+            "Guide": "Lattice",
+            "Stroke": 4,
+            "Gap": 4,
+            "Color": "#000000",
+            "StretchX": 1,
+            "StretchY": 1,
+            "Irregularity": 0,
+            "Variation": 0,
+            "Hidden": 0,
+            "Background": "#181818",
+            "Reveal": false,
+            "Marker": "Off",
+            "MarkerColor": "#ff3654",
+            "MarkerSize": 4
+          }
+        },
+        {
+          "name": "Gaussian blur",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 72,
+          "params": {
+            "Radius": 0.11
+          }
+        },
+        {
+          "name": "Layer Mix",
+          "enabled": false,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 75,
+          "params": {
+            "Source": "Grain",
+            "Scale": 35,
+            "Mix": 0.35,
+            "Low": 0,
+            "High": 1,
+            "Seed": 27,
+            "Scan": "",
+            "Fit": "Fill",
+            "Zoom": 1,
+            "BlendIf": "Luminance",
+            "UnderLow": 0,
+            "UnderHigh": 1,
+            "Shoulder": 0,
+            "InternalBlend": "Normal",
+            "MixCurve": [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                100
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Bevel",
+          "enabled": false,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 56,
+          "params": {
+            "From": "Luma",
+            "Size": 3,
+            "Depth": 2,
+            "Angle": 40,
+            "Invert": false,
+            "Direction": "Both",
+            "Profile": "Linear"
+          }
+        },
+        {
+          "name": "Paper texture",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 55,
+          "params": {
+            "Paper": "#f2eded",
+            "Sheet": 209,
+            "Grain": 0.15,
+            "Fiber": 0.27,
+            "Opaque": true,
+            "Backing": "#08080c",
+            "Seed": 27,
+            "Direction": 28,
+            "FiberLength": 4,
+            "Curl": 0.15,
+            "Density": 1,
+            "Mottling": 0,
+            "CloudSize": 24,
+            "Pattern": "Off",
+            "PatternSize": 8,
+            "Relief": 0.4,
+            "LightAngle": 45,
+            "Sheen": 0,
+            "InkTexture": 0
+          }
+        }
+      ]
+    }
+  ]
+}

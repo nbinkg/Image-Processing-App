@@ -11,7 +11,9 @@ function recipe(number, ...nodes) {
     node: structuredClone(
       group(
         name,
-        nodes.map((n) => (typeof n === "number" ? layer(n) : n)),
+        nodes.map((n) =>
+          typeof n === "number" ? layer(n) : structuredClone(n),
+        ),
       ),
     ),
   });
@@ -61,7 +63,7 @@ const inverted = L(7, { Black: 0, White: 255, Invert: true }),
 // Instance reconstructions. Different historical observations are documented separately.
 recipe(
   1,
-  L(76, { Amount: 1.25, Size: 0.5, Seed: 0 }, 0.19),
+  L(76, { Amount: 1.25, Size: 0.5, Seed: 0 }, 0.095),
   L(2, {
     Master: [
       [0, 10.56],
@@ -88,10 +90,17 @@ recipe(
     ],
   }),
   L(60, {
-    Frequency: 171,
+    Frequency: 178,
     Gain: 0.05,
     Black: 0.97,
-    InkMix: 0.29,
+    InkMix: 0.24,
+    Ragged: 0.045,
+    CInk: "#345577",
+    MInk: "#d43871",
+    YInk: "#f6b33c",
+    CCoverage: 0.71,
+    MCoverage: 0.84,
+    YCoverage: 0.76,
     KInk: "#29282e",
   }),
   L(35, {
@@ -102,7 +111,7 @@ recipe(
     Wrap: false,
     Layout: "Mapped",
     Offsets:
-      "0.02,-0.82 0.38,-0.18 -0.88,0 -0.06,0 0,0.5 0.023,-0.461 -0.58,0.14 -0.46,0 0.59,-0.652 0.84,-0.242 0.023,0.074 -0.027,-0.117 0.598,-0.14 0.81,0.203 0.336,-0.113 0.086,-0.25",
+      "0.02,-0.82 0.38,-0.18 -0.88,0 -0.06,0 0,0.5 0.023,-0.461 -0.58,0.14 -0.46,0 0.59,-0.652 0.35,-0.242 0.023,0.074 -0.027,-0.117 0.598,0.11 0.81,0.203 0.336,-0.113 -0.65,-0.18",
   }),
 );
 recipe(
@@ -129,14 +138,20 @@ recipe(
 );
 recipe(
   5,
-  blur(0.34),
+  blur(0.47),
   L(2, {
     Master: [
       [21.5, 0],
       [71.96, 100],
     ],
   }),
-  L(13, { Threshold: 119, Ink: "#000000", Mode: "Contour", Outline: 1 }),
+  L(13, {
+    Threshold: 119,
+    Ink: "#000000",
+    Mode: "Contour",
+    Outline: 1,
+    EdgeCutoff: 0.53,
+  }),
   L(35, {
     Seed: 352,
     Stroke: 4,
@@ -146,17 +161,51 @@ recipe(
     UVy: -1.85,
     Layout: "Mapped",
     Offsets:
-      "0,0 0,0 -0.25,-0.946 -0.1,-1.035 -0.012,-0.405 0,0 -0.228,-0.565 0,-0.72 0.09,-0.47 -0.4,0.26 -0.078,-0.253 -0.52,-0.442 0,-0.27 0,0.91 0,-0.27 0,-0.17",
+      "0,0 0,0 0.111,-0.946 -0.65,-0.44 -0.012,-0.405 0,0 -0.228,-0.565 -0.25,-0.72 0.09,-0.47 0.69,0.45 -1.143,0.017 -0.52,-0.442 0,-0.27 0.59,0.51 0,-0.27 -0.09,-0.17",
   }),
-  blur(0.06),
+  blur(0.11),
   off(75),
   off(56),
-  L(55, { Paper: "#f2eded", Sheet: 209, Backing: "#08080c", Grain: 0.18 }),
+  L(55, {
+    Paper: "#f2eded",
+    Sheet: 209,
+    Backing: "#08080c",
+    Grain: 0.15,
+    Fiber: 0.27,
+    Direction: 28,
+    Curl: 0.15,
+  }),
 );
 recipe(
   6,
-  L(64, { Mode: "Mix", Threshold: 5, Length: 26, Angle: 0, Copies: 4 }),
-  L(15, { Shadows: "#4c003d", Highlights: "#ffb8dc" }, 0.48, "Screen"),
+  L(70, { Strength: 0.38 }, 0.9, "Normal", [
+    mask("Shape", { size: 0.48, aspect: 0.78, feather: 0.23 }),
+    mask("Range", {
+      low: 0.34,
+      high: 1,
+      feather: 0.27,
+      operation: "Intersect",
+    }),
+  ]),
+  noise(0.21),
+  L(2, {
+    Red: [
+      [0, 10],
+      [50, 72],
+      [100, 100],
+    ],
+    Green: [
+      [0, 0],
+      [50, 39],
+      [100, 97],
+    ],
+    Blue: [
+      [0, 12],
+      [50, 62],
+      [100, 100],
+    ],
+  }),
+  scan,
 );
 recipe(
   7,
@@ -178,7 +227,10 @@ recipe(
     ],
   }),
   acid,
+  blur(0.6),
   grain(0.18),
+  sharp,
+  scan,
 );
 recipe(
   9,
@@ -203,8 +255,7 @@ recipe(
   blur(1.3),
   texture(),
   texture("Fold", 0.3),
-  dither("Mono", 2, 1),
-  soft,
+  L(30, { Palette: "Mono", Colors: 2, Scale: 1 }, 0.8),
 );
 recipe(
   12,
@@ -246,7 +297,21 @@ recipe(
   texture("Lines", 0.1),
   scan,
 );
-recipe(16, 25, L(58, { Grain: 0.56, InkA: "#fc6d26", InkB: "#592083" }));
+recipe(
+  16,
+  25,
+  L(58, {
+    Grain: 0.56,
+    EnableC: true,
+    InkC: "#24c4ac",
+    ShiftCX: -2,
+    ShiftCY: 3,
+    CRed: 0.2,
+    CBlue: 0.8,
+    InkA: "#fc6d26",
+    InkB: "#592083",
+  }),
+);
 recipe(17, L(66, { Aspect: 1.6 }), texture("Fold"), grain(0.36, 0.8), blue);
 recipe(
   18,
@@ -257,7 +322,18 @@ recipe(
   L(12, {}, 0.5),
   L(13, { Threshold: 45 }, 0.8, "Multiply"),
 );
-recipe(19, 7, frame, scan, soft, 22, sharp);
+recipe(
+  19,
+  7,
+  curve(34, 78),
+  noise(0.14),
+  L(13, { Threshold: 65 }, 0.2, "Multiply"),
+  frame,
+  scan,
+  soft,
+  L(61, { Mode: "Black", Amount: 0.15, Brightness: 0.05 }),
+  sharp,
+);
 recipe(20, 60, 7, blur(0.6), 13, 61);
 recipe(21, noise(0.68, 23), 13, noise(0.41, 54), noise(0.24, 2));
 recipe(
@@ -381,7 +457,14 @@ recipe(
 recipe(
   45,
   grain(0.47),
-  grade("#14392b", "#746442", "#ebffc4", 0.6),
+  L(0, {
+    Shadows: "#14392b",
+    Mids: "#746442",
+    Highlights: "#ebffc4",
+    Strength: 0.6,
+    MidsEV: -0.24,
+    ShadowsEV: -0.3,
+  }),
   curve(10, 67),
 );
 recipe(
@@ -396,11 +479,30 @@ recipe(
 );
 recipe(47, grain(0.3), 24, grade("#34111a", "#bd3928", "#f8c591"), curve());
 recipe(48, blur(1.2), grade("#403512", "#ced547", "#fff2ab", 0.7), 28);
-recipe(49, 18, grade("#033934", "#3fa793", "#ffe76e", 0.56), blur(1), 19);
+recipe(
+  49,
+  L(18, { Stock: "Warm" }),
+  grade("#033934", "#3fa793", "#ffe76e", 0.56),
+  blur(1),
+  19,
+);
 recipe(50, mono("#78ff71"), 7, 31, noise(0.48), 25);
 recipe(51, L(60, { Frequency: 99, Shape: "Square" }), 59, 55);
 recipe(52, curve(), L(60, { Shape: "Line", Frequency: 87 }), grain(), 55);
-recipe(53, 12, L(35, { UVx: 0, UVy: 0 }), 74, 64, 28);
+recipe(
+  53,
+  12,
+  L(35, {
+    UVx: 0,
+    UVy: 0,
+    Marker: "Cross",
+    MarkerSize: 6,
+    MarkerColor: "#ffffff",
+    Irregularity: 0.29,
+  }),
+  64,
+  28,
+);
 recipe(
   54,
   blur(4, 0.25),
@@ -534,7 +636,14 @@ recipe(
   off(31),
   off(32),
 );
-recipe(80, blur(6), 13, pink, 56, texture("Wave"));
+recipe(
+  80,
+  blur(6),
+  13,
+  pink,
+  L(56, { Profile: "Cone", Depth: 1.3 }),
+  texture("Wave"),
+);
 recipe(
   81,
   39,
@@ -563,7 +672,7 @@ recipe(84, L(36, { Compression: 0.94, Corruption: 0, Mismatch: 0 }));
 recipe(85, grain(0.4), 18, warm, L(1, { Shift: -15 }));
 recipe(86, curve(), dither("Sunset", 5), 61, 23, off(72), off(75));
 recipe(87, displace("Wave", 17), texture("Wave"), 65, 63, 37);
-recipe(88, 40, curve(), inverted, L(59, { Spread: 8 }), glow);
+recipe(88, 40, curve(), soft, inverted, L(59, { Spread: 8 }), glow);
 recipe(
   89,
   blur(2),
@@ -641,7 +750,14 @@ recipe(
   displace("Glass", 26),
   texture("Glass", 0.33),
 );
-recipe(109, 14, duo("#250005", "#ff291c"), 18, texture());
+recipe(
+  109,
+  14,
+  duo("#250005", "#ff291c"),
+  noise(0.18),
+  L(20, { Amount: 0.23, Crystals: 0.4, Shadows: 0.68 }),
+  L(18, { Stock: "Warm", Amount: 0.56 }),
+);
 recipe(110, blur(3), noise(0.36), palette("#081120", "#33e5d9", "#fb3671"));
 recipe(111, motion(30, -34, 0.8));
 recipe(

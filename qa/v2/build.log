@@ -1,0 +1,16 @@
+
+> raster-still@1.0.0 build
+> vite build app --outDir ../dist --emptyOutDir && node scripts/offline.js
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 2241 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   7.32 kB │ gzip:  2.12 kB
+dist/assets/worker-bFOxyaP9.js   97.09 kB
+dist/assets/index-DIzWJQLp.css   16.17 kB │ gzip:  4.97 kB
+dist/assets/index-Ds3_Rcbf.js   127.39 kB │ gzip: 48.11 kB
+
+✓ built in 229ms
+Offline HTML built. Distribution excludes both native references.

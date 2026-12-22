@@ -826,3 +826,528 @@ dialog > .row:last-child {
     max-width: none;
   }
 }
+
+/* Dedicated editor panels reuse the studio typography, palette and icons. */
+main {
+  grid-template-columns: 65px clamp(205px, 17vw, 295px) clamp(
+      209px,
+      16vw,
+      290px
+    ) minmax(0, 1fr) clamp(293px, 22vw, 378px);
+}
+#rail {
+  display: flex;
+  flex-direction: column;
+  background: #191a1c;
+  border-right: 1px solid var(--line);
+  padding: 10px 3px;
+  gap: 6px;
+}
+#rail button {
+  flex-direction: column;
+  gap: 5px;
+  font-size: 10px;
+  padding: 9px 1px;
+}
+#rail svg {
+  width: 19px;
+  height: 19px;
+}
+#rail .active {
+  background: #343d29;
+}
+#rail #import {
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+  color: var(--lime);
+}
+#explore,
+#media {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+#explore footer {
+  gap: 0;
+  padding: 7px;
+}
+#stack {
+  border-right: 1px solid var(--line);
+}
+#stack .bar {
+  gap: 1px;
+  padding: 0 8px;
+}
+#stack #add {
+  font-size: 0;
+  gap: 0;
+}
+#stack #add svg {
+  width: 16px;
+}
+#layers {
+  height: auto;
+  max-height: none;
+  flex: 1;
+  resize: none;
+  padding: 0 5px;
+}
+#sourceRow {
+  border-top: 1px solid var(--line);
+  margin: 6px;
+  justify-content: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.layer {
+  gap: 0;
+  padding-left: calc(2px + var(--depth) * 10px);
+}
+.layer button {
+  padding: 3px;
+}
+.layer button[data-op="select"] {
+  font-size: 12px;
+}
+.layer small {
+  font-size: 10px;
+  margin-right: 3px;
+}
+.layer > svg {
+  margin: 0 3px;
+}
+.maskRow b {
+  font-size: 11px;
+}
+.maskRow button[data-op="select"] {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+#right > .bar {
+  height: 47px;
+}
+#backLayers {
+  display: none;
+}
+#inspector .bar > strong {
+  max-width: 55%;
+}
+#inspector .bar {
+  height: 46px;
+}
+#inspector .bar svg {
+  width: 15px;
+}
+#inspector .bar button {
+  padding: 3px;
+}
+#tiles {
+  gap: 12px 8px;
+  padding: 4px 12px;
+}
+.card {
+  min-width: 0;
+  position: relative;
+}
+.card .tile {
+  width: 100%;
+}
+.applied .tile img,
+.applied .motion {
+  outline: 2px solid var(--lime);
+}
+.star,
+.mediaCard [data-media="remove"] {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: #fff;
+  background: #111b;
+  min-height: 22px;
+  padding: 4px;
+}
+.star:not(.active) {
+  opacity: 0;
+}
+.card:hover .star,
+.star:focus-visible {
+  opacity: 1;
+}
+.star.active svg {
+  fill: var(--lime);
+  color: var(--lime);
+}
+.card > button:not(.tile) {
+  font-size: 10px;
+  padding: 2px 5px;
+}
+#tray {
+  flex: 1;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-content: start;
+  padding: 12px;
+}
+.mediaCard {
+  position: relative;
+  min-width: 0;
+}
+.mediaCard [data-media="show"] {
+  flex-direction: column;
+  width: 100%;
+  padding: 5px;
+  font-size: 11px;
+}
+.mediaCard b,
+.mediaCard img {
+  width: 100%;
+}
+.mediaCard img {
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.mediaCard.current {
+  background: #ffffff10;
+  border-radius: 8px;
+}
+.mediaCard.current b {
+  color: var(--lime);
+}
+.mediaCard.picked {
+  outline: 1px solid var(--lime);
+  border-radius: 6px;
+}
+.mediaCard input {
+  position: absolute;
+  left: 3px;
+  top: 4px;
+}
+#empty {
+  position: absolute;
+  inset: 25% 10%;
+  border: 1px dashed var(--sub);
+}
+#menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 5px;
+  box-shadow: 0 12px 40px #0005;
+}
+#menu button {
+  justify-content: start;
+  width: 100%;
+}
+#quickFormat {
+  font-size: 11px;
+  padding: 5px;
+}
+.status {
+  padding: 0 9px;
+  gap: 4px;
+}
+.status .zoom {
+  position: static;
+  transform: none;
+  margin: auto;
+}
+.status #export {
+  margin: 0;
+  padding: 7px 10px;
+}
+.toolbar #size {
+  white-space: nowrap;
+}
+#handles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  touch-action: none;
+}
+#handles > svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 0.003;
+  stroke-dasharray: 0.012 0.007;
+}
+#handles button,
+#ramp i {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid #fff;
+  background: #111;
+  box-shadow: 0 0 0 1px #111;
+  transform: translate(-50%, -50%);
+  cursor: move;
+  pointer-events: auto;
+  touch-action: none;
+}
+#handles button[data-handle="Move"] {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+#handles button[data-handle="Rotate"] {
+  background: #fff;
+}
+#bounds {
+  cursor: move;
+  pointer-events: auto;
+}
+#bounds i {
+  position: absolute;
+  background: white;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+}
+#bounds [data-grip^="n"] {
+  top: 0;
+}
+#bounds [data-grip^="s"] {
+  bottom: 0;
+}
+#bounds [data-grip$="e"] {
+  right: 0;
+}
+#bounds [data-grip$="w"] {
+  left: 0;
+}
+#cropfields {
+  margin-top: 13px;
+}
+#ramp {
+  height: 30px;
+  position: relative;
+  margin: 16px 8px;
+  touch-action: none;
+}
+#ramp i {
+  top: 50%;
+  height: 26px;
+}
+.stop {
+  gap: 4px;
+  margin-bottom: 5px;
+}
+.stop select {
+  flex: 1;
+  font-size: 11px;
+  padding: 4px;
+}
+.stop input {
+  max-width: 51px;
+}
+.curve svg {
+  touch-action: none;
+}
+.curve circle {
+  fill: var(--lime);
+  stroke: white;
+  stroke-width: 1;
+  cursor: move;
+  touch-action: none;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+fieldset:disabled .control {
+  opacity: 0.45;
+}
+#picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+}
+@media (min-width: 980px) and (max-width: 1260px) {
+  main {
+    grid-template-columns: 60px 190px 191px minmax(0, 1fr) 272px;
+  }
+  .status #crop,
+  .status #export,
+  #compare {
+    font-size: 0;
+    gap: 0;
+    padding: 6px;
+  }
+  .status #one,
+  .layer:not(.maskRow) small {
+    display: none;
+  }
+  .status .zoom button {
+    padding: 4px;
+  }
+  .status #fit {
+    width: 42px;
+  }
+  #stack .bar {
+    padding: 0 4px;
+  }
+  #stack #add {
+    padding: 4px;
+  }
+  .toolbar {
+    gap: 0;
+  }
+}
+@media (max-width: 979px) {
+  header {
+    height: 50px;
+  }
+  #new {
+    font-size: 11px;
+  }
+  main {
+    display: grid;
+    height: calc(100dvh - 50px);
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(0, 53fr) minmax(0, 47fr) 54px;
+  }
+  #center {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  #rail {
+    grid-row: 3;
+    flex-direction: row;
+    justify-content: space-evenly;
+    padding: 1px;
+  }
+  #rail button {
+    flex: 1;
+    gap: 2px;
+    padding: 3px 2px;
+  }
+  #rail #import {
+    margin: 0;
+  }
+  aside,
+  #library,
+  #stack,
+  #right {
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+    grid-column: 1;
+    width: 100%;
+    height: auto;
+    box-shadow: none;
+    z-index: 1;
+  }
+  #stack,
+  .inspecting #right,
+  #library.pickerOpen {
+    display: flex;
+  }
+  #right,
+  .inspecting #stack,
+  #library {
+    display: none;
+  }
+  #library.pickerOpen {
+    z-index: 3;
+  }
+  #backLayers {
+    display: flex;
+  }
+  #right > .bar,
+  .toolbar,
+  .status,
+  #stack > .bar {
+    height: 39px;
+  }
+  #right > .bar {
+    height: 33px;
+  }
+  #stack #add {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #stage {
+    padding: 6px;
+  }
+  #tiles,
+  #tray {
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  }
+  .tabs {
+    margin: 3px 9px;
+  }
+  #filters {
+    padding: 2px 12px;
+  }
+  #library footer {
+    padding: 0 8px;
+  }
+  #picker {
+    padding: 3px 9px;
+  }
+  #picker button {
+    min-height: 25px;
+    padding: 3px 9px;
+  }
+  #activity {
+    bottom: 44px;
+  }
+  #fit {
+    width: 44px;
+  }
+  #export {
+    font-size: 12px;
+  }
+  #size {
+    max-width: none;
+  }
+  .star:not(.active) {
+    opacity: 0.85;
+  }
+  #handles button {
+    width: 17px;
+    height: 17px;
+  }
+}
+@media (max-width: 580px) {
+  #compare,
+  #crop,
+  #export {
+    font-size: 0;
+    gap: 0;
+  }
+  #size {
+    font-size: 9px;
+  }
+  #replace {
+    max-width: 36%;
+  }
+  #edit {
+    display: none !important;
+  }
+  #new {
+    font-size: 10px;
+  }
+  #batch {
+    font-size: 10px;
+  }
+  #one {
+    display: none;
+  }
+  header .brand {
+    width: 24px;
+  }
+}

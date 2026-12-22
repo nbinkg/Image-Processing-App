@@ -1,0 +1,28 @@
+{
+  "engine": {
+    "core": "44ae5b41df1e6f161f4bec8b65fbfa42b0aaa5649e859e410d6d69478f2a3e51",
+    "tone": "6f387f8046b16c3c81ffb86cb7b67fd77a43000571b39d745a0f4d9dfacf32ac",
+    "spatial": "f7a8d124e22c0ef59cad22232881c13e91453ec91db90c2addd22f2b40cbfcd2",
+    "draw": "2e62d5f1860e85e617b4642cfa5f905511361a4653cbb83f134b02620e1a43cd",
+    "blur": "53fcce7d5dda5ffbd10d24f5a17341e478a2de9c30297aa35d404a536c2ffdcb",
+    "spec": "5c81d6548077b65e61febbfe73a91dc7efb2ba8fb7c40e1ef7f643224ad9d28a",
+    "graph": "3943c36a7d42cfdab260e3aadfce964353fc94b80711ed33c1039812d108b0cd",
+    "render": "e20b01506c9f2b58d11a45d684c519c2a94e58ea98c72e93668e5f491664b104",
+    "recipes": "619556a482ce68cd954c6dc475b300afd8624ebcd236173eb0554e4d32cee2d3",
+    "io": "ae5930b50df5bd302463968510167a141e938fe59543e13a6d2bfb9a4eb2c6d9",
+    "worker": "8cefb8959c22b622e139885300fb102ff76a1c895e4ee249c7de13a181520453"
+  },
+  "recipes": "ee8507053b865076eb6d284a793e5f386bc3d463747c82cc0fdf56009210dcd6",
+  "controls": "c8088807ee8abcf37f2b1a9b65fbacf183168b5f17d21dc2cf3da079a3a935b9",
+  "measure": "5ba33f1116180c263938efd64b28b57751795bce29196012fa0d82d93d14e41d",
+  "comparator": "af834948a4784c2670430e56ea182df85b7b95f497ca788f7cbaeccdf9c498ee",
+  "checks": {
+    "rgbaMismatch": 0,
+    "widthMismatch": 0,
+    "heightMismatch": 0,
+    "restorationMismatch": 0,
+    "reference": "BLOCKED_REFERENCE",
+    "holdout": "384x512. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
+  },
+  "frozenAt": "2026-12-21T17:37:27.270Z"
+}

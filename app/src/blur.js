@@ -1,6 +1,6 @@
 import { clamp, rad, rgb, lum } from "./core.js";
 import { mix } from "./tone.js";
-import { surface } from "./spatial.js";
+import { sampler } from "./spatial.js";
 // Three sliding boxes in each axis. Retain premultiplied precision between passes.
 export function gaussian(d, w, h, r) {
   if (!r) return d;
@@ -41,64 +41,100 @@ export function gaussian(d, w, h, r) {
   }
   return o;
 }
-export function blur(id, d, w, h, p) {
+export function blur(id, d, w, h, p, base, assets) {
+  const map = id === 65 ? sampler(w, h, p, assets) : null;
   let o = d.slice(),
     cx = w * (p.CenterX ?? 0.5),
     cy = h * (p.CenterY ?? 0.5),
     tint = rgb(p.Color || p.Tint || "#ffffff");
+  const bright = (y) =>
+    clamp(
+      (y - p.Threshold + p.Knee * 100) /
+        Math.max(1, 255 - p.Threshold + p.Knee * 100),
+    );
   if ([19, 24, 65, 66, 71, 72].includes(id)) {
     let src = d;
     if (id === 19 || id === 24) {
       src = d.slice();
       for (let i = 0; i < d.length; i += 4) {
-        let t =
-          (clamp((lum(d, i) - p.Threshold) / Math.max(1, 255 - p.Threshold)) *
-            d[i + 3]) /
-          255;
+        let t = (bright(lum(d, i)) * p.Boost * d[i + 3]) / 255;
         for (let k = 0; k < 3; k++)
           src[i + k] = (id === 19 ? 255 : d[i + k]) * t;
         src[i + 3] = 255;
       }
     }
     let b = gaussian(src, w, h, id === 66 ? p.Strength : p.Radius);
+    if (p.GlobalDiffusion) {
+      let glow = gaussian(src, w, h, p.GlobalDiffusion);
+      for (let i = 0; i < b.length; i++) b[i] = mix(b[i], glow[i], 0.5);
+    }
     if (id === 72) return b;
     for (let i = 0; i < d.length; i += 4) {
       let x = (i / 4) % w,
         y = (i / 4 / w) | 0,
+        u =
+          ((x - cx) * Math.cos(p.Rotation * rad) +
+            (y - cy) * Math.sin(p.Rotation * rad)) /
+          p.Aspect,
+        v =
+          (y - cy) * Math.cos(p.Rotation * rad) -
+          (x - cx) * Math.sin(p.Rotation * rad),
         f =
           id === 65
-            ? surface(p.Map, x, y, p.Scale, p.Seed, lum(d, i) / 255) *
-              p.Strength
+            ? map(x, y, lum(d, i) / 255) * p.Strength
             : id === 66
               ? clamp(
-                  (Math.hypot((x - cx) / p.Aspect, y - cy) / Math.min(w, h) -
+                  ((p.Focus === "Band"
+                    ? Math.abs(v)
+                    : p.Focus === "Rectangle"
+                      ? Math.max(Math.abs(u), Math.abs(v))
+                      : Math.hypot(u, v)) /
+                    Math.min(w, h) -
                     p.Radius) /
                     Math.max(0.001, p.Feather),
                 )
               : -p.Strength;
-      for (let k = 0; k < 3; k++)
-        o[i + k] =
-          id === 19 || id === 24
-            ? d[i + k] +
-              ((1 - d[i + k] / 255) * b[i + k] * p.Intensity * tint[k]) / 255
-            : mix(d[i + k], b[i + k], f);
+      for (let k = 0; k < 3; k++) {
+        let q = i + k;
+        if (id === 19 || id === 24) {
+          let a = d[q] * p.BackgroundGain,
+            glow =
+              ((b[q] * p.Intensity * tint[k]) / 255) *
+              (1 + p.Spread * (1 - b[q] / 255)) *
+              (1 - ((p.Compensation || 0) * d[q]) / 255);
+          o[q] =
+            p.Composite === "Add"
+              ? a + glow
+              : p.Composite === "Lighten"
+                ? Math.max(a, glow)
+                : a + (1 - a / 255) * glow;
+        } else
+          o[q] = mix(
+            d[q],
+            b[q] * (1 + (p.HighlightBoost || 0) * (b[q] / 255) ** 2),
+            f,
+          );
+      }
     }
     return o;
   }
   const a = p.Angle * rad,
     at = (x, y) =>
       4 * (clamp(Math.round(y), h - 1) * w + clamp(Math.round(x), w - 1));
-  const steps = id === 23 ? p.Rays * 8 : id === 64 ? p.Copies : 17;
+  const end = p.EndTint && rgb(p.EndTint);
+  const steps =
+    id === 23 ? p.Rays * p.SampleDensity : id === 64 ? p.Copies : 17;
   const offsets = Array.from({ length: steps }, (_, j) => {
     let phi =
       id === 23
-        ? a + (Math.floor(j / 8) * Math.PI * 2) / p.Rays
+        ? a + (Math.floor(j / p.SampleDensity) * Math.PI * 2) / p.Rays
         : id === 67
           ? (j * 6.283) / steps
           : a;
     let n =
       id === 23
-        ? ((j % 8) + 1) / 8
+        ? (((j % p.SampleDensity) + 1) / p.SampleDensity) *
+          (Math.floor(j / p.SampleDensity) % 2 ? p.AlternateLength : 1)
         : id === 64
           ? j + 1
           : id === 67
@@ -116,7 +152,7 @@ export function blur(id, d, w, h, p) {
       let X = x - cx,
         Y = y - cy,
         len = Math.hypot(X, Y) / Math.min(w, h),
-        s = id === 67 ? p.Strength * clamp((len - p.Radius) * 3) : 1;
+        s = id === 67 ? p.Strength * clamp((len - p.Radius) * p.Falloff) : 1;
       let rr = 0,
         gg = 0,
         bb = 0,
@@ -135,14 +171,28 @@ export function blur(id, d, w, h, p) {
         let alpha = d[z + 3] / 255;
         if (id === 64 || id === 23) {
           let f =
-            clamp((lum(d, z) - p.Threshold) / Math.max(1, 255 - p.Threshold)) *
+            bright(lum(d, z)) *
             alpha *
             (id === 64
-              ? p.Decay ** (j + 1)
-              : (p.Intensity * (1 - (j % 8) / 8)) / 8);
+              ? p.Intensity * p.Decay ** (j + 1)
+              : (p.Intensity *
+                  (1 - (j % p.SampleDensity) / p.SampleDensity) ** p.Falloff) /
+                p.SampleDensity);
           for (let k = 0; k < 3; k++) {
-            let t = (d[z + k] * tint[k]) / 255,
-              b = o[i + k];
+            let t =
+                (d[z + k] *
+                  (end
+                    ? mix(
+                        tint[k],
+                        end[k],
+                        clamp(
+                          (j % p.SampleDensity) / p.SampleDensity +
+                            p.GradientShift,
+                        ),
+                      )
+                    : tint[k])) /
+                255,
+              b = o[i + k] * (id === 64 && !j ? p.SourceDim : 1);
             o[i + k] =
               p.Mode === "Mix"
                 ? mix(b, t, f)

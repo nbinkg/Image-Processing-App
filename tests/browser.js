@@ -68,6 +68,7 @@ try {
     };
     const png = async (name) => {
       await click("#export");
+      await page.selectOption("#format", "png");
       return decode(await getFile("#go", name + ".png"));
     };
     const waitName = async (s) => {
@@ -125,6 +126,7 @@ try {
         ) <= 2,
       );
     }
+    await click("[data-tool=explore]");
     await click("[data-key=p5]");
     await ready();
     assert.equal(await page.locator(".layer").count(), 9);
@@ -138,6 +140,7 @@ try {
     await number('input[type=number][data-field="params.Stroke"]', 8);
     await click("[data-op=up]");
     await click("[data-op=mask]");
+    await click('#menu [data-item="0"]');
     await click("[data-op=preview]");
     await ready();
     await click("[data-op=preview]");
@@ -146,9 +149,10 @@ try {
     await click('[data-path="0"] [data-op=select]');
     await number('input[type=number][data-field="opacity"]', 0.72);
     await click("[data-op=mask]");
+    await click('#menu [data-item="0"]');
     await page.locator('[data-field="masks.0.type"]').selectOption("Gradient");
     await click("#crop");
-    await page.fill("#crop2", "75");
+    await page.fill("#crop2", "720");
     await page.locator("#crop2").press("Tab");
     await click("#applycrop");
     await ready();
@@ -237,8 +241,9 @@ try {
     await click("#cancel");
     await ready();
     await page.setViewportSize({ width: 390, height: 844 });
-    await click("#edit");
+    await click('[data-path="0"] [data-op=select]');
     await shot("mobile-edit");
+    await click("#backLayers");
     await click("#browse");
     await shot("mobile-browse");
     assert.equal(

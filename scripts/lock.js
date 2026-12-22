@@ -16,10 +16,12 @@ export const lock = {
       "render",
       "recipes",
       "io",
+      "worker",
     ].map((k) => [k, sha(fs.readFileSync("app/src/" + k + ".js"))]),
   ),
   recipes: sha(JSON.stringify(recipes)),
   controls: sha(JSON.stringify(specs)),
+  measure: sha(fs.readFileSync("scripts/measure.js")),
   comparator: sha(fs.readFileSync("scripts/chart.js")),
   checks: {
     rgbaMismatch: 0,
@@ -33,7 +35,7 @@ export const lock = {
 };
 if (process.argv.includes("--freeze"))
   fs.writeFileSync(
-    "qa/lock.json",
+    "qa/v2/lock.json",
     JSON.stringify({ ...lock, frozenAt: new Date().toISOString() }, null, 2),
     { flag: "wx" },
   );

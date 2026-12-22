@@ -13,3 +13,14 @@ Ngày kiểm 21/12/2026, macOS arm64. Trạng thái chung **verification**. [Pac
 | Khớp Effect.app | blocked | Đo ngoại hình hai PNG chart | Cần log xuất và PNG cùng trạng thái do người có quyền cung cấp | [Đối chiếu](../../qa/README.md) | 21/12 |
 
 [Handoff](../operations/HANDOFF.md) · [Brief](../product/PRODUCT_BRIEF.md) · [Flow](../design/FLOW_AND_SCREEN_SPEC.md)
+
+## Raster 2 · 22/12/2026 · verification
+
+| UX | Control | Recipe | Output |
+| --- | --- | --- | --- |
+| [Chrome](../../qa/v2/editor.log), [offline](../../qa/v2/editor-offline.log) và [kiểm hồi quy](../../qa/v2/browser.log) kiểm Media A+B+C, A→B→A, selection theo ID, Cancel crop, mask, local, picker, ZIP 2/3 và hủy 1/2 | [579 trường](../../qa/v2/controls.csv) có A/B lặp ổn định. [19 test](../../qa/v2/unit.log) gồm cơ chế sort, UV, mực và alpha | [678 instance](../../qa/v2/stacks.csv) trong 142 preset. Kiểm 16 chuỗi A, 1 footer và 43 bộ ràng buộc B. 219 graph v1 nạp được | [438 PNG Node](../../qa/v2/renders.json) và [438 cặp Worker](../../qa/v2/workers.json) có 0 byte RGBA khác so buffer nội bộ. [Build lại HTML](../../qa/v2/clean.log) bằng mã nguồn không có QA |
+| Chưa kiểm thiết bị cảm ứng thật hoặc Safari | Thiếu bản ghi từng mode, giới hạn và giá trị khi Add của hãng | Thiếu 4 biên bản stack và log thời điểm xuất. Các phần không có dữ kiện đều là thiết kế độc lập | [So ngoại hình](../../qa/v2/README.md) cho thấy Shift vẫn khác màu, chấm và lặp mảnh. Comics còn dư nét. Chưa xác minh parity |
+
+[Tra cứu bản hiện tại](../../qa/v2/index.html). Các dòng ngày 21/12 là kết quả lịch sử v1. Chưa phát hành.
+
+[Menu HTML offline](../../qa/v2/catalog.json) đã qua 218 cặp Blob project và PNG từ stack trống cùng một mục motion bị khóa. [Sáu file tải thật trên hai ảnh mới](../../qa/v2/artwork.log) qua kiểm hash RGBA. [Bảng bốn cột](../../qa/v2/matrix.csv).

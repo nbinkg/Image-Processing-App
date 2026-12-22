@@ -1,0 +1,35 @@
+
+> raster-still@1.0.0 test
+> node --test tests/*.test.js
+
+pitch coverage [ 16, 0.26953125 ] [ 8, 0.328125 ] [ 16, 0.42578125 ]
+x64 source offsets 64 89 89
+✔ chart → four passes → decoded RGBA (182.032583ms)
+✔ Curves & threshold on ramp (1.751708ms)
+✔ Halftone pitch and ink (89.62ms)
+✔ Grid UV, guide width and shared edges (149.692458ms)
+semi-transparent samples per matte 85743
+✔ Pixel sort by contiguous selection, both directions and rotated axes (1.431917ms)
+✔ Wrapper, group, inverse, intersections and mask opacity (1.446ms)
+✔ Tone landmark does not move and order matters (1.863708ms)
+✔ Repeatable seed, A B A, graph integrity (0.85025ms)
+✔ Alpha glyphs roundtrip and premultiplied blur on black and white (133.817084ms)
+✔ Independent complete recipe structures (3.620334ms)
+✔ Published sequences of 16 Explore recipes and the footer (0.74975ms)
+✔ 43 documented partial sequences and selected masks, modes, counts (0.218625ms)
+integrated black area [ 15.76078431372549, 15.76078431372549 ]
+✔ 4×4 mark translated two pixels keeps ink within the cell (31.513708ms)
+✔ Hidden RGB, fractional edges, both mattes and paper modes (420.677625ms)
+✔ Masks work on the input to their owner. Overlay never modifies output. (1.216ms)
+✔ Mapped UV ignores seed and hard light uses the upper channel (20.278458ms)
+✔ Portrait comparator uses actual dimensions, explicit ID and half-open exclusion (10.208833ms)
+✔ Empty stacks, independent instances and v1 migration (7.684208ms)
+✔ v1 catalog migration, per-channel curve points do not alias (10.593708ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 566.555708

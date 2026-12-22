@@ -1,12 +1,14 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { effects, presets, catalog } from "./data.js";
-import { specs } from "../app/src/spec.js";
+import { specs, inactive, visible, defaults } from "../app/src/spec.js";
 import { recipes } from "../app/src/recipes.js";
 import { lock } from "./lock.js";
-const read = (k) => JSON.parse(fs.readFileSync("qa/" + k + ".json"));
+const read = (k) => JSON.parse(fs.readFileSync("qa/v2/" + k + ".json"));
 const results = read("renders").rows,
   checks = read("controls");
+const workers = read("workers").rows;
+const unknown = "chưa đo";
 let { frozenAt, ...expected } = read("lock");
 assert.deepEqual(expected, lock);
 const esc = (v) =>
@@ -63,6 +65,14 @@ for (let s of [...specs, ...recipes]) {
       " · " +
       e[6]
     : e[3] + " · " + e[4];
+  if (preset && i === 6)
+    evidence +=
+      " · Theo thao tác người dùng, Zoom Blur (Shape và Range) → Noise → Curves → Paper Scan.";
+  if (reference)
+    evidence +=
+      i === 1
+        ? " · Snapshot 20/12 Noise, Curves, Halftone (278, Gain 0.05), Grid Split. 21/12 góc CMYK 15/75/0/45. Raster dùng Frequency 178 theo cạnh ngắn."
+        : " · 20/12 hai Blur, Threshold 119, Outline 1, Layer Mix và Bevel tắt. Master đọc 21/12.";
   let gap = preset
     ? e[10] + " Cần panel " + s.name + " và PNG cùng input, seed, thời điểm."
     : "Cần panel " +
@@ -100,6 +110,14 @@ for (let s of [...specs, ...recipes]) {
         (!preset && checkpoint.includes(i) ? " · cơ chế riêng" : "") +
         (reference ? " · đo chart" : "");
   let test = proof + " · PNG ×2 · A/B/A Δ" + result.repeatDelta;
+  const checksByArt = Object.fromEntries(
+    Object.entries(workers).map(([k, a]) => [k, a.results[s.ref]]),
+  );
+  test +=
+    " · Worker vs PNG Δ byte " +
+    Object.entries(checksByArt)
+      .map(([k, a]) => k + " " + a.delta + (a.change ? "" : " (không đổi ảnh)"))
+      .join(", ");
   let design = preset
     ? s.node.layers
         .map(
@@ -127,6 +145,23 @@ for (let s of [...specs, ...recipes]) {
     gap,
     details: {
       ...(preset ? { recipe: s.node } : { spec: s, probe: checks[i] }),
+      sourceFields: preset
+        ? {
+            components: e[6],
+            order: e[7],
+            settings: e[8],
+            masks: e[9],
+            unknown: e[10],
+          }
+        : {
+            controls: e[4],
+            behavior: e[5],
+            units: e[6] || unknown,
+            add: e[7] || unknown,
+            example: e[8] || unknown,
+            missing: e[9],
+          },
+      checksByArt,
       result,
     },
   });
@@ -135,13 +170,13 @@ assert.equal(new Set(rows.map((r) => r.id)).size, 219);
 let flat = rows.map(({ details, ...r }) => r);
 const csv = (v) => '"' + String(v).replaceAll('"', '""') + '"';
 fs.writeFileSync(
-  "qa/inventory.csv",
+  "qa/v2/inventory.csv",
   "\ufeff" +
     [Object.keys(flat[0]), ...flat.map((r) => Object.values(r))]
       .map((r) => r.map(csv).join(","))
       .join("\r\n"),
 );
-fs.writeFileSync("qa/inventory.json", JSON.stringify(rows, null, 2));
+fs.writeFileSync("qa/v2/inventory.json", JSON.stringify(rows, null, 2));
 let html = rows
   .map(
     (r) =>
@@ -179,11 +214,11 @@ let html = rows
   )
   .join("");
 fs.writeFileSync(
-  "qa/index.html",
+  "qa/v2/index.html",
   `<!doctype html><html lang="vi"><meta charset="utf-8"><title>Raster · Kiểm kê</title>
 <style>body{font:14px/1.5 system-ui;background:#141516;color:#dde0e1;margin:24px}h1{font-weight:570;letter-spacing:-1px}input,select{font:inherit;background:#27292c;color:white;border:1px solid #444;border-radius:6px;padding:8px 12px}header{position:sticky;top:0;background:#141516;padding:10px 0}table{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;vertical-align:top;border-top:1px solid #45474a;padding:14px 12px;overflow-wrap:anywhere}th{position:sticky;top:59px;background:#242628}th:first-child{width:14%}th:nth-child(3){width:24%}th:nth-child(4){width:15%}a,b,summary{color:#cdff69}strong{color:#f8c887}small{color:#aaa}summary{cursor:pointer;margin-top:10px}pre{max-height:380px;overflow:auto;background:#111;white-space:pre-wrap}p{color:#afb4ba}</style>
 <h1>Raster / Kiểm kê 219 ID</h1>
-<p>77 module · 141 preset Explore · 1 preset footer. Tất cả là công thức độc lập. Chưa có PASS_REFERENCE. Bấm chi tiết để xem giá trị của Raster, seed, mask, kiểm control và hash ảnh.</p>
+<p><a href="controls.csv">Control và điều kiện</a> · <a href="stacks.csv">Instance theo thứ tự</a> · <a href="downloads.json">Đo PNG tải xuống</a></p><p>77 module · 141 preset Explore · 1 preset footer. Tất cả là công thức độc lập. Chưa có PASS_REFERENCE. Bấm chi tiết để xem giá trị của Raster, seed, mask, kiểm control và hash ảnh.</p>
 <p>Pixel đổi so với input theo thứ tự chart 512² / poster 384×512. Δ là số byte khác khi nạp lại graph và quay về chart. PNG ×2 kiểm buffer sau giải mã cả hai ảnh. Control có phản ứng chưa chứng minh đúng hành vi gốc.</p>
 <header><input id="q" type="search" placeholder="Tên hoặc ID"> <select id="k"><option value="">Mọi nhóm</option><option>Module</option><option>Preset</option></select> <select id="m"><option value="">Mọi trạng thái</option><option>Trực tiếp</option><option>Trạng thái cố định</option><option>Giả lập lịch sử</option><option>Chỉ motion</option><option>bỏ Frame Drop</option><option>cơ chế riêng</option><option>đo chart</option></select> <span id="count">219</span></header>
 <table><thead><tr><th>ID</th><th>Quan sát từ gói</th><th>Thiết kế Raster</th><th>QA nội bộ</th><th>Còn thiếu để đối chiếu</th></tr></thead><tbody>${html}</tbody></table>
@@ -200,3 +235,130 @@ console.log(
     ]),
   ),
 );
+
+function sheet(file, records) {
+  fs.writeFileSync(
+    "qa/v2/" + file + ".csv",
+    "\ufeff" +
+      [Object.keys(records[0]), ...records.map(Object.values)]
+        .map((line) => line.map(csv).join(","))
+        .join("\r\n"),
+  );
+}
+let fields = [],
+  stack = [];
+const widget = {
+  curve: "kéo điểm + X/Y 0..100%, bước 0.01",
+  text: "văn bản",
+  color: "chọn màu",
+  number: "slider + số",
+  boolean: "checkbox",
+  select: "select",
+  scan: "PNG/JPEG riêng",
+  stops: "kéo / màu / vị trí / midpoint / Linear, Smooth, Constant",
+};
+for (let s of specs) {
+  const src = effects[s.id],
+    p = defaults(s.id);
+  for (let [i, [key, c]] of Object.entries(s.controls).entries()) {
+    let probe = checks[s.id].controls[key],
+      reason = inactive(s.id, key, p);
+    const guards = [
+      reason,
+      ...Object.entries(s.controls).flatMap(([k, v]) =>
+        [...(v.options || []), ...(v.type === "boolean" ? [!v.value] : [])].map(
+          (v) => inactive(s.id, key, { ...p, [k]: v }),
+        ),
+      ),
+    ].filter(Boolean);
+    fields.push({
+      id: s.ref,
+      RasterOrder: i + 1,
+      key,
+      label: c.label,
+      widget: widget[c.type],
+      unit: c.unit || "—",
+      min: c.min ?? "",
+      max: c.max ?? "",
+      step: c.step ?? "",
+      options: (c.options || []).join(" / "),
+      RasterAdd: JSON.stringify(c.value),
+      visibleAtAdd: visible(c, p),
+      visibleWhen: JSON.stringify(c.when || c.any || "always"),
+      disabledReason: [...new Set(guards)].join(" / "),
+      ABContext: JSON.stringify(probe.context),
+      B: JSON.stringify(probe.B),
+      deltaBytes: probe.changedBytes,
+      repeatDelta: probe.repeatDelta,
+      nativeOrderWidgetDefault: unknown,
+      nativeStep: s.id === 3 ? "0.01 EV theo người dùng" : unknown,
+      nativeModuleEvidence: src[4],
+      nativeUnits: src[6] || unknown,
+      nativeExample: src[8] || unknown,
+      need: src[9] || "panel Add và PNG A/B",
+      source: src[2],
+    });
+  }
+}
+for (let r of recipes) {
+  let e = presets[r.number - 1];
+  for (let [index, l] of r.node.layers.entries()) {
+    const d = defaults(l.id);
+    stack.push({
+      id: r.ref,
+      group: r.node.name,
+      orderFromInput: index + 1,
+      effect: specs[l.id].ref,
+      enabled: l.enabled,
+      opacity: l.opacity,
+      blend: l.blend,
+      masks: JSON.stringify(l.masks),
+      RasterOverrides: JSON.stringify(
+        Object.fromEntries(
+          Object.entries(l.params).filter(
+            ([k, v]) => JSON.stringify(v) !== JSON.stringify(d[k]),
+          ),
+        ),
+      ),
+      RasterValues: JSON.stringify(l.params),
+      nativeClass: e[4],
+      nativeOrder: e[7],
+      nativeParams: e[8],
+      nativeMasks: e[9],
+      missing: e[10],
+      source: e[5],
+    });
+  }
+}
+sheet("stacks", stack);
+sheet("controls", fields);
+console.log(fields.length, "controls", stack.length, "instances");
+
+if (fs.existsSync("qa/v2/catalog.json")) {
+  const catalogCheck = read("catalog");
+  if (catalogCheck.source === workers.orbital.source) {
+    sheet(
+      "matrix",
+      rows.map((r, i) => {
+        const proof = catalogCheck.checks[r.id],
+          user = proof?.rgba === workers.orbital.results[r.id].hash;
+        const recipe = r.details.recipe;
+        const observed = recipe ? presets[i - specs.length] : effects[i];
+        return {
+          ID: r.id,
+          UX: user
+            ? "Offline · chọn từ stack trống, JSON và PNG ở nút tải"
+            : proof?.status || unknown,
+          Control: recipe
+            ? "Xem stacks.csv theo từng instance"
+            : r.test.split(" · ")[0] + " · " + (observed[9] || unknown),
+          Recipe: recipe
+            ? observed[4] + " · Raster " + r.design + " · " + observed[7]
+            : "—",
+          Output:
+            r.mode + " · " + r.implementation + " · " + r.test + " · " + r.gap,
+        };
+      }),
+    );
+  }
+}

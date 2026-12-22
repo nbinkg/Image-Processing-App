@@ -1,0 +1,180 @@
+{
+  "shift": {
+    "id": "preset:shift",
+    "excluded": [
+      148,
+      463,
+      365,
+      489
+    ],
+    "native": {
+      "w": 512,
+      "h": 512,
+      "n": 256502,
+      "black": 48806,
+      "colored": 131534,
+      "mean": 101.64179226672493,
+      "runs": 5642,
+      "medianGuide": 2,
+      "greenPeakSpacing": 3.6666666666666665,
+      "textureSD": 4.6145977468202,
+      "landmarks": [
+        {
+          "hits": 24,
+          "centroid": [
+            5.5,
+            63.666666666666664
+          ]
+        },
+        {
+          "hits": 23,
+          "centroid": [
+            69.6086956521739,
+            64
+          ]
+        },
+        {
+          "hits": 42,
+          "centroid": [
+            133,
+            155.16666666666666
+          ]
+        },
+        {
+          "hits": 33,
+          "centroid": [
+            260.42424242424244,
+            292.1515151515151
+          ]
+        }
+      ]
+    },
+    "local": {
+      "w": 512,
+      "h": 512,
+      "n": 256502,
+      "black": 50549,
+      "colored": 130510,
+      "mean": 116.82081881102769,
+      "runs": 6146,
+      "medianGuide": 2,
+      "greenPeakSpacing": 3.2413793103448274,
+      "textureSD": 9.908431525523106,
+      "landmarks": [
+        {
+          "hits": 46,
+          "centroid": [
+            5.239130434782608,
+            63.26086956521739
+          ]
+        },
+        {
+          "hits": 46,
+          "centroid": [
+            69.23913043478261,
+            63.26086956521739
+          ]
+        },
+        {
+          "hits": 47,
+          "centroid": [
+            132.17021276595744,
+            155.36170212765958
+          ]
+        },
+        {
+          "hits": 31,
+          "centroid": [
+            261.3225806451613,
+            293.35483870967744
+          ]
+        }
+      ]
+    },
+    "path": "engine PNG",
+    "source": "33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46",
+    "reference": "c2253667a4eae5cad837507e4859ef2a77c30d6be4ebb0c39b0135a0389cb917"
+  },
+  "abstract-comics": {
+    "id": "preset:abstract comics",
+    "excluded": [
+      148,
+      463,
+      365,
+      489
+    ],
+    "native": {
+      "w": 512,
+      "h": 512,
+      "n": 256502,
+      "black": 43622,
+      "colored": 0,
+      "mean": 189.61022006317603,
+      "runs": 2894,
+      "medianGuide": 4,
+      "greenPeakSpacing": null,
+      "textureSD": 3.768198816237656,
+      "landmarks": [
+        {
+          "hits": 142,
+          "centroid": [
+            312.09859154929575,
+            50.2887323943662
+          ]
+        },
+        {
+          "hits": 140,
+          "centroid": [
+            14.142857142857142,
+            176.18571428571428
+          ]
+        },
+        {
+          "hits": 142,
+          "centroid": [
+            279.1619718309859,
+            278.1267605633803
+          ]
+        }
+      ]
+    },
+    "local": {
+      "w": 512,
+      "h": 512,
+      "n": 256502,
+      "black": 45047,
+      "colored": 0,
+      "mean": 190.44992761586116,
+      "runs": 3153,
+      "medianGuide": 4,
+      "greenPeakSpacing": null,
+      "textureSD": 3.802476541982546,
+      "landmarks": [
+        {
+          "hits": 159,
+          "centroid": [
+            310.59119496855345,
+            49.333333333333336
+          ]
+        },
+        {
+          "hits": 168,
+          "centroid": [
+            12.56547619047619,
+            177.3154761904762
+          ]
+        },
+        {
+          "hits": 184,
+          "centroid": [
+            279.1304347826087,
+            277.07065217391306
+          ]
+        }
+      ]
+    },
+    "path": "engine PNG",
+    "source": "33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46",
+    "reference": "8cb50c47602c398a86414eb58d470c3a232959763a862b3b97ffda0b648772fd"
+  }
+}

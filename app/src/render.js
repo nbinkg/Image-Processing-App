@@ -1,12 +1,12 @@
 import { core, rgb, lum, clamp, rad } from "./core.js";
-import { tone, mix } from "./tone.js";
+import { tone, mix, hue } from "./tone.js";
 import { spatial, print, sort } from "./spatial.js";
 import { bitmap, draw } from "./draw.js";
 import { blur } from "./blur.js";
 import { validate } from "./graph.js";
-function run(l, d, w, h, base) {
+function run(l, d, w, h, base, assets) {
   let id = l.id,
-    args = [id, d, w, h, l.params, base];
+    args = [id, d, w, h, l.params, base, assets, blend];
   if ([2, 13, 35, 60].includes(id)) return core(...args);
   if ([19, 23, 24, 64, 65, 66, 67, 68, 69, 70, 71, 72].includes(id))
     return blur(...args);
@@ -18,8 +18,20 @@ function run(l, d, w, h, base) {
   if (id <= 25 || [38, 41, 76].includes(id)) return tone(...args);
   return spatial(...args);
 }
-function blend(a, b, mode) {
+export function blend(a, b, mode) {
   switch (mode) {
+    case "Hard Light":
+      return b < 128
+        ? (2 * a * b) / 255
+        : 255 - (2 * (255 - a) * (255 - b)) / 255;
+    case "Color Dodge":
+      return b === 255 ? 255 : Math.min(255, (a * 255) / (255 - b));
+    case "Color Burn":
+      return b === 0 ? 0 : 255 - Math.min(255, ((255 - a) * 255) / b);
+    case "Exclusion":
+      return a + b - (2 * a * b) / 255;
+    case "Subtract":
+      return Math.max(0, a - b);
     case "Multiply":
       return (a * b) / 255;
     case "Screen":
@@ -46,21 +58,49 @@ export function coverage(masks, d, i, w, h) {
   if (!masks.length) return 1;
   let x = (((i / 4) % w) + 0.5) / w,
     y = (((i / 4 / w) | 0) + 0.5) / h,
-    t = masks[0].operation === "Add" ? 0 : 1;
+    t = null;
   for (let m of masks) {
+    if (m.enabled === false) continue;
+    if (t === null) t = m.operation === "Add" ? 0 : 1;
     let X = x - m.x,
       Y = y - m.y,
       r = m.feather || 0.000001,
       a = 0;
-    if (m.type === "Shape")
-      a = clamp((m.size - Math.hypot(X / m.aspect, Y)) / r + 0.5);
+    const c = Math.cos(m.angle * rad),
+      s = Math.sin(m.angle * rad),
+      u = (X * c + Y * s) / m.aspect,
+      v = Y * c - X * s;
+    if (m.type === "Shape") {
+      let dist = Math.hypot(u, v);
+      if (m.shape === "Rectangle") dist = Math.max(Math.abs(u), Math.abs(v));
+      if (m.shape === "Diamond") dist = Math.abs(u) + Math.abs(v);
+      if (m.shape === "Triangle") dist = Math.max(v, 2 * Math.abs(u) - v);
+      if (m.shape === "Hexagon" || m.shape === "Octagon") {
+        let q = Math.PI / (m.shape === "Hexagon" ? 6 : 8);
+        dist *=
+          Math.cos(((Math.atan2(v, u) + Math.PI * 4) % (2 * q)) - q) /
+          Math.cos(q);
+      }
+      a = clamp((m.size - dist) / r + 0.5);
+    }
     if (m.type === "Gradient")
-      a = clamp(
-        (X * Math.cos(m.angle * rad) + Y * Math.sin(m.angle * rad)) / r + 0.5,
-      );
+      a = clamp(m.ramp === "Reflected" ? 1 - Math.abs(u) / r : u / r + 0.5);
     if (m.type === "Range") {
-      let v = lum(d, i) / 255;
-      a = clamp(Math.min(v - m.low, m.high - v) / r + 0.5);
+      let R = d[i],
+        G = d[i + 1],
+        B = d[i + 2],
+        max = Math.max(R, G, B);
+      let z =
+        m.channel === "Hue"
+          ? hue(R, G, B)
+          : m.channel === "Saturation"
+            ? (max - Math.min(R, G, B)) / (max || 1)
+            : lum(d, i) / 255;
+      let diff =
+        m.channel === "Hue" && m.low > m.high
+          ? Math.max(z - m.low, m.high - z)
+          : Math.min(z - m.low, m.high - z);
+      a = m.feather === 0 ? Number(diff >= 0) : clamp(diff / r + 0.5);
     }
     if (m.type === "Color") {
       let c = rgb(m.color);
@@ -79,7 +119,7 @@ export function coverage(masks, d, i, w, h) {
           ? t * (1 - a)
           : t * a;
   }
-  return t;
+  return t ?? 1;
 }
 export function crop(src, rect) {
   let [l, t, r, b] = rect,
@@ -94,17 +134,21 @@ export function crop(src, rect) {
   }
   return { width, height, data };
 }
-export function render(src, g, show = null) {
+export function render(src, g, show = null, assets = {}) {
   validate(g);
   let { width: w, height: h, data: base } = crop(src, g.crop),
     maskPreview;
   function compose(list, d, path = "") {
     for (let [j, l] of list.entries()) {
       let ref = path + j;
-      if (ref === show) {
+      if (ref === show || ref === show?.path) {
         maskPreview = d.slice();
+        const masks =
+          show?.index != null
+            ? [{ ...l.masks[show.index], operation: "Add", enabled: true }]
+            : l.masks;
         for (let i = 0; i < d.length; i += 4) {
-          let v = 255 * coverage(l.masks, d, i, w, h);
+          let v = 255 * coverage(masks, d, i, w, h);
           maskPreview[i] = maskPreview[i + 1] = maskPreview[i + 2] = v;
           maskPreview[i + 3] = 255;
         }
@@ -112,7 +156,7 @@ export function render(src, g, show = null) {
       if (!l.enabled || l.opacity === 0 || l.id === 37) continue;
       let top = l.layers
         ? compose(l.layers, d, ref + ".")
-        : run(l, d, w, h, base);
+        : run(l, d, w, h, base, assets);
       if (l.opacity === 1 && l.blend === "Normal" && !l.masks.length) {
         d = top;
         continue;
@@ -138,5 +182,15 @@ export function render(src, g, show = null) {
     return d;
   }
   let result = compose(g.layers, base);
+  if (maskPreview && show?.path) {
+    let overlay = result.slice();
+    for (let i = 0; i < overlay.length; i += 4) {
+      let a = (maskPreview[i] / 255) * 0.58;
+      for (let k = 0; k < 3; k++)
+        overlay[i + k] = mix(result[i + k], k === 0 ? 255 : 28, a);
+      overlay[i + 3] = mix(result[i + 3], 255, a);
+    }
+    return { width: w, height: h, data: overlay };
+  }
   return { width: w, height: h, data: maskPreview || result };
 }

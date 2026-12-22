@@ -1,0 +1,5977 @@
+[
+  {
+    "fixture": "chart stride 4",
+    "name": "Color grading",
+    "id": 0,
+    "defaultChange": 43807,
+    "noise": 0,
+    "controls": {
+      "Shadows": {
+        "A": "#254062",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 34265,
+        "repeatDelta": 0
+      },
+      "Mids": {
+        "A": "#fa9979",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 43601,
+        "repeatDelta": 0
+      },
+      "Highlights": {
+        "A": "#ffeeac",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 36528,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 0.26,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 39997,
+        "repeatDelta": 0
+      },
+      "Exposure": {
+        "A": 0,
+        "B": 2.24,
+        "context": {},
+        "changedBytes": 40420,
+        "repeatDelta": 0
+      },
+      "Saturation": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 17663,
+        "repeatDelta": 0
+      },
+      "Blacks": {
+        "A": "#808080",
+        "B": "#28fc14",
+        "context": {
+          "ZoneMix": 1
+        },
+        "changedBytes": 21014,
+        "repeatDelta": 0
+      },
+      "Specular": {
+        "A": "#808080",
+        "B": "#28fc14",
+        "context": {
+          "ZoneMix": 1
+        },
+        "changedBytes": 16152,
+        "repeatDelta": 0
+      },
+      "ZoneMix": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 37136,
+        "repeatDelta": 0
+      },
+      "Falloff": {
+        "A": 0.24,
+        "B": 0.4789999999999999,
+        "context": {
+          "ZoneMix": 1
+        },
+        "changedBytes": 42606,
+        "repeatDelta": 0
+      },
+      "ShowZones": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 49152,
+        "repeatDelta": 0
+      },
+      "BlacksEV": {
+        "A": 0,
+        "B": 2.24,
+        "context": {},
+        "changedBytes": 27878,
+        "repeatDelta": 0
+      },
+      "BlacksSat": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 10987,
+        "repeatDelta": 0
+      },
+      "ShadowsEV": {
+        "A": 0,
+        "B": 2.24,
+        "context": {},
+        "changedBytes": 38520,
+        "repeatDelta": 0
+      },
+      "ShadowsSat": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 17368,
+        "repeatDelta": 0
+      },
+      "MidsEV": {
+        "A": 0,
+        "B": 2.24,
+        "context": {},
+        "changedBytes": 39908,
+        "repeatDelta": 0
+      },
+      "MidsSat": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 18039,
+        "repeatDelta": 0
+      },
+      "HighlightsEV": {
+        "A": 0,
+        "B": 2.24,
+        "context": {},
+        "changedBytes": 33907,
+        "repeatDelta": 0
+      },
+      "HighlightsSat": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 14034,
+        "repeatDelta": 0
+      },
+      "SpecularEV": {
+        "A": 0,
+        "B": 2.24,
+        "context": {},
+        "changedBytes": 19604,
+        "repeatDelta": 0
+      },
+      "SpecularSat": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 5095,
+        "repeatDelta": 0
+      },
+      "Pivot": {
+        "A": 0.5,
+        "B": 0.696,
+        "context": {
+          "ZoneMix": 1
+        },
+        "changedBytes": 42365,
+        "repeatDelta": 0
+      },
+      "Tint": {
+        "A": "#808080",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 45695,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Hue curves",
+    "id": 1,
+    "defaultChange": 43677,
+    "noise": 0,
+    "controls": {
+      "Target": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 43989,
+        "repeatDelta": 0
+      },
+      "Width": {
+        "A": 105,
+        "B": 142,
+        "context": {},
+        "changedBytes": 15885,
+        "repeatDelta": 0
+      },
+      "Shift": {
+        "A": 65,
+        "B": 101,
+        "context": {},
+        "changedBytes": 5969,
+        "repeatDelta": 0
+      },
+      "Saturation": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 9136,
+        "repeatDelta": 0
+      },
+      "Light": {
+        "A": 0.18,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 32401,
+        "repeatDelta": 0
+      },
+      "Model": {
+        "options": {
+          "HSV": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "OKLab": {
+            "changedBytes": 44523,
+            "repeatDelta": 0
+          }
+        },
+        "A": "HSV",
+        "B": "OKLab",
+        "context": {},
+        "changedBytes": 44523,
+        "repeatDelta": 0
+      },
+      "HueVsHue": {
+        "A": [
+          [
+            0,
+            50
+          ],
+          [
+            100,
+            50
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {},
+        "changedBytes": 17922,
+        "repeatDelta": 0
+      },
+      "HueVsSaturation": {
+        "A": [
+          [
+            0,
+            50
+          ],
+          [
+            100,
+            50
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {},
+        "changedBytes": 12790,
+        "repeatDelta": 0
+      },
+      "HueVsLight": {
+        "A": [
+          [
+            0,
+            50
+          ],
+          [
+            100,
+            50
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {},
+        "changedBytes": 39530,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Curves",
+    "id": 2,
+    "defaultChange": 44448,
+    "noise": 0,
+    "controls": {
+      "Master": {
+        "A": [
+          [
+            0,
+            0
+          ],
+          [
+            28,
+            18
+          ],
+          [
+            75,
+            84
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {},
+        "changedBytes": 48928,
+        "repeatDelta": 0
+      },
+      "Red": {
+        "A": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {},
+        "changedBytes": 16384,
+        "repeatDelta": 0
+      },
+      "Green": {
+        "A": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {},
+        "changedBytes": 16384,
+        "repeatDelta": 0
+      },
+      "Blue": {
+        "A": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {},
+        "changedBytes": 16384,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Exposure",
+    "id": 3,
+    "defaultChange": 44544,
+    "noise": 0,
+    "controls": {
+      "Exposure": {
+        "A": 0.55,
+        "B": 2.8000000000000007,
+        "context": {},
+        "changedBytes": 34032,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Hue/saturation",
+    "id": 4,
+    "defaultChange": 14584,
+    "noise": 0,
+    "controls": {
+      "Hue": {
+        "A": 30,
+        "B": 101,
+        "context": {},
+        "changedBytes": 16252,
+        "repeatDelta": 0
+      },
+      "Saturation": {
+        "A": 1.25,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 6804,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Color balance",
+    "id": 5,
+    "defaultChange": 31254,
+    "noise": 0,
+    "controls": {
+      "Zone": {
+        "options": {
+          "All": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Shadows": {
+            "changedBytes": 29974,
+            "repeatDelta": 0
+          },
+          "Highlights": {
+            "changedBytes": 30646,
+            "repeatDelta": 0
+          },
+          "Mids": {
+            "changedBytes": 22866,
+            "repeatDelta": 0
+          }
+        },
+        "A": "All",
+        "B": "Shadows",
+        "context": {},
+        "changedBytes": 29974,
+        "repeatDelta": 0
+      },
+      "Red": {
+        "A": 0.18,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 13877,
+        "repeatDelta": 0
+      },
+      "Green": {
+        "A": 0,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 16320,
+        "repeatDelta": 0
+      },
+      "Blue": {
+        "A": -0.12,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 16384,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Color matrix",
+    "id": 6,
+    "defaultChange": 48064,
+    "noise": 0,
+    "controls": {
+      "RR": {
+        "A": 0.8,
+        "B": 1.12,
+        "context": {},
+        "changedBytes": 12677,
+        "repeatDelta": 0
+      },
+      "RG": {
+        "A": 0.12,
+        "B": 1.12,
+        "context": {},
+        "changedBytes": 12677,
+        "repeatDelta": 0
+      },
+      "RB": {
+        "A": 0.5,
+        "B": 1.12,
+        "context": {},
+        "changedBytes": 12662,
+        "repeatDelta": 0
+      },
+      "GR": {
+        "A": 0.12,
+        "B": 1.12,
+        "context": {},
+        "changedBytes": 14725,
+        "repeatDelta": 0
+      },
+      "GG": {
+        "A": 0.8,
+        "B": 1.12,
+        "context": {},
+        "changedBytes": 14693,
+        "repeatDelta": 0
+      },
+      "GB": {
+        "A": 0.12,
+        "B": 1.12,
+        "context": {},
+        "changedBytes": 14710,
+        "repeatDelta": 0
+      },
+      "BR": {
+        "A": 0.12,
+        "B": 1.12,
+        "context": {},
+        "changedBytes": 14725,
+        "repeatDelta": 0
+      },
+      "BG": {
+        "A": 0.12,
+        "B": 1.12,
+        "context": {},
+        "changedBytes": 14725,
+        "repeatDelta": 0
+      },
+      "BB": {
+        "A": 0.8,
+        "B": 1.12,
+        "context": {},
+        "changedBytes": 14678,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Levels",
+    "id": 7,
+    "defaultChange": 44352,
+    "noise": 0,
+    "controls": {
+      "Black": {
+        "A": 24,
+        "B": 198,
+        "context": {},
+        "changedBytes": 40224,
+        "repeatDelta": 0
+      },
+      "White": {
+        "A": 235,
+        "B": 199,
+        "context": {},
+        "changedBytes": 40032,
+        "repeatDelta": 0
+      },
+      "Gamma": {
+        "A": 1,
+        "B": 2.362,
+        "context": {},
+        "changedBytes": 40224,
+        "repeatDelta": 0
+      },
+      "Invert": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 49152,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "RGB Gain",
+    "id": 8,
+    "defaultChange": 29723,
+    "noise": 0,
+    "controls": {
+      "Red": {
+        "A": 1.2,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 11055,
+        "repeatDelta": 0
+      },
+      "Green": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 14885,
+        "repeatDelta": 0
+      },
+      "Blue": {
+        "A": 0.85,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 14934,
+        "repeatDelta": 0
+      },
+      "Gamma": {
+        "A": 1,
+        "B": 2.362,
+        "context": {},
+        "changedBytes": 40810,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Color temperature",
+    "id": 9,
+    "defaultChange": 31254,
+    "noise": 0,
+    "controls": {
+      "Warmth": {
+        "A": 0.4,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 28225,
+        "repeatDelta": 0
+      },
+      "Tint": {
+        "A": 0,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 44737,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Contrast",
+    "id": 10,
+    "defaultChange": 44040,
+    "noise": 0,
+    "controls": {
+      "Contrast": {
+        "A": 1.4,
+        "B": 3.12,
+        "context": {},
+        "changedBytes": 31976,
+        "repeatDelta": 0
+      },
+      "Pivot": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 36136,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Gradient map",
+    "id": 11,
+    "defaultChange": 48804,
+    "noise": 0,
+    "controls": {
+      "Shadows": {
+        "A": "#15214a",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 29979,
+        "repeatDelta": 0
+      },
+      "Highlights": {
+        "A": "#ffb760",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 18444,
+        "repeatDelta": 0
+      },
+      "Middle": {
+        "A": "#ff4669",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 48406,
+        "repeatDelta": 0
+      },
+      "Pivot": {
+        "A": 0.5,
+        "B": 0.7744,
+        "context": {},
+        "changedBytes": 45839,
+        "repeatDelta": 0
+      },
+      "Shift": {
+        "A": 0,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 47428,
+        "repeatDelta": 0
+      },
+      "Mode": {
+        "options": {
+          "Linear": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Smooth": {
+            "changedBytes": 38793,
+            "repeatDelta": 0
+          },
+          "Constant": {
+            "changedBytes": 41191,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Linear",
+        "B": "Smooth",
+        "context": {},
+        "changedBytes": 38793,
+        "repeatDelta": 0
+      },
+      "Stops": {
+        "A": [],
+        "B": [
+          {
+            "at": 0,
+            "color": "#fff000",
+            "mid": 0.4,
+            "mode": "Linear"
+          },
+          {
+            "at": 1,
+            "color": "#000000",
+            "mid": 0.6,
+            "mode": "Smooth"
+          }
+        ],
+        "context": {},
+        "changedBytes": 49120,
+        "repeatDelta": 0
+      },
+      "Repeat": {
+        "A": 1,
+        "B": 10,
+        "context": {},
+        "changedBytes": 44755,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Thermal",
+    "id": 12,
+    "defaultChange": 46285,
+    "noise": 0,
+    "controls": {
+      "Strength": {
+        "A": 1,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 45787,
+        "repeatDelta": 0
+      },
+      "Phase": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 42089,
+        "repeatDelta": 0
+      },
+      "Reverse": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 48317,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Threshold",
+    "id": 13,
+    "defaultChange": 48874,
+    "noise": 0,
+    "controls": {
+      "Mode": {
+        "options": {
+          "Fill": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Edge": {
+            "changedBytes": 30045,
+            "repeatDelta": 0
+          },
+          "Contour": {
+            "changedBytes": 29136,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Fill",
+        "B": "Edge",
+        "context": {},
+        "changedBytes": 30045,
+        "repeatDelta": 0
+      },
+      "Threshold": {
+        "A": 128,
+        "B": 199,
+        "context": {},
+        "changedBytes": 12996,
+        "repeatDelta": 0
+      },
+      "Outline": {
+        "A": 1,
+        "B": 9,
+        "context": {
+          "Mode": "Edge"
+        },
+        "changedBytes": 19320,
+        "repeatDelta": 0
+      },
+      "Ink": {
+        "A": "#101016",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 30204,
+        "repeatDelta": 0
+      },
+      "Paper": {
+        "A": "#ffffff",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 18948,
+        "repeatDelta": 0
+      },
+      "EdgeCutoff": {
+        "A": 0.31,
+        "B": 0.78,
+        "context": {
+          "Mode": "Contour"
+        },
+        "changedBytes": 4482,
+        "repeatDelta": 0
+      },
+      "Distance": {
+        "A": 0,
+        "B": 8,
+        "context": {
+          "Mode": "Edge"
+        },
+        "changedBytes": 18312,
+        "repeatDelta": 0
+      },
+      "Offset": {
+        "A": 0,
+        "B": 6,
+        "context": {
+          "Mode": "Edge"
+        },
+        "changedBytes": 1692,
+        "repeatDelta": 0
+      },
+      "OutlineType": {
+        "options": {
+          "Both": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Inside": {
+            "changedBytes": 1515,
+            "repeatDelta": 0
+          },
+          "Outside": {
+            "changedBytes": 1674,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Both",
+        "B": "Inside",
+        "context": {
+          "Mode": "Edge"
+        },
+        "changedBytes": 1515,
+        "repeatDelta": 0
+      },
+      "OutlineStrength": {
+        "A": 1,
+        "B": 0.78,
+        "context": {
+          "Mode": "Edge"
+        },
+        "changedBytes": 3189,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Monochrome",
+    "id": 14,
+    "defaultChange": 24000,
+    "noise": 0,
+    "controls": {
+      "Red": {
+        "A": 0.3,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 44559,
+        "repeatDelta": 0
+      },
+      "Green": {
+        "A": 0.59,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 44559,
+        "repeatDelta": 0
+      },
+      "Blue": {
+        "A": 0.11,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 44610,
+        "repeatDelta": 0
+      },
+      "Tint": {
+        "A": "#ffffff",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 45870,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Duotone",
+    "id": 15,
+    "defaultChange": 48896,
+    "noise": 0,
+    "controls": {
+      "Shadows": {
+        "A": "#15214a",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 48896,
+        "repeatDelta": 0
+      },
+      "Highlights": {
+        "A": "#ffb760",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 48482,
+        "repeatDelta": 0
+      },
+      "Gamma": {
+        "A": 1,
+        "B": 2.362,
+        "context": {},
+        "changedBytes": 48352,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Instant Film",
+    "id": 16,
+    "defaultChange": 47691,
+    "noise": 0,
+    "controls": {
+      "Stock": {
+        "options": {
+          "Soft": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Warm": {
+            "changedBytes": 32704,
+            "repeatDelta": 0
+          },
+          "Cool": {
+            "changedBytes": 32768,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Soft",
+        "B": "Warm",
+        "context": {},
+        "changedBytes": 32704,
+        "repeatDelta": 0
+      },
+      "Amount": {
+        "A": 0.9,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 40779,
+        "repeatDelta": 0
+      },
+      "Contrast": {
+        "A": 1.1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 48960,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Infrared Film",
+    "id": 17,
+    "defaultChange": 46035,
+    "noise": 0,
+    "controls": {
+      "Stock": {
+        "options": {
+          "Soft": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Warm": {
+            "changedBytes": 29161,
+            "repeatDelta": 0
+          },
+          "Cool": {
+            "changedBytes": 29639,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Soft",
+        "B": "Warm",
+        "context": {},
+        "changedBytes": 29161,
+        "repeatDelta": 0
+      },
+      "Amount": {
+        "A": 0.9,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 39724,
+        "repeatDelta": 0
+      },
+      "Contrast": {
+        "A": 1.1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 42740,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Classic Film",
+    "id": 18,
+    "defaultChange": 43414,
+    "noise": 0,
+    "controls": {
+      "Stock": {
+        "options": {
+          "Soft": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Warm": {
+            "changedBytes": 27201,
+            "repeatDelta": 0
+          },
+          "Cool": {
+            "changedBytes": 30639,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Soft",
+        "B": "Warm",
+        "context": {},
+        "changedBytes": 27201,
+        "repeatDelta": 0
+      },
+      "Amount": {
+        "A": 0.9,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 34842,
+        "repeatDelta": 0
+      },
+      "Contrast": {
+        "A": 1.1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 39585,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Halation",
+    "id": 19,
+    "defaultChange": 19925,
+    "noise": 0,
+    "controls": {
+      "Threshold": {
+        "A": 160,
+        "B": 199,
+        "context": {},
+        "changedBytes": 12520,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 8,
+        "B": 47,
+        "context": {},
+        "changedBytes": 42919,
+        "repeatDelta": 0
+      },
+      "Intensity": {
+        "A": 1,
+        "B": 3.12,
+        "context": {},
+        "changedBytes": 28434,
+        "repeatDelta": 0
+      },
+      "Color": {
+        "A": "#ff4922",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 23280,
+        "repeatDelta": 0
+      },
+      "Knee": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 42010,
+        "repeatDelta": 0
+      },
+      "Boost": {
+        "A": 1,
+        "B": 3.9000000000000004,
+        "context": {},
+        "changedBytes": 16942,
+        "repeatDelta": 0
+      },
+      "BackgroundGain": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 44608,
+        "repeatDelta": 0
+      },
+      "Spread": {
+        "A": 0,
+        "B": 3.12,
+        "context": {},
+        "changedBytes": 29529,
+        "repeatDelta": 0
+      },
+      "Composite": {
+        "options": {
+          "Screen": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Add": {
+            "changedBytes": 20124,
+            "repeatDelta": 0
+          },
+          "Lighten": {
+            "changedBytes": 18516,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Screen",
+        "B": "Add",
+        "context": {},
+        "changedBytes": 20124,
+        "repeatDelta": 0
+      },
+      "GlobalDiffusion": {
+        "A": 0,
+        "B": 78,
+        "context": {},
+        "changedBytes": 46304,
+        "repeatDelta": 0
+      },
+      "Compensation": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 13613,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Film Grain",
+    "id": 20,
+    "defaultChange": 45096,
+    "noise": 0,
+    "controls": {
+      "Amount": {
+        "A": 0.32,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 45440,
+        "repeatDelta": 0
+      },
+      "Size": {
+        "A": 1,
+        "B": 9.47,
+        "context": {},
+        "changedBytes": 46239,
+        "repeatDelta": 0
+      },
+      "Chroma": {
+        "A": 0.2,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 44920,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 46166,
+        "repeatDelta": 0
+      },
+      "Midtones": {
+        "A": 0.7,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 8010,
+        "repeatDelta": 0
+      },
+      "Shadows": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 24463,
+        "repeatDelta": 0
+      },
+      "Mids": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 41562,
+        "repeatDelta": 0
+      },
+      "Highlights": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 15857,
+        "repeatDelta": 0
+      },
+      "Format": {
+        "options": {
+          "Digital": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "8 mm": {
+            "changedBytes": 45933,
+            "repeatDelta": 0
+          },
+          "16 mm": {
+            "changedBytes": 45927,
+            "repeatDelta": 0
+          },
+          "35 mm": {
+            "changedBytes": 46052,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Digital",
+        "B": "8 mm",
+        "context": {},
+        "changedBytes": 45933,
+        "repeatDelta": 0
+      },
+      "Crystals": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 41657,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Black & White",
+    "id": 21,
+    "defaultChange": 46468,
+    "noise": 0,
+    "controls": {
+      "Stock": {
+        "options": {
+          "Soft": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Warm": {
+            "changedBytes": 31852,
+            "repeatDelta": 0
+          },
+          "Cool": {
+            "changedBytes": 31643,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Soft",
+        "B": "Warm",
+        "context": {},
+        "changedBytes": 31852,
+        "repeatDelta": 0
+      },
+      "Amount": {
+        "A": 0.9,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 41093,
+        "repeatDelta": 0
+      },
+      "Contrast": {
+        "A": 1.1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 45187,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Vintage Film",
+    "id": 22,
+    "defaultChange": 48697,
+    "noise": 0,
+    "controls": {
+      "Stock": {
+        "options": {
+          "Soft": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Warm": {
+            "changedBytes": 32576,
+            "repeatDelta": 0
+          },
+          "Cool": {
+            "changedBytes": 32768,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Soft",
+        "B": "Warm",
+        "context": {},
+        "changedBytes": 32576,
+        "repeatDelta": 0
+      },
+      "Amount": {
+        "A": 0.9,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 42840,
+        "repeatDelta": 0
+      },
+      "Contrast": {
+        "A": 1.1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 48580,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Star glow",
+    "id": 23,
+    "defaultChange": 21577,
+    "noise": 0,
+    "controls": {
+      "Threshold": {
+        "A": 192,
+        "B": 199,
+        "context": {},
+        "changedBytes": 12708,
+        "repeatDelta": 0
+      },
+      "Rays": {
+        "A": 6,
+        "B": 10,
+        "context": {},
+        "changedBytes": 22615,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 10,
+        "B": 101,
+        "context": {},
+        "changedBytes": 20741,
+        "repeatDelta": 0
+      },
+      "Length": {
+        "A": 36,
+        "B": 117,
+        "context": {},
+        "changedBytes": 41976,
+        "repeatDelta": 0
+      },
+      "Intensity": {
+        "A": 1.8,
+        "B": 4.68,
+        "context": {},
+        "changedBytes": 22035,
+        "repeatDelta": 0
+      },
+      "Tint": {
+        "A": "#fff5e0",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 14755,
+        "repeatDelta": 0
+      },
+      "Knee": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 40506,
+        "repeatDelta": 0
+      },
+      "SampleDensity": {
+        "A": 8,
+        "B": 25,
+        "context": {},
+        "changedBytes": 26782,
+        "repeatDelta": 0
+      },
+      "AlternateLength": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 18761,
+        "repeatDelta": 0
+      },
+      "Falloff": {
+        "A": 1,
+        "B": 3.9220000000000006,
+        "context": {},
+        "changedBytes": 20843,
+        "repeatDelta": 0
+      },
+      "EndTint": {
+        "A": "#ffffff",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 14125,
+        "repeatDelta": 0
+      },
+      "GradientShift": {
+        "A": 0,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 6145,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Bloom",
+    "id": 24,
+    "defaultChange": 32994,
+    "noise": 0,
+    "controls": {
+      "Threshold": {
+        "A": 160,
+        "B": 199,
+        "context": {},
+        "changedBytes": 18119,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 12,
+        "B": 50,
+        "context": {},
+        "changedBytes": 46538,
+        "repeatDelta": 0
+      },
+      "Intensity": {
+        "A": 1,
+        "B": 3.12,
+        "context": {},
+        "changedBytes": 33603,
+        "repeatDelta": 0
+      },
+      "Knee": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 45210,
+        "repeatDelta": 0
+      },
+      "Boost": {
+        "A": 1,
+        "B": 3.9000000000000004,
+        "context": {},
+        "changedBytes": 20997,
+        "repeatDelta": 0
+      },
+      "BackgroundGain": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 44577,
+        "repeatDelta": 0
+      },
+      "Spread": {
+        "A": 0,
+        "B": 3.12,
+        "context": {},
+        "changedBytes": 33603,
+        "repeatDelta": 0
+      },
+      "Composite": {
+        "options": {
+          "Screen": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Add": {
+            "changedBytes": 25195,
+            "repeatDelta": 0
+          },
+          "Lighten": {
+            "changedBytes": 29826,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Screen",
+        "B": "Add",
+        "context": {},
+        "changedBytes": 25195,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Vignette",
+    "id": 25,
+    "defaultChange": 33931,
+    "noise": 0,
+    "controls": {
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 35290,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 35232,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 0.6,
+        "B": 1.2480000000000002,
+        "context": {},
+        "changedBytes": 33931,
+        "repeatDelta": 0
+      },
+      "Softness": {
+        "A": 0.4,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 33265,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 0.65,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 31870,
+        "repeatDelta": 0
+      },
+      "Color": {
+        "A": "#100820",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 34619,
+        "repeatDelta": 0
+      },
+      "Transparent": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 45638,
+        "repeatDelta": 0
+      },
+      "Shape": {
+        "options": {
+          "Ellipse": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Rectangle": {
+            "changedBytes": 29563,
+            "repeatDelta": 0
+          },
+          "Diamond": {
+            "changedBytes": 27606,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Ellipse",
+        "B": "Rectangle",
+        "context": {},
+        "changedBytes": 29563,
+        "repeatDelta": 0
+      },
+      "Aspect": {
+        "A": 1,
+        "B": 3.9220000000000006,
+        "context": {},
+        "changedBytes": 31342,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 0,
+        "B": 101,
+        "context": {
+          "Aspect": 1.5
+        },
+        "changedBytes": 29066,
+        "repeatDelta": 0
+      },
+      "Composite": {
+        "options": {
+          "Normal": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Multiply": {
+            "changedBytes": 31016,
+            "repeatDelta": 0
+          },
+          "Screen": {
+            "changedBytes": 31124,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Normal",
+        "B": "Multiply",
+        "context": {},
+        "changedBytes": 31016,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Apple II",
+    "id": 26,
+    "defaultChange": 48948,
+    "noise": 0,
+    "controls": {
+      "Mode": {
+        "options": {
+          "Color": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Mono": {
+            "changedBytes": 49152,
+            "repeatDelta": 0
+          },
+          "Double Hi-Res": {
+            "changedBytes": 47634,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Color",
+        "B": "Mono",
+        "context": {},
+        "changedBytes": 49152,
+        "repeatDelta": 0
+      },
+      "Scale": {
+        "A": 3,
+        "B": 13,
+        "context": {},
+        "changedBytes": 32014,
+        "repeatDelta": 0
+      },
+      "Dither": {
+        "A": 0.65,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 4323,
+        "repeatDelta": 0
+      },
+      "Raster43": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 5832,
+        "repeatDelta": 0
+      },
+      "Priority": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 15420,
+        "repeatDelta": 0
+      },
+      "Pattern": {
+        "options": {
+          "Bayer": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Lines": {
+            "changedBytes": 24453,
+            "repeatDelta": 0
+          },
+          "Checker": {
+            "changedBytes": 22287,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Bayer",
+        "B": "Lines",
+        "context": {},
+        "changedBytes": 24453,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "MacPaint",
+    "id": 27,
+    "defaultChange": 45024,
+    "noise": 0,
+    "controls": {
+      "Scale": {
+        "A": 2,
+        "B": 16,
+        "context": {},
+        "changedBytes": 16404,
+        "repeatDelta": 0
+      },
+      "Contrast": {
+        "A": 1.25,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 4440,
+        "repeatDelta": 0
+      },
+      "Pattern": {
+        "options": {
+          "Weave": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Dots": {
+            "changedBytes": 14700,
+            "repeatDelta": 0
+          },
+          "Bars": {
+            "changedBytes": 16812,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Weave",
+        "B": "Dots",
+        "context": {},
+        "changedBytes": 14700,
+        "repeatDelta": 0
+      },
+      "Threshold": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 10476,
+        "repeatDelta": 0
+      },
+      "Grain": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 7644,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {
+          "Grain": 0.5
+        },
+        "changedBytes": 6996,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "VHS",
+    "id": 28,
+    "defaultChange": 18861,
+    "noise": 0,
+    "controls": {
+      "Wobble": {
+        "A": 7,
+        "B": 78,
+        "context": {},
+        "changedBytes": 26827,
+        "repeatDelta": 0
+      },
+      "Bleed": {
+        "A": 5,
+        "B": 78,
+        "context": {},
+        "changedBytes": 18252,
+        "repeatDelta": 0
+      },
+      "Dropout": {
+        "A": 0.07,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 33984,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 19533,
+        "repeatDelta": 0
+      },
+      "Tracking": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 21317,
+        "repeatDelta": 0
+      },
+      "Crease": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 1007,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "ASCII",
+    "id": 29,
+    "defaultChange": 50193,
+    "noise": 0,
+    "controls": {
+      "Size": {
+        "A": 11,
+        "B": 63,
+        "context": {},
+        "changedBytes": 16017,
+        "repeatDelta": 0
+      },
+      "Glyphs": {
+        "A": " .:-=+*#%@",
+        "B": "1A7",
+        "context": {},
+        "changedBytes": 24546,
+        "repeatDelta": 0
+      },
+      "Original": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 12455,
+        "repeatDelta": 0
+      },
+      "Ink": {
+        "A": "#91ff81",
+        "B": "#28fc14",
+        "context": {
+          "Original": false
+        },
+        "changedBytes": 12501,
+        "repeatDelta": 0
+      },
+      "Paper": {
+        "A": "#131418",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 46832,
+        "repeatDelta": 0
+      },
+      "Contrast": {
+        "A": 1.2,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 9651,
+        "repeatDelta": 0
+      },
+      "Aspect": {
+        "A": 0.6,
+        "B": 1.604,
+        "context": {},
+        "changedBytes": 13043,
+        "repeatDelta": 0
+      },
+      "Threshold": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 13569,
+        "repeatDelta": 0
+      },
+      "Invert": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 27054,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Dither",
+    "id": 30,
+    "defaultChange": 48922,
+    "noise": 0,
+    "controls": {
+      "Colors": {
+        "A": 4,
+        "B": 14,
+        "context": {},
+        "changedBytes": 45912,
+        "repeatDelta": 0
+      },
+      "Palette": {
+        "options": {
+          "Ocean": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Mono": {
+            "changedBytes": 41872,
+            "repeatDelta": 0
+          },
+          "Forest": {
+            "changedBytes": 49152,
+            "repeatDelta": 0
+          },
+          "Sunset": {
+            "changedBytes": 46248,
+            "repeatDelta": 0
+          },
+          "Game": {
+            "changedBytes": 49152,
+            "repeatDelta": 0
+          },
+          "Custom": {
+            "changedBytes": 49152,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Ocean",
+        "B": "Mono",
+        "context": {},
+        "changedBytes": 41872,
+        "repeatDelta": 0
+      },
+      "Dark": {
+        "A": "#152348",
+        "B": "#28fc14",
+        "context": {
+          "Palette": "Custom"
+        },
+        "changedBytes": 44736,
+        "repeatDelta": 0
+      },
+      "Light": {
+        "A": "#faf6a2",
+        "B": "#28fc14",
+        "context": {
+          "Palette": "Custom"
+        },
+        "changedBytes": 40440,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 0.65,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 1320,
+        "repeatDelta": 0
+      },
+      "Gamma": {
+        "A": 1,
+        "B": 2.362,
+        "context": {},
+        "changedBytes": 32688,
+        "repeatDelta": 0
+      },
+      "Scale": {
+        "A": 2,
+        "B": 16,
+        "context": {},
+        "changedBytes": 13164,
+        "repeatDelta": 0
+      },
+      "Pattern": {
+        "options": {
+          "Bayer": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Random": {
+            "changedBytes": 10752,
+            "repeatDelta": 0
+          },
+          "Cross": {
+            "changedBytes": 7020,
+            "repeatDelta": 0
+          },
+          "Dots": {
+            "changedBytes": 9720,
+            "repeatDelta": 0
+          },
+          "Lines": {
+            "changedBytes": 9552,
+            "repeatDelta": 0
+          },
+          "Checker": {
+            "changedBytes": 6972,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Bayer",
+        "B": "Random",
+        "context": {},
+        "changedBytes": 10752,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {
+          "Pattern": "Random"
+        },
+        "changedBytes": 11028,
+        "repeatDelta": 0
+      },
+      "Distance": {
+        "options": {
+          "Luma": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "RGB": {
+            "changedBytes": 11220,
+            "repeatDelta": 0
+          },
+          "Perceptual": {
+            "changedBytes": 8556,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Luma",
+        "B": "RGB",
+        "context": {},
+        "changedBytes": 11220,
+        "repeatDelta": 0
+      },
+      "Invert": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 41604,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "CRT screen",
+    "id": 31,
+    "defaultChange": 46511,
+    "noise": 0,
+    "controls": {
+      "Curvature": {
+        "A": 0.22,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 19987,
+        "repeatDelta": 0
+      },
+      "Scanlines": {
+        "A": 0.48,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 39284,
+        "repeatDelta": 0
+      },
+      "Pitch": {
+        "A": 3,
+        "B": 11,
+        "context": {},
+        "changedBytes": 38353,
+        "repeatDelta": 0
+      },
+      "Phosphor": {
+        "A": 0.3,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 26322,
+        "repeatDelta": 0
+      },
+      "ShadowMask": {
+        "options": {
+          "Stripe": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Slot": {
+            "changedBytes": 17726,
+            "repeatDelta": 0
+          },
+          "Triad": {
+            "changedBytes": 13082,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Stripe",
+        "B": "Slot",
+        "context": {},
+        "changedBytes": 17726,
+        "repeatDelta": 0
+      },
+      "Brightness": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 39408,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "NTSC",
+    "id": 32,
+    "defaultChange": 44946,
+    "noise": 0,
+    "controls": {
+      "Bleed": {
+        "A": 5,
+        "B": 31,
+        "context": {},
+        "changedBytes": 17033,
+        "repeatDelta": 0
+      },
+      "Ringing": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 13986,
+        "repeatDelta": 0
+      },
+      "Noise": {
+        "A": 0.2,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 45739,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 45416,
+        "repeatDelta": 0
+      },
+      "Scanlines": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 22260,
+        "repeatDelta": 0
+      },
+      "Warp": {
+        "A": 0,
+        "B": 16,
+        "context": {},
+        "changedBytes": 19363,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "LED screen",
+    "id": 33,
+    "defaultChange": 50011,
+    "noise": 0,
+    "controls": {
+      "Scale": {
+        "A": 9,
+        "B": 47,
+        "context": {},
+        "changedBytes": 43310,
+        "repeatDelta": 0
+      },
+      "Gap": {
+        "A": 0.15,
+        "B": 0.741,
+        "context": {},
+        "changedBytes": 23760,
+        "repeatDelta": 0
+      },
+      "Round": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 19007,
+        "repeatDelta": 0
+      },
+      "Brightness": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 23667,
+        "repeatDelta": 0
+      },
+      "GridColor": {
+        "A": "#0a0a0a",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 22272,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Pixel sort",
+    "id": 34,
+    "defaultChange": 18040,
+    "noise": 0,
+    "controls": {
+      "Angle": {
+        "A": 180,
+        "B": 281,
+        "context": {},
+        "changedBytes": 24976,
+        "repeatDelta": 0
+      },
+      "MaskBy": {
+        "options": {
+          "Brightness": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Hue": {
+            "changedBytes": 17928,
+            "repeatDelta": 0
+          },
+          "Saturation": {
+            "changedBytes": 14744,
+            "repeatDelta": 0
+          },
+          "Key": {
+            "changedBytes": 22252,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Brightness",
+        "B": "Hue",
+        "context": {},
+        "changedBytes": 17928,
+        "repeatDelta": 0
+      },
+      "Low": {
+        "A": 0.18,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 18040,
+        "repeatDelta": 0
+      },
+      "High": {
+        "A": 0.86,
+        "B": 0.3,
+        "context": {},
+        "changedBytes": 17992,
+        "repeatDelta": 0
+      },
+      "Invert": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 22568,
+        "repeatDelta": 0
+      },
+      "SortBy": {
+        "options": {
+          "Brightness": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Hue": {
+            "changedBytes": 16048,
+            "repeatDelta": 0
+          },
+          "Saturation": {
+            "changedBytes": 17736,
+            "repeatDelta": 0
+          },
+          "Key": {
+            "changedBytes": 14744,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Brightness",
+        "B": "Hue",
+        "context": {},
+        "changedBytes": 16048,
+        "repeatDelta": 0
+      },
+      "Key": {
+        "A": "#ff0033",
+        "B": "#28fc14",
+        "context": {
+          "MaskBy": "Key",
+          "SortBy": "Key"
+        },
+        "changedBytes": 17592,
+        "repeatDelta": 0
+      },
+      "Reverse": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 18040,
+        "repeatDelta": 0
+      },
+      "Segment": {
+        "A": 0,
+        "B": 5,
+        "context": {},
+        "changedBytes": 17688,
+        "repeatDelta": 0
+      },
+      "Breaks": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 18003,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {
+          "Breaks": 0.25
+        },
+        "changedBytes": 9240,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Grid split",
+    "id": 35,
+    "defaultChange": 30291,
+    "noise": 0,
+    "controls": {
+      "Density": {
+        "A": 4,
+        "B": 31,
+        "context": {},
+        "changedBytes": 46868,
+        "repeatDelta": 0
+      },
+      "Aspect": {
+        "A": 0,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 26995,
+        "repeatDelta": 0
+      },
+      "UVx": {
+        "A": 0.35,
+        "B": 1.6799999999999997,
+        "context": {},
+        "changedBytes": 27719,
+        "repeatDelta": 0
+      },
+      "UVy": {
+        "A": -0.4,
+        "B": 1.6799999999999997,
+        "context": {},
+        "changedBytes": 35973,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 30727,
+        "repeatDelta": 0
+      },
+      "Scale": {
+        "A": 1,
+        "B": 3.142,
+        "context": {},
+        "changedBytes": 24282,
+        "repeatDelta": 0
+      },
+      "Rotate": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 26506,
+        "repeatDelta": 0
+      },
+      "Wrap": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 2044,
+        "repeatDelta": 0
+      },
+      "Layout": {
+        "options": {
+          "Random": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Mapped": {
+            "changedBytes": 24091,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Random",
+        "B": "Mapped",
+        "context": {},
+        "changedBytes": 24091,
+        "repeatDelta": 0
+      },
+      "Offsets": {
+        "A": "0,0",
+        "B": ".52,.2",
+        "context": {
+          "Layout": "Mapped"
+        },
+        "changedBytes": 21340,
+        "repeatDelta": 0
+      },
+      "Guide": {
+        "options": {
+          "Lattice": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Frames": {
+            "changedBytes": 14749,
+            "repeatDelta": 0
+          },
+          "Off": {
+            "changedBytes": 6106,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Lattice",
+        "B": "Frames",
+        "context": {},
+        "changedBytes": 14749,
+        "repeatDelta": 0
+      },
+      "Stroke": {
+        "A": 2,
+        "B": 23.400000000000002,
+        "context": {},
+        "changedBytes": 41379,
+        "repeatDelta": 0
+      },
+      "Gap": {
+        "A": 4,
+        "B": 47,
+        "context": {
+          "Guide": "Frames"
+        },
+        "changedBytes": 44831,
+        "repeatDelta": 0
+      },
+      "Color": {
+        "A": "#ffffff",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 5952,
+        "repeatDelta": 0
+      },
+      "StretchX": {
+        "A": 1,
+        "B": 3.142,
+        "context": {},
+        "changedBytes": 16926,
+        "repeatDelta": 0
+      },
+      "StretchY": {
+        "A": 1,
+        "B": 3.142,
+        "context": {},
+        "changedBytes": 10800,
+        "repeatDelta": 0
+      },
+      "Irregularity": {
+        "A": 0,
+        "B": 0.663,
+        "context": {},
+        "changedBytes": 24822,
+        "repeatDelta": 0
+      },
+      "Variation": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 15163,
+        "repeatDelta": 0
+      },
+      "Hidden": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 36150,
+        "repeatDelta": 0
+      },
+      "Background": {
+        "A": "#181818",
+        "B": "#28fc14",
+        "context": {
+          "Hidden": 0.4
+        },
+        "changedBytes": 21600,
+        "repeatDelta": 0
+      },
+      "Reveal": {
+        "A": false,
+        "B": true,
+        "context": {
+          "Hidden": 0.4
+        },
+        "changedBytes": 22950,
+        "repeatDelta": 0
+      },
+      "Marker": {
+        "options": {
+          "Off": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Circle": {
+            "changedBytes": 2590,
+            "repeatDelta": 0
+          },
+          "Square": {
+            "changedBytes": 3187,
+            "repeatDelta": 0
+          },
+          "Cross": {
+            "changedBytes": 1396,
+            "repeatDelta": 0
+          },
+          "Diamond": {
+            "changedBytes": 1992,
+            "repeatDelta": 0
+          },
+          "Triangle": {
+            "changedBytes": 1604,
+            "repeatDelta": 0
+          },
+          "Ring": {
+            "changedBytes": 2395,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Off",
+        "B": "Circle",
+        "context": {},
+        "changedBytes": 2590,
+        "repeatDelta": 0
+      },
+      "MarkerColor": {
+        "A": "#ff3654",
+        "B": "#28fc14",
+        "context": {
+          "Marker": "Circle"
+        },
+        "changedBytes": 2496,
+        "repeatDelta": 0
+      },
+      "MarkerSize": {
+        "A": 4,
+        "B": 33,
+        "context": {
+          "Marker": "Circle"
+        },
+        "changedBytes": 46050,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "JPEG glitch",
+    "id": 36,
+    "defaultChange": 46233,
+    "noise": 0,
+    "controls": {
+      "Compression": {
+        "A": 0.6,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 42693,
+        "repeatDelta": 0
+      },
+      "Corruption": {
+        "A": 0.2,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 10636,
+        "repeatDelta": 0
+      },
+      "Mismatch": {
+        "A": 12,
+        "B": 78,
+        "context": {},
+        "changedBytes": 3016,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 7113,
+        "repeatDelta": 0
+      },
+      "QuantDamage": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 41282,
+        "repeatDelta": 0
+      },
+      "Block": {
+        "A": 8,
+        "B": 50,
+        "context": {},
+        "changedBytes": 4557,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Frame drop",
+    "id": 37,
+    "defaultChange": 0,
+    "noise": 0,
+    "controls": {}
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Modulation",
+    "id": 38,
+    "defaultChange": 48453,
+    "noise": 0,
+    "controls": {
+      "Frequency": {
+        "A": 45,
+        "B": 234,
+        "context": {},
+        "changedBytes": 48517,
+        "repeatDelta": 0
+      },
+      "Amplitude": {
+        "A": 0.7,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 46421,
+        "repeatDelta": 0
+      },
+      "Phase": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 48954,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 48731,
+        "repeatDelta": 0
+      },
+      "Sensitivity": {
+        "A": 2,
+        "B": 7.800000000000001,
+        "context": {},
+        "changedBytes": 44665,
+        "repeatDelta": 0
+      },
+      "Wave": {
+        "options": {
+          "Sine": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Square": {
+            "changedBytes": 45873,
+            "repeatDelta": 0
+          },
+          "Triangle": {
+            "changedBytes": 48228,
+            "repeatDelta": 0
+          },
+          "Saw": {
+            "changedBytes": 49084,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Sine",
+        "B": "Square",
+        "context": {},
+        "changedBytes": 45873,
+        "repeatDelta": 0
+      },
+      "Red": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 16171,
+        "repeatDelta": 0
+      },
+      "Green": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 16157,
+        "repeatDelta": 0
+      },
+      "Blue": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 16125,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Glitch",
+    "id": 39,
+    "defaultChange": 17574,
+    "noise": 0,
+    "controls": {
+      "Angle": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 24944,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 45,
+        "B": 156,
+        "context": {},
+        "changedBytes": 12953,
+        "repeatDelta": 0
+      },
+      "Threshold": {
+        "A": 0.62,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 3739,
+        "repeatDelta": 0
+      },
+      "Height": {
+        "A": 9,
+        "B": 70,
+        "context": {},
+        "changedBytes": 10923,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 19620,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "RGB Shift",
+    "id": 40,
+    "defaultChange": 11044,
+    "noise": 0,
+    "controls": {
+      "Distance": {
+        "A": 6,
+        "B": 78,
+        "context": {},
+        "changedBytes": 18087,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 16568,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Stripe",
+    "id": 41,
+    "defaultChange": 19746,
+    "noise": 0,
+    "controls": {
+      "Mode": {
+        "options": {
+          "Straight": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Circle": {
+            "changedBytes": 21600,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Straight",
+        "B": "Circle",
+        "context": {},
+        "changedBytes": 21600,
+        "repeatDelta": 0
+      },
+      "Pitch": {
+        "A": 10,
+        "B": 94,
+        "context": {},
+        "changedBytes": 24674,
+        "repeatDelta": 0
+      },
+      "Width": {
+        "A": 0.4,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 18926,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 45,
+        "B": 101,
+        "context": {},
+        "changedBytes": 23763,
+        "repeatDelta": 0
+      },
+      "Color": {
+        "A": "#181521",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 19770,
+        "repeatDelta": 0
+      },
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {
+          "Mode": "Circle"
+        },
+        "changedBytes": 25524,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {
+          "Mode": "Circle"
+        },
+        "changedBytes": 25525,
+        "repeatDelta": 0
+      },
+      "Offset": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 21831,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Crystal prism",
+    "id": 42,
+    "defaultChange": 42825,
+    "noise": 0,
+    "controls": {
+      "Facets": {
+        "A": 7,
+        "B": 19,
+        "context": {},
+        "changedBytes": 6334,
+        "repeatDelta": 0
+      },
+      "Spin": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 51664,
+        "repeatDelta": 0
+      },
+      "Scale": {
+        "A": 1,
+        "B": 2.384,
+        "context": {},
+        "changedBytes": 21647,
+        "repeatDelta": 0
+      },
+      "Chroma": {
+        "A": 4,
+        "B": 31,
+        "context": {},
+        "changedBytes": 7054,
+        "repeatDelta": 0
+      },
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 17392,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 56447,
+        "repeatDelta": 0
+      },
+      "Irregularity": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 25426,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {
+          "Irregularity": 0.5
+        },
+        "changedBytes": 19864,
+        "repeatDelta": 0
+      },
+      "TiltX": {
+        "A": 0,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 8596,
+        "repeatDelta": 0
+      },
+      "TiltY": {
+        "A": 0,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 34138,
+        "repeatDelta": 0
+      },
+      "Roundness": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 38259,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Scatter",
+    "id": 43,
+    "defaultChange": 51101,
+    "noise": 0,
+    "controls": {
+      "Pitch": {
+        "A": 12,
+        "B": 79,
+        "context": {},
+        "changedBytes": 26901,
+        "repeatDelta": 0
+      },
+      "Spread": {
+        "A": 0.45,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 27898,
+        "repeatDelta": 0
+      },
+      "Size": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 27316,
+        "repeatDelta": 0
+      },
+      "Shape": {
+        "options": {
+          "Circle": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Square": {
+            "changedBytes": 15260,
+            "repeatDelta": 0
+          },
+          "Star": {
+            "changedBytes": 28159,
+            "repeatDelta": 0
+          },
+          "Brush": {
+            "changedBytes": 28441,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Circle",
+        "B": "Square",
+        "context": {},
+        "changedBytes": 15260,
+        "repeatDelta": 0
+      },
+      "Original": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 41210,
+        "repeatDelta": 0
+      },
+      "Ink": {
+        "A": "#12131c",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 34090,
+        "repeatDelta": 0
+      },
+      "Paper": {
+        "A": "#fff9ec",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 23150,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 24007,
+        "repeatDelta": 0
+      },
+      "Threshold": {
+        "A": 1,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 1188,
+        "repeatDelta": 0
+      },
+      "Rotation": {
+        "A": -34,
+        "B": 101,
+        "context": {
+          "Shape": "Brush"
+        },
+        "changedBytes": 18831,
+        "repeatDelta": 0
+      },
+      "Variation": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 25448,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Displacement",
+    "id": 44,
+    "defaultChange": 22674,
+    "noise": 0,
+    "controls": {
+      "Map": {
+        "options": {
+          "Fold": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Grain": {
+            "changedBytes": 22518,
+            "repeatDelta": 0
+          },
+          "Glass": {
+            "changedBytes": 22007,
+            "repeatDelta": 0
+          },
+          "Wave": {
+            "changedBytes": 23814,
+            "repeatDelta": 0
+          },
+          "Luma": {
+            "changedBytes": 22770,
+            "repeatDelta": 0
+          },
+          "Lines": {
+            "changedBytes": 23896,
+            "repeatDelta": 0
+          },
+          "Scan": {
+            "changedBytes": 22606,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Fold",
+        "B": "Grain",
+        "context": {},
+        "changedBytes": 22518,
+        "repeatDelta": 0
+      },
+      "Scale": {
+        "A": 48,
+        "B": 187,
+        "context": {
+          "Map": "Glass"
+        },
+        "changedBytes": 13606,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {
+          "Map": "Glass"
+        },
+        "changedBytes": 24458,
+        "repeatDelta": 0
+      },
+      "Amount": {
+        "A": 11,
+        "B": 78,
+        "context": {},
+        "changedBytes": 40979,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 28,
+        "B": 101,
+        "context": {},
+        "changedBytes": 22719,
+        "repeatDelta": 0
+      },
+      "Scan": {
+        "A": "",
+        "B": "probe",
+        "context": {},
+        "changedBytes": 22606,
+        "repeatDelta": 0
+      },
+      "Fit": {
+        "options": {
+          "Fill": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Stretch": {
+            "changedBytes": 15650,
+            "repeatDelta": 0
+          },
+          "Tile": {
+            "changedBytes": 25451,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Fill",
+        "B": "Stretch",
+        "context": {
+          "Map": "Scan",
+          "Scan": "probe",
+          "Zoom": 0.6
+        },
+        "changedBytes": 15650,
+        "repeatDelta": 0
+      },
+      "Zoom": {
+        "A": 0.6,
+        "B": 3.911,
+        "context": {
+          "Map": "Scan",
+          "Scan": "probe",
+          "Zoom": 0.6
+        },
+        "changedBytes": 25606,
+        "repeatDelta": 0
+      },
+      "MapCurve": {
+        "A": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {},
+        "changedBytes": 28357,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Reeded glass",
+    "id": 45,
+    "defaultChange": 18039,
+    "noise": 0,
+    "controls": {
+      "Pitch": {
+        "A": 19,
+        "B": 125,
+        "context": {},
+        "changedBytes": 19505,
+        "repeatDelta": 0
+      },
+      "Refraction": {
+        "A": 10,
+        "B": 78,
+        "context": {},
+        "changedBytes": 25585,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 27942,
+        "repeatDelta": 0
+      },
+      "Chroma": {
+        "A": 2,
+        "B": 78,
+        "context": {},
+        "changedBytes": 17292,
+        "repeatDelta": 0
+      },
+      "Pattern": {
+        "options": {
+          "Sine": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Triangle": {
+            "changedBytes": 13815,
+            "repeatDelta": 0
+          },
+          "Saw": {
+            "changedBytes": 21571,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Sine",
+        "B": "Triangle",
+        "context": {},
+        "changedBytes": 13815,
+        "repeatDelta": 0
+      },
+      "Reflection": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 48976,
+        "repeatDelta": 0
+      },
+      "Phase": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 20732,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Elastic grid",
+    "id": 46,
+    "defaultChange": 25797,
+    "noise": 0,
+    "controls": {
+      "GridX": {
+        "A": 4,
+        "B": 19,
+        "context": {},
+        "changedBytes": 13621,
+        "repeatDelta": 0
+      },
+      "GridY": {
+        "A": 3,
+        "B": 19,
+        "context": {},
+        "changedBytes": 16562,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 24,
+        "B": 78,
+        "context": {},
+        "changedBytes": 34145,
+        "repeatDelta": 0
+      },
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 21478,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 20990,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 0.6,
+        "B": 0.7822,
+        "context": {},
+        "changedBytes": 19302,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Cubify",
+    "id": 47,
+    "defaultChange": 37804,
+    "noise": 0,
+    "controls": {
+      "Scale": {
+        "A": 18,
+        "B": 117,
+        "context": {},
+        "changedBytes": 38134,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 21,
+        "B": 78,
+        "context": {},
+        "changedBytes": 42551,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 42111,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Ripple",
+    "id": 48,
+    "defaultChange": 19494,
+    "noise": 0,
+    "controls": {
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 23445,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 23255,
+        "repeatDelta": 0
+      },
+      "Frequency": {
+        "A": 8,
+        "B": 63,
+        "context": {},
+        "changedBytes": 21450,
+        "repeatDelta": 0
+      },
+      "Phase": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 25196,
+        "repeatDelta": 0
+      },
+      "Intensity": {
+        "A": 9,
+        "B": 78,
+        "context": {},
+        "changedBytes": 39005,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Transform",
+    "id": 49,
+    "defaultChange": 34309,
+    "noise": 0,
+    "controls": {
+      "Scale": {
+        "A": 0.87,
+        "B": 4.691,
+        "context": {},
+        "changedBytes": 45389,
+        "repeatDelta": 0
+      },
+      "Rotation": {
+        "A": -8,
+        "B": 101,
+        "context": {},
+        "changedBytes": 43387,
+        "repeatDelta": 0
+      },
+      "Mirror": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 25092,
+        "repeatDelta": 0
+      },
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 40409,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 46033,
+        "repeatDelta": 0
+      },
+      "InputX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 35190,
+        "repeatDelta": 0
+      },
+      "InputY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 41824,
+        "repeatDelta": 0
+      },
+      "Transparent": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 14856,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Polar to rectangular",
+    "id": 50,
+    "defaultChange": 46682,
+    "noise": 0,
+    "controls": {
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 29662,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 46192,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 0.58,
+        "B": 1.181,
+        "context": {},
+        "changedBytes": 33505,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 10,
+        "B": 101,
+        "context": {},
+        "changedBytes": 44865,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Pinch",
+    "id": 51,
+    "defaultChange": 13582,
+    "noise": 0,
+    "controls": {
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 16423,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 15245,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 0.58,
+        "B": 1.181,
+        "context": {},
+        "changedBytes": 25775,
+        "repeatDelta": 0
+      },
+      "Pinch": {
+        "A": 0.65,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 3652,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Perspective",
+    "id": 52,
+    "defaultChange": 21694,
+    "noise": 0,
+    "controls": {
+      "TiltX": {
+        "A": 0.35,
+        "B": 0.4480000000000002,
+        "context": {},
+        "changedBytes": 10301,
+        "repeatDelta": 0
+      },
+      "TiltY": {
+        "A": 0.15,
+        "B": 0.4480000000000002,
+        "context": {},
+        "changedBytes": 18645,
+        "repeatDelta": 0
+      },
+      "Shear": {
+        "A": 0.12,
+        "B": 0.41999999999999993,
+        "context": {},
+        "changedBytes": 16076,
+        "repeatDelta": 0
+      },
+      "TLX": {
+        "A": 0,
+        "B": 1.06,
+        "context": {},
+        "changedBytes": 58817,
+        "repeatDelta": 0
+      },
+      "TLY": {
+        "A": 0,
+        "B": 1.06,
+        "context": {},
+        "changedBytes": 58817,
+        "repeatDelta": 0
+      },
+      "TRX": {
+        "A": 1,
+        "B": 1.06,
+        "context": {},
+        "changedBytes": 16582,
+        "repeatDelta": 0
+      },
+      "TRY": {
+        "A": 0,
+        "B": 1.06,
+        "context": {},
+        "changedBytes": 58471,
+        "repeatDelta": 0
+      },
+      "BRX": {
+        "A": 1,
+        "B": 1.06,
+        "context": {},
+        "changedBytes": 11273,
+        "repeatDelta": 0
+      },
+      "BRY": {
+        "A": 1,
+        "B": 1.06,
+        "context": {},
+        "changedBytes": 17740,
+        "repeatDelta": 0
+      },
+      "BLX": {
+        "A": 0,
+        "B": 1.06,
+        "context": {},
+        "changedBytes": 58368,
+        "repeatDelta": 0
+      },
+      "BLY": {
+        "A": 1,
+        "B": 1.06,
+        "context": {},
+        "changedBytes": 17857,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Swirl",
+    "id": 53,
+    "defaultChange": 27491,
+    "noise": 0,
+    "controls": {
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 30334,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 30287,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 0.58,
+        "B": 1.181,
+        "context": {},
+        "changedBytes": 41479,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 130,
+        "B": 101,
+        "context": {},
+        "changedBytes": 14148,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Rectangular to polar",
+    "id": 54,
+    "defaultChange": 46394,
+    "noise": 0,
+    "controls": {
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 48510,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 48768,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 0.58,
+        "B": 1.181,
+        "context": {},
+        "changedBytes": 46558,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 10,
+        "B": 101,
+        "context": {},
+        "changedBytes": 26515,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Paper texture",
+    "id": 55,
+    "defaultChange": 47464,
+    "noise": 0,
+    "controls": {
+      "Paper": {
+        "A": "#f2eded",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 44596,
+        "repeatDelta": 0
+      },
+      "Sheet": {
+        "A": 209,
+        "B": 709,
+        "context": {},
+        "changedBytes": 46167,
+        "repeatDelta": 0
+      },
+      "Grain": {
+        "A": 0.34,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 45159,
+        "repeatDelta": 0
+      },
+      "Fiber": {
+        "A": 0.4,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 43749,
+        "repeatDelta": 0
+      },
+      "Opaque": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 8131,
+        "repeatDelta": 0
+      },
+      "Backing": {
+        "A": "#ffffff",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 5781,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 45844,
+        "repeatDelta": 0
+      },
+      "Direction": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 46011,
+        "repeatDelta": 0
+      },
+      "FiberLength": {
+        "A": 4,
+        "B": 50,
+        "context": {},
+        "changedBytes": 43919,
+        "repeatDelta": 0
+      },
+      "Curl": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 41534,
+        "repeatDelta": 0
+      },
+      "Density": {
+        "A": 1,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 9486,
+        "repeatDelta": 0
+      },
+      "Mottling": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 46757,
+        "repeatDelta": 0
+      },
+      "CloudSize": {
+        "A": 24,
+        "B": 125,
+        "context": {
+          "Mottling": 0.5
+        },
+        "changedBytes": 47183,
+        "repeatDelta": 0
+      },
+      "Pattern": {
+        "options": {
+          "Off": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Wire": {
+            "changedBytes": 37390,
+            "repeatDelta": 0
+          },
+          "Laid": {
+            "changedBytes": 35878,
+            "repeatDelta": 0
+          },
+          "Linen": {
+            "changedBytes": 26964,
+            "repeatDelta": 0
+          },
+          "Canvas": {
+            "changedBytes": 43729,
+            "repeatDelta": 0
+          },
+          "Hammered": {
+            "changedBytes": 46330,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Off",
+        "B": "Wire",
+        "context": {},
+        "changedBytes": 37390,
+        "repeatDelta": 0
+      },
+      "PatternSize": {
+        "A": 8,
+        "B": 50,
+        "context": {
+          "Pattern": "Wire"
+        },
+        "changedBytes": 46602,
+        "repeatDelta": 0
+      },
+      "Relief": {
+        "A": 0.4,
+        "B": 0.78,
+        "context": {
+          "Pattern": "Wire"
+        },
+        "changedBytes": 36485,
+        "repeatDelta": 0
+      },
+      "LightAngle": {
+        "A": 45,
+        "B": 101,
+        "context": {
+          "Pattern": "Wire"
+        },
+        "changedBytes": 40637,
+        "repeatDelta": 0
+      },
+      "Sheen": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 45044,
+        "repeatDelta": 0
+      },
+      "InkTexture": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 38558,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Bevel",
+    "id": 56,
+    "defaultChange": 23616,
+    "noise": 0,
+    "controls": {
+      "From": {
+        "options": {
+          "Luma": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Alpha": {
+            "changedBytes": 29160,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Luma",
+        "B": "Alpha",
+        "context": {},
+        "changedBytes": 29160,
+        "repeatDelta": 0
+      },
+      "Size": {
+        "A": 3,
+        "B": 31,
+        "context": {},
+        "changedBytes": 46493,
+        "repeatDelta": 0
+      },
+      "Depth": {
+        "A": 2,
+        "B": 6.24,
+        "context": {},
+        "changedBytes": 17944,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 40,
+        "B": 101,
+        "context": {},
+        "changedBytes": 21715,
+        "repeatDelta": 0
+      },
+      "Invert": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 27036,
+        "repeatDelta": 0
+      },
+      "Direction": {
+        "options": {
+          "Both": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Inner": {
+            "changedBytes": 21713,
+            "repeatDelta": 0
+          },
+          "Outer": {
+            "changedBytes": 19287,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Both",
+        "B": "Inner",
+        "context": {},
+        "changedBytes": 21713,
+        "repeatDelta": 0
+      },
+      "Profile": {
+        "options": {
+          "Linear": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Round": {
+            "changedBytes": 16945,
+            "repeatDelta": 0
+          },
+          "Cove": {
+            "changedBytes": 22757,
+            "repeatDelta": 0
+          },
+          "Ridge": {
+            "changedBytes": 21150,
+            "repeatDelta": 0
+          },
+          "Cone": {
+            "changedBytes": 10482,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Linear",
+        "B": "Round",
+        "context": {},
+        "changedBytes": 16945,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Paper cutout",
+    "id": 57,
+    "defaultChange": 31429,
+    "noise": 0,
+    "controls": {
+      "Columns": {
+        "A": 3,
+        "B": 25,
+        "context": {},
+        "changedBytes": 28791,
+        "repeatDelta": 0
+      },
+      "Rows": {
+        "A": 4,
+        "B": 25,
+        "context": {},
+        "changedBytes": 28999,
+        "repeatDelta": 0
+      },
+      "Missing": {
+        "A": 0.13,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 9988,
+        "repeatDelta": 0
+      },
+      "Tear": {
+        "A": 5,
+        "B": 23,
+        "context": {},
+        "changedBytes": 20841,
+        "repeatDelta": 0
+      },
+      "Shift": {
+        "A": 8,
+        "B": 78,
+        "context": {},
+        "changedBytes": 25701,
+        "repeatDelta": 0
+      },
+      "Paper": {
+        "A": "#fff7ed",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 18534,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 29865,
+        "repeatDelta": 0
+      },
+      "Chunk": {
+        "A": 2,
+        "B": 38,
+        "context": {},
+        "changedBytes": 6786,
+        "repeatDelta": 0
+      },
+      "ColorVariation": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 30345,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Risograph",
+    "id": 58,
+    "defaultChange": 50631,
+    "noise": 0,
+    "controls": {
+      "InkA": {
+        "A": "#ff305c",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 48726,
+        "repeatDelta": 0
+      },
+      "InkB": {
+        "A": "#1441c9",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 47295,
+        "repeatDelta": 0
+      },
+      "Paper": {
+        "A": "#fff7df",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 47092,
+        "repeatDelta": 0
+      },
+      "ShiftX": {
+        "A": 3,
+        "B": 17,
+        "context": {},
+        "changedBytes": 25308,
+        "repeatDelta": 0
+      },
+      "ShiftY": {
+        "A": 1,
+        "B": 17,
+        "context": {},
+        "changedBytes": 23407,
+        "repeatDelta": 0
+      },
+      "Grain": {
+        "A": 0.17,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 46706,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 46767,
+        "repeatDelta": 0
+      },
+      "GrainSize": {
+        "A": 1,
+        "B": 19,
+        "context": {},
+        "changedBytes": 46787,
+        "repeatDelta": 0
+      },
+      "Contrast": {
+        "A": 1,
+        "B": 3.142,
+        "context": {},
+        "changedBytes": 47135,
+        "repeatDelta": 0
+      },
+      "EnableA": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 32492,
+        "repeatDelta": 0
+      },
+      "EnableB": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 47506,
+        "repeatDelta": 0
+      },
+      "EnableC": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 47586,
+        "repeatDelta": 0
+      },
+      "InkC": {
+        "A": "#f7c739",
+        "B": "#28fc14",
+        "context": {
+          "EnableC": true
+        },
+        "changedBytes": 48615,
+        "repeatDelta": 0
+      },
+      "ShiftCX": {
+        "A": 0,
+        "B": 18,
+        "context": {
+          "EnableC": true
+        },
+        "changedBytes": 15702,
+        "repeatDelta": 0
+      },
+      "ShiftCY": {
+        "A": 0,
+        "B": 18,
+        "context": {
+          "EnableC": true
+        },
+        "changedBytes": 20591,
+        "repeatDelta": 0
+      },
+      "ShiftAX": {
+        "A": 0,
+        "B": 18,
+        "context": {},
+        "changedBytes": 12750,
+        "repeatDelta": 0
+      },
+      "ShiftAY": {
+        "A": 0,
+        "B": 18,
+        "context": {},
+        "changedBytes": 21152,
+        "repeatDelta": 0
+      },
+      "ARed": {
+        "A": 0,
+        "B": 1.3399999999999999,
+        "context": {},
+        "changedBytes": 29529,
+        "repeatDelta": 0
+      },
+      "AGreen": {
+        "A": 1,
+        "B": 1.3399999999999999,
+        "context": {},
+        "changedBytes": 29383,
+        "repeatDelta": 0
+      },
+      "ABlue": {
+        "A": 0,
+        "B": 1.3399999999999999,
+        "context": {},
+        "changedBytes": 29496,
+        "repeatDelta": 0
+      },
+      "BRed": {
+        "A": 1,
+        "B": 1.3399999999999999,
+        "context": {},
+        "changedBytes": 42559,
+        "repeatDelta": 0
+      },
+      "BGreen": {
+        "A": 0,
+        "B": 1.3399999999999999,
+        "context": {},
+        "changedBytes": 43227,
+        "repeatDelta": 0
+      },
+      "BBlue": {
+        "A": 0,
+        "B": 1.3399999999999999,
+        "context": {},
+        "changedBytes": 43319,
+        "repeatDelta": 0
+      },
+      "CRed": {
+        "A": 0,
+        "B": 1.3399999999999999,
+        "context": {
+          "EnableC": true
+        },
+        "changedBytes": 41310,
+        "repeatDelta": 0
+      },
+      "CGreen": {
+        "A": 0,
+        "B": 1.3399999999999999,
+        "context": {
+          "EnableC": true
+        },
+        "changedBytes": 41561,
+        "repeatDelta": 0
+      },
+      "CBlue": {
+        "A": 1,
+        "B": 1.3399999999999999,
+        "context": {
+          "EnableC": true
+        },
+        "changedBytes": 35385,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Ink bleed",
+    "id": 59,
+    "defaultChange": 19747,
+    "noise": 0,
+    "controls": {
+      "Spread": {
+        "A": 4,
+        "B": 28,
+        "context": {},
+        "changedBytes": 37327,
+        "repeatDelta": 0
+      },
+      "Intensity": {
+        "A": 0.8,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 6493,
+        "repeatDelta": 0
+      },
+      "Roughness": {
+        "A": 0.6,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 3078,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 9020,
+        "repeatDelta": 0
+      },
+      "Decay": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 14815,
+        "repeatDelta": 0
+      },
+      "Direction": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 8985,
+        "repeatDelta": 0
+      },
+      "NoiseSize": {
+        "A": 1,
+        "B": 39,
+        "context": {},
+        "changedBytes": 9238,
+        "repeatDelta": 0
+      },
+      "Grain": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 46494,
+        "repeatDelta": 0
+      },
+      "GrainSize": {
+        "A": 1,
+        "B": 16,
+        "context": {
+          "Grain": 0.5
+        },
+        "changedBytes": 46973,
+        "repeatDelta": 0
+      },
+      "Map": {
+        "options": {
+          "None": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Scan": {
+            "changedBytes": 16276,
+            "repeatDelta": 0
+          }
+        },
+        "A": "None",
+        "B": "Scan",
+        "context": {
+          "Scan": "probe"
+        },
+        "changedBytes": 16276,
+        "repeatDelta": 0
+      },
+      "Scan": {
+        "A": "",
+        "B": "probe",
+        "context": {},
+        "changedBytes": 16276,
+        "repeatDelta": 0
+      },
+      "Fit": {
+        "options": {
+          "Fill": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Stretch": {
+            "changedBytes": 8362,
+            "repeatDelta": 0
+          },
+          "Tile": {
+            "changedBytes": 13618,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Fill",
+        "B": "Stretch",
+        "context": {
+          "Map": "Scan",
+          "Scan": "probe",
+          "Zoom": 0.6
+        },
+        "changedBytes": 8362,
+        "repeatDelta": 0
+      },
+      "Zoom": {
+        "A": 0.6,
+        "B": 3.911,
+        "context": {
+          "Map": "Scan",
+          "Scan": "probe",
+          "Zoom": 0.6
+        },
+        "changedBytes": 14476,
+        "repeatDelta": 0
+      },
+      "MapCurve": {
+        "A": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {
+          "Map": "Scan",
+          "Scan": "probe",
+          "Zoom": 0.6
+        },
+        "changedBytes": 16312,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Halftone screen",
+    "id": 60,
+    "defaultChange": 50868,
+    "noise": 0,
+    "controls": {
+      "Frequency": {
+        "A": 55,
+        "B": 468,
+        "context": {},
+        "changedBytes": 48685,
+        "repeatDelta": 0
+      },
+      "InkMix": {
+        "A": 1,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 46571,
+        "repeatDelta": 0
+      },
+      "Gain": {
+        "A": 0.05,
+        "B": 0.14,
+        "context": {},
+        "changedBytes": 40875,
+        "repeatDelta": 0
+      },
+      "Shape": {
+        "options": {
+          "Round": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Square": {
+            "changedBytes": 45246,
+            "repeatDelta": 0
+          },
+          "Line": {
+            "changedBytes": 45312,
+            "repeatDelta": 0
+          },
+          "Hatch": {
+            "changedBytes": 45093,
+            "repeatDelta": 0
+          },
+          "Diamond": {
+            "changedBytes": 43180,
+            "repeatDelta": 0
+          },
+          "Elliptical": {
+            "changedBytes": 43088,
+            "repeatDelta": 0
+          },
+          "Euclidean": {
+            "changedBytes": 41409,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Round",
+        "B": "Square",
+        "context": {},
+        "changedBytes": 45246,
+        "repeatDelta": 0
+      },
+      "Paper": {
+        "A": "#f0f2f5",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 46191,
+        "repeatDelta": 0
+      },
+      "Opaque": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 2096,
+        "repeatDelta": 0
+      },
+      "Black": {
+        "A": 0.84,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 28099,
+        "repeatDelta": 0
+      },
+      "C": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 27438,
+        "repeatDelta": 0
+      },
+      "CAngle": {
+        "A": 15,
+        "B": 101,
+        "context": {},
+        "changedBytes": 30753,
+        "repeatDelta": 0
+      },
+      "CInk": {
+        "A": "#1174bc",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 27632,
+        "repeatDelta": 0
+      },
+      "M": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 26038,
+        "repeatDelta": 0
+      },
+      "MAngle": {
+        "A": 75,
+        "B": 101,
+        "context": {},
+        "changedBytes": 28366,
+        "repeatDelta": 0
+      },
+      "MInk": {
+        "A": "#fa2784",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 30487,
+        "repeatDelta": 0
+      },
+      "Y": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 20124,
+        "repeatDelta": 0
+      },
+      "YAngle": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 21677,
+        "repeatDelta": 0
+      },
+      "YInk": {
+        "A": "#ffdb18",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 26014,
+        "repeatDelta": 0
+      },
+      "K": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 35293,
+        "repeatDelta": 0
+      },
+      "KAngle": {
+        "A": 45,
+        "B": 101,
+        "context": {},
+        "changedBytes": 38822,
+        "repeatDelta": 0
+      },
+      "KInk": {
+        "A": "#171619",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 30958,
+        "repeatDelta": 0
+      },
+      "InkLimit": {
+        "A": 4,
+        "B": 0.35,
+        "context": {},
+        "changedBytes": 42264,
+        "repeatDelta": 0
+      },
+      "Ragged": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 44193,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {
+          "Ragged": 0.5
+        },
+        "changedBytes": 43439,
+        "repeatDelta": 0
+      },
+      "COffsetX": {
+        "A": 0,
+        "B": 22.400000000000006,
+        "context": {},
+        "changedBytes": 36539,
+        "repeatDelta": 0
+      },
+      "COffsetY": {
+        "A": 0,
+        "B": 22.400000000000006,
+        "context": {},
+        "changedBytes": 38179,
+        "repeatDelta": 0
+      },
+      "CCoverage": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 21323,
+        "repeatDelta": 0
+      },
+      "MOffsetX": {
+        "A": 0,
+        "B": 22.400000000000006,
+        "context": {},
+        "changedBytes": 34114,
+        "repeatDelta": 0
+      },
+      "MOffsetY": {
+        "A": 0,
+        "B": 22.400000000000006,
+        "context": {},
+        "changedBytes": 34039,
+        "repeatDelta": 0
+      },
+      "MCoverage": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 20290,
+        "repeatDelta": 0
+      },
+      "YOffsetX": {
+        "A": 0,
+        "B": 22.400000000000006,
+        "context": {},
+        "changedBytes": 22887,
+        "repeatDelta": 0
+      },
+      "YOffsetY": {
+        "A": 0,
+        "B": 22.400000000000006,
+        "context": {},
+        "changedBytes": 23259,
+        "repeatDelta": 0
+      },
+      "YCoverage": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 16211,
+        "repeatDelta": 0
+      },
+      "KOffsetX": {
+        "A": 0,
+        "B": 22.400000000000006,
+        "context": {},
+        "changedBytes": 38653,
+        "repeatDelta": 0
+      },
+      "KOffsetY": {
+        "A": 0,
+        "B": 22.400000000000006,
+        "context": {},
+        "changedBytes": 39676,
+        "repeatDelta": 0
+      },
+      "KCoverage": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 30192,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Paper scan",
+    "id": 61,
+    "defaultChange": 46207,
+    "noise": 0,
+    "controls": {
+      "Mode": {
+        "options": {
+          "White": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Black": {
+            "changedBytes": 47507,
+            "repeatDelta": 0
+          }
+        },
+        "A": "White",
+        "B": "Black",
+        "context": {},
+        "changedBytes": 47507,
+        "repeatDelta": 0
+      },
+      "Amount": {
+        "A": 0.4,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 45349,
+        "repeatDelta": 0
+      },
+      "Scale": {
+        "A": 35,
+        "B": 141,
+        "context": {},
+        "changedBytes": 47275,
+        "repeatDelta": 0
+      },
+      "Contrast": {
+        "A": 1,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 45729,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 45260,
+        "repeatDelta": 0
+      },
+      "Brightness": {
+        "A": 0,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 48194,
+        "repeatDelta": 0
+      },
+      "Distortion": {
+        "A": 0,
+        "B": 16,
+        "context": {},
+        "changedBytes": 29644,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Emboss",
+    "id": 62,
+    "defaultChange": 48531,
+    "noise": 0,
+    "controls": {
+      "Angle": {
+        "A": 45,
+        "B": 101,
+        "context": {},
+        "changedBytes": 23467,
+        "repeatDelta": 0
+      },
+      "Depth": {
+        "A": 1.7,
+        "B": 6.24,
+        "context": {},
+        "changedBytes": 21215,
+        "repeatDelta": 0
+      },
+      "Size": {
+        "A": 2,
+        "B": 25,
+        "context": {},
+        "changedBytes": 49054,
+        "repeatDelta": 0
+      },
+      "Color": {
+        "A": 0.16,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 46935,
+        "repeatDelta": 0
+      },
+      "Highlight": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 869,
+        "repeatDelta": 0
+      },
+      "Shadow": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 20346,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Camera shake",
+    "id": 63,
+    "defaultChange": 32206,
+    "noise": 0,
+    "controls": {
+      "Pan": {
+        "A": 14,
+        "B": 78,
+        "context": {},
+        "changedBytes": 45319,
+        "repeatDelta": 0
+      },
+      "Rotation": {
+        "A": 4,
+        "B": 101,
+        "context": {},
+        "changedBytes": 45035,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 38007,
+        "repeatDelta": 0
+      },
+      "Scale": {
+        "A": 1,
+        "B": 3.1750000000000003,
+        "context": {},
+        "changedBytes": 43264,
+        "repeatDelta": 0
+      },
+      "TiltX": {
+        "A": 0,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 17457,
+        "repeatDelta": 0
+      },
+      "TiltY": {
+        "A": 0,
+        "B": 0.56,
+        "context": {},
+        "changedBytes": 27456,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Motion trails",
+    "id": 64,
+    "defaultChange": 33830,
+    "noise": 0,
+    "controls": {
+      "Angle": {
+        "A": 15,
+        "B": 101,
+        "context": {},
+        "changedBytes": 45026,
+        "repeatDelta": 0
+      },
+      "Length": {
+        "A": 20,
+        "B": 94,
+        "context": {},
+        "changedBytes": 34108,
+        "repeatDelta": 0
+      },
+      "Copies": {
+        "A": 6,
+        "B": 16,
+        "context": {},
+        "changedBytes": 3083,
+        "repeatDelta": 0
+      },
+      "Decay": {
+        "A": 0.82,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 24060,
+        "repeatDelta": 0
+      },
+      "Threshold": {
+        "A": 72,
+        "B": 199,
+        "context": {},
+        "changedBytes": 33665,
+        "repeatDelta": 0
+      },
+      "Mode": {
+        "options": {
+          "Screen": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Lighten": {
+            "changedBytes": 33600,
+            "repeatDelta": 0
+          },
+          "Mix": {
+            "changedBytes": 34546,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Screen",
+        "B": "Lighten",
+        "context": {},
+        "changedBytes": 33600,
+        "repeatDelta": 0
+      },
+      "Knee": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 45848,
+        "repeatDelta": 0
+      },
+      "Intensity": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 34927,
+        "repeatDelta": 0
+      },
+      "SourceDim": {
+        "A": 1,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 44736,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Texture Blur",
+    "id": 65,
+    "defaultChange": 39159,
+    "noise": 0,
+    "controls": {
+      "Map": {
+        "options": {
+          "Fold": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Grain": {
+            "changedBytes": 36176,
+            "repeatDelta": 0
+          },
+          "Glass": {
+            "changedBytes": 35326,
+            "repeatDelta": 0
+          },
+          "Wave": {
+            "changedBytes": 34959,
+            "repeatDelta": 0
+          },
+          "Luma": {
+            "changedBytes": 36179,
+            "repeatDelta": 0
+          },
+          "Lines": {
+            "changedBytes": 35844,
+            "repeatDelta": 0
+          },
+          "Scan": {
+            "changedBytes": 34797,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Fold",
+        "B": "Grain",
+        "context": {},
+        "changedBytes": 36176,
+        "repeatDelta": 0
+      },
+      "Scale": {
+        "A": 48,
+        "B": 187,
+        "context": {
+          "Map": "Glass"
+        },
+        "changedBytes": 33351,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {
+          "Map": "Glass"
+        },
+        "changedBytes": 34921,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 8,
+        "B": 47,
+        "context": {},
+        "changedBytes": 47137,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 1,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 32028,
+        "repeatDelta": 0
+      },
+      "HighlightBoost": {
+        "A": 0,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 44418,
+        "repeatDelta": 0
+      },
+      "Scan": {
+        "A": "",
+        "B": "probe",
+        "context": {},
+        "changedBytes": 34797,
+        "repeatDelta": 0
+      },
+      "Fit": {
+        "options": {
+          "Fill": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Stretch": {
+            "changedBytes": 20097,
+            "repeatDelta": 0
+          },
+          "Tile": {
+            "changedBytes": 35335,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Fill",
+        "B": "Stretch",
+        "context": {
+          "Map": "Scan",
+          "Scan": "probe",
+          "Zoom": 0.6
+        },
+        "changedBytes": 20097,
+        "repeatDelta": 0
+      },
+      "Zoom": {
+        "A": 0.6,
+        "B": 3.911,
+        "context": {
+          "Map": "Scan",
+          "Scan": "probe",
+          "Zoom": 0.6
+        },
+        "changedBytes": 36642,
+        "repeatDelta": 0
+      },
+      "MapCurve": {
+        "A": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {},
+        "changedBytes": 39519,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Depth of field",
+    "id": 66,
+    "defaultChange": 32379,
+    "noise": 0,
+    "controls": {
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 25774,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 26351,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 0.22,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 32379,
+        "repeatDelta": 0
+      },
+      "Feather": {
+        "A": 0.2,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 32223,
+        "repeatDelta": 0
+      },
+      "Aspect": {
+        "A": 1,
+        "B": 3.142,
+        "context": {},
+        "changedBytes": 24658,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 8,
+        "B": 47,
+        "context": {},
+        "changedBytes": 40491,
+        "repeatDelta": 0
+      },
+      "Rotation": {
+        "A": 0,
+        "B": 101,
+        "context": {
+          "Aspect": 1.8
+        },
+        "changedBytes": 25526,
+        "repeatDelta": 0
+      },
+      "Focus": {
+        "options": {
+          "Ellipse": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Band": {
+            "changedBytes": 25558,
+            "repeatDelta": 0
+          },
+          "Rectangle": {
+            "changedBytes": 15630,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Ellipse",
+        "B": "Band",
+        "context": {},
+        "changedBytes": 25558,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Circular blur",
+    "id": 67,
+    "defaultChange": 23456,
+    "noise": 0,
+    "controls": {
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 28847,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 28616,
+        "repeatDelta": 0
+      },
+      "Radius": {
+        "A": 0.24,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 23462,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 14,
+        "B": 78,
+        "context": {},
+        "changedBytes": 43447,
+        "repeatDelta": 0
+      },
+      "Falloff": {
+        "A": 3,
+        "B": 7.822,
+        "context": {},
+        "changedBytes": 26748,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Motion blur",
+    "id": 68,
+    "defaultChange": 21879,
+    "noise": 0,
+    "controls": {
+      "Angle": {
+        "A": 15,
+        "B": 101,
+        "context": {},
+        "changedBytes": 36982,
+        "repeatDelta": 0
+      },
+      "Length": {
+        "A": 20,
+        "B": 94,
+        "context": {},
+        "changedBytes": 45996,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Radial blur",
+    "id": 69,
+    "defaultChange": 20290,
+    "noise": 0,
+    "controls": {
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 25729,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 19193,
+        "repeatDelta": 0
+      },
+      "Angle": {
+        "A": 16,
+        "B": 101,
+        "context": {},
+        "changedBytes": 51044,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Zoom blur",
+    "id": 70,
+    "defaultChange": 27345,
+    "noise": 0,
+    "controls": {
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 25127,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 22649,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 0.21,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 39685,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Blur/sharp",
+    "id": 71,
+    "defaultChange": 20937,
+    "noise": 0,
+    "controls": {
+      "Radius": {
+        "A": 2,
+        "B": 14,
+        "context": {},
+        "changedBytes": 37755,
+        "repeatDelta": 0
+      },
+      "Strength": {
+        "A": 1,
+        "B": 2.9000000000000004,
+        "context": {},
+        "changedBytes": 19646,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Gaussian blur",
+    "id": 72,
+    "defaultChange": 25811,
+    "noise": 0,
+    "controls": {
+      "Radius": {
+        "A": 2,
+        "B": 46.800000000000004,
+        "context": {},
+        "changedBytes": 64889,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Text",
+    "id": 73,
+    "defaultChange": 11242,
+    "noise": 0,
+    "controls": {
+      "Text": {
+        "A": "STILL",
+        "B": "1A7",
+        "context": {},
+        "changedBytes": 12920,
+        "repeatDelta": 0
+      },
+      "Size": {
+        "A": 72,
+        "B": 508,
+        "context": {},
+        "changedBytes": 29381,
+        "repeatDelta": 0
+      },
+      "Font": {
+        "options": {
+          "sans-serif": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "serif": {
+            "changedBytes": 8933,
+            "repeatDelta": 0
+          },
+          "monospace": {
+            "changedBytes": 10038,
+            "repeatDelta": 0
+          }
+        },
+        "A": "sans-serif",
+        "B": "serif",
+        "context": {},
+        "changedBytes": 8933,
+        "repeatDelta": 0
+      },
+      "Color": {
+        "A": "#ffffff",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 8184,
+        "repeatDelta": 0
+      },
+      "Stroke": {
+        "A": 0,
+        "B": 16,
+        "context": {},
+        "changedBytes": 15838,
+        "repeatDelta": 0
+      },
+      "Outline": {
+        "A": "#121212",
+        "B": "#28fc14",
+        "context": {
+          "Stroke": 3
+        },
+        "changedBytes": 3998,
+        "repeatDelta": 0
+      },
+      "Rotation": {
+        "A": 0,
+        "B": 101,
+        "context": {},
+        "changedBytes": 14158,
+        "repeatDelta": 0
+      },
+      "CenterX": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 10782,
+        "repeatDelta": 0
+      },
+      "CenterY": {
+        "A": 0.5,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 13175,
+        "repeatDelta": 0
+      },
+      "Alignment": {
+        "options": {
+          "Center": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Left": {
+            "changedBytes": 9862,
+            "repeatDelta": 0
+          },
+          "Right": {
+            "changedBytes": 8274,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Center",
+        "B": "Left",
+        "context": {},
+        "changedBytes": 9862,
+        "repeatDelta": 0
+      },
+      "LineHeight": {
+        "A": 1.15,
+        "B": 3.1750000000000003,
+        "context": {
+          "Text": "A\nB"
+        },
+        "changedBytes": 8701,
+        "repeatDelta": 0
+      },
+      "LetterSpacing": {
+        "A": 0,
+        "B": 44.6,
+        "context": {},
+        "changedBytes": 10485,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "synthetic blocks",
+    "name": "Blob Tracker",
+    "id": 74,
+    "defaultChange": 8573,
+    "noise": 0,
+    "controls": {
+      "Key": {
+        "A": "#ffffff",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 8573,
+        "repeatDelta": 0
+      },
+      "Tolerance": {
+        "A": 0.28,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 8718,
+        "repeatDelta": 0
+      },
+      "Minimum": {
+        "A": 5,
+        "B": 117,
+        "context": {},
+        "changedBytes": 8573,
+        "repeatDelta": 0
+      },
+      "Color": {
+        "A": "#c9ff36",
+        "B": "#28fc14",
+        "context": {},
+        "changedBytes": 10596,
+        "repeatDelta": 0
+      },
+      "Stroke": {
+        "A": 2,
+        "B": 12,
+        "context": {},
+        "changedBytes": 31548,
+        "repeatDelta": 0
+      },
+      "Markers": {
+        "A": true,
+        "B": false,
+        "context": {},
+        "changedBytes": 1800,
+        "repeatDelta": 0
+      },
+      "DebugMask": {
+        "A": false,
+        "B": true,
+        "context": {},
+        "changedBytes": 34323,
+        "repeatDelta": 0
+      },
+      "Box": {
+        "options": {
+          "Rectangle": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Circle": {
+            "changedBytes": 13381,
+            "repeatDelta": 0
+          },
+          "Corners": {
+            "changedBytes": 3815,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Rectangle",
+        "B": "Circle",
+        "context": {},
+        "changedBytes": 13381,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Layer Mix",
+    "id": 75,
+    "defaultChange": 48666,
+    "noise": 0,
+    "controls": {
+      "Source": {
+        "options": {
+          "Grain": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Base": {
+            "changedBytes": 48666,
+            "repeatDelta": 0
+          },
+          "Fold": {
+            "changedBytes": 48705,
+            "repeatDelta": 0
+          },
+          "Wave": {
+            "changedBytes": 48724,
+            "repeatDelta": 0
+          },
+          "Glass": {
+            "changedBytes": 48294,
+            "repeatDelta": 0
+          },
+          "Lines": {
+            "changedBytes": 48719,
+            "repeatDelta": 0
+          },
+          "Frame": {
+            "changedBytes": 48861,
+            "repeatDelta": 0
+          },
+          "Scan": {
+            "changedBytes": 48617,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Grain",
+        "B": "Base",
+        "context": {},
+        "changedBytes": 48666,
+        "repeatDelta": 0
+      },
+      "Scale": {
+        "A": 35,
+        "B": 156,
+        "context": {},
+        "changedBytes": 45477,
+        "repeatDelta": 0
+      },
+      "Mix": {
+        "A": 0.35,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 48802,
+        "repeatDelta": 0
+      },
+      "Low": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 42756,
+        "repeatDelta": 0
+      },
+      "High": {
+        "A": 1,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 5910,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 48573,
+        "repeatDelta": 0
+      },
+      "Scan": {
+        "A": "",
+        "B": "probe",
+        "context": {
+          "Source": "Base"
+        },
+        "changedBytes": 48534,
+        "repeatDelta": 0
+      },
+      "Fit": {
+        "options": {
+          "Fill": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Stretch": {
+            "changedBytes": 28546,
+            "repeatDelta": 0
+          },
+          "Tile": {
+            "changedBytes": 47365,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Fill",
+        "B": "Stretch",
+        "context": {
+          "Source": "Scan",
+          "Scan": "probe",
+          "Zoom": 0.6
+        },
+        "changedBytes": 28546,
+        "repeatDelta": 0
+      },
+      "Zoom": {
+        "A": 0.6,
+        "B": 3.911,
+        "context": {
+          "Source": "Scan",
+          "Scan": "probe",
+          "Zoom": 0.6
+        },
+        "changedBytes": 46345,
+        "repeatDelta": 0
+      },
+      "BlendIf": {
+        "options": {
+          "Luminance": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Red": {
+            "changedBytes": 13598,
+            "repeatDelta": 0
+          },
+          "Green": {
+            "changedBytes": 514,
+            "repeatDelta": 0
+          },
+          "Blue": {
+            "changedBytes": 7489,
+            "repeatDelta": 0
+          },
+          "Alpha": {
+            "changedBytes": 26847,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Luminance",
+        "B": "Red",
+        "context": {
+          "Low": 0.5
+        },
+        "changedBytes": 13598,
+        "repeatDelta": 0
+      },
+      "UnderLow": {
+        "A": 0,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 42756,
+        "repeatDelta": 0
+      },
+      "UnderHigh": {
+        "A": 1,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 5910,
+        "repeatDelta": 0
+      },
+      "Shoulder": {
+        "A": 0,
+        "B": 0.78,
+        "context": {
+          "Low": 0.5
+        },
+        "changedBytes": 41197,
+        "repeatDelta": 0
+      },
+      "InternalBlend": {
+        "options": {
+          "Normal": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "Hard Light": {
+            "changedBytes": 48178,
+            "repeatDelta": 0
+          },
+          "Screen": {
+            "changedBytes": 44433,
+            "repeatDelta": 0
+          },
+          "Multiply": {
+            "changedBytes": 48743,
+            "repeatDelta": 0
+          },
+          "Overlay": {
+            "changedBytes": 48413,
+            "repeatDelta": 0
+          }
+        },
+        "A": "Normal",
+        "B": "Hard Light",
+        "context": {},
+        "changedBytes": 48178,
+        "repeatDelta": 0
+      },
+      "MixCurve": {
+        "A": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "B": [
+          [
+            0,
+            90
+          ],
+          [
+            100,
+            10
+          ]
+        ],
+        "context": {},
+        "changedBytes": 48587,
+        "repeatDelta": 0
+      }
+    }
+  },
+  {
+    "fixture": "chart stride 4",
+    "name": "Noise",
+    "id": 76,
+    "defaultChange": 45630,
+    "noise": 0,
+    "controls": {
+      "Amount": {
+        "A": 0.35,
+        "B": 1.56,
+        "context": {},
+        "changedBytes": 45877,
+        "repeatDelta": 0
+      },
+      "Size": {
+        "A": 1,
+        "B": 9.47,
+        "context": {},
+        "changedBytes": 46677,
+        "repeatDelta": 0
+      },
+      "Chroma": {
+        "A": 0.2,
+        "B": 0.78,
+        "context": {},
+        "changedBytes": 45564,
+        "repeatDelta": 0
+      },
+      "Seed": {
+        "A": 27,
+        "B": 7799,
+        "context": {},
+        "changedBytes": 46588,
+        "repeatDelta": 0
+      },
+      "Shadows": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 24785,
+        "repeatDelta": 0
+      },
+      "Mids": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 43055,
+        "repeatDelta": 0
+      },
+      "Highlights": {
+        "A": 1,
+        "B": 2.34,
+        "context": {},
+        "changedBytes": 16030,
+        "repeatDelta": 0
+      }
+    }
+  }
+]

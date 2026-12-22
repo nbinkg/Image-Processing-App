@@ -1,2 +1,31 @@
 # Image-Processing-App
 
+## Raster · Ảnh tĩnh
+
+Mở [Raster.html](Raster.html) bằng Chrome để dùng offline. Mọi phép tính chạy cục bộ. Nếu muốn sửa code, dùng Node 24 và npm trong thư mục này.
+
+```sh
+npm ci
+npm run dev
+```
+
+Vite in URL loopback. `npm run build` tạo lại `dist/` và `Raster.html` từ app và scripts. Không cần gói QA cho build.
+
+### Thử một vòng
+
+1. Thả một hoặc nhiều PNG/JPEG, hoặc dùng **Add**. Lần nhập đầu khi chưa sửa demo sẽ đặt ảnh đầu tiên vào stack trống. Chọn từng ảnh trong **Media** để thử cùng công thức. Mỗi ảnh nhớ crop trong phiên. **New project** có xác nhận để làm trống cả khay và stack.
+2. Vào **Effects**. Trên desktop, mỗi lần bấm preset thêm một nhóm phía trên. Mở mũi tên trong **Layers** để chọn con. Trên màn hình hẹp, thử nhiều look trong cùng picker, dùng ✓ để chốt một look, rồi mở lại nếu muốn chồng thêm.
+3. Inspector đi theo hàng đã chọn. Dùng mắt để ẩn, kéo trong nhóm hoặc dùng mũi tên để đổi thứ tự, dùng **Move to** để chuyển nhóm. Trong **Masks**, thêm Shape, Gradient, Range hoặc Color. Chọn hàng con để chỉnh, bấm View mask để soi vùng đỏ. Shape và Gradient có tay nắm trên canvas. Operation áp dụng trong phạm vi chủ sở hữu, từ mask thêm trước tới mask thêm sau. Range Hue hỗ trợ chọn qua mốc 0.
+4. Dùng **Compare**, **Crop** và **Export** cạnh canvas. Cancel trong Crop bỏ bản thử. Chờ nhãn Draft biến mất để soi 1:1. PNG là RGBA8, chế độ phủ giấy có thể làm đục. JPEG ghép lên màu nền đã chọn, mặc định trắng. Chọn checkbox trên từng ảnh trong Media rồi **Export (n)** để tải một ZIP. Khi hủy giữa chừng, Raster tải phần đã xong nếu đã có ít nhất một file. Mỗi file lỗi có dòng riêng.
+5. **Save project** tải JSON có nguồn hiện hành, crop, layer, mask, scan đang dùng và selection. **Open** mở lại hoặc yêu cầu gắn lại nguồn/scan bị thiếu. Khay ảnh khác, undo và trạng thái thu phóng chỉ có trong phiên. **Save JSON** trong thư viện chỉ lưu công thức. Khi chuyển công thức có scan qua phiên khác cần gắn lại scan. Dấu sao và **My presets** lưu trong localStorage của trình duyệt. Bookmark ở Layers lưu cả stack, **Update** ghi đè bằng stack đang chỉnh. Để chuyển máy, tải tệp JSON.
+6. Thử [project Echo v2](samples/Echo-v2.project.json), [preset Abstract Comics v2](samples/Abstract-Comics-v2.preset.json), [project v1](samples/Fluxform.project.json) hoặc [preset v1](samples/Shift.preset.json). Bản v1 được chuyển sang graph v2 khi mở. Các thay đổi thuật toán có thể làm ảnh khác bản render cũ.
+
+### Kiểm tra
+
+- `npm test` kiểm cơ chế, alpha, thứ tự, graph và migration. Test dùng chart trong gói handoff.
+- `npm run e2e` chạy Chrome qua Vite. `npm run offline` chạy cùng luồng với file HTML đã build và tắt mạng. Dùng Chrome desktop đã cài, hoặc đặt biến CHANNEL cho Playwright.
+- `npm run editor` chạy luồng nâng cao, 4K và so PNG tải về. `node tests/editor.js --offline` kiểm phần editor trên bản HTML.
+- `npm run qa` kiểm hash renderer đã khóa, probe, render, khôi phục, Worker và sinh bảng. `npm run workers` chỉ chạy so preview với PNG trên hai ảnh mới. `node tests/catalog.js` kiểm menu và export offline sau build và Worker. Xem [chi tiết QA](qa/v2/README.md) trước khi chạy lại.
+- Các lệnh cần bằng chứng riêng đọc `effect-still-codex-handoff-v2-qa/` ở cạnh app. Thư mục này nằm ngoài Git, không phân phối. Không có API key hoặc máy chủ production. Giới hạn hiện hành là 16.777.216 pixel, cạnh tối đa 16.384 px và 64 MiB mỗi ảnh.
+
+Nguồn hình mẫu, texture thủ tục và thumbnail do dự án tự tạo bằng [art.js](scripts/art.js), [fixtures.js](scripts/fixtures.js) và [thumbs.js](scripts/thumbs.js). Có thể dùng lại các ảnh tự tạo trong samples để kiểm Raster. Không đóng gói font, LUT, scan hay hình tham khảo của hãng. Thư viện runtime có [thông báo bản quyền](THIRD_PARTY.txt).

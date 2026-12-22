@@ -29,7 +29,14 @@ for (let y = 0; y < 128; y++)
 const diff = (a, b) => a.reduce((n, x, j) => n + (x !== b[j]), 0);
 for (let s of specs) {
   let l = layer(s.id),
-    run = (node) => render(s.id === 74 ? blocks : small, graph([node])).data;
+    run = (node) =>
+      render(s.id === 74 ? blocks : small, graph([node]), null, {
+        probe: {
+          ...blocks,
+          width: 64,
+          data: blocks.data.slice(0, 64 * 128 * 4),
+        },
+      }).data;
   let base = run(l),
     again = run(l);
   let row = {
@@ -41,6 +48,8 @@ for (let s of specs) {
     controls: {},
   };
   for (let [key, c] of Object.entries(s.controls)) {
+    if (c.options && new Set(c.options).size !== c.options.length)
+      throw Error(s.name + " duplicate " + key);
     let a = structuredClone(l);
     if (c.when) a.params[c.when[0]] = c.when[1];
     if (s.id === 13 && key === "Outline") a.params.Mode = "Edge";
@@ -49,33 +58,89 @@ for (let s of specs) {
     if ([44, 65].includes(s.id) && key === "Seed") a.params.Map = "Grain";
     if (s.id === 75 && key === "Scale") a.params.Source = "Lines";
     if (s.id === 55 && key === "Backing") a.params.Opaque = true;
+    if (c.any) a.params[c.any[0][0]] = c.any[0][1];
+    if (s.id === 25 && key === "Angle") a.params.Aspect = 1.5;
+    if (s.id === 59 && key === "GrainSize") a.params.Grain = 0.5;
+    if (s.id === 0 && ["Blacks", "Specular", "Falloff", "Pivot"].includes(key))
+      a.params.ZoneMix = 1;
+    if (s.id === 34 && key === "Seed") a.params.Breaks = 0.25;
+    if (s.id === 35) {
+      if (key === "Seed") a.params.Layout = "Random";
+      if (["Reveal", "Background"].includes(key)) a.params.Hidden = 0.4;
+      if (["MarkerSize", "MarkerColor"].includes(key))
+        a.params.Marker = "Circle";
+    }
+    if (s.id === 55 && key === "CloudSize") a.params.Mottling = 0.5;
+    if (s.id === 60 && key === "Seed") a.params.Ragged = 0.5;
+    if (s.id === 27 && key === "Seed") a.params.Grain = 0.5;
+    if (s.id === 42 && key === "Seed") a.params.Irregularity = 0.5;
+    if (s.id === 43 && key === "Rotation") a.params.Shape = "Brush";
+    if (s.id === 66 && key === "Rotation") a.params.Aspect = 1.8;
+    if (s.id === 73 && key === "LineHeight") a.params.Text = "A\nB";
+    if ([44, 59, 65].includes(s.id)) {
+      if (a.params.Map === "Scan")
+        Object.assign(a.params, { Scan: "probe", Zoom: 0.6 });
+      if (key === "Scan") a = structuredClone(l);
+      if (s.id === 59 && key === "Map") a.params.Scan = "probe";
+    }
+    if (s.id === 75) {
+      if (["Fit", "Zoom"].includes(key))
+        Object.assign(a.params, { Scan: "probe", Zoom: 0.6 });
+      if (["BlendIf", "Shoulder"].includes(key)) a.params.Low = 0.5;
+      if (key === "Scan") a.params.Source = "Base";
+    }
     let b = structuredClone(a),
       v = c.value;
     b.params[key] =
-      c.type === "select"
-        ? c.options[1]
-        : c.type === "color"
-          ? "#28fc14"
-          : c.type === "curve"
-            ? [
-                [0, 90],
-                [100, 10],
-              ]
-            : c.type === "boolean"
-              ? !v
-              : c.type === "text"
-                ? key === "Offsets"
-                  ? ".52,.2"
-                  : "1A7"
-                : c.step === 1
-                  ? Math.round(c.min + (c.max - c.min) * 0.78)
-                  : c.min + (c.max - c.min) * 0.78;
+      c.type === "stops"
+        ? [
+            { at: 0, color: "#fff000", mid: 0.4, mode: "Linear" },
+            { at: 1, color: "#000000", mid: 0.6, mode: "Smooth" },
+          ]
+        : c.type === "scan"
+          ? "probe"
+          : c.type === "select"
+            ? c.options.find((o) => o !== a.params[key])
+            : c.type === "color"
+              ? "#28fc14"
+              : c.type === "curve"
+                ? [
+                    [0, 90],
+                    [100, 10],
+                  ]
+                : c.type === "boolean"
+                  ? !v
+                  : c.type === "text"
+                    ? key === "Offsets"
+                      ? ".52,.2"
+                      : "1A7"
+                    : c.step === 1
+                      ? Math.round(c.min + (c.max - c.min) * 0.78)
+                      : c.min + (c.max - c.min) * 0.78;
     if (s.id === 34 && key === "High") b.params.High = 0.3;
+    if (s.id === 34 && key === "Segment") b.params.Segment = 5;
+    if (c.type === "scan") b.params[s.id === 75 ? "Source" : "Map"] = "Scan";
+    if (s.id === 60 && key === "InkLimit") b.params.InkLimit = 0.35;
     let x = run(a),
       y = run(b),
       changed = diff(x, y),
       noise = diff(y, run(b)) + diff(x, run(a));
+    let options;
+    if (c.options)
+      options = Object.fromEntries(
+        c.options.map((option) => {
+          const node = structuredClone(a);
+          if (option === "Scan") node.params.Scan = "probe";
+          node.params[key] = option;
+          const out = run(node);
+          return [
+            option,
+            { changedBytes: diff(x, out), repeatDelta: diff(out, run(node)) },
+          ];
+        }),
+      );
     row.controls[key] = {
+      options,
       A: a.params[key],
       B: b.params[key],
       context: Object.fromEntries(
@@ -90,7 +155,7 @@ for (let s of specs) {
   }
   rows.push(row);
 }
-fs.writeFileSync("qa/controls.json", JSON.stringify(rows, null, 2));
+fs.writeFileSync("qa/v2/controls.json", JSON.stringify(rows, null, 2));
 console.log(
   rows.length,
   rows.filter((x) => !x.defaultChange || x.noise).map((x) => x.name),

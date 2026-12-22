@@ -19,7 +19,8 @@
           /></svg
         >Raster
       </div>
-      <button id="open" title="Open image, preset or project">
+      <button id="new">New project</button
+      ><button id="open" title="Open image, preset or project">
         <i data-lucide="folder-open"></i>Open
       </button>
       <button id="save">
@@ -36,36 +37,91 @@
       <button id="batch" title="Batch export">
         <i data-lucide="files"></i><span>Batch</span>
       </button>
-      <button class="accent" id="export">
-        <i data-lucide="download"></i>Export
-      </button>
     </header>
     <main>
+      <nav id="rail">
+        <button id="import" title="Add media">
+          <i data-lucide="plus"></i>Add
+        </button>
+        <button data-tool="media"><i data-lucide="image-plus"></i>Media</button>
+        <button data-tool="explore">
+          <i data-lucide="layout-grid"></i>Effects
+        </button>
+        <button data-tool="favorites">
+          <i data-lucide="star"></i>Favorites
+        </button>
+        <button data-tool="mine">
+          <i data-lucide="bookmark-plus"></i>My presets
+        </button>
+      </nav>
       <aside id="library">
-        <div class="tabs">
-          <button class="on" id="presets">Presets</button
-          ><button id="effects">Effects</button>
+        <div id="media" hidden>
+          <div class="bar row">
+            <strong>Media</strong><small id="mediaCount"></small>
+            <div class="spacer"></div>
+            <button id="selectAll">Select all</button>
+          </div>
+          <div id="tray"></div>
+          <footer>
+            <button id="importMore">+ Import</button
+            ><button id="runSelected" disabled>Export selected</button>
+          </footer>
         </div>
-        <label class="search"
-          ><i data-lucide="search"></i
-          ><input
-            type="search"
-            id="query"
-            placeholder="Search presets"
-            aria-label="Search library"
-        /></label>
-        <div id="filters">
-          <select aria-label="Category" id="category"></select
-          ><small id="count"></small>
+        <div id="explore">
+          <div id="picker" hidden>
+            <button id="discard">Cancel</button><strong>Try a look</strong
+            ><button id="commit" aria-label="Apply look" class="accent">
+              <i data-lucide="check"></i>
+            </button>
+          </div>
+          <div class="tabs">
+            <button class="on" id="presets">Presets</button
+            ><button id="effects">Effects</button>
+          </div>
+          <label class="search"
+            ><i data-lucide="search"></i
+            ><input
+              type="search"
+              id="query"
+              placeholder="Search presets"
+              aria-label="Search library"
+          /></label>
+          <div id="filters">
+            <strong id="collection"></strong>
+            <select aria-label="Category" id="category"></select
+            ><small id="count"></small>
+          </div>
+          <div id="tiles"></div>
+          <footer>
+            <button id="loadpreset" title="Import preset">
+              <i data-lucide="folder-input"></i>Load</button
+            ><button id="savepreset" title="Download preset JSON">
+              <i data-lucide="bookmark-plus"></i>Save JSON
+            </button>
+          </footer>
         </div>
-        <div id="tiles"></div>
-        <footer>
-          <button id="loadpreset" title="Import preset">
-            <i data-lucide="folder-input"></i>Load</button
-          ><button id="savepreset">
-            <i data-lucide="bookmark-plus"></i>Save preset
-          </button>
-        </footer>
+      </aside>
+      <aside id="stack">
+        <div class="row bar">
+          <strong>Layers</strong
+          ><button
+            id="bookmark"
+            title="Save to My presets"
+            aria-label="Save to My presets"
+          >
+            <i data-lucide="bookmark-plus"></i></button
+          ><small id="nLayers"></small>
+          <div class="spacer"></div>
+          <button
+            id="clear"
+            title="Clear all layers"
+            aria-label="Clear all layers"
+          >
+            <i data-lucide="list-restart"></i></button
+          ><button id="add"><i data-lucide="plus"></i>Effect</button>
+        </div>
+        <div id="layers"></div>
+        <button id="sourceRow"></button>
       </aside>
       <section id="center">
         <div class="toolbar">
@@ -77,7 +133,7 @@
             ><i data-lucide="chevron-down"></i>
           </button>
           <div class="spacer"></div>
-          <button id="crop"><i data-lucide="crop"></i>Crop</button
+          <small id="size"></small
           ><button id="compare" title="Compare with source (Space)">
             <i data-lucide="columns-2"></i>Compare</button
           ><button id="edit" class="mobile" aria-label="Layers">
@@ -86,7 +142,9 @@
         </div>
         <div id="stage">
           <div id="frame">
-            <canvas id="result"></canvas><canvas id="before" hidden></canvas
+            <canvas id="result"></canvas>
+            <div id="handles"></div>
+            <canvas id="before" hidden></canvas
             ><input
               id="wipe"
               aria-label="Before after split"
@@ -96,11 +154,13 @@
             />
           </div>
         </div>
+        <button hidden id="empty">Drop images or click to import</button>
         <div id="drop">
           <i data-lucide="image-plus"></i>Replace artwork · Keep edits
         </div>
         <div class="status">
-          <span id="size"></span>
+          <button id="crop"><i data-lucide="crop"></i>Crop</button>
+
           <div class="zoom">
             <button id="minus" aria-label="Zoom out">
               <i data-lucide="minus"></i></button
@@ -112,26 +172,26 @@
           <button id="backdrop" title="Change preview background">
             <i data-lucide="blend"></i>
           </button>
+          <select id="quickFormat" aria-label="Export format">
+            <option value="png">PNG</option>
+            <option value="jpg">JPEG</option>
+          </select>
+          <button class="accent" id="export">
+            <i data-lucide="download"></i>Export
+          </button>
         </div>
         <div id="activity" role="status" hidden></div>
       </section>
       <aside id="right">
-        <div class="row bar">
-          <strong>Layers</strong><small id="nLayers"></small>
-          <div class="spacer"></div>
-          <button
-            id="clear"
-            title="Clear all layers"
-            aria-label="Clear all layers"
-          >
-            <i data-lucide="list-restart"></i></button
-          ><button id="add"><i data-lucide="plus"></i>Effect</button>
+        <div class="bar row">
+          <strong>Inspector</strong><span class="spacer"></span
+          ><button id="backLayers" aria-label="Back to Layers">Layers</button>
         </div>
-        <div id="layers"></div>
         <div id="inspector"></div>
       </aside>
     </main>
     <input id="file" hidden type="file" />
+    <div id="menu" popover></div>
     <dialog id="modal"></dialog>
     <div id="toast" role="alert" hidden></div>
     <script type="module" src="/src/main.js"></script>

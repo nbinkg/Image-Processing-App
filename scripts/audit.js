@@ -8,7 +8,7 @@ import { layer, graph, pack, unpack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 import { recipes } from "../app/src/recipes.js";
 globalThis.OffscreenCanvas = createCanvas;
-let { frozenAt, ...expected } = JSON.parse(fs.readFileSync("qa/lock.json"));
+let { frozenAt, ...expected } = JSON.parse(fs.readFileSync("qa/v2/lock.json"));
 assert.deepEqual(lock, expected, "Renderer changed after holdout freeze");
 const dir = "effect-still-codex-handoff-v2-qa/";
 let manifest = JSON.parse(fs.readFileSync(dir + "reference-manifest.json"));
@@ -81,7 +81,7 @@ for (let r of [...recipes, ...specs]) {
 }
 assert.equal(rows.length, 219);
 fs.writeFileSync(
-  "qa/renders.json",
+  "qa/v2/renders.json",
   JSON.stringify(
     {
       frozenAt,

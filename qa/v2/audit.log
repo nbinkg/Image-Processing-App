@@ -1,0 +1,33 @@
+
+> raster-still@1.0.0 qa
+> node scripts/probe.js && node scripts/audit.js && node tests/workers.js && node scripts/report.js
+
+77 [ 'Frame drop' ]
+25
+50
+75
+100
+125
+150
+175
+inspect 1 Pixel sort 0 0 231.189
+inspect 0 Frame drop 0 0 255
+inspect 1 Frame drop 0 0 231.189
+200
+PASS full-size PNG and A/B/A restoration 219
+[vite] connecting...
+[vite] connected.
+effect:frame drop 0 0
+offset 219 preview / PNG byte checks
+effect:halation 0 0
+effect:star glow 0 0
+effect:bloom 0 0
+effect:frame drop 0 0
+orbital 219 preview / PNG byte checks
+QA rows 219 classes {
+  'Chỉ motion': 1,
+  'Giả lập lịch sử': 1,
+  'Trạng thái cố định': 21,
+  'Trực tiếp': 54
+}
+579 controls 678 instances

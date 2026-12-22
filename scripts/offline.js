@@ -53,11 +53,17 @@ html = html
   );
 assert.equal(Object.keys(thumbs).length, 218);
 assert.match(html, /globalThis.__RASTER_OFFLINE__=/);
-let hashes = Object.values(
-  JSON.parse(
-    fs.readFileSync("effect-still-codex-handoff-v2-qa/reference-manifest.json"),
-  ).records,
-).map((r) => r.sha256);
+let hashes = fs.existsSync(
+  "effect-still-codex-handoff-v2-qa/reference-manifest.json",
+)
+  ? Object.values(
+      JSON.parse(
+        fs.readFileSync(
+          "effect-still-codex-handoff-v2-qa/reference-manifest.json",
+        ),
+      ).records,
+    ).map((r) => r.sha256)
+  : [];
 for (let f of fs.readdirSync("dist", { recursive: true })) {
   if (fs.statSync("dist/" + f).isDirectory()) continue;
   assert.doesNotMatch(f, /private-qa|holdout|chart\.png|reference-native/);

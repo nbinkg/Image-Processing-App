@@ -6,9 +6,31 @@ export function bitmap(id, d, w, h, p) {
     n = p.Scale,
     colors =
       id === 26
-        ? (p.Mode === "Color"
-            ? ["#130924", "#692fff", "#e74e20", "#43b922", "#44d9ff", "#fffbf0"]
-            : ["#031c0b", "#74ff90"]
+        ? (p.Mode === "Double Hi-Res"
+            ? [
+                "#000000",
+                "#992050",
+                "#343398",
+                "#8e49ee",
+                "#267032",
+                "#808080",
+                "#f45c29",
+                "#b4cd24",
+                "#5889ff",
+                "#45e2d3",
+                "#f6cd37",
+                "#ffffff",
+              ]
+            : p.Mode === "Color"
+              ? [
+                  "#130924",
+                  "#692fff",
+                  "#e74e20",
+                  "#43b922",
+                  "#44d9ff",
+                  "#fffbf0",
+                ]
+              : ["#031c0b", "#74ff90"]
           ).map(rgb)
         : null;
   let [a, b] = {
@@ -23,7 +45,15 @@ export function bitmap(id, d, w, h, p) {
     for (let x = 0; x < w; x++, i += 4) {
       let u = (x / n) | 0,
         v = (y / n) | 0,
-        j = (v * n * w + u * n) * 4,
+        j =
+          (v * n * w +
+            (p.Raster43
+              ? clamp(
+                  Math.round(((u * n - w / 2) * 4 * h) / (3 * w) + w / 2),
+                  w - 1,
+                )
+              : u * n)) *
+          4,
         t = lum(d, j) / 255,
         q = (bayer[(u % 4) + 4 * (v % 4)] + 0.5) / 16;
       if (id === 27) {
@@ -33,9 +63,25 @@ export function bitmap(id, d, w, h, p) {
             : p.Pattern === "Dots"
               ? Math.hypot((u % 4) - 1.5, (v % 4) - 1.5) / 2.3
               : (u % 4) / 4;
-        o[i] = o[i + 1] = o[i + 2] = mix(0.5, t, p.Contrast) > thr ? 255 : 0;
+        o[i] =
+          o[i + 1] =
+          o[i + 2] =
+            mix(0.5, t, p.Contrast) +
+              0.5 -
+              p.Threshold +
+              (rand(u, v, p.Seed) - 0.5) * p.Grain >
+            thr
+              ? 255
+              : 0;
       }
-      if (id === 26)
+      if (id === 26) {
+        q =
+          p.Pattern === "Checker"
+            ? (u + v) % 2
+            : p.Pattern === "Lines"
+              ? (v % 4) / 4
+              : q;
+        t = mix(t, Math.max(d[j], d[j + 1], d[j + 2]) / 255, p.Priority);
         o.set(
           colors[
             Math.round(
@@ -44,13 +90,31 @@ export function bitmap(id, d, w, h, p) {
           ],
           i,
         );
+      }
       if (id === 30) {
+        if (p.Distance !== "Luma") {
+          let dot = 0,
+            norm = 0;
+          for (let k = 0; k < 3; k++) {
+            let weight = p.Distance === "RGB" ? 1 : [0.213, 0.715, 0.072][k];
+            dot += weight * (b[k] - a[k]) * (d[j + k] - a[k]);
+            norm += weight * (b[k] - a[k]) ** 2;
+          }
+          t = clamp(dot / (norm || 1));
+        }
+        if (p.Invert) t = 1 - t;
         let f =
-          p.Pattern === "Bayer"
-            ? q
-            : p.Pattern === "Random"
-              ? rand(u, v, p.Seed)
-              : ((u + v) % 4) * 0.25 + 0.125;
+          p.Pattern === "Checker"
+            ? (u + v) % 2
+            : p.Pattern === "Lines"
+              ? (v % 4) / 4
+              : p.Pattern === "Dots"
+                ? Math.hypot((u % 4) - 1.5, (v % 4) - 1.5) / 2.3
+                : p.Pattern === "Bayer"
+                  ? q
+                  : p.Pattern === "Random"
+                    ? rand(u, v, p.Seed)
+                    : ((u + v) % 4) * 0.25 + 0.125;
         let l = clamp(
           Math.round(
             t ** (1 / p.Gamma) * (p.Colors - 1) + (f - 0.5) * p.Strength,
@@ -76,16 +140,21 @@ export function draw(id, d, w, h, p) {
   if (id === 73) {
     c.translate(w * p.CenterX, h * p.CenterY);
     c.rotate(p.Rotation * rad);
-    c.textAlign = "center";
+    c.textAlign = p.Alignment.toLowerCase();
+    c.letterSpacing = p.LetterSpacing + "px";
     c.textBaseline = "middle";
     c.font = "bold " + p.Size + "px " + p.Font;
     c.fillStyle = p.Color;
     c.strokeStyle = p.Outline;
-    if (p.Stroke) {
-      c.lineWidth = p.Stroke;
-      c.strokeText(p.Text, 0, 0);
-    }
-    c.fillText(p.Text, 0, 0);
+    let lines = p.Text.split(/\n|\\n/);
+    lines.forEach((text, j) => {
+      let y = (j - (lines.length - 1) / 2) * p.Size * p.LineHeight;
+      if (p.Stroke) {
+        c.lineWidth = p.Stroke;
+        c.strokeText(text, 0, y);
+      }
+      c.fillText(text, 0, y);
+    });
   } else if (id === 74) {
     const stride = Math.max(2, Math.ceil(Math.max(w, h) / 512)),
       nx = Math.ceil(w / stride),
@@ -100,6 +169,12 @@ export function draw(id, d, w, h, p) {
           442 * p.Tolerance
           ? 1
           : 0;
+    }
+    if (p.DebugMask) {
+      for (let j = 0; j < bits.length; j++) {
+        c.fillStyle = bits[j] ? "white" : "black";
+        c.fillRect((j % nx) * stride, ((j / nx) | 0) * stride, stride, stride);
+      }
     }
     c.lineWidth = p.Stroke;
     c.strokeStyle = c.fillStyle = p.Color;
@@ -130,12 +205,38 @@ export function draw(id, d, w, h, p) {
             }
         }
         if (list.length >= p.Minimum) {
-          c.strokeRect(
-            l * stride,
-            t * stride,
-            (r - l + 1) * stride,
-            (b - t + 1) * stride,
-          );
+          if (p.Box === "Circle") {
+            c.beginPath();
+            c.arc(
+              ((l + r + 1) * stride) / 2,
+              ((t + b + 1) * stride) / 2,
+              (Math.hypot(r - l + 1, b - t + 1) * stride) / 2,
+              0,
+              Math.PI * 2,
+            );
+            c.stroke();
+          } else if (p.Box === "Corners") {
+            for (let x of [l, r + 1])
+              for (let y of [t, b + 1]) {
+                c.beginPath();
+                c.moveTo(
+                  (x + (x === l ? 1 : -1) * (r - l + 1) * 0.25) * stride,
+                  y * stride,
+                );
+                c.lineTo(x * stride, y * stride);
+                c.lineTo(
+                  x * stride,
+                  (y + (y === t ? 1 : -1) * (b - t + 1) * 0.25) * stride,
+                );
+                c.stroke();
+              }
+          } else
+            c.strokeRect(
+              l * stride,
+              t * stride,
+              (r - l + 1) * stride,
+              (b - t + 1) * stride,
+            );
           if (p.Markers)
             c.fillRect(
               ((l + r) * stride) / 2 - 2,
@@ -147,7 +248,7 @@ export function draw(id, d, w, h, p) {
       }
   } else {
     let step = p.Pitch || p.Size,
-      stepX = id === 29 ? Math.max(2, Math.round(step * 0.6)) : step;
+      stepX = id === 29 ? Math.max(2, Math.round(step * p.Aspect)) : step;
     c.font = "bold " + step + "px monospace";
     c.textBaseline = "middle";
     c.textAlign = "center";
@@ -162,16 +263,29 @@ export function draw(id, d, w, h, p) {
           let chars = p.Glyphs || " .#";
           c.fillText(
             chars[
-              Math.round(clamp(mix(0.5, t, p.Contrast)) * (chars.length - 1))
+              Math.round(
+                clamp(
+                  mix(0.5, p.Invert ? 1 - t : t, p.Contrast) +
+                    0.5 -
+                    p.Threshold,
+                ) *
+                  (chars.length - 1),
+              )
             ],
             x + stepX / 2,
             y + step / 2,
           );
           continue;
         }
+        if (t > p.Threshold) continue;
         let u = x + step * (0.5 + (rand(x, y, p.Seed) - 0.5) * p.Spread),
           v = y + step * (0.5 + (rand(y, x, p.Seed + 1) - 0.5) * p.Spread),
-          r = step * p.Size * 0.6 * Math.sqrt(p.Original ? 0.66 : 1 - t);
+          r =
+            step *
+            p.Size *
+            0.6 *
+            (1 - p.Variation * rand(x, y, p.Seed + 2)) *
+            Math.sqrt(p.Original ? 0.66 : 1 - t);
         c.beginPath();
         if (p.Shape === "Star")
           for (let j = 0; j < 10; j++) {
@@ -186,7 +300,7 @@ export function draw(id, d, w, h, p) {
             v,
             r,
             p.Shape === "Brush" ? r * 0.32 : r,
-            -0.6,
+            p.Rotation * rad,
             0,
             Math.PI * 2,
           );

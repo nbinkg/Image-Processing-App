@@ -1,0 +1,80 @@
+
+> raster-still@1.0.0 editor
+> node tests/editor.js && node scripts/chart.js --downloads
+
+Downloaded chart 1 512 512 1ee1086e4f93f2fe2dab2fcebf1673ebef8c06dc56fbe375146771c376c348d7
+Downloaded chart 5 512 512 07f30537da0a38daf1676e49eb84535b6dc013e5458afc632a5a1cb7cc4d1f2c
+PASS ordering, duplicate, selection, cancel, undo
+PASS media A/B/A, red overlay, ZIP 2/3, cancel 1/2
+PASS local storage favorite, save and update
+PASS curves, stops, perspective, scan, relink
+PASS mobile trial, commit, add, discard and layout
+PASS 4K Shift, draft ms 284 settled ms 2781 RGBA f80bc4822e75bcd2010d3d4b4b202a47efa96c57516300aca5dbfe139e63a01b
+shift {
+  w: 512,
+  h: 512,
+  n: 256502,
+  black: 48806,
+  colored: 131534,
+  mean: 101.64179226672493,
+  runs: 5642,
+  medianGuide: 2,
+  greenPeakSpacing: 3.6666666666666665,
+  textureSD: 4.6145977468202,
+  landmarks: [
+    { hits: 24, centroid: [Array] },
+    { hits: 23, centroid: [Array] },
+    { hits: 42, centroid: [Array] },
+    { hits: 33, centroid: [Array] }
+  ]
+} {
+  w: 512,
+  h: 512,
+  n: 256502,
+  black: 50549,
+  colored: 130510,
+  mean: 116.82081881102769,
+  runs: 6146,
+  medianGuide: 2,
+  greenPeakSpacing: 3.2413793103448274,
+  textureSD: 9.908431525523106,
+  landmarks: [
+    { hits: 46, centroid: [Array] },
+    { hits: 46, centroid: [Array] },
+    { hits: 47, centroid: [Array] },
+    { hits: 31, centroid: [Array] }
+  ]
+}
+abstract-comics {
+  w: 512,
+  h: 512,
+  n: 256502,
+  black: 43622,
+  colored: 0,
+  mean: 189.61022006317603,
+  runs: 2894,
+  medianGuide: 4,
+  greenPeakSpacing: null,
+  textureSD: 3.768198816237656,
+  landmarks: [
+    { hits: 142, centroid: [Array] },
+    { hits: 140, centroid: [Array] },
+    { hits: 142, centroid: [Array] }
+  ]
+} {
+  w: 512,
+  h: 512,
+  n: 256502,
+  black: 45047,
+  colored: 0,
+  mean: 190.44992761586116,
+  runs: 3153,
+  medianGuide: 4,
+  greenPeakSpacing: null,
+  textureSD: 3.802476541982546,
+  landmarks: [
+    { hits: 159, centroid: [Array] },
+    { hits: 168, centroid: [Array] },
+    { hits: 184, centroid: [Array] }
+  ]
+}

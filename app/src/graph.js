@@ -9,6 +9,11 @@ export const modes = [
   "Difference",
   "Soft light",
   "Add",
+  "Hard Light",
+  "Color Dodge",
+  "Color Burn",
+  "Exclusion",
+  "Subtract",
 ];
 const common = (name) => ({
   name,
@@ -26,6 +31,10 @@ export const layer = (id, params = {}, wrapper = {}) => ({
 export const group = (name, layers) => ({ ...common(name), layers });
 export const mask = (type = "Shape", props = {}) => ({
   type,
+  enabled: true,
+  shape: "Ellipse",
+  ramp: "Linear",
+  channel: "Luminance",
   operation: "Add",
   invert: false,
   opacity: 1,
@@ -35,15 +44,15 @@ export const mask = (type = "Shape", props = {}) => ({
   aspect: 1,
   feather: 0.1,
   angle: 0,
-  low: 0.25,
-  high: 0.75,
+  low: type === "Range" ? 0.5 : 0.25,
+  high: type === "Range" ? 1 : 0.75,
   color: "#ff5533",
   ...props,
 });
 export const full = [0, 0, 1, 1];
 export const graph = (layers = [], crop = full) => ({
-  version: 1,
-  renderer: "raster-1",
+  version: 2,
+  renderer: "raster-2",
   layers,
   crop: [...crop],
 });
@@ -72,6 +81,22 @@ export function valid(c, v) {
       return typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v);
     case "text":
       return typeof v === "string" && v.length <= 500;
+    case "scan":
+      return typeof v === "string" && v.length <= 512;
+    case "stops":
+      return (
+        Array.isArray(v) &&
+        v.length <= 64 &&
+        v.length !== 1 &&
+        v.every(
+          (s, i) =>
+            num(s.at) &&
+            valid({ type: "color" }, s.color) &&
+            (!i || s.at > v[i - 1].at) &&
+            ["Smooth", "Linear", "Constant"].includes(s.mode) &&
+            num(s.mid, 0.01, 0.99),
+        )
+      );
     case "curve":
       return (
         Array.isArray(v) &&
@@ -88,7 +113,7 @@ export function valid(c, v) {
   }
 }
 export function validate(g) {
-  check(g.version === 1 && g.renderer === "raster-1", "graph version");
+  check(g.version === 2 && g.renderer === "raster-2", "graph version");
   let [x, y, w, h] = g.crop;
   check(
     g.crop.length === 4 &&
@@ -115,6 +140,7 @@ export function validate(g) {
       check(
         Object.keys(l).every((k) =>
           [
+            "uid",
             "name",
             "enabled",
             "opacity",
@@ -131,6 +157,17 @@ export function validate(g) {
           Object.keys(m).every((k) => Object.hasOwn(mask(), k)) &&
             ["Shape", "Range", "Gradient", "Color"].includes(m.type) &&
             ["Add", "Subtract", "Intersect"].includes(m.operation) &&
+            typeof m.enabled === "boolean" &&
+            [
+              "Ellipse",
+              "Rectangle",
+              "Triangle",
+              "Diamond",
+              "Hexagon",
+              "Octagon",
+            ].includes(m.shape) &&
+            ["Linear", "Reflected"].includes(m.ramp) &&
+            ["Luminance", "Saturation", "Hue"].includes(m.channel) &&
             typeof m.invert === "boolean" &&
             [m.x, m.y, m.opacity, m.feather, m.low, m.high].every((t) =>
               num(t),
@@ -170,7 +207,28 @@ export function validate(g) {
 }
 export function unpack(data) {
   check(["project", "preset"].includes(data.kind), "file");
-  const { version, renderer, layers, kind } = data;
+  let { version, renderer, layers, kind } = structuredClone(data);
+  if (version === 1 && renderer === "raster-1") {
+    function migrate(list, level = 0) {
+      check(level < 9 && Array.isArray(list), "legacy group");
+      for (let l of list) {
+        if (l.layers) migrate(l.layers, level + 1);
+        else {
+          check(
+            Number.isInteger(l.id) && specs[l.id] && l.params,
+            "legacy module",
+          );
+          for (let [k, v] of Object.entries(specs[l.id].controls))
+            if (v.since === 2 && !Object.hasOwn(l.params, k))
+              l.params[k] = structuredClone(v.value);
+        }
+        l.masks = l.masks.map((a) => mask(a.type, a));
+      }
+    }
+    migrate(layers);
+    version = 2;
+    renderer = "raster-2";
+  }
   const source = data.source ?? { name: "Original image (unnamed)" };
   let g = validate({
     version,

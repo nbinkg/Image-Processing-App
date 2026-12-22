@@ -61,7 +61,7 @@ export function core(id, src, w, h, p) {
         y = (j / w) | 0;
       if (p.Mode === "Edge") {
         on = false;
-        for (let r = 1; r <= p.Outline; r++)
+        for (let r = 1 + p.Distance; r <= p.Outline + p.Distance; r++)
           if (
             v[at(x - r, y) / 4] !== v[j] ||
             v[at(x + r, y) / 4] !== v[j] ||
@@ -73,14 +73,22 @@ export function core(id, src, w, h, p) {
           }
       }
       if (p.Mode === "Contour") {
-        let r = p.Outline + 1,
+        let r = p.Outline + 1 + p.Distance,
           max = 0;
         for (let q of [at(x - r, y), at(x + r, y), at(x, y - r), at(x, y + r)])
           max = Math.max(max, Math.abs(lum(src, q) - lum(src, j * 4)));
-        on = max > p.Threshold * 0.31;
+        on = max > p.Threshold * p.EdgeCutoff;
       }
-      let c = on ? dark : paper;
-      for (let k = 0; k < 3; k++) out[4 * j + k] = c[k];
+      if (
+        p.Mode !== "Fill" &&
+        ((p.OutlineType === "Inside" && !v[j]) ||
+          (p.OutlineType === "Outside" && v[j]))
+      )
+        on = false;
+      let f = on ? (p.Mode === "Fill" ? 1 : p.OutlineStrength) : 0;
+      for (let k = 0; k < 3; k++)
+        out[at((x + (p.Mode === "Fill" ? 0 : p.Offset) + w * 12) % w, y) + k] =
+          paper[k] + f * (dark[k] - paper[k]);
     }
   } else if (id === 35) {
     let offsets =
@@ -92,13 +100,31 @@ export function core(id, src, w, h, p) {
     let size = Math.min(w, h) / p.Density,
       dx = size * (1 + Math.max(0, -p.Aspect) * (w / size - 1)),
       dy = size * (1 + Math.max(0, p.Aspect) * (h / size - 1)),
-      ink = rgb(p.Color);
+      ink = rgb(p.Color),
+      background = rgb(p.Background),
+      marker = rgb(p.MarkerColor);
+    const edgePos = (index, step, axis) =>
+      index * step +
+      (index
+        ? (rand(index, axis, p.Layout === "Mapped" ? 0 : p.Seed) - 0.5) *
+          step *
+          p.Irregularity
+        : 0);
+    function cell(x, step, axis) {
+      let index = Math.floor(x / step);
+      if (x < edgePos(index, step, axis)) index--;
+      else if (x >= edgePos(index + 1, step, axis)) index++;
+      let start = edgePos(index, step, axis),
+        size = edgePos(index + 1, step, axis) - start;
+      return [index, x + 0.5 - start - size / 2, size];
+    }
+    const cols = Array.from({ length: w }, (_, x) => cell(x, dx, 0)),
+      rows = Array.from({ length: h }, (_, y) => cell(y, dy, 1)),
+      nx = Math.ceil(w / dx);
     for (let y = 0, i = 0; y < h; y++)
       for (let x = 0; x < w; x++, i += 4) {
-        let a = Math.floor(x / dx),
-          b = Math.floor(y / dy),
-          u = x + 0.5 - (a + 0.5) * dx,
-          v = y + 0.5 - (b + 0.5) * dy;
+        let [a, u, dx] = cols[x],
+          [b, v, dy] = rows[y];
         let edge = Math.min(
           dx / 2 - Math.abs(u),
           dy / 2 - Math.abs(v),
@@ -110,7 +136,7 @@ export function core(id, src, w, h, p) {
           ang = p.Rotate * rad * s,
           c = Math.cos(ang),
           l = Math.sin(ang);
-        let pair = offsets[(b * Math.ceil(w / dx) + a) % offsets.length];
+        let pair = offsets[(b * nx + a) % offsets.length];
         if (pair) {
           s = pair[0];
           t = pair[1];
@@ -118,8 +144,12 @@ export function core(id, src, w, h, p) {
           c = Math.cos(ang);
           l = Math.sin(ang);
         }
-        let px = x - u + (u * c - v * l) / p.Scale + dx * p.UVx * s,
-          py = y - v + (v * c + u * l) / p.Scale + dy * p.UVy * t;
+        const seed = p.Layout === "Mapped" ? 0 : p.Seed,
+          hidden = rand(a, b, seed + 5) < p.Hidden;
+        let scale = p.Scale * (1 + (rand(a, b, seed + 3) - 0.5) * p.Variation);
+        let px = x - u + (u * c - v * l) / scale / p.StretchX + dx * p.UVx * s,
+          py = y - v + (v * c + u * l) / scale / p.StretchY + dy * p.UVy * t;
+
         const wrap = (v, n) => ((v % n) + n) % n;
         const reflect = (v, n) =>
           n - 1 - Math.abs(wrap(Math.round(v), 2 * n - 2 || 1) - (n - 1));
@@ -134,9 +164,38 @@ export function core(id, src, w, h, p) {
                   0.5 -
                   edge,
               );
+        if (hidden && p.Reveal) j = i;
+        const solid = hidden && !p.Reveal,
+          A = solid ? 1 : src[j + 3] / 255,
+          alpha = A * (1 - line) + line;
         for (let k = 0; k < 3; k++)
-          out[i + k] = src[j + k] * (1 - line) + line * ink[k];
-        out[i + 3] = src[j + 3] + line * (255 - src[j + 3]);
+          out[i + k] = alpha
+            ? ((solid ? background[k] : src[j + k]) * A * (1 - line) +
+                line * ink[k]) /
+              alpha
+            : 0;
+        out[i + 3] = 255 * alpha;
+        if (p.Marker !== "Off") {
+          let x = Math.abs(u),
+            y = Math.abs(v),
+            r = p.MarkerSize;
+          if (
+            p.Marker === "Circle"
+              ? Math.hypot(x, y) <= r
+              : p.Marker === "Square"
+                ? Math.max(x, y) <= r
+                : p.Marker === "Cross"
+                  ? Math.max(x, y) <= r && Math.min(x, y) < 1
+                  : p.Marker === "Diamond"
+                    ? x + y <= r
+                    : p.Marker === "Triangle"
+                      ? Math.max(v, 2 * x - v) <= r
+                      : Math.abs(Math.hypot(x, y) - r) < 1
+          ) {
+            out.set(marker, i);
+            out[i + 3] = 255;
+          }
+        }
         if (p.Guide === "Frames" && edge < p.Gap / 2) out[i + 3] = 0;
       }
   } else if (id === 60) {
@@ -149,53 +208,101 @@ export function core(id, src, w, h, p) {
         c: Math.cos(rad * p[key + "Angle"]),
         s: Math.sin(rad * p[key + "Angle"]),
         color: rgb(p[key + "Ink"]),
+        ox: p[key + "OffsetX"],
+        oy: p[key + "OffsetY"],
+        coverage: p[key + "Coverage"],
       }))
       .filter((q) => q.on);
-    for (let y = 0, i = 0; y < h; y++)
-      for (let x = 0; x < w; x++, i += 4) {
-        let r = paper[0],
-          g = paper[1],
-          b = paper[2];
-        for (let q of plates) {
-          let u = (x * q.c + y * q.s) / size,
-            v = (y * q.c - x * q.s) / size;
-          u -= Math.round(u);
-          v -= Math.round(v);
-          let j = at(
-            x - (u * q.c - v * q.s) * size,
-            y - (u * q.s + v * q.c) * size,
-          );
-          let black = 1 - Math.max(src[j], src[j + 1], src[j + 2]) / 255;
+    // Integrate plate separation over each rotated screen cell before drawing.
+    // A transparent pixel contributes no ink and no residual RGB.
+    const stride = 2 * Math.ceil((w + h) / size) + 5;
+
+    // sparse cells on extreme panoramas, dense per-cell rows for normal artwork
+
+    const shade = new Float32Array(w * h * 3);
+    for (let i = 0; i < w * h; i++) shade.set(paper, i * 3);
+    for (let q of plates) {
+      const pitchX = q.c / size,
+        pitchY = q.s / size;
+      let capacity = Math.min(w * h, stride * stride),
+        index = new Map(),
+        sum = new Float64Array(capacity),
+        weight = new Uint32Array(capacity);
+      for (let y = 0, j = 0; y < h; y++)
+        for (let x = 0; x < w; x++, j++) {
+          let idx =
+            Math.round(x * pitchX + y * pitchY) +
+            stride * Math.round(y * pitchX - x * pitchY);
+          let k = index.get(idx);
+          if (k === undefined) {
+            k = index.size;
+            index.set(idx, k);
+          }
+
+          let i = j * 4,
+            A = src[i + 3] / 255,
+            black = 1 - Math.max(src[i], src[i + 1], src[i + 2]) / 255;
           let tone =
             q.k === 3
               ? black
-              : (1 - src[j + q.k] / 255 - black * p.Black) /
+              : (1 - src[i + q.k] / 255 - black * p.Black) /
                 Math.max(0.001, 1 - black * p.Black);
-          let coverage = clamp(tone + p.Gain * 4 * tone * (1 - tone)),
-            d = Math.sqrt(u * u + v * v);
+          let total =
+            (3 -
+              (src[i] + src[i + 1] + src[i + 2]) / 255 -
+              3 * black * p.Black) /
+              Math.max(0.001, 1 - black * p.Black) +
+            black;
+          sum[k] +=
+            clamp(tone) * A * Math.min(1, p.InkLimit / Math.max(0.001, total));
+          weight[k]++;
+        }
+      for (let y = 0, j = 0; y < h; y++)
+        for (let x = 0; x < w; x++, j++) {
+          let xx = x - q.ox,
+            yy = y - q.oy,
+            u = xx * pitchX + yy * pitchY,
+            v = yy * pitchX - xx * pitchY;
+          let key = index.get(Math.round(u) + stride * Math.round(v));
+          if (key === undefined) continue;
+          u -= Math.round(u);
+          v -= Math.round(v);
+          let t = sum[key] / weight[key],
+            coverage = clamp((t + p.Gain * 4 * t * (1 - t)) * q.coverage);
           let dist =
             p.Shape === "Line"
               ? Math.abs(u) * 2
               : p.Shape === "Square"
                 ? Math.max(Math.abs(u), Math.abs(v)) * 2
-                : p.Shape === "Hatch"
-                  ? 1 - (1 - Math.min(Math.abs(u), Math.abs(v)) * 2) ** 2
-                  : Math.PI * d * d;
+                : p.Shape === "Diamond"
+                  ? Math.abs(u) + Math.abs(v)
+                  : p.Shape === "Elliptical"
+                    ? Math.PI * (u * u * 0.5 + v * v * 2)
+                    : p.Shape === "Euclidean"
+                      ? 0.5 - 0.25 * (Math.cos(u * 6.283) + Math.cos(v * 6.283))
+                      : p.Shape === "Hatch"
+                        ? 1 - (1 - Math.min(Math.abs(u), Math.abs(v)) * 2) ** 2
+                        : Math.PI * (u * u + v * v);
+          if (p.Ragged) dist += (rand(x, y, p.Seed + q.k) - 0.5) * p.Ragged;
           let a =
             coverage === 0
               ? 0
               : coverage === 1
                 ? 1
                 : clamp(0.5 + (coverage - dist) * size * 0.65);
-          r *= 1 - a * (1 - q.color[0] / 255);
-          g *= 1 - a * (1 - q.color[1] / 255);
-          b *= 1 - a * (1 - q.color[2] / 255);
+          for (let k = 0; k < 3; k++)
+            shade[j * 3 + k] *= 1 - a * (1 - q.color[k] / 255);
         }
-        out[i] = src[i] + (r - src[i]) * p.InkMix;
-        out[i + 1] = src[i + 1] + (g - src[i + 1]) * p.InkMix;
-        out[i + 2] = src[i + 2] + (b - src[i + 2]) * p.InkMix;
-        if (p.Opaque) out[i + 3] = 255;
+    }
+    for (let i = 0, j = 0; i < src.length; i += 4, j += 3) {
+      let A = src[i + 3] / 255;
+      for (let k = 0; k < 3; k++) {
+        let base = p.Opaque ? paper[k] * (1 - A) + src[i + k] * A : src[i + k];
+        out[i + k] =
+          A || p.Opaque ? base + (shade[j + k] - base) * p.InkMix : 0;
       }
+      if (p.Opaque) out[i + 3] = 255;
+    }
   } else throw Error("Unknown effect " + id);
   return out;
 }

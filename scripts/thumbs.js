@@ -29,18 +29,20 @@ for (let [name, node] of [
     t.toBuffer("image/jpeg", 87),
   );
 }
-fs.writeFileSync(
-  "samples/Shift.preset.json",
-  JSON.stringify(pack(graph([recipes[0].node])), null, 2),
-);
-fs.writeFileSync(
-  "samples/Fluxform.project.json",
-  JSON.stringify(
-    pack(graph([recipes[64].node]), {
-      name: "Fluxform.jpg",
-      data:
-        "data:image/jpeg;base64," +
-        fs.readFileSync("samples/Fluxform.jpg").toString("base64"),
-    }),
-  ),
-);
+if (process.argv.includes("--samples")) {
+  fs.writeFileSync(
+    "samples/Shift.preset.json",
+    JSON.stringify(pack(graph([recipes[0].node])), null, 2),
+  );
+  fs.writeFileSync(
+    "samples/Fluxform.project.json",
+    JSON.stringify(
+      pack(graph([recipes[64].node]), {
+        name: "Fluxform.jpg",
+        data:
+          "data:image/jpeg;base64," +
+          fs.readFileSync("samples/Fluxform.jpg").toString("base64"),
+      }),
+    ),
+  );
+}

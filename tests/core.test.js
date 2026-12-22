@@ -45,7 +45,7 @@ test("Curves & threshold on ramp", () => {
 });
 test("Halftone pitch and ink", () => {
   function measure(Frequency, Gain) {
-    let d = go(60, new Uint8ClampedArray(512 ** 2 * 4).fill(180), {
+    let d = go(60, new Uint8ClampedArray(512 ** 2 * 4).map((_,i)=>i%4===3?255:180), {
       C: false,
       M: false,
       Y: false,
