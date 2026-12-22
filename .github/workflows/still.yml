@@ -5,7 +5,7 @@ permissions:
 jobs:
   clean:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,5 +27,21 @@ jobs:
       - run: node tests/panels5.js
       - run: node tests/interactions6.js
       - run: node tests/state6.js
-      - if: startsWith(github.ref, 'refs/tags/')
-        run: npm run qa:full
+      - name: Complete local outcome and release checks
+        env:
+          RASTER_RUN: ci-${{ github.run_id }}
+          RASTER_PARALLEL: "1"
+        run: |
+          npm run qa:full
+          node scripts/review7.js
+          node tests/polish7.js
+          node tests/night7.js
+          node tests/scan7.js
+          node tests/latency7.js
+          node tests/profile6.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raster-offline-qa
+          path: |
+            Raster.html
+            qa/v7/

@@ -128,7 +128,7 @@ test("all 220 archived v4 graphs migrate as copies, retaining recorded fields", 
       original = structuredClone(file);
     const g = unpack(file).g;
     assert.deepEqual(file, original);
-    assert.equal(g.version, 6);
+    assert.equal(g.version, 7);
     function verify(a, b) {
       if (a.layers) a.layers.forEach((v, i) => verify(v, b.layers[i]));
       else

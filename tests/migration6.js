@@ -8,7 +8,7 @@ import { hash, report } from "../scripts/case.js";
 globalThis.OffscreenCanvas = createCanvas;
 const file = fs.readFileSync("samples/orbital.png"),
   src = decode(file);
-for (const version of [4, 5]) {
+for (const version of [4, 5, 6]) {
   const base = "../.private/base0" + version + "/app/src/";
   if (!fs.existsSync(new URL(base, import.meta.url))) continue;
   const { recipes } = await import(base + "recipes.js"),

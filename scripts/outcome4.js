@@ -1,3 +1,4 @@
+import { PrefixCache } from "../app/src/accelerate.js";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { createCanvas } from "@napi-rs/canvas";
@@ -11,12 +12,12 @@ import { hash, identity, report, artifact } from "./case.js";
 import { privateChart } from "./inputs.js";
 globalThis.OffscreenCanvas = createCanvas;
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v6/lock.json"),
+  fs.readFileSync("qa/v7/lock.json"),
 );
 assert.deepEqual(lock, expected);
-const root = "../.private/base05/app/src/";
+const root = "../.private/base06/app/src/";
 let old = null;
-if (fs.existsSync(".private/base05/app/src/render.js"))
+if (fs.existsSync(".private/base06/app/src/render.js"))
   old = Object.assign(
     {},
     ...(await Promise.all(
@@ -25,6 +26,10 @@ if (fs.existsSync(".private/base05/app/src/render.js"))
   );
 let set = new Set(
   [
+    "riso print",
+    "teal and peach",
+    "emulsion lift",
+    "polaroid 600",
     "faded copy",
     "bad signal",
     "smudged scan",
@@ -51,7 +56,8 @@ for (const file of [
   if (!fs.existsSync(file)) continue;
   const bytes = fs.readFileSync(file),
     input = hash(bytes),
-    src = decode(bytes),
+    raw = decode(bytes),
+    src = { ...raw, data: new Uint8ClampedArray(raw.data) },
     { width, height } = src;
   for (const { node, ref } of recipes.filter((r) => set.has(r.ref))) {
     const g = graph([node]),
@@ -61,15 +67,17 @@ for (const file of [
     const b = hash(baseline.data);
     assert.equal(hash(again.data), b);
     const oldNode = old?.recipes.find((r) => r.ref === ref).node;
+    const cache = new PrefixCache(),
+      previousCache = new PrefixCache();
     let prefix = [],
       firstDelta = null;
     for (let j = 0; j < node.layers.length; j++) {
       let top = node.layers[j],
         partial = graph(node.layers.slice(0, j + 1)),
-        step = render(src, partial);
+        step = render(src, partial, null, {}, null, { cache });
       const withOff = structuredClone(partial);
       withOff.layers[j].enabled = !top.enabled;
-      const altered = render(src, withOff),
+      const altered = render(src, withOff, null, {}, null, { cache }),
         restored = render(src, partial);
       assert.equal(hash(step.data), hash(restored.data));
       let roi = { changed: 0, unchanged: 0, box: [width, height, -1, -1] };
@@ -94,9 +102,17 @@ for (const file of [
       }
       if (!roi.changed) roi.box = null;
       const previous =
-        old && old.render(src, old.graph(oldNode.layers.slice(0, j + 1)));
-      const sameV5 = previous ? hash(previous.data) === hash(step.data) : null;
-      if (firstDelta === null && sameV5 === false) firstDelta = j + 1;
+        old &&
+        old.render(
+          src,
+          old.graph(oldNode.layers.slice(0, j + 1)),
+          null,
+          {},
+          null,
+          { cache: previousCache },
+        );
+      const sameV6 = previous ? hash(previous.data) === hash(step.data) : null;
+      if (firstDelta === null && sameV6 === false) firstDelta = j + 1;
       prefix.push({
         render: j + 1,
         effect: top.name,
@@ -104,22 +120,22 @@ for (const file of [
         state: hash(JSON.stringify(partial)),
         hash: hash(step.data),
         roi,
-        sameV5,
+        sameV6,
       });
     }
-    let v5 = null;
+    let v6 = null;
     if (old) {
       const previous = old.render(src, old.graph([oldNode]));
       const diff = new Uint8Array(width * height * 4);
       const m = compare(previous, baseline, ref, undefined, false, { diff });
-      v5 = {
+      v6 = {
         firstDelta,
         changed: m.pixels,
         features: m.features,
         dark: [m.native.black, m.local.black],
         runs: [m.native.runs, m.local.runs],
       };
-      artifact(meta, "v5diff", encode({ width, height, data: diff }));
+      artifact(meta, "v6diff", encode({ width, height, data: diff }));
     }
     for (const [repeat, image] of [
       [1, baseline],
@@ -134,7 +150,7 @@ for (const file of [
         fixture: file.split("/").at(-1),
         hash: b,
         prefix: repeat === 1 ? prefix : undefined,
-        v5: repeat === 1 ? v5 : undefined,
+        v6: repeat === 1 ? v6 : undefined,
         status: "LOCAL_PASS",
         native: "BLOCKED_REFERENCE",
       });

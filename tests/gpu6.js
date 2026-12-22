@@ -21,10 +21,77 @@ try {
       { render } = await import("/src/render.js"),
       { recipes } = await import("/src/recipes.js");
     const gpu = draftGPU();
+    const probe = new OffscreenCanvas(1, 1).getContext("webgl2");
+    if (!probe) return [];
+    const fixture = {
+      width: 41,
+      height: 36,
+      data: Uint8ClampedArray.from({ length: 41 * 36 * 4 }, (_, i) =>
+        i % 4 === 3 ? 255 : i % 254,
+      ),
+    };
+    const grid = layer(35, {
+      Density: 12,
+      Layout: "Mapped",
+      Offsets: "5,0",
+      UVx: 0.7,
+      UVy: 0,
+      Wrap: false,
+      Stroke: 0,
+    });
+    const check = (backend, l = grid) => {
+      const profile = [],
+        g = graph([l]),
+        cpu = render(fixture, g),
+        out = render(fixture, g, null, {}, null, { gpu: backend, profile });
+      if (
+        out.data.some(
+          (v, i) => Math.abs(v - cpu.data[i]) > (l.id === 35 ? 0 : 1),
+        )
+      )
+        throw Error("wrong fallback pixels");
+      return profile.at(-1).backend;
+    };
+    const ctx = OffscreenCanvas.prototype.getContext;
+    let captured;
+    OffscreenCanvas.prototype.getContext = function (...args) {
+      return (captured = ctx.apply(this, args));
+    };
+    const isolated = draftGPU(),
+      progress = [check(isolated)];
+    const link = captured.getProgramParameter;
+    captured.getProgramParameter = () => false;
+    progress.push(check(isolated, layer(66)));
+    captured.getProgramParameter = link;
+    progress.push(check(isolated));
+    const loss = captured.getExtension("WEBGL_lose_context");
+    if (loss) {
+      loss.loseContext();
+      progress.push(check(isolated));
+      progress.push(check(isolated));
+    }
+    OffscreenCanvas.prototype.getContext = () => null;
+    progress.push(check(draftGPU()));
+    OffscreenCanvas.prototype.getContext = ctx;
+    if (
+      progress.join() !==
+      [
+        "WebGL2",
+        "CPU",
+        "WebGL2",
+        ...(loss ? ["CPU", "WebGL2"] : []),
+        "CPU",
+      ].join()
+    )
+      throw Error("backend " + progress);
+    console.log("program isolation, loss and forced fallback", progress.join());
     let rows = [];
     for (const l of [
       recipes[0].node.layers[3],
       layer(66),
+      ...[0.7, 0.71, 0.74, 0.75, 0.76, 0.94].map((Catadioptric) =>
+        layer(66, { Strength: 2, Catadioptric, Blades: 4 }),
+      ),
       layer(66, { Catadioptric: 0.95, Strength: 4, Blades: 3 }),
     ]) {
       const w = 320,
@@ -61,9 +128,11 @@ try {
     }
     return rows;
   });
+  if (!rows.length) console.log("SKIP WebGL2 unavailable");
+  else assert.ok(rows.every((r) => r.profile.at(-1)?.backend === "WebGL2"));
   console.log(rows);
   assert.ok(rows.every((r) => r.max <= 1 && !r.alpha));
-  fs.writeFileSync("qa/v6/gpu.json", JSON.stringify(rows, null, 2));
+  fs.writeFileSync("qa/v7/gpu.json", JSON.stringify(rows, null, 2));
 } finally {
   await b.close();
   await server.close();

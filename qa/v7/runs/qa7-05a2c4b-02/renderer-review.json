@@ -1,0 +1,831 @@
+{
+  "deltas": [
+    {
+      "key": "active6/1/Model",
+      "channels": 180,
+      "maximum": 45,
+      "mean": 0.17333984375,
+      "alpha": 0,
+      "category": "Numeric kernel"
+    },
+    {
+      "key": "active6/29/Size",
+      "channels": 2418,
+      "maximum": 185,
+      "mean": 11.875284830729166,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/29/Glyphs",
+      "channels": 8033,
+      "maximum": 231,
+      "mean": 8.320882161458334,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/29/Original",
+      "channels": 5412,
+      "maximum": 234,
+      "mean": 13.211507161458334,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/29/Ink",
+      "channels": 5016,
+      "maximum": 231,
+      "mean": 7.125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/29/Paper",
+      "channels": 5217,
+      "maximum": 239,
+      "mean": 8.329549153645834,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/29/Contrast",
+      "channels": 4614,
+      "maximum": 215,
+      "mean": 11.225830078125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/29/Aspect",
+      "channels": 1606,
+      "maximum": 223,
+      "mean": 2.8047688802083335,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/29/Threshold",
+      "channels": 2250,
+      "maximum": 212,
+      "mean": 5.10400390625,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/29/Invert",
+      "channels": 9193,
+      "maximum": 226,
+      "mean": 8.908610026041666,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Pitch",
+      "channels": 494,
+      "maximum": 59,
+      "mean": 0.20804850260416666,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Spread",
+      "channels": 3604,
+      "maximum": 108,
+      "mean": 2.1190592447916665,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Size",
+      "channels": 2444,
+      "maximum": 20,
+      "mean": 0.107666015625,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Shape",
+      "channels": 2277,
+      "maximum": 54,
+      "mean": 0.1358642578125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Original",
+      "channels": 3297,
+      "maximum": 111,
+      "mean": 1.6005045572916667,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Ink",
+      "channels": 2689,
+      "maximum": 83,
+      "mean": 1.2903645833333333,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Paper",
+      "channels": 3511,
+      "maximum": 89,
+      "mean": 0.8349609375,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Seed",
+      "channels": 3645,
+      "maximum": 128,
+      "mean": 2.2106526692708335,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Threshold",
+      "channels": 3408,
+      "maximum": 89,
+      "mean": 2.0619303385416665,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Rotation",
+      "channels": 3837,
+      "maximum": 84,
+      "mean": 2.8409830729166665,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Variation",
+      "channels": 3375,
+      "maximum": 110,
+      "mean": 2.9988199869791665,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Scan",
+      "channels": 16010,
+      "maximum": 52,
+      "mean": 3.0558675130208335,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/ColorKey",
+      "channels": 198,
+      "maximum": 88,
+      "mean": 0.15889485677083334,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/Tolerance",
+      "channels": 3721,
+      "maximum": 90,
+      "mean": 2.003173828125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/ShadowOpacity",
+      "channels": 7425,
+      "maximum": 71,
+      "mean": 1.1844889322916667,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/ShadowBlur",
+      "channels": 18140,
+      "maximum": 43,
+      "mean": 6.2637939453125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/ShadowX",
+      "channels": 5246,
+      "maximum": 89,
+      "mean": 1.5823567708333333,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/ShadowY",
+      "channels": 4170,
+      "maximum": 90,
+      "mean": 1.9054768880208333,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/ShadowColor",
+      "channels": 6962,
+      "maximum": 86,
+      "mean": 1.5694580078125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/SizeMode",
+      "channels": 3766,
+      "maximum": 108,
+      "mean": 3.1036783854166665,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/43/KeySpace",
+      "channels": 1324,
+      "maximum": 76,
+      "mean": 1.0501708984375,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Text",
+      "channels": 3186,
+      "maximum": 255,
+      "mean": 11.1646728515625,
+      "alpha": 66,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Size",
+      "channels": 552,
+      "maximum": 255,
+      "mean": 2.2836100260416665,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Font",
+      "channels": 2791,
+      "maximum": 255,
+      "mean": 9.038289388020834,
+      "alpha": 78,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Color",
+      "channels": 2571,
+      "maximum": 252,
+      "mean": 7.083333333333333,
+      "alpha": 51,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Stroke",
+      "channels": 4986,
+      "maximum": 255,
+      "mean": 21.817952473958332,
+      "alpha": 129,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Outline",
+      "channels": 4913,
+      "maximum": 255,
+      "mean": 13.473429361979166,
+      "alpha": 74,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Rotation",
+      "channels": 2252,
+      "maximum": 255,
+      "mean": 6.307047526041667,
+      "alpha": 46,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/CenterX",
+      "channels": 3031,
+      "maximum": 255,
+      "mean": 11.65234375,
+      "alpha": 153,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/CenterY",
+      "channels": 1836,
+      "maximum": 255,
+      "mean": 6.348063151041667,
+      "alpha": 24,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Alignment",
+      "channels": 2475,
+      "maximum": 255,
+      "mean": 7.730021158854167,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/LetterSpacing",
+      "channels": 714,
+      "maximum": 255,
+      "mean": 1.9322509765625,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Weight",
+      "channels": 2399,
+      "maximum": 255,
+      "mean": 8.812947591145834,
+      "alpha": 24,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Italic",
+      "channels": 3285,
+      "maximum": 255,
+      "mean": 10.756876627604166,
+      "alpha": 43,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/RelativeSize",
+      "channels": 1759,
+      "maximum": 255,
+      "mean": 4.1656494140625,
+      "alpha": 21,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/73/Anchor",
+      "channels": 1310,
+      "maximum": 255,
+      "mean": 5.21533203125,
+      "alpha": 67,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/Tolerance",
+      "channels": 36,
+      "maximum": 64,
+      "mean": 0.0313720703125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/Minimum",
+      "channels": 12,
+      "maximum": 43,
+      "mean": 0.009033203125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/Color",
+      "channels": 12,
+      "maximum": 52,
+      "mean": 0.016845703125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/Stroke",
+      "channels": 12,
+      "maximum": 43,
+      "mean": 0.009033203125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/Box",
+      "channels": 310,
+      "maximum": 52,
+      "mean": 0.07649739583333333,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/Caption",
+      "channels": 240,
+      "maximum": 124,
+      "mean": 0.1715087890625,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/CaptionSize",
+      "channels": 815,
+      "maximum": 255,
+      "mean": 1.1188557942708333,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/Connections",
+      "channels": 12,
+      "maximum": 43,
+      "mean": 0.009033203125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/LineWidth",
+      "channels": 12,
+      "maximum": 43,
+      "mean": 0.009033203125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/LineColor",
+      "channels": 12,
+      "maximum": 43,
+      "mean": 0.009033203125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/CaptionPosition",
+      "channels": 257,
+      "maximum": 198,
+      "mean": 0.13134765625,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "active6/74/CenterSize",
+      "channels": 3,
+      "maximum": 5,
+      "mean": 0.0006103515625,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/1/Model/OKLab",
+      "channels": 180,
+      "maximum": 45,
+      "mean": 0.17333984375,
+      "alpha": 0,
+      "category": "Numeric kernel"
+    },
+    {
+      "key": "options6/42/Stone/Rod",
+      "channels": 5,
+      "maximum": 132,
+      "mean": 0.015869140625,
+      "alpha": 0,
+      "category": "Numeric kernel"
+    },
+    {
+      "key": "options6/43/Shape/Square",
+      "channels": 2277,
+      "maximum": 54,
+      "mean": 0.1358642578125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/43/Shape/Star",
+      "channels": 5818,
+      "maximum": 118,
+      "mean": 4.436116536458333,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/43/Shape/Brush",
+      "channels": 4322,
+      "maximum": 86,
+      "mean": 3.4667561848958335,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/43/Shape/Sprite",
+      "channels": 16010,
+      "maximum": 52,
+      "mean": 3.0558675130208335,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/43/Shape/Crescent",
+      "channels": 4811,
+      "maximum": 87,
+      "mean": 3.653076171875,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/43/Shape/Mix",
+      "channels": 4230,
+      "maximum": 118,
+      "mean": 2.6288248697916665,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/43/SizeMode/Luminance",
+      "channels": 3766,
+      "maximum": 108,
+      "mean": 3.1036783854166665,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/43/KeySpace/RGB",
+      "channels": 1324,
+      "maximum": 76,
+      "mean": 1.0501708984375,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/73/Font/serif",
+      "channels": 2791,
+      "maximum": 255,
+      "mean": 9.038289388020834,
+      "alpha": 78,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/73/Font/monospace",
+      "channels": 4920,
+      "maximum": 255,
+      "mean": 21.632364908854168,
+      "alpha": 105,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/73/Alignment/Left",
+      "channels": 2475,
+      "maximum": 255,
+      "mean": 7.730021158854167,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/73/Alignment/Right",
+      "channels": 1052,
+      "maximum": 255,
+      "mean": 4.3118896484375,
+      "alpha": 90,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/73/Weight/Regular",
+      "channels": 2399,
+      "maximum": 255,
+      "mean": 8.812947591145834,
+      "alpha": 24,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/73/Anchor/Top",
+      "channels": 1310,
+      "maximum": 255,
+      "mean": 5.21533203125,
+      "alpha": 67,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/74/Box/Circle",
+      "channels": 310,
+      "maximum": 52,
+      "mean": 0.07649739583333333,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/74/Box/Corners",
+      "channels": 14,
+      "maximum": 43,
+      "mean": 0.009195963541666666,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/74/Connections/Solid",
+      "channels": 12,
+      "maximum": 43,
+      "mean": 0.009033203125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/74/Connections/Dashed",
+      "channels": 12,
+      "maximum": 43,
+      "mean": 0.009033203125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/74/Connections/Arched",
+      "channels": 12,
+      "maximum": 43,
+      "mean": 0.009033203125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/74/Connections/Smooth",
+      "channels": 12,
+      "maximum": 43,
+      "mean": 0.009033203125,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/74/CaptionPosition/Bottom",
+      "channels": 257,
+      "maximum": 198,
+      "mean": 0.13134765625,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/74/CaptionPosition/Center",
+      "channels": 216,
+      "maximum": 164,
+      "mean": 0.13370768229166666,
+      "alpha": 0,
+      "category": "Canvas/font"
+    },
+    {
+      "key": "options6/74/CenterStyle/Dot",
+      "channels": 38,
+      "maximum": 13,
+      "mean": 0.0062255859375,
+      "alpha": 0,
+      "category": "Canvas/font"
+    }
+  ],
+  "unexpected": [],
+  "zero": [
+    [
+      "active6",
+      74,
+      "Minimum",
+      117
+    ],
+    [
+      "active6",
+      74,
+      "Connections",
+      "Solid"
+    ],
+    [
+      "active6",
+      74,
+      "LineWidth",
+      13
+    ],
+    [
+      "active6",
+      74,
+      "LineColor",
+      "#28fc14"
+    ],
+    [
+      "options6",
+      32,
+      "Signal",
+      "Chroma"
+    ],
+    [
+      "options6",
+      42,
+      "Stone",
+      "Kaleidoscope"
+    ],
+    [
+      "options6",
+      74,
+      "Connections",
+      "Solid"
+    ],
+    [
+      "options6",
+      74,
+      "Connections",
+      "Dashed"
+    ],
+    [
+      "options6",
+      74,
+      "Connections",
+      "Arched"
+    ],
+    [
+      "options6",
+      74,
+      "Connections",
+      "Smooth"
+    ]
+  ],
+  "repeat": [
+    {
+      "id": 32,
+      "k": "Signal",
+      "a": "RGB",
+      "b": "Chroma",
+      "params": {
+        "Warp": 9
+      },
+      "A": "0abed4c437b5e9a1468857727149267e8198b02063fe63d7fb24826ecb0c9a47",
+      "B": "9224ede9b0cf0f95f4dfda7021e64f055be3a3dad69545353417fe136eafef36",
+      "response": "PASS_ENGINE"
+    },
+    {
+      "id": 42,
+      "k": "Stone",
+      "a": "Prism",
+      "b": "Kaleidoscope",
+      "params": {
+        "Spin": -75
+      },
+      "A": "098cd6ebfdfd6449172d8caf100ba559c262692e3978f393627edddd3e11db21",
+      "B": "695170b13727e935c92ce29710c719cca420912aee24af7eb8356578990e928f",
+      "response": "PASS_ENGINE"
+    },
+    {
+      "id": 74,
+      "k": "Minimum",
+      "a": 5,
+      "b": 117,
+      "params": {},
+      "A": "5549f1510c47603540d57e80a5d1cb419a9b224db1c9da50597b525c5fb4cadd",
+      "B": "d0f25ab6687bdec57c84e964cf2d37d3cfbedb0c0a77e575e45df2aa25f9911f",
+      "response": "PASS_ENGINE"
+    },
+    {
+      "id": 74,
+      "k": "LineWidth",
+      "a": 1,
+      "b": 13,
+      "params": {
+        "Connections": "Solid"
+      },
+      "A": "bc2508688f622ef4b905a18b60e631a2ca44aacd519fcae67e548e5662d30dfc",
+      "B": "c7bdf85e697c44e79731713d41b2f6e1cd93ce56713fb14dcdcdde6e61259ce7",
+      "response": "PASS_ENGINE"
+    },
+    {
+      "id": 74,
+      "k": "LineColor",
+      "a": "#00cc00",
+      "b": "#dd1133",
+      "params": {
+        "Connections": "Solid"
+      },
+      "A": "69073c1569b1afb4b4be4e42ed8aada9383a6731b4bcf0453f0c91ee753f9e99",
+      "B": "9204291b24e1d1dc508810b401e89830c590dd6482c425bc230cc3cb2f478bb1",
+      "response": "PASS_ENGINE"
+    },
+    {
+      "id": 74,
+      "k": "Connections",
+      "a": "None",
+      "b": "Solid",
+      "params": {},
+      "A": "5549f1510c47603540d57e80a5d1cb419a9b224db1c9da50597b525c5fb4cadd",
+      "B": "34db990882a1a6547b8f1eaaaaf3711ca12749961c1a751cc54500b31e69f34d",
+      "response": "PASS_ENGINE"
+    },
+    {
+      "id": 74,
+      "k": "Connections",
+      "a": "None",
+      "b": "Dashed",
+      "params": {},
+      "A": "5549f1510c47603540d57e80a5d1cb419a9b224db1c9da50597b525c5fb4cadd",
+      "B": "122ce66c24f32a2e7ff8fafb736c2ef3bcf509793285304e56caee263cacd5de",
+      "response": "PASS_ENGINE"
+    },
+    {
+      "id": 74,
+      "k": "Connections",
+      "a": "None",
+      "b": "Arched",
+      "params": {},
+      "A": "5549f1510c47603540d57e80a5d1cb419a9b224db1c9da50597b525c5fb4cadd",
+      "B": "32ff710e7a11b671c11de8559c97e6b7c4d38e5df799fa73f08b6808f772a9c3",
+      "response": "PASS_ENGINE"
+    },
+    {
+      "id": 74,
+      "k": "Connections",
+      "a": "None",
+      "b": "Smooth",
+      "params": {},
+      "A": "5549f1510c47603540d57e80a5d1cb419a9b224db1c9da50597b525c5fb4cadd",
+      "B": "e16356a5ce9694f8efd53081add76a0d1f70c1b6792de8727dd787e6dd40f534",
+      "response": "PASS_ENGINE"
+    }
+  ]
+}

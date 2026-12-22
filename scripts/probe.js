@@ -116,6 +116,12 @@ for (let s of specs) {
     if (s.id === 60 && key === "Seed") a.params.Ragged = 0.5;
     if (s.id === 27 && key === "Seed") a.params.Grain = 0.5;
     if (s.id === 42 && key === "Seed") a.params.Irregularity = 0.5;
+    if (s.id === 43 && key === "KeySpace")
+      Object.assign(a.params, {
+        ColorKey: true,
+        Key: "#ff2244",
+        Tolerance: 0.4,
+      });
     if (s.id === 43 && key === "Rotation") a.params.Shape = "Brush";
     if (s.id === 66 && key === "Rotation") a.params.Aspect = 1.8;
     if (s.id === 73 && key === "LineHeight") a.params.Text = "A\nB";

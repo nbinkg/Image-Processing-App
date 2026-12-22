@@ -786,6 +786,33 @@ extend(75, {
   InternalBlend: opt("Normal|Hard Light|Screen|Multiply|Overlay"),
 });
 export function inactive(id, key, p) {
+  if (
+    id === 12 &&
+    p.Gradient === "Heat" &&
+    ["Shadows", "Middle", "Highlights"].includes(key)
+  )
+    return "Choose Smooth or Linear to customize the palette.";
+  if (id === 35 && p.Layout === "Mapped" && key === "TransformSource")
+    return "Mapped uses tile offsets.";
+  if (id === 26 && key === "Saturation" && !p.Priority)
+    return "Increase color priority.";
+  if (id === 67 && key === "Decay" && p.Passes === 1) return "Increase Passes.";
+  if (
+    id === 27 &&
+    p.Edges === "Off" &&
+    ["EdgeWidth", "EdgeThreshold"].includes(key)
+  )
+    return "Select Ink or Shade.";
+  if (id === 49 && key === "AxisAngle" && !p.Axes) return "Enable axes.";
+  if (id === 40 && p.Stretch === 1 && ["CenterX", "CenterY"].includes(key))
+    return "Change stretch.";
+  if (
+    id === 55 &&
+    ((key === "FiberColor" && !p.FiberAmount) ||
+      (key === "FeltSize" && !p.Felt))
+  )
+    return "Increase Fiber Amount or Felt.";
+
   if (id === 42 && key === "Seed" && !p.Irregularity)
     return "Increase irregularity first.";
   if (
@@ -1453,3 +1480,19 @@ choices(42, "Stone", "Crystal|Diamond|Drop|Quartz|Ball|Rod|Lens|Melted glass");
 choices(43, "Shape", "Crescent|Mix");
 specs[43].controls.SizeMode.value = "Fixed";
 extend(58, { GrainSoftness: n(0) }, 6);
+
+import { stocks } from "./film.js";
+choices(16, "Stock", Object.keys(stocks).join("|"));
+specs[16].controls.Stock.value = "Raster 600";
+for (const id of [16, 17, 18, 21, 22])
+  extend(id, { ColorStrength: n(1), ToneStrength: n(1) }, 7);
+for (const id of [44, 65]) choices(id, "Map", "Relief");
+choices(75, "Source", "Relief");
+choices(34, "ColorStage", "Before mask");
+choices(74, "Connections", "Arched|Smooth");
+extend(58, { Separation: opt("Legacy|Six hues"), Opaque: true }, 7);
+for (const key of ["FOV", "RotateX", "RotateY", "RotateZ"])
+  specs[52].controls[key].step = 0.01;
+specs[27].controls.Threshold.step = 0.001;
+extend(43, { KeySpace: when(opt("Hue + lightness|RGB"), "ColorKey", true) }, 7);
+specs[60].controls.Black.label = "Undercolor removal";

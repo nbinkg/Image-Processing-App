@@ -68,3 +68,9 @@ Bảo trì trong phạm vi người dùng giao trên 7966d31. Giữ editor ảnh
 - [Clone độc lập](../../../../qa/v6/logs/release.log) qua npm ci, test 81/81, build, cmp HTML và npm run qa:full. [Kiểm cuối](../../../../qa/v6/logs/final.log) qua phím, e2e, offline, PNG, JPEG, asset và state. [Smoke](../../../../qa/v6/logs/smoke.log) có npm run qa. Không dùng gói riêng để build.
 - Kiểm 219 cặp project và PNG, 660 lượt Worker, 76 Add/Reset, 846 field giao diện, 267 lượt đổi mode và 27 tổ hợp panel × viewport. Bốn field chỉ preview không xuất. Có 56 khác biệt Node trong lượt field và 22 trong lượt mode. KITE và TIDAL mỗi ảnh 13/13 canvas full trùng PNG Chrome, Receipt khác Node.
 - [Kéo 4K](../../../../qa/v6/clean/drag.json) PNG xuất ngay trùng full. [Batch](../../../../qa/v6/runs/qa6-7966d31-01/multipart.json) 20 ảnh, 4 phần kiểm hash theo thứ tự. [Migration](../../../../qa/v6/runs/qa6-7966d31-01/migration-4.png) vẫn có khác biệt. Hai reference cũ APPEARANCE_ONLY. Cần snapshot, cặp PNG lặp và prefix đúng state. Không xác nhận parity.
+
+## Raster 0.7 · 22/12/2026
+
+Bảo trì cục bộ trên 05a2c4b theo yêu cầu người dùng. [Báo cáo](../../../../qa/v7/README.md) tách graph, panel, output và giới hạn. Giữ skin và standalone. Slot/renderer v7, film và vật liệu Raster tự tạo. [Clone sạch](../../../../qa/v7/logs/release.log) đã qua npm ci, 97 test, build, Chrome online cục bộ và offline, phím và qa:full. [Kiểm cuối](../../../../qa/v7/logs/final.log) xác nhận build trùng, NIGHT, scan và review.
+
+[Matrix](../../../../qa/v7/runs/qa7-05a2c4b-02/index.html) có 220 ID. 219 tải PNG và project, Frame Drop bypass. Sáu lượt kéo Shift 4K qua ngưỡng rig và khớp PNG full. Teal giữ bốn hash. Red Lights từ v6 đổi 1.682 pixel trên Orbital. Hai chart lịch sử chỉ APPEARANCE_ONLY. Chưa có PNG hãng đúng state, CI từ xa hoặc kiểm duyệt stock thật. Không deploy.

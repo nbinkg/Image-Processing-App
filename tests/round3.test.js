@@ -148,7 +148,7 @@ test("V2 converts a copy, keeps saved exposure and does not resolve factory by n
   let before = structuredClone(data),
     { g } = unpack(data);
   assert.deepEqual(data, before);
-  assert.equal(g.version, 6);
+  assert.equal(g.version, 7);
   assert.notDeepEqual(g.layers[0], recipes[5].node);
   let v2 = {
     kind: "preset",

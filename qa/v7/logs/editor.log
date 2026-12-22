@@ -1,0 +1,12 @@
+browser 77 boundaries 1691
+Downloaded chart 1 512 512 6501e5c3a372eb28a585e9997483f65d29309f5f7de676abc40a94906cf812a4
+Downloaded chart 5 512 512 342baf672e127f60034194a77995c2215d1e88a7e01ba2da9cd4eef503bf2a70
+PASS ordering, duplicate, selection, cancel, undo
+PASS media A/B/A, red overlay, ZIP 2/3, cancel finishes current
+PASS local storage favorite, save and update
+PASS curves, stops, perspective, scan, relink
+PASS mobile trial, commit, add, discard and layout
+4K 34.399999998509884 0.5 84.69999999925494
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+preset:shift APPEARANCE_ONLY 248410
+preset:abstract comics APPEARANCE_ONLY 248638

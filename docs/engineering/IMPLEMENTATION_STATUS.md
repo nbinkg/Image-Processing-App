@@ -48,3 +48,7 @@ Trạng thái verification. Không phát hành.
 ## Raster 0.6 · 22/12/2026 · verification
 
 [Full release local](../../qa/v6/logs/release.log) và [kiểm cuối](../../qa/v6/logs/final.log) qua trên macOS Chrome. Nền 7966d31, graph 6, HTML trùng byte khi build không có gói QA. 81 test, 219 project + PNG tải qua HTML, 660 ca Worker. [846 field](../../qa/v6/runs/qa6-7966d31-01/active6.json) khôi phục đúng, 842 PNG trùng Worker full và 4 preview không xuất. 56 khác biệt với Node. [Shift 4K](../../qa/v6/clean/drag.json) p95 draft 35 ms, refine 122,4 ms, xuất tức thì trùng full. WebGL2 chỉ chạy proxy Grid Split và DOF khi đủ điều kiện. [Giới hạn](../../qa/v6/README.md) gồm sai khác migration, vật liệu thay thế, hai PNG cũ chỉ kiểm ngoại hình và 0 cặp cùng native state. Chưa deploy.
+
+## Raster 0.7 · 22/12/2026
+
+[Release local](../../qa/v7/logs/release.log) và [kiểm cuối](../../qa/v7/logs/final.log) qua trên Chrome macOS từ 05a2c4b phủ thay đổi. Graph 7 mở bản sao v1–6. [Bảng 220 ID](../../qa/v7/runs/qa7-05a2c4b-02/index.html) và [QA](../../qa/v7/README.md) ghi nhận 660 ca Worker, 219 project/PNG catalog, 76 Add/Reset, 854 trường UI, 286 option, 570 prefix, 34 PNG KITE/TIDAL và 8 PNG NIGHT. 0 PNG hãng cùng state. Chênh Node/Chrome, drift Red Lights, giới hạn proxy GPU, timing và phần cần capture nằm trong báo cáo. Chưa chạy CI từ xa hay triển khai.

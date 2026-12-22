@@ -68,9 +68,13 @@ function proxy(src, g) {
   small ??= shrink(src, Math.round(1 / ratio));
   return small;
 }
-self.onmessage = async ({
+self.onmessage = (event) => {
+  queue = queue.then(() => processJob(event));
+};
+const processJob = async ({
   data: {
     archive,
+    full,
     source,
     graph,
     mask,
@@ -82,11 +86,19 @@ self.onmessage = async ({
   },
 }) => {
   try {
-    if (archive) return await (queue = queue.then(() => bundle(archive)));
+    if (archive) return await bundle(archive);
+    if (full && options)
+      return self.postMessage({
+        blob: await output(full, options),
+        token,
+        reused: true,
+      });
     if (source) {
+      last = null;
       last = await pixels(source);
       small = null;
     }
+    if (!last) throw Error("Missing decoded source");
     for (let [key, scan] of scans)
       if (assets[key]?.data !== scan.dataURL) scans.delete(key);
     let decoded = {};

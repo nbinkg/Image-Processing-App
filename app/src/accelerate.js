@@ -84,8 +84,8 @@ export function mappedGrid(w, h, p) {
     .map((s) => s.split(",").map(Number));
   if (offsets.length > 64) return;
   const shifts = offsets.map(([x, y]) => [
-    Math.round(pitch * p.UVx * x),
-    Math.round(pitch * p.UVy * y),
+    Math.round(pitch * p.UVx * x + 1e-9),
+    Math.round(pitch * p.UVy * y + 1e-9),
   ]);
   return { pitch, shifts, ink: rgb(p.Color), columns: Math.ceil(w / pitch) };
 }

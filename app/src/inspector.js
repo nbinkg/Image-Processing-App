@@ -100,7 +100,7 @@ const sections = {
   43: {
     Sprite: "Shape Scan SizeMode Size Variation Rotation",
     Placement: "Pitch Spread Seed",
-    Color: "ColorKey Key Tolerance Original Threshold Ink Paper",
+    Color: "ColorKey KeySpace Key Tolerance Original Threshold Ink Paper",
     Shadow: "ShadowOpacity ShadowBlur ShadowX ShadowY ShadowColor",
   },
   49: {
@@ -414,7 +414,6 @@ export function included({ id, params: p }, { key, control }) {
   if (!visible(control, p)) return false;
   if (
     id === 11 &&
-    p.Stops.length &&
     ["Middle", "Shadows", "Highlights", "Pivot", "Mode"].includes(key)
   )
     return false;

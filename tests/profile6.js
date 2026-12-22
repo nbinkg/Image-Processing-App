@@ -6,24 +6,10 @@ const before = process.argv.includes("--before"),
   root = before ? fs.mkdtempSync("profileBaseline6-") + "/" : "",
   tag = before ? "before" : "after";
 if (before) {
-  const archive = execFileSync("git", ["archive", "7966d31", "app"], {
+  const archive = execFileSync("git", ["archive", "05a2c4b", "app"], {
     maxBuffer: 128 * 1024 * 1024,
   });
   execFileSync("tar", ["-xf", "-", "-C", root], { input: archive });
-  const f = root + "app/src/render.js";
-  const code = fs.readFileSync(f, "utf8");
-  fs.writeFileSync(
-    f,
-    code
-      .replace(
-        "let top = l.layers",
-        "const started=performance.now();let top = l.layers",
-      )
-      .replace(
-        "if (l.opacity === 1 && l.blend",
-        "if(!l.layers)globalThis.times?.push({id:l.id,ms:performance.now()-started});if (l.opacity === 1 && l.blend",
-      ),
-  );
 }
 const server = await createServer({
   root: process.cwd() + "/" + root + "app",
@@ -41,6 +27,7 @@ try {
     const { render } = await import("/src/render.js"),
       { layer, graph } = await import("/src/graph.js"),
       { recipes } = await import("/src/recipes.js");
+    const { PrefixCache } = await import("/src/accelerate.js");
     const start = performance.now(),
       img = new Image();
     img.src = "/Fluxform.png";
@@ -57,25 +44,49 @@ try {
           ? layer(id)
           : recipes.find((r) => r.ref === "preset:" + id.toLowerCase()).node,
       ]);
-      const passes = [];
-      globalThis.times = passes;
-      const t = performance.now();
-      const out = render(src, g, null, {}, null, { profile: passes });
-      rows.push({
-        id,
-        ms: performance.now() - t,
-        passes,
-        hash: [
-          ...new Uint8Array(await crypto.subtle.digest("SHA-256", out.data)),
-        ]
-          .map((n) => n.toString(16).padStart(2, "0"))
-          .join(""),
-      });
+      const measures = [];
+      for (let trial = 0; trial < 3; trial++) {
+        const cache = new PrefixCache();
+        for (const phase of ["cold", "warm"]) {
+          const passes = [];
+          globalThis.times = passes;
+          const t = performance.now();
+          const out = render(src, g, null, {}, null, {
+            profile: passes,
+            cache,
+          });
+          measures.push({
+            trial,
+            phase,
+            cacheBytes: cache.bytes,
+            heap: performance.memory?.usedJSHeapSize,
+            ms: performance.now() - t,
+            passes,
+            hash: [
+              ...new Uint8Array(
+                await crypto.subtle.digest("SHA-256", out.data),
+              ),
+            ]
+              .map((n) => n.toString(16).padStart(2, "0"))
+              .join(""),
+          });
+        }
+      }
+      if (new Set(measures.map((r) => r.hash)).size !== 1)
+        throw Error("Cold/warm " + id);
+      const stats = (phase) => {
+        const m = measures
+          .filter((r) => r.phase === phase)
+          .map((r) => r.ms)
+          .sort((a, b) => a - b);
+        return { median: m[1], p95: m[2] };
+      };
+      rows.push({ id, cold: stats("cold"), warm: stats("warm"), measures });
     }
     return { decodeDrawReadMs, rows };
   });
   fs.writeFileSync(
-    (process.env.PROFILE_DIR || "qa/v6") + "/" + tag + ".json",
+    (process.env.PROFILE_DIR || "qa/v7") + "/" + tag + ".json",
     JSON.stringify({ browser: browser.version(), ...results }, null, 2),
   );
 } finally {

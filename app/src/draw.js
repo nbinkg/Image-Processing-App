@@ -1,5 +1,16 @@
+function ranked(score) {
+  const tile = new Float32Array(64);
+  Array.from(tile, (_, i) => i)
+    .sort((a, b) => score(a % 8, a >> 3) - score(b % 8, b >> 3))
+    .forEach((i, rank) => (tile[i] = (rank + 0.5) / 64));
+  return tile;
+}
+const tiles = {
+  Dots: ranked((x, y) => (x - 3.5) ** 2 + (y - 3.5) ** 2),
+  Bars: ranked((x, y) => x * 8 + y),
+};
 import { lum, clamp, rgb, rand, rad } from "./core.js";
-import { mix } from "./tone.js";
+import { mix, hue } from "./tone.js";
 const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 export function bitmap(id, d, w, h, p) {
   let o = d.slice(),
@@ -103,7 +114,13 @@ export function bitmap(id, d, w, h, p) {
         t = lum(d, j) / 255,
         q = (bayer[(u % 4) + 4 * (v % 4)] + 0.5) / 16;
       if (id === 26 && p.Mode === "Double Hi-Res") {
-        u = Math.floor((x * 560) / w);
+        u = Math.floor(
+          ((p.Raster43
+            ? clamp(((x - w / 2) * 4 * h) / (3 * w) + w / 2, w - 1)
+            : x) *
+            560) /
+            w,
+        );
         j = 4 * (v * n * w + Math.floor((u * w) / 560));
         t = lum(d, j) / 255;
       }
@@ -132,12 +149,7 @@ export function bitmap(id, d, w, h, p) {
         t = (p.Blur ? avg : t) + p.Sharpen * (t - avg);
         if (p.Edges === "Shade" && edge > p.EdgeThreshold) t *= 0.5;
         q = (bayer[(u % 4) + 4 * (v % 4)] + 0.5) / 16;
-        let thr =
-          p.Pattern === "Weave"
-            ? q
-            : p.Pattern === "Dots"
-              ? Math.hypot((u % 4) - 1.5, (v % 4) - 1.5) / 2.3
-              : (u % 4) / 4;
+        const thr = tiles[p.Pattern]?.[(v % 8) * 8 + (u % 8)];
         const level = clamp(
           mix(0.5, t, p.Contrast) +
             0.5 -
@@ -172,7 +184,7 @@ export function bitmap(id, d, w, h, p) {
             : p.Pattern === "Lines"
               ? (v % 4) / 4
               : q;
-        if (p.Mode !== "Monochrome" && colors.length > 2) {
+        if (p.Mode !== "Mono" && colors.length > 2) {
           let best = Infinity,
             color;
           const target =
@@ -271,6 +283,18 @@ export function bitmap(id, d, w, h, p) {
       }
     }
   return o;
+}
+function keyDistance(r, g, b, key, space) {
+  if (space !== "Hue + lightness")
+    return Math.hypot(r - key[0], g - key[1], b - key[2]) / 442;
+  const h = Math.abs(hue(r, g, b) - hue(...key));
+  const light =
+    (Math.max(r, g, b) +
+      Math.min(r, g, b) -
+      Math.max(...key) -
+      Math.min(...key)) /
+    510;
+  return Math.hypot(2 * Math.min(h, 1 - h), light) / Math.SQRT2;
 }
 export function draw(id, d, w, h, p, base, assets) {
   const canvas = new OffscreenCanvas(w, h),
@@ -396,7 +420,17 @@ export function draw(id, d, w, h, p, base, assets) {
             if (p.Connections === "Dashed") c.setLineDash([4, 4]);
             c.beginPath();
             c.moveTo(...previous);
-            c.lineTo(x, y);
+            const [a, b] = previous;
+            if (p.Connections === "Arched")
+              c.quadraticCurveTo(
+                (a + x) / 2,
+                Math.min(b, y) - Math.hypot(x - a, y - b) / 2,
+                x,
+                y,
+              );
+            else if (p.Connections === "Smooth")
+              c.bezierCurveTo((a + x) / 2, b, (a + x) / 2, y, x, y);
+            else c.lineTo(x, y);
             c.stroke();
             c.restore();
           }
@@ -486,8 +520,8 @@ export function draw(id, d, w, h, p, base, assets) {
         if (
           !d[i + 3] ||
           (key
-            ? Math.hypot(d[i] - key[0], d[i + 1] - key[1], d[i + 2] - key[2]) >
-              442 * p.Tolerance
+            ? keyDistance(d[i], d[i + 1], d[i + 2], key, p.KeySpace) >
+              p.Tolerance
             : t > p.Threshold)
         )
           continue;
@@ -498,7 +532,7 @@ export function draw(id, d, w, h, p, base, assets) {
             p.Size *
             0.6 *
             (1 - p.Variation * rand(x, y, p.Seed + 2)) *
-            (p.SizeMode === "Fixed" ? 1 : Math.sqrt(p.Original ? 0.66 : 1 - t));
+            (p.SizeMode === "Fixed" ? 1 : Math.sqrt(1 - t));
         c.beginPath();
         if (sprite) {
           c.save();

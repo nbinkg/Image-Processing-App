@@ -11,7 +11,7 @@ export const rendererLock = hash(
 );
 export const run = process.env.RASTER_RUN || randomUUID().slice(0, 12);
 if (!/^[a-zA-Z0-9_-]{1,24}$/.test(run)) throw Error("Invalid RASTER_RUN");
-export const root = "qa/v6/runs/" + run + "/",
+export const root = "qa/v7/runs/" + run + "/",
   scratch = ".private/runs/" + run + "/";
 export function report(file, value) {
   fs.mkdirSync(root, { recursive: true });
@@ -23,7 +23,7 @@ export function identity(
   graph,
   width,
   height,
-  { frame = "UNKNOWN", repeat = 1, seed, runId = run } = {},
+  { frame = "UNKNOWN", repeat = 1, seed, assets, runId = run } = {},
 ) {
   let seeds = [];
   const visit = (l) =>
@@ -34,6 +34,7 @@ export function identity(
   const fields = {
     id,
     input,
+    assetDigest: assetDigest(assets),
     graph: hash(JSON.stringify(graph)),
     rendererLock,
     crop: graph.crop || [0, 0, 1, 1],
@@ -64,4 +65,18 @@ export function artifact(meta, kind, bytes) {
     fs.writeFileSync(path, bytes, { flag: "wx" });
   }
   return path;
+}
+export function assetDigest(assets = {}) {
+  return hash(
+    JSON.stringify(
+      Object.keys(assets)
+        .sort()
+        .map((id) => {
+          const sha256 = assets[id].sha256;
+          if (!/^[0-9a-f]{64}$/.test(sha256))
+            throw Error("Missing asset SHA " + id);
+          return { id, sha256 };
+        }),
+    ),
+  );
 }

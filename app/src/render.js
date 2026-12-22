@@ -219,6 +219,15 @@ function componentBlend(d, t, i, mode) {
   if (high) scale = Math.min(scale, (255 - target) / high);
   return [0, 1, 2].map((k) => target + scale * (base[i + k] - L));
 }
+const normalized = new WeakMap();
+function activeLayer(l) {
+  return (
+    l.enabled &&
+    l.opacity > 0 &&
+    l.id !== 37 &&
+    (!l.layers || l.layers.some(activeLayer))
+  );
+}
 export function render(
   src,
   g,
@@ -231,12 +240,19 @@ export function render(
   if (cache) cache.begin(src, g, assets);
 
   validate(g);
-  assets = Object.fromEntries(
-    Object.entries(assets).map(([key, a]) => [
-      key,
-      { ...a, data: visibleData(a.data) },
-    ]),
-  );
+  // Decoded bitmaps are immutable. Resolve only scans actually read on a cache miss.
+  const bitmaps = assets;
+  assets = Object.create(null);
+  for (const key of Object.keys(bitmaps))
+    Object.defineProperty(assets, key, {
+      enumerable: true,
+      get() {
+        const a = bitmaps[key];
+        if (!normalized.has(a))
+          normalized.set(a, { ...a, data: visibleData(a.data) });
+        return normalized.get(a);
+      },
+    });
   let {
       width: w,
       height: h,
@@ -261,7 +277,7 @@ export function render(
           maskPreview[i + 3] = 255;
         }
       }
-      if (!l.enabled || l.opacity === 0 || l.id === 37) continue;
+      if (!activeLayer(l)) continue;
       let active = l;
       if (
         !l.layers &&

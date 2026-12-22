@@ -50,11 +50,11 @@ export function draftGPU() {
     last,
     tex,
     programs = {},
-    disabled = false;
+    disabled = new Set();
   return (d, w, h, p, id) => {
     const config = id === 35 && mappedGrid(w, h, p);
     if (
-      disabled ||
+      disabled.has(id) ||
       (!config &&
         (id !== 66 || !p.Strength || p.PreviewFocus || p.PreviewAperture))
     )
@@ -67,7 +67,7 @@ export function draftGPU() {
           depth: false,
         });
         if (!gl) {
-          disabled = true;
+          disabled.add(id);
           return;
         }
         gl.disable(gl.DITHER);
@@ -76,7 +76,12 @@ export function draftGPU() {
         for (let k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER])
           gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
       }
-      if (gl.isContextLost()) return;
+      if (gl.isContextLost()) {
+        gl = null;
+        programs = {};
+        last = null;
+        return;
+      }
       if (gl.canvas.width !== w || gl.canvas.height !== h) {
         gl.canvas.width = w;
         gl.canvas.height = h;
@@ -153,7 +158,8 @@ export function draftGPU() {
         throw Error("GPU readback");
       return new Uint8ClampedArray(out.buffer);
     } catch (e) {
-      disabled = true;
+      if (!gl?.isContextLost()) disabled.add(id);
+      last = null;
       console.warn("Draft CPU fallback", e.message);
     }
   };

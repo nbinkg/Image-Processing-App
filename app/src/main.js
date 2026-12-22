@@ -55,7 +55,7 @@ import {
   valid,
   full,
 } from "./graph.js";
-import { recipes } from "./recipes.js";
+import { recipes, resolveFactory, resetDefaults } from "./recipes.js";
 import { sourceFile, pixels } from "./io.js";
 import {
   contracts,
@@ -363,6 +363,30 @@ let lastImage,
   lastFull,
   pendingDraft = false,
   hoverTimer;
+function signatureOf(doc, debug = null, mask = null) {
+  return JSON.stringify([doc, debug, mask], (key, v) =>
+    ["name", "look", "originPresetId", "originRevision"].includes(key)
+      ? undefined
+      : v,
+  );
+}
+async function reusableFull(snapshot, item, assets) {
+  const sig = signatureOf(snapshot);
+  const matches = (a) =>
+    a?.sig === sig &&
+    a.source === item &&
+    Object.keys({ ...assets, ...a.assets }).every(
+      (k) => assets[k] === a.assets[k],
+    );
+  const start = performance.now();
+  while (
+    !matches(lastFull) &&
+    matches(lastImage) &&
+    performance.now() - start < 1400
+  )
+    await new Promise((r) => setTimeout(r, 16));
+  if (matches(lastFull)) return lastFull.img;
+}
 function preview(delay = 0) {
   const { source: input, g: doc } = state();
   const signature = () =>
@@ -611,7 +635,7 @@ function drawTray() {
     lastTray.length === tray.length &&
     tray.every((s, i) => lastTray[i] === s) &&
     lastPicked.size === picked.size &&
-    [...picked].every((s) => lastPicked.has(s))
+    [...picked].every((s, i) => [...lastPicked][i] === s)
   )
     return;
   $("mediaCount").textContent = tray.length;
@@ -815,6 +839,17 @@ function saveLocal(index = -1) {
     let item = {
       name,
       data: structuredClone(data),
+      ...(current
+        ? {
+            wrapper: structuredClone(
+              Object.fromEntries(
+                ["opacity", "blend", "enabled", "masks", "archived"]
+                  .filter((k) => Object.hasOwn(get(target), k))
+                  .map((k) => [k, get(target)[k]]),
+              ),
+            ),
+          }
+        : {}),
       id: current?.id || crypto.randomUUID(),
       revision: (current?.revision || 0) + 1,
     };
@@ -1062,9 +1097,14 @@ $("tiles").onclick = catchIt(async (e) => {
     let r = saved.find((x) => "u" + x.id === k);
     let { g } = unpack(r.data);
     if (r.data.version < g.version && !legacyCopy(r.data)) return;
-    return attachPreset(r.name, g, k);
+    return attachPreset(r.name, g, k, r.wrapper);
   }
-  append(k[0] === "p" ? recipes[+k.slice(1) - 1].node : layer(+k.slice(1)), k);
+  append(
+    k[0] === "p"
+      ? recipes[+k.slice(1) - 1].node
+      : resolveFactory(specs[+k.slice(1)].ref).node,
+    k,
+  );
 });
 function panel(id) {
   if (!mobile()) return;
@@ -1169,7 +1209,8 @@ function scanKeys(g, all = false) {
   let keys = new Set();
   function visit(list) {
     for (let l of list)
-      if (l.layers) visit(l.layers);
+      if (!all && (!l.enabled || l.opacity === 0)) continue;
+      else if (l.layers) visit(l.layers);
       else if (
         (all && l.params.Scan) ||
         l.params.Source === "Scan" ||
@@ -1220,15 +1261,23 @@ async function resolveAssets(g, existing) {
   }
   return assets;
 }
-async function attachPreset(name, g, key) {
+async function attachPreset(name, g, key, wrapper = {}) {
   const start = generation;
   const assets = await resolveAssets(g, state().assets || {});
   if (generation !== start) return;
-  const candidate = graph([...state().g.layers, group(name, g.layers)]);
+  const wrapped = { ...group(name, g.layers), ...wrapper };
+  const candidate = graph([...state().g.layers, wrapped]);
   try {
     validate(candidate);
-    append(group(name, g.layers), key);
+    append(wrapped, key);
   } catch (e) {
+    if (
+      wrapper.masks?.length ||
+      wrapper.opacity < 1 ||
+      wrapper.enabled === false ||
+      (wrapper.blend && wrapper.blend !== "Normal")
+    )
+      return toast("Cannot flatten a styled preset. Free a layer first.");
     const copy = structuredClone(g.layers);
     identify(copy, true);
     validate(graph([...state().g.layers, ...copy]));
@@ -1320,6 +1369,8 @@ function gradientUI() {
         (s, i) =>
           '<i tabindex="0" role="slider" aria-label="Gradient stop ' +
           (i + 1) +
+          '" aria-valuemin="0" aria-valuemax="1" aria-valuenow="' +
+          s.at +
           '" data-stop="' +
           i +
           '" style="left:' +
@@ -2131,7 +2182,13 @@ function field(key, c, v, label = c.label || key) {
       v
         .map(
           ([x, y], i) =>
-            '<circle data-knot="' +
+            '<circle tabindex="0" role="button" aria-label="Point ' +
+            (i + 1) +
+            ", input " +
+            x +
+            ", output " +
+            y +
+            '" data-knot="' +
             i +
             '" cx="' +
             x * 2.55 +
@@ -2322,7 +2379,9 @@ function tools(l, f) {
         l.uid +
         "." +
         k +
-        '"><summary>' +
+        '" ' +
+        (folded.get(l.uid + "." + k) === false ? "open" : "") +
+        "><summary>" +
         esc(c.label || k) +
         " · " +
         esc(a) +
@@ -2482,6 +2541,11 @@ $("inspector").addEventListener(
   { passive: true },
 );
 function inspect(keep = false) {
+  const focused = document.activeElement?.dataset;
+  const token = ["choice", "stop", "knot", "point"].find(
+    (k) => focused?.[k] != null,
+  );
+  const curve = document.activeElement?.closest("svg")?.dataset.curve;
   const box = $("inspector"),
     scroll = box.scrollTop,
     l = get();
@@ -2676,6 +2740,15 @@ function inspect(keep = false) {
       "</select></label>";
   html += btn("wrap", "Wrap as group", "folder", "Wrap in group");
   box.innerHTML = html + "</div>";
+  if (keep && token) {
+    const target = [...box.querySelectorAll("[data-" + token + "]")].find(
+      (e) =>
+        e.dataset[token] === focused[token] &&
+        (token !== "choice" || e.dataset.opt === focused.opt) &&
+        (!curve || e.closest("svg")?.dataset.curve === curve),
+    );
+    target?.focus({ preventScroll: true });
+  }
   icons();
   box.scrollTop = keep ? scroll : view("scroll." + scope, 0);
 }
@@ -2763,7 +2836,7 @@ $("inspector").onclick = catchIt((e) => {
     let a = get(selected, g);
     if (action === "wrap") get(parent, g).layers[j] = group("Group", [a]);
     if (action === "random") randomize(a);
-    if (action === "reset") a.params = defaults(a.id);
+    if (action === "reset") a.params = resetDefaults(a.id);
 
     if (action === "unmask") a.masks.splice(+key, 1);
     if (action === "point" || action === "deletePoint") {
@@ -2921,6 +2994,11 @@ function update(e, finish) {
 $("inspector").addEventListener("keydown", (e) => {
   const b = e.target.closest("[data-choice]"),
     el = e.target;
+  if (el.dataset.knot != null && e.key === "Enter") {
+    e.preventDefault();
+    el.closest("details").querySelector(".row:not([hidden]) input")?.focus();
+    return;
+  }
   if (b && e.key.startsWith("Arrow")) {
     e.preventDefault();
     const dir = ["ArrowLeft", "ArrowUp"].includes(e.key) ? -1 : 1;
@@ -2995,8 +3073,12 @@ function tryOption(k, v) {
   transient = { ...history.value, g };
   preview(12);
 }
-$("inspector").onpointerover = (e) => {
+let hoverChoice;
+// pointerover also fires when a rebuilt panel appears under a stationary cursor.
+$("inspector").onpointermove = (e) => {
   const b = e.target.closest("[data-choice]");
+  if (hoverChoice === b) return;
+  hoverChoice = b;
   if (
     b &&
     e.pointerType === "mouse" &&
@@ -3006,6 +3088,12 @@ $("inspector").onpointerover = (e) => {
     tryOption(b.dataset.choice, optionValue(b));
 };
 $("inspector").onpointerout = (e) => {
+  if (
+    e.target.closest("[data-choice]") ===
+    e.relatedTarget?.closest?.("[data-choice]")
+  )
+    return;
+  hoverChoice = null;
   if (e.target.closest("[data-choice]") && optionPreview) {
     settle(false);
     hoverTimer = setTimeout(() => {
@@ -3024,6 +3112,20 @@ $("inspector").addEventListener("focusout", (e) => {
   }
 });
 $("inspector").addEventListener("focusin", (e) => {
+  const el = e.target;
+  if (el.dataset.knot != null) {
+    const key = el.closest("svg").dataset.curve;
+    remember(key, +el.dataset.knot);
+    el.closest("details")
+      .querySelectorAll(".row")
+      .forEach((r, i) => (r.hidden = i !== +el.dataset.knot));
+  }
+  if (el.dataset.stop != null) {
+    remember("stop", +el.dataset.stop);
+    $("inspector")
+      .querySelectorAll(".row.stop")
+      .forEach((r) => (r.hidden = r.dataset.index !== el.dataset.stop));
+  }
   if (e.target.dataset.swatch != null)
     remember("swatch", +e.target.dataset.swatch);
 });
@@ -3390,7 +3492,7 @@ function exportWindow(batch = false) {
   $("format").parentElement.hidden = !batch;
   $("format").onchange = () => {
     let png = $("format").value === "png";
-    $("quickFormat").value = $("format").value;
+    if (!batch) $("quickFormat").value = $("format").value;
     $("jpeg").hidden = png;
     $("alpha").hidden = !png;
     if (!batch) $("go").textContent = png ? "Download PNG" : "Download JPEG";
@@ -3443,6 +3545,10 @@ function exportWindow(batch = false) {
           snapshot.crop =
             f === source ? state().g.crop : state().crops?.get(f) || full;
         if (stopped) return;
+        const assets = usedAssets(snapshot),
+          cached = batch ? null : await reusableFull(snapshot, item, assets);
+        if (stopped) return;
+        $("frame").dataset.exportSource = cached ? "refined" : "render";
         let blob = await new Promise((resolve, reject) => {
           interrupted = reject;
           runner = worker();
@@ -3451,9 +3557,10 @@ function exportWindow(batch = false) {
             data.error ? reject(Error(data.error)) : resolve(data.blob);
           runner.postMessage({
             graph: snapshot,
-            source: item,
+            full: cached,
+            source: cached ? null : item,
             options,
-            assets: usedAssets(snapshot),
+            assets: cached ? {} : assets,
           });
         });
         if (stopped) return;
@@ -3644,7 +3751,18 @@ function panels() {
 const panelObserver = new MutationObserver(panels);
 for (const el of [document.body, $("library")])
   panelObserver.observe(el, { attributes: true, attributeFilter: ["class"] });
-window.addEventListener("resize", panels);
+let compact = mobile();
+window.addEventListener("resize", () => {
+  if (compact !== mobile()) {
+    compact = mobile();
+    if (!compact && trial) {
+      endTrial(false);
+      toast("Unconfirmed preview canceled on desktop.");
+    }
+    inspect(true);
+  }
+  panels();
+});
 panels();
 for (const id of ["stack", "right"]) {
   const b = document.createElement("button");

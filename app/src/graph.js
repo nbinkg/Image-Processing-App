@@ -73,8 +73,8 @@ export const mask = (type = "Shape", props = {}) => ({
 });
 export const full = [0, 0, 1, 1];
 export const graph = (layers = [], crop = full) => ({
-  version: 6,
-  renderer: "raster-6",
+  version: 7,
+  renderer: "raster-7",
   layers,
   crop: [...crop],
 });
@@ -149,7 +149,7 @@ export function valid(c, v) {
   }
 }
 export function validate(g) {
-  check(g.version === 6 && g.renderer === "raster-6", "graph version");
+  check(g.version === 7 && g.renderer === "raster-7", "graph version");
   let [x, y, w, h] = g.crop;
   check(
     g.crop.length === 4 &&
@@ -180,6 +180,8 @@ export function validate(g) {
             "uid",
             "look",
             "originPresetId",
+            "slot",
+            "material",
             "originRevision",
             "archived",
             "name",
@@ -258,7 +260,10 @@ export function validate(g) {
 export function unpack(data) {
   check(["project", "preset"].includes(data.kind), "file");
   let { version, renderer, layers, kind } = structuredClone(data);
-  if ([1, 2, 3, 4, 5].includes(version) && renderer === "raster-" + version) {
+  if (
+    [1, 2, 3, 4, 5, 6].includes(version) &&
+    renderer === "raster-" + version
+  ) {
     function migrate(list, level = 0) {
       check(level < 9 && Array.isArray(list), "legacy group");
       for (let l of list) {
@@ -282,7 +287,7 @@ export function unpack(data) {
                   0: { Model: "Classic" },
                   11: { Interpolation: "sRGB" },
                   20: { RelativeScale: false },
-                  43: { SizeMode: "Luminance" },
+                  43: { SizeMode: "Luminance", KeySpace: "RGB" },
                   68: { Box: true },
                   71: { Ringing: 0 },
                   3: { Gamma: 1 },
@@ -296,8 +301,8 @@ export function unpack(data) {
       }
     }
     migrate(layers);
-    version = 6;
-    renderer = "raster-6";
+    version = 7;
+    renderer = "raster-7";
   }
   const source = data.source ?? { name: "Original image (unnamed)" };
   let g = validate({

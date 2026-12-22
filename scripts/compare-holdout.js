@@ -1,10 +1,10 @@
-// Local re-render of our own ARC artwork through both working trees.
+// Local re-render of our own KITE artwork through both working trees.
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { readFileSync, writeFileSync } from "node:fs";
 import { root, artifact } from "./case.js";
-import { render } from "../.private/base05/app/src/render.js";
-import { graph } from "../.private/base05/app/src/graph.js";
-import { recipes } from "../.private/base05/app/src/recipes.js";
+import { render } from "../.private/base06/app/src/render.js";
+import { graph } from "../.private/base06/app/src/graph.js";
+import { recipes } from "../.private/base06/app/src/recipes.js";
 import { decode, encode } from "fast-png";
 globalThis.OffscreenCanvas = createCanvas;
 const out = JSON.parse(readFileSync(root + "outcome.json")).filter(
@@ -24,8 +24,8 @@ for (let sheet = 0; sheet < 3; sheet++) {
     ctx.font = "bold 16px sans-serif";
     ctx.fillText(o.id.slice(7).toUpperCase(), x, y + 16);
     ctx.font = "14px sans-serif";
-    ctx.fillText("0.5", x, y + 37);
-    ctx.fillText("0.6", x + 202, y + 37);
+    ctx.fillText("0.6", x, y + 37);
+    ctx.fillText("0.7", x + 202, y + 37);
     ctx.drawImage(
       await loadImage(Buffer.from(encode(old))),
       x,

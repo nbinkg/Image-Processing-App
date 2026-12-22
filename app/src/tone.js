@@ -1,3 +1,6 @@
+import { filmChannel, stocks } from "./film.js";
+const crystal = (x, s) =>
+  s ? mix(x, Math.sign(x) * Math.sqrt(Math.abs(x) * 0.5), s) : x;
 import { transfer, clamp, lum, rgb, rad, rand } from "./core.js";
 export function hue(r, g, b) {
   const v = Math.max(r, g, b),
@@ -543,6 +546,11 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
         case 18:
         case 21:
         case 22: {
+          if (stocks[p.Stock]) {
+            v = filmChannel(p, y, v, k);
+            break;
+          }
+          const input = v;
           let q =
             id === 16
               ? 30 + u * 200 + 14 * l
@@ -571,6 +579,23 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
                   : 0),
             p.Amount,
           );
+          if (p.ToneStrength !== 1 || p.ColorStrength !== 1) {
+            const toneTarget =
+              id === 16
+                ? 30 + t * 200
+                : id === 17
+                  ? g * 1.3 * 0.2126 + b * 0.75 * 0.7152 + r * 0.65 * 0.0722
+                  : id === 18
+                    ? 255 * mix(t, t * t * (3 - 2 * t), 0.55)
+                    : id === 21
+                      ? y
+                      : 36 + y * 0.73;
+            const delta = p.Amount * (mix(128, toneTarget, p.Contrast) - y);
+            v =
+              input +
+              delta * p.ToneStrength +
+              (v - input - delta) * p.ColorStrength;
+          }
           break;
         }
         case 20:
@@ -583,11 +608,14 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
               : mix(p.Mids, p.Highlights, t * 2 - 1)) *
             mix(
               a,
-              rand(
-                Math.floor(x / grainSize),
-                Math.floor(z / grainSize),
-                p.Seed + 1 + k,
-              ) - 0.5,
+              crystal(
+                rand(
+                  Math.floor(x / grainSize),
+                  Math.floor(z / grainSize),
+                  p.Seed + 1 + k,
+                ) - 0.5,
+                p.Crystals,
+              ),
               p.Chroma,
             ) *
             (id === 20

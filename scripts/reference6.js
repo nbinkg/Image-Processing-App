@@ -56,6 +56,7 @@ export async function capture(dir, manifest) {
         payload = read(r.corresponding_input, r.input_sha256);
       const { width, height } = decode(read(file, r.sha256));
       const meta = identity(r.id, r.input_sha256, g, width, height, {
+        assets: r.assets,
         frame: r.frame ?? r.playhead ?? "UNKNOWN",
         repeat: r.repeat ?? 1,
       });
@@ -72,6 +73,7 @@ export async function capture(dir, manifest) {
           "crop",
           "run",
           "rendererLock",
+          "assetDigest",
         ])
           assert.deepEqual(r.state[field], meta[field], field);
       if (r.nativeState) {
@@ -107,6 +109,7 @@ export async function capture(dir, manifest) {
         "Include stable layer and mask UIDs in graph",
       );
       assert.equal(saved.source.data, project.source.data);
+      assert.deepEqual(saved.assets ?? {}, project.assets);
       await p.click("#export");
       const actual = await download("#go"),
         image = decode(actual);

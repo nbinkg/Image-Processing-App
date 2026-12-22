@@ -7,6 +7,18 @@ export function surface(mode, x, y, size, seed, luma) {
     v = y / (size || 1),
     a = rand(u | 0, v | 0, seed);
   switch (mode) {
+    case "Relief": {
+      // Local paper: sparse broken fibres over a folded low-frequency surface.
+      const ridge = Math.abs(Math.sin(2 * u + Math.sin(v * 3) + seed));
+      const pore = rand(Math.floor(x), Math.floor(y), seed + 2);
+      return clamp(
+        0.024 +
+          0.08 * a +
+          0.12 * pore ** 4 +
+          0.38 * (ridge < 0.018) +
+          0.46 * (pore > 0.991),
+      );
+    }
     case "Wave":
       return Math.sin(u * 6 + Math.cos(v * 5)) * 0.5 + 0.5;
     case "Lines":
@@ -55,7 +67,7 @@ export function sort(d, w, h, p) {
           );
       }
   }
-  const colored = p.ColorMode !== "Original" && p.ColorStage === "Before sort";
+  const colored = p.ColorMode !== "Original" && p.ColorStage !== "After sort";
   let values = d;
   if (colored) {
     values = d.slice();
@@ -83,6 +95,7 @@ export function sort(d, w, h, p) {
           );
       }
   }
+  const selection = p.ColorStage === "Before mask" ? values : d;
   let o = d.slice(),
     a = p.Angle * rad,
     c = Math.cos(a),
@@ -111,7 +124,7 @@ export function sort(d, w, h, p) {
                   const dest = line - (line % p.CellWidth) + z;
                   if (dest >= n) continue;
                   let pos = j + (dest - line) * (row ? w : 1) * 4;
-                  let t = score(d, pos, p.MaskBy, key);
+                  let t = score(selection, pos, p.MaskBy, key);
                   if (!d[pos + 3] || (t >= p.Low && t <= p.High) === p.Invert)
                     continue;
                   v += score(values, pos, p.SortBy, key);
@@ -175,11 +188,12 @@ export function sort(d, w, h, p) {
                 : values[indices[j][0] + k];
         if (!colored && p.ColorMode !== "Original")
           for (let j = 0; j < run.length; j++) {
-            const z = Math.floor(j / p.CellSize),
+            const z = run[0],
               t =
                 p.ColorMode === "Random"
                   ? rand(z, Math.floor(b / p.CellWidth), p.Seed)
-                  : Math.floor((j * p.ColorBands) / run.length) / p.ColorBands;
+                  : Math.floor((((b + n + length) % n) * p.ColorBands) / n) /
+                    p.ColorBands;
             for (let k = 0; k < 3; k++)
               o[run[j] + k] = mix(
                 o[run[j] + k],
@@ -206,7 +220,7 @@ export function sort(d, w, h, p) {
       let u = b + Math.round(j * step);
       if (u < 0 || u >= n) continue;
       let i = 4 * (row ? u * w + j : j * w + u),
-        t = score(d, i, p.MaskBy, key);
+        t = score(selection, i, p.MaskBy, key);
       if (
         (p.Segment && run.length >= p.Segment) ||
         (p.Breaks && rand(j, b, p.Seed) < p.Breaks)
@@ -290,7 +304,7 @@ function scanIndex(w, h, p, scan) {
   }
 }
 export function sampler(w, h, p, assets) {
-  let scan = assets?.[p.Scan],
+  let scan = p.Map === "Scan" ? assets?.[p.Scan] : null,
     lookup = scan && scanIndex(w, h, p, scan);
   if (p.Map === "Scan" && !scan) throw Error("Relink scan");
   let table = transfer(p.MapCurve);
@@ -565,6 +579,7 @@ export function spatial(id, d, w, h, p, base, assets) {
           let q = 1 + (p.TiltX * X) / w + (p.TiltY * Y) / h;
           U = cx + (X + p.Shear * Y) / q;
           V = cy + Y / q;
+          blank = !(U >= -0.5 && V >= -0.5 && U < w - 0.5 && V < h - 0.5);
           break;
         }
         case 53: {
@@ -726,7 +741,7 @@ export function spatial(id, d, w, h, p, base, assets) {
   return o;
 }
 export function print(id, d, w, h, p, base, assets, blend) {
-  const scan = assets?.[p.Scan];
+  const scan = p.Source === "Scan" ? assets?.[p.Scan] : null;
   if (id === 75 && p.Source === "Scan" && !scan)
     throw Error("Relink scan: " + (p.Scan || "choose a file"));
   function range(d, i, lo, hi) {
@@ -749,25 +764,50 @@ export function print(id, d, w, h, p, base, assets, blend) {
     ib = p.InkB && rgb(p.InkB),
     ic = p.InkC && rgb(p.InkC),
     inkD = p.InkD && rgb(p.InkD);
+  // Six opponent components, neutral density and independent plate registration.
+  const separated = (q, j, noise) => {
+    const r = d[j] / 255,
+      g = d[j + 1] / 255,
+      b = d[j + 2] / 255;
+    const chroma = (r, g, b) => Math.max(0, r - Math.max(g, b));
+    const pair = (r, g, b) => Math.max(0, Math.min(r, g) - b);
+    const response =
+      1 -
+      Math.max(r, g, b) +
+      chroma(r, g, b) * p[q + "Red"] +
+      chroma(g, b, r) * p[q + "Green"] +
+      chroma(b, r, g) * p[q + "Blue"] +
+      pair(r, g, b) * p[q + "Yellow"] +
+      pair(g, b, r) * p[q + "Cyan"] +
+      pair(b, r, g) * p[q + "Magenta"];
+    return (
+      (clamp(0.5 + (response - 0.5) * p.Contrast + (noise - 0.5) * p.Grain) *
+        d[j + 3]) /
+      255
+    );
+  };
   const density = (q, j, noise) =>
     p["Enable" + q] && (p.Solo === "All" || p.Solo === q)
-      ? (d[j + 3] / 255) *
-        clamp(
-          0.5 +
-            (0.5 -
-              (d[j] * p[q + "Red"] +
-                d[j + 1] * p[q + "Green"] +
-                d[j + 2] * p[q + "Blue"]) /
-                255) *
-              p.Contrast +
-            (noise - 0.5) * p.Grain +
-            (Math.max(0, Math.min(d[j], d[j + 1]) - d[j + 2]) *
-              p[q + "Yellow"] +
-              Math.max(0, Math.min(d[j + 1], d[j + 2]) - d[j]) * p[q + "Cyan"] +
-              Math.max(0, Math.min(d[j], d[j + 2]) - d[j + 1]) *
-                p[q + "Magenta"]) /
-              255,
-        )
+      ? p.Separation === "Six hues"
+        ? separated(q, j, noise)
+        : (d[j + 3] / 255) *
+          clamp(
+            0.5 +
+              (0.5 -
+                (d[j] * p[q + "Red"] +
+                  d[j + 1] * p[q + "Green"] +
+                  d[j + 2] * p[q + "Blue"]) /
+                  255) *
+                p.Contrast +
+              (noise - 0.5) * p.Grain +
+              (Math.max(0, Math.min(d[j], d[j + 1]) - d[j + 2]) *
+                p[q + "Yellow"] +
+                Math.max(0, Math.min(d[j + 1], d[j + 2]) - d[j]) *
+                  p[q + "Cyan"] +
+                Math.max(0, Math.min(d[j], d[j + 2]) - d[j + 1]) *
+                  p[q + "Magenta"]) /
+                255,
+          )
       : 0;
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
@@ -948,7 +988,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
                   grain(X, Y, p.Seed + 2),
                 ),
               );
-            o[i + 3] = 255;
+            o[i + 3] = p.Opaque ? 255 : d[i + 3];
             break;
           }
           case 61: {
@@ -984,17 +1024,62 @@ export function print(id, d, w, h, p, base, assets, blend) {
                   h / 2;
               let z = p.Source === "Scan" ? lookup(xx, yy) : at(xx, yy);
               if (z < 0) break;
+              if (
+                p.Source === "Frame" &&
+                (xx < 0 ||
+                  yy < 0 ||
+                  xx >= w ||
+                  yy >= h ||
+                  Math.min(xx, w - xx, yy, (h - yy) * 0.45) >= p.Scale)
+              )
+                break;
               let q =
                 p.Source === "Scan"
                   ? scan.data[z + k]
                   : p.Source === "Base"
                     ? base[z + k]
                     : p.Source === "Frame"
-                      ? Math.min(x, w - x, y, (h - y) * 0.45) < p.Scale
-                        ? 245
-                        : v
+                      ? 245
                       : 255 * surface(p.Source, xx, yy, p.Scale, p.Seed, t);
               let under = p.Source === "Scan" ? scan.data : base;
+              if (p.Source !== "Scan" && p.Source !== "Base") {
+                if (
+                  p.Source === "Relief" &&
+                  ["Multiply", "Darken", "Linear Burn"].includes(
+                    p.InternalBlend,
+                  )
+                )
+                  q = 255 - q;
+                // Relief is an amplitude map. Build the plate around the neutral
+                // for each blend. Normal has no neutral RGB, use an alpha matte.
+                let alpha = 255;
+                if (p.Source === "Relief") {
+                  if (
+                    [
+                      "Overlay",
+                      "Hard Light",
+                      "Soft light",
+                      "Hard Mix",
+                    ].includes(p.InternalBlend)
+                  ) {
+                    q = clamp(
+                      127.5 +
+                        (q - 20) *
+                          (rand(Math.floor(xx), Math.floor(yy), p.Seed + 8) <
+                          0.5
+                            ? -1
+                            : 1),
+                      255,
+                    );
+                  } else if (p.InternalBlend === "Normal") {
+                    const rim = Math.min(xx, w - xx, yy, (h - yy) * 0.55);
+                    alpha = rim < p.Scale / 4 ? 255 : q;
+                    q = 245;
+                  }
+                }
+                under = [q, q, q, alpha];
+                z = 0;
+              }
               let factor =
                 range(d, i, p.Low, p.High) *
                 range(under, z, p.UnderLow, p.UnderHigh);
@@ -1011,9 +1096,12 @@ export function print(id, d, w, h, p, base, assets, blend) {
                       under[z + 1] - c[1],
                       under[z + 2] - c[2],
                     ) / 442;
-                const gate = clamp(
-                  (distance - p.Tolerance) / Math.max(0.0001, p.Softness) + 0.5,
-                );
+                const gate = !p.Softness
+                  ? Number(distance > p.Tolerance)
+                  : clamp(
+                      (distance - p.Tolerance) / Math.max(0.0001, p.Softness) +
+                        0.5,
+                    );
                 factor *= gate;
                 q -= p.Despill * (1 - gate) * Math.max(0, c[k] - lum(c, 0));
               }
@@ -1031,7 +1119,9 @@ export function print(id, d, w, h, p, base, assets, blend) {
                 ) /
                   255) *
                   factor *
-                  (p.Source === "Scan" ? under[z + 3] / 255 : 1),
+                  (p.Source === "Scan" || p.Source === "Relief"
+                    ? under[z + 3] / 255
+                    : 1),
               );
             }
             break;

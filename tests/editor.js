@@ -46,7 +46,7 @@ try {
   await page.goto(
     offline
       ? new URL(
-          before ? "../.private/base05/Raster.html" : "../Raster.html",
+          before ? "../.private/base06/Raster.html" : "../Raster.html",
           import.meta.url,
         ).href
       : server.resolvedUrls.local[0],
@@ -742,6 +742,17 @@ try {
       metrics.inputToRafP95 = p95(metrics.raf);
       metrics.draftP95 = p95(metrics.draft);
       metrics.rgba = sha(actual.data);
+      metrics.exportSource = await page
+        .locator("#frame")
+        .getAttribute("data-export-source");
+      if (process.env.RASTER_GATE === "1" && !before) {
+        assert.ok(
+          metrics.paintRate >= 15 &&
+            metrics.draftP95 <= 100 &&
+            metrics.refine <= 1000,
+          JSON.stringify([metrics.paintRate, metrics.draftP95, metrics.refine]),
+        );
+      }
       metrics.chrome = browser.version();
       const project4k = await project();
       metrics.stroke = project4k.layers[0].layers[3].params.Stroke;

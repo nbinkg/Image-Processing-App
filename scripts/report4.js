@@ -67,6 +67,8 @@ if (
 if (downloads === blocked || !fs.existsSync(root + "downloads.json"))
   report("downloads.json", blocked);
 const active = current("active6", {}).rows || [];
+const trace = current("trace", {}),
+  checks = current("factory", {}).checks || [];
 const w = current("workers", {}).rows || {},
   probes = current("controls", []),
   receipts = current("catalog", {}).checks || {},
@@ -390,7 +392,7 @@ for (let r of [...specs, ...recipes]) {
     prefixes: prefixes.map((o) => ({
       fixture: o.fixture,
       key: o.key,
-      firstDeltaVersus05: o.v5?.firstDelta,
+      firstDeltaVersus06: o.v6?.firstDelta,
       noResponse: o.prefix
         .filter((p) => !p.roi.changed)
         .map((p) => p.render + " " + p.effect),
@@ -398,6 +400,21 @@ for (let r of [...specs, ...recipes]) {
     native: native.map((n) => n.key),
     still: old.still,
   };
+  const diagnostic = checks.find((x) => x.id === id);
+  if (diagnostic) {
+    rec.output +=
+      " · Portrait7 " +
+      (diagnostic.prior
+        ? diagnostic.current.changed + " px Δ vs 0.6"
+        : "local only");
+    if (trace[id]?.warnings.length)
+      rec.recipe +=
+        " · " +
+        (trace[id]?.warnings ?? [])
+          .map((x) => x.warning)
+          .filter((x, i, a) => i === a.indexOf(x))
+          .join(", ");
+  }
   inventory.push(rec);
 }
 assert.equal(new Set(cases.map((c) => c.key)).size, cases.length);
@@ -519,7 +536,7 @@ const totals = {
   missing: inventory
     .filter((r) => !explore.ids.includes(r.id))
     .map((r) => r.id),
-  activeBrowser: active.length,
+  activeBrowser: active.filter((r) => r.status !== "MIGRATION_ONLY").length,
   workerPNG: active.filter((r) => r.after === r.pngRGBA && r.pngRGBA).length,
   previewOnly: active.filter(
     (r) => r.status === "PREVIEW_ONLY" && r.pngRGBA === r.before,
@@ -635,6 +652,8 @@ csv(
     "Observed wrapper",
     "Mask observations by owner name",
     "Historical override (snapshot only)",
+    "Factory slot",
+    "Material",
     "Local asset status",
     "Frame observed",
     "Saved native",
@@ -669,13 +688,17 @@ csv(
         obs[r.ref]?.group,
         obs[r.ref]?.masks.filter((m) => m.ownerTitle === a?.name),
         overrides.find((o) => o.ref === r.ref && o.instance === a?.instance),
-        l.params.Scan
-          ? "RELINK"
-          : l.id === 73
-            ? "SYSTEM_FONT"
-            : [16, 17, 18, 21, 22, 55, 61, 75].includes(l.id)
-              ? "INDEPENDENT_SUBSTITUTE"
-              : "NO_EXTERNAL_ASSET",
+        l.slot,
+        l.material,
+        l.material
+          ? "PROCEDURAL_SUBSTITUTE"
+          : l.params.Scan
+            ? "RELINK"
+            : l.id === 73
+              ? "SYSTEM_FONT"
+              : [16, 17, 18, 21, 22, 55, 61, 75].includes(l.id)
+                ? "INDEPENDENT_SUBSTITUTE"
+                : "NO_EXTERNAL_ASSET",
         a?.frame,
         "UNKNOWN",
         a ? "OBSERVED" : "UNKNOWN_DENOMINATOR",
@@ -697,7 +720,7 @@ const escape = (x) =>
     .replaceAll(">", "&gt;");
 fs.writeFileSync(
   root + "index.html",
-  `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raster · QA 06</title><style>body{background:#181818;color:#eee;font:14px/1.55 system-ui;margin:3vw}a,summary,th{color:#dbfd78}table{border-collapse:collapse}td,th{padding:10px;vertical-align:top;text-align:left;border-bottom:1px solid #444}th{position:sticky;top:0;background:#222}td:first-child{min-width:200px}td:nth-child(4){width:33%}input{padding:12px;width:300px;margin:16px 0}details{max-width:27vw;font-size:12px}summary{cursor:pointer}</style><h1>Raster · QA 06</h1><p>${run} · 220 ID · ${cases.length} ca nội bộ · ${totals.appearance} mẫu ngoại hình · ${totals.matchedStatePNG} PNG hãng cùng trạng thái · ${totals.referenceExact} PIXEL_EXACT. Synthetic ${totals.synthetic.join(", ")}</p><p>Panel tham chiếu từ v3. Mở từng ID để xem phần còn thiếu. LOCAL_PASS chỉ so RGBA preview đầy đủ với PNG Raster.</p>${["matrix", "instances", "fields", "settings", "controls", "review"].map((k) => '<a href="' + k + '.csv">' + k + ".csv</a>").join("　")}<p><a href="contract.json">Inspector</a> · <a href="cases.json">Ca Worker</a> · <a href="inventory.json">Graph và yêu cầu capture</a> · <a href="summary.json">Tổng hợp</a>${outcomes.length ? ' · <a href="outcome.json">Prefix và ROI</a>' : ""}</p><input placeholder="Lọc ID, tên hoặc trạng thái…" oninput="for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())"><table><thead><tr><th>ID</th><th>UX</th><th>Control</th><th>Recipe</th><th>Output</th></tr></thead><tbody>${inventory
+  `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raster · QA 07</title><style>body{background:#181818;color:#eee;font:14px/1.55 system-ui;margin:3vw}a,summary,th{color:#dbfd78}table{border-collapse:collapse}td,th{padding:10px;vertical-align:top;text-align:left;border-bottom:1px solid #444}th{position:sticky;top:0;background:#222}td:first-child{min-width:200px}td:nth-child(4){width:33%}input{padding:12px;width:300px;margin:16px 0}details{max-width:27vw;font-size:12px}summary{cursor:pointer}</style><h1>Raster · QA 07</h1><p>${run} · 220 ID · ${cases.length} ca nội bộ · ${totals.appearance} mẫu ngoại hình · ${totals.matchedStatePNG} PNG hãng cùng trạng thái · ${totals.referenceExact} PIXEL_EXACT. Synthetic ${totals.synthetic.join(", ")}</p><p>Panel tham chiếu từ v3. Mở từng ID để xem phần còn thiếu. LOCAL_PASS chỉ so RGBA preview đầy đủ với PNG Raster.</p>${["matrix", "instances", "fields", "settings", "controls", "review"].map((k) => '<a href="' + k + '.csv">' + k + ".csv</a>").join("　")}<p><a href="contract.json">Inspector</a> · <a href="cases.json">Ca Worker</a> · <a href="inventory.json">Graph và yêu cầu capture</a> · <a href="summary.json">Tổng hợp</a>${outcomes.length ? ' · <a href="outcome.json">Prefix và ROI</a>' : ""}</p><input placeholder="Lọc ID, tên hoặc trạng thái…" oninput="for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())"><table><thead><tr><th>ID</th><th>UX</th><th>Control</th><th>Recipe</th><th>Output</th></tr></thead><tbody>${inventory
     .map(
       (r) =>
         "<tr><td>" +

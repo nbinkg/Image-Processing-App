@@ -172,7 +172,15 @@ try {
         probe,
         preview,
       } of checks) {
-        const row = { id, key };
+        const row = { id, key, value };
+        if (
+          id === 11 &&
+          ["Shadows", "Middle", "Highlights", "Pivot", "Mode"].includes(key)
+        ) {
+          row.status = "MIGRATION_ONLY";
+          out.push(row);
+          continue;
+        }
         out.push(row);
         const dt = new DataTransfer();
         dt.items.add(
@@ -283,7 +291,8 @@ try {
             ...document.querySelectorAll("[data-contract] fieldset:disabled"),
           ].map((el) => el.parentElement.dataset.contract);
         }
-        if (["swatches", "stops"].includes(type)) row.params = params;
+        if (["swatches", "stops"].includes(type) || row.after !== expected)
+          row.params = params;
         const v =
           type === "scan"
             ? params.Scan.endsWith("probe.png")
@@ -336,7 +345,8 @@ try {
     }, checks);
     for (const row of outcomes) {
       if (!row.png) continue;
-      row.pngRGBA = hash(decode(Buffer.from(row.png, "base64")).data);
+      const decoded = decode(Buffer.from(row.png, "base64")).data;
+      row.pngRGBA = hash(decoded);
       delete row.png;
       assert.equal(
         row.pngRGBA,
@@ -344,12 +354,33 @@ try {
         id + " " + row.key,
       );
       if (row.params) {
-        row.expected = hash(render(src, graph([layer(id, row.params)])).data);
+        const node = render(src, graph([layer(id, row.params)]), null, {
+          ...(row.params.Scan?.endsWith("probe.png")
+            ? { [row.params.Scan]: scan }
+            : {}),
+          probe: scan,
+          alternative: src,
+        }).data;
+        row.expected = hash(node);
+        if (row.after !== row.expected) {
+          const diff = node.map((v, i) => Math.abs(v - decoded[i]));
+          row.delta = {
+            channels: diff.filter(Boolean).length,
+            maximum: Math.max(...diff),
+            mean: diff.reduce((a, b) => a + b, 0) / diff.length,
+            alpha: diff.filter((v, i) => i % 4 === 3 && v).length,
+            category: [29, 43, 73, 74].includes(id)
+              ? "Canvas/font"
+              : "Numeric kernel",
+          };
+        }
         delete row.params;
         if (row.after === row.expected && row.status === "NODE_DIFFERENCE")
           row.status = "LOCAL_PASS";
       }
     }
+    for (const r of outcomes)
+      if (r.visiblePixels === 0) r.response = "INCONCLUSIVE";
     rows.push(...outcomes);
     console.log(id, outcomes.length);
   }
@@ -369,7 +400,14 @@ try {
   console.log(counts);
   if (!modes)
     assert.equal(rows.length, contracts.flat().flatMap((g) => g.fields).length);
-  assert.ok(rows.every((r) => r.pngRGBA));
+  assert.ok(
+    rows.every((r) => r.pngRGBA || r.status === "MIGRATION_ONLY"),
+    JSON.stringify(
+      rows
+        .filter((r) => !r.pngRGBA && r.status !== "MIGRATION_ONLY")
+        .map((r) => [r.id, r.key, r.status]),
+    ),
+  );
   assert.deepEqual(errors, []);
   assert.ok(
     !rows.some((r) => r.restored === false || r.status === "VALUE_MISMATCH"),

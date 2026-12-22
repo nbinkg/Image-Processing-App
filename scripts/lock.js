@@ -6,6 +6,7 @@ export const sha = (v) => createHash("sha256").update(v).digest("hex");
 export const lock = {
   engine: Object.fromEntries(
     [
+      "film",
       "jpeg",
       "core",
       "tone",
@@ -39,7 +40,7 @@ export const lock = {
 };
 if (process.argv.includes("--freeze"))
   fs.writeFileSync(
-    "qa/v6/lock.json",
+    "qa/v7/lock.json",
     JSON.stringify({ ...lock, frozenAt: new Date().toISOString() }, null, 2),
     { flag: "wx" },
   );

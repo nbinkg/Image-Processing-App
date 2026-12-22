@@ -60,6 +60,7 @@ for (const [file, rec] of Object.entries(manifest.records)) {
       Math.max(1, Math.round(src.height * g.crop[3])),
     ),
     meta = identity(ref, rec.input_sha256, g, width, height, {
+      assets: rec.assets,
       frame: rec.frame ?? rec.playhead ?? "UNKNOWN",
       repeat: rec.repeat ?? 1,
     });
@@ -107,11 +108,79 @@ for (const [file, rec] of Object.entries(manifest.records)) {
       JSON.stringify(evidence.crop) !== JSON.stringify(meta.crop))
   )
     throw Error("Native snapshot mismatch " + ref);
+  const seen = new Set();
+  function unique(uid) {
+    if (typeof uid !== "string" || !uid.trim() || seen.has(uid)) return false;
+    seen.add(uid);
+    return true;
+  }
+  const known = (value) =>
+    typeof value === "object"
+      ? value !== null && Object.values(value).every(known)
+      : value != null &&
+        value !== "" &&
+        !["UNKNOWN", "BLOCKED", "UNSUPPORTED"].includes(value);
+  function completeList(layers, local) {
+    return (
+      Array.isArray(layers) &&
+      layers.length === local.length &&
+      layers.every((l, i) => {
+        const bound = local[i];
+        if (
+          !unique(l.uid) ||
+          l.enabled !== bound.enabled ||
+          l.archived !== !!bound.archived ||
+          l.blend !== bound.blend ||
+          l.opacity !== bound.opacity ||
+          !Array.isArray(l.masks) ||
+          l.masks.length !== bound.masks.length ||
+          !l.masks.every((m, j) => {
+            const mask = bound.masks[j];
+            return (
+              unique(m.uid) &&
+              m.owner === l.uid &&
+              m.type === mask.type &&
+              m.enabled === mask.enabled &&
+              m.operation === mask.operation &&
+              m.invert === mask.invert &&
+              m.feather === mask.feather &&
+              m.params &&
+              Object.keys(m.params).length &&
+              known(m.params)
+            );
+          })
+        )
+          return false;
+        if (bound.layers) return completeList(l.layers, bound.layers);
+        return (
+          l.operator === specs[bound.id].ref &&
+          known(l.assetRole) &&
+          l.params &&
+          Object.keys(l.params).length &&
+          known(l.params) &&
+          Array.isArray(l.panelFields) &&
+          l.panelFields.length === Object.keys(l.params).length &&
+          new Set(l.panelFields).size === l.panelFields.length &&
+          l.panelFields.every((k) => Object.hasOwn(l.params, k))
+        );
+      })
+    );
+  }
   const verifiedState =
     (manifest.synthetic === true ||
       !!(
         rec.graph &&
         evidence?.layers?.length &&
+        completeList(evidence.layers, g.layers) &&
+        evidence.origin === "official-ui" &&
+        known(evidence.captureId) &&
+        known(evidence.profile) &&
+        known(evidence.alpha) &&
+        evidence.profile === rec.profile &&
+        evidence.alpha === rec.alpha &&
+        evidence.seed === meta.seed &&
+        evidence.assetDigest === meta.assetDigest &&
+        proof?.assetDigest === meta.assetDigest &&
         evidence.seed != null &&
         evidence.seed !== "UNKNOWN"
       )) &&

@@ -254,8 +254,8 @@ export function core(id, src, w, h, p) {
         let px = x - u + (u * c - v * l) / scale / p.StretchX + dx * p.UVx * s,
           py = y - v + (v * c + u * l) / scale / p.StretchY + dy * p.UVy * t;
 
-        px = x + (px - x) * factor;
-        py = y + (py - y) * factor;
+        px = Math.round(x + (px - x) * factor + 1e-9);
+        py = Math.round(y + (py - y) * factor + 1e-9);
         const wrap = (v, n) => ((v % n) + n) % n;
         const reflect = (v, n) =>
           n - 1 - Math.abs(wrap(Math.round(v), 2 * n - 2 || 1) - (n - 1));

@@ -1,0 +1,239 @@
+
+> raster-still@1.0.0 test
+> node --test tests/*.test.js
+
+✔ arbitrary IDs, two sources, ROI, alpha and exactness require verified state (17.568416ms)
+✔ missing manifest invalidates an old receipt in both CLIs (596.090875ms)
+✔ synthetic CLI through matrix, summary and HTML keeps ROI, unknown state and native counts distinct (812.974417ms)
+pitch coverage [ 16, 0.26953125 ] [ 8, 0.328125 ] [ 16, 0.42578125 ]
+x64 source offsets 64 89 89
+✔ chart → four passes → decoded RGBA (213.439375ms)
+✔ Curves & threshold on ramp (2.102792ms)
+✔ Halftone pitch and ink (87.9135ms)
+✔ Grid UV, guide width and shared edges (236.814459ms)
+semi-transparent samples per matte 85743
+✔ Pixel sort by contiguous selection, both directions and rotated axes (1.702625ms)
+✔ Wrapper, group, inverse, intersections and mask opacity (3.375542ms)
+✔ Tone landmark does not move and order matters (3.089791ms)
+✔ Repeatable seed, A B A, graph integrity (1.108042ms)
+✔ Alpha glyphs roundtrip and premultiplied blur on black and white (150.512333ms)
+✔ Independent complete recipe structures (5.610375ms)
+✔ Observed sequences of 16 Explore recipes and the footer (0.823542ms)
+✔ 43 documented partial sequences and selected masks, modes, counts (0.26275ms)
+K phase sweep 15.76078431372549 21.964705882352938
+✔ neutral HSV and exposure, hue wrap, primaries, CMY, ramp (6.806625ms)
+✔ hidden RGB does not tint visible edges, ink, paper or bypass (48.619458ms)
+✔ JPEG mismatch only with quantization damage, pinned elastic perimeter, Soft light (34.462334ms)
+✔ Halftone 256 phases, fixed K plate. Bound ink relative to the input mark only (278.768708ms)
+✔ Draft integrates one-pixel stripes and ignores hidden channels in partial blocks (0.2035ms)
+✔ Keyboard layout punctuation and IME guard (0.11625ms)
+✔ V2 converts a copy, keeps saved exposure and does not resolve factory by name (0.797667ms)
+✔ Checkpoints and live UI order across 142 observed groups (13.750833ms)
+✔ Grid merge, Zoom Blur sampling and Pixel Sort cells alter different structures (45.166125ms)
+integrated black area [ 15.76078431372549, 15.76078431372549 ]
+✔ 4×4 mark translated two pixels keeps ink within the cell (47.148042ms)
+✔ Hidden RGB, fractional edges, both mattes and paper modes (290.849542ms)
+✔ Masks work on the input to their owner. Overlay never modifies output. (1.349875ms)
+✔ Mapped UV ignores seed and hard light uses the upper channel (80.285959ms)
+✔ Portrait comparator uses actual dimensions, explicit ID and half-open exclusion (31.551125ms)
+✔ Empty stacks, independent instances and v1 migration (17.43325ms)
+✔ v1 catalog migration, per-channel curve points do not alias (15.871333ms)
+portrait pitch and ink [ [ 12, 0.3125 ], [ 6, 0.25 ], [ 12, 0.4236111111111111 ] ]
+✔ transparent RGB immunity 30 (4.831667ms)
+✔ transparent RGB immunity 56 (7.396416ms)
+✔ transparent RGB immunity 62 (5.594125ms)
+✔ transparent RGB immunity 28 (7.01975ms)
+✔ transparent RGB immunity 32 (6.129084ms)
+✔ W3C opaque endpoints (0.31525ms)
+✔ Gaussian aspect, internal Screen and zero opacity (15.483042ms)
+✔ smooth gradient is independent of reflection (2.243416ms)
+✔ blur edge, threshold, ringing, motion mask and direction (92.13325ms)
+✔ palette, cells, swirl and camera (82.363875ms)
+✔ observed recipes (0.181625ms)
+✔ orthonormal DCT round trip, DC and quantizer gating (12.353ms)
+✔ EV pivots, Oklab neutral and nonlinear knots (0.626208ms)
+✔ 2D grid merge removes both inner strokes. Frame-relative grain repeats at 2x (27.608334ms)
+✔ portrait halftone separates pitch from plate coverage and translation (199.87625ms)
+✔ PNG sprite stays inside the keyed region and shadow extends the mark (256.752375ms)
+✔ two blobs produce a caption above and a connection only between boxes (9.098834ms)
+✔ smooth masks restrict edited ROI through subtract, intersect and invert (8.695833ms)
+✔ Zoom Box changes impulse falloff along the radial line (8.963833ms)
+✔ all 220 saved 0.3 graphs migrate by copy without reapplying revised factory settings (27.462292ms)
+✔ Star glow retains faint taps along the selected ray and respects silhouette (59.56275ms)
+✔ Neutral grading, independent zone controls (5.426ms)
+✔ Perspective neutral on odd and even aspects and valid edge-on (14.651458ms)
+✔ all modules visible RGBA invariant under hidden values, exact bypass and zero opacity (608.703458ms)
+✔ W3C SetLum clips white, hard mix is binary and used five times (0.328833ms)
+✔ Scatter keyed white is visible, film format controls color grain (19.966875ms)
+✔ all 220 archived v4 graphs migrate as copies, retaining recorded fields (19.857042ms)
+✔ Levels output lifts black, Red pad preserves Blue, thermal edges and debug are independent (6.058209ms)
+✔ six- versus three-blade response is off-focus, with fixed focal center (5.305708ms)
+✔ yellow plate separation leaves pure cyan, blue and magenta intact (0.437709ms)
+✔ Blob tracker all three regions, clear fourth quadrant (1.894375ms)
+✔ Double Hi-Res samples 560 horizontal addresses and resolves 16 independent swatches (11.386041ms)
+✔ key selection separates equal-luma colors and ignores luminance for fixed sprites (4.427541ms)
+✔ Pixel Sort colors gray only inside threshold and Before mask is a distinct stage (5.367834ms)
+✔ color grain format 120, relative scale and seed remain deterministic (25.897458ms)
+✔ mask previews and group Range ignore transparent RGB (9.428208ms)
+✔ grade strength mixes global and zonal response (45.96875ms)
+✔ Gradient map chromatic midpoint and achromatic path (2.170167ms)
+✔ overlay blends leave non-glyph pixels unchanged (297.234917ms)
+✔ blend list covers all modes and clipping (0.139458ms)
+✔ narrow DOF ring changes far impulse (11.370334ms)
+✔ MacPaint Ink contour follows quantization (1.483583ms)
+✔ Pixel sort and Grid Split gates track kernel (0.266708ms)
+✔ Dither 18 swatches, strength and gamma 4 roundtrip (1.274167ms)
+✔ prefix cache reuse and invalidation (20.822875ms)
+✔ Combined ranges intersect with wraparound hue and shape is metric only on request (7.373459ms)
+✔ Layer Mix gate uses image and scan separately; outer opacity is independent (5.821708ms)
+✔ Three exact white islands yield two links and independent size cutoff; equal key with fixed size (2.584084ms)
+✔ Prism modes respond to pose controls, with seed coupled to irregularity (32.809875ms)
+✔ Text footprint and Star Glow keep uncovered alpha (21.014125ms)
+✔ Teal and Peach retains 0.6 approved local baseline (841.831667ms)
+✔ factory separates repeat slots, three riso inks and shared paper roles (0.484083ms)
+✔ factory carries ordered Crystals swatches through kernel (2.177ms)
+✔ Instant Film separates color and tone responses (2.597167ms)
+✔ Mapped fast and scalar agree with invisible lattice (5.430041ms)
+✔ empty nested group cannot blend backdrop with itself (0.404583ms)
+✔ Layer Mix frame reads texture not image and exact zero key rejects exact green (10.729541ms)
+✔ DOF pupil support remains nonempty across annulus sweep (3.331833ms)
+✔ final Perspective projection honors transparent background (1.580208ms)
+✔ Pixel Sort after color uses one color per connected streak (0.822833ms)
+✔ Double Hi-Res raster and chromatic film crystals remain active (8.672333ms)
+✔ all MacPaint density indices remain distinct in each pattern (62.313166ms)
+✔ slot contract rejects schema, ambiguity, missing swatches and operator swaps (12.446583ms)
+✔ Relief is transparent in the gaps of a Normal matte, neutral around middle gray for contrast blends (15.173583ms)
+✔ identity binds scan contents with stable key order (0.585666ms)
+✔ three inks multiply independently, registration moves only selected plate, alpha can be preserved (64.004625ms)
+ℹ tests 97
+ℹ suites 0
+ℹ pass 97
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1531.144
+
+> raster-still@1.0.0 build
+> vite build app --outDir ../dist --emptyOutDir && node scripts/offline.js
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 2247 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   7.54 kB │ gzip:   2.22 kB
+dist/assets/worker-D_6lB_3Y.js  146.22 kB
+dist/assets/index-yl_JEVMM.css   20.60 kB │ gzip:   6.10 kB
+dist/assets/index-BVPUGC36.js   443.60 kB │ gzip: 101.41 kB
+
+✓ built in 337ms
+Offline HTML built. Distribution excludes both native references.
+HTML_IDENTICAL
+BLOCKED_REFERENCE: missing private manifest clean-07
+BLOCKED_REFERENCE: missing private manifest clean-07
+{
+  run: 'clean-07',
+  ids: 220,
+  explorePresets: 142,
+  footer: [ 'preset:pinkish off-white' ],
+  uiVerifiedDescriptors: 854,
+  historicalOverrides: 114,
+  unknownOverrideFrame: 80,
+  observedInstances: 832,
+  independentInstances: 833,
+  explore: 219,
+  added: [],
+  missing: [ 'preset:pinkish off-white' ],
+  activeBrowser: 854,
+  workerPNG: 850,
+  previewOnly: 4,
+  restoredBrowser: 854,
+  nodeDifferences: 58,
+  localCases: 660,
+  uiDownloads: 219,
+  localFields: 859,
+  localChanged: 857,
+  addRows: 973,
+  unknownAdd: 256,
+  settingRows: 10747,
+  unknownBindings: 3902,
+  blockedBindings: 176,
+  dropdowns: 88,
+  dropdownsWithSomeObserved: 88,
+  completeOptionLists: 0,
+  blockedOptionLists: 0,
+  unknownOptionLists: 88,
+  review: 165,
+  reviewWithProbe: 100,
+  previewsFromV3: 219,
+  resets: 76,
+  kiteDownloads: 17,
+  kitePreviewPass: 17,
+  kiteNodeDifferences: [ 'preset:receipt' ],
+  domFields: 716,
+  rendererLock: '616f1201ddad6815dd1def9490ce2031689b13b2ee0e0c040462d707f522904f',
+  tidalDownloads: 17,
+  tidalPreviewPass: 17,
+  tidalNodeDifferences: [ 'preset:receipt' ],
+  outcomeRepeats: 136,
+  prefixChecks: 456,
+  prefixUnchanged: 13,
+  appearance: 0,
+  reference: 'BLOCKED_REFERENCE',
+  referenceExact: 0,
+  matchedStatePNG: 0,
+  synthetic: [],
+  verifiedVendorState: 0
+}
+[
+  {
+    color: { total: 28, diff: 22, outside: 0, sameRange: 0, stepDiff: 0 },
+    checkbox: { total: 42, diff: 8, outside: 0, sameRange: 0, stepDiff: 0 },
+    number: {
+      total: 369,
+      diff: 341,
+      outside: 46,
+      sameRange: 132,
+      stepDiff: 14
+    }
+  },
+  {
+    color: { total: 28, diff: 22, outside: 0, sameRange: 0, stepDiff: 0 },
+    checkbox: { total: 42, diff: 8, outside: 0, sameRange: 0, stepDiff: 0 },
+    number: {
+      total: 369,
+      diff: 341,
+      outside: 46,
+      sameRange: 132,
+      stepDiff: 10
+    }
+  }
+] 18 dither 83 deltas 10 inconclusive 9 followup responses
+PASS focus, stop, gallery, resize and trial
+PASS post-lock NIGHT, four factories, save/open and eight actual downloads
+[
+  0.6000000014901161,
+  25.799999997019768,
+  0.10000000149011612,
+  26,
+  0.19999999925494194,
+  20.800000000745058,
+  0,
+  23.599999997764826,
+  0.09999999776482582,
+  21.300000000745058,
+  0,
+  19.199999999254942
+]
+[
+  [ 1176.7000000029802, 19.299999997019768 ],
+  [ 1204.4000000022352, 18.899999998509884 ],
+  [ 1209.8999999985099, 17.900000002235174 ]
+] [
+  921,   54,  50, 995,
+  130,  125, 905,  36,
+   37, 1515, 335, 325
+]
+PASS 3 synthetic Shift states and 3 rejected swaps
+FINAL_CHECKS_OK

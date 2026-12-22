@@ -112,7 +112,20 @@ try {
     rows.push({ id: s.ref, params, observed });
   }
   assert.deepEqual(errors, []);
-  assert.equal(seen.size, contracts.flat(2).flatMap((g) => g.fields).length);
+  const migrationOnly = contracts[11]
+    .flatMap((g) => g.fields)
+    .filter((f) =>
+      ["Shadows", "Middle", "Highlights", "Pivot", "Mode"].includes(f.key),
+    )
+    .map((f) => f.id);
+  assert.deepEqual(
+    contracts
+      .flat(2)
+      .flatMap((g) => g.fields)
+      .map((f) => f.id)
+      .filter((id) => !seen.has(id)),
+    migrationOnly,
+  );
   report("panels5.json", {
     browser: browser.version(),
     fixture: hash(input),

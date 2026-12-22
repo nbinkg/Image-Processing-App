@@ -88,7 +88,7 @@ export function pupil(p) {
       p.Roundness,
     );
   const span = Math.min(10, Math.ceil(r));
-  if (p.Catadioptric > 0.75) {
+  if (p.Catadioptric >= 0.7) {
     // Angular strata cannot miss an annulus narrower than one Cartesian sample.
     const count = span * 8;
     for (let i = 0; i < count; i++) {

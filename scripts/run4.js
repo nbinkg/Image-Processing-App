@@ -53,9 +53,12 @@ else {
             "tests/stress4.js --batch --multipart",
             "tests/interactions6.js",
             "tests/state6.js",
+            "tests/assets7.js",
+            "tests/transactions7.js",
             "tests/viewports6.js",
           ],
           [
+            "scripts/factory7.js",
             "scripts/outcome4.js",
             "tests/holdout4.js",
             "tests/holdout4.js --new",
@@ -72,6 +75,7 @@ else {
   // Avoid measuring the 4K drag under load.
   if (all)
     await series(
+      "tests/gpu6.js",
       "tests/boundaries.js",
       ...edits,
       "scripts/mechanisms.js",

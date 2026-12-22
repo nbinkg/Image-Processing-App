@@ -14,7 +14,7 @@ const fresh = process.argv.includes("--new"),
 const cases = JSON.parse(fs.readFileSync(root + "outcome.json")).filter(
   (c) => c.input === input && c.repeat === 1,
 );
-assert.equal(cases.length, 13);
+assert.equal(cases.length, 17);
 const browser = await chromium.launch({
   channel: process.env.CHANNEL || "chrome",
 });

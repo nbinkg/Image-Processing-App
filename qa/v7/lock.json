@@ -1,0 +1,33 @@
+{
+  "engine": {
+    "film": "6cd28fd5384b1c243029edb1523787feb046d7bf56de91981858526bc267fe25",
+    "jpeg": "a3c8fe30e915231c638ff2e1fbc6da07b2f6e741a1aa307774f412d837fa3d7f",
+    "core": "a681a986bf6fafab6d4456a2b76fb3e7eb422bc7c35f85ad3fc6b2ac43cfed9c",
+    "tone": "8580ed5110414e5736639351d6f54812e3a6de65dc37e216686c2036c8e86fc3",
+    "spatial": "1524c531a6223363370998fb3229bc54edfaea5ac6a47dace3e662fb01469f28",
+    "draw": "9204b7f7efc6645c925570eb1331b98fd770ff97f72403b60027f759a5ca95dc",
+    "blur": "4d7d58b5af3b48766acbc0c5e0de0a3db8bb9744511e0c8eebd663ad60f14dae",
+    "spec": "e9b7b0979472cf012a970360f70854a46bbcc8735e6ac9ef58700e4c26f7fbcc",
+    "graph": "6ee610954c7a030492afa3acba1ddb4233a547b5d81612a72053f896fbdffa2d",
+    "render": "ad59378745fc77da596abe70294fb7928dd899d342c2a2fdb855713421bce1d2",
+    "recipes": "d3427f3327a93eac45dfca43b7fff6d0d3b19df8acf3f2aba707b17fcba90741",
+    "io": "ae5930b50df5bd302463968510167a141e938fe59543e13a6d2bfb9a4eb2c6d9",
+    "worker": "5947bebeac1ffddd9d1c05f44dbbcf0cea25a04ed374ea531a86438f858dc455",
+    "proxy": "d59215a4d91c2f6a37726a1e13c3398b995d218977b8e2692e0e2b8d6ca06e2b",
+    "accelerate": "47b2d57fc5b44b97d553a8d2bb1f2efcabc8fa0cea569bd77867a3aabefa953e",
+    "gpu": "3e65df16ba004ec50cec9b9a64a60a3256d16ea4257214136d3eda0ae0a10497"
+  },
+  "recipes": "3fa563286a8b0644d7fbc6269784db9a9cc79c50a1c0bd7c6beff6aec35f1133",
+  "controls": "15446e1cb73e7963da06496d90477b060fb9bb3e2ed487050c9735e6c13f2c74",
+  "measure": "afee671e98691b9c55a64c1a127315d89d21b682d314aed82829205fa645910f",
+  "comparator": "227ca80c61acac2f7848f99121e0d84f4f8e378bd86aa5ce282936fc6a68d79d",
+  "checks": {
+    "rgbaMismatch": 0,
+    "widthMismatch": 0,
+    "heightMismatch": 0,
+    "restorationMismatch": 0,
+    "reference": "BLOCKED_REFERENCE",
+    "holdout": "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
+  },
+  "frozenAt": "2026-12-22T11:07:06.158Z"
+}

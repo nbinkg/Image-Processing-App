@@ -1,0 +1,4885 @@
+{
+  "dependencies": {
+    "effect:color grading": [
+      [
+        "effect:color grading",
+        "effect:color grading"
+      ],
+      [
+        "preset:polaroid transfer",
+        "s2d36ee9f0f1a"
+      ],
+      [
+        "preset:y2k flash",
+        "s610dbe2759a3"
+      ],
+      [
+        "preset:y2k ghost glow",
+        "sb8802f5dab16"
+      ],
+      [
+        "preset:y2k street",
+        "sd20fbc2d11a1"
+      ],
+      [
+        "preset:y2k summer",
+        "s3f4b2e6bbc82"
+      ],
+      [
+        "preset:euphoria",
+        "s672de211f502"
+      ],
+      [
+        "preset:fight club",
+        "s777067afae11"
+      ],
+      [
+        "preset:kill bill",
+        "sa615e5d575c5"
+      ],
+      [
+        "preset:twin peaks",
+        "s94d9c3c723a2"
+      ],
+      [
+        "preset:backrooms",
+        "s673799837880"
+      ],
+      [
+        "preset:fallen angels",
+        "s02037d8994be"
+      ],
+      [
+        "preset:twilight",
+        "sf2a06650ea7d"
+      ],
+      [
+        "preset:emulsion lift",
+        "sb4116d4b6f7f"
+      ],
+      [
+        "preset:old tape",
+        "s69f67ab7e491"
+      ],
+      [
+        "preset:cyberpunk",
+        "sfb5c9014cac7"
+      ],
+      [
+        "preset:acid dream",
+        "s6654ba42bc2a"
+      ],
+      [
+        "preset:washed green",
+        "sa6ee6bc60aa9"
+      ],
+      [
+        "preset:heatwave",
+        "sfec818ed939c"
+      ],
+      [
+        "preset:handheld portra",
+        "sed2558094c69"
+      ],
+      [
+        "preset:old editorial",
+        "sed1ec4ffe7f2"
+      ],
+      [
+        "preset:bvel wave",
+        "s8f7551d279e7"
+      ],
+      [
+        "preset:blue steel",
+        "s76fe39781585"
+      ],
+      [
+        "preset:slow shutter",
+        "s9c4e259cde81"
+      ],
+      [
+        "preset:light streaks",
+        "s826084d8c549"
+      ],
+      [
+        "preset:sepia",
+        "sa68c2dde3631"
+      ],
+      [
+        "preset:icy tones",
+        "s98666233be79"
+      ]
+    ],
+    "effect:hue curves": [
+      [
+        "effect:hue curves",
+        "effect:hue curves"
+      ],
+      [
+        "preset:torn photo",
+        "s84c0522bba0e"
+      ],
+      [
+        "preset:riso print",
+        "s13b3b7ff5bcb"
+      ],
+      [
+        "preset:y2k flash",
+        "s38502995c197"
+      ],
+      [
+        "preset:y2k summer",
+        "s8a91ed9449cb"
+      ],
+      [
+        "preset:handheld portra",
+        "s5df1bd3c7181"
+      ],
+      [
+        "preset:kitsch",
+        "sa38b4a7136a0"
+      ],
+      [
+        "preset:kitsch",
+        "s779086dc46e9"
+      ],
+      [
+        "preset:old editorial",
+        "s7b6f77b99370"
+      ],
+      [
+        "preset:light streaks",
+        "sed29fcbc4ebc"
+      ]
+    ],
+    "effect:curves": [
+      [
+        "effect:curves",
+        "effect:curves"
+      ],
+      [
+        "preset:shift",
+        "s34cac7542666"
+      ],
+      [
+        "preset:abstract comics",
+        "s557965e5763a"
+      ],
+      [
+        "preset:echo",
+        "s504fb6002a36"
+      ],
+      [
+        "preset:amber print",
+        "s5dedcb33249d"
+      ],
+      [
+        "preset:amber print",
+        "s314d02bc4e48"
+      ],
+      [
+        "preset:solarized print",
+        "sd3354e78a101"
+      ],
+      [
+        "preset:paper towel print",
+        "s9e5d1f4a918f"
+      ],
+      [
+        "preset:torn photo",
+        "sacf324c5a3b5"
+      ],
+      [
+        "preset:receipt scans",
+        "s5b3a93432398"
+      ],
+      [
+        "preset:receipt scans",
+        "sfcee1a124a39"
+      ],
+      [
+        "preset:receipt",
+        "s3201c1f02975"
+      ],
+      [
+        "preset:riso print",
+        "sd85c544c8523"
+      ],
+      [
+        "preset:riso print",
+        "s86357d86b1ae"
+      ],
+      [
+        "preset:vintage poster",
+        "s5e98c0e73995"
+      ],
+      [
+        "preset:vintage print",
+        "s25ac112143bb"
+      ],
+      [
+        "preset:vintage print",
+        "s259edca428bb"
+      ],
+      [
+        "preset:richter glitch",
+        "s272314a385a7"
+      ],
+      [
+        "preset:cross hatch",
+        "s32b90d902172"
+      ],
+      [
+        "preset:pencil drawing",
+        "s502e9bb76caf"
+      ],
+      [
+        "preset:cube hatch",
+        "sb27e72383f74"
+      ],
+      [
+        "preset:pointillism",
+        "sd9858fb4216f"
+      ],
+      [
+        "preset:stippling",
+        "s64ae1458cbae"
+      ],
+      [
+        "preset:old painting",
+        "sf07fcd85f0f5"
+      ],
+      [
+        "preset:old painting",
+        "s078846a18b54"
+      ],
+      [
+        "preset:old painting",
+        "seb460762754a"
+      ],
+      [
+        "preset:y2k brush",
+        "s528b55b55645"
+      ],
+      [
+        "preset:photo booth",
+        "s0b37880aaaed"
+      ],
+      [
+        "preset:y2k street",
+        "sb06c4aaf9e59"
+      ],
+      [
+        "preset:gameboy camera",
+        "sb38404d97c2a"
+      ],
+      [
+        "preset:y2k blue",
+        "s15d240b3d92c"
+      ],
+      [
+        "preset:y2k blue",
+        "sf7e030495949"
+      ],
+      [
+        "preset:y2k blue",
+        "sfc7c313b005c"
+      ],
+      [
+        "preset:soft editorial",
+        "sde42be43f042"
+      ],
+      [
+        "preset:soft editorial",
+        "sf017dbe31b0b"
+      ],
+      [
+        "preset:fight club",
+        "s74ed1b2407e4"
+      ],
+      [
+        "preset:twin peaks",
+        "s631e0f8dc383"
+      ],
+      [
+        "preset:line halftone",
+        "s9d037b67a8fb"
+      ],
+      [
+        "preset:twilight",
+        "s7db1510c6e3d"
+      ],
+      [
+        "preset:cotton halftone",
+        "s7612d2c4336f"
+      ],
+      [
+        "preset:pink led",
+        "s8d1f39d8db60"
+      ],
+      [
+        "preset:pink led",
+        "s5fe07fb87787"
+      ],
+      [
+        "preset:neon split",
+        "s02bf97bc41b9"
+      ],
+      [
+        "preset:teal and peach",
+        "sf4fd02f0dfd8"
+      ],
+      [
+        "preset:teal and peach",
+        "sac8cf4185cde"
+      ],
+      [
+        "preset:figure in blue",
+        "sb9a908606e80"
+      ],
+      [
+        "preset:vintage soft focus film",
+        "s6b24ea1d7fe8"
+      ],
+      [
+        "preset:old tape",
+        "s59c841d1fc66"
+      ],
+      [
+        "preset:cyberpunk",
+        "s8c999fae8c58"
+      ],
+      [
+        "preset:washed green",
+        "s027d3332743d"
+      ],
+      [
+        "preset:heatwave",
+        "scb87eee2eb32"
+      ],
+      [
+        "preset:a kind of blue",
+        "s0315d3295b76"
+      ],
+      [
+        "preset:a kind of blue",
+        "sec3c33d27063"
+      ],
+      [
+        "preset:a kind of blue",
+        "s1c1dceb3727d"
+      ],
+      [
+        "preset:a kind of blue",
+        "s67cebb00cad4"
+      ],
+      [
+        "preset:a kind of blue",
+        "sa301e493434a"
+      ],
+      [
+        "preset:a kind of blue",
+        "scf9c8374cd6f"
+      ],
+      [
+        "preset:bubble type",
+        "se8debf45932a"
+      ],
+      [
+        "preset:kitsch",
+        "s280ab0a27ba6"
+      ],
+      [
+        "preset:kitsch",
+        "s8aa82a2d951f"
+      ],
+      [
+        "preset:kitsch",
+        "s5b070e8c8bd7"
+      ],
+      [
+        "preset:kitsch",
+        "s0d6f69e07dcc"
+      ],
+      [
+        "preset:damaged jpeg",
+        "see0a9a6b24ee"
+      ],
+      [
+        "preset:hrungy light glow",
+        "s0891b0b9030f"
+      ],
+      [
+        "preset:cute fungus",
+        "s55bbf001a7ae"
+      ],
+      [
+        "preset:cute fungus",
+        "sbf44e21b8c86"
+      ],
+      [
+        "preset:cute fungus",
+        "sd31cf14ea5fc"
+      ],
+      [
+        "preset:bvel wave",
+        "s6e0c643c441c"
+      ],
+      [
+        "preset:bvel wave",
+        "sf0bb5477e966"
+      ],
+      [
+        "preset:bvel wave",
+        "sbd6bf7b32b7f"
+      ],
+      [
+        "preset:bvel wave",
+        "safb39f7ffb65"
+      ],
+      [
+        "preset:tranquil",
+        "scb300ef34d95"
+      ],
+      [
+        "preset:blue steel",
+        "s2c3020ae2be5"
+      ],
+      [
+        "preset:slow shutter",
+        "se7ea422f5780"
+      ],
+      [
+        "preset:ps1",
+        "sbf6a5e60ea48"
+      ],
+      [
+        "preset:wet paper",
+        "se6bf61b20523"
+      ],
+      [
+        "preset:wet paper",
+        "s6bf122641926"
+      ],
+      [
+        "preset:grunge dither",
+        "sa209ac1babc1"
+      ],
+      [
+        "preset:mixed media",
+        "sc2bac16d548e"
+      ],
+      [
+        "preset:light streaks",
+        "s433549911a62"
+      ],
+      [
+        "preset:light streaks",
+        "s7c8454ecbfff"
+      ],
+      [
+        "preset:ghosts",
+        "saea10a8f46e8"
+      ],
+      [
+        "preset:ghosts",
+        "s6a4a44c52549"
+      ],
+      [
+        "preset:kodak gold 200",
+        "s6363827dd465"
+      ],
+      [
+        "preset:tonal compression",
+        "seed5ade53bc7"
+      ],
+      [
+        "preset:angelic",
+        "s5547f63121ad"
+      ],
+      [
+        "preset:angelic",
+        "s147967da8667"
+      ],
+      [
+        "preset:radiant",
+        "s25580258381b"
+      ],
+      [
+        "preset:radiant",
+        "se9c244df4531"
+      ],
+      [
+        "preset:radiant",
+        "sbc121c654e32"
+      ],
+      [
+        "preset:screen dof",
+        "s1347021ea1ec"
+      ],
+      [
+        "preset:screen dof",
+        "s74c34d3c9527"
+      ],
+      [
+        "preset:bronze vessel",
+        "se2c7fc0b75b8"
+      ],
+      [
+        "preset:bronze vessel",
+        "sf8e1d1582781"
+      ],
+      [
+        "preset:bronze vessel",
+        "s89354f905093"
+      ],
+      [
+        "preset:bronze vessel",
+        "s4e0b26bfb9d7"
+      ],
+      [
+        "preset:tracing paper",
+        "s6b613844ab28"
+      ],
+      [
+        "preset:tv",
+        "s3ec74ea1af4d"
+      ],
+      [
+        "preset:marathon",
+        "s791962b00bc8"
+      ],
+      [
+        "preset:marathon",
+        "sbf7b8b77bd7a"
+      ],
+      [
+        "preset:marathon",
+        "sf57179438f90"
+      ],
+      [
+        "preset:marathon",
+        "sfdb9e4721887"
+      ],
+      [
+        "preset:high-tech low-life",
+        "sddd157ba67a1"
+      ],
+      [
+        "preset:modulation dither",
+        "se6a4eee2b08c"
+      ],
+      [
+        "preset:modulation dither",
+        "sf86bd1a08954"
+      ],
+      [
+        "preset:modulation dither",
+        "s7e26e41d9b93"
+      ],
+      [
+        "preset:type distreess ii",
+        "s0a43c944a060"
+      ],
+      [
+        "preset:type distress i",
+        "s035d9579be9e"
+      ],
+      [
+        "preset:soft bleed cracks",
+        "sa0e57b037867"
+      ],
+      [
+        "preset:msx ascii",
+        "s49fa45b1976c"
+      ],
+      [
+        "preset:dry brush",
+        "sca476bd9cee0"
+      ],
+      [
+        "preset:dry brush",
+        "s7bbd9c086e75"
+      ]
+    ],
+    "effect:exposure": [
+      [
+        "effect:exposure",
+        "effect:exposure"
+      ],
+      [
+        "preset:old painting",
+        "s295edca1668a"
+      ],
+      [
+        "preset:y2k ghost glow",
+        "s20f4778a0219"
+      ],
+      [
+        "preset:heatwave",
+        "s805407bf8749"
+      ],
+      [
+        "preset:kitsch",
+        "s1415fe853aeb"
+      ],
+      [
+        "preset:bronze vessel",
+        "sb949b2bde33e"
+      ],
+      [
+        "preset:emboss dirt",
+        "s1c2a7717e2a7"
+      ],
+      [
+        "preset:rgb hatch",
+        "sb86d133fa026"
+      ],
+      [
+        "preset:digital gobelen",
+        "s9122c6be5f3e"
+      ],
+      [
+        "preset:orb",
+        "s82fb43586072"
+      ]
+    ],
+    "effect:hue/saturation": [
+      [
+        "effect:hue/saturation",
+        "effect:hue/saturation"
+      ],
+      [
+        "preset:old painting",
+        "s6d106b53cd15"
+      ],
+      [
+        "preset:infrared pink",
+        "s121d5e7c9060"
+      ],
+      [
+        "preset:a kind of blue",
+        "sb8f021e5f922"
+      ],
+      [
+        "preset:kitsch",
+        "s7aec55c743f6"
+      ],
+      [
+        "preset:kitsch",
+        "s6b1236b60aa2"
+      ],
+      [
+        "preset:kitsch",
+        "s9497c9a672a8"
+      ],
+      [
+        "preset:cute fungus",
+        "s460bcf60313b"
+      ],
+      [
+        "preset:bronze vessel",
+        "sf70ef243b871"
+      ],
+      [
+        "preset:rgb hatch",
+        "s3f30f965d3f2"
+      ]
+    ],
+    "effect:color balance": [
+      [
+        "effect:color balance",
+        "effect:color balance"
+      ],
+      [
+        "preset:washed green",
+        "sbfc2305d4481"
+      ],
+      [
+        "preset:heatwave",
+        "scb02d8fd7037"
+      ]
+    ],
+    "effect:color matrix": [
+      [
+        "effect:color matrix",
+        "effect:color matrix"
+      ],
+      [
+        "preset:kill bill",
+        "s7cb8388073c2"
+      ],
+      [
+        "preset:vintage soft focus film",
+        "sddce1c360d5f"
+      ]
+    ],
+    "effect:levels": [
+      [
+        "effect:levels",
+        "effect:levels"
+      ],
+      [
+        "preset:receipt scans",
+        "s37d5e7f7c43c"
+      ],
+      [
+        "preset:vintage print",
+        "sb14e5a3345b8"
+      ],
+      [
+        "preset:print stamp",
+        "saa4c7db8c399"
+      ],
+      [
+        "preset:print stamp",
+        "sf9b04951efb7"
+      ],
+      [
+        "preset:old painting",
+        "sb3a0fdcc0e9e"
+      ],
+      [
+        "preset:old painting",
+        "s0e8883e981f1"
+      ],
+      [
+        "preset:y2k street",
+        "sfa78e6ea8ef5"
+      ],
+      [
+        "preset:soft editorial",
+        "s3b72325fa0bb"
+      ],
+      [
+        "preset:soft editorial",
+        "s0a7f50436957"
+      ],
+      [
+        "preset:neon split",
+        "sd62b71a4ea8c"
+      ],
+      [
+        "preset:figure in blue",
+        "s33c48aecae97"
+      ],
+      [
+        "preset:a kind of blue",
+        "s264209b43c0f"
+      ],
+      [
+        "preset:a kind of blue",
+        "s51b685a1325e"
+      ],
+      [
+        "preset:cute fungus",
+        "s5cfb5b677d4a"
+      ],
+      [
+        "preset:cute fungus",
+        "s4a350aba40c6"
+      ],
+      [
+        "preset:angelic",
+        "sddc97819e6d5"
+      ],
+      [
+        "preset:bronze vessel",
+        "sa38f75310f25"
+      ],
+      [
+        "preset:bronze vessel",
+        "se70b85952a24"
+      ],
+      [
+        "preset:strobe",
+        "s284c62144575"
+      ],
+      [
+        "preset:type distreess ii",
+        "sa0b8fbbbc13e"
+      ],
+      [
+        "preset:type distreess ii",
+        "sc8a8cebcb914"
+      ],
+      [
+        "preset:type distress i",
+        "s8c9d0d17cb03"
+      ],
+      [
+        "preset:type distress i",
+        "sdf6b7261fff7"
+      ],
+      [
+        "preset:msx ascii",
+        "s28598f076937"
+      ],
+      [
+        "preset:emboss dirt",
+        "sfdf7680f61cb"
+      ],
+      [
+        "preset:rgb hatch",
+        "s9f1e1fae123d"
+      ]
+    ],
+    "effect:rgb gain": [
+      [
+        "effect:rgb gain",
+        "effect:rgb gain"
+      ],
+      [
+        "preset:y2k street",
+        "s63e183e985b7"
+      ],
+      [
+        "preset:y2k summer",
+        "s32f81ab99aef"
+      ],
+      [
+        "preset:kill bill",
+        "sd981d94bac0f"
+      ],
+      [
+        "preset:static grain",
+        "s591fe23fa9e8"
+      ]
+    ],
+    "effect:color temperature": [
+      [
+        "effect:color temperature",
+        "effect:color temperature"
+      ],
+      [
+        "preset:y2k street",
+        "s7818d05a082f"
+      ],
+      [
+        "preset:kitsch",
+        "s52975e0179d0"
+      ]
+    ],
+    "effect:contrast": [
+      [
+        "effect:contrast",
+        "effect:contrast"
+      ],
+      [
+        "preset:y2k ghost glow",
+        "sfaf0833c9ab0"
+      ],
+      [
+        "preset:y2k street",
+        "s586bcb4384af"
+      ],
+      [
+        "preset:emboss dirt",
+        "sdc8dd1a86c08"
+      ]
+    ],
+    "effect:gradient map": [
+      [
+        "effect:gradient map",
+        "effect:gradient map"
+      ],
+      [
+        "preset:solarized print",
+        "s827bd0580e55"
+      ],
+      [
+        "preset:cyanotype",
+        "s6d4b6959fac1"
+      ],
+      [
+        "preset:richter glitch",
+        "s85d6327daeeb"
+      ],
+      [
+        "preset:pink paint brush",
+        "s587734d20862"
+      ],
+      [
+        "preset:spray paint",
+        "sd6d363fc6ff8"
+      ],
+      [
+        "preset:old painting",
+        "sdb554524aef1"
+      ],
+      [
+        "preset:night vision",
+        "s3c823d97d8c6"
+      ],
+      [
+        "preset:gritty risograph",
+        "sf94cabe9282c"
+      ],
+      [
+        "preset:pink led",
+        "se6316b7513ce"
+      ],
+      [
+        "preset:acid gradient",
+        "s25768f6e7b02"
+      ],
+      [
+        "preset:neon split",
+        "s7c8241159138"
+      ],
+      [
+        "preset:figure in blue",
+        "s02274e07fea5"
+      ],
+      [
+        "preset:bubble type",
+        "s02628e3a1716"
+      ],
+      [
+        "preset:bubble type",
+        "s0874743b39e6"
+      ],
+      [
+        "preset:liquid lines",
+        "sadd797a3da1c"
+      ],
+      [
+        "preset:contour lines",
+        "sed5e7eeca9fb"
+      ],
+      [
+        "preset:bvel wave",
+        "sc19525197907"
+      ],
+      [
+        "preset:luma pulse",
+        "s0ca4d54afed1"
+      ],
+      [
+        "preset:broken halftone",
+        "s540e6d20841c"
+      ],
+      [
+        "preset:bronze vessel",
+        "sd23ad21ba50d"
+      ],
+      [
+        "preset:bronze vessel",
+        "s46e89588c5e4"
+      ],
+      [
+        "preset:dry brush",
+        "s4826b0c94455"
+      ]
+    ],
+    "effect:thermal": [
+      [
+        "effect:thermal",
+        "effect:thermal"
+      ],
+      [
+        "preset:vintage poster",
+        "sd82e81ac15b3"
+      ],
+      [
+        "preset:thermal scan",
+        "s032df003a711"
+      ],
+      [
+        "preset:cyberpunk",
+        "sc290a0fe82dc"
+      ],
+      [
+        "preset:acid dream",
+        "seaada0bf8075"
+      ],
+      [
+        "preset:thermal camera",
+        "s45c8d2052800"
+      ]
+    ],
+    "effect:threshold": [
+      [
+        "effect:threshold",
+        "effect:threshold"
+      ],
+      [
+        "preset:abstract frames",
+        "s9a18ff3c19af"
+      ],
+      [
+        "preset:abstract comics",
+        "sd940768d14e7"
+      ],
+      [
+        "preset:vintage poster",
+        "sfcf5eb45ac0d"
+      ],
+      [
+        "preset:vintage print",
+        "sc797d9adb80d"
+      ],
+      [
+        "preset:print stamp",
+        "s6e64e3531a10"
+      ],
+      [
+        "preset:xerox",
+        "s32101743a1cc"
+      ],
+      [
+        "preset:printed ink",
+        "s02922bd6c20e"
+      ],
+      [
+        "preset:liquid lines",
+        "sb08f9dbe876e"
+      ],
+      [
+        "preset:contour lines",
+        "sbfccd2997b24"
+      ],
+      [
+        "preset:bronze vessel",
+        "s814f7d581b8d"
+      ],
+      [
+        "preset:type distreess ii",
+        "sab199f558e85"
+      ],
+      [
+        "preset:type distress i",
+        "s59852e6f35dd"
+      ]
+    ],
+    "effect:monochrome": [
+      [
+        "effect:monochrome",
+        "effect:monochrome"
+      ],
+      [
+        "preset:solarized print",
+        "s83c8119a6e94"
+      ],
+      [
+        "preset:photo booth",
+        "s102ca22a40d4"
+      ],
+      [
+        "preset:y2k blue",
+        "s41c1412de326"
+      ],
+      [
+        "preset:night vision",
+        "sb9233798aff8"
+      ],
+      [
+        "preset:cotton halftone",
+        "s6ee0e89e2c96"
+      ],
+      [
+        "preset:a kind of blue",
+        "s73e1a0578ba6"
+      ],
+      [
+        "preset:bvel wave",
+        "s8a3ce13d46ce"
+      ],
+      [
+        "preset:blue steel",
+        "sebd5dfe16f24"
+      ],
+      [
+        "preset:bad signal",
+        "s0b59115f53d4"
+      ],
+      [
+        "preset:slow shutter",
+        "sa5f3dc6b2aee"
+      ],
+      [
+        "preset:wet paper",
+        "se66e79d921c2"
+      ],
+      [
+        "preset:red lights",
+        "s5ec65c1276d9"
+      ],
+      [
+        "preset:nokia 3310",
+        "sd8c1f15c9613"
+      ],
+      [
+        "preset:angelic",
+        "s62b5ff2b138f"
+      ],
+      [
+        "preset:marathon",
+        "sd88fc4842bd3"
+      ],
+      [
+        "preset:modulation dither",
+        "s4bf5ac8c946a"
+      ],
+      [
+        "preset:type distreess ii",
+        "saa79ba81d03f"
+      ],
+      [
+        "preset:type distress i",
+        "s5ac1126fc86b"
+      ],
+      [
+        "preset:grunge",
+        "s55ae122ca80a"
+      ],
+      [
+        "preset:static grain",
+        "s1ba6adcadf90"
+      ],
+      [
+        "preset:pinkish off-white",
+        "sb559769298ec"
+      ]
+    ],
+    "effect:duotone": [
+      [
+        "effect:duotone",
+        "effect:duotone"
+      ],
+      [
+        "preset:kill bill",
+        "s1b328eed5702"
+      ],
+      [
+        "preset:infrared pink",
+        "s524914ed276c"
+      ],
+      [
+        "preset:bvel wave",
+        "s15a8afd1ff8a"
+      ],
+      [
+        "preset:red lights",
+        "sbecf4cd27947"
+      ],
+      [
+        "preset:radiant",
+        "s43690f56d851"
+      ],
+      [
+        "preset:static grain",
+        "s1a912fc9f46c"
+      ]
+    ],
+    "effect:instant film": [
+      [
+        "effect:instant film",
+        "effect:instant film"
+      ],
+      [
+        "preset:polaroid transfer",
+        "s0279ad9e04ba"
+      ],
+      [
+        "preset:emulsion lift",
+        "s385cfadd048d"
+      ],
+      [
+        "preset:polaroid 600",
+        "sd7d62ace1310"
+      ]
+    ],
+    "effect:infrared film": [
+      [
+        "effect:infrared film",
+        "effect:infrared film"
+      ],
+      [
+        "preset:infrared pink",
+        "sed61c45def81"
+      ]
+    ],
+    "effect:classic film": [
+      [
+        "effect:classic film",
+        "effect:classic film"
+      ],
+      [
+        "preset:chromatic light streaks",
+        "sa024731dbd19"
+      ],
+      [
+        "preset:torn photo",
+        "sa3d1bff0212a"
+      ],
+      [
+        "preset:fallen angels",
+        "s291602ec5616"
+      ],
+      [
+        "preset:handheld portra",
+        "s94897fcee842"
+      ],
+      [
+        "preset:kitsch",
+        "se5b3cb9d880c"
+      ],
+      [
+        "preset:kitsch",
+        "se7b1edb3ffa1"
+      ],
+      [
+        "preset:old editorial",
+        "sc7976d640c45"
+      ],
+      [
+        "preset:mixed media",
+        "s59da3c20be3a"
+      ],
+      [
+        "preset:red lights",
+        "s9fae84660f46"
+      ],
+      [
+        "preset:kodak gold 200",
+        "sbd178ab9800c"
+      ]
+    ],
+    "effect:halation": [
+      [
+        "effect:halation",
+        "effect:halation"
+      ],
+      [
+        "preset:y2k flash",
+        "sddff5ad1828c"
+      ],
+      [
+        "preset:euphoria",
+        "s02abbb27d28a"
+      ],
+      [
+        "preset:fallen angels",
+        "s8e9d0a7bc7cb"
+      ],
+      [
+        "preset:acid gradient",
+        "s91a5f99c59ea"
+      ],
+      [
+        "preset:cyberpunk",
+        "s194cbd9156e3"
+      ],
+      [
+        "preset:washed green",
+        "s190bf2e011f9"
+      ],
+      [
+        "preset:handheld portra",
+        "s48a1e15503d8"
+      ]
+    ],
+    "effect:film grain": [
+      [
+        "effect:film grain",
+        "effect:film grain"
+      ],
+      [
+        "preset:chromatic light streaks",
+        "s3e3b197e68e6"
+      ],
+      [
+        "preset:amber print",
+        "s74effbf636f4"
+      ],
+      [
+        "preset:solarized print",
+        "sbf374dcfe277"
+      ],
+      [
+        "preset:richter glitch",
+        "s43012d9f379c"
+      ],
+      [
+        "preset:y2k flash",
+        "s21e290ba339a"
+      ],
+      [
+        "preset:euphoria",
+        "s3f891e4f3971"
+      ],
+      [
+        "preset:fight club",
+        "s1191415cf218"
+      ],
+      [
+        "preset:twin peaks",
+        "sa03d69c40468"
+      ],
+      [
+        "preset:thermal scan",
+        "s6a5bedf1c7cf"
+      ],
+      [
+        "preset:twilight",
+        "s6e945f5fd0a3"
+      ],
+      [
+        "preset:teal and peach",
+        "sc622cdec0006"
+      ],
+      [
+        "preset:figure in blue",
+        "s432b9a1096f0"
+      ],
+      [
+        "preset:vintage soft focus film",
+        "s43e04d958a7f"
+      ],
+      [
+        "preset:handheld portra",
+        "sa67b512e9aa5"
+      ],
+      [
+        "preset:old editorial",
+        "sc2e16b9342fb"
+      ],
+      [
+        "preset:bvel wave",
+        "sfa5657ffa8bd"
+      ],
+      [
+        "preset:blue steel",
+        "s555e827a1066"
+      ],
+      [
+        "preset:glass panes",
+        "s8863df1c457d"
+      ],
+      [
+        "preset:slow shutter",
+        "s5b960ee78a1c"
+      ],
+      [
+        "preset:red lights",
+        "s92d397f6b8ac"
+      ],
+      [
+        "preset:kodak gold 200",
+        "s10024fa0acff"
+      ]
+    ],
+    "effect:black & white": [
+      [
+        "effect:black & white",
+        "effect:black & white"
+      ],
+      [
+        "preset:sepia",
+        "sd56a396f8708"
+      ]
+    ],
+    "effect:vintage film": [
+      [
+        "effect:vintage film",
+        "effect:vintage film"
+      ]
+    ],
+    "effect:star glow": [
+      [
+        "effect:star glow",
+        "effect:star glow"
+      ],
+      [
+        "preset:chromatic light streaks",
+        "s716b6ce1a31a"
+      ],
+      [
+        "preset:y2k street",
+        "s5be63fa563f9"
+      ],
+      [
+        "preset:y2k summer",
+        "s7b1e879cca7c"
+      ],
+      [
+        "preset:teleshopping",
+        "sbdbac3d5d6dd"
+      ],
+      [
+        "preset:night vision",
+        "sfdf26ee9e22e"
+      ],
+      [
+        "preset:infrared pink",
+        "se30e584ac259"
+      ],
+      [
+        "preset:hrungy light glow",
+        "se2e65b671884"
+      ],
+      [
+        "preset:star burst",
+        "s60b4a6cf78a5"
+      ]
+    ],
+    "effect:bloom": [
+      [
+        "effect:bloom",
+        "effect:bloom"
+      ],
+      [
+        "preset:pink paint brush",
+        "sbc7d9e316aa9"
+      ],
+      [
+        "preset:old painting",
+        "sedd2cbd2a8cc"
+      ],
+      [
+        "preset:y2k flash",
+        "s2d486ec0e3d2"
+      ],
+      [
+        "preset:soft editorial",
+        "s158bdf19d068"
+      ],
+      [
+        "preset:twin peaks",
+        "s0aab4ad50188"
+      ],
+      [
+        "preset:night vision",
+        "s9a288a811729"
+      ],
+      [
+        "preset:pink led",
+        "se06b3e2c827f"
+      ],
+      [
+        "preset:neon split",
+        "s6da23ae316c0"
+      ],
+      [
+        "preset:vintage soft focus film",
+        "sf4ccb98baaba"
+      ],
+      [
+        "preset:a kind of blue",
+        "s64686b2ed701"
+      ],
+      [
+        "preset:handheld portra",
+        "s082890a91504"
+      ],
+      [
+        "preset:cute fungus",
+        "s29ecebe99773"
+      ],
+      [
+        "preset:thermal camera",
+        "s52e468476459"
+      ],
+      [
+        "preset:bronze vessel",
+        "se13d2a188bc2"
+      ],
+      [
+        "preset:msx ascii",
+        "s0624d9e0716d"
+      ]
+    ],
+    "effect:vignette": [
+      [
+        "effect:vignette",
+        "effect:vignette"
+      ],
+      [
+        "preset:grainy riso",
+        "s7464f41c2245"
+      ],
+      [
+        "preset:y2k flash",
+        "s5153560a6651"
+      ],
+      [
+        "preset:y2k ghost glow",
+        "s6c03d6fa1073"
+      ],
+      [
+        "preset:handheld portra",
+        "s0af078096e4f"
+      ],
+      [
+        "preset:ghosts",
+        "s4a6bfa0ebbb8"
+      ],
+      [
+        "preset:kodak gold 200",
+        "s4db63bcb332e"
+      ],
+      [
+        "preset:marathon",
+        "s7dc04b08ce8b"
+      ],
+      [
+        "preset:modulation dither",
+        "sf348978d2a4e"
+      ],
+      [
+        "preset:orb",
+        "s6da689391211"
+      ]
+    ],
+    "effect:apple ii": [
+      [
+        "effect:apple ii",
+        "effect:apple ii"
+      ]
+    ],
+    "effect:macpaint": [
+      [
+        "effect:macpaint",
+        "effect:macpaint"
+      ],
+      [
+        "preset:contour lines",
+        "saee1db243bea"
+      ]
+    ],
+    "effect:vhs": [
+      [
+        "effect:vhs",
+        "effect:vhs"
+      ],
+      [
+        "preset:photo booth",
+        "s84107b51bb08"
+      ],
+      [
+        "preset:teleshopping",
+        "s5697f20b6d20"
+      ],
+      [
+        "preset:backrooms",
+        "scf4b294f1216"
+      ],
+      [
+        "preset:night vision",
+        "s72365842d8ee"
+      ],
+      [
+        "preset:thermal scan",
+        "s6e506fe8d400"
+      ],
+      [
+        "preset:old tape",
+        "s03065cbc70c0"
+      ],
+      [
+        "preset:messy desktop",
+        "s8c3c22f9e947"
+      ],
+      [
+        "preset:slow shutter",
+        "s776e23c78bac"
+      ],
+      [
+        "preset:thermal camera",
+        "sb3ec2b77ba56"
+      ]
+    ],
+    "effect:ascii": [
+      [
+        "effect:ascii",
+        "effect:ascii"
+      ],
+      [
+        "preset:ascii cut",
+        "s911a24213d3f"
+      ],
+      [
+        "preset:contour lines",
+        "seb683483252e"
+      ],
+      [
+        "preset:marathon",
+        "s8d084abfd808"
+      ],
+      [
+        "preset:marathon",
+        "s0f28f07f5a74"
+      ],
+      [
+        "preset:high-tech low-life",
+        "s959aa6e12731"
+      ],
+      [
+        "preset:high-tech low-life",
+        "se750825a592c"
+      ],
+      [
+        "preset:msx ascii",
+        "se79a53578c8b"
+      ]
+    ],
+    "effect:dither": [
+      [
+        "effect:dither",
+        "effect:dither"
+      ],
+      [
+        "preset:faded copy",
+        "se32d58c67d11"
+      ],
+      [
+        "preset:receipt scans",
+        "sfe7355dda2da"
+      ],
+      [
+        "preset:receipt",
+        "sa5b9cc2ecb83"
+      ],
+      [
+        "preset:vintage poster",
+        "s5aca8c7afc82"
+      ],
+      [
+        "preset:scribble",
+        "s00f5905b1b04"
+      ],
+      [
+        "preset:gameboy camera",
+        "s6cf12846455e"
+      ],
+      [
+        "preset:hrungy light glow",
+        "sd40f1d64a12b"
+      ],
+      [
+        "preset:scribble frames",
+        "s55a670293884"
+      ],
+      [
+        "preset:bvel wave",
+        "se56c9c4252db"
+      ],
+      [
+        "preset:bvel wave",
+        "s24df4fb0804b"
+      ],
+      [
+        "preset:blue steel",
+        "sa042ed6aeb83"
+      ],
+      [
+        "preset:bad signal",
+        "s06f7633de2fa"
+      ],
+      [
+        "preset:ps1",
+        "s14f5855f0948"
+      ],
+      [
+        "preset:grunge dither",
+        "s5ca5995b0b8c"
+      ],
+      [
+        "preset:nokia 3310",
+        "sa77bf63e68c7"
+      ],
+      [
+        "preset:digital gobelen",
+        "s76f8449d49a2"
+      ],
+      [
+        "preset:grunge",
+        "s02f863f28c5b"
+      ]
+    ],
+    "effect:crt screen": [
+      [
+        "effect:crt screen",
+        "effect:crt screen"
+      ],
+      [
+        "preset:cyberpunk",
+        "s0a349cbc0704"
+      ],
+      [
+        "preset:kitsch",
+        "s406c96f302c0"
+      ],
+      [
+        "preset:tv",
+        "s98bbd8d70ef9"
+      ],
+      [
+        "preset:marathon",
+        "sac4a274b0ab3"
+      ],
+      [
+        "preset:modulation dither",
+        "s06b2c11dd4e9"
+      ],
+      [
+        "preset:msx ascii",
+        "s22bcf3762ed0"
+      ],
+      [
+        "preset:static grain",
+        "s45ce384e9c1d"
+      ]
+    ],
+    "effect:ntsc": [
+      [
+        "effect:ntsc",
+        "effect:ntsc"
+      ],
+      [
+        "preset:cyberpunk",
+        "s6e436be5600e"
+      ],
+      [
+        "preset:kitsch",
+        "scc0b6c2aa073"
+      ],
+      [
+        "preset:messy desktop",
+        "s8d7831023aa1"
+      ],
+      [
+        "preset:thermal camera",
+        "s86302c407da0"
+      ],
+      [
+        "preset:tv",
+        "sc9c25fbdfabe"
+      ],
+      [
+        "preset:digital gobelen",
+        "sf47a292b6f0a"
+      ],
+      [
+        "preset:static grain",
+        "s936eddc7b8af"
+      ]
+    ],
+    "effect:led screen": [
+      [
+        "effect:led screen",
+        "effect:led screen"
+      ],
+      [
+        "preset:ps1",
+        "s97f00ed8d1c4"
+      ],
+      [
+        "preset:ps1",
+        "s70749020588a"
+      ],
+      [
+        "preset:screen dof",
+        "s629597ea3eba"
+      ]
+    ],
+    "effect:pixel sort": [
+      [
+        "effect:pixel sort",
+        "effect:pixel sort"
+      ],
+      [
+        "preset:richter glitch",
+        "s490793b8274d"
+      ]
+    ],
+    "effect:grid split": [
+      [
+        "effect:grid split",
+        "effect:grid split"
+      ],
+      [
+        "preset:shift",
+        "s98fe8c191e01"
+      ],
+      [
+        "preset:abstract frames",
+        "sfa8d204c0f65"
+      ],
+      [
+        "preset:abstract comics",
+        "scd7d43c73de3"
+      ],
+      [
+        "preset:thermal scan",
+        "s5422accde58c"
+      ],
+      [
+        "preset:ascii cut",
+        "scb8df414e198"
+      ],
+      [
+        "preset:tile shift",
+        "sf0620eced0d6"
+      ]
+    ],
+    "effect:jpeg glitch": [
+      [
+        "effect:jpeg glitch",
+        "effect:jpeg glitch"
+      ],
+      [
+        "preset:cyberpunk",
+        "s55e1b3ac4bd1"
+      ],
+      [
+        "preset:damaged jpeg",
+        "s1798fbfe7923"
+      ],
+      [
+        "preset:jpeg compression",
+        "s76f1c8de491d"
+      ]
+    ],
+    "effect:frame drop": [
+      [
+        "effect:frame drop",
+        "effect:frame drop"
+      ],
+      [
+        "preset:abstract frames",
+        "s299e53213e6e"
+      ],
+      [
+        "preset:torn photo",
+        "se7fd431716de"
+      ],
+      [
+        "preset:receipt scans",
+        "s63ba8a13e647"
+      ],
+      [
+        "preset:y2k brush",
+        "sb698f83c7fee"
+      ],
+      [
+        "preset:star confetti",
+        "s140a5e5354ba"
+      ],
+      [
+        "preset:watercolor paper texture",
+        "s9e7a44b54e06"
+      ],
+      [
+        "preset:bubble type",
+        "s46220716b0b9"
+      ],
+      [
+        "preset:contour lines",
+        "s11d18fee9149"
+      ],
+      [
+        "preset:scribble frames",
+        "s56c353685c91"
+      ],
+      [
+        "preset:slow shutter",
+        "s7d05ecf29618"
+      ],
+      [
+        "preset:mixed media",
+        "sad5670a86473"
+      ],
+      [
+        "preset:motion freeze",
+        "s4b8e6b556c2d"
+      ]
+    ],
+    "effect:modulation": [
+      [
+        "effect:modulation",
+        "effect:modulation"
+      ],
+      [
+        "preset:bad signal",
+        "s3b627b17f466"
+      ],
+      [
+        "preset:star burst",
+        "s11831fb1756a"
+      ],
+      [
+        "preset:marathon",
+        "s07114b9159f2"
+      ],
+      [
+        "preset:modulation dither",
+        "s1f6d6d848cd4"
+      ]
+    ],
+    "effect:glitch": [
+      [
+        "effect:glitch",
+        "effect:glitch"
+      ],
+      [
+        "preset:damaged jpeg",
+        "sa72f68741ee3"
+      ],
+      [
+        "preset:glitch blur",
+        "s764b0b607cf4"
+      ],
+      [
+        "preset:glitch blur",
+        "s2412df84f527"
+      ],
+      [
+        "preset:tv",
+        "s59bf5e78184a"
+      ],
+      [
+        "preset:dry brush",
+        "s605043cfedca"
+      ],
+      [
+        "preset:dry brush",
+        "sfcaef88cc13e"
+      ]
+    ],
+    "effect:rgb shift": [
+      [
+        "effect:rgb shift",
+        "effect:rgb shift"
+      ],
+      [
+        "preset:chromatic light streaks",
+        "sb182d0ebd83b"
+      ],
+      [
+        "preset:print stamp",
+        "s465a0edc380a"
+      ],
+      [
+        "preset:y2k ghost glow",
+        "sf68486d1a32a"
+      ],
+      [
+        "preset:cyberpunk",
+        "sc3a063f9b2d1"
+      ],
+      [
+        "preset:a kind of blue",
+        "s62cd243f9130"
+      ],
+      [
+        "preset:cute fungus",
+        "s551b3826ca9e"
+      ],
+      [
+        "preset:rgb hatch",
+        "s6e0750b27354"
+      ],
+      [
+        "preset:orb",
+        "sb1c70accc313"
+      ],
+      [
+        "preset:orb",
+        "scf692386a196"
+      ],
+      [
+        "preset:static grain",
+        "sb93db04dc9b7"
+      ]
+    ],
+    "effect:stripe": [
+      [
+        "effect:stripe",
+        "effect:stripe"
+      ],
+      [
+        "preset:rgb hatch",
+        "sdd3e7be6ce4c"
+      ],
+      [
+        "preset:digital gobelen",
+        "s0f77e2631184"
+      ]
+    ],
+    "effect:crystal prism": [
+      [
+        "effect:crystal prism",
+        "effect:crystal prism"
+      ],
+      [
+        "preset:kaleidoscope",
+        "s8f67b1fea331"
+      ],
+      [
+        "preset:prism streak",
+        "s437447d5379a"
+      ]
+    ],
+    "effect:scatter": [
+      [
+        "effect:scatter",
+        "effect:scatter"
+      ],
+      [
+        "preset:pointillism",
+        "s68416539d8b3"
+      ],
+      [
+        "preset:stippling",
+        "sefbc554e8ef0"
+      ],
+      [
+        "preset:y2k brush",
+        "s29887a9de562"
+      ],
+      [
+        "preset:star confetti",
+        "sf683e252fcc3"
+      ],
+      [
+        "preset:pink led",
+        "s68b6caed9087"
+      ],
+      [
+        "preset:bubble type",
+        "s27b849f274b1"
+      ],
+      [
+        "preset:messy desktop",
+        "sf1eca145c175"
+      ],
+      [
+        "preset:messy desktop",
+        "s63ff65df0557"
+      ],
+      [
+        "preset:dot matrix",
+        "see69de59b778"
+      ]
+    ],
+    "effect:displacement": [
+      [
+        "effect:displacement",
+        "effect:displacement"
+      ],
+      [
+        "preset:paper towel print",
+        "se085599ffd45"
+      ],
+      [
+        "preset:thin paper print",
+        "s38304f0343e4"
+      ],
+      [
+        "preset:riso print",
+        "sba209ad476d2"
+      ],
+      [
+        "preset:pink paint brush",
+        "s3207fa3e0702"
+      ],
+      [
+        "preset:scribble",
+        "s2dadd61d5e41"
+      ],
+      [
+        "preset:scribble",
+        "sb044ed4a92ee"
+      ],
+      [
+        "preset:emulsion lift",
+        "s859884de1cc6"
+      ],
+      [
+        "preset:damaged jpeg",
+        "sa8b6d05b4c48"
+      ],
+      [
+        "preset:scribble frames",
+        "s07e3622ec22b"
+      ],
+      [
+        "preset:broken glass",
+        "sd81f51acc627"
+      ],
+      [
+        "preset:bronze vessel",
+        "s6ca682d859dc"
+      ],
+      [
+        "preset:interlacing",
+        "s5b268bc4bc17"
+      ],
+      [
+        "preset:crumpled paper",
+        "sa7e8409e4a14"
+      ],
+      [
+        "preset:folded paper",
+        "s295f26f0fde5"
+      ],
+      [
+        "preset:tv",
+        "s2c72d120eb22"
+      ]
+    ],
+    "effect:reeded glass": [
+      [
+        "effect:reeded glass",
+        "effect:reeded glass"
+      ],
+      [
+        "preset:glass panes",
+        "s8bd38732804d"
+      ],
+      [
+        "preset:glass panes",
+        "s457d7277eec6"
+      ]
+    ],
+    "effect:elastic grid": [
+      [
+        "effect:elastic grid",
+        "effect:elastic grid"
+      ],
+      [
+        "preset:contour lines",
+        "s7faf2c21bb25"
+      ],
+      [
+        "preset:face spin",
+        "sb3efd09d69fc"
+      ]
+    ],
+    "effect:cubify": [
+      [
+        "effect:cubify",
+        "effect:cubify"
+      ],
+      [
+        "preset:cube hatch",
+        "sf54d3b1526ce"
+      ],
+      [
+        "preset:star burst",
+        "s326e113560cb"
+      ],
+      [
+        "preset:msx ascii",
+        "s6689fd6101f1"
+      ],
+      [
+        "preset:rgb hatch",
+        "sc96c959eebf8"
+      ]
+    ],
+    "effect:ripple": [
+      [
+        "effect:ripple",
+        "effect:ripple"
+      ],
+      [
+        "preset:orb",
+        "s54f0c9f4c191"
+      ],
+      [
+        "preset:orb",
+        "s019500ab7b53"
+      ]
+    ],
+    "effect:transform": [
+      [
+        "effect:transform",
+        "effect:transform"
+      ],
+      [
+        "preset:polaroid transfer",
+        "s19c49e14b39b"
+      ],
+      [
+        "preset:torn photo",
+        "sdabb2631b49b"
+      ],
+      [
+        "preset:receipt scans",
+        "sc0db26491570"
+      ],
+      [
+        "preset:riso print",
+        "s82b5b87dcae3"
+      ],
+      [
+        "preset:vintage print",
+        "s38ccba1bb2ec"
+      ],
+      [
+        "preset:print stamp",
+        "sdbc2b2db5426"
+      ],
+      [
+        "preset:emulsion lift",
+        "sbd8f68899b1b"
+      ],
+      [
+        "preset:polaroid 600",
+        "s00ddc97907ed"
+      ],
+      [
+        "preset:scribble frames",
+        "sb9fced6bd987"
+      ],
+      [
+        "preset:dot matrix",
+        "sc395a477aa84"
+      ],
+      [
+        "preset:1d",
+        "s27e851e1709f"
+      ],
+      [
+        "preset:1d",
+        "s6ad8a2718fbd"
+      ],
+      [
+        "preset:ghosts",
+        "s87ebeface548"
+      ],
+      [
+        "preset:face spin",
+        "s0aea352961f7"
+      ],
+      [
+        "preset:static grain",
+        "sde240b9e72c1"
+      ]
+    ],
+    "effect:polar to rectangular": [
+      [
+        "effect:polar to rectangular",
+        "effect:polar to rectangular"
+      ],
+      [
+        "preset:bronze vessel",
+        "s5692aefb2a33"
+      ]
+    ],
+    "effect:pinch": [
+      [
+        "effect:pinch",
+        "effect:pinch"
+      ],
+      [
+        "preset:orb",
+        "s02db9b1d6df9"
+      ]
+    ],
+    "effect:perspective": [
+      [
+        "effect:perspective",
+        "effect:perspective"
+      ],
+      [
+        "preset:screen dof",
+        "s2c429270549a"
+      ]
+    ],
+    "effect:swirl": [
+      [
+        "effect:swirl",
+        "effect:swirl"
+      ]
+    ],
+    "effect:rectangular to polar": [
+      [
+        "effect:rectangular to polar",
+        "effect:rectangular to polar"
+      ],
+      [
+        "preset:orb",
+        "s5f065656933d"
+      ]
+    ],
+    "effect:paper texture": [
+      [
+        "effect:paper texture",
+        "effect:paper texture"
+      ],
+      [
+        "preset:abstract frames",
+        "s8ff077795947"
+      ],
+      [
+        "preset:polaroid transfer",
+        "s1dc762274824"
+      ],
+      [
+        "preset:abstract comics",
+        "s7d03534da1ba"
+      ],
+      [
+        "preset:line halftone",
+        "sa05c4375d9f6"
+      ],
+      [
+        "preset:emulsion lift",
+        "sa03c8899affc"
+      ],
+      [
+        "preset:cotton halftone",
+        "scc3ef60f3c4d"
+      ],
+      [
+        "preset:gritty risograph",
+        "s7cc7ddbf1448"
+      ],
+      [
+        "preset:watercolor paper texture",
+        "se0297c063164"
+      ],
+      [
+        "preset:dry brush",
+        "s059f2b15435a"
+      ]
+    ],
+    "effect:bevel": [
+      [
+        "effect:bevel",
+        "effect:bevel"
+      ],
+      [
+        "preset:abstract comics",
+        "s9d2088890fc0"
+      ],
+      [
+        "preset:liquid lines",
+        "s6ca72b2515bf"
+      ],
+      [
+        "preset:bvel wave",
+        "sc86e54fa6e92"
+      ],
+      [
+        "preset:bvel wave",
+        "s6d90bc64a520"
+      ]
+    ],
+    "effect:paper cutout": [
+      [
+        "effect:paper cutout",
+        "effect:paper cutout"
+      ],
+      [
+        "preset:torn photo",
+        "s7ff0f12bbcff"
+      ],
+      [
+        "preset:receipt scans",
+        "se472e5fbdabf"
+      ],
+      [
+        "preset:receipt",
+        "sa6ea7b384cc0"
+      ],
+      [
+        "preset:mixed media",
+        "s71b49708e554"
+      ]
+    ],
+    "effect:risograph": [
+      [
+        "effect:risograph",
+        "effect:risograph"
+      ],
+      [
+        "preset:riso print",
+        "sd4db67aef69d"
+      ],
+      [
+        "preset:grainy riso",
+        "sa9267ff301a4"
+      ],
+      [
+        "preset:pencil drawing",
+        "s522fddca7ea9"
+      ],
+      [
+        "preset:star confetti",
+        "sf9caae2acc5b"
+      ],
+      [
+        "preset:gritty risograph",
+        "scffb9e4f6379"
+      ],
+      [
+        "preset:figure in blue",
+        "sbc76a12e4113"
+      ],
+      [
+        "preset:washed green",
+        "s64605efab250"
+      ],
+      [
+        "preset:heatwave",
+        "s887216056cba"
+      ],
+      [
+        "preset:a kind of blue",
+        "s12c1d084c2fd"
+      ],
+      [
+        "preset:bubble type",
+        "sd17d67b7233d"
+      ],
+      [
+        "preset:bvel wave",
+        "s2404355d1e76"
+      ],
+      [
+        "preset:wet paper",
+        "s8236c62d5bba"
+      ]
+    ],
+    "effect:ink bleed": [
+      [
+        "effect:ink bleed",
+        "effect:ink bleed"
+      ],
+      [
+        "preset:old painting",
+        "s784d3bccda86"
+      ],
+      [
+        "preset:figure in blue",
+        "s201d70af7498"
+      ],
+      [
+        "preset:a kind of blue",
+        "s295b532e4045"
+      ],
+      [
+        "preset:cute fungus",
+        "se1c14a6d3672"
+      ],
+      [
+        "preset:wet paper",
+        "s51c2a6cd0733"
+      ],
+      [
+        "preset:bronze vessel",
+        "s1fb1988d2ff9"
+      ],
+      [
+        "preset:soft bleed cracks",
+        "s3a0dfd441736"
+      ],
+      [
+        "preset:dry brush",
+        "sfeec4728ba51"
+      ]
+    ],
+    "effect:halftone screen": [
+      [
+        "effect:halftone screen",
+        "effect:halftone screen"
+      ],
+      [
+        "preset:shift",
+        "s3fb5b894ca11"
+      ],
+      [
+        "preset:print stamp",
+        "sdc31f1dda855"
+      ],
+      [
+        "preset:cross hatch",
+        "sc893c3a28cba"
+      ],
+      [
+        "preset:cube hatch",
+        "s8ec271216726"
+      ],
+      [
+        "preset:line halftone",
+        "se566b98d4269"
+      ],
+      [
+        "preset:cotton halftone",
+        "sa3028a54c72e"
+      ],
+      [
+        "preset:mixed media",
+        "s7f27c133fa7f"
+      ],
+      [
+        "preset:broken halftone",
+        "sdb04b0082c21"
+      ],
+      [
+        "preset:emboss dirt",
+        "s0c4f63fb191b"
+      ]
+    ],
+    "effect:paper scan": [
+      [
+        "effect:paper scan",
+        "effect:paper scan"
+      ],
+      [
+        "preset:echo",
+        "s44774d1ca4ec"
+      ],
+      [
+        "preset:solarized print",
+        "s65aef30b5201"
+      ],
+      [
+        "preset:torn photo",
+        "sb676fd7b05e8"
+      ],
+      [
+        "preset:receipt scans",
+        "sb98f9dd9b542"
+      ],
+      [
+        "preset:receipt",
+        "s184a0e035bfd"
+      ],
+      [
+        "preset:thin paper print",
+        "saea98e8e7883"
+      ],
+      [
+        "preset:vintage print",
+        "s70434359b425"
+      ],
+      [
+        "preset:vintage print",
+        "sa08e31ba1911"
+      ],
+      [
+        "preset:vintage print",
+        "s9689258d77a6"
+      ],
+      [
+        "preset:print stamp",
+        "sf1542621560f"
+      ],
+      [
+        "preset:richter glitch",
+        "sc0a2b0dcb0ab"
+      ],
+      [
+        "preset:pink paint brush",
+        "s82ae739bfd1d"
+      ],
+      [
+        "preset:pointillism",
+        "sb9238ff6b8db"
+      ],
+      [
+        "preset:stippling",
+        "s95da2c5bd779"
+      ],
+      [
+        "preset:y2k brush",
+        "s63d3f31cf521"
+      ],
+      [
+        "preset:photo booth",
+        "s91a6342d3222"
+      ],
+      [
+        "preset:y2k street",
+        "sc997ae7800ef"
+      ],
+      [
+        "preset:y2k summer",
+        "s041ec4605a3a"
+      ],
+      [
+        "preset:kill bill",
+        "s71f3963529f8"
+      ],
+      [
+        "preset:gritty risograph",
+        "s09b10f7465c9"
+      ],
+      [
+        "preset:teal and peach",
+        "sb10486ce7f4a"
+      ],
+      [
+        "preset:vintage soft focus film",
+        "s9fd745202539"
+      ],
+      [
+        "preset:kitsch",
+        "s2a2c62495b10"
+      ],
+      [
+        "preset:hrungy light glow",
+        "sc8db34e8d15c"
+      ],
+      [
+        "preset:dot matrix",
+        "s7c7ac78d2add"
+      ],
+      [
+        "preset:grunge dither",
+        "s476235ee4f9a"
+      ],
+      [
+        "preset:mixed media",
+        "sede4c4d5864c"
+      ],
+      [
+        "preset:bronze vessel",
+        "s8d5e5c51f363"
+      ],
+      [
+        "preset:folded paper",
+        "s494f943d6b64"
+      ],
+      [
+        "preset:marathon",
+        "sc4483f5b5e29"
+      ],
+      [
+        "preset:modulation dither",
+        "s02dd73f9e201"
+      ]
+    ],
+    "effect:emboss": [
+      [
+        "effect:emboss",
+        "effect:emboss"
+      ],
+      [
+        "preset:emboss dirt",
+        "sa0186d995b0f"
+      ]
+    ],
+    "effect:camera shake": [
+      [
+        "effect:camera shake",
+        "effect:camera shake"
+      ],
+      [
+        "preset:abstract frames",
+        "se65906ee4439"
+      ],
+      [
+        "preset:receipt scans",
+        "s94ab8c6be896"
+      ],
+      [
+        "preset:handheld portra",
+        "s86f905599e1d"
+      ],
+      [
+        "preset:contour lines",
+        "sfcba5866d216"
+      ],
+      [
+        "preset:scribble frames",
+        "scb782481dc20"
+      ],
+      [
+        "preset:slow shutter",
+        "s657b62345ae9"
+      ],
+      [
+        "preset:motion freeze",
+        "s6f604cdececc"
+      ]
+    ],
+    "effect:motion trails": [
+      [
+        "effect:motion trails",
+        "effect:motion trails"
+      ],
+      [
+        "preset:thermal scan",
+        "s292398295505"
+      ],
+      [
+        "preset:acid dream",
+        "sf639a1a9047b"
+      ],
+      [
+        "preset:light streaks",
+        "sc0c4c52d31e3"
+      ]
+    ],
+    "effect:texture blur": [
+      [
+        "effect:texture blur",
+        "effect:texture blur"
+      ],
+      [
+        "preset:pink paint brush",
+        "s96e88dbc3534"
+      ],
+      [
+        "preset:scribble",
+        "s433fcbadf01b"
+      ],
+      [
+        "preset:pastel",
+        "s108252eb76d4"
+      ],
+      [
+        "preset:acid dream",
+        "s2bdb2f89a278"
+      ],
+      [
+        "preset:washed green",
+        "s0c38aa6de9a1"
+      ],
+      [
+        "preset:heatwave",
+        "s6e8393160db1"
+      ],
+      [
+        "preset:kitsch",
+        "sfa8e12882c14"
+      ],
+      [
+        "preset:scribble frames",
+        "s0b520bc0c6e7"
+      ],
+      [
+        "preset:broken glass",
+        "sa84ac446f2c7"
+      ],
+      [
+        "preset:bronze vessel",
+        "s15ae2f177e0b"
+      ],
+      [
+        "preset:tracing paper",
+        "s4b448c1b1d06"
+      ],
+      [
+        "preset:marathon",
+        "s1b485d6522b3"
+      ],
+      [
+        "preset:high-tech low-life",
+        "s59344c9ee887"
+      ],
+      [
+        "preset:type distress i",
+        "sa3ac21c67c9d"
+      ]
+    ],
+    "effect:depth of field": [
+      [
+        "effect:depth of field",
+        "effect:depth of field"
+      ],
+      [
+        "preset:cyanotype",
+        "s6402ec090ba9"
+      ],
+      [
+        "preset:old painting",
+        "sa510342c9c4e"
+      ],
+      [
+        "preset:bvel wave",
+        "s54a7de8c9305"
+      ],
+      [
+        "preset:radiant",
+        "sb55cb5d430ce"
+      ],
+      [
+        "preset:screen dof",
+        "s516aab43690e"
+      ],
+      [
+        "preset:bronze vessel",
+        "s79717b6f1aa7"
+      ]
+    ],
+    "effect:circular blur": [
+      [
+        "effect:circular blur",
+        "effect:circular blur"
+      ],
+      [
+        "preset:bronze vessel",
+        "se6a1169049ac"
+      ],
+      [
+        "preset:rgb hatch",
+        "s9c8887eff229"
+      ],
+      [
+        "preset:digital gobelen",
+        "s57bcd395ea3f"
+      ],
+      [
+        "preset:static grain",
+        "s025d5c567041"
+      ],
+      [
+        "preset:static grain",
+        "s1edc411051be"
+      ]
+    ],
+    "effect:motion blur": [
+      [
+        "effect:motion blur",
+        "effect:motion blur"
+      ],
+      [
+        "preset:chromatic light streaks",
+        "s3d9d1e9e45c8"
+      ],
+      [
+        "preset:receipt scans",
+        "s19eac83db695"
+      ],
+      [
+        "preset:receipt",
+        "se57d41d5ff8d"
+      ],
+      [
+        "preset:richter glitch",
+        "s74e1956f00f1"
+      ],
+      [
+        "preset:y2k ghost glow",
+        "s94d2badd0ee7"
+      ],
+      [
+        "preset:kill bill",
+        "s36ba429f990d"
+      ],
+      [
+        "preset:smudged scan",
+        "s4ca60b197553"
+      ],
+      [
+        "preset:smudged scan",
+        "se00464888d2d"
+      ],
+      [
+        "preset:infrared pink",
+        "s9c969214b560"
+      ],
+      [
+        "preset:heatwave",
+        "s696a6b3f3e33"
+      ],
+      [
+        "preset:polaroid 600",
+        "se28a41be0280"
+      ],
+      [
+        "preset:bad signal",
+        "s8b929abd617b"
+      ],
+      [
+        "preset:light streaks",
+        "s743b0b6bac72"
+      ],
+      [
+        "preset:light streaks",
+        "s6047ddeb7231"
+      ],
+      [
+        "preset:motion blur shake",
+        "sc33418065546"
+      ],
+      [
+        "preset:tv",
+        "sdc0b98cdd8df"
+      ],
+      [
+        "preset:rgb hatch",
+        "s9fa64c0cce5b"
+      ],
+      [
+        "preset:dry brush",
+        "s6ea23ba12c8a"
+      ]
+    ],
+    "effect:radial blur": [
+      [
+        "effect:radial blur",
+        "effect:radial blur"
+      ]
+    ],
+    "effect:zoom blur": [
+      [
+        "effect:zoom blur",
+        "effect:zoom blur"
+      ],
+      [
+        "preset:echo",
+        "s8d12e19e7614"
+      ]
+    ],
+    "effect:blur/sharp": [
+      [
+        "effect:blur/sharp",
+        "effect:blur/sharp"
+      ],
+      [
+        "preset:solarized print",
+        "s70af522be962"
+      ],
+      [
+        "preset:receipt scans",
+        "se370b7f90510"
+      ],
+      [
+        "preset:receipt",
+        "s03be19dc7326"
+      ],
+      [
+        "preset:vintage print",
+        "sca77221d1fce"
+      ],
+      [
+        "preset:print stamp",
+        "se5dd23ccc38c"
+      ],
+      [
+        "preset:richter glitch",
+        "s78b18af72d94"
+      ],
+      [
+        "preset:pointillism",
+        "s1b47f1291430"
+      ],
+      [
+        "preset:stippling",
+        "scef1941c155e"
+      ],
+      [
+        "preset:pastel",
+        "s34db33659385"
+      ],
+      [
+        "preset:euphoria",
+        "sdcd1cc65a521"
+      ],
+      [
+        "preset:acid gradient",
+        "sc5676e26dd6e"
+      ],
+      [
+        "preset:cyberpunk",
+        "s0e18d039d74e"
+      ],
+      [
+        "preset:kitsch",
+        "s609cd1bcb968"
+      ],
+      [
+        "preset:kitsch",
+        "sba9c626bdf65"
+      ],
+      [
+        "preset:kitsch",
+        "s8b4bdf0b3ea5"
+      ],
+      [
+        "preset:damaged jpeg",
+        "s69d22e50e815"
+      ],
+      [
+        "preset:contour lines",
+        "s5173620dee4e"
+      ],
+      [
+        "preset:bad signal",
+        "s8d6778b52c7b"
+      ],
+      [
+        "preset:glass panes",
+        "sfe0e18f2e168"
+      ],
+      [
+        "preset:slow shutter",
+        "saf30f92879e2"
+      ],
+      [
+        "preset:wet paper",
+        "s98f9421e4301"
+      ],
+      [
+        "preset:interlacing",
+        "s5e019dedd1a8"
+      ],
+      [
+        "preset:tv",
+        "s34c60ab6e557"
+      ],
+      [
+        "preset:emboss dirt",
+        "s9d8adee740f1"
+      ],
+      [
+        "preset:rgb hatch",
+        "s8e7ad18173c9"
+      ],
+      [
+        "preset:static grain",
+        "s02c242f81d9e"
+      ],
+      [
+        "preset:static grain",
+        "sff5d10b06fae"
+      ],
+      [
+        "preset:static grain",
+        "s7e32a2fe82ea"
+      ],
+      [
+        "preset:static grain",
+        "s0518ff84e094"
+      ],
+      [
+        "preset:static grain",
+        "s81ae161c5ade"
+      ]
+    ],
+    "effect:gaussian blur": [
+      [
+        "effect:gaussian blur",
+        "effect:gaussian blur"
+      ],
+      [
+        "preset:abstract frames",
+        "s7142e73e24e2"
+      ],
+      [
+        "preset:polaroid transfer",
+        "se3da881d66fb"
+      ],
+      [
+        "preset:abstract comics",
+        "s77a0d98ea4ea"
+      ],
+      [
+        "preset:abstract comics",
+        "sdaf988b0c7d2"
+      ],
+      [
+        "preset:amber print",
+        "s26999d778389"
+      ],
+      [
+        "preset:amber print",
+        "s73ad5f7ba033"
+      ],
+      [
+        "preset:solarized print",
+        "s1fcac1e8c110"
+      ],
+      [
+        "preset:paper towel print",
+        "s8e8f81028753"
+      ],
+      [
+        "preset:faded copy",
+        "sd117d81f6ced"
+      ],
+      [
+        "preset:print stamp",
+        "sc91a8363b29c"
+      ],
+      [
+        "preset:print stamp",
+        "s92e40e2bbcc7"
+      ],
+      [
+        "preset:pointillism",
+        "s7b03e911e2b2"
+      ],
+      [
+        "preset:spray paint",
+        "s3a072da5e740"
+      ],
+      [
+        "preset:y2k flash",
+        "s463ab76d0b5f"
+      ],
+      [
+        "preset:y2k ghost glow",
+        "s7383139f9e61"
+      ],
+      [
+        "preset:photo booth",
+        "s8da3b8ecc48f"
+      ],
+      [
+        "preset:y2k blue",
+        "sbef3ffc4658e"
+      ],
+      [
+        "preset:backrooms",
+        "s68eb6d927138"
+      ],
+      [
+        "preset:fallen angels",
+        "sf304565a13e0"
+      ],
+      [
+        "preset:printed ink",
+        "s97d8d22b51bc"
+      ],
+      [
+        "preset:twilight",
+        "s96c2595285bd"
+      ],
+      [
+        "preset:twilight",
+        "s84f4848f27be"
+      ],
+      [
+        "preset:emulsion lift",
+        "s996ea0dcc2e1"
+      ],
+      [
+        "preset:teal and peach",
+        "sb1ff70ef801a"
+      ],
+      [
+        "preset:vintage soft focus film",
+        "sf85209946a26"
+      ],
+      [
+        "preset:a kind of blue",
+        "sd9f518bfe3a1"
+      ],
+      [
+        "preset:kitsch",
+        "sac43bc865058"
+      ],
+      [
+        "preset:kitsch",
+        "saefc74a65d09"
+      ],
+      [
+        "preset:liquid lines",
+        "s900a77cc2eb7"
+      ],
+      [
+        "preset:contour lines",
+        "s9d9bfbac47c0"
+      ],
+      [
+        "preset:contour lines",
+        "s658bbf4265f2"
+      ],
+      [
+        "preset:hrungy light glow",
+        "s859ef26eff91"
+      ],
+      [
+        "preset:bvel wave",
+        "s5413712a6a86"
+      ],
+      [
+        "preset:bvel wave",
+        "se69a6eb02072"
+      ],
+      [
+        "preset:bvel wave",
+        "sd0fd03e6dc7a"
+      ],
+      [
+        "preset:blue steel",
+        "scf480b6dc599"
+      ],
+      [
+        "preset:glass panes",
+        "s45df3215893c"
+      ],
+      [
+        "preset:glass panes",
+        "sa3740a449cbb"
+      ],
+      [
+        "preset:star burst",
+        "s48cd3e0cd972"
+      ],
+      [
+        "preset:ps1",
+        "s352b488288e5"
+      ],
+      [
+        "preset:grunge dither",
+        "sdec638e46db8"
+      ],
+      [
+        "preset:luma pulse",
+        "s31a17020a72d"
+      ],
+      [
+        "preset:ghosts",
+        "s3cb4cdfdfa39"
+      ],
+      [
+        "preset:ghosts",
+        "s7d5e337c970a"
+      ],
+      [
+        "preset:thermal camera",
+        "sd364e9be2e24"
+      ],
+      [
+        "preset:angelic",
+        "s65b1f3cbcb60"
+      ],
+      [
+        "preset:angelic",
+        "sa4c0991191ef"
+      ],
+      [
+        "preset:broken halftone",
+        "s1151fce0505d"
+      ],
+      [
+        "preset:broken halftone",
+        "s6ba79b1ea2cb"
+      ],
+      [
+        "preset:screen dof",
+        "sca27458035d9"
+      ],
+      [
+        "preset:marathon",
+        "sd0607c986a70"
+      ],
+      [
+        "preset:marathon",
+        "s2a6c066329a1"
+      ],
+      [
+        "preset:high-tech low-life",
+        "sd48ec0098503"
+      ],
+      [
+        "preset:modulation dither",
+        "sf53a04ddb568"
+      ],
+      [
+        "preset:modulation dither",
+        "s5338e878065f"
+      ],
+      [
+        "preset:type distreess ii",
+        "s0a848701e6c5"
+      ],
+      [
+        "preset:type distreess ii",
+        "s099f1f5fb219"
+      ],
+      [
+        "preset:type distress i",
+        "s948c007f2fa3"
+      ],
+      [
+        "preset:msx ascii",
+        "s2b5820b33068"
+      ],
+      [
+        "preset:emboss dirt",
+        "s89536b97cf6d"
+      ],
+      [
+        "preset:rgb hatch",
+        "s8795f4f95406"
+      ],
+      [
+        "preset:orb",
+        "s7f27db25f4aa"
+      ],
+      [
+        "preset:orb",
+        "sb5e39e48f1df"
+      ],
+      [
+        "preset:dry brush",
+        "s2a8962b986a4"
+      ],
+      [
+        "preset:dry brush",
+        "s2a0ee93a8015"
+      ]
+    ],
+    "effect:text": [
+      [
+        "effect:text",
+        "effect:text"
+      ],
+      [
+        "preset:receipt",
+        "sd0024f743c9f"
+      ],
+      [
+        "preset:bubble type",
+        "s4ad328887259"
+      ]
+    ],
+    "effect:blob tracker": [
+      [
+        "effect:blob tracker",
+        "effect:blob tracker"
+      ],
+      [
+        "preset:cyberpunk",
+        "s53d26c016573"
+      ],
+      [
+        "preset:face spin",
+        "sd68b3027e753"
+      ]
+    ],
+    "effect:layer mix": [
+      [
+        "effect:layer mix",
+        "effect:layer mix"
+      ],
+      [
+        "preset:polaroid transfer",
+        "s2befc29a151f"
+      ],
+      [
+        "preset:polaroid transfer",
+        "s8d25244b4bae"
+      ],
+      [
+        "preset:abstract comics",
+        "sf093818192a0"
+      ],
+      [
+        "preset:paper towel print",
+        "s35143f7801d4"
+      ],
+      [
+        "preset:paper towel print",
+        "sea0e8c1c3f46"
+      ],
+      [
+        "preset:faded copy",
+        "s85490c7f2701"
+      ],
+      [
+        "preset:faded copy",
+        "sc9ddd3d989c0"
+      ],
+      [
+        "preset:receipt scans",
+        "s189308326316"
+      ],
+      [
+        "preset:receipt scans",
+        "s4f5c52f94d06"
+      ],
+      [
+        "preset:receipt",
+        "s3a9ff7c68b9e"
+      ],
+      [
+        "preset:receipt",
+        "s809230a0457d"
+      ],
+      [
+        "preset:thin paper print",
+        "se8a5d6a0c0b5"
+      ],
+      [
+        "preset:thin paper print",
+        "sc12ed8dd4336"
+      ],
+      [
+        "preset:riso print",
+        "sc69b80c4f877"
+      ],
+      [
+        "preset:riso print",
+        "sf390e396e38a"
+      ],
+      [
+        "preset:riso print",
+        "s43243017c5b4"
+      ],
+      [
+        "preset:riso print",
+        "sfe8edd610211"
+      ],
+      [
+        "preset:cyanotype",
+        "s3e3b3838ce54"
+      ],
+      [
+        "preset:vintage poster",
+        "sc111ae7fb1cb"
+      ],
+      [
+        "preset:pink paint brush",
+        "s300d48466bd9"
+      ],
+      [
+        "preset:pencil drawing",
+        "s8355f3b1b2fd"
+      ],
+      [
+        "preset:pencil drawing",
+        "s6850e65466bc"
+      ],
+      [
+        "preset:scribble",
+        "sda3843f191c6"
+      ],
+      [
+        "preset:pastel",
+        "s7f326426295c"
+      ],
+      [
+        "preset:pastel",
+        "s03bc3ff741c0"
+      ],
+      [
+        "preset:spray paint",
+        "s72d9574dd10e"
+      ],
+      [
+        "preset:old painting",
+        "s840c02ca8d26"
+      ],
+      [
+        "preset:emulsion lift",
+        "s00a15e5f7258"
+      ],
+      [
+        "preset:emulsion lift",
+        "sd27c55d9453c"
+      ],
+      [
+        "preset:gritty risograph",
+        "sf3ae420ea708"
+      ],
+      [
+        "preset:smudged scan",
+        "s9a1bf33b0ea6"
+      ],
+      [
+        "preset:neon split",
+        "s810f8370a42d"
+      ],
+      [
+        "preset:neon split",
+        "s1e4c90fa61a6"
+      ],
+      [
+        "preset:polaroid 600",
+        "seb5bbc590072"
+      ],
+      [
+        "preset:bubble type",
+        "scfaf1030da55"
+      ],
+      [
+        "preset:bubble type",
+        "s1fbb66507630"
+      ],
+      [
+        "preset:liquid lines",
+        "s0b5a56615c10"
+      ],
+      [
+        "preset:contour lines",
+        "s772d96f3fae6"
+      ],
+      [
+        "preset:contour lines",
+        "s97b0f3ed0421"
+      ],
+      [
+        "preset:hrungy light glow",
+        "s426381075428"
+      ],
+      [
+        "preset:scribble frames",
+        "s7cabb76e4517"
+      ],
+      [
+        "preset:bvel wave",
+        "s4fe4428ccb2e"
+      ],
+      [
+        "preset:bvel wave",
+        "se429cbfc28c0"
+      ],
+      [
+        "preset:dot matrix",
+        "s6f967e8e472f"
+      ],
+      [
+        "preset:dot matrix",
+        "s073191f6c9ff"
+      ],
+      [
+        "preset:tranquil",
+        "sbf3979b914cb"
+      ],
+      [
+        "preset:wet paper",
+        "s03386dcde637"
+      ],
+      [
+        "preset:grunge dither",
+        "sece3e156b5af"
+      ],
+      [
+        "preset:broken glass",
+        "sc4e19cc39b5d"
+      ],
+      [
+        "preset:ghosts",
+        "sdf4d545b3e7f"
+      ],
+      [
+        "preset:ghosts",
+        "s765921fef228"
+      ],
+      [
+        "preset:ghosts",
+        "s06d6717048f7"
+      ],
+      [
+        "preset:ghosts",
+        "sa419afba99a0"
+      ],
+      [
+        "preset:ghosts",
+        "s208db1fdd9e0"
+      ],
+      [
+        "preset:kodak gold 200",
+        "sb8f87cffed7f"
+      ],
+      [
+        "preset:bronze vessel",
+        "s2501b1f700aa"
+      ],
+      [
+        "preset:bronze vessel",
+        "s6d2b20465e78"
+      ],
+      [
+        "preset:bronze vessel",
+        "s2a033a8a88a6"
+      ],
+      [
+        "preset:crumpled paper",
+        "sd21234c4be32"
+      ],
+      [
+        "preset:folded paper",
+        "sfe64fc39cff8"
+      ],
+      [
+        "preset:tracing paper",
+        "s7c7e6b51c85d"
+      ],
+      [
+        "preset:tracing paper",
+        "s3bdfc5d0d269"
+      ],
+      [
+        "preset:type distreess ii",
+        "s660e20775ffe"
+      ],
+      [
+        "preset:type distreess ii",
+        "sc364eeba742e"
+      ],
+      [
+        "preset:type distress i",
+        "sed4a37ffd52e"
+      ],
+      [
+        "preset:dry brush",
+        "s010527e83523"
+      ]
+    ],
+    "effect:noise": [
+      [
+        "effect:noise",
+        "effect:noise"
+      ],
+      [
+        "preset:shift",
+        "s6eac005a6c4c"
+      ],
+      [
+        "preset:echo",
+        "sac1687e6d7c4"
+      ],
+      [
+        "preset:receipt scans",
+        "s049455568545"
+      ],
+      [
+        "preset:thin paper print",
+        "s82caaffff676"
+      ],
+      [
+        "preset:cyanotype",
+        "s54ebe78dcd12"
+      ],
+      [
+        "preset:vintage poster",
+        "s141fd69e5c09"
+      ],
+      [
+        "preset:vintage print",
+        "sf4712ff1bd65"
+      ],
+      [
+        "preset:print stamp",
+        "s7c890a64edab"
+      ],
+      [
+        "preset:xerox",
+        "s98eb31e1dbb9"
+      ],
+      [
+        "preset:xerox",
+        "sf990db634e8a"
+      ],
+      [
+        "preset:old painting",
+        "sb067befc544d"
+      ],
+      [
+        "preset:y2k ghost glow",
+        "s1aa39042012d"
+      ],
+      [
+        "preset:y2k blue",
+        "s2e236805c943"
+      ],
+      [
+        "preset:night vision",
+        "sfad6101090fc"
+      ],
+      [
+        "preset:printed ink",
+        "sf843b5d96e4b"
+      ],
+      [
+        "preset:line halftone",
+        "s38e340775858"
+      ],
+      [
+        "preset:pink led",
+        "sb07b24cde7c7"
+      ],
+      [
+        "preset:acid gradient",
+        "s9f89bbe8d550"
+      ],
+      [
+        "preset:neon split",
+        "s11fa7e441de2"
+      ],
+      [
+        "preset:figure in blue",
+        "sd7bf97ed3f5d"
+      ],
+      [
+        "preset:ascii cut",
+        "sb70826392b6b"
+      ],
+      [
+        "preset:a kind of blue",
+        "sa5ade7547af5"
+      ],
+      [
+        "preset:kitsch",
+        "s7a3778c413b5"
+      ],
+      [
+        "preset:kitsch",
+        "sb8d1022912ab"
+      ],
+      [
+        "preset:bvel wave",
+        "s40bff2113b70"
+      ],
+      [
+        "preset:bvel wave",
+        "s262d298c1497"
+      ],
+      [
+        "preset:slow shutter",
+        "s5bf76f0d9947"
+      ],
+      [
+        "preset:wet paper",
+        "s5a63bd709b88"
+      ],
+      [
+        "preset:red lights",
+        "sb19eb7939e4e"
+      ],
+      [
+        "preset:luma pulse",
+        "s72ca901ee240"
+      ],
+      [
+        "preset:ghosts",
+        "se32e2d84c00d"
+      ],
+      [
+        "preset:thermal camera",
+        "s67a60c62818b"
+      ],
+      [
+        "preset:radiant",
+        "se71d67b8483a"
+      ],
+      [
+        "preset:tv",
+        "s5d6db6e77116"
+      ],
+      [
+        "preset:marathon",
+        "s8d000916bd98"
+      ],
+      [
+        "preset:modulation dither",
+        "s62637e0284c4"
+      ],
+      [
+        "preset:soft bleed cracks",
+        "s523276ac2fcb"
+      ],
+      [
+        "preset:msx ascii",
+        "s56f750d8cf9d"
+      ],
+      [
+        "preset:emboss dirt",
+        "s8d8b1cbc07df"
+      ],
+      [
+        "preset:rgb hatch",
+        "s9636f4e3e83f"
+      ],
+      [
+        "preset:grunge",
+        "sb07ab06b88b9"
+      ],
+      [
+        "preset:static grain",
+        "s1fac82e7adaf"
+      ]
+    ]
+  },
+  "materials": {
+    "ma0b28f5abdd3": [
+      [
+        "preset:polaroid transfer",
+        "s2befc29a151f",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m877d0d882b09": [
+      [
+        "preset:polaroid transfer",
+        "s8d25244b4bae",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m83c8d0230212": [
+      [
+        "preset:abstract comics",
+        "sf093818192a0",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:acid dream",
+        "s2bdb2f89a278",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:washed green",
+        "s0c38aa6de9a1",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:heatwave",
+        "s6e8393160db1",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:kitsch",
+        "sfa8e12882c14",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:hrungy light glow",
+        "s426381075428",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:grunge dither",
+        "sece3e156b5af",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:ghosts",
+        "sdf4d545b3e7f",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:ghosts",
+        "s06d6717048f7",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:ghosts",
+        "sa419afba99a0",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:ghosts",
+        "s208db1fdd9e0",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:bronze vessel",
+        "s6ca682d859dc",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:bronze vessel",
+        "s15ae2f177e0b",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:tracing paper",
+        "s4b448c1b1d06",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:marathon",
+        "s1b485d6522b3",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:high-tech low-life",
+        "s59344c9ee887",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:type distreess ii",
+        "sc364eeba742e",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:type distress i",
+        "sa3ac21c67c9d",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:type distress i",
+        "sed4a37ffd52e",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mfb63dc6ddace": [
+      [
+        "preset:paper towel print",
+        "se085599ffd45",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:paper towel print",
+        "s35143f7801d4",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:paper towel print",
+        "sea0e8c1c3f46",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mbb8db95e449f": [
+      [
+        "preset:faded copy",
+        "s85490c7f2701",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:gritty risograph",
+        "sf3ae420ea708",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:bvel wave",
+        "s4fe4428ccb2e",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:dot matrix",
+        "s073191f6c9ff",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m1a7e414490e8": [
+      [
+        "preset:faded copy",
+        "sc9ddd3d989c0",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:receipt scans",
+        "s189308326316",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:receipt",
+        "s3a9ff7c68b9e",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:smudged scan",
+        "s9a1bf33b0ea6",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:contour lines",
+        "s772d96f3fae6",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:bvel wave",
+        "se429cbfc28c0",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mdc68b5c20b98": [
+      [
+        "preset:receipt scans",
+        "s4f5c52f94d06",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:receipt",
+        "s809230a0457d",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:contour lines",
+        "s97b0f3ed0421",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:dot matrix",
+        "s6f967e8e472f",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m9bceb3b5bb21": [
+      [
+        "preset:thin paper print",
+        "s38304f0343e4",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:thin paper print",
+        "se8a5d6a0c0b5",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m121d85e5630d": [
+      [
+        "preset:thin paper print",
+        "sc12ed8dd4336",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "ma2da66de65a8": [
+      [
+        "preset:riso print",
+        "sc69b80c4f877",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m7f8f51f5789a": [
+      [
+        "preset:riso print",
+        "sf390e396e38a",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:riso print",
+        "s43243017c5b4",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m957f059dc073": [
+      [
+        "preset:riso print",
+        "sba209ad476d2",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:riso print",
+        "sfe8edd610211",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mc3b6eaef5d81": [
+      [
+        "preset:cyanotype",
+        "s3e3b3838ce54",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:old painting",
+        "s840c02ca8d26",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:bronze vessel",
+        "s2a033a8a88a6",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m3428c5660a2f": [
+      [
+        "preset:vintage poster",
+        "sc111ae7fb1cb",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m71016495edd4": [
+      [
+        "preset:pink paint brush",
+        "s3207fa3e0702",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:pink paint brush",
+        "s96e88dbc3534",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:pink paint brush",
+        "s300d48466bd9",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m97f6a968b116": [
+      [
+        "preset:pencil drawing",
+        "s8355f3b1b2fd",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:scribble",
+        "s2dadd61d5e41",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:scribble",
+        "sb044ed4a92ee",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:scribble",
+        "sda3843f191c6",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:bubble type",
+        "scfaf1030da55",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:scribble frames",
+        "s07e3622ec22b",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:scribble frames",
+        "s7cabb76e4517",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "ma9d80abc5712": [
+      [
+        "preset:pencil drawing",
+        "s6850e65466bc",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:pastel",
+        "s108252eb76d4",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:pastel",
+        "s7f326426295c",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:pastel",
+        "s03bc3ff741c0",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:bubble type",
+        "s1fbb66507630",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mc7a55d135a6e": [
+      [
+        "preset:scribble",
+        "s433fcbadf01b",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:scribble frames",
+        "s0b520bc0c6e7",
+        "effect:texture blur",
+        0,
+        36
+      ]
+    ],
+    "me5218f774477": [
+      [
+        "preset:spray paint",
+        "s72d9574dd10e",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m30f221ff0518": [
+      [
+        "preset:emulsion lift",
+        "s859884de1cc6",
+        "effect:displacement",
+        0,
+        36
+      ]
+    ],
+    "m02a3228402f8": [
+      [
+        "preset:emulsion lift",
+        "s00a15e5f7258",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mf32837264a2b": [
+      [
+        "preset:emulsion lift",
+        "sd27c55d9453c",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mee86e68fdd7c": [
+      [
+        "preset:neon split",
+        "s810f8370a42d",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m7bb627bc99bd": [
+      [
+        "preset:neon split",
+        "s1e4c90fa61a6",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:folded paper",
+        "s295f26f0fde5",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:folded paper",
+        "sfe64fc39cff8",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m083e988da238": [
+      [
+        "preset:polaroid 600",
+        "seb5bbc590072",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m2ee791fd3337": [
+      [
+        "preset:liquid lines",
+        "s0b5a56615c10",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mb21850c9a5e1": [
+      [
+        "preset:damaged jpeg",
+        "sa8b6d05b4c48",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:interlacing",
+        "s5b268bc4bc17",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:tv",
+        "s2c72d120eb22",
+        "effect:displacement",
+        0,
+        36
+      ]
+    ],
+    "m71cddf805da0": [
+      [
+        "preset:tranquil",
+        "sbf3979b914cb",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mdd67310aad20": [
+      [
+        "preset:wet paper",
+        "s03386dcde637",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m8d2fe0979005": [
+      [
+        "preset:broken glass",
+        "sa84ac446f2c7",
+        "effect:texture blur",
+        0,
+        36
+      ],
+      [
+        "preset:broken glass",
+        "sd81f51acc627",
+        "effect:displacement",
+        0,
+        36
+      ]
+    ],
+    "m0a733082a40a": [
+      [
+        "preset:broken glass",
+        "sc4e19cc39b5d",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m3aef9adb48a7": [
+      [
+        "preset:ghosts",
+        "s765921fef228",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m3dd0aa150692": [
+      [
+        "preset:kodak gold 200",
+        "sb8f87cffed7f",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "ma8150d44d193": [
+      [
+        "preset:bronze vessel",
+        "s2501b1f700aa",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:tracing paper",
+        "s7c7e6b51c85d",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mbedb7b213eca": [
+      [
+        "preset:bronze vessel",
+        "s6d2b20465e78",
+        "effect:layer mix",
+        0,
+        36
+      ],
+      [
+        "preset:tracing paper",
+        "s3bdfc5d0d269",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m881b4d6d9b7f": [
+      [
+        "preset:crumpled paper",
+        "sa7e8409e4a14",
+        "effect:displacement",
+        0,
+        36
+      ],
+      [
+        "preset:crumpled paper",
+        "sd21234c4be32",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "m656cada72c36": [
+      [
+        "preset:type distreess ii",
+        "s660e20775ffe",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ],
+    "mf6612ad0962e": [
+      [
+        "preset:dry brush",
+        "s010527e83523",
+        "effect:layer mix",
+        0,
+        36
+      ]
+    ]
+  },
+  "registry": {
+    "ma0b28f5abdd3": {
+      "seed": 6666,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "3e13f9c90b911eec05d41e09d565a7016b160540bc386c691dd84b48acd1a9a8"
+    },
+    "m877d0d882b09": {
+      "seed": 9624,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "e6d2dd56d0d25f8891ad1483fa886fe051e35998367bc5f8c0b9031c0e84c1be"
+    },
+    "m83c8d0230212": {
+      "seed": 5779,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "b681df4ef88b66268d82fd4937b3ebcecc3b0945364fa3ba69a9c66315e82578"
+    },
+    "mfb63dc6ddace": {
+      "seed": 5709,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "3fb83d9272892eadafe21074510b1201bc2eb7f60800e903cdfaf694a8a9064c"
+    },
+    "mbb8db95e449f": {
+      "seed": 7422,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "eeec4665bcad47263fe0f85d416a5956ef24ef12fc8b0fdd86436806419a710a"
+    },
+    "m1a7e414490e8": {
+      "seed": 1860,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "b56aa31478a9fc08db84a5f95c57c44f0b435da1736a045fb32c2fac57a21e6b"
+    },
+    "mdc68b5c20b98": {
+      "seed": 9794,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "28c9960166e5a8035bb4fe0b77ebc2e1cc4785f0f303ca2b33dd7b395a02d79b"
+    },
+    "m9bceb3b5bb21": {
+      "seed": 4901,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "8e73300c91df49abc6a0c1420720d0a95c0bef11f9181a0ec942406c322bbccc"
+    },
+    "m121d85e5630d": {
+      "seed": 4709,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "e513f5ebb5da1b4fe0b612c49cff68ac4c1b429f898bd8054811c77f331500a0"
+    },
+    "ma2da66de65a8": {
+      "seed": 2174,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "545e9cafb5b6131ae1d4b154f7da294303d386456c14ef0e21422df09f35155e"
+    },
+    "m7f8f51f5789a": {
+      "seed": 9061,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "e94b53618a4e3d6d5d4a3ad4a37c9811b8ff1f7d285d825753acdda497727bcf"
+    },
+    "m957f059dc073": {
+      "seed": 9693,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "a7e3d46b340d4e6dbe40c5b71ce36d8a233f7563f5236bf10dc1488fd5464a92"
+    },
+    "mc3b6eaef5d81": {
+      "seed": 4815,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "d422186a3549bfe2e95c79486bd260ca2d874868296eefa515aaf6e13174dab8"
+    },
+    "m3428c5660a2f": {
+      "seed": 7206,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "a721f7554b666d45f0cf1ca31b16aee4d571572a30e0a54f0c6d677985302e67"
+    },
+    "m71016495edd4": {
+      "seed": 6693,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "0e488288d643d8ef93a96349ca00c2909a765ed7f22789c7e70c5f3e3e981651"
+    },
+    "m97f6a968b116": {
+      "seed": 4840,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "2ffdbf3eb3b0e4fe723558e8067f724ec076e3e26b2c3fc91e75b98d62c3d57e"
+    },
+    "ma9d80abc5712": {
+      "seed": 8028,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "141939fd4461166f1a0e499603609b5c6176ca94947333cb92f1bff85f9ebe47"
+    },
+    "mc7a55d135a6e": {
+      "seed": 3251,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "6d43f73588b5d78e07052429131e71819e992925651c8a9bf2ce51fe28f9fdbe"
+    },
+    "me5218f774477": {
+      "seed": 1879,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "1bbb4919f76bfa1c44df42d6cd42ded4de7d5356a3f75b6e0a3a0e410ab52c0e"
+    },
+    "m30f221ff0518": {
+      "seed": 4783,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "e8f8e87b2b604c633c133e9009d7378dfd9ab177c6e3ba9952a3e06539331ae0"
+    },
+    "m02a3228402f8": {
+      "seed": 5636,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "5c432be69d9e14e2eb73bfb9b5f6eafbc70b8482d13892a0d4c4dd1164bac3a4"
+    },
+    "mf32837264a2b": {
+      "seed": 9046,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "809001460120ca50d773521f1c180e3e81ba9ffd72cf90327c733f13f131f449"
+    },
+    "mee86e68fdd7c": {
+      "seed": 8255,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "9b1e7e057b25a6984e6c240cd81ea8dadb5a8564ca9e9a8968b37777e2e56c77"
+    },
+    "m7bb627bc99bd": {
+      "seed": 5292,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "0c90c2abae23df48f5aecbbd9c13973a6df3341ae05b6967e351debc7ec4516e"
+    },
+    "m083e988da238": {
+      "seed": 13,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "7e1ebe83df6508d5da275c7acdb7525395b4db295154eccbfcc85f2dcb924680"
+    },
+    "m2ee791fd3337": {
+      "seed": 8125,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "36a79e756ea37583327c6be4a23f85aaf916958f9c4291352251d75743dbc131"
+    },
+    "mb21850c9a5e1": {
+      "seed": 7993,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "2c8f97a7f1536626e06f84f8ddf491305302872ac223abecd619699a233e9027"
+    },
+    "m71cddf805da0": {
+      "seed": 7504,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "932ea376785569cf98b04dd8453e81776681b0846b891dccbb3f7320b1ed5589"
+    },
+    "mdd67310aad20": {
+      "seed": 7498,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "d5c39d24e415278313a600b1444a125c5051a1d6ca849a25ae049c0c7d3903c4"
+    },
+    "m8d2fe0979005": {
+      "seed": 5143,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "3300fd4f8790b2abfc8abbda4848716d7f539292ea59d1dff9e1d1e81732f241"
+    },
+    "m0a733082a40a": {
+      "seed": 1218,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "a040db8fd5cb4b29514e456c17f57782022e1beb0088c5a56e41118002309a1f"
+    },
+    "m3aef9adb48a7": {
+      "seed": 1275,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "52d7ff7f98476d485df6e376830c3846b1c419c7e113dbc986df7899efe20bb7"
+    },
+    "m3dd0aa150692": {
+      "seed": 5205,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "7a8ede6fc1228e53055acc57216e66663abaf9b3d50d9e3a3740ca9504b47c64"
+    },
+    "ma8150d44d193": {
+      "seed": 1940,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "1ba9b99b2c1626e6f9abe2b518cabbaf5969f2f3c56c2895acad1f4bc0b59cde"
+    },
+    "mbedb7b213eca": {
+      "seed": 4945,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "7dd011e2ea31116ca03cd8147ebdd686cc03d4982af7dd4fa96e8e2c8a7a556a"
+    },
+    "m881b4d6d9b7f": {
+      "seed": 669,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "9244c516ff080cb9f2b2cf969633fc683305524d60649a94148f71889c51c4fc"
+    },
+    "m656cada72c36": {
+      "seed": 1159,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "8281cdc01e155493fe7ae67a2b36b80422864aa716ba3b7772182b0223690d72"
+    },
+    "mf6612ad0962e": {
+      "seed": 3088,
+      "version": 1,
+      "role": "paper relief",
+      "origin": "top left",
+      "sampling": "procedural",
+      "scale": 36,
+      "sha256": "a91fa635d8d7095e1fd2054a590710b19ff412839cfa8930a0fb41a69e86fab8"
+    }
+  }
+}
