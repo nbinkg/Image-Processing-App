@@ -268,6 +268,22 @@ for (let s of specs) {
         Softness: 0.7,
       });
     if (s.id === 34 && key === "ColorStage") a.params.ColorMode = "Rainbow";
+    // Neutral Add is identity: expose the band with one fixed upstream shift.
+    if (
+      s.id === 1 &&
+      [
+        "Target",
+        "Width",
+        "Model",
+        "HueSoftness",
+        "LumaSoftness",
+        "Amount",
+      ].includes(key)
+    )
+      a.params.Shift = 60;
+    if (s.id === 58 && key === "NormalizedRegistration") a.params.ShiftX = 0.01;
+    if (s.id === 75 && ["Fit", "Zoom"].includes(key))
+      Object.assign(a.params, { Source: "Scan", Scan: "probe", Zoom: 0.6 });
     let b = structuredClone(a),
       v = c.value;
     b.params[key] =
@@ -300,6 +316,7 @@ for (let s of specs) {
                         : c.step === 1
                           ? Math.round(c.min + (c.max - c.min) * 0.78)
                           : c.min + (c.max - c.min) * 0.78;
+    if (s.id === 58 && key === "AYellow") b.params.AYellow = -1;
     if (s.id === 26 && key === "Saturation") b.params.Saturation = 0;
     if (s.id === 35 && key === "MergeDepth") b.params.MergeDepth = 0;
     if (s.id === 34 && key === "High") b.params.High = 0.3;

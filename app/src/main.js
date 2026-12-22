@@ -371,7 +371,8 @@ function signatureOf(doc, debug = null, mask = null) {
   );
 }
 async function reusableFull(snapshot, item, assets) {
-  const sig = signatureOf(snapshot);
+  const sig = signatureOf(snapshot),
+    start = performance.now();
   const matches = (a) =>
     a?.sig === sig &&
     a.source === item &&
@@ -384,9 +385,26 @@ async function reusableFull(snapshot, item, assets) {
     !matches(lastFull) &&
     matches(lastImage) &&
     (lastImage.queued || (busy && !pendingDraft && currentSource === item))
-  )
+  ) {
+    const now = performance.now();
+    if (now - start > 180000 || now - (lastImage.beat ?? start) > 30000) {
+      stopRender();
+      $("activity").hidden = true;
+      break; // Export retries once from the immutable snapshot.
+    }
     await new Promise((r) => setTimeout(r, 16));
+  }
   if (matches(lastFull)) return lastFull.img;
+}
+function stopRender() {
+  ++rev;
+  clearTimeout(timer);
+  if (job) {
+    job.onmessage = job.onerror = null;
+    job.terminate();
+  }
+  job = currentSource = lastImage = null;
+  busy = pendingDraft = draftAgain = draftPending = false;
 }
 function preview(delay = 0) {
   const { source: input, g: doc } = state();
@@ -408,13 +426,17 @@ function preview(delay = 0) {
       Object.keys({ ...assets, ...a.assets }).every(
         (k) => a.assets[k] === assets[k],
       );
-    if (same(lastImage) && currentSource === input) return;
+    if (same(lastImage) && currentSource === input) {
+      refreshPalette();
+      return;
+    }
     lastImage = { sig, source: input, assets };
     if (
       same(lastFull) &&
       currentSource === input &&
       $("before").dataset.crop === String(doc.crop)
     ) {
+      if (busy) stopRender();
       ++rev;
       clearTimeout(timer);
       draftPending = draftAgain = false;
@@ -460,7 +482,9 @@ function preview(delay = 0) {
           job?.terminate();
           job = worker();
           currentSource = null;
+          const owner = job;
           job.onerror = (e) => {
+            if (job !== owner) return;
             busy = false;
             draftPending = false;
             currentSource = null;
@@ -468,7 +492,19 @@ function preview(delay = 0) {
             toast(e.message);
           };
           job.onmessage = ({ data }) => {
-            if (data.token !== rev) return;
+            if (job !== owner || data.token !== rev) return;
+            if (lastImage) lastImage.beat = performance.now();
+            if (data.progress != null) {
+              $("activity").textContent = "Star Glow " + data.progress + "%";
+              return;
+            }
+            if (data.intermediate) {
+              paint($("result"), data.intermediate);
+              $("frame").dataset.resolution = "draft";
+              fit();
+              handles();
+              return;
+            }
             busy = false;
             draftPending = false;
             if (data.error) {
@@ -513,6 +549,7 @@ function preview(delay = 0) {
           debug: debug?.uid === get()?.uid ? debug : null,
           assets: usedAssets(g),
           mask: previewMask ? { path: selected, index: maskIndex } : null,
+          interactive: true,
           draft: !!delay,
           token,
         });
@@ -1680,6 +1717,14 @@ $("inspector").ondblclick = (e) => {
   if (e.target.id === "ramp") insertStop(e.offsetX / e.target.clientWidth);
 };
 $("inspector").onpointerdown = (e) => {
+  const trash = e.target.closest("[data-op=remove]");
+  if (trash && e.button === 0) {
+    // Focus change commits the editor and rebuilds this DOM subtree.
+    // Defer blur until a real click, preserving drag-away cancellation.
+    trash.dataset.owner = get()?.uid;
+    e.preventDefault();
+    return;
+  }
   const track = e.target.closest("[data-interval]");
   if (track) {
     if (track.closest("fieldset:disabled")) return;
@@ -1887,7 +1932,16 @@ function duplicate() {
     join(parent, j + 1),
   );
 }
-function removeLayer() {
+function removeLayer(uid = get()?.uid) {
+  if (trial || maskIndex != null)
+    return toast("Finish the preset trial or select the parent layer first.");
+  if (!uid) return;
+  clearTimeout(hoverTimer);
+  if (gesture || optionPreview) cancelGesture();
+  else if (transient) settle(true);
+  const path = locate(history.value.g, uid);
+  if (path == null) return;
+  selected = path;
   let [parent, j] = parts();
   change((g) => get(parent, g).layers.splice(j, 1), parent);
 }
@@ -2273,7 +2327,14 @@ const modeTitle = {
 };
 function swatches(p) {
   if (!p.Palette.startsWith("Adaptive")) return staticPalette(p);
-  return lastFull?.source === state().source
+  const committed = trial?.draft || history.value,
+    assets = usedAssets(committed.g);
+  return lastFull &&
+    lastFull.source === committed.source &&
+    lastFull.sig === signatureOf(committed.g) &&
+    Object.keys({ ...assets, ...lastFull.assets }).every(
+      (k) => assets[k] === lastFull.assets[k],
+    )
     ? (lastFull.palettes?.[get()?.uid]?.slice() ?? [])
     : [];
 }
@@ -2533,8 +2594,20 @@ function inspectorFields(spec, l, p) {
       )
       .map((f) => {
         const k = f.key,
-          reason = inactive(l.id, k, p),
-          c = f.control;
+          reason =
+            l.legacy9 &&
+            (f.control.since === 10 ||
+              (l.id === 75 &&
+                p.Source !== "Scan" &&
+                ["Fit", "Zoom"].includes(k)))
+              ? "Preserving legacy rendering. Reset this effect to use the current controls."
+              : inactive(l.id, k, p),
+          c =
+            l.id === 58 && /^Shift[A-D]?[XY]$/.test(k)
+              ? p.NormalizedRegistration
+                ? { ...f.control, min: -0.01, max: 0.01, unit: "ratio" }
+                : { ...f.control, unit: "px" }
+              : f.control;
         const control = field(
           "params." + k,
           c,
@@ -2921,7 +2994,12 @@ $("inspector").onclick = catchIt((e) => {
     );
   if (action === "parent") return select(selected);
   if (action === "duplicate") return duplicate();
-  if (action === "remove") return removeLayer();
+  if (action === "remove") {
+    const uid = b.dataset.owner || get()?.uid;
+    if ($("inspector").contains(document.activeElement))
+      document.activeElement.blur();
+    return removeLayer(uid);
+  }
   if (action === "up" || action === "down")
     return move(j + (action === "up" ? 1 : -1));
   if (action === "preview") {
@@ -2935,7 +3013,10 @@ $("inspector").onclick = catchIt((e) => {
     let a = get(selected, g);
     if (action === "wrap") get(parent, g).layers[j] = group("Group", [a]);
     if (action === "random") randomize(a);
-    if (action === "reset") a.params = resetDefaults(a.id);
+    if (action === "reset") {
+      delete a.legacy9;
+      a.params = resetDefaults(a.id);
+    }
     if (
       action === "observedKnots" &&
       a.id === 2 &&
@@ -3854,7 +3935,12 @@ function execute(c) {
 for (let c of commands) if ($(c.id)) $(c.id).title = caption(c);
 $("help").onclick = actions.help;
 document.onkeydown = (e) => {
-  if (dialog.open || editable(e) || e.isComposing || e.keyCode === 229) return;
+  if (dialog.open || e.isComposing || e.keyCode === 229) return;
+  if (
+    editable(e) &&
+    !(e.key === "Delete" && e.target.matches?.("#inspector input[type=range]"))
+  )
+    return;
   if ($("menu").matches(":popover-open")) {
     if (e.key === "Escape") {
       e.preventDefault();

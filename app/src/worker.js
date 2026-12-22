@@ -38,14 +38,33 @@ async function bundle({ entry, end, limit = 512 * 1024 * 1024 }) {
   bytes += blob.size;
 }
 import { pixels, output } from "./io.js";
-import { render } from "./render.js";
+import { render, crop } from "./render.js";
 import { specs } from "./spec.js";
 import { shrink } from "./proxy.js";
-let last, small;
+let last, small, smallKey;
+const star = (list) =>
+  list.some(
+    (l) =>
+      l.enabled &&
+      l.opacity &&
+      (l.layers ? star(l.layers) : l.id === 23 && l.params.Intensity),
+  );
 const scans = new Map();
 function proxy(src, g) {
-  const ratio = 1 / Math.ceil(Math.max(src.width, src.height) / 960);
-  if (ratio === 1) return src;
+  const limit = star(g.layers) ? 320 : 960;
+  const key = JSON.stringify([limit, g.crop]);
+  if (!small || smallKey !== key) {
+    const native = g.crop.join() === "0,0,1,1" ? src : crop(src, g.crop);
+    const step = Math.ceil(Math.max(native.width, native.height) / limit);
+    small = {
+      image: step === 1 ? native : shrink(native, step),
+      ratio: 1 / step,
+    };
+    smallKey = key;
+  }
+  g.crop = [0, 0, 1, 1];
+  const ratio = small.ratio;
+  if (ratio === 1) return small.image;
   function scale(list) {
     for (let l of list)
       if (l.layers) scale(l.layers);
@@ -67,8 +86,7 @@ function proxy(src, g) {
         }
   }
   scale(g.layers);
-  small ??= shrink(src, Math.round(1 / ratio));
-  return small;
+  return small.image;
 }
 self.onmessage = (event) => {
   queue = queue.then(() => processJob(event));
@@ -84,6 +102,7 @@ const processJob = async ({
     debug,
     options,
     token,
+    interactive,
     draft,
     assets = {},
   },
@@ -117,10 +136,21 @@ const processJob = async ({
         if (total > 64 * 1024 * 1024) scans.delete(key);
       }
     }
+    const glow = interactive && !options && !draft && star(graph.layers);
+    if (glow && Math.max(last.width, last.height) > 480) {
+      const g = structuredClone(graph),
+        tiny = proxy(last, g);
+      const img = render(tiny, g, mask, decoded, debug, {
+        ratio: small.ratio,
+        cache: draftCache,
+      });
+      self.postMessage({ token, intermediate: img });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
     let src = draft && !options ? proxy(last, graph) : last;
     const profile = [],
       palettes = Object.create(null);
-    const proxyMode = src !== last;
+    const proxyMode = !!draft && !options;
     let img = render(
       src,
       graph,
@@ -130,13 +160,18 @@ const processJob = async ({
       options
         ? {}
         : {
-            ratio: proxyMode
-              ? 1 / Math.ceil(Math.max(last.width, last.height) / 960)
-              : 1,
+            ratio: proxyMode ? small.ratio : 1,
             cache: proxyMode ? draftCache : fullCache,
             active,
             palettes: draft ? undefined : palettes,
             profile,
+            progress: glow
+              ? (y, h) =>
+                  self.postMessage({
+                    token,
+                    progress: Math.round((100 * y) / h),
+                  })
+              : undefined,
             gpu: proxyMode ? gpu : null,
           },
     );

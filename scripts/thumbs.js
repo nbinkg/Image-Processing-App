@@ -23,8 +23,9 @@ for (let [name, node] of [
 ]) {
   if (
     process.argv.includes("--updated") &&
+    !name.startsWith("e") &&
     !new Set(
-      JSON.parse(fs.readFileSync("qa/v9/mapping.json"))
+      JSON.parse(fs.readFileSync("qa/v10/mapping.json"))
         .log.filter((i) => !i.held)
         .map((i) => "p" + recipes.find((r) => r.ref === i.ref).number),
     ).has(name)

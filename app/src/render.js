@@ -21,9 +21,10 @@ function visibleData(d) {
   }
   return d;
 }
-function run(l, d, w, h, base, assets, onPalette) {
+function run(l, d, w, h, base, assets, onPalette, progress) {
   let id = l.id,
-    args = [id, d, w, h, l.params, base, assets, blend];
+    params = l.legacy9 ? { ...l.params, legacy9: true } : l.params,
+    args = [id, d, w, h, params, base, assets, blend, progress];
   if (id === 35) {
     const config = mappedGrid(w, h, l.params);
     if (config) return fastGrid(d, w, h, l.params, config);
@@ -33,7 +34,13 @@ function run(l, d, w, h, base, assets, onPalette) {
     // separate outer blend, alpha, mask and opacity.
     const top = core(...args);
     for (let i = 0; i < top.length; i += 4) {
-      const components = componentBlend(d, top, i, l.params.ApplyMode);
+      const components = componentBlend(
+        d,
+        top,
+        i,
+        l.params.ApplyMode,
+        l.legacy9,
+      );
       for (let k = 0; k < 3; k++) top[i + k] = components[k];
     }
     return top;
@@ -42,8 +49,7 @@ function run(l, d, w, h, base, assets, onPalette) {
   if ([19, 23, 24, 64, 65, 66, 67, 68, 69, 70, 71, 72].includes(id))
     return blur(...args);
   if ([29, 43, 73, 74].includes(id)) return draw(...args);
-  if ([26, 27, 30].includes(id))
-    return bitmap(id, d, w, h, l.params, onPalette);
+  if ([26, 27, 30].includes(id)) return bitmap(id, d, w, h, params, onPalette);
   if (id === 34) return sort(d, w, h, l.params);
   if (id === 37) return d;
   if ([55, 56, 57, 58, 61, 62, 75].includes(id)) return print(...args);
@@ -212,13 +218,15 @@ export function crop(src, rect) {
   return { width, height, data };
 }
 // W3C non-separable blends use the backdrop lightness except for Luminosity.
-function componentBlend(d, t, i, mode) {
+function componentBlend(d, t, i, mode, legacy) {
   const lum = (v) => 0.3 * v[i] + 0.59 * v[i + 1] + 0.11 * v[i + 2],
     span = (v) =>
       Math.max(v[i], v[i + 1], v[i + 2]) - Math.min(v[i], v[i + 1], v[i + 2]);
   const base = mode === "Saturation" || mode === "Luminosity" ? d : t;
   const L = lum(base),
     target = lum(mode === "Luminosity" ? t : d);
+  // Identical integer channels can acquire a negative span through FP luma.
+  if (!legacy && !span(base)) return [target, target, target];
   let scale =
     mode === "Hue" || mode === "Saturation"
       ? span(base)
@@ -396,6 +404,7 @@ export function render(
                   }
                 }
               : undefined,
+            ctx.progress,
           );
       if (!l.layers)
         ctx.profile?.push({
@@ -423,7 +432,9 @@ export function render(
           b = top[i + 3],
           alpha = overlay ? a + f * b * (1 - a / 255) : mix(a, b, f);
         out[i + 3] = alpha;
-        const components = nonsep ? componentBlend(d, top, i, l.blend) : null;
+        const components = nonsep
+          ? componentBlend(d, top, i, l.blend, l.legacy9)
+          : null;
         for (let k = 0; k < 3; k++) {
           let x = d[i + k],
             y = top[i + k],

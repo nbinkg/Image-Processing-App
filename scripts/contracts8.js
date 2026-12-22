@@ -109,7 +109,7 @@ console.log(
   failures,
 );
 fs.writeFileSync(
-  "qa/v9/contracts.json",
+  "qa/v10/contracts.json",
   JSON.stringify({ rendererLock, fixtures, failures }),
 );
 if (failures.length) process.exitCode = 1;

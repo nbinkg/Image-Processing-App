@@ -101,7 +101,7 @@ try {
     console.log(colorSpace, tags, max, limit);
   }
   fs.writeFileSync(
-    "qa/v9/color.json",
+    "qa/v10/color.json",
     JSON.stringify({ browser: browser.version(), rows }, null, 2),
   );
   for (const r of rows) assert.ok(r.max <= r.limit, r.colorSpace);

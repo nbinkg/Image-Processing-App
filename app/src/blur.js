@@ -141,7 +141,7 @@ function samplePupil(d, w, h, out, taps) {
     }
   return out;
 }
-export function blur(id, d, w, h, p, base, assets, blend) {
+export function blur(id, d, w, h, p, base, assets, blend, progress) {
   if (id === 67 && p.Passes > 1) {
     for (let i = 0; i < p.Passes; i++)
       d = blur(
@@ -264,12 +264,16 @@ export function blur(id, d, w, h, p, base, assets, blend) {
               ((b[q] * p.Intensity * tint[k]) / 255) *
               (1 + p.Spread * (1 - b[q] / 255)) *
               (1 - ((p.Compensation || 0) * d[q]) / 255);
-          o[q] =
+          const composite =
             p.Composite === "Add"
               ? a + glow
               : p.Composite === "Lighten"
                 ? Math.max(a, glow)
                 : a + (1 - a / 255) * glow;
+          o[q] =
+            p.Tonemapper === "Soft shoulder" && composite > 192
+              ? 255 - 63 * Math.exp((192 - composite) / 63)
+              : composite;
         } else
           o[q] = mix(
             d[q],
@@ -319,6 +323,64 @@ export function blur(id, d, w, h, p, base, assets, blend) {
       Math.sin(n * a),
     ];
   });
+  if (id === 23) {
+    if (!p.Intensity) return o;
+    // Precompute without rounding fractional offsets before subtracting
+    // from pixel coordinates (ties at k + 0.5 depend on FP precision).
+    const gate = new Float64Array(w * h);
+    let any = false;
+    for (let i = 0; i < gate.length; i++) {
+      const f = bright(lum(d, 4 * i)) * (d[4 * i + 3] / 255);
+      gate[i] = f;
+      if (f) any = true;
+    }
+    if (!any) return o;
+    const taps = offsets.map(([dx, dy], j) => {
+      const t = (j % p.SampleDensity) / p.SampleDensity,
+        phase = clamp(t + p.GradientShift);
+      const color = [0, 1, 2].map((k) =>
+        !p.Colorize
+          ? 255
+          : colorRamp
+            ? colorRamp(phase, k)
+            : end
+              ? mix(tint[k], end[k], phase)
+              : tint[k],
+      );
+      return {
+        dx,
+        dy,
+        color,
+        weight: (p.Intensity * (1 - t) ** p.Falloff) / p.SampleDensity,
+      };
+    });
+    const rows = new Int32Array(steps);
+    for (let y = 0, i = 0; y < h; y++) {
+      if (!(y % 32)) progress?.(y, h);
+      for (let j = 0; j < steps; j++)
+        rows[j] = w * clamp(Math.round(y - taps[j].dy), h - 1);
+      for (let x = 0; x < w; x++, i += 4) {
+        let r = d[i],
+          g = d[i + 1],
+          b = d[i + 2];
+        for (let j = 0; j < steps; j++) {
+          const tap = taps[j],
+            idx = rows[j] + clamp(Math.round(x - tap.dx), w - 1);
+          if (!gate[idx]) continue;
+          const f = gate[idx] * tap.weight,
+            z = idx * 4,
+            c = tap.color;
+          r += (1 - r / 255) * ((d[z] * c[0]) / 255) * f;
+          g += (1 - g / 255) * ((d[z + 1] * c[1]) / 255) * f;
+          b += (1 - b / 255) * ((d[z + 2] * c[2]) / 255) * f;
+        }
+        o[i] = r;
+        o[i + 1] = g;
+        o[i + 2] = b;
+      }
+    }
+    return o;
+  }
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
       let X = x - cx,
@@ -329,9 +391,6 @@ export function blur(id, d, w, h, p, base, assets, blend) {
         gg = 0,
         bb = 0,
         aa = 0;
-      let glowR = d[i],
-        glowG = d[i + 1],
-        glowB = d[i + 2];
       for (let j = 0; j < steps; j++) {
         let [u, v, c, l] = offsets[j],
           z =
@@ -343,18 +402,39 @@ export function blur(id, d, w, h, p, base, assets, blend) {
                     y - (Y * j * p.Strength) / steps,
                   )
                 : at(x - u * s, y - v * s);
+        // Preserve the archived nearest-sample contract. Current
+        // motion kernels sample four neighbors in
+        // premultiplied space, including motion shorter than half a pixel.
+        if (id === 68 && !p.legacy9) {
+          const X = clamp(x - u, w - 1),
+            Y = clamp(y - v, h - 1),
+            x0 = Math.floor(X),
+            y0 = Math.floor(Y);
+          const weight = p.Box
+            ? 1
+            : p.BothDirections
+              ? ((9 - Math.abs(j - 8)) * 17) / 81
+              : (2 * (steps - j)) / (steps + 1);
+          for (let iy = 0; iy < 2; iy++)
+            for (let ix = 0; ix < 2; ix++) {
+              const m =
+                (ix ? X - x0 : 1 - (X - x0)) * (iy ? Y - y0 : 1 - (Y - y0));
+              if (!m) continue;
+              const q = 4 * ((y0 + iy) * w + x0 + ix),
+                a = (m * weight * d[q + 3]) / 255;
+              aa += a;
+              rr += a * d[q];
+              gg += a * d[q + 1];
+              bb += a * d[q + 2];
+            }
+          continue;
+        }
         let alpha = d[z + 3] / 255;
-        if (id === 64 || id === 23) {
-          let f =
-            bright(lum(d, z)) *
-            alpha *
-            (id === 64
-              ? p.Intensity * p.Decay ** (j + 1)
-              : (p.Intensity *
-                  (1 - (j % p.SampleDensity) / p.SampleDensity) ** p.Falloff) /
-                p.SampleDensity);
+        if (id === 64) {
+          const f =
+            bright(lum(d, z)) * alpha * (p.Intensity * p.Decay ** (j + 1));
           for (let k = 0; k < 3; k++) {
-            let t =
+            const t =
                 (d[z + k] *
                   (end
                     ? mix(
@@ -367,18 +447,7 @@ export function blur(id, d, w, h, p, base, assets, blend) {
                       )
                     : tint[k])) /
                 255,
-              b = o[i + k] * (id === 64 && !j ? p.SourceDim : 1);
-            if (id === 23) {
-              const phase = clamp(
-                (j % p.SampleDensity) / p.SampleDensity + p.GradientShift,
-              );
-              if (!p.Colorize) t = d[z + k];
-              else if (colorRamp) t = (d[z + k] * colorRamp(phase, k)) / 255;
-              if (k === 0) glowR += (1 - glowR / 255) * t * f;
-              else if (k === 1) glowG += (1 - glowG / 255) * t * f;
-              else glowB += (1 - glowB / 255) * t * f;
-              continue;
-            }
+              b = o[i + k] * (!j ? p.SourceDim : 1);
             o[i + k] =
               p.Mode === "Mix"
                 ? mix(b, t, f)
@@ -405,12 +474,7 @@ export function blur(id, d, w, h, p, base, assets, blend) {
           bb += d[z + 2] * alpha;
         }
       }
-      if (id === 23) {
-        o[i] = glowR;
-        o[i + 1] = glowG;
-        o[i + 2] = glowB;
-      }
-      if (id !== 64 && id !== 23) {
+      if (id !== 64) {
         o[i] = rr / aa;
         o[i + 1] = gg / aa;
         o[i + 2] = bb / aa;

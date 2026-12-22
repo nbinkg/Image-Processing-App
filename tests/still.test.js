@@ -145,7 +145,7 @@ test("Empty stacks, independent instances and v1 migration", () => {
     const { g } = unpack(
       JSON.parse(fs.readFileSync("samples/" + file + ".json")),
     );
-    assert.equal(g.version, 9);
+    assert.equal(g.version, 10);
   }
   for (let [i, ids] of [
     [1, [76, 2, 60, 35]],
@@ -193,7 +193,7 @@ test("v1 catalog migration, per-channel curve points do not alias", () => {
         }),
       ),
     );
-    assert.equal(g.version, 9);
+    assert.equal(g.version, 10);
     assert.equal(g.layers[0].name, l.name);
   }
   const curves = layer(2).params;

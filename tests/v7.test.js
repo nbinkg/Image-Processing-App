@@ -242,6 +242,7 @@ test("three inks multiply independently, registration moves only selected plate,
         ShiftAY: 0,
         ShiftCX: 0,
         ShiftCY: 0,
+        NormalizedRegistration: false, // v7 explicitly measures pixels
         Solo,
         ...extra,
       }),

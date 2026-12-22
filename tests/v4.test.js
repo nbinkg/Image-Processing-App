@@ -396,7 +396,7 @@ test("all 220 saved 0.3 graphs migrate by copy without reapplying revised factor
     };
     const saved = JSON.stringify(old);
     const { g } = unpack(old);
-    assert.equal(g.version, 9);
+    assert.equal(g.version, 10);
     assert.equal(saved, JSON.stringify(old));
     retains(local, g.layers[0]);
     assert.deepEqual(unpack(JSON.parse(JSON.stringify(pack(g)))).g, g);
@@ -404,7 +404,7 @@ test("all 220 saved 0.3 graphs migrate by copy without reapplying revised factor
   for (const file of ["Echo-v3.project.json", "Shift-v3.preset.json"]) {
     const saved = JSON.parse(fs.readFileSync("samples/" + file));
     const { g } = unpack(saved);
-    assert.equal(g.version, 9);
+    assert.equal(g.version, 10);
     assert.equal(saved.version, 3);
   }
 });

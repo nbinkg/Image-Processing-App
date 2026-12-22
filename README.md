@@ -1,6 +1,6 @@
 # Image-Processing-App
 
-## Raster 0.9 · Ảnh tĩnh
+## Raster 1.0 · Ảnh tĩnh
 
 Mở [Raster.html](Raster.html) bằng Chrome để dùng offline. Mọi phép tính chạy cục bộ. Nếu muốn sửa code, dùng Node 24 và npm trong thư mục này.
 
@@ -11,9 +11,9 @@ npm run dev
 
 Vite in URL loopback. `npm run build` tạo lại `dist/` và `Raster.html` từ app và scripts. Không cần gói QA cho build.
 
-[Báo cáo Raster 0.9](qa/v9/README.md) · [Tra 220 ID offline](qa/v9/index.html) · [Ảnh theo từng layer](qa/v9/prefix.png) · [CSV](qa/v9/matrix.csv)
+[Báo cáo Raster 1.0](qa/v10/README.md) · [Tra 220 ID offline](qa/v10/index.html) · [Ảnh theo từng layer](qa/v10/prefix.png) · [CSV](qa/v10/matrix.csv) · [Mốc 0.9](qa/v9/README.md)
 
-Năm preset Match có thay đổi trên ảnh thử là Echo, Riso Print, Gameboy Camera, Faded Copy và Teal and Peach. Khi mở file cũ, giữ bản gốc và lưu bản chuyển đổi thành file mới. Mở từng preset trong [gói thử nghiệm](qa/v9/trials.zip) bằng Load Preset sau khi giải nén nếu muốn so với Match. Các công thức thử này có thông số chưa xác minh.
+Match 1.0 cập nhật thông số theo từng layer. Các công thức vẫn là xấp xỉ. Để tiếp tục project đã lưu, mở file cũ và lưu bản chuyển đổi thành file mới. Để thử công thức mới, thêm preset từ thư viện Match. Với Star Glow trên ảnh lớn, bản nháp hiện trước khi tính đủ mẫu. Chờ thanh tiến độ kết thúc để xem bản đầy đủ. Export dùng ảnh đủ độ phân giải.
 
 Với Dither, chờ bản full hiện đủ màu, chọn màu rồi sửa qua bộ chọn màu hệ thống hoặc nhập `#rrggbb` hay `rgb(3, 42, 255)`. Lần sửa đầu giữ nguyên các màu còn lại và chuyển sang Custom. Undo để trở về Adaptive. Curves có Apply mode độc lập với blend của layer.
 

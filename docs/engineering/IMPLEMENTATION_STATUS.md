@@ -61,3 +61,7 @@ Trạng thái verification. Không phát hành.
 ### Raster 0.9 · 22/12/2026 · verification
 
 [QA](../../qa/v9/README.md) · [Ma trận](../../qa/v9/index.html) · [Build sạch](../../qa/v9/logs/clean.log). 121 test, offline, E2E, QA, 660 lượt Worker và 20 PNG batch 4K đã kiểm. Thay đổi Match ở năm preset, giữ Original Teal và mở lại v8 đúng trên hai fixture. 77 effect, 142 preset đọc được panel, thiếu thẻ Pinkish Off-White. 7 ID có PRISM hãng, chỉ Curves Add khớp ROI. Cần PNG từng tầng, mask, stock, seed và frame cùng trạng thái. Riso còn chậm và tối, Faded Copy còn thiếu hạt. Chưa phát hành.
+
+## Raster 1.0 · 23/12/2026
+
+[Báo cáo kiểm chứng](../../qa/v10/README.md) · [Kết quả theo ID](../../qa/v10/index.html) · [SHA và trạng thái](../../qa/v10/summary.json). Working tree trên 6c0832f. 130 test qua, build sạch trùng HTML, luồng Chrome dev/offline qua, 76 lần Add/Reset và Frame Drop bypass. 143 preset và 77 Add khớp RGBA khi mở graph 0.9 trên hai fixture. Teal Original trùng trước và sau mở lại. Delete qua cả dev và offline. [Đo UHD](../../qa/v10/star-ui.json) Star Glow full sau Add từ 11.064 xuống 1.415 ms, cùng RGBA. Đây là kết quả một lượt trên máy đo. Đọc 219 panel/card, 213 ID thiếu PNG native. Bảy ID có PRISM gồm Curves identity ROI_EXACT, Dither khác và năm preset chỉ đối chiếu ngoại hình. Riso Print còn quá tối. Không có xác minh PIXEL_EXACT toàn ảnh native. Chưa phát hành.

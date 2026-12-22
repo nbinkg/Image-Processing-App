@@ -7,6 +7,8 @@ export class PrefixCache {
     this.entries = new Map();
     this.palettes = new Map();
     this.refs = new Map();
+    this.identities = new WeakMap();
+    this.revision = 0;
     this.bytes = 0;
   }
   begin(src, g, assets, ratio = 1) {
@@ -17,13 +19,7 @@ export class PrefixCache {
       src.width,
       src.height,
     ]);
-    if (
-      this.src !== src ||
-      this.scope !== scope ||
-      Object.keys({ ...assets, ...this.assets }).some(
-        (k) => assets[k]?.data !== this.assets?.[k]?.data,
-      )
-    ) {
+    if (this.src !== src || this.scope !== scope) {
       this.entries.clear();
       this.palettes.clear();
       this.refs.clear();
@@ -31,22 +27,37 @@ export class PrefixCache {
       this.safe = null;
       this.src = src;
       this.scope = scope;
-      this.assets = assets;
+
       this.base =
         src.data instanceof Uint8ClampedArray &&
         g.crop.every((x, i) => x === [0, 0, 1, 1][i])
           ? src
           : null;
     }
+    this.assets = assets;
   }
   key(prev, node) {
     return (
       prev +
-      JSON.stringify(node, (k, v) =>
-        ["uid", "name", "originPresetId", "originRevision", "look"].includes(k)
+      JSON.stringify(node, (k, v) => {
+        // Include identity at the read site (also in nested group keys).
+        if (k === "Scan" && v) {
+          const data = this.assets?.[v]?.data;
+          if (!data) return [v, 0];
+          if (!this.identities.has(data))
+            this.identities.set(data, ++this.revision);
+          return [v, this.identities.get(data)];
+        }
+        return [
+          "uid",
+          "name",
+          "originPresetId",
+          "originRevision",
+          "look",
+        ].includes(k)
           ? undefined
-          : v,
-      )
+          : v;
+      })
     );
   }
   get(key) {

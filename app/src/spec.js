@@ -781,6 +781,9 @@ extend(75, {
   InternalBlend: opt("Normal|Hard Light|Screen|Multiply|Overlay"),
 });
 export function inactive(id, key, p) {
+  if (id === 43 && p.SizeMode === "Range" && key === "Pitch")
+    return "Range uses density in cells per short side.";
+
   if (
     id === 12 &&
     p.Gradient === "Heat" &&
@@ -1531,3 +1534,125 @@ for (const plate of "ABCD")
   for (const field of ["Red", "Yellow", "Green", "Cyan", "Blue", "Magenta"])
     Object.assign(specs[58].controls[plate + field], { min: -2, max: 3 });
 choices(30, "Pattern", "Staggered dots|Cross grid");
+
+// Renderer 10. These values seed Add/Reset only. A saved layer carries
+// its own values and the migration selects prior sampling where required.
+function initial(id, values) {
+  for (const [key, value] of Object.entries(values))
+    specs[id].controls[key].value = value;
+}
+initial(0, { Strength: 1, Falloff: 1 });
+initial(1, { Shift: 0, Light: 0, HueSoftness: 0.025, LumaSoftness: 0.08 });
+specs[1].controls.HueSoftness.step = 0.001;
+initial(14, { Normalize: true, Tint: "#ffffff" });
+for (const k of ["Red", "Green", "Blue"]) specs[14].controls[k].step = 0.001;
+extend(24, { Tonemapper: opt("Clip|Soft shoulder") }, 10);
+extend(
+  28,
+  {
+    Resolution: int(320, 128, 1024),
+    Distortion: n(0.23, 0, 2.5),
+    Fringing: n(2, 0, 2),
+    VerticalJump: n(0.05, 0, 2),
+    Sparkle: n(1, 0, 2),
+    Flicker: n(0.06, 0, 2),
+    Saturation: n(2, 0, 2.5),
+    ColorShift: n(0.1, 0, 2),
+    ColorBlend: n(1),
+    Softness: n(0.5, 0.4, 2),
+    ColorDelay: n(5.8, 0, 8, 0.1),
+    Sharpening: n(0.25, 0, 2),
+  },
+  10,
+);
+Object.assign(specs[28].controls.Wobble, { step: 0.01, unit: "" });
+initial(28, {
+  Wobble: 2,
+  Tracking: 2,
+  Crease: 0.5,
+  Noise: 0.75,
+  Bleed: 0,
+  Dropout: 0,
+});
+extend(
+  61,
+  { TextureScale: n(1, 1, 3), DistortionScale: int(500, 300, 1000) },
+  10,
+);
+initial(61, { Amount: 1, Distortion: 1 });
+extend(
+  58,
+  {
+    GrainContrast: n(1, 0.5, 3),
+    GrainScale: n(0.18, 0.1, 3),
+    NormalizedRegistration: true,
+  },
+  10,
+);
+initial(58, {
+  Paper: "#f5f1e8",
+  EnableC: true,
+  Grain: 0.85,
+  GrainSoftness: 0.5,
+  Separation: "Hue lightness",
+  ShiftX: 0,
+  ShiftY: 0.002,
+  ShiftCX: 0.003,
+  ShiftCY: 0.001,
+  ShiftDX: 0,
+  InkA: "#f15060",
+  InkB: "#0078bf",
+  InkC: "#ffe800",
+  InkD: "#202020",
+});
+for (const [i, plate] of [..."ABCD"].entries()) {
+  const values = [
+    [-0.78, 1.9, 3, 3, 3, 3],
+    [2.08, 1.5, -2, -0.5, 0.96, -2],
+    [0.44, -2, 3, 3, 3, 3],
+    [0.4, 0.6, 0.4, 0.6, 0.2, 0.8],
+  ][i];
+  for (const [j, key] of [
+    "Red",
+    "Yellow",
+    "Green",
+    "Cyan",
+    "Blue",
+    "Magenta",
+  ].entries())
+    specs[58].controls[plate + key].value = values[j];
+  for (const axis of "XY")
+    Object.assign(
+      specs[58].controls["Shift" + (plate === "B" ? "" : plate) + axis],
+      { step: 0.001, unit: "" },
+    );
+}
+specs[68].controls.Length.step = 0.01;
+specs[23].controls.Length.step = 0.1;
+specs[23].controls.Length.max = 200;
+specs[23].controls.Knee.max = 2;
+specs[20].controls.Width.max = 3;
+extend(76, { Floor: n(0, 0, 0.3) }, 10);
+for (const k of ["Fit", "Zoom"]) delete specs[75].controls[k].when;
+choices(
+  18,
+  "Stock",
+  "Raster Portrait 160|Raster Portrait 400|Raster Portrait 800|Raster Gold 200|Raster Gold 800",
+);
+for (const id of [16, 18])
+  for (const k of ["ToneStrength", "ColorStrength"])
+    specs[id].controls[k].max = 2;
+specs[43].controls.Size.max = 10;
+choices(43, "SizeMode", "Range");
+extend(
+  43,
+  {
+    MinSize: when(n(1, 0, 3), "SizeMode", "Range"),
+    MaxSize: when(n(0, 0, 3), "SizeMode", "Range"),
+    Density: when(int(64, 2, 300), "SizeMode", "Range"),
+  },
+  10,
+);
+
+specs[7].controls.Black.max = 255;
+specs[7].controls.White.min = 0;

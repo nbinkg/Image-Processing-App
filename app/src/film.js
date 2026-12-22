@@ -1,6 +1,13 @@
 // Original Raster sensitometry. Luminance knots at 0, .125, .25, .5, .75, .875, 1.
 // Last three values are chroma, shadow temperature and highlight temperature.
 export const stocks = {
+  // Independent Raster interpretations. The stock label identifies a
+  // repeatable profile, not a sampled vendor LUT.
+  "Raster Portrait 160": [10, 37, 68, 135, 201, 233, 250, 0.91, -4, 6],
+  "Raster Portrait 400": [13, 34, 64, 131, 198, 228, 249, 0.95, -5, 8],
+  "Raster Portrait 800": [16, 35, 66, 134, 204, 232, 247, 0.92, -7, 11],
+  "Raster Gold 200": [8, 29, 65, 137, 202, 235, 251, 1.06, 2, 12],
+  "Raster Gold 800": [13, 32, 67, 132, 203, 233, 248, 1, 1, 15],
   "Raster 600": [19, 34, 54, 131, 210, 231, 246, 0.94, -9, 12],
   "Raster 669": [14, 26, 48, 125, 205, 236, 251, 0.83, 4, 17],
   "Raster 690 Expired": [32, 42, 68, 141, 201, 221, 236, 0.76, 17, -4],

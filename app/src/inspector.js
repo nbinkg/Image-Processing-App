@@ -98,7 +98,8 @@ const sections = {
     Optics: "Chroma Roundness",
   },
   43: {
-    Sprite: "Shape Scan SizeMode Size Variation Rotation",
+    Sprite:
+      "Shape Scan SizeMode Size MinSize MaxSize Density Variation Rotation",
     Placement: "Pitch Spread Seed",
     Color: "ColorKey KeySpace Key Tolerance Original Threshold Ink Paper",
     Shadow: "ShadowOpacity ShadowBlur ShadowX ShadowY ShadowColor",

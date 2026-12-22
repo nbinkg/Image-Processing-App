@@ -12,7 +12,7 @@ import { hash, identity, report, artifact } from "./case.js";
 import { privateChart } from "./inputs.js";
 globalThis.OffscreenCanvas = createCanvas;
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v9/lock.json"),
+  fs.readFileSync("qa/v10/lock.json"),
 );
 assert.deepEqual(lock, expected);
 const root = "../.private/v9/old/app/src/";

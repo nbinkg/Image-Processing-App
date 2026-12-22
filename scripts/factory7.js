@@ -11,7 +11,7 @@ import { render } from "../app/src/render.js";
 import { stocks } from "../app/src/film.js";
 import book from "../app/src/recipe-settings.json" with { type: "json" };
 globalThis.OffscreenCanvas = createCanvas;
-const base = "../.private/v9/old/app/src/";
+const base = "../.private/v10/old/app/src/";
 const before = fs.existsSync(new URL(base, import.meta.url))
   ? Object.assign(
       {},

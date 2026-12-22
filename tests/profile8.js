@@ -236,7 +236,7 @@ try {
   await click("[data-op=reset]");
   await png("reset", hash(input.data));
   fs.writeFileSync(
-    "qa/v9/offline8.json",
+    "qa/v10/offline8.json",
     JSON.stringify({ browser: b.version(), rows }, null, 2),
   );
 } finally {

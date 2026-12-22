@@ -13,6 +13,30 @@ import { lum } from "../app/src/core.js";
 import { adaptivePalette } from "../app/src/draw.js";
 import { createCanvas } from "@napi-rs/canvas";
 globalThis.OffscreenCanvas = createCanvas;
+import { binding, atomic } from "./evidence10.js";
+const path = "qa/v10/prism-reference.json";
+const meta = binding();
+const sheet = ".private/v10/Native-09-10.png";
+function block(reason) {
+  // Invalidate every downstream artifact before opening a new input. A
+  // failed or partial run must never leave an old match report visible.
+  for (const name of ["index.html", "matrix.csv"])
+    fs.rmSync("qa/v10/" + name, { force: true });
+  for (const target of [
+    path,
+    "qa/v10/summary.json",
+    "qa/v10/quality.json",
+    "qa/v10/ledger.json",
+  ])
+    atomic(target, {
+      status: "BLOCKED_REFERENCE",
+      reason,
+      binding: meta,
+      observations: [],
+    });
+}
+block("Reference run incomplete");
+fs.rmSync(sheet, { force: true });
 const input = "samples/prism8.png",
   bytes = fs.readFileSync(input),
   src = decode(bytes);
@@ -26,7 +50,7 @@ const refs = [
   "preset:shift",
   "preset:abstract comics",
 ];
-const path = "qa/v9/prism-reference.json";
+
 const manifest = JSON.parse(fs.readFileSync("qa/v8/prism-manifest.json"));
 assert.equal(hash(bytes), manifest.source);
 const stop = height - 21;
@@ -82,14 +106,20 @@ function diff(a, b) {
   }
   return { pixels: a.length / 4, changed, max, mae };
 }
+if (manifest.records.length !== refs.length * 2)
+  throw Error("Incomplete PRISM manifest");
 const native = manifest.records.map(({ file, sha256 }) => {
   const f = process.env.RASTER_PRISM_DIR || "DOTAudit";
   if (!fs.existsSync(f + "/" + file)) {
     console.log("BLOCKED_REFERENCE: " + file);
-    process.exit(0);
+    block("Missing " + file);
+    process.exit(2);
   }
   const b = fs.readFileSync(f + "/" + file);
-  assert.equal(hash(b), sha256);
+  if (hash(b) !== sha256) {
+    block("Hash mismatch " + file);
+    throw Error("Hash mismatch " + file);
+  }
   const d = decode(b);
   assert.deepEqual(
     [d.width, d.height, d.depth, d.channels],
@@ -113,17 +143,17 @@ try {
     await click(s);
     return fs.readFileSync(await (await d).path());
   };
-  const prior = JSON.parse(fs.readFileSync("qa/v8/prism-reference.json"));
-  const folder = ".private/v9/";
+  const prior = JSON.parse(fs.readFileSync("qa/v9/prism-reference.json"));
+  const folder = ".private/v10/";
   fs.mkdirSync(folder, { recursive: true });
   const localOnly = [];
   for (const old of fs.existsSync(folder + "old/Raster.html")
     ? [true, false]
     : [false]) {
-    const prefix = old ? "08" : "09";
+    const prefix = old ? "09" : "10";
     await page.goto(
       new URL(
-        old ? "../.private/v9/old/Raster.html" : "../Raster.html",
+        old ? "../.private/v10/old/Raster.html" : "../Raster.html",
         import.meta.url,
       ).href,
     );
@@ -189,7 +219,7 @@ try {
         runs.push({
           key: identity(ref, hash(bytes), g, width, height, {
             repeat: i + 1,
-            runId: "prism9",
+            runId: "prism10-" + meta.build.slice(0, 12),
           }).key,
           nativeFile: m.sha256,
           localFile: hash(file),
@@ -234,6 +264,9 @@ try {
     ],
   };
   const report = {
+    binding: meta,
+    status: "MEASURED",
+    session: manifest.session,
     width,
     height,
     stop,
@@ -243,7 +276,7 @@ try {
     observations,
     localOnly,
   };
-  fs.writeFileSync(path, JSON.stringify(report, null, 2));
+  atomic(path, report);
 } finally {
   await b.close();
 }
@@ -258,8 +291,8 @@ ctx.fillStyle = "#fff";
 for (const [j, label] of [
   "PRISM",
   "Native",
-  "Raster 0.8",
   "Raster 0.9",
+  "Raster 1.0",
 ].entries())
   ctx.fillText(label, [12, 163, 308, 449][j], 27);
 for (const [i, ref] of [...refs, recipes[5].ref, recipes[39].ref].entries()) {
@@ -271,12 +304,12 @@ for (const [i, ref] of [...refs, recipes[5].ref, recipes[39].ref].entries()) {
         "/" +
         manifest.records[2 * i].file
       : null,
-    ".private/v9/08-" + i + ".png",
-    ".private/v9/09-" + i + ".png",
+    ".private/v10/09-" + i + ".png",
+    ".private/v10/10-" + i + ".png",
   ].entries()) {
     const x = 150 + j * 143;
     if (path && fs.existsSync(path)) ctx.drawImage(await loadImage(path), x, y);
     else ctx.fillText("Unavailable", x, y + 70);
   }
 }
-fs.writeFileSync(".private/v9/Native-08-09.png", cn.toBuffer("image/png"));
+fs.writeFileSync(sheet, cn.toBuffer("image/png"));

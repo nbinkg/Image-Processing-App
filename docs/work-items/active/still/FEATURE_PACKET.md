@@ -5,7 +5,7 @@ title: Raster Still
 status: verification
 owner: Codex
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # Still · Editable render
 ## Outcome and authority
@@ -83,3 +83,7 @@ Bảo trì theo yêu cầu từ 31a17e4, giữ skin và ảnh tĩnh. [Kết qu�
 ### 0.9 · Kiểm chứng ngày 22/12/2026
 
 Bảo trì ảnh tĩnh trên b0f54e2 theo yêu cầu người dùng. [Báo cáo](../../../../qa/v9/README.md) và [hồ sơ 220 ID](../../../../qa/v9/index.html). Sửa ánh xạ từng slot, Curves, tách mực, nền Transform, palette Dither và tỷ lệ draft giấy. Giữ các bản thử ngoài factory đang dùng. 121 test, build, E2E, offline, npm run qa, batch 20 PNG 4K, phím, relink và kiểm kéo 4K đã qua. [Bản sao sạch](../../../../qa/v9/logs/clean.log) tạo HTML trùng byte. 440 lượt mở lại graph 0.8 trên hai fixture khớp RGBA. 215/220 ID giữ nguyên trên từng ảnh chart và poster. Bảy ID so PRISM, một ROI_EXACT, ba gần hơn theo MAE RGB và ba giữ nguyên. Faded Copy còn giảm mật độ biên. Không có preset xác minh đủ state. Không deploy.
+
+### 1.0 · Kiểm chứng ngày 23/12/2026
+
+Bảo trì engine ảnh tĩnh trên 6c0832f. [Báo cáo](../../../../qa/v10/README.md) · [220 ID](../../../../qa/v10/index.html) · [Lượt QA](../../../../qa/v10/logs/qa-final.log). Đã chạy npm test (130/130), build sạch cùng SHA, E2E và offline, Reset 76 effect, 885 biến local, 660 so sánh worker/PNG và 440 ca mở graph cũ trên hai ảnh. Frame Drop bypass. Kiểm Delete sau blur, hủy Star Glow khi đang tính, Undo/Redo và export sau thả. Mọi phép đo và giới hạn nằm trong báo cáo. Chỉ Curves identity khớp ROI. Chưa xác minh toàn trạng thái xuất native của preset nào. Giữ trạng thái verification.

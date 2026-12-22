@@ -1,0 +1,16 @@
+BLOCKED_REFERENCE: prism8-effectapp.png
+missing invalidates report and downstream files, exit 2
+file:///private/var/folders/wp/mrmvrn056pzd90pjptxqjkz00000gn/T/raster10.UAxi4K/scripts/native9.js:121
+    throw Error("Hash mismatch " + file);
+          ^
+
+Error: Hash mismatch prism8-effectapp.png
+    at file:///private/var/folders/wp/mrmvrn056pzd90pjptxqjkz00000gn/T/raster10.UAxi4K/scripts/native9.js:121:11
+    at Array.map (<anonymous>)
+    at file:///private/var/folders/wp/mrmvrn056pzd90pjptxqjkz00000gn/T/raster10.UAxi4K/scripts/native9.js:111:33
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.1
+invalid invalidates report and downstream files, exit 1

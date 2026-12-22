@@ -1,0 +1,77 @@
+0|Bánh xe từng vùng trên xám 18%, EV riêng, biên vùng và falloff, Strength 0/1
+1|Vòng hue với 1 điểm trên từng đồ thị, kiểm khép 0/360° và dải xám
+2|Ramp 256, plateau, endpoint, Master rồi R và R rồi Master, C/L trong và ngoài
+3|Ramp EV −1/0/1 và highlight clipping, từng gamut mapping
+4|Hue 0/180°, saturation 0/1, bật giữ sáng trên RGB patches
+5|Bậc xám shadow/mid/high, dịch từng trục ở cùng độ sáng
+6|Ba màu cơ sở và đen, thay riêng 12 hệ số, kiểm bias từng kênh
+7|Điểm đen/trắng vào và ra, gamma giữa, Luma Only trên ramp màu
+8|Từng RGB gain và gamma trên mảng 25/50/75%, đo clipping
+9|Mảng trắng và xám ấm/lạnh, tint khi nhiệt độ không đổi
+10|Contrast âm/dương quanh pivot, gamma và từng output mapping
+11|Ramp ba stop lệch tâm, alpha ở biên, midpoint và đường nội suy
+12|Ramp nhiệt cùng bảng màu, vị trí chuyển dải và đảo chiều
+13|Ramp tại ngưỡng ±1, outline trên vạch 1 px và alpha ẩn
+14|Ba màu cơ sở, Normalize bật/tắt, tint trên trắng và xám
+15|Gamma độc lập R/G/B, hai màu đầu cuối trên bậc xám
+16|Color và tone strength riêng cho từng stock, hai ramp và da
+17|Vùng xanh lá, đỏ và xám bằng sáng, thay từng kênh tách phổ
+18|Portra 800 và stock khác cùng nguồn, tách color và tone, ghi revision
+19|Điểm sáng trên đen và cạnh sáng, đo halo R/G/B hai kích thước
+20|Ba vùng xám, grain từng kênh, tách Amount, stock, kích thước và archived
+21|Từng dải hue độ sáng bằng nhau, kiểm weight trên xám
+22|Cùng ramp và vùng phẳng, phân biệt tone với hạt và lớp phủ
+23|Điểm sáng đơn, cố định rays, thay density và đo từng tia, A/A
+24|Ramp 236–255 và impulse, từng tonemapper, đo bán kính và clipping
+25|Nền xám đều, tâm lệch, falloff từng trục, khung ngang và dọc
+26|Vạch dọc từng pha, palette thực, pitch và cách nội suy bitmap
+27|Ramp hai mức, pattern, bitmap width, Smooth 0 và Sharpen −1
+28|Vạch màu dọc và dòng 1 px, resolution, delay, shift, fringe, luma và saturation
+29|Ô xám đều và glyph, xác định grid, khoảng cách và quyền dùng font
+30|Adaptive và fixed cùng prefix, pattern 0/5/21, distance 1/2, gamma, bước 1/2/3
+31|Cạnh RGB, độ cong tại góc, lưới phosphor và phase scanline
+32|Cạnh đỏ/xanh, đo chroma delay, bandwidth và crosstalk
+33|Điểm LED trên xám, pitch theo từng trục và hình dạng điểm
+34|Ramp đảo trong vùng chọn, Cells, từng stage, kiểm ngoài vùng
+35|Lưới đánh số, UV và Stroke độc lập, Mapped và merge, hai tỉ lệ ảnh
+36|Ô 8/16 px ở biên, xác minh Block 1, bảng lượng tử và phase
+37|Bỏ qua trong ảnh tĩnh. Không suy ra lịch frame từ một PNG
+38|Vạch sáng, bước sóng, phase theo từng trục, seed cố định
+39|Lưới mốc và vạch RGB, đo dịch từng dải với seed và frame ghi nhận
+40|Vạch trong suốt, offset .001/.010/.012 ở hai kích thước, từng kênh
+41|Ramp và sọc tại 0/.001, kiểm pha và đọc lại sau Reset
+42|Lưới bốn góc, Strips và Stone/Kaleidoscope, tâm và số mặt
+43|Điểm đơn trên đen, Density, Range và kích thước min/max, A/A
+44|Map xám 0/50/100%, alpha ở rìa và scale độc lập hai trục
+45|Vạch thẳng, hướng kính và chu kỳ, độ lệch tại ranh giới
+46|Mốc góc và mép, đo dịch lưới theo từng trục
+47|Ô vuông đánh số, kích thước khối và vị trí nguồn trong ô
+48|Vòng đồng tâm và lưới UV, tâm lệch, bước sóng và phase
+49|Checker alpha, signed scale −.31, background alpha 0/.01/1 và origin
+50|Bốn góc đánh số, đường nối và tâm cực
+51|Lưới tâm lệch, bán kính, giá trị âm/dương và biên giữ nguyên
+52|Bốn mốc góc độc lập, ngoài khung, ảnh ngang và dọc
+53|Tia xuyên tâm, góc âm/dương và bán kính falloff
+54|Vạch UV biên trái/phải, tâm và chiều góc
+55|Hai kích thước, scale sợi và hoa văn tách riêng, alpha viền
+56|Cạnh alpha ngang/dọc, đổi hướng nguồn sáng, độ rộng biên
+57|Tear 0 và >0 cùng seed, mép nền và lớp cắt
+58|Mỗi plate đen trên trắng, sáu hue, 35 mực, overprint, registration và grain
+59|Nét mảnh, bản đồ riêng, đo lan mực ở biên trong suốt
+60|Xám phẳng và 4×4 nhiều pha, pitch và diện tích mực riêng, CMYK tách bản
+61|Xám 224 và cạnh, texture scale riêng với distortion 0/.49/1, hai cỡ
+62|Vạch ngang/dọc, hướng nổi, gain và độ rộng ở hai cỡ
+63|Mốc tâm và bốn góc, tách pan/roll/zoom tại cùng thời điểm
+64|Chỉ frame tĩnh. Cần ảnh gốc và trạng thái tích lũy nếu có phụ thuộc lịch sử
+65|Ảnh impulse kèm scan có quyền, scale và hướng nhòe
+66|Lưới chiều sâu, mặt nét, Perspective và khoảng chuyển nét
+67|Impulse lệch tâm, góc, bán kính, đo chiều dài cung
+68|Impulse góc 265°, Length .3/17.46, Box, hai hướng và mask
+69|Vạch xuyên tâm, tâm lệch, độ mờ theo khoảng cách
+70|Samples và Box, Shape giao Range, đo mép mask trên ramp xám
+71|Cạnh sáng/tối, âm, zero và dương, đo overshoot
+72|Impulse alpha, radius từng instance ở hai cỡ, Multiply riêng
+73|Ảnh tham chiếu bố cục, anchor, font có quyền, baseline và tracking
+74|Hai vùng sáng rời và chạm nhau, đo hộp và ngưỡng
+75|Cùng scan RGBA có quyền, Stretch/Fill/tile, alpha Base, Blend If và Hard Light
+76|Mảng xám và bóng tối, chroma, noise floor, tương quan kênh và hai độ phân giải

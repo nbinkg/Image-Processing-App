@@ -1,7 +1,7 @@
 import contract from "./recipe-settings.json" with { type: "json" };
 import { layer, group, graph, validate } from "./graph.js";
 import { names, specs, defaults } from "./spec.js";
-export const factoryVersion = 9;
+export const factoryVersion = 10;
 export const resetDefaults = (id) => defaults(id);
 export function resolveFactory(ref, book = contract, action = "add") {
   if (book.version !== factoryVersion)
@@ -29,7 +29,7 @@ export function resolveFactory(ref, book = contract, action = "add") {
     // without changing a published look. Never consulted by unpack().
     const candidate = action === "candidate" ? s.candidate : null;
     const params = structuredClone({ ...s.params, ...candidate?.params });
-    if (s.paletteId)
+    if (s.paletteId && !candidate?.params?.Swatches)
       params.Swatches = structuredClone(book.palettes[s.paletteId]);
     if (
       s.palette &&
@@ -44,6 +44,7 @@ export function resolveFactory(ref, book = contract, action = "add") {
       ...(instance ? { slot } : {}),
       ...(material ? { material } : {}),
     });
+    if (candidate) delete node.legacy9;
     const fields = Object.fromEntries(
       Object.entries(node.params).map(([k, value]) => [
         k,

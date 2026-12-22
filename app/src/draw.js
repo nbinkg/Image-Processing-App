@@ -187,7 +187,12 @@ export function bitmap(id, d, w, h, p, onPalette) {
   let palette, a, b;
   if (id === 30) {
     ({ palette, a, b } = resolvePalette(p, d));
-    if (p.Palette === "Custom" && palette) p = { ...p, Colors: palette.length };
+    if (
+      palette &&
+      (p.Palette === "Custom" ||
+        (!p.legacy9 && p.Palette.startsWith("Adaptive")))
+    )
+      p = { ...p, Colors: palette.length };
     onPalette?.(paletteHex(p, palette, a, b));
   }
   if (id === 30 && p.Distance === "Luma") {
@@ -611,7 +616,10 @@ export function draw(id, d, w, h, p, base, assets) {
       c.shadowOffsetX = p.ShadowX;
       c.shadowOffsetY = p.ShadowY;
     }
-    let step = p.Pitch || p.Size,
+    const ranged = id === 43 && p.SizeMode === "Range";
+    let step = ranged
+        ? Math.max(1, Math.round(Math.min(w, h) / p.Density))
+        : p.Pitch || p.Size,
       stepX = id === 29 ? Math.max(2, Math.round(step * p.Aspect)) : step;
     c.font = "bold " + step + "px monospace";
     c.textBaseline = "middle";
@@ -656,7 +664,12 @@ export function draw(id, d, w, h, p, base, assets) {
             p.Size *
             0.6 *
             (1 - p.Variation * rand(x, y, p.Seed + 2)) *
-            (p.SizeMode === "Fixed" ? 1 : Math.sqrt(1 - t));
+            (ranged
+              ? mix(p.MinSize, p.MaxSize, t)
+              : p.SizeMode === "Fixed"
+                ? 1
+                : Math.sqrt(1 - t));
+        if (!r) continue;
         c.beginPath();
         if (sprite) {
           c.save();

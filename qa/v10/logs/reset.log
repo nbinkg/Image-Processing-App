@@ -1,0 +1,79 @@
+initial {"diff":[29,13,11,0],"max":[1,1,1,0],"opaque":0,"translucent":53,"clear":0}
+repainted {"diff":[0,0,0,0],"max":[0,0,0,0],"opaque":0,"translucent":0,"clear":0}
+effect:color grading params.Exposure true true
+effect:hue curves params.Target true false
+effect:curves params.Master:1:1 true true
+effect:exposure params.Exposure true true
+effect:hue/saturation params.Hue true true
+effect:color balance params.Red true true
+effect:color matrix params.RR true true
+effect:levels params.Black true true
+effect:rgb gain params.Gamma true true
+effect:color temperature params.Warmth true true
+effect:contrast params.Contrast true true
+effect:gradient map params.Shift true false
+effect:thermal params.Strength true true
+effect:threshold params.Threshold true true
+effect:monochrome params.Red true true
+effect:duotone params.Gamma true true
+effect:instant film params.Amount true true
+effect:infrared film params.Amount true true
+effect:classic film params.Amount true true
+effect:halation params.Threshold true true
+effect:film grain params.Size true true
+effect:black & white params.Amount true true
+effect:vintage film params.Amount true true
+effect:star glow params.Threshold true true
+effect:bloom params.Threshold true true
+effect:vignette params.CenterX true true
+effect:apple ii params.Scale true true
+effect:macpaint params.BitmapWidth true true
+effect:vhs params.Wobble true true
+effect:ascii params.Size true true
+effect:dither params.Colors true true
+effect:crt screen params.Curvature true true
+effect:ntsc params.Bleed true true
+effect:led screen params.Scale true true
+effect:pixel sort params.Low true true
+effect:grid split params.Density true true
+effect:jpeg glitch params.Compression true true
+effect:modulation params.Frequency true true
+effect:glitch params.Angle true true
+effect:rgb shift params.Distance true true
+effect:stripe params.Pitch true true
+effect:crystal prism params.Facets true true
+effect:scatter params.Size true true
+effect:displacement params.Scale true true
+effect:reeded glass params.Pitch true true
+effect:elastic grid params.GridX true true
+effect:cubify params.Scale true true
+effect:ripple params.CenterX true true
+effect:transform params.InputX true true
+effect:polar to rectangular params.CenterX true true
+effect:pinch params.CenterX true true
+effect:perspective params.FOV true true
+effect:swirl params.CenterX true true
+effect:rectangular to polar params.CenterX true true
+effect:paper texture params.Sheet true true
+effect:bevel params.Size true true
+effect:paper cutout params.Columns true true
+effect:risograph params.Grain true true
+effect:ink bleed params.Spread true true
+effect:halftone screen params.Frequency true true
+effect:paper scan params.Amount true true
+effect:emboss params.Angle true true
+effect:camera shake params.Pan true true
+effect:motion trails params.Angle true true
+effect:texture blur params.Scale true true
+effect:depth of field params.CenterX true true
+effect:circular blur params.CenterX true true
+effect:motion blur params.Length true true
+effect:radial blur params.CenterX true true
+effect:zoom blur params.CenterX true true
+effect:blur/sharp params.Radius true true
+effect:gaussian blur params.Radius true true
+effect:text params.Size true true
+effect:blob tracker params.Tolerance true true
+effect:layer mix params.Zoom true true
+effect:noise params.Amount true true
+PASS Add and Reset panels and canvas 76

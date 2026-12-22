@@ -37,7 +37,7 @@ function paperAlpha(mode, x, y, size, seed, w, h) {
     );
   return 1;
 }
-export function surface(mode, x, y, size, seed, luma) {
+export function surface(mode, x, y, size, seed, luma, footprint = 0) {
   let u = x / (size || 1),
     v = y / (size || 1),
     a = rand(u | 0, v | 0, seed);
@@ -52,7 +52,9 @@ export function surface(mode, x, y, size, seed, luma) {
     case "Fibres":
       return (
         0.5 +
-        0.2 * (rand((u * 24) | 0, (v * 25) | 0, seed) - 0.5) +
+        (footprint ? Math.min(1, size / (24 * footprint)) : 1) *
+          0.2 *
+          (rand((u * 24) | 0, (v * 25) | 0, seed) - 0.5) +
         0.09 * (rand((u * 10) | 0, (v * 2) | 0, seed + 1) - 0.5)
       );
     case "Cotton":
@@ -379,7 +381,115 @@ export function sampler(w, h, p, assets) {
     return mix(table[a], table[Math.min(a + 1, 255)], pos - a) / 255;
   };
 }
+// Fractional offsets use associated alpha. Missing coverage falls back
+// to the current pixel instead of leaking a hidden border colour.
+function channelAt(d, w, h, x, y, k, fallback) {
+  x = clamp(x, w - 1);
+  y = clamp(y, h - 1);
+  const u = Math.floor(x),
+    v = Math.floor(y),
+    i = 4 * (v * w + u),
+    dx = u + 1 < w ? 4 : 0,
+    dy = v + 1 < h ? w * 4 : 0;
+  const sample = (j) => fallback + (d[j + k] - fallback) * (d[j + 3] / 255);
+  return mix(
+    mix(sample(i), sample(i + dx), x - u),
+    mix(sample(i + dy), sample(i + dy + dx), x - u),
+    y - v,
+  );
+}
+// Raster approximation: a static tape frame sampled on a horizontal
+// signal grid, with luma detail and delayed chroma processed separately.
+function tape(d, w, h, p) {
+  const out = d.slice(),
+    pitch = w / p.Resolution,
+    radius = p.Softness * pitch,
+    gain = 1 + (rand(0, 1, p.Seed) - 0.5) * p.Flicker,
+    shift = p.VerticalJump * h * 0.01 * (rand(1, 2, p.Seed) - 0.5);
+  const sample = new Float64Array(3),
+    color = new Float64Array(3);
+  for (let y = 0, i = 0; y < h; y++) {
+    const displacement =
+      pitch *
+      (p.Wobble * (Math.sin(y * 0.042) + (rand(y, 0, p.Seed) - 0.5)) +
+        p.Distortion * 3 * Math.sin((y * 21) / h) +
+        30 * p.Crease * Math.exp(-(((y / h - 0.8) * 28) ** 2)) +
+        p.Tracking * 6 * (rand(y >> 3, 1, p.Seed) - 0.5));
+    for (let x = 0; x < w; x++, i += 4) {
+      const u =
+          (Math.floor((x + 0.5) / pitch) + 0.5) * pitch - 0.5 + displacement,
+        v = y + shift;
+      if (lum(d, i) / 255 < p.Threshold || !d[i + 3]) continue;
+      for (let k = 0; k < 3; k++) {
+        const f = d[i + k],
+          c = channelAt(d, w, h, u, v, k, f),
+          left = channelAt(d, w, h, u - radius, v, k, f),
+          right = channelAt(d, w, h, u + radius, v, k, f);
+        sample[k] =
+          (2 * c + left + right) / 4 +
+          p.Sharpening * (c - (left + right) / 2) +
+          (c - left) * p.Ringing;
+        const offset =
+          pitch * (p.ColorDelay + (k - 1) * (p.Fringing + p.ColorShift * 3)) +
+          (k - 1) * p.Bleed;
+        color[k] = mix(
+          sample[k],
+          channelAt(d, w, h, u - offset, v, k, f),
+          p.ColorBlend,
+        );
+      }
+      const L = lum(sample, 0),
+        C = lum(color, 0),
+        noise =
+          (rand(x, y, p.Seed) - 0.5) * p.Noise * 50 +
+          (rand(x, y, p.Seed + 3) < p.Sparkle * 0.012 ? 160 : 0);
+      for (let k = 0; k < 3; k++) {
+        const value =
+          (p.Signal === "Chroma" ? lum(d, i) : L) * gain +
+          noise +
+          (p.Signal === "Luma" ? 0 : (color[k] - C) * p.Saturation);
+        out[i + k] =
+          (rand(y, x >> 6, p.Seed) < p.Dropout
+            ? mix(value, 230, 0.65)
+            : value) * (k === 0 ? p.Red : k === 1 ? p.Green : p.Blue);
+      }
+    }
+  }
+  return out;
+}
+function scanPaper(d, w, h, p) {
+  const o = d.slice(),
+    unit = Math.min(w, h),
+    tex = ((p.TextureScale * unit) / 512) * (p.Scale / 35),
+    amp = p.Distortion,
+    frequency = p.DistortionScale / unit;
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      const t = rand(Math.floor(x / tex), Math.floor(y / tex), p.Seed) - 0.5,
+        f = Math.sin(x * frequency * 0.07 + Math.cos(y * frequency * 0.13)),
+        g = Math.cos(y * frequency * 0.11 + Math.sin(x * frequency * 0.09)),
+        relief = (t * 24 + 5 * f * g) * (p.Mode === "White" ? 1 : -1);
+      for (let k = 0; k < 3; k++) {
+        const src = channelAt(d, w, h, x + amp * f, y + amp * g, k, d[i + k]);
+        const z = (src / 255 - 0.5) * 2;
+        // Bounded contrast curve with slope Contrast at the pivot.
+        const tone =
+          p.Contrast === 0
+            ? 0.5
+            : 0.5 +
+              (0.5 * z * p.Contrast) / (1 + (p.Contrast - 1) * Math.abs(z));
+        const lit =
+          p.Brightness >= 0
+            ? mix(tone, 1, p.Brightness)
+            : tone * (1 + p.Brightness);
+        o[i + k] = mix(d[i + k], 255 * lit + relief, p.Amount);
+      }
+    }
+  return o;
+}
+
 export function spatial(id, d, w, h, p, base, assets) {
+  if (id === 28 && !p.legacy9) return tape(d, w, h, p);
   if (id === 36) return jpeg(d, w, h, p);
   const map = id === 44 || p.Map === "Scan" ? sampler(w, h, p, assets) : null;
 
@@ -618,12 +728,14 @@ export function spatial(id, d, w, h, p, base, assets) {
           }
           // Pixel centers in the new bounded transform are offset by half a
           // pixel. Keep the old clamp/transparent behavior in old graphs.
-          if (id === 49 && p.BackgroundAlpha > 0) {
+          if (id === 49 && (!p.legacy9 || p.BackgroundAlpha > 0)) {
             if (!p.Axes) {
               U += (0.5 * (cs + sn) * (p.Mirror ? -1 : 1)) / z;
               V += (0.5 * (cs - sn)) / z;
             }
-            blank = U < 0 || V < 0 || U >= w || V >= h;
+            blank =
+              (p.Transparent || p.BackgroundAlpha > 0) &&
+              (U < 0 || V < 0 || U >= w || V >= h);
             U -= 0.5;
             V -= 0.5;
           } else blank = p.Transparent && (U < 0 || U >= w || V < 0 || V >= h);
@@ -717,9 +829,20 @@ export function spatial(id, d, w, h, p, base, assets) {
             V + l * vert + ry * h + (p.Stretch - 1) * Y * l,
           );
           v = d[z + k];
-          v = d[i + 3]
-            ? (v * d[z + 3]) / 255 + d[i + k] * (1 - d[z + 3] / 255)
-            : 0;
+          if (!p.legacy9)
+            v = channelAt(
+              d,
+              w,
+              h,
+              U + l * off + rx * w + (p.Stretch - 1) * X * l,
+              V + l * vert + ry * h + (p.Stretch - 1) * Y * l,
+              k,
+              d[i + k],
+            );
+          else
+            v = d[i + 3]
+              ? (v * d[z + 3]) / 255 + d[i + k] * (1 - d[z + 3] / 255)
+              : 0;
         }
         switch (id) {
           case 45:
@@ -811,6 +934,7 @@ export function spatial(id, d, w, h, p, base, assets) {
   return o;
 }
 export function print(id, d, w, h, p, base, assets, blend) {
+  if (id === 61 && !p.legacy9) return scanPaper(d, w, h, p);
   const scan = p.Source === "Scan" ? assets?.[p.Scan] : null;
   if (id === 75 && p.Source === "Scan" && !scan)
     throw Error("Relink scan: " + (p.Scan || "choose a file"));
@@ -892,6 +1016,10 @@ export function print(id, d, w, h, p, base, assets, blend) {
   };
 
   if (id === 58) {
+    const normalized = !p.legacy9 && p.NormalizedRegistration;
+    const pitch = p.legacy9
+      ? p.GrainSize
+      : (p.GrainSize * p.GrainScale * Math.min(w, h)) / 256;
     const plates = ["A", "B", "C", "D"].flatMap((q, j) => {
       if (!p["Enable" + q] || !(p.Solo === "All" || p.Solo === q)) return [];
       const offset = q === "B" ? "" : q;
@@ -904,8 +1032,8 @@ export function print(id, d, w, h, p, base, assets, blend) {
               p[q + k],
             ]),
           ),
-          dx: p["Shift" + offset + "X"],
-          dy: p["Shift" + offset + "Y"],
+          dx: p["Shift" + offset + "X"] * (normalized ? w : 1),
+          dy: p["Shift" + offset + "Y"] * (normalized ? h : 1),
           ink: [ia, ib, ic, inkD][j],
           seed: p.Seed + Math.max(0, j - 1),
         },
@@ -913,17 +1041,23 @@ export function print(id, d, w, h, p, base, assets, blend) {
     });
     for (let y = 0, i = 0; y < h; y++)
       for (let x = 0; x < w; x++, i += 4) {
-        const X = (x / p.GrainSize) | 0,
-          Y = (y / p.GrainSize) | 0;
+        const X = (x / pitch) | 0,
+          Y = (y / pitch) | 0;
         let r = paper[0],
           g = paper[1],
           b = paper[2];
         for (const { q, weights, dx, dy, ink, seed } of plates) {
-          const amount = density(
-            weights,
-            at(x + dx, y + dy),
-            q === "B" ? grain(Y, X, seed) : grain(X, Y, seed),
-          );
+          const texture = p.Grain
+            ? q === "B"
+              ? grain(Y, X, seed)
+              : grain(X, Y, seed)
+            : 0.5;
+          const grainValue = p.legacy9
+            ? texture
+            : 0.5 +
+              clamp(0.5 + (texture - 0.5) * p.GrainContrast) * 0.25 -
+              0.125;
+          const amount = density(weights, at(x + dx, y + dy), grainValue);
           r *= mix(1, ink[0] / 255, amount);
           g *= mix(1, ink[1] / 255, amount);
           b *= mix(1, ink[2] / 255, amount);
@@ -949,9 +1083,22 @@ export function print(id, d, w, h, p, base, assets, blend) {
         ) / 255;
     for (let y = 0, i = 0; y < h; y++)
       for (let x = 0; x < w; x++, i += 4) {
-        const xx = (x - w / 2) * cos + (y - h / 2) * sin + w / 2,
+        let xx = (x - w / 2) * cos + (y - h / 2) * sin + w / 2,
           yy = (y - h / 2) * cos - (x - w / 2) * sin + h / 2,
           t = lum(d, i) / 255;
+        if (!p.legacy9 && p.Source !== "Scan") {
+          const size = Math.max(w, h);
+          const fill =
+            p.Fit === "Fill" && p.Source !== "Base" && p.Source !== "Frame";
+          const sx = fill ? size : w,
+            sy = fill ? size : h;
+          xx = (xx - w / 2) / p.Zoom + sx / 2;
+          yy = (yy - h / 2) / p.Zoom + sy / 2;
+          if (p.Fit === "Tile") {
+            xx = ((xx % w) + w) % w;
+            yy = ((yy % h) + h) % h;
+          } else if (xx < 0 || xx >= sx || yy < 0 || yy >= sy) continue;
+        }
         let z = p.Source === "Scan" ? lookup(xx, yy) : at(xx, yy);
         if (z < 0) continue;
         if (
@@ -970,7 +1117,16 @@ export function print(id, d, w, h, p, base, assets, blend) {
               ? 0
               : p.Source === "Frame"
                 ? 245
-                : 255 * surface(p.Source, xx, yy, p.Scale, p.Seed, t);
+                : 255 *
+                  surface(
+                    p.Source,
+                    xx,
+                    yy,
+                    p.Scale,
+                    p.Seed,
+                    t,
+                    p.legacy9 ? 0 : 512 / (Math.min(w, h) * p.Zoom),
+                  );
         let under = p.Source === "Scan" ? scan.data : base;
         if (p.Source !== "Scan" && p.Source !== "Base") {
           if (
@@ -1031,7 +1187,8 @@ export function print(id, d, w, h, p, base, assets, blend) {
         const amount =
           strength *
           factor *
-          (p.Source === "Scan" ||
+          ((!p.legacy9 && p.Source === "Base") ||
+          p.Source === "Scan" ||
           p.Source === "Relief" ||
           materials.has(p.Source)
             ? under[z + 3] / 255

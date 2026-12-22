@@ -73,6 +73,7 @@ function lab(r, g, b) {
   ];
 }
 function grade(d, o, p, co, names) {
+  if (!p.legacy9 && !p.Strength && !p.ShowZones) return d;
   const tint = names
     .concat(["Tint"])
     .map((k) => lab(...co[k].map((v) => linear[v])));
@@ -242,6 +243,10 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
       ? { "8 mm": 2.4, "16 mm": 1.6, "35 mm": 0.75, 120: 0.45 }[p.Format] || 1
       : 1) *
     (id === 20 && p.RelativeScale ? Math.min(w, h) / 512 : 1);
+  // Independent grains smaller than a display pixel contribute in
+  // proportion to their RMS area coverage, not as one full-size sample.
+  const coverage =
+    id === 20 && !p.legacy9 && p.RelativeScale ? Math.min(1, grainSize) : 1;
   let zoneTable;
   if (id === 0) {
     zoneTable = Array.from({ length: 256 }, (_, j) => {
@@ -600,8 +605,10 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
         }
         case 20:
         case 76:
+          if (t < p.Floor) break;
           v +=
             p.Amount *
+            coverage *
             135 *
             (t < 0.5
               ? mix(p.Shadows, p.Mids, t * 2)
