@@ -1,0 +1,30 @@
+{
+  "engine": {
+    "jpeg": "1b5ef74740e639463b6e7b23efa72500406385be7750dccaa63d1ffeba12b3f6",
+    "core": "37b4c6be31e9f90f906c102b596ffecc46d2804b39ad2b523ef5a3344db6a66c",
+    "tone": "7892900d6d09b02128795df1236981bb79f8203be1fd1260972f89bbba46e25d",
+    "spatial": "9f89dab0e4dc6cbdc781ae2aaafb3e5ff12d0d4c0a72ee332ffa708726416800",
+    "draw": "3826046efa0951cfef9e4335ad345a3565eb10a29b38f012ec816d4384cf31a2",
+    "blur": "a19d26c136a8d302255ebac7649c9575bdf32bf8e1dafd9fbadcb479cecfe7a7",
+    "spec": "40f47e14a5245ef5fc2d542fecfc90ed4152f6abcb29b21eccf9d2ae8ea4a85f",
+    "graph": "f60d70cfc8f7ad8de91e6fcd692b133b4686e8cff14471f61a5e9c92d97023ca",
+    "render": "7d804acd3608d58bd15392857cd671582ee923e95e9e06876f0f383ce9536ce5",
+    "recipes": "04abf9f042d1d53097e4146e3d8dff8574e258e631f520b6787c5c540264745a",
+    "io": "ae5930b50df5bd302463968510167a141e938fe59543e13a6d2bfb9a4eb2c6d9",
+    "worker": "4ec2ba59410787d2f32ca4457fa87eee1989247b1bf63e1b6badcbbebd59fbbb",
+    "proxy": "d59215a4d91c2f6a37726a1e13c3398b995d218977b8e2692e0e2b8d6ca06e2b"
+  },
+  "recipes": "39e38aa046aaabfdb1149a2dec41b5c8efb20352e8c04936eb992acff21921a2",
+  "controls": "8eba0583d7e5885800fe39462544cb49fb4ce855db7c183b47bdfedf59283877",
+  "measure": "afee671e98691b9c55a64c1a127315d89d21b682d314aed82829205fa645910f",
+  "comparator": "d3edaecd20ffe407637d9c2627ce54b417275e6b53faf32a0508464b697397cb",
+  "checks": {
+    "rgbaMismatch": 0,
+    "widthMismatch": 0,
+    "heightMismatch": 0,
+    "restorationMismatch": 0,
+    "reference": "BLOCKED_REFERENCE",
+    "holdout": "384x512. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
+  },
+  "frozenAt": "2026-12-22T05:32:50.866Z"
+}

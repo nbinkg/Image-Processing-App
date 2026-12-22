@@ -48,3 +48,9 @@ Yêu cầu trực tiếp từ e36fae0 trên Raster ảnh tĩnh. Giữ nhận di�
 - [Ma trận](../../../../qa/v3/index.html) tách UX, Control, Recipe, Output. 77 panel Add/Reset, 142 thứ tự Explore và 1 footer chưa mở được. 129 nhóm trùng thêm trạng thái con và blend/opacity ngoài. Chưa xác minh hết setting, mode, mask và asset. Hai PNG hãng chỉ đo ngoại hình, 0 PNG xác nhận cùng trạng thái. [Bằng chứng, sai khác và capture cần thêm](../../../../qa/v3/README.md). Chưa kiểm Windows thật.
 
 Kiểm bổ sung [node tests/reset.js](../../../../qa/v3/reset.json) trên logo ORBITAL. 76/76 effect cho đổi canvas với một control và Reset trả lại giá trị cùng hash. Khi stack trống, lần đọc canvas đầu lệch 53 giá trị RGB bán trong suốt tối đa 1/255, alpha giữ nguyên. PNG tải ngay khớp RGBA nguồn.
+
+### Bảo trì 0.4 từ 6dad42a · 22/12/2026 · verification
+
+Yêu cầu trực tiếp về alpha, blend, blur, mask, màu, in, biến dạng, recipe và editor offline. Đã giữ skin, chỉ ảnh tĩnh. Graph 4 mở file cũ thành bản sao, chưa đảm bảo giữ hình. Đã kiểm npm ci, 50 test, build tái lập HTML, e2e, offline, editor, phím, flows và npm run qa trên bản sao sạch. Kiểm riêng toàn catalog, 76 Add/Reset, 4K, batch 20, 100 Replace và 50 Undo/Redo. [Số liệu và giới hạn](../../../../qa/v4/README.md).
+
+220 ID × 3 nguồn qua so Worker và PNG. Đã tải 219 project và 219 PNG qua HTML, Frame Drop chỉ bypass. TIDAL sau khóa có 12/12 canvas Chrome trùng PNG tải. Receipt lệch Node 72 pixel. Hai PNG cũ chỉ đo ngoại hình. Chưa có ảnh hãng cùng trạng thái. [Tra theo ID](../../../../qa/v4/runs/qa4-6dad42a-01/index.html). Chưa deploy.

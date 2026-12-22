@@ -44,6 +44,85 @@ function labEdit(d, i, p, curves) {
   d[i + 1] = encode(-1.268438 * l + 2.6097574 * m - 0.3413194 * s);
   d[i + 2] = encode(-0.00419609 * l - 0.70341861 * m + 1.7076147 * s);
 }
+// Zone boundaries are stops relative to 18% linear grey. Normalize crossing pivots
+// in evaluation only, leaving their editable values intact.
+export function zoneWeights(ev, p) {
+  const edges = [
+    p.BlackShadow,
+    p.ShadowLight,
+    p.LightHighlight,
+    p.HighlightSpecular,
+  ].sort((a, b) => a - b);
+  const s = edges.map((v) => {
+    let f = clamp(0.5 + (ev - v) / p.Falloff);
+    return f * f * (3 - 2 * f);
+  });
+  return [1 - s[0], s[0] - s[1], s[1] - s[2], s[2] - s[3], s[3]];
+}
+function lab(r, g, b) {
+  let l = Math.cbrt(0.41222147 * r + 0.53633254 * g + 0.05144599 * b),
+    m = Math.cbrt(0.2119035 * r + 0.68069955 * g + 0.10739695 * b),
+    s = Math.cbrt(0.08830246 * r + 0.28171884 * g + 0.6299787 * b);
+  return [
+    0.21045426 * l + 0.79361779 * m - 0.00407205 * s,
+    1.9779985 * l - 2.4285922 * m + 0.4505937 * s,
+    0.025904 * l + 0.7827718 * m - 0.80867577 * s,
+  ];
+}
+function grade(d, o, p, co, names) {
+  const tint = names
+    .concat(["Tint"])
+    .map((k) => lab(...co[k].map((v) => linear[v])));
+  const zones = Array.from({ length: 2049 }, (_, j) => {
+    const weights = zoneWeights(Math.log2(Math.max(1e-6, j / 2048) / 0.18), p);
+    let ev = p.Exposure,
+      sat = 0,
+      a = tint[5][1],
+      b = tint[5][2],
+      lift = tint[5][0] - 0.6,
+      debug = [0, 0, 0];
+    for (let k = 0; k < 5; k++) {
+      const f = weights[k];
+      ev += p[names[k] + "EV"] * f;
+      sat += p[names[k] + "Sat"] * f;
+      a += tint[k][1] * f;
+      b += tint[k][2] * f;
+      lift += (tint[k][0] - 0.6) * f;
+      for (let z = 0; z < 3; z++)
+        debug[z] +=
+          f *
+          [
+            [40, 41, 129],
+            [33, 168, 246],
+            [76, 213, 144],
+            [255, 171, 24],
+            [255, 66, 94],
+          ][k][z];
+    }
+    return { ev: 2 ** (ev / 3), sat: sat * p.Saturation, a, b, lift, debug };
+  });
+  for (let i = 0; i < d.length; i += 4) {
+    const r = linear[d[i]],
+      g = linear[d[i + 1]],
+      b = linear[d[i + 2]],
+      zone = zones[Math.round(2048 * (0.2126 * r + 0.7152 * g + 0.0722 * b))];
+    if (p.ShowZones) {
+      o.set(zone.debug, i);
+      continue;
+    }
+    let [L, A, B] = lab(r, g, b);
+    L = (L + (p.PreserveLightness ? 0 : zone.lift * p.Strength)) * zone.ev;
+    A = zone.ev * (A * zone.sat + zone.a * p.Strength);
+    B = zone.ev * (B * zone.sat + zone.b * p.Strength);
+    const l = (L + 0.39633778 * A + 0.21580376 * B) ** 3,
+      m = (L - 0.10556135 * A - 0.06385417 * B) ** 3,
+      s = (L - 0.08948418 * A - 1.29148555 * B) ** 3;
+    o[i] = encode(4.07674166 * l - 3.30771159 * m + 0.23096993 * s);
+    o[i + 1] = encode(-1.268438 * l + 2.6097574 * m - 0.3413194 * s);
+    o[i + 2] = encode(-0.00419609 * l - 0.70341861 * m + 1.7076147 * s);
+  }
+  return o;
+}
 export function tone(id, d, w, h, p) {
   let o = d.slice(),
     co = Object.fromEntries(
@@ -52,6 +131,9 @@ export function tone(id, d, w, h, p) {
         .map(([k, v]) => [k, rgb(v)]),
     );
   const zoneNames = ["Blacks", "Shadows", "Mids", "Highlights", "Specular"];
+  if (id === 0 && p.Model === "Oklab") return grade(d, o, p, co, zoneNames);
+  let grainSize =
+    p.Size * (id === 20 && p.RelativeScale ? Math.min(w, h) / 512 : 1);
   let zoneTable;
   if (id === 0) {
     zoneTable = Array.from({ length: 256 }, (_, j) => {
@@ -163,7 +245,8 @@ export function tone(id, d, w, h, p) {
     }
     if (id === 20 || id === 76) {
       let size =
-        p.Size * ({ "8 mm": 2.4, "16 mm": 1.6, "35 mm": 0.75 }[p.Format] || 1);
+        grainSize *
+        ({ "8 mm": 2.4, "16 mm": 1.6, "35 mm": 0.75 }[p.Format] || 1);
       a = rand(Math.floor(x / size), Math.floor(z / size), p.Seed) - 0.5;
       if (p.Crystals)
         a = mix(a, Math.sign(a) * Math.sqrt(Math.abs(a) * 0.5), p.Crystals);
@@ -345,7 +428,11 @@ export function tone(id, d, w, h, p) {
               : mix(p.Mids, p.Highlights, t * 2 - 1)) *
             mix(
               a,
-              rand((x / p.Size) | 0, (z / p.Size) | 0, p.Seed + 1 + k) - 0.5,
+              rand(
+                Math.floor(x / grainSize),
+                Math.floor(z / grainSize),
+                p.Seed + 1 + k,
+              ) - 0.5,
               p.Chroma,
             ) *
             (id === 20 ? mix(1, 4 * t * (1 - t), p.Midtones) : 1);

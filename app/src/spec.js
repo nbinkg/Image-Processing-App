@@ -786,8 +786,29 @@ extend(75, {
   InternalBlend: opt("Normal|Hard Light|Screen|Multiply|Overlay"),
 });
 export function inactive(id, key, p) {
-  if (id === 36 && key === "Mismatch" && !p.QuantDamage)
-    return "Increase Quant Damage in the quantization table first.";
+  if (
+    id === 36 &&
+    ["QPosition", "QValue", "Mismatch"].includes(key) &&
+    !p.QuantDamage
+  )
+    return "Increase Quant Damage first.";
+  if (id === 36 && key === "Mismatch" && !p.Dequantize)
+    return "Enable Dequantize first.";
+  if (id === 53 && ["Frequency", "Phase"].includes(key) && !p.Amplitude)
+    return "Increase amplitude first.";
+  if (id === 46 && ["Seed", "NoiseSize"].includes(key) && !p.NoiseBlend)
+    return "Increase noise blend first.";
+  if (id === 73 && key === "Size" && p.RelativeSize)
+    return "Set relative size to zero for pixels.";
+  if (id === 34 && key === "ColorBands" && !p.StripeMix)
+    return "Increase stripe mix first.";
+  if (
+    id === 26 &&
+    p.Mode === "Mono" &&
+    ["Saturation", "Priority"].includes(key)
+  )
+    return "Choose a color mode.";
+
   if (id === 25 && key === "Angle" && p.Shape === "Ellipse" && p.Aspect === 1)
     return "Change Aspect or Shape to rotate an asymmetric vignette.";
   if (
@@ -806,7 +827,7 @@ export function inactive(id, key, p) {
     return "Increase Breaks first.";
   if (id === 42 && key === "Seed" && !p.Irregularity)
     return "Increase Irregularity first.";
-  if (id === 43 && key === "Rotation" && p.Shape !== "Brush")
+  if (id === 43 && key === "Rotation" && !["Brush", "Sprite"].includes(p.Shape))
     return "Choose Brush to rotate the marks.";
   if (
     id === 0 &&
@@ -1071,3 +1092,122 @@ extend(4, { InvertColors: false, PreserveLightness: true }, 3);
 specs[10].controls.Contrast.label = "Contrast strength";
 specs[10].controls.Pivot.label = "Pivot point";
 specs[30].controls.Strength.max = 2;
+
+// Still renderer 4. Only explicit measured units are converted in the recipe data.
+const add4 = (id, fields) => extend(id, fields, 4);
+add4(72, {
+  Aspect: n(0, -2, 2),
+  InternalBlend: opt(
+    "Normal|Multiply|Screen|Subtract|Lighten|Darken|Overlay|Soft light|Color Dodge|Color Burn|Hard Light",
+  ),
+});
+specs[72].controls.Aspect.label = "Aspect · X / Y";
+specs[71].controls.Strength.max = 5;
+specs[71].controls.Strength.label = "Sharpen (+) / blur (−)";
+add4(71, { Threshold: n(1, 0, 1, 0.001), Ringing: n(0.2) });
+add4(68, {
+  Box: false,
+  EnableMask: false,
+  ...Object.fromEntries(
+    Object.entries({
+      MaskX: n(0.5),
+      MaskY: n(0.5),
+      MaskRadius: n(0.35, 0.01, 4),
+      MaskFalloff: n(2, 0.5, 6, 0.1),
+      MaskStretch: n(0, 0, 5),
+      MaskRotation: angle(),
+      InvertMask: false,
+      DebugMask: false,
+    }).map(([k, v]) => [k, when(v, "EnableMask", true)]),
+  ),
+});
+add4(0, {
+  Model: opt("Oklab|Classic"),
+  PreserveLightness: true,
+  BlackShadow: n(-4, -8, -1, 0.01, "EV"),
+  ShadowLight: n(0, -3, 1.5, 0.01, "EV"),
+  LightHighlight: n(1.2, 0, 2.4, 0.01, "EV"),
+  HighlightSpecular: n(2, 0.5, 2.5, 0.01, "EV"),
+});
+for (let k of [
+  "BlackShadow",
+  "ShadowLight",
+  "LightHighlight",
+  "HighlightSpecular",
+  "PreserveLightness",
+])
+  specs[0].controls[k].when = ["Model", "Oklab"];
+for (let k of ["Pivot", "ZoneMix"])
+  specs[0].controls[k].when = ["Model", "Classic"];
+specs[0].controls.Falloff.max = 2.5;
+add4(20, { RelativeScale: true });
+specs[34].controls.CellSize.label = "Cell length";
+add4(34, {
+  CellWidth: int(1, 1, 32, "px"),
+  StripeMix: n(0),
+  ColorBands: int(8, 2, 64),
+});
+add4(36, {
+  ACGain: n(1, -2, 2),
+  QPosition: int(-1, -1, 63),
+  QValue: int(16, 1, 255),
+  Target: opt("Both|Luma|Chroma"),
+  InverseDCT: true,
+  Dequantize: true,
+  ToRGB: true,
+});
+specs[36].controls.Mismatch.unit = "%";
+specs[36].controls.Block.label = "Corruption region";
+add4(46, { NoiseSize: n(4, 0.1, 32), NoiseBlend: n(0), Seed: seed });
+add4(53, {
+  Amplitude: n(0, -360, 360, 0.1, "°"),
+  Frequency: n(4, 0, 100, 0.1),
+  Phase: angle(),
+});
+add4(52, {
+  CameraZoom: n(0, -5, 5),
+  FOV: n(60, 10, 170, 1, "°"),
+  CameraX: n(0, -2, 2),
+  CameraY: n(0, -2, 2),
+  RotateX: n(0, -90, 90, 1, "°"),
+  RotateY: n(0, -90, 90, 1, "°"),
+  RotateZ: angle(),
+});
+add4(58, {
+  Solo: opt("All|A|B|C|D"),
+  EnableD: false,
+  InkD: when("#182932", "EnableD", true),
+  ShiftDX: when(int(1, -100, 100, "px"), "EnableD", true),
+  ShiftDY: when(int(0, -100, 100, "px"), "EnableD", true),
+  DRed: when(n(0.4, -2, 3), "EnableD", true),
+  DGreen: when(n(0.4, -2, 3), "EnableD", true),
+  DBlue: when(n(0.2, -2, 3), "EnableD", true),
+});
+add4(73, {
+  Weight: opt("Bold|Regular"),
+  Italic: false,
+  RelativeSize: n(0, 0, 0.6, 0.001),
+  Anchor: opt("Middle|Top"),
+});
+add4(74, {
+  Caption: false,
+  CaptionSize: when(int(14, 6, 48, "px"), "Caption", true),
+  Connections: opt("None|Solid|Dashed"),
+});
+choices(43, "Shape", "Sprite");
+add4(43, {
+  Scan: { type: "scan", value: "", when: ["Shape", "Sprite"] },
+  ColorKey: false,
+  Key: when("#ffffff", "ColorKey", true),
+  Tolerance: when(n(0.1), "ColorKey", true),
+  ShadowOpacity: n(0),
+  ShadowBlur: px(4, 40),
+  ShadowX: int(3, -100, 100, "px"),
+  ShadowY: int(3, -100, 100, "px"),
+  ShadowColor: "#000000",
+});
+add4(26, {
+  Exposure: n(0, -2, 2, 0.01, "EV"),
+  Saturation: n(1, 0, 2),
+  Scanlines: n(0),
+});

@@ -1,10 +1,18 @@
+import {
+  root as resultsRoot,
+  scratch,
+  identity,
+  artifact,
+  hash,
+} from "../scripts/case.js";
+fs.mkdirSync(resultsRoot, { recursive: true });
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { lock, sha } from "../scripts/lock.js";
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v3/lock.json"),
+  fs.readFileSync("qa/v4/lock.json"),
 );
 assert.deepEqual(lock, expected);
 const server = await createServer({
@@ -85,7 +93,7 @@ try {
     console.log(name, "220 preview / PNG byte checks");
   }
   fs.writeFileSync(
-    "qa/v3/workers.json",
+    resultsRoot + "workers.json",
     JSON.stringify({ chrome: browser.version(), frozenAt, rows }, null, 2),
   );
 } finally {

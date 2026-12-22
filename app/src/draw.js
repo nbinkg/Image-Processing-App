@@ -33,16 +33,31 @@ export function bitmap(id, d, w, h, p) {
               : ["#031c0b", "#74ff90"]
           ).map(rgb)
         : null;
-  let [a, b] = {
-    Adaptive: ["#000000", "#ffffff"],
-    Custom: [p.Dark, p.Light],
-    Sunset: ["#301040", "#ffb466"],
-    Game: ["#0c3426", "#ccde69"],
-    Forest: ["#11221a", "#c1eeaa"],
-    Mono: ["#101010", "#ffffff"],
-    Ocean: ["#101037", "#37ebff"],
-  }[p.Palette || "Mono"].map(rgb);
-  let palette;
+  let palette, a, b;
+  if (id === 30) {
+    const swatches = {
+      Sunset: "210c32 462951 903354 d8495f ff8950 ffc566 ffe2ab",
+      Game: "123834 2d574c 479671 84be58 d6ed87",
+      Forest: "10221b 404229 12675a 4d874a 879e64 e3c57c dff3bc",
+      Mono: "101010 303030 585858 777777 a0a0a0 d9d9d9 ffffff",
+      Ocean: "101037 1e225e 513986 005e87 0084aa 1bafb5 37ebff",
+    };
+    if (swatches[p.Palette]) {
+      const base = swatches[p.Palette].split(" ").map((v) => rgb("#" + v));
+      palette = Array.from({ length: p.Colors }, (_, i) => {
+        const u = (i * (base.length - 1)) / (p.Colors - 1),
+          j = Math.floor(u);
+        return base[j].map((v, k) =>
+          Math.round(mix(v, base[Math.min(j + 1, base.length - 1)][k], u - j)),
+        );
+      });
+      a = palette[0];
+      b = palette.at(-1);
+    } else {
+      a = rgb(p.Dark);
+      b = rgb(p.Light);
+    }
+  }
   if (p.Palette === "Adaptive") {
     let samples = [];
     const stride = Math.max(1, Math.ceil((w * h) / 32000));
@@ -97,7 +112,32 @@ export function bitmap(id, d, w, h, p) {
             : p.Pattern === "Lines"
               ? (v % 4) / 4
               : q;
-        t = mix(t, Math.max(d[j], d[j + 1], d[j + 2]) / 255, p.Priority);
+        if (p.Mode !== "Monochrome" && colors.length > 2) {
+          let best = Infinity,
+            color;
+          const target =
+            (t + (q - 0.5) * p.Dither * 0.28) * 255 * 2 ** p.Exposure;
+          for (const ink of colors) {
+            const diff = ink.reduce(
+              (s, v, k) =>
+                s +
+                (v -
+                  target -
+                  (d[j + k] - t * 255) * p.Saturation * 2 ** p.Exposure) **
+                  2,
+              0,
+            );
+            const err = mix((lum(ink, 0) - target) ** 2, diff / 3, p.Priority);
+            if (err < best) {
+              color = ink;
+              best = err;
+            }
+          }
+          for (let k = 0; k < 3; k++)
+            o[i + k] = color[k] * (v % 2 ? 1 - p.Scanlines : 1);
+          continue;
+        }
+        t = clamp(t * 2 ** p.Exposure * (v % 2 ? 1 - p.Scanlines : 1));
         o.set(
           colors[
             Math.round(
@@ -106,6 +146,33 @@ export function bitmap(id, d, w, h, p) {
           ],
           i,
         );
+      }
+      if (id === 30 && palette && p.Distance !== "Luma") {
+        const f =
+          p.Pattern === "Random"
+            ? rand(u, v, p.Seed)
+            : threshold(p.Pattern, u, v, q);
+        let best = Infinity,
+          color;
+        for (const ink of palette) {
+          let err = 0;
+          for (let k = 0; k < 3; k++) {
+            const t = d[j + k] / 255;
+            const target =
+              255 *
+              ((p.Invert ? 1 - t : t) ** (1 / p.Gamma) +
+                ((f - 0.5) * p.Strength) / p.Colors);
+            err +=
+              (target - ink[k]) ** 2 *
+              (p.Distance === "RGB" ? 1 : [0.213, 0.715, 0.072][k]);
+          }
+          if (err < best) {
+            best = err;
+            color = ink;
+          }
+        }
+        o.set(color, i);
+        continue;
       }
       if (id === 30) {
         if (p.Distance !== "Luma") {
@@ -145,7 +212,7 @@ export function bitmap(id, d, w, h, p) {
     }
   return o;
 }
-export function draw(id, d, w, h, p) {
+export function draw(id, d, w, h, p, base, assets) {
   const canvas = new OffscreenCanvas(w, h),
     c = canvas.getContext("2d");
   if (id === 73 || id === 74) {
@@ -161,13 +228,19 @@ export function draw(id, d, w, h, p) {
     c.rotate(p.Rotation * rad);
     c.textAlign = p.Alignment.toLowerCase();
     c.letterSpacing = p.LetterSpacing + "px";
-    c.textBaseline = "middle";
-    c.font = "bold " + p.Size + "px " + p.Font;
+    const fontSize = p.RelativeSize ? Math.min(w, h) * p.RelativeSize : p.Size;
+    c.textBaseline = p.Anchor.toLowerCase();
+    c.font =
+      (p.Italic ? "italic " : "") +
+      (p.Weight === "Bold" ? "bold " : "normal ") +
+      fontSize +
+      "px " +
+      p.Font;
     c.fillStyle = p.Color;
     c.strokeStyle = p.Outline;
     let lines = p.Text.split(/\n|\\n/);
     lines.forEach((text, j) => {
-      let y = (j - (lines.length - 1) / 2) * p.Size * p.LineHeight;
+      let y = (j - (lines.length - 1) / 2) * fontSize * p.LineHeight;
       if (p.Stroke) {
         c.lineWidth = p.Stroke;
         c.strokeText(text, 0, y);
@@ -175,6 +248,8 @@ export function draw(id, d, w, h, p) {
       c.fillText(text, 0, y);
     });
   } else if (id === 74) {
+    let previous = null,
+      count = 0;
     const stride = Math.max(2, Math.ceil(Math.max(w, h) / 512)),
       nx = Math.ceil(w / stride),
       ny = Math.ceil(h / stride),
@@ -256,6 +331,31 @@ export function draw(id, d, w, h, p) {
               (r - l + 1) * stride,
               (b - t + 1) * stride,
             );
+          const x = ((l + r + 1) * stride) / 2,
+            y = ((t + b + 1) * stride) / 2;
+          if (previous && p.Connections !== "None") {
+            c.save();
+            if (p.Connections === "Dashed") c.setLineDash([4, 4]);
+            c.beginPath();
+            c.moveTo(...previous);
+            c.lineTo(x, y);
+            c.stroke();
+            c.restore();
+          }
+          previous = [x, y];
+          count++;
+          if (p.Caption) {
+            c.save();
+            c.font = p.CaptionSize + "px monospace";
+            c.textBaseline = "top";
+            c.fillStyle = p.Color;
+            c.fillText(
+              "#" + count,
+              l * stride,
+              Math.max(0, t * stride - p.CaptionSize),
+            );
+            c.restore();
+          }
           if (p.Markers)
             c.fillRect(
               ((l + r) * stride) / 2 - 2,
@@ -266,6 +366,27 @@ export function draw(id, d, w, h, p) {
         }
       }
   } else {
+    let sprite = null;
+    if (id === 43 && p.Shape === "Sprite") {
+      const src = assets?.[p.Scan];
+      if (!src) throw Error("Attach a sprite PNG");
+      sprite = new OffscreenCanvas(src.width, src.height);
+      const ctx = sprite.getContext("2d"),
+        img = ctx.createImageData(src.width, src.height);
+      img.data.set(src.data);
+      ctx.putImageData(img, 0, 0);
+    }
+    const key = p.ColorKey && rgb(p.Key);
+    if (id === 43 && p.ShadowOpacity) {
+      c.shadowColor =
+        p.ShadowColor +
+        Math.round(255 * p.ShadowOpacity)
+          .toString(16)
+          .padStart(2, "0");
+      c.shadowBlur = p.ShadowBlur;
+      c.shadowOffsetX = p.ShadowX;
+      c.shadowOffsetY = p.ShadowY;
+    }
     let step = p.Pitch || p.Size,
       stepX = id === 29 ? Math.max(2, Math.round(step * p.Aspect)) : step;
     c.font = "bold " + step + "px monospace";
@@ -296,7 +417,14 @@ export function draw(id, d, w, h, p) {
           );
           continue;
         }
-        if (t > p.Threshold) continue;
+        if (
+          !d[i + 3] ||
+          (key
+            ? Math.hypot(d[i] - key[0], d[i + 1] - key[1], d[i + 2] - key[2]) >
+              442 * p.Tolerance
+            : t > p.Threshold)
+        )
+          continue;
         let u = x + step * (0.5 + (rand(x, y, p.Seed) - 0.5) * p.Spread),
           v = y + step * (0.5 + (rand(y, x, p.Seed + 1) - 0.5) * p.Spread),
           r =
@@ -306,6 +434,14 @@ export function draw(id, d, w, h, p) {
             (1 - p.Variation * rand(x, y, p.Seed + 2)) *
             Math.sqrt(p.Original ? 0.66 : 1 - t);
         c.beginPath();
+        if (sprite) {
+          c.save();
+          c.translate(u, v);
+          c.rotate(p.Rotation * rad);
+          c.drawImage(sprite, -r, -r, 2 * r, 2 * r);
+          c.restore();
+          continue;
+        }
         if (p.Shape === "Star")
           for (let j = 0; j < 10; j++) {
             let a = (j * Math.PI) / 5,
@@ -334,6 +470,14 @@ function threshold(pattern, x, y, q) {
     b = (y % 8) - 3.5,
     frac = (t) => t - Math.floor(t);
   switch (pattern) {
+    case "Bayer":
+      return q;
+    case "Checker":
+      return (x + y) % 2;
+    case "Lines":
+      return (y % 4) / 4;
+    case "Dots":
+      return Math.hypot((x % 4) - 1.5, (y % 4) - 1.5) / 2.3;
     case "Bayer 2":
       return [1, 5, 7, 3][(x % 2) + 2 * (y % 2)] / 8;
     case "Bayer 8":

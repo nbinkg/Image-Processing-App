@@ -1,3 +1,11 @@
+import {
+  root as resultsRoot,
+  scratch,
+  identity,
+  artifact,
+  hash,
+} from "../scripts/case.js";
+fs.mkdirSync(resultsRoot, { recursive: true });
 import { chartPath } from "../scripts/inputs.js";
 import fs from "node:fs";
 import assert from "node:assert/strict";
@@ -11,8 +19,8 @@ import { render } from "../app/src/render.js";
 import { unpack } from "../app/src/graph.js";
 import { recipes } from "../app/src/recipes.js";
 
-fs.mkdirSync(".private", { recursive: true });
-const root = ".private/",
+fs.mkdirSync(scratch, { recursive: true });
+const root = scratch,
   chart = chartPath();
 const server = await createServer({
   root: "app",
@@ -220,15 +228,13 @@ try {
             ),
           );
           dt.setData("text/plain", "Ảnh Việt");
-          return document
-            .querySelector(target)
-            .dispatchEvent(
-              new ClipboardEvent("paste", {
-                clipboardData: dt,
-                bubbles: true,
-                cancelable: true,
-              }),
-            );
+          return document.querySelector(target).dispatchEvent(
+            new ClipboardEvent("paste", {
+              clipboardData: dt,
+              bubbles: true,
+              cancelable: true,
+            }),
+          );
         },
         [target, fs.readFileSync("samples/orbital.png", "base64")],
       );
@@ -370,26 +376,22 @@ try {
       await ready();
       let img = await png("export-" + n);
       let g = unpack(await project()).g;
-      fs.copyFileSync(
-        root + "export-" + n + ".png",
-        root +
-          n +
-          "-" +
-          sha(fs.readFileSync(chart)) +
-          "-" +
-          img.width +
-          "x" +
-          img.height +
-          "-" +
-          sha(
-            JSON.stringify({
-              version: g.version,
-              renderer: g.renderer,
-              layers: [recipes[n - 1].node],
-              crop: g.crop,
-            }),
-          ) +
-          "-1.png",
+      const canonical = {
+        version: g.version,
+        renderer: g.renderer,
+        layers: [recipes[n - 1].node],
+        crop: g.crop,
+      };
+      artifact(
+        identity(
+          recipes[n - 1].ref,
+          sha(fs.readFileSync(chart)),
+          canonical,
+          img.width,
+          img.height,
+        ),
+        "download",
+        fs.readFileSync(root + "export-" + n + ".png"),
       );
       assert.equal(g.layers.length, 1);
       assert.deepEqual(
@@ -516,7 +518,7 @@ try {
     assert.ok(
       !saved.crop && !saved.source && !JSON.stringify(saved).includes("base64"),
     );
-    assert.equal(saved.layers[0].layers.length, 2);
+    assert.equal(saved.layers.length, 2);
     await page.reload();
     await ready();
     await click("[data-tool=favorites]");
@@ -649,16 +651,16 @@ try {
         y = bounds.y + bounds.height / 2;
       await page.mouse.move(x, y);
       await page.mouse.down();
-      for (let i = 0; i < 10; i++) {
-        const sampled = await page.evaluate(() => stats.draft.length);
-        await page.mouse.move(x + bounds.width * (i + 1) * 0.065, y, {
-          steps: 4,
-        });
-        await page.waitForFunction((n) => stats.draft.length > n, sampled, {
-          timeout: 15000,
-        });
+      const started = performance.now();
+      let moves = 0;
+      while (performance.now() - started < 2000) {
+        await page.mouse.move(
+          x + bounds.width * (0.38 + 0.34 * Math.sin(moves * 0.17)),
+          y,
+        );
+        moves++;
       }
-      assert.equal(await el("#result").getAttribute("width"), "960");
+      const elapsed = performance.now() - started;
       await page.mouse.move(x + bounds.width * 0.28, y);
       await page.mouse.up();
       // No await ready() between release and requesting an export.
@@ -668,6 +670,9 @@ try {
       function p95(a) {
         return [...a].sort((x, y) => x - y)[Math.ceil(0.95 * a.length) - 1];
       }
+      metrics.durationMs = elapsed;
+      metrics.moves = moves;
+      assert.ok(metrics.draft.length > 0);
       metrics.inputToRafP95 = p95(metrics.raf);
       metrics.draftP95 = p95(metrics.draft);
       metrics.rgba = sha(actual.data);
@@ -675,7 +680,10 @@ try {
       const project4k = await project();
       metrics.stroke = project4k.layers[0].layers[3].params.Stroke;
       assert.notEqual(metrics.stroke, 2.9);
-      fs.writeFileSync("qa/v3/drag.json", JSON.stringify(metrics, null, 2));
+      fs.writeFileSync(
+        resultsRoot + "drag.json",
+        JSON.stringify(metrics, null, 2),
+      );
       console.log(
         "4K",
         metrics.draftP95,

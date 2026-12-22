@@ -1,0 +1,68 @@
+
+> raster-still@1.0.0 test
+> node --test tests/*.test.js
+
+✔ arbitrary IDs, two sources, ROI, alpha and exactness require verified state (13.498333ms)
+✔ missing manifest invalidates an old receipt in both CLIs (266.245ms)
+pitch coverage [ 16, 0.26953125 ] [ 8, 0.328125 ] [ 16, 0.42578125 ]
+x64 source offsets 64 89 89
+✔ chart → four passes → decoded RGBA (244.263916ms)
+✔ Curves & threshold on ramp (2.087667ms)
+✔ Halftone pitch and ink (117.763709ms)
+✔ Grid UV, guide width and shared edges (169.571208ms)
+semi-transparent samples per matte 85743
+✔ Pixel sort by contiguous selection, both directions and rotated axes (1.762834ms)
+✔ Wrapper, group, inverse, intersections and mask opacity (1.5385ms)
+✔ Tone landmark does not move and order matters (1.722167ms)
+✔ Repeatable seed, A B A, graph integrity (1.325292ms)
+✔ Alpha glyphs roundtrip and premultiplied blur on black and white (163.612833ms)
+✔ Independent complete recipe structures (7.919625ms)
+✔ Observed sequences of 16 Explore recipes and the footer (0.76775ms)
+✔ 43 documented partial sequences and selected masks, modes, counts (0.254416ms)
+K phase sweep 15.76078431372549 21.964705882352938
+✔ neutral HSV and exposure, hue wrap, primaries, CMY, ramp (5.324834ms)
+✔ hidden RGB does not tint visible edges, ink, paper or bypass (26.353792ms)
+✔ JPEG mismatch only with quantization damage, pinned elastic perimeter, Soft light (27.23525ms)
+✔ Halftone 256 phases, fixed K plate. Bound ink relative to the input mark only (291.147459ms)
+✔ Draft integrates one-pixel stripes and ignores hidden channels in partial blocks (0.217083ms)
+✔ Keyboard layout punctuation and IME guard (0.11475ms)
+✔ V2 converts a copy, keeps saved exposure and does not resolve factory by name (1.3685ms)
+✔ Checkpoints and live UI order across 142 observed groups (12.8245ms)
+✔ Grid merge, Zoom Blur sampling and Pixel Sort cells alter different structures (44.551167ms)
+integrated black area [ 15.76078431372549, 15.76078431372549 ]
+✔ 4×4 mark translated two pixels keeps ink within the cell (35.675666ms)
+✔ Hidden RGB, fractional edges, both mattes and paper modes (248.597208ms)
+✔ Masks work on the input to their owner. Overlay never modifies output. (1.352958ms)
+✔ Mapped UV ignores seed and hard light uses the upper channel (26.90675ms)
+✔ Portrait comparator uses actual dimensions, explicit ID and half-open exclusion (27.385125ms)
+✔ Empty stacks, independent instances and v1 migration (12.571041ms)
+✔ v1 catalog migration, per-channel curve points do not alias (13.664542ms)
+portrait pitch and ink [ [ 12, 0.3125 ], [ 6, 0.25 ], [ 12, 0.4236111111111111 ] ]
+✔ transparent RGB immunity 30 (5.329375ms)
+✔ transparent RGB immunity 56 (10.573958ms)
+✔ transparent RGB immunity 62 (8.0095ms)
+✔ transparent RGB immunity 28 (9.530667ms)
+✔ transparent RGB immunity 32 (5.859875ms)
+✔ W3C opaque endpoints (0.159917ms)
+✔ Gaussian aspect, internal Screen and zero opacity (17.800666ms)
+✔ smooth gradient is independent of reflection (2.153792ms)
+✔ blur edge, threshold, ringing, motion mask and direction (86.875708ms)
+✔ palette, cells, swirl and camera (58.223584ms)
+✔ observed recipes (0.148416ms)
+✔ orthonormal DCT round trip, DC and quantizer gating (4.945875ms)
+✔ EV pivots, Oklab neutral and nonlinear knots (6.760416ms)
+✔ 2D grid merge removes both inner strokes. Frame-relative grain repeats at 2x (25.718292ms)
+✔ portrait halftone separates pitch from plate coverage and translation (173.242875ms)
+✔ PNG sprite stays inside the keyed region and shadow extends the mark (1514.101417ms)
+✔ two blobs produce a caption above and a connection only between boxes (11.711125ms)
+✔ smooth masks restrict edited ROI through subtract, intersect and invert (7.048917ms)
+✔ Zoom Box changes impulse falloff along the radial line (8.868916ms)
+✔ all 220 saved 0.3 graphs migrate by copy without reapplying revised factory settings (22.822083ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2218.864292

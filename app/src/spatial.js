@@ -1,3 +1,4 @@
+import { jpeg } from "./jpeg.js";
 import { transfer } from "./core.js";
 import { rand, clamp, lum, rgb, rad } from "./core.js";
 import { mix, hue } from "./tone.js";
@@ -55,8 +56,22 @@ export function sort(d, w, h, p) {
           cells.push({
             block,
             value:
-              block.reduce((sum, j) => sum + score(d, j, p.SortBy, key), 0) /
-              block.length,
+              block.reduce((sum, j) => {
+                // Score the cell across adjacent scanlines, write only selected pixels.
+                const line = row ? Math.floor(j / 4 / w) : (j / 4) % w;
+                let v = 0,
+                  count = 0;
+                for (let z = 0; z < p.CellWidth; z++) {
+                  const dest = line - (line % p.CellWidth) + z;
+                  if (dest >= n) continue;
+                  let pos = j + (dest - line) * (row ? w : 1) * 4;
+                  let t = score(d, pos, p.MaskBy, key);
+                  if ((t >= p.Low && t <= p.High) === p.Invert) continue;
+                  v += score(d, pos, p.SortBy, key);
+                  count++;
+                }
+                return sum + v / (count || 1);
+              }, 0) / block.length,
           });
         }
         const patch = (salt) => {
@@ -110,6 +125,18 @@ export function sort(d, w, h, p) {
                       rand(Math.floor(j / p.PatchSize), b, p.Seed),
                   )
                 : d[indices[j][0] + k];
+        if (p.StripeMix)
+          for (let j = 0; j < run.length; j++) {
+            const from = run[j - (j % p.CellSize)];
+            for (let k = 0; k < 3; k++) {
+              const levels = p.ColorBands - 1;
+              o[run[j] + k] = mix(
+                o[run[j] + k],
+                (Math.round((o[from + k] * levels) / 255) * 255) / levels,
+                p.StripeMix,
+              );
+            }
+          }
       }
       run = [];
     };
@@ -132,6 +159,25 @@ export function sort(d, w, h, p) {
 }
 // Inverse homography from four independent output corners.
 function perspective(p) {
+  // Project the four user corners through a pinhole camera before inverting the homography.
+  const ax = p.RotateX * rad,
+    ay = p.RotateY * rad,
+    az = p.RotateZ * rad,
+    fd = 0.5 / Math.tan((p.FOV * rad) / 2);
+  p = { ...p };
+  for (const key of ["TL", "TR", "BR", "BL"]) {
+    let x = p[key + "X"] - 0.5,
+      y = p[key + "Y"] - 0.5;
+    const z0 = y * Math.sin(ax),
+      y1 = y * Math.cos(ax),
+      x1 = x * Math.cos(ay) + z0 * Math.sin(ay),
+      z = z0 * Math.cos(ay) - x * Math.sin(ay);
+    const scale = (2 ** p.CameraZoom * 0.8660254) / Math.max(0.03, fd + z);
+    p[key + "X"] =
+      0.5 + p.CameraX + scale * (x1 * Math.cos(az) - y1 * Math.sin(az));
+    p[key + "Y"] =
+      0.5 + p.CameraY + scale * (x1 * Math.sin(az) + y1 * Math.cos(az));
+  }
   let { TLX: x, TLY: y, TRX: r, TRY: s, BRX: u, BRY: v, BLX: l, BLY: b } = p;
   let dx = r - u,
     dy = s - v,
@@ -198,6 +244,7 @@ export function sampler(w, h, p, assets) {
   };
 }
 export function spatial(id, d, w, h, p, base, assets) {
+  if (id === 36) return jpeg(d, w, h, p);
   const map = id === 44 || p.Map === "Scan" ? sampler(w, h, p, assets) : null;
 
   const project = id === 52 ? perspective(p) : null;
@@ -247,19 +294,7 @@ export function spatial(id, d, w, h, p, base, assets) {
           U = Math.floor(x / p.Scale) * p.Scale + p.Scale / 2;
           V = Math.floor(y / p.Scale) * p.Scale + p.Scale / 2;
           break;
-        case 36: {
-          let dx = Math.floor(x / p.Block),
-            dy = Math.floor(y / p.Block),
-            f = rand(dx, dy, p.Seed),
-            q = 1 + Math.round(p.Compression * 3);
-          U = Math.floor(x / q) * q;
-          V = Math.floor(y / q) * q;
-          if (f < p.Corruption) {
-            U += (rand(dx, dy, 1 + p.Seed) - 0.5) * w * 0.45;
-          }
-          off = p.Mismatch * p.QuantDamage;
-          break;
-        }
+
         case 39: {
           let q = rand(Math.floor((y * cs - x * sn) / p.Height), 1, p.Seed);
           if (q > p.Threshold) {
@@ -309,8 +344,34 @@ export function spatial(id, d, w, h, p, base, assets) {
           );
           let q =
             pin * clamp(1 - Math.hypot(X, Y) / unit / p.Radius) * p.Strength;
-          U += Math.sin((y / h) * p.GridY * 6.28) * q;
-          V += Math.sin((x / w) * p.GridX * 6.28) * q;
+          const fx = (x / w) * p.NoiseSize,
+            fy = (y / h) * p.NoiseSize;
+          const noise = (seed) => {
+            const a = Math.floor(fx),
+              b = Math.floor(fy),
+              t = fx - a;
+            return (
+              2 *
+                mix(
+                  mix(rand(a, b, seed), rand(a + 1, b, seed), t),
+                  mix(rand(a, b + 1, seed), rand(a + 1, b + 1, seed), t),
+                  fy - b,
+                ) -
+              1
+            );
+          };
+          U +=
+            mix(
+              Math.sin((y / h) * p.GridY * 6.28),
+              noise(p.Seed),
+              p.NoiseBlend,
+            ) * q;
+          V +=
+            mix(
+              Math.sin((x / w) * p.GridX * 6.28),
+              noise(p.Seed + 1),
+              p.NoiseBlend,
+            ) * q;
           break;
         }
         case 47:
@@ -371,7 +432,13 @@ export function spatial(id, d, w, h, p, base, assets) {
           break;
         }
         case 53: {
-          let q = a * clamp(1 - Math.hypot(X, Y) / unit / p.Radius) ** 2;
+          const r = Math.hypot(X, Y) / unit / p.Radius;
+          let q =
+            (a +
+              p.Amplitude *
+                rad *
+                Math.sin(2 * Math.PI * p.Frequency * r + p.Phase * rad)) *
+            clamp(1 - r) ** 2;
           U = cx + X * Math.cos(q) - Y * Math.sin(q);
           V = cy + Y * Math.cos(q) + X * Math.sin(q);
           break;
@@ -471,16 +538,7 @@ export function spatial(id, d, w, h, p, base, assets) {
                 : v * p.Brightness * (1.3 - 0.35 * f);
             break;
           }
-          case 36: {
-            let q =
-              1 +
-              p.Compression * 60 +
-              rand((x / p.Block) | 0, (y / p.Block) | 0, p.Seed) *
-                p.QuantDamage *
-                100;
-            v = Math.round(v / q) * q;
-            break;
-          }
+
           case 59:
             v =
               mix(d[i + k], v, p.Intensity) +
@@ -518,9 +576,10 @@ export function print(id, d, w, h, p, base, assets, blend) {
     paper = p.Paper && rgb(p.Paper),
     ia = p.InkA && rgb(p.InkA),
     ib = p.InkB && rgb(p.InkB),
-    ic = p.InkC && rgb(p.InkC);
+    ic = p.InkC && rgb(p.InkC),
+    inkD = p.InkD && rgb(p.InkD);
   const density = (q, j, noise) =>
-    p["Enable" + q]
+    p["Enable" + q] && (p.Solo === "All" || p.Solo === q)
       ? (d[j + 3] / 255) *
         clamp(
           0.5 +
@@ -665,7 +724,16 @@ export function print(id, d, w, h, p, base, assets, blend) {
               paper[k] *
               mix(1, ia[k] / 255, a) *
               mix(1, ib[k] / 255, b) *
-              mix(1, ic[k] / 255, c);
+              mix(1, ic[k] / 255, c) *
+              mix(
+                1,
+                inkD[k] / 255,
+                density(
+                  "D",
+                  at(x + p.ShiftDX, y + p.ShiftDY),
+                  rand(X, Y, p.Seed + 2),
+                ),
+              );
             o[i + 3] = 255;
             break;
           }

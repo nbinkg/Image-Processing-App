@@ -1,0 +1,968 @@
+{
+  "preset:abstract frames": {
+    "0": {
+      "Radius": 1.88,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:chromatic light streaks": {
+    "2": {
+      "Box": true,
+      "BothDirections": false,
+      "InternalBlend": "Lighten",
+      "BlurOpacity": 0.19,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  "preset:polaroid transfer": {
+    "2": {
+      "Radius": 0.75,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:abstract comics": {
+    "0": {
+      "Radius": 0.53,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    },
+    "4": {
+      "Radius": 5.67,
+      "Aspect": 0,
+      "BlurOpacity": 0.38,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:amber print": {
+    "0": {
+      "Radius": 6.09,
+      "Aspect": 0,
+      "BlurOpacity": 0.4,
+      "InternalBlend": "Multiply"
+    },
+    "3": {
+      "Radius": 14,
+      "Aspect": 0,
+      "BlurOpacity": 0.37,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:solarized print": {
+    "1": {
+      "Radius": 3.42,
+      "Aspect": 0,
+      "BlurOpacity": 0.89,
+      "InternalBlend": "Multiply"
+    },
+    "6": {
+      "Strength": 0.3,
+      "Threshold": 1,
+      "Ringing": 0.25
+    }
+  },
+  "preset:paper towel print": {
+    "0": {
+      "Radius": 6.99,
+      "Aspect": -0.01,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:faded copy": {
+    "0": {
+      "Radius": 4.31,
+      "Aspect": -1.16,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  "preset:receipt scans": {
+    "2": {
+      "Box": true,
+      "BothDirections": false,
+      "InternalBlend": "Screen",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.01,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    },
+    "8": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.54
+    }
+  },
+  "preset:receipt": {
+    "0": {
+      "Box": true,
+      "BothDirections": false,
+      "InternalBlend": "Screen",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.01,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    },
+    "1": {
+      "Text": "ORDER RECEIPT #3498",
+      "Weight": "Regular",
+      "Font": "monospace",
+      "RelativeSize": 0.02,
+      "CenterX": 0.406,
+      "CenterY": 0.024,
+      "Color": "#000000",
+      "LineHeight": 1.2,
+      "Anchor": "Top",
+      "Alignment": "Left"
+    },
+    "6": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.28
+    }
+  },
+  "preset:vintage print": {
+    "9": {
+      "Strength": 3.68,
+      "Threshold": 0.324,
+      "Ringing": 0.54
+    }
+  },
+  "preset:print stamp": {
+    "0": {
+      "Radius": 1.42,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Subtract"
+    },
+    "7": {
+      "Radius": 6.34,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Multiply"
+    },
+    "10": {
+      "Strength": 5,
+      "Threshold": 0.667,
+      "Ringing": 0.53
+    }
+  },
+  "preset:richter glitch": {
+    "5": {
+      "Strength": 0.3,
+      "Threshold": 1,
+      "Ringing": 0.25
+    },
+    "6": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Lighten",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.44,
+      "MaskY": 0.48,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  "preset:pointillism": {
+    "2": {
+      "Radius": 1.64,
+      "Aspect": 0,
+      "BlurOpacity": 0.5,
+      "InternalBlend": "Normal"
+    },
+    "4": {
+      "Strength": 3.92,
+      "Threshold": 0.556,
+      "Ringing": 0.28
+    }
+  },
+  "preset:stippling": {
+    "3": {
+      "Strength": 5,
+      "Threshold": 0.785,
+      "Ringing": 0.65
+    }
+  },
+  "preset:pastel": {
+    "3": {
+      "Strength": 3.17,
+      "Threshold": 0.112,
+      "Ringing": 0.06
+    }
+  },
+  "preset:spray paint": {
+    "0": {
+      "Radius": 6.09,
+      "Aspect": 0,
+      "BlurOpacity": 0.61,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:y2k flash": {
+    "6": {
+      "Radius": 44.41,
+      "Aspect": 1.23,
+      "BlurOpacity": 0.07,
+      "InternalBlend": "Lighten"
+    }
+  },
+  "preset:y2k ghost glow": {
+    "2": {
+      "Radius": 28,
+      "Aspect": 0,
+      "BlurOpacity": 0.6,
+      "InternalBlend": "Multiply"
+    },
+    "3": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Lighten",
+      "BlurOpacity": 0.16,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  "preset:photo booth": {
+    "0": {
+      "Radius": 15.23,
+      "Aspect": 0,
+      "BlurOpacity": 0.24,
+      "InternalBlend": "Multiply"
+    }
+  },
+  "preset:y2k blue": {
+    "1": {
+      "Radius": 7.43,
+      "Aspect": -1.01,
+      "BlurOpacity": 0.59,
+      "InternalBlend": "Screen"
+    }
+  },
+  "preset:euphoria": {
+    "2": {
+      "Strength": 1.24,
+      "Threshold": 1,
+      "Ringing": 0.2
+    }
+  },
+  "preset:kill bill": {
+    "2": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Multiply",
+      "BlurOpacity": 0.42,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.48,
+      "MaskRadius": 0.92,
+      "MaskFalloff": 1.7,
+      "MaskStretch": 3,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  "preset:backrooms": {
+    "0": {
+      "Radius": 3.87,
+      "Aspect": 0,
+      "BlurOpacity": 0.05,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:fallen angels": {
+    "0": {
+      "Radius": 2.62,
+      "Aspect": 0,
+      "BlurOpacity": 0.26,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:printed ink": {
+    "1": {
+      "Radius": 50,
+      "Aspect": 0,
+      "BlurOpacity": 0.5,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:twilight": {
+    "0": {
+      "Radius": 8.3,
+      "Aspect": 0,
+      "BlurOpacity": 0.37,
+      "InternalBlend": "Normal"
+    },
+    "1": {
+      "Radius": 38.63,
+      "Aspect": 0,
+      "BlurOpacity": 0.33,
+      "InternalBlend": "Lighten"
+    }
+  },
+  "preset:emulsion lift": {
+    "2": {
+      "Radius": 1.5,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:smudged scan": {
+    "0": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.58,
+      "MaskY": 0.26,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    },
+    "1": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  "preset:acid gradient": {
+    "2": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.2
+    }
+  },
+  "preset:teal and peach": {
+    "1": {
+      "Radius": 2.97,
+      "Aspect": 0,
+      "BlurOpacity": 0.23,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:vintage soft focus film": {
+    "1": {
+      "Radius": 2,
+      "Aspect": 0,
+      "BlurOpacity": 0.75,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:cyberpunk": {
+    "9": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.59
+    }
+  },
+  "preset:infrared pink": {
+    "1": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Multiply",
+      "BlurOpacity": 0.59,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.48,
+      "MaskRadius": 0.92,
+      "MaskFalloff": 1.7,
+      "MaskStretch": 3.35,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  "preset:heatwave": {
+    "6": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Multiply",
+      "BlurOpacity": 0.3,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.5,
+      "MaskFalloff": 2.5,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  "preset:polaroid 600": {
+    "0": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 0.39,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  "preset:a kind of blue": {
+    "11": {
+      "Radius": 7.43,
+      "Aspect": -1.01,
+      "BlurOpacity": 0.59,
+      "InternalBlend": "Screen"
+    }
+  },
+  "preset:kitsch": {
+    "3": {
+      "Strength": -0.18,
+      "Threshold": 0.556,
+      "Ringing": 0.28
+    },
+    "6": {
+      "Radius": 1.64,
+      "Aspect": 0,
+      "BlurOpacity": 0.5,
+      "InternalBlend": "Normal"
+    },
+    "12": {
+      "Strength": -1,
+      "Threshold": 1,
+      "Ringing": 1
+    },
+    "19": {
+      "Strength": -0.18,
+      "Threshold": 0.556,
+      "Ringing": 0.28
+    },
+    "23": {
+      "Radius": 2.51,
+      "Aspect": 0.25,
+      "BlurOpacity": 0.86,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:liquid lines": {
+    "0": {
+      "Radius": 0.97,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:damaged jpeg": {
+    "4": {
+      "Strength": 1.77,
+      "Threshold": 1,
+      "Ringing": 1
+    }
+  },
+  "preset:contour lines": {
+    "1": {
+      "Radius": 2.53,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    },
+    "3": {
+      "Radius": 4.31,
+      "Aspect": 0,
+      "BlurOpacity": 0.27,
+      "InternalBlend": "Normal"
+    },
+    "11": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.2
+    }
+  },
+  "preset:hrungy light glow": {
+    "1": {
+      "Radius": 20.58,
+      "Aspect": 0,
+      "BlurOpacity": 0.17,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:bvel wave": {
+    "0": {
+      "Radius": 3.42,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    },
+    "12": {
+      "Radius": 6.63,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    },
+    "17": {
+      "Radius": 4.31,
+      "Aspect": -1.16,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  "preset:blue steel": {
+    "0": {
+      "Radius": 3.42,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  "preset:bad signal": {
+    "2": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Screen",
+      "BlurOpacity": 0.78,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.01,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    },
+    "4": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.28
+    }
+  },
+  "preset:glass panes": {
+    "0": {
+      "Radius": 4.98,
+      "Aspect": 0,
+      "BlurOpacity": 0.89,
+      "InternalBlend": "Normal"
+    },
+    "3": {
+      "Radius": 13.9,
+      "Aspect": 0,
+      "BlurOpacity": 0.55,
+      "InternalBlend": "Normal"
+    },
+    "5": {
+      "Strength": 5,
+      "Threshold": 0.448,
+      "Ringing": 0.48
+    }
+  },
+  "preset:slow shutter": {
+    "6": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.2
+    }
+  },
+  "preset:star burst": {
+    "3": {
+      "Radius": 7.3,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  "preset:ps1": {
+    "0": {
+      "Radius": 1.6,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:wet paper": {
+    "6": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.59
+    }
+  },
+  "preset:grunge dither": {
+    "1": {
+      "Radius": 20.58,
+      "Aspect": 0,
+      "BlurOpacity": 0.17,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:light streaks": {
+    "3": {
+      "Box": false,
+      "BothDirections": false,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 0.32,
+      "EnableMask": true,
+      "MaskX": 0.48,
+      "MaskY": 0.91,
+      "MaskRadius": 1.89,
+      "MaskFalloff": 6,
+      "MaskStretch": 5,
+      "MaskRotation": 0,
+      "InvertMask": true,
+      "DebugMask": false
+    },
+    "4": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Lighten",
+      "BlurOpacity": 1,
+      "EnableMask": true,
+      "MaskX": 0.46,
+      "MaskY": 0.56,
+      "MaskRadius": 0.8,
+      "MaskFalloff": 1,
+      "MaskStretch": 2.05,
+      "MaskRotation": 96,
+      "InvertMask": true,
+      "DebugMask": false
+    }
+  },
+  "preset:luma pulse": {
+    "0": {
+      "Radius": 6.63,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:motion blur shake": {
+    "0": {
+      "Box": true,
+      "BothDirections": false,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 0.9,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.01,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  "preset:ghosts": {
+    "3": {
+      "Radius": 9.66,
+      "Aspect": 0,
+      "BlurOpacity": 0.2,
+      "InternalBlend": "Normal"
+    },
+    "11": {
+      "Radius": 1.19,
+      "Aspect": 0,
+      "BlurOpacity": 0.45,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:thermal camera": {
+    "1": {
+      "Radius": 0.52,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:angelic": {
+    "2": {
+      "Radius": 24.59,
+      "Aspect": 0,
+      "BlurOpacity": 0.48,
+      "InternalBlend": "Normal"
+    },
+    "4": {
+      "Radius": 14,
+      "Aspect": 0,
+      "BlurOpacity": 0.43,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:broken halftone": {
+    "1": {
+      "Radius": 1.5,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    },
+    "3": {
+      "Radius": 1.5,
+      "Aspect": 0,
+      "BlurOpacity": 0.56,
+      "InternalBlend": "Multiply"
+    }
+  },
+  "preset:screen dof": {
+    "5": {
+      "Radius": 36.85,
+      "Aspect": -0.03,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  "preset:interlacing": {
+    "1": {
+      "Strength": 4.49,
+      "Threshold": 0.977,
+      "Ringing": 0.09
+    }
+  },
+  "preset:tv": {
+    "2": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Lighten",
+      "BlurOpacity": 0.35,
+      "EnableMask": true,
+      "MaskX": 0.52,
+      "MaskY": 0.35,
+      "MaskRadius": 0.54,
+      "MaskFalloff": 3.4,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    },
+    "7": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 1
+    }
+  },
+  "preset:marathon": {
+    "3": {
+      "Radius": 0.97,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    },
+    "5": {
+      "Radius": 7.43,
+      "Aspect": -1.01,
+      "BlurOpacity": 0.59,
+      "InternalBlend": "Screen"
+    }
+  },
+  "preset:high-tech low-life": {
+    "2": {
+      "Radius": 6.99,
+      "Aspect": 0.2,
+      "BlurOpacity": 0.39,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:modulation dither": {
+    "3": {
+      "Radius": 0.97,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    },
+    "5": {
+      "Radius": 7.43,
+      "Aspect": -1.01,
+      "BlurOpacity": 0.59,
+      "InternalBlend": "Screen"
+    }
+  },
+  "preset:type distreess ii": {
+    "1": {
+      "Radius": 4.09,
+      "Aspect": 0,
+      "BlurOpacity": 0.09,
+      "InternalBlend": "Normal"
+    },
+    "4": {
+      "Radius": 10.77,
+      "Aspect": 0,
+      "BlurOpacity": 0.46,
+      "InternalBlend": "Lighten"
+    }
+  },
+  "preset:type distress i": {
+    "2": {
+      "Radius": 10.33,
+      "Aspect": 0,
+      "BlurOpacity": 0.46,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:msx ascii": {
+    "2": {
+      "Radius": 5.23,
+      "Aspect": 0,
+      "BlurOpacity": 0.52,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:emboss dirt": {
+    "1": {
+      "Radius": 1.19,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    },
+    "4": {
+      "Strength": 0.99,
+      "Threshold": 0.413,
+      "Ringing": 0.1
+    }
+  },
+  "preset:rgb hatch": {
+    "1": {
+      "Radius": 5.44,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    },
+    "7": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 1
+    },
+    "10": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  "preset:orb": {
+    "1": {
+      "Radius": 43.79,
+      "Aspect": 0.89,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    },
+    "7": {
+      "Radius": 10.28,
+      "Aspect": -1.2,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  "preset:static grain": {
+    "4": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 1
+    },
+    "5": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.2
+    },
+    "6": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.2
+    },
+    "8": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.09
+    },
+    "13": {
+      "Strength": 0.39,
+      "Threshold": 0.713,
+      "Ringing": 0.95
+    }
+  },
+  "preset:dry brush": {
+    "1": {
+      "Radius": 3.01,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    },
+    "3": {
+      "Radius": 0.3,
+      "Aspect": 1.05,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    },
+    "7": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  }
+}

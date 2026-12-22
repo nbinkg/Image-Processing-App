@@ -1,0 +1,3327 @@
+{
+  "chrome": "159.0.8154.113",
+  "frozenAt": "2026-12-22T05:32:50.866Z",
+  "rows": {
+    "offset": {
+      "source": "426c34a01459cc9a0cbc21c6c1e79b6cbc40872c951f1609ad1419d2727a9b79",
+      "width": 288,
+      "height": 432,
+      "results": {
+        "preset:shift": {
+          "delta": 0,
+          "change": 369361,
+          "hash": "ab760746c8b465b1da59ee7042f1e30fd4bdbf6f3700c6f7d838f5fef223e331"
+        },
+        "preset:abstract frames": {
+          "delta": 0,
+          "change": 361518,
+          "hash": "3ccee219ce5f01088ac98652250209575a2d94882acc0956b0af780dd5c528a6"
+        },
+        "preset:chromatic light streaks": {
+          "delta": 0,
+          "change": 353829,
+          "hash": "595c5664451b9a452398b539e5d3609e228564a344390dd58dca29be6044acf6"
+        },
+        "preset:polaroid transfer": {
+          "delta": 0,
+          "change": 370176,
+          "hash": "4311788e7acb1ef17fd310ee1d619a211ff9d40329c22c81562267193314bc49"
+        },
+        "preset:abstract comics": {
+          "delta": 0,
+          "change": 371570,
+          "hash": "040e5edd8f67bbfccbf22a43cfcac5bfd3e7962845e82cedce11cda80160e0f3"
+        },
+        "preset:echo": {
+          "delta": 0,
+          "change": 349140,
+          "hash": "b5c61b921c36e882635635b705b9df512fcac265a1743f66f3608f39d9118de5"
+        },
+        "preset:amber print": {
+          "delta": 0,
+          "change": 367552,
+          "hash": "28d365d196655099a5fcb1435648a6b83657ffbcc4ac7a3b6a0849265c2bd929"
+        },
+        "preset:solarized print": {
+          "delta": 0,
+          "change": 366819,
+          "hash": "70ba4ab1fca27acd09ec12fbc2ae7ada8cc07ca85664a8ec37564b13ee88c908"
+        },
+        "preset:paper towel print": {
+          "delta": 0,
+          "change": 369373,
+          "hash": "d7e852312cac5f5207617e2d3d6abd43e3b0f1c992632106ef67be7c98c7808b"
+        },
+        "preset:torn photo": {
+          "delta": 0,
+          "change": 357599,
+          "hash": "d62f76573eb7e7225f94c29af018d55088381d4cb281422201928811686c0b9d"
+        },
+        "preset:faded copy": {
+          "delta": 0,
+          "change": 349566,
+          "hash": "a47c4baf10856257fbc914af11894dfa7089cc2e77cebfed822ffcd62a7e35b0"
+        },
+        "preset:receipt scans": {
+          "delta": 0,
+          "change": 385316,
+          "hash": "457ac9d10c58a36b70b0133aef914f661f66033b8b9fa2cb99a3c8ce26a32f54"
+        },
+        "preset:receipt": {
+          "delta": 0,
+          "change": 352425,
+          "hash": "2db675fecc0e99178138cb4e0375faa47ee3f45b29c29c195e475069ca724ad2"
+        },
+        "preset:thin paper print": {
+          "delta": 0,
+          "change": 369457,
+          "hash": "f9f96e93586f2aa1dff7fc5b7b65968e695abab0ad2cc389b2a479a115c46092"
+        },
+        "preset:riso print": {
+          "delta": 0,
+          "change": 367833,
+          "hash": "94abafb643afaeabb70cbe6c63e2d65399c0721fad1ab61894ebc5d685bccc11"
+        },
+        "preset:grainy riso": {
+          "delta": 0,
+          "change": 370708,
+          "hash": "ed522efc0d1e54fa2c39402be006aa1f485510e1354871e9ff5a5d015ddd139e"
+        },
+        "preset:cyanotype": {
+          "delta": 0,
+          "change": 372143,
+          "hash": "14ea2f4b8c5e7ac6224ec7b0449b83451c832f2eceb90fb4fc7baf5c026cdc98"
+        },
+        "preset:vintage poster": {
+          "delta": 0,
+          "change": 360201,
+          "hash": "81a7c7b7acc057fe41f9335c512f5962a10636a123615294b4816fc0915f66c3"
+        },
+        "preset:vintage print": {
+          "delta": 0,
+          "change": 361266,
+          "hash": "565422e07842df7073dee506acb791381c2dd426dbd7c9b9d5c66e4a661405cd"
+        },
+        "preset:print stamp": {
+          "delta": 0,
+          "change": 412692,
+          "hash": "d3e10aa77bc6b87c3ef1d34446b1c531565da15532a341281274552d15e608f3"
+        },
+        "preset:xerox": {
+          "delta": 0,
+          "change": 352815,
+          "hash": "9e938af172e2f49c0e5501ee4e08a6e590d8a76d0d7ab9055a047aff87ccb7fa"
+        },
+        "preset:richter glitch": {
+          "delta": 0,
+          "change": 368204,
+          "hash": "11c4cc1408ad2f2ed5c743f796cef6de73db13d40f6643f77706753f404346ea"
+        },
+        "preset:pink paint brush": {
+          "delta": 0,
+          "change": 365068,
+          "hash": "f8d868f64e14ed5946b024b920357c60ef8d5eb707b85e58a3801bfffcd56a28"
+        },
+        "preset:cross hatch": {
+          "delta": 0,
+          "change": 372419,
+          "hash": "e07035c18d802fba67fd88ee90b09c7f30d65d932bc2a140cfaffe4e401a220b"
+        },
+        "preset:pencil drawing": {
+          "delta": 0,
+          "change": 367958,
+          "hash": "89565cac0cd663bae1cf33613bd9e4f8f912bf37bb4665c51d9860fc298a3b4d"
+        },
+        "preset:cube hatch": {
+          "delta": 0,
+          "change": 372276,
+          "hash": "c005ff8c9986b3506d2fd66a7279c736c950de68531d468cdb33d87e0264d8f5"
+        },
+        "preset:pointillism": {
+          "delta": 0,
+          "change": 366203,
+          "hash": "ed0ebc720a1cad567a9a72f0d17c5a6cc72b2c1c91322cb04aeb4247c36ec2dd"
+        },
+        "preset:stippling": {
+          "delta": 0,
+          "change": 357658,
+          "hash": "04aa0a45ae3e9bc0af1b28b356d332c39d9c3dfbeaeda6f52cb09cb103c214da"
+        },
+        "preset:scribble": {
+          "delta": 0,
+          "change": 369610,
+          "hash": "b92fb25d2281284a284793e80e37e1c5602360e1c1e995b8fb800017313ef413"
+        },
+        "preset:pastel": {
+          "delta": 0,
+          "change": 367949,
+          "hash": "5a51c8f0da75268e5d5aa5e2414726c57bbf45fa0cc4ff0ddecf85dc5be0cdb1"
+        },
+        "preset:spray paint": {
+          "delta": 0,
+          "change": 365561,
+          "hash": "ae5a65ffd69b41161e4831a5617695f15b9eb349444899e91542b9d5b571addc"
+        },
+        "preset:old painting": {
+          "delta": 0,
+          "change": 355436,
+          "hash": "6487aea8d745c67c8d19301868f7a3791d7bd821640000527c06ef6367414c15"
+        },
+        "preset:y2k flash": {
+          "delta": 0,
+          "change": 360858,
+          "hash": "97885ed831c3031a9d4d336769ff489caf879cf142c4b7eb0c55bbd44b116d97"
+        },
+        "preset:y2k brush": {
+          "delta": 0,
+          "change": 352327,
+          "hash": "297c353c68113da6d508daf7c427a3c8809775f3c2ab78ba609dfdc77153304f"
+        },
+        "preset:y2k ghost glow": {
+          "delta": 0,
+          "change": 367539,
+          "hash": "9c27be555f641b109d566896f670ec047975260bb1f94872271d43b3ccdba9d5"
+        },
+        "preset:photo booth": {
+          "delta": 0,
+          "change": 366215,
+          "hash": "f55b8086cd7f91b2b7c1daeded0fa1570ac51daf80cdc35b502c58cd1d522a2d"
+        },
+        "preset:y2k street": {
+          "delta": 0,
+          "change": 360355,
+          "hash": "dc5ffaf821bde02c9b125517d163a13a8b9d593ba11b3fc825498770551d2028"
+        },
+        "preset:y2k summer": {
+          "delta": 0,
+          "change": 368751,
+          "hash": "9ff95bbcfe4cef13ad8f046747deb9dfa010f1a29a8bdac34e2ad3f346521656"
+        },
+        "preset:star confetti": {
+          "delta": 0,
+          "change": 363536,
+          "hash": "1913ec584d8b9fbda645947985e71577824d75d083ad26ad7a421ccf775ff056"
+        },
+        "preset:gameboy camera": {
+          "delta": 0,
+          "change": 371148,
+          "hash": "c0c63e33bd29c106808e5327919fb854fdf8a85dc6b3fc760a810a048ee83d7c"
+        },
+        "preset:teleshopping": {
+          "delta": 0,
+          "change": 310444,
+          "hash": "e3f927a95bf13d1528fb1df4710668fc5c6f819450a783abd362cf9123eaac3f"
+        },
+        "preset:y2k blue": {
+          "delta": 0,
+          "change": 370012,
+          "hash": "0c997ccba8e4a493cde39ef19c0375083bca1a46e4bc3c89015c999f848b7be4"
+        },
+        "preset:soft editorial": {
+          "delta": 0,
+          "change": 353301,
+          "hash": "9e7c7b8ddcfe2d9977af0c435d4a5b866962f8f27b25010c2b834170623a94f5"
+        },
+        "preset:euphoria": {
+          "delta": 0,
+          "change": 345901,
+          "hash": "a07622f73bf9c0e113deb00793845c43a22277a6df3069fdfe04b6ce1a45b9fc"
+        },
+        "preset:fight club": {
+          "delta": 0,
+          "change": 361540,
+          "hash": "d0b1455cec89b64a5932c722e869a4a19fbbd0f51489708ff648ccb765d2b8a6"
+        },
+        "preset:kill bill": {
+          "delta": 0,
+          "change": 357348,
+          "hash": "491525b183564c2954dccbb9976bdc5b618464511a57e5b6409d9dac78e18ee6"
+        },
+        "preset:twin peaks": {
+          "delta": 0,
+          "change": 359956,
+          "hash": "8bd838f6f5c80283c524b1cb546dd5989ce26d5323154c5328bf235abac033c3"
+        },
+        "preset:backrooms": {
+          "delta": 0,
+          "change": 348512,
+          "hash": "446eac9af1efc9ce97286f7d0b51d7e5fc744ef57832859b3c22061619cd9bd5"
+        },
+        "preset:fallen angels": {
+          "delta": 0,
+          "change": 353921,
+          "hash": "d7ba6cc99d1a882f71c6e7b3756caa06e1bafb2013a88939d0c4432414f820ba"
+        },
+        "preset:night vision": {
+          "delta": 0,
+          "change": 371896,
+          "hash": "bbb50f0296056a0716703c287607f2a4448f4f06b9bb025329e8d221f9b867e3"
+        },
+        "preset:printed ink": {
+          "delta": 0,
+          "change": 372156,
+          "hash": "d0dd8da0e7707a49f5e7a2495519e2d9e2f822e8c9916a894f54d65254551046"
+        },
+        "preset:line halftone": {
+          "delta": 0,
+          "change": 372127,
+          "hash": "27aaf286668474adc71b5a16b54ce296f5c69e622abe321edde4fdfa8c9b5abb"
+        },
+        "preset:thermal scan": {
+          "delta": 0,
+          "change": 357305,
+          "hash": "093fbc484032f1b4586b0eca6c80af03547dbe50a4eb5516b9487e7aca2fdaa6"
+        },
+        "preset:twilight": {
+          "delta": 0,
+          "change": 367806,
+          "hash": "72d51473d45e3e3a0e362fddeb6d3c233ba3309616c3092dfa9d50bbbff36440"
+        },
+        "preset:emulsion lift": {
+          "delta": 0,
+          "change": 371889,
+          "hash": "c20e6d55d0518d227d5a9e5a67fca6e0cccbe901fb4cdbfe4f90a533a1634325"
+        },
+        "preset:cotton halftone": {
+          "delta": 0,
+          "change": 370819,
+          "hash": "fc5931217e3dc2f732453e6e75171b5824b8754036692cbc2a61cc7bc6236441"
+        },
+        "preset:gritty risograph": {
+          "delta": 0,
+          "change": 372188,
+          "hash": "86bdb15806e46cb03510402a5606485a146c6e30576a3bfb907b35b41fd20747"
+        },
+        "preset:watercolor paper texture": {
+          "delta": 0,
+          "change": 356820,
+          "hash": "2fe6badd9ed7acf8587613c6ccb8d10c16f9f3607bb7f71224b3101f1ddbbfe0"
+        },
+        "preset:pink led": {
+          "delta": 0,
+          "change": 353350,
+          "hash": "2523c5c512618be58aa9aced243f451af803dc52912a59846a54e894f38ab82b"
+        },
+        "preset:kaleidoscope": {
+          "delta": 0,
+          "change": 353675,
+          "hash": "5d61e3b82896d3b589ba1ce0b895faf00aaa4a20239d4f8e69cbd7384a25b2c2"
+        },
+        "preset:smudged scan": {
+          "delta": 0,
+          "change": 359933,
+          "hash": "98b0ec00af99027e86b492902370503b416c4d007cc11dbbc4dd935dbf9d5b1f"
+        },
+        "preset:acid gradient": {
+          "delta": 0,
+          "change": 364687,
+          "hash": "a3e89def8ebe00ad0784b669792ccfbfa98579984088087d355ef08df3804854"
+        },
+        "preset:prism streak": {
+          "delta": 0,
+          "change": 326104,
+          "hash": "ecfa54c560646dd7bebe87fdbb3268d805724ea16cb6f7e81be21f389cba961a"
+        },
+        "preset:neon split": {
+          "delta": 0,
+          "change": 369739,
+          "hash": "45fa87b6a8e7cbd16abf09a94e9d95486afea5a32c0fa6a4bef6dcd5385ef1e1"
+        },
+        "preset:teal and peach": {
+          "delta": 0,
+          "change": 361783,
+          "hash": "c738521a2f3de5e519f6d42d0e34fbc6dafa3cf47809d7211aa2e12670bd26c5"
+        },
+        "preset:figure in blue": {
+          "delta": 0,
+          "change": 371002,
+          "hash": "67087aab2fb7343ca52c50a6e9b0b49ff5535f81c86e309d3f68b7b617aaca6b"
+        },
+        "preset:vintage soft focus film": {
+          "delta": 0,
+          "change": 356405,
+          "hash": "f45e94cde1c6267bf34ee6a0945ad02e9ce2f9c22d9b8807356bc55f56aec807"
+        },
+        "preset:old tape": {
+          "delta": 0,
+          "change": 358627,
+          "hash": "5fb951c9ff0e1b99742bbb184ab24668ed843f0486dd78168085142f49b2a143"
+        },
+        "preset:cyberpunk": {
+          "delta": 0,
+          "change": 365428,
+          "hash": "14e138c914e0fd516e775f83556e0ca4c12d5aed35f4fa2ac98fd534a84db40a"
+        },
+        "preset:infrared pink": {
+          "delta": 0,
+          "change": 373105,
+          "hash": "126d535f196258ae1321a2ffc2e9e89e7849ef79c061589fd06f438bf6a619dc"
+        },
+        "preset:acid dream": {
+          "delta": 0,
+          "change": 350296,
+          "hash": "19b733a3c72231f66e5c0e9db25b56d21e8abe8ab08469f9f58755f98a4a4446"
+        },
+        "preset:washed green": {
+          "delta": 0,
+          "change": 356454,
+          "hash": "b5ae7a8caef77df6567412e133c8405b7165dbd2a317a1f5b49ce6fee1d36b00"
+        },
+        "preset:heatwave": {
+          "delta": 0,
+          "change": 349431,
+          "hash": "5636226ae6cdffde209f93a3bbe85837dd4e93ce0cb2b777cbb7bd418a41f043"
+        },
+        "preset:ascii cut": {
+          "delta": 0,
+          "change": 315511,
+          "hash": "0ce0433616f522911456667fe7debbe5033968378a7fe908aa90ae5d3bf9918d"
+        },
+        "preset:polaroid 600": {
+          "delta": 0,
+          "change": 365870,
+          "hash": "bbdbc743058a0999977e09c7c99d80caebbb8a80ae490029175eb7cbb356e52f"
+        },
+        "preset:a kind of blue": {
+          "delta": 0,
+          "change": 372518,
+          "hash": "032d6a1f50312dc2ca66fa52a0d2d9ef7ba1124500fca5600b0e60f7156da55a"
+        },
+        "preset:bubble type": {
+          "delta": 0,
+          "change": 370607,
+          "hash": "efb8207a282aa675ada8d3dc56ec5309e7e406b5b9297d9055ad88876d86cdb8"
+        },
+        "preset:handheld portra": {
+          "delta": 0,
+          "change": 366435,
+          "hash": "56f618837ad4cd97faed91a58abdefa0b13cc56d520e664d46ac4442c0bf2130"
+        },
+        "preset:kitsch": {
+          "delta": 0,
+          "change": 361459,
+          "hash": "c0060235cb0ecea1483344f5eadc639d9b3cf37f7a34f662ea947947a83ff504"
+        },
+        "preset:liquid lines": {
+          "delta": 0,
+          "change": 369625,
+          "hash": "337c0bae1f99cae3786420921252b370265618e963b3a6bc2f10d03e4ddd4926"
+        },
+        "preset:damaged jpeg": {
+          "delta": 0,
+          "change": 356487,
+          "hash": "ba02c19f06310eb2f94d2b68aa9b5751657698c163524a42f38af28726596087"
+        },
+        "preset:tile shift": {
+          "delta": 0,
+          "change": 274327,
+          "hash": "88c3bd89dad1fb96c98963d38dbfd3dd43e6fbbfaf9d4d7228c73a006e33853e"
+        },
+        "preset:contour lines": {
+          "delta": 0,
+          "change": 359845,
+          "hash": "891204792f00e293d8b57535685b95c9a42b14a81a411b8d999dc5677dbf60b5"
+        },
+        "preset:jpeg compression": {
+          "delta": 0,
+          "change": 228147,
+          "hash": "b530d5ecc27689d1ad6864932b845234feed4484b7258d7f7f555ed7f9027ffd"
+        },
+        "preset:old editorial": {
+          "delta": 0,
+          "change": 345820,
+          "hash": "cf3788208972725437edaded23ad1153c716e8da60201147c624c98824d3133c"
+        },
+        "preset:hrungy light glow": {
+          "delta": 0,
+          "change": 355482,
+          "hash": "690a4aa07e4296ff6183e42b1d414437625babd500b8ee4258fce384ec257d3c"
+        },
+        "preset:scribble frames": {
+          "delta": 0,
+          "change": 401265,
+          "hash": "31a8c4ee189d332a4a08e5468e3a964114ebcf2f602ea65728564012d866f98a"
+        },
+        "preset:cute fungus": {
+          "delta": 0,
+          "change": 370303,
+          "hash": "b424d3d749169f18eb185cbb4159de66698572c9a27dcc2c2b6fe978f39959d0"
+        },
+        "preset:bvel wave": {
+          "delta": 0,
+          "change": 370999,
+          "hash": "ad5a04c20dbd9ddf05a15b794546a973f7851e9ae411b18c3b0f45d5cf35422d"
+        },
+        "preset:messy desktop": {
+          "delta": 0,
+          "change": 359317,
+          "hash": "c54399c58061c36672d6f03a8bfd3d4bf14e25e49672db4d2c25caf140776066"
+        },
+        "preset:dot matrix": {
+          "delta": 0,
+          "change": 361171,
+          "hash": "86ed6095700dce5b6ee8145c4e440ddd2f5deafa124ad373bde67b751f6fdb35"
+        },
+        "preset:tranquil": {
+          "delta": 0,
+          "change": 369338,
+          "hash": "e95659cb4139eeb89136c8f98869df2cbd67b13f04fd4076d62e02d2a1beb104"
+        },
+        "preset:glitch blur": {
+          "delta": 0,
+          "change": 251613,
+          "hash": "203f6f90617cf61c36773b92897ca30c228e0febf8c8e8aa1d3b47d55e2f5d87"
+        },
+        "preset:blue steel": {
+          "delta": 0,
+          "change": 369125,
+          "hash": "626efcf3bc6d3ccfb3829f4f70e3fd017095c259c21dd4ade52915162791093a"
+        },
+        "preset:bad signal": {
+          "delta": 0,
+          "change": 353009,
+          "hash": "fab320c3931cecacbd739fe08fbe3f74c63dab0514ce057cb5d07fe63bd6dc06"
+        },
+        "preset:glass panes": {
+          "delta": 0,
+          "change": 368540,
+          "hash": "9975a5b7ec5ca0efa087052823e8d81c0c5490cea6181df85b7a206c1152c841"
+        },
+        "preset:slow shutter": {
+          "delta": 0,
+          "change": 361509,
+          "hash": "e1045937862513fd2ef900804ec6d2d8e7e774da3e1de5daca47435fe2cf3f65"
+        },
+        "preset:star burst": {
+          "delta": 0,
+          "change": 371475,
+          "hash": "e2646a72fbfd0ad045694cc254ea82aa2bf9dbdf641026e3d462878017b4fc8c"
+        },
+        "preset:ps1": {
+          "delta": 0,
+          "change": 371054,
+          "hash": "1ed3a820c7f39c3912ce6209d265dfd67370907413878f214cfc2f976bbb7aef"
+        },
+        "preset:wet paper": {
+          "delta": 0,
+          "change": 368759,
+          "hash": "0587321bc17113c6465b872498a16ac7170eb7fa9bfe1c221b5dd30dfd1a54bc"
+        },
+        "preset:grunge dither": {
+          "delta": 0,
+          "change": 356049,
+          "hash": "76592e4abf0f2bb0dc40ddcca59622d6df40edd0cec6d32a2c82330442d467be"
+        },
+        "preset:mixed media": {
+          "delta": 0,
+          "change": 368952,
+          "hash": "f415365df65bde8b7318766dfcf5f5b15aceea5f2e87d5213b3e02c05dcc78fa"
+        },
+        "preset:motion freeze": {
+          "delta": 0,
+          "change": 270821,
+          "hash": "5661cd5d34cb01839bd4b2b0b0160257315d643baeca697fc28e33e8483ab655"
+        },
+        "preset:1d": {
+          "delta": 0,
+          "change": 352153,
+          "hash": "3c05f6579caaef6761a287c235782ef479a40ca0d50844c4831b6488ff0e77b1"
+        },
+        "preset:light streaks": {
+          "delta": 0,
+          "change": 369557,
+          "hash": "6accf6d4e860bcfae6d6d0c012e855a737671ad0ad81de1395b590ecb175a7f2"
+        },
+        "preset:sepia": {
+          "delta": 0,
+          "change": 368230,
+          "hash": "db79ec57895a6bf94524b33c7a0d6263623e367da495645ab286719d80b8d326"
+        },
+        "preset:icy tones": {
+          "delta": 0,
+          "change": 352243,
+          "hash": "5b47802cfa164c33dc4915b5b70ec027b73b89f712300850cc459cdee7b0cac2"
+        },
+        "preset:broken glass": {
+          "delta": 0,
+          "change": 369323,
+          "hash": "b4b9aabf6a741045834dc5b80c30dec2e33c10307d48481b9d8aecbd6a345ce3"
+        },
+        "preset:red lights": {
+          "delta": 0,
+          "change": 367263,
+          "hash": "aceca93edf91b1c58ebd565771cd3fec1261b61142e336f508549b6ff9a0fbf8"
+        },
+        "preset:luma pulse": {
+          "delta": 0,
+          "change": 371830,
+          "hash": "b2e4f016fbf74c178cc59e1332e9819eb1e6b93bf553ffb52b0e6745479420df"
+        },
+        "preset:motion blur shake": {
+          "delta": 0,
+          "change": 308590,
+          "hash": "28afada85005024230802c9cc40bcfafc6bdcf0498dfbbf1f5eb38140af444ea"
+        },
+        "preset:ghosts": {
+          "delta": 0,
+          "change": 372455,
+          "hash": "d9787ef1d6c8032ae4ae21373659523c240d23f177d6f6008f801c815987f331"
+        },
+        "preset:nokia 3310": {
+          "delta": 0,
+          "change": 372560,
+          "hash": "d832cd4a6b0373b39efbcabd7cbe1c51c5d88e3a9c14121d87a1107a879c5dba"
+        },
+        "preset:kodak gold 200": {
+          "delta": 0,
+          "change": 359202,
+          "hash": "03c282ac43fa61d85d89433ae54f6ef01a8ea2e39c7260701a0596f9f68f9484"
+        },
+        "preset:tonal compression": {
+          "delta": 0,
+          "change": 370364,
+          "hash": "925115a691e93654694b9a9a23003db0ca0e792730b7e327cc16d7700b054674"
+        },
+        "preset:thermal camera": {
+          "delta": 0,
+          "change": 355282,
+          "hash": "a7ae49c16ebb27e6d5de55058f664310c40b94bafe363478a1542bd28a423a43"
+        },
+        "preset:angelic": {
+          "delta": 0,
+          "change": 373029,
+          "hash": "5add10658b507db9f1bc799905cc9bd1fae9e317d44a424523d0d7f849ba617c"
+        },
+        "preset:radiant": {
+          "delta": 0,
+          "change": 372209,
+          "hash": "5b31492cd694630e3cd60507f291983c03fe89e8364a2b7e5e9e6f983ad2b3e8"
+        },
+        "preset:broken halftone": {
+          "delta": 0,
+          "change": 372387,
+          "hash": "2233b7073628cd8e6f0fea8ce442f1b95cd1fc6a9c127a4361a97373ce3dd4df"
+        },
+        "preset:screen dof": {
+          "delta": 0,
+          "change": 426766,
+          "hash": "23a0843a3cabde926eea78bb83013f9d7d96d18d9dbba68350403f9e01dfbeee"
+        },
+        "preset:face spin": {
+          "delta": 0,
+          "change": 348683,
+          "hash": "113f792d4203898f1fc178b0ff2093a51bdb25637c3863b73a902f23a2795106"
+        },
+        "preset:bronze vessel": {
+          "delta": 0,
+          "change": 368442,
+          "hash": "3821584ac82df2789ebdb8c2c07114e59c9a6fa393471a952bae1703ed913eb7"
+        },
+        "preset:interlacing": {
+          "delta": 0,
+          "change": 259712,
+          "hash": "fb49db381fbdd4d8b883ef99964c11985f25140e6272c8c1eb8a2d9878b1faca"
+        },
+        "preset:strobe": {
+          "delta": 0,
+          "change": 343112,
+          "hash": "5e3f971ba468308bc313941b8cd665adf6840b1b3bcbbe92bf17a01f2349e918"
+        },
+        "preset:crumpled paper": {
+          "delta": 0,
+          "change": 348354,
+          "hash": "2a8397b158d0a902bb7ba17a13ad71ecce2e46ed216340d4b442dd1e9e84f4e4"
+        },
+        "preset:folded paper": {
+          "delta": 0,
+          "change": 356388,
+          "hash": "79447deb25aa58161ca6fe0652cb790147e86c071b51fa0c0054d8dce3932941"
+        },
+        "preset:tracing paper": {
+          "delta": 0,
+          "change": 371836,
+          "hash": "632ae066b2f3dcaf2650134469ab61e13f2e46f35b7da7672bf9ff0fadb88572"
+        },
+        "preset:tv": {
+          "delta": 0,
+          "change": 360922,
+          "hash": "f4c4bca35fad08f4200a2f13a3b274e0ed7a7c694cf950e3285e368bb1a38729"
+        },
+        "preset:marathon": {
+          "delta": 0,
+          "change": 373157,
+          "hash": "316bbe81ebe6bc74ccff5a463b1dc48fc2bfe5be44f79553d1eb9b08daf4b8e3"
+        },
+        "preset:high-tech low-life": {
+          "delta": 0,
+          "change": 373157,
+          "hash": "24c17f6c5e78986cc28c2bbc44b680cfb5c6bcba18545f27bfe9c0b6705ad3d9"
+        },
+        "preset:modulation dither": {
+          "delta": 0,
+          "change": 371765,
+          "hash": "5b20a6fc7cf7f31217beb3902ed222eae5c91553d525723d04bbf8a7b008a6d8"
+        },
+        "preset:type distreess ii": {
+          "delta": 0,
+          "change": 368694,
+          "hash": "27a935864b0e9e54e90b3af26d5350004df703528bb40a522ccb41413d5de478"
+        },
+        "preset:type distress i": {
+          "delta": 0,
+          "change": 370445,
+          "hash": "1ec8cf61592091524bf5eb8feaa373a16bb23a05efb7333572adce5f5671ae15"
+        },
+        "preset:soft bleed cracks": {
+          "delta": 0,
+          "change": 366211,
+          "hash": "b75f6933db976cb0a9981f608be4a9b2a03a6e189eb3abbdc85053fe64a0833a"
+        },
+        "preset:msx ascii": {
+          "delta": 0,
+          "change": 372578,
+          "hash": "a9c599e797f2267f8dc97f95ac9d2ea9cb78e184eae65f971d9ffc49d8fbd365"
+        },
+        "preset:emboss dirt": {
+          "delta": 0,
+          "change": 366454,
+          "hash": "183cc97e1145169fd14f5cd46123855074e351436e6a6fbc28b7480f6629b5ad"
+        },
+        "preset:rgb hatch": {
+          "delta": 0,
+          "change": 372913,
+          "hash": "369110b1f70230f879e2160510d9d4cdbdbec45832f6e6e820ef2bc542f0a14f"
+        },
+        "preset:digital gobelen": {
+          "delta": 0,
+          "change": 349874,
+          "hash": "f76ae5f005e703eca3aeb1f85406718201f96c8cda172062cd16220c3c585d9c"
+        },
+        "preset:orb": {
+          "delta": 0,
+          "change": 369356,
+          "hash": "37da6dd8a94ca49068efc89192edd41260d84154eff2b7f052830cefb504eda5"
+        },
+        "preset:grunge": {
+          "delta": 0,
+          "change": 355137,
+          "hash": "00c2140cd10c867ee9c7f7c0dbb6ddc01b9469ae5f8a7aa2af49a6bd15a45932"
+        },
+        "preset:static grain": {
+          "delta": 0,
+          "change": 370289,
+          "hash": "80c155c90abb156c8af7d6691016478d2f9f25d47e9c4af235743105bb9ec907"
+        },
+        "preset:pinkish off-white": {
+          "delta": 0,
+          "change": 371111,
+          "hash": "c2ae75f26bf551dec9eb0aee1b75f5dbd22af2e865342d54d969a0c18182cf98"
+        },
+        "preset:dry brush": {
+          "delta": 0,
+          "change": 371575,
+          "hash": "5be3a7d7ab6e25473ff1933d0d4d0363125f0d8d1e510427aeb015494eddbd04"
+        },
+        "effect:color grading": {
+          "delta": 0,
+          "change": 302031,
+          "hash": "71bd7d304fbb37419d0aaa3aeb0615d849d8541fccfcfc207f54e5c80a0d9534"
+        },
+        "effect:hue curves": {
+          "delta": 0,
+          "change": 263708,
+          "hash": "64f07e8b16e632d0b336882e090ad465583356d2dae5c111b8b9d94bea359cff"
+        },
+        "effect:curves": {
+          "delta": 0,
+          "change": 341501,
+          "hash": "5d2eeca1898405d1eeac05df2f5f5db9964a0da9cd2a3088ab95b08b5956e2a6"
+        },
+        "effect:exposure": {
+          "delta": 0,
+          "change": 0,
+          "hash": "0159d6197b13fca91b2a4d2c9e30b0409ad36fab0fad81ae775f3e60f42943e4"
+        },
+        "effect:hue/saturation": {
+          "delta": 0,
+          "change": 0,
+          "hash": "0159d6197b13fca91b2a4d2c9e30b0409ad36fab0fad81ae775f3e60f42943e4"
+        },
+        "effect:color balance": {
+          "delta": 0,
+          "change": 225419,
+          "hash": "63f365e26b6114495c4675f05f0317fdbdaecf378467dc0066a9843f5dd265d7"
+        },
+        "effect:color matrix": {
+          "delta": 0,
+          "change": 353952,
+          "hash": "978302b74ca50cfdf9b6ab80551eaa9ac671ff2c726dc9e6b56888d5308d049a"
+        },
+        "effect:levels": {
+          "delta": 0,
+          "change": 341617,
+          "hash": "056786f9d5f8ffb961f50c826785533b8e3b31dc7484188b874426e25247327c"
+        },
+        "effect:rgb gain": {
+          "delta": 0,
+          "change": 218424,
+          "hash": "3dc578886066701450490acd505771673db0dedd41765771aaa50044527c6dc9"
+        },
+        "effect:color temperature": {
+          "delta": 0,
+          "change": 225419,
+          "hash": "747761f8009363019457659637767e87df5559dfee95d029b6dc53f97a774530"
+        },
+        "effect:contrast": {
+          "delta": 0,
+          "change": 355699,
+          "hash": "829a8d182df27a4e85368e52fc16958e4313f3feedf96db9f58583896fe3e6a0"
+        },
+        "effect:gradient map": {
+          "delta": 0,
+          "change": 359758,
+          "hash": "fce0103d49854174d32ce4750408c2de0fffebd813585c9ff3e790d3179d8ed2"
+        },
+        "effect:thermal": {
+          "delta": 0,
+          "change": 359321,
+          "hash": "4c313b2728bf1d5256e9df2c8e7819bf73de0a717f0fab3e33cb518184d31610"
+        },
+        "effect:threshold": {
+          "delta": 0,
+          "change": 359988,
+          "hash": "c8b45d228de0a79381d0512c31ad0d705fbc31fbb6760e9c3227f43460e94cb6"
+        },
+        "effect:monochrome": {
+          "delta": 0,
+          "change": 365532,
+          "hash": "3ad033c988783eb1c065f284c3d1f64ce9859de8749778c986ecde9565acb24c"
+        },
+        "effect:duotone": {
+          "delta": 0,
+          "change": 364438,
+          "hash": "b04a7c9756d72fe134f776177461d4baffba7655de697b9ae76184eeeb79dd37"
+        },
+        "effect:instant film": {
+          "delta": 0,
+          "change": 349157,
+          "hash": "95941085a1ec511f8d6e376ff1a7303809960996372eee638feefb926d912255"
+        },
+        "effect:infrared film": {
+          "delta": 0,
+          "change": 363203,
+          "hash": "26b2e996289717505ffc089e14738d50f1ee3a7e5752213ae0d7ea99f4462789"
+        },
+        "effect:classic film": {
+          "delta": 0,
+          "change": 339453,
+          "hash": "20c9f8d903be25027fd863febe99e71b75ada4a366f798b39d7ec860eceee991"
+        },
+        "effect:halation": {
+          "delta": 0,
+          "change": 218832,
+          "hash": "7fa7133f13928a6712175bcd42dfecca7d740dff16300a7c59edc9fb07fcda73"
+        },
+        "effect:film grain": {
+          "delta": 0,
+          "change": 344282,
+          "hash": "77ec999a1d7eff8743164ea0496d1527c44024d73fbbdbf1f5b496806c8813bb"
+        },
+        "effect:black & white": {
+          "delta": 0,
+          "change": 368778,
+          "hash": "5bb83f511c1243d011269e2eb6264189b651c2b446c0c86f8cb7b7f2c8a9084c"
+        },
+        "effect:vintage film": {
+          "delta": 0,
+          "change": 356357,
+          "hash": "32e55f7290b2954768f8b5f8cf98771669d677050f5f32b22b4f1407dc694176"
+        },
+        "effect:star glow": {
+          "delta": 0,
+          "change": 259708,
+          "hash": "65a575a7829931ff550bf44da864689b04c0c979b39cf3d53270c026055d32c2"
+        },
+        "effect:bloom": {
+          "delta": 0,
+          "change": 288008,
+          "hash": "c8f554085e57269dc1587f3cd352963e3c4a1aeb9f17740a7612058b5a7f26eb"
+        },
+        "effect:vignette": {
+          "delta": 0,
+          "change": 265575,
+          "hash": "fa7a122fe370dee423712c77de8506c50cdb0b9147426f6c4199b31a171aa5f4"
+        },
+        "effect:apple ii": {
+          "delta": 0,
+          "change": 363748,
+          "hash": "ededb8f339ae4381f5e334520585755ec03a565d7e11b5e610324af3d0e0338f"
+        },
+        "effect:macpaint": {
+          "delta": 0,
+          "change": 355570,
+          "hash": "591427bf55ba6346ca82f40436b1e31affac6f8625c3c56cc3c74a73b84bda3f"
+        },
+        "effect:vhs": {
+          "delta": 0,
+          "change": 213878,
+          "hash": "912be7ad6a2693e75652dae2799b48728df1f6b36f20f4f30bdec3d5a0041dd8"
+        },
+        "effect:ascii": {
+          "delta": 0,
+          "change": 368692,
+          "hash": "1aa382e3136c654a5cc35468837c8e0ccb82cf2497f71ea791af08b17e980037"
+        },
+        "effect:dither": {
+          "delta": 0,
+          "change": 366252,
+          "hash": "efe061a012ea16db06d3e71ce48f8df116baaabd577ac6eec60d23badfb8b55d"
+        },
+        "effect:crt screen": {
+          "delta": 0,
+          "change": 354859,
+          "hash": "4aa834670d7abdb926b68d9de4aff4107212048566b34ddc43876b0adac44ff3"
+        },
+        "effect:ntsc": {
+          "delta": 0,
+          "change": 351785,
+          "hash": "4b20db9b8765bf7e80238c32bd45c92bfee2ff973c24f8d30de3bcdc8fd3821f"
+        },
+        "effect:led screen": {
+          "delta": 0,
+          "change": 359159,
+          "hash": "5d527e45109f3b0a7c9198e13d50990a6b0b4d2e68ba486bda45ae491eefe34b"
+        },
+        "effect:pixel sort": {
+          "delta": 0,
+          "change": 168676,
+          "hash": "6eda97a64255c58c9f3c14e7fa38ef5d814cd836fd86e9e8ec2a3e7d5da07cad"
+        },
+        "effect:grid split": {
+          "delta": 0,
+          "change": 297952,
+          "hash": "f88a9d7f007a3b188bfd16e6affd11596a95fc7302f3035eae36ad7e9919d129"
+        },
+        "effect:jpeg glitch": {
+          "delta": 0,
+          "change": 341504,
+          "hash": "750b101e87fb4497e4b07749a06aa5b059e3a123150d53ae208a35fbda6a553a"
+        },
+        "effect:frame drop": {
+          "delta": 0,
+          "change": 0,
+          "hash": "0159d6197b13fca91b2a4d2c9e30b0409ad36fab0fad81ae775f3e60f42943e4"
+        },
+        "effect:modulation": {
+          "delta": 0,
+          "change": 370519,
+          "hash": "a9426a63ea7cb812d3b6de8f7a226dc2d530b78497a81f34fecefb0f508b7f06"
+        },
+        "effect:glitch": {
+          "delta": 0,
+          "change": 142218,
+          "hash": "3431c3c7e95320e478a4eef1db8f039fb26f6b2f7377e79f63115f44e1be2b63"
+        },
+        "effect:rgb shift": {
+          "delta": 0,
+          "change": 147233,
+          "hash": "66f3ed7b649d5efffc985e4985ac71859cd9fdcfbceac41ee388471c44e3900c"
+        },
+        "effect:stripe": {
+          "delta": 0,
+          "change": 150720,
+          "hash": "cb4112672d4aff37077b452a2c3b5f57891e23331319be28bb93c99415f8a76e"
+        },
+        "effect:crystal prism": {
+          "delta": 0,
+          "change": 342027,
+          "hash": "b00b9c6506a4fa6eff86724160c1c801258eeba84df0dc935eb53ff085068812"
+        },
+        "effect:scatter": {
+          "delta": 0,
+          "change": 360746,
+          "hash": "06e0a8a41b790ba46f714d29190f8d7886ee90107c803ab8ce41352b4af3cbf3"
+        },
+        "effect:displacement": {
+          "delta": 0,
+          "change": 234082,
+          "hash": "ee7389e02c318af9b42f31380c2bf258f1940645dd02c93eb6f127ae68458a65"
+        },
+        "effect:reeded glass": {
+          "delta": 0,
+          "change": 213720,
+          "hash": "1f8e9ad16bb08427a0bdbc2d050d792e89727deaac7308ce5cb658478e157027"
+        },
+        "effect:elastic grid": {
+          "delta": 0,
+          "change": 154584,
+          "hash": "be29dbdb242ded9fc6205713db5f53bbf4015a1eaae46d37645aeb8958840904"
+        },
+        "effect:cubify": {
+          "delta": 0,
+          "change": 271143,
+          "hash": "2fccd751b4d32a4906584d516aacbb3b9e6004d4a5efdf9d6a30eaeeff4dd282"
+        },
+        "effect:ripple": {
+          "delta": 0,
+          "change": 224519,
+          "hash": "dc8749f4220520dada265917b0692ee553b5cd61b2438264643054218ac56303"
+        },
+        "effect:transform": {
+          "delta": 0,
+          "change": 347079,
+          "hash": "6828a20982177b8a6813a1c23a17e93a774ceab28fee49bc8c7cc66852d88157"
+        },
+        "effect:polar to rectangular": {
+          "delta": 0,
+          "change": 352517,
+          "hash": "1de0dd81cb15a036e8a15668bff2769fba5b20055b04560dabcaf9c1872b1c32"
+        },
+        "effect:pinch": {
+          "delta": 0,
+          "change": 148891,
+          "hash": "062531a0adf5e1346dbce5746726f7e17a6fb7b23b035b0c2d4091c268cc6f0f"
+        },
+        "effect:perspective": {
+          "delta": 0,
+          "change": 285688,
+          "hash": "73f2dd1a64ae9748167a6e109a2c1dace677a56d6cd30195a99f19e07c20e0b0"
+        },
+        "effect:swirl": {
+          "delta": 0,
+          "change": 164951,
+          "hash": "d493d8858e410d5488641761f958f444ba5cedd60c3617897811b5d428cacae4"
+        },
+        "effect:rectangular to polar": {
+          "delta": 0,
+          "change": 357139,
+          "hash": "21f23228b953ce2b3569a74e6d9d05459a518a07204b63e576185ba9b12ced76"
+        },
+        "effect:paper texture": {
+          "delta": 0,
+          "change": 356410,
+          "hash": "ed8aa20ff6d0fec027b7f78e52e6cacc94f33c990b2b24c4ca69c8848039d55d"
+        },
+        "effect:bevel": {
+          "delta": 0,
+          "change": 244647,
+          "hash": "739c5f112300959bdf519f312662481452c4947aa966bac1450f7630a7dfae1c"
+        },
+        "effect:paper cutout": {
+          "delta": 0,
+          "change": 274951,
+          "hash": "a5e985fcc156a6bdc5a98a5cd724095fcea802234b41d1f6032a1b9f281f0c9a"
+        },
+        "effect:risograph": {
+          "delta": 0,
+          "change": 354129,
+          "hash": "edc0033d99661fc76d5d4bd7e381551229fda72711d1da5b65616f48c9703f32"
+        },
+        "effect:ink bleed": {
+          "delta": 0,
+          "change": 225188,
+          "hash": "b896c4d86f3ea5f24602d707e76701eaf554eb5e5bbcf11a0e158b5d12ffea46"
+        },
+        "effect:halftone screen": {
+          "delta": 0,
+          "change": 372229,
+          "hash": "2ef999c57f5f6c5a4106cc43b8380b8ab48f094bf0d106e976f2918f628fa354"
+        },
+        "effect:paper scan": {
+          "delta": 0,
+          "change": 345613,
+          "hash": "40ba0f01e0e173c912acafdc27d2d3c9b8c2886d669ccc5bc433204a42ce9e5d"
+        },
+        "effect:emboss": {
+          "delta": 0,
+          "change": 369916,
+          "hash": "7370bbd83208e74e4a58c2f6c466a62b4f77bf4534b4c4d8c85d2d16c25a5805"
+        },
+        "effect:camera shake": {
+          "delta": 0,
+          "change": 247804,
+          "hash": "3fc92ce57fb763b0e2c19537efe7718d64bad81d8b0859ec0d1b200d62e36369"
+        },
+        "effect:motion trails": {
+          "delta": 0,
+          "change": 185282,
+          "hash": "bdce1d2d6023a0d63468dbf3aaad7da307e2fec18b3269f815b06d3e72ed11a0"
+        },
+        "effect:texture blur": {
+          "delta": 0,
+          "change": 285230,
+          "hash": "8a88fc79489b0d04bf3c5a64a284b980d21622edaf3190b688ca8d2ad4fe964d"
+        },
+        "effect:depth of field": {
+          "delta": 0,
+          "change": 268580,
+          "hash": "a254f0879f34a6ba2acdf22995c586655d9b0c47b4859f2357588e58ea7df4d4"
+        },
+        "effect:circular blur": {
+          "delta": 0,
+          "change": 222414,
+          "hash": "296bb48b7d7ddb032019448910ec8a8cd165660603cd8d19901548a1708afbd6"
+        },
+        "effect:motion blur": {
+          "delta": 0,
+          "change": 230411,
+          "hash": "592aecec9d8270ad372a1fb8fab06b6438322f170fd113460ddcb9430314818c"
+        },
+        "effect:radial blur": {
+          "delta": 0,
+          "change": 228590,
+          "hash": "57c927edad6afa83d5351fdb45a08cf8d8cb0388f90c7e69ee52c0545319614f"
+        },
+        "effect:zoom blur": {
+          "delta": 0,
+          "change": 308254,
+          "hash": "deb1de7e147733b7114d417a45f45663fbcac0e5109b087a01cd2e90a334361e"
+        },
+        "effect:blur/sharp": {
+          "delta": 0,
+          "change": 220922,
+          "hash": "fbb5689957883ff1901d3e9ec99203037971558f19873fcd10623557e8e6ba1c"
+        },
+        "effect:gaussian blur": {
+          "delta": 0,
+          "change": 230804,
+          "hash": "8e58185bc5d8a95886d83f93aa241c04583b9243d8b056e04b99ac2fe55f06cb"
+        },
+        "effect:text": {
+          "delta": 0,
+          "change": 11919,
+          "hash": "f323a352b8ec31a787a7baedbd1185c031b491525f561cf6a082b5c6e70be25c"
+        },
+        "effect:blob tracker": {
+          "delta": 0,
+          "change": 50708,
+          "hash": "5a58c0d686213cf1d6ab71bf493bbd65959e80e579c2dc5c1b2eb5da25175368"
+        },
+        "effect:layer mix": {
+          "delta": 0,
+          "change": 369400,
+          "hash": "a0dc8fccc65b4d37b34faffac61633a7b183c09d930794cebd79c56674433095"
+        },
+        "effect:noise": {
+          "delta": 0,
+          "change": 348599,
+          "hash": "75a8ca3a27f8418e863b62a571609f2c2625ea5469833f09467cfaa47540e527"
+        }
+      }
+    },
+    "orbital": {
+      "source": "00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31",
+      "width": 240,
+      "height": 96,
+      "results": {
+        "preset:shift": {
+          "delta": 0,
+          "change": 91402,
+          "hash": "7a4942df49b5141a2142489c8db784ce85e557c92ce45ba1cc577bee76867ee7"
+        },
+        "preset:abstract frames": {
+          "delta": 0,
+          "change": 88651,
+          "hash": "78bdacd0ac2844ddc2411f5b24a6c61662c10237601444caf12d7a92462896ff"
+        },
+        "preset:chromatic light streaks": {
+          "delta": 0,
+          "change": 26136,
+          "hash": "6bf99fc77c8d5f90a8cd363c74f5b57fc68cc4387e29babd57dca14cf37438f1"
+        },
+        "preset:polaroid transfer": {
+          "delta": 0,
+          "change": 91566,
+          "hash": "9a1eecc2ee5daa5fc9de638342527c7ff4c73d86ea9e933671acde2081f1ac10"
+        },
+        "preset:abstract comics": {
+          "delta": 0,
+          "change": 81817,
+          "hash": "86ae28ececff4a5d1bfd35b69b4a799ef20b24c18ba7c6f4e7d945c6c79bed30"
+        },
+        "preset:echo": {
+          "delta": 0,
+          "change": 47225,
+          "hash": "bb072b5b887f634c78a997dba8b6dbbdf6f5262e978d5a852d07da2fbc5f4e32"
+        },
+        "preset:amber print": {
+          "delta": 0,
+          "change": 77506,
+          "hash": "41e28d9d217561b2b99db5d6fead8fc1f50bd619009e01b47a7a7d27c1f64689"
+        },
+        "preset:solarized print": {
+          "delta": 0,
+          "change": 78702,
+          "hash": "2fd3c1695b4d2e41092f40ef9585ba92a4a953c0f943b669239a1d57bd259b6c"
+        },
+        "preset:paper towel print": {
+          "delta": 0,
+          "change": 57206,
+          "hash": "6dbd4721c64389a84d9d903e9c1326572f99c338bba33a105163f42b4333877e"
+        },
+        "preset:torn photo": {
+          "delta": 0,
+          "change": 38143,
+          "hash": "6796255eb57c9127c69f0c244623934abb45a26383365dcb1d265dc4b27ad7f8"
+        },
+        "preset:faded copy": {
+          "delta": 0,
+          "change": 81015,
+          "hash": "ac26e7f3d443e08f7b03b4d3ef3e165ae59408d90b7605003d7aa307facf5e84"
+        },
+        "preset:receipt scans": {
+          "delta": 0,
+          "change": 33537,
+          "hash": "5bd438197fac34304c5bebee4a0275591cce60e116b72e92d87223e2f54de5f2"
+        },
+        "preset:receipt": {
+          "delta": 0,
+          "change": 41722,
+          "hash": "59d833da36dd4962f111399c9a08443fa187271322cf6bcd42baf06fe18388ef"
+        },
+        "preset:thin paper print": {
+          "delta": 0,
+          "change": 61886,
+          "hash": "ee8a814d14d08186794ff57841fa3692a436e3019ca53d5a692f885b41edaa66"
+        },
+        "preset:riso print": {
+          "delta": 0,
+          "change": 91565,
+          "hash": "58f81e436b746ae5d8705d7a56e79e5b92ebd186b4869f12a43188b87cb997a2"
+        },
+        "preset:grainy riso": {
+          "delta": 0,
+          "change": 91564,
+          "hash": "0d5ed741280e31dfb68eed4f4ce0e53fc4d1c85d12ad650c3f876d3d233c17d9"
+        },
+        "preset:cyanotype": {
+          "delta": 0,
+          "change": 67539,
+          "hash": "0e34b89d604ea7fa4633344fb3f6c638f9cf3723a3a8c01a2b33b32de571753b"
+        },
+        "preset:vintage poster": {
+          "delta": 0,
+          "change": 67665,
+          "hash": "adcf0df154d85e2b4d7ec768d6c28fb2a8c8abe5e9dfc880367ac0e6a27fe1ac"
+        },
+        "preset:vintage print": {
+          "delta": 0,
+          "change": 71275,
+          "hash": "7dd863f01ec9ef2fe21eadbb5d25d1a57bb1bff060a9ac9528c093150512c6ed"
+        },
+        "preset:print stamp": {
+          "delta": 0,
+          "change": 78341,
+          "hash": "d66a96e233e64c7444d0d070353891cf3b6bbeda3d5db082d18bc210f09e6239"
+        },
+        "preset:xerox": {
+          "delta": 0,
+          "change": 67725,
+          "hash": "85d8b304d3cc94011f180226304700e8d4c525c71049e01e10427a2879a68f28"
+        },
+        "preset:richter glitch": {
+          "delta": 0,
+          "change": 26889,
+          "hash": "1c10a2333966919bb6c03393257f211bf76879810dba9b6fa98e84971548c54f"
+        },
+        "preset:pink paint brush": {
+          "delta": 0,
+          "change": 70514,
+          "hash": "b9ef4fbcbe64d6f6d3171119534bfe62f9b231336dab6803b03985521147863b"
+        },
+        "preset:cross hatch": {
+          "delta": 0,
+          "change": 91641,
+          "hash": "4abbd0c81ee32b2d45a98e2dc8d32c18e0c6dcf1e4e28bc7e045d65299101da1"
+        },
+        "preset:pencil drawing": {
+          "delta": 0,
+          "change": 91627,
+          "hash": "9379704f5020d6ea74afa1abf05a90f3c03e89803b1b28bca1081ad38b177bfa"
+        },
+        "preset:cube hatch": {
+          "delta": 0,
+          "change": 91633,
+          "hash": "458665a83f209a54cb89c24f3e8b016f03619c791edd7f324600d6c1161a75e3"
+        },
+        "preset:pointillism": {
+          "delta": 0,
+          "change": 91492,
+          "hash": "f15325f977689c63123f35aabbf72a9c8423f2c7d7b1937a33663f5ab90ea7f7"
+        },
+        "preset:stippling": {
+          "delta": 0,
+          "change": 89080,
+          "hash": "f3425b3c6c1ea86af4efe2d52a6e750a87b2bf40a5280d836b1eefee95177efb"
+        },
+        "preset:scribble": {
+          "delta": 0,
+          "change": 72957,
+          "hash": "ba30ca3b6fa8c4211b806af458aa9b4467706e7421295db9d1f3642e610753da"
+        },
+        "preset:pastel": {
+          "delta": 0,
+          "change": 59457,
+          "hash": "502da156187d5135da8fe94b3976338ac4a423cfe27399e793ff51449bf7cecd"
+        },
+        "preset:spray paint": {
+          "delta": 0,
+          "change": 71442,
+          "hash": "6a8f50e59374629d24a763ca549f6477fb03dd6b66138f4015a4b059eecb5308"
+        },
+        "preset:old painting": {
+          "delta": 0,
+          "change": 68933,
+          "hash": "f8b8e1497e3b688a82fe2ffb1fd91863fd471d9f256fb1f41e167ae2f3d27e40"
+        },
+        "preset:y2k flash": {
+          "delta": 0,
+          "change": 89015,
+          "hash": "64dcc8567b42a37ebc9a03d8b61ee5a2439a379fe261887f3b12b640d4919379"
+        },
+        "preset:y2k brush": {
+          "delta": 0,
+          "change": 89974,
+          "hash": "114679b4bab7620d3aa9cc04994185d20f1a36e8d9845e9551d475842cb27ef0"
+        },
+        "preset:y2k ghost glow": {
+          "delta": 0,
+          "change": 87153,
+          "hash": "edf14cf69280b479cd4e110276b79337005d0424b9ea963193211c41081bcaf2"
+        },
+        "preset:photo booth": {
+          "delta": 0,
+          "change": 86790,
+          "hash": "b98829eb61d906b724d91e0bbc3a974515e006e9010fe44bc606eb1ad117adb3"
+        },
+        "preset:y2k street": {
+          "delta": 0,
+          "change": 64733,
+          "hash": "0e1b209fca3b5474038eee266d56f6f0a8743d3fbf9ee4a545261ae4a7fd5728"
+        },
+        "preset:y2k summer": {
+          "delta": 0,
+          "change": 64336,
+          "hash": "9be7219fccf65382fe1bc59bde5925206bc3e453ea24f5b28d0bc7584a8f2218"
+        },
+        "preset:star confetti": {
+          "delta": 0,
+          "change": 91549,
+          "hash": "17f2a56edd9db736ce1d874a18da7111399dbe2ec1c3f202a73d7800fbc78790"
+        },
+        "preset:gameboy camera": {
+          "delta": 0,
+          "change": 69120,
+          "hash": "ce543a036001ce82126f8451474ab7106734661e2c07c9528c0d1372f0fb86e0"
+        },
+        "preset:teleshopping": {
+          "delta": 0,
+          "change": 18645,
+          "hash": "f5f2ee0ad79b3691f5b7751c746a87e48f97072ba6b1594c1529735cdd8deb1b"
+        },
+        "preset:y2k blue": {
+          "delta": 0,
+          "change": 80913,
+          "hash": "f21d4d8c826df19f9ee842585c6bca84fab37fcc18ca18a271be22d1885eeb2b"
+        },
+        "preset:soft editorial": {
+          "delta": 0,
+          "change": 5960,
+          "hash": "5850e37dcaf4ebc0fe26ad1d0510752d10dc5da96090c8208e27bfb8898d9e59"
+        },
+        "preset:euphoria": {
+          "delta": 0,
+          "change": 20820,
+          "hash": "daa55b7c8f11cb9e30cefb44e8b8f0cebaa56be11ceae8291b13cf96783ef566"
+        },
+        "preset:fight club": {
+          "delta": 0,
+          "change": 29759,
+          "hash": "82654d907b1f610451ec8c66811d0fc7fff8f75b40bff61b1994b374c4de18b3"
+        },
+        "preset:kill bill": {
+          "delta": 0,
+          "change": 20242,
+          "hash": "cf4d3a440844056b6cb3a4abfffa6e6291ca1d817e6cb835e86dc9fa030b7bb3"
+        },
+        "preset:twin peaks": {
+          "delta": 0,
+          "change": 36616,
+          "hash": "99eeb9cdb34bbb89b9a98e150a089766d06178c645d64f066a52361201cd21aa"
+        },
+        "preset:backrooms": {
+          "delta": 0,
+          "change": 33553,
+          "hash": "332fb18c91462f1387460152f344a1cf91f2467443532d77c22d4f2e90102b89"
+        },
+        "preset:fallen angels": {
+          "delta": 0,
+          "change": 44447,
+          "hash": "ee5af773f557d7685a77e0b132b2138721b5af525a52060fe7825d71a3ebbc26"
+        },
+        "preset:night vision": {
+          "delta": 0,
+          "change": 64320,
+          "hash": "3fe5702209e929b5d01ce6f9004bd3f2cc835d6529e5ddcd9b618e8ee2ec3fcb"
+        },
+        "preset:printed ink": {
+          "delta": 0,
+          "change": 91893,
+          "hash": "75a73d98723a395428a5af90899b6b4999469b720799f50f7780fc8fb070d8cc"
+        },
+        "preset:line halftone": {
+          "delta": 0,
+          "change": 91615,
+          "hash": "f1481a127ac42395f54f470df177586eb5791acade1121435f43b812ac65692e"
+        },
+        "preset:thermal scan": {
+          "delta": 0,
+          "change": 91014,
+          "hash": "8f81039566feab6c7721c34de7d8f32cd076c6d45b300286743e276efdf3f170"
+        },
+        "preset:twilight": {
+          "delta": 0,
+          "change": 92022,
+          "hash": "5b884565f9d774c068a0ddc62c02fa818d4b7b19372470f8a20c6181d706b828"
+        },
+        "preset:emulsion lift": {
+          "delta": 0,
+          "change": 91508,
+          "hash": "f35eeb31aa70c04ee82ed69a0f0713e84a41cc503b80e5d833319be133b2e4a6"
+        },
+        "preset:cotton halftone": {
+          "delta": 0,
+          "change": 91615,
+          "hash": "de5b826168434dde445d1b37ab93bc378c96c55054a6e2d0b9df66fd6297ee86"
+        },
+        "preset:gritty risograph": {
+          "delta": 0,
+          "change": 91606,
+          "hash": "7813d1014932a97cf579cf833f52de83cde870e81ce3075a16554f4a03c26602"
+        },
+        "preset:watercolor paper texture": {
+          "delta": 0,
+          "change": 91404,
+          "hash": "5be0a4cbf486c9bbc6e10ea4671032911016e93ea1867361f6595909cbddabb9"
+        },
+        "preset:pink led": {
+          "delta": 0,
+          "change": 91454,
+          "hash": "a4a2f83f346610a23ceb7556fa7c30fc009c9c82f7e4a1f77ffb77166c86ec09"
+        },
+        "preset:kaleidoscope": {
+          "delta": 0,
+          "change": 10740,
+          "hash": "bb090dd21ec81bf845a1880f057074795df49fff771e9a163e4c17235218b88c"
+        },
+        "preset:smudged scan": {
+          "delta": 0,
+          "change": 70503,
+          "hash": "2bd11ba90eeae16f69298fce38782f80ef75d0e4a3ad2a30929d849f14c31271"
+        },
+        "preset:acid gradient": {
+          "delta": 0,
+          "change": 68340,
+          "hash": "2214b2fce590522dd514e487f2774fc06857e984a9fd74b5aa6380d4ee587d80"
+        },
+        "preset:prism streak": {
+          "delta": 0,
+          "change": 10901,
+          "hash": "895cb03af8a1f8f6cd41161d1ef788370cd2d2c9c4c336278d66a28150d75cd2"
+        },
+        "preset:neon split": {
+          "delta": 0,
+          "change": 68163,
+          "hash": "ce5a05852124bc113deae33c1b521c3031e298d044d6af7d8334b8f465869e8a"
+        },
+        "preset:teal and peach": {
+          "delta": 0,
+          "change": 72461,
+          "hash": "ed53e391e3a6c197dd1ec97094518721594c0533fb68e77a93b330e8d6267a03"
+        },
+        "preset:figure in blue": {
+          "delta": 0,
+          "change": 91626,
+          "hash": "1d76c5816f218dddf4cd6759a0c5ef40f8d2f389f5e2146e0a2b9bbb0067a1d2"
+        },
+        "preset:vintage soft focus film": {
+          "delta": 0,
+          "change": 71123,
+          "hash": "5d640ec7a0077f426a614fad70a14a254587905b41e9efc417efba04e5611656"
+        },
+        "preset:old tape": {
+          "delta": 0,
+          "change": 22785,
+          "hash": "aa8612a501ab70b7d790463612a07f8f008ad0d2daf34f8c3422cdcb629d151e"
+        },
+        "preset:cyberpunk": {
+          "delta": 0,
+          "change": 12858,
+          "hash": "782667b0fd77084797ad2aa082bc03a90e423d906cfd109fd87ddf7712b55e37"
+        },
+        "preset:infrared pink": {
+          "delta": 0,
+          "change": 20343,
+          "hash": "1b65e253d565507d02bce526bdbea6e53ac9007404800b6a8f780823ecb7748c"
+        },
+        "preset:acid dream": {
+          "delta": 0,
+          "change": 30720,
+          "hash": "9110a2449c583f22fe82a494e1ba1649bde91acea806e7fc8248e502ef8a2760"
+        },
+        "preset:washed green": {
+          "delta": 0,
+          "change": 90981,
+          "hash": "b4054a37db72ebe339a9979359df0b45e4bc7f165abc8bd7497efa1739c2ec0b"
+        },
+        "preset:heatwave": {
+          "delta": 0,
+          "change": 90153,
+          "hash": "39866803afbe1fd55009ce5a964801f4884629a79fe8092f99423eaf0197be47"
+        },
+        "preset:ascii cut": {
+          "delta": 0,
+          "change": 90765,
+          "hash": "2f1a13b1006047584cbaebcbb6c7354f4aa8326f6fc305bc8b2a47f0ad344a52"
+        },
+        "preset:polaroid 600": {
+          "delta": 0,
+          "change": 73679,
+          "hash": "65ea9269aa808d045f59a579a736d7d1db44897c6cbfd884b5b1ea9bf3bb5841"
+        },
+        "preset:a kind of blue": {
+          "delta": 0,
+          "change": 91597,
+          "hash": "824ef05ad328fa89ba2f0c7c4238a720b1ea55a43e138b6c13a374893eb0e6a4"
+        },
+        "preset:bubble type": {
+          "delta": 0,
+          "change": 91607,
+          "hash": "316b854c8c31b56d08f683881f4cd9f2e793d2411014a58e38d21ca490811487"
+        },
+        "preset:handheld portra": {
+          "delta": 0,
+          "change": 53943,
+          "hash": "d12d27414eaee25a194b61d373c6f7555c077d53b8f13776c3c0228e1fcee62c"
+        },
+        "preset:kitsch": {
+          "delta": 0,
+          "change": 71703,
+          "hash": "2b8fe580be58177105e7eaa051daf931a06ad22debef06a1cd844933f76a92ff"
+        },
+        "preset:liquid lines": {
+          "delta": 0,
+          "change": 24843,
+          "hash": "76314a4db3d683d08c841464ee963700bbd57f2eccad33021bef8be47dd32e77"
+        },
+        "preset:damaged jpeg": {
+          "delta": 0,
+          "change": 34685,
+          "hash": "b0313478a62821a25eca9297f8d23a69bcaa415cd6cf18c5f10e27cc90e3c6d8"
+        },
+        "preset:tile shift": {
+          "delta": 0,
+          "change": 14753,
+          "hash": "2fa1f8c1208908651129b6418a18c7d3313dcb1954c43dd46828c86612df574a"
+        },
+        "preset:contour lines": {
+          "delta": 0,
+          "change": 63241,
+          "hash": "6af1a3b29973ec9c1ed519150a40a95f1c2ce61e8e9e2996c72b2d328746a672"
+        },
+        "preset:jpeg compression": {
+          "delta": 0,
+          "change": 14972,
+          "hash": "8bc7c83f818a6748a8a24f913e8f17b67af6f6ffc364f5d3eb1974fb815fa3de"
+        },
+        "preset:old editorial": {
+          "delta": 0,
+          "change": 7639,
+          "hash": "696634fb0acc35f14bd7bbb977ee328959897f606002ceb0378443018e19aae2"
+        },
+        "preset:hrungy light glow": {
+          "delta": 0,
+          "change": 59936,
+          "hash": "b6703aff98f03a60701e1eb2b6d6c3a1cbb473b3fcad267c8c087d048b600748"
+        },
+        "preset:scribble frames": {
+          "delta": 0,
+          "change": 72590,
+          "hash": "073dc8efa4448e0a039a81a37cf57bc0984fc326a1929c084bfe9e279c58ba9c"
+        },
+        "preset:cute fungus": {
+          "delta": 0,
+          "change": 69120,
+          "hash": "d4696dea70cd35231c27091f32b5dbd6a5f8aad476f47f05d5f3dccaa6e8a07c"
+        },
+        "preset:bvel wave": {
+          "delta": 0,
+          "change": 90903,
+          "hash": "b02028dc7c55b9a11768e90341d31b899fd19dff0df05644b071d039df906455"
+        },
+        "preset:messy desktop": {
+          "delta": 0,
+          "change": 91484,
+          "hash": "89c68bc67999e112abba3e5c2a11f7e9217c124a8ed179e8380130598c4230c2"
+        },
+        "preset:dot matrix": {
+          "delta": 0,
+          "change": 90535,
+          "hash": "58d5694baf573c9e2df9cf05c74d219e87fab38974d6ef67d5563bb23b3b98d8"
+        },
+        "preset:tranquil": {
+          "delta": 0,
+          "change": 63643,
+          "hash": "b75d30a0d5f8ff04d7200feec59c11ad0ffe3db56b207fa3263e3ed5fcc1e691"
+        },
+        "preset:glitch blur": {
+          "delta": 0,
+          "change": 12722,
+          "hash": "25126032da5509773ccd515de38bbb1e09f8306f21fc9a6b18a621c32ad0697c"
+        },
+        "preset:blue steel": {
+          "delta": 0,
+          "change": 72598,
+          "hash": "cfcde9f4e8f4095d7c0db52599e3f5467424c27b29dda58d06aab726e9940c34"
+        },
+        "preset:bad signal": {
+          "delta": 0,
+          "change": 53013,
+          "hash": "d2d0ea87796f3236796d90e54928ab376bf0002e4dfd791b03a1e8d7bfddf0e0"
+        },
+        "preset:glass panes": {
+          "delta": 0,
+          "change": 84660,
+          "hash": "3972d507e6a134f72d9f9a1fb24f3ff852ce5f8b7ee07bc56524f6c2b5f0f6d4"
+        },
+        "preset:slow shutter": {
+          "delta": 0,
+          "change": 36795,
+          "hash": "6513ef4e09c3275f46d2b41b2c5d50a4c5b28d6056c1c0b74a32861fc3560cf1"
+        },
+        "preset:star burst": {
+          "delta": 0,
+          "change": 64326,
+          "hash": "5213870af22c635729adf6eabafecc2e9df56b9f73c5e76ee2e7f4d1afbd0067"
+        },
+        "preset:ps1": {
+          "delta": 0,
+          "change": 77820,
+          "hash": "1261d255cf9a47428d3d7020c474203b49a6ee16c08b54697bcaff5e8573c37a"
+        },
+        "preset:wet paper": {
+          "delta": 0,
+          "change": 91508,
+          "hash": "34c483e8743df0624ab5dbb9ac420cca6083205860ee64630c6d97a5f7aed736"
+        },
+        "preset:grunge dither": {
+          "delta": 0,
+          "change": 77610,
+          "hash": "fbbe32b339a2adcc16c4d03e25f74332cde7b07bed7092b9e6ba22c87908567e"
+        },
+        "preset:mixed media": {
+          "delta": 0,
+          "change": 91095,
+          "hash": "b53354c23fe9e5ed8ffb4a863f2f89777f2b15ab7ee920f1826aee8d8d1416ea"
+        },
+        "preset:motion freeze": {
+          "delta": 0,
+          "change": 18093,
+          "hash": "dd66f9efb69fce5de638794ccaaabfbf4dbf2ef4cc89eedacd5569ff3dd2b7d6"
+        },
+        "preset:1d": {
+          "delta": 0,
+          "change": 11284,
+          "hash": "68e2908f32aaeb9397e9e56113ca9d49b6cec8dd8e802ec5592014f811683035"
+        },
+        "preset:light streaks": {
+          "delta": 0,
+          "change": 51398,
+          "hash": "421f9c5c2ffe8221c45acf4f187169979d3b7273ad1c717de6568e4959680a58"
+        },
+        "preset:sepia": {
+          "delta": 0,
+          "change": 6696,
+          "hash": "cc0981f13113f5b8d730f53bca4c391607cbe5e980ce4f71b5c7a3c1aa41ba01"
+        },
+        "preset:icy tones": {
+          "delta": 0,
+          "change": 6429,
+          "hash": "a4836a37dd572841097d7dd1cf000523f943c5f03059417af237b7ffd4bc4fbb"
+        },
+        "preset:broken glass": {
+          "delta": 0,
+          "change": 72946,
+          "hash": "f3a8a5efcbb0cd0618a4ca93941f926b843c75815154032f3141cff35ee55303"
+        },
+        "preset:red lights": {
+          "delta": 0,
+          "change": 33307,
+          "hash": "98b32b0eb240947138ef099eabf39838b65298e65b12df8650fabedd066984e3"
+        },
+        "preset:luma pulse": {
+          "delta": 0,
+          "change": 83334,
+          "hash": "4fae8d053b7e8479635ff8bce15cfb880fa2e6c47cefaf9a2ee7773703fd12da"
+        },
+        "preset:motion blur shake": {
+          "delta": 0,
+          "change": 32076,
+          "hash": "0ae3393adea52264d74ebfdc3283e5829ac6f59ece8712ed12469383edf64f35"
+        },
+        "preset:ghosts": {
+          "delta": 0,
+          "change": 49891,
+          "hash": "67fe867043674872e6507224e76e2b09a8680f5a4b5d6ff48d3dd0d812d1e5df"
+        },
+        "preset:nokia 3310": {
+          "delta": 0,
+          "change": 69112,
+          "hash": "8f778c832bbbff122b17dc15d9db6cc29d32a845ac728348c0d6727c5b31b37d"
+        },
+        "preset:kodak gold 200": {
+          "delta": 0,
+          "change": 68606,
+          "hash": "318cb0f0085f286df08fe0e1f37fc9132132e4064305f40d652f92c094b444e0"
+        },
+        "preset:tonal compression": {
+          "delta": 0,
+          "change": 69120,
+          "hash": "2b2eb818082854dc2d171631d9956c063cd80bb2d09783db101d03bcb8375000"
+        },
+        "preset:thermal camera": {
+          "delta": 0,
+          "change": 27994,
+          "hash": "6d6c3e0f428bcf35ec62dbaf00938ca5f31436ba84caa71e3ce8daa428194401"
+        },
+        "preset:angelic": {
+          "delta": 0,
+          "change": 87167,
+          "hash": "3f00fadec98c1a8eba09f52d5fbbd5774c5660f673986dbafff42d27b5abded1"
+        },
+        "preset:radiant": {
+          "delta": 0,
+          "change": 69120,
+          "hash": "dfe676cae871dc20bfb57554426834d8a985413362040fe623437df186ed99d4"
+        },
+        "preset:broken halftone": {
+          "delta": 0,
+          "change": 91603,
+          "hash": "e8fad8b99cced2b7ab8bf0e7cc1b847e31927357ce9611193eb95be5f379c534"
+        },
+        "preset:screen dof": {
+          "delta": 0,
+          "change": 92069,
+          "hash": "43346a19a8eabc41e67d7167d9abe2ef2d7eeabf19c14539c32d651caeb96cde"
+        },
+        "preset:face spin": {
+          "delta": 0,
+          "change": 19501,
+          "hash": "9942d0035ac6807a9c08f99014039c53b36e06b8215133a457eef52c21dd4143"
+        },
+        "preset:bronze vessel": {
+          "delta": 0,
+          "change": 47258,
+          "hash": "193a6724d90019794eba32c33158f6a6584e6d6230120e74e18df05bb2056be6"
+        },
+        "preset:interlacing": {
+          "delta": 0,
+          "change": 14396,
+          "hash": "2ecb27df658a3c0b63e47726853c3fc549e3467fef7b1ac0c91a5a464243203e"
+        },
+        "preset:strobe": {
+          "delta": 0,
+          "change": 6201,
+          "hash": "85621ac722c975efbd2900b9d17d2c04fe135e65b2fc8e6e5a3f293e8ba83e5d"
+        },
+        "preset:crumpled paper": {
+          "delta": 0,
+          "change": 15007,
+          "hash": "3e14d45a6eb51199065c42d8a87d884a83efd6e1d36655e055df3cbeb3bccda7"
+        },
+        "preset:folded paper": {
+          "delta": 0,
+          "change": 56282,
+          "hash": "2e67ad776e4ac5528a997886a87fc0103ccfea60536e2cc0b05f7a902899bacd"
+        },
+        "preset:tracing paper": {
+          "delta": 0,
+          "change": 67410,
+          "hash": "c157f914e08a0ffc8867c416e5cb14a71d7d58359e3f01587c482f1da6288c4b"
+        },
+        "preset:tv": {
+          "delta": 0,
+          "change": 32574,
+          "hash": "893b8ca17bebc8fa4a6bb5cab3b48ab660ebc382b9dd6ec4a9f7ae0f8588b795"
+        },
+        "preset:marathon": {
+          "delta": 0,
+          "change": 91641,
+          "hash": "3ff672b0d2ba3a8ec31cf2aa8859bb8084759f6c7259f453ad58b28a67f96100"
+        },
+        "preset:high-tech low-life": {
+          "delta": 0,
+          "change": 91641,
+          "hash": "e7196753a7097baf9358bdb2fd94dd01eb8c5ba15d23a30b04c4c9f75a0fbdb7"
+        },
+        "preset:modulation dither": {
+          "delta": 0,
+          "change": 84071,
+          "hash": "c6678bc2a2341c2d7ba437047703ba7b05311b9c0c5f4bda05d37b38c6074d61"
+        },
+        "preset:type distreess ii": {
+          "delta": 0,
+          "change": 78591,
+          "hash": "8ed5bec391e5b50fd7cd07ca43bea7ea26af9adb0370b7cbb5d677b218678159"
+        },
+        "preset:type distress i": {
+          "delta": 0,
+          "change": 85168,
+          "hash": "a7bc2a81bd6fb81e2a3b39d6c7d836211e6815cff08b70387a9d8b7812c41279"
+        },
+        "preset:soft bleed cracks": {
+          "delta": 0,
+          "change": 7809,
+          "hash": "2247f44577137be0202e6fb449e0aba0725a3711cd70dcfde2d3c01ba7e1800d"
+        },
+        "preset:msx ascii": {
+          "delta": 0,
+          "change": 48360,
+          "hash": "55f5f407ebf141b9fe38dc9b6f236dda0c4bbf0ab8a238f616f79ac34fb0415e"
+        },
+        "preset:emboss dirt": {
+          "delta": 0,
+          "change": 91584,
+          "hash": "44d8aea2cd8e8d584ce99e75b2105cf2ff27cdd0aee23d0fc49ebae007562c80"
+        },
+        "preset:rgb hatch": {
+          "delta": 0,
+          "change": 72581,
+          "hash": "2a9aae6856ed38103565ca56820f30232b2661c90c6cca77f918118e5401c7ce"
+        },
+        "preset:digital gobelen": {
+          "delta": 0,
+          "change": 77948,
+          "hash": "602045d09298becdfc001a955762bea163b2eb707b29deda76aa5a3c21817824"
+        },
+        "preset:orb": {
+          "delta": 0,
+          "change": 92136,
+          "hash": "f9ed1caed57691c6500c631285d5211e3f22bb51e0bb34d41655191843f91643"
+        },
+        "preset:grunge": {
+          "delta": 0,
+          "change": 69051,
+          "hash": "482c077616f79da89cd85e31d5dddad1e35cf0281bb647e8f98c0f06533d5110"
+        },
+        "preset:static grain": {
+          "delta": 0,
+          "change": 83470,
+          "hash": "5e2ca5b77d07b8355c3ceac0f6c82fdeda84f9d7a0cd5cb2cb5758657670d677"
+        },
+        "preset:pinkish off-white": {
+          "delta": 0,
+          "change": 7878,
+          "hash": "a55aa87f2af9272f201b61550eaedd105e85219189d754184d8d4cc562c87506"
+        },
+        "preset:dry brush": {
+          "delta": 0,
+          "change": 91636,
+          "hash": "e54d75cac52b2a89633bfd1714c4ebe4b5fe87497fbf81389c23644e8bb4387d"
+        },
+        "effect:color grading": {
+          "delta": 0,
+          "change": 6207,
+          "hash": "91719dafdc8645a4a14ebc24e2570838166aeaf9bc8043a3a567abe073b69bca"
+        },
+        "effect:hue curves": {
+          "delta": 0,
+          "change": 3549,
+          "hash": "92b23fc0b851e9c0aa38a028c28a5c5e3b4dc8767f0b5aaa3fa2aefe7c281c79"
+        },
+        "effect:curves": {
+          "delta": 0,
+          "change": 6201,
+          "hash": "bfbc6273c86d9417a59510ee8fc379c616abb2dd11e41dd2c0e0dd63ae0c649f"
+        },
+        "effect:exposure": {
+          "delta": 0,
+          "change": 0,
+          "hash": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+        },
+        "effect:hue/saturation": {
+          "delta": 0,
+          "change": 0,
+          "hash": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+        },
+        "effect:color balance": {
+          "delta": 0,
+          "change": 25457,
+          "hash": "dd2efab1dfa45ae5ea7dbd584ea911f2fcff14b39f294ea9cb647d48866ec030"
+        },
+        "effect:color matrix": {
+          "delta": 0,
+          "change": 7878,
+          "hash": "ff4dcbfb4a5799579c0e54b05e9fe9553682af77d2e7e76f84f0dc0083c4fd38"
+        },
+        "effect:levels": {
+          "delta": 0,
+          "change": 6201,
+          "hash": "115b15f6753184283d8b06e42726bc0b04fdec38ed7112c9044db6135e8f6041"
+        },
+        "effect:rgb gain": {
+          "delta": 0,
+          "change": 5019,
+          "hash": "06578e24bf2a659b00b0b18a591ef60ab70b9fa8756cc92de63c5b07e032acab"
+        },
+        "effect:color temperature": {
+          "delta": 0,
+          "change": 25457,
+          "hash": "c6c32b41b9d84f2553ece77e96997dcd9cf42c96f308cb831aefcaeb317c0c5e"
+        },
+        "effect:contrast": {
+          "delta": 0,
+          "change": 7800,
+          "hash": "4f3518bd1fcddd6e4dcd7ac46e619101083fbfa1325603a414d244ce6691f42c"
+        },
+        "effect:gradient map": {
+          "delta": 0,
+          "change": 69115,
+          "hash": "4aa4fa3df7bf9c0fdd190f7c091ff0448e156d0ba22d84a87023c765213ba07f"
+        },
+        "effect:thermal": {
+          "delta": 0,
+          "change": 7709,
+          "hash": "0286749a69a29ac7d1142748aa3cdea5e82be3a0faca7879d4d2316825fdd7e7"
+        },
+        "effect:threshold": {
+          "delta": 0,
+          "change": 68070,
+          "hash": "0a6a5c85062f4026c66174a80b38ef512ec1c41bfc605af8c4fb0d8ebe0cc88d"
+        },
+        "effect:monochrome": {
+          "delta": 0,
+          "change": 7878,
+          "hash": "50d9141d3a8c750988f22369201547bc1221bbea3ed1e0769af86bbd0c32826c"
+        },
+        "effect:duotone": {
+          "delta": 0,
+          "change": 69073,
+          "hash": "1b46ab978467367b538539ea5ebcae215846a72821aa893b4fd69020eeb9a0d0"
+        },
+        "effect:instant film": {
+          "delta": 0,
+          "change": 68769,
+          "hash": "703883e9c18c237c16793fd32c5b541372301bc7c0c9eb6387ea378c5132a1f1"
+        },
+        "effect:infrared film": {
+          "delta": 0,
+          "change": 7859,
+          "hash": "8d4edd1245cf762c360c2f94764b0d039e98bea1f361c451574f377a2c5a44cd"
+        },
+        "effect:classic film": {
+          "delta": 0,
+          "change": 6193,
+          "hash": "1f81610340c5230fc8004abbd46e84788455689f5b45ff21fd2289ac1944060b"
+        },
+        "effect:halation": {
+          "delta": 0,
+          "change": 0,
+          "hash": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+        },
+        "effect:film grain": {
+          "delta": 0,
+          "change": 34456,
+          "hash": "8557e111a0cb703142a600767197136dfb1791ba6a8588171254e6166320498b"
+        },
+        "effect:black & white": {
+          "delta": 0,
+          "change": 7799,
+          "hash": "cdef732bdade39678dbfcc1db958f6dc999847e1e281a2ee1f1a72b836a01954"
+        },
+        "effect:vintage film": {
+          "delta": 0,
+          "change": 69120,
+          "hash": "bd20f96a1321d5ba1a0112de735c31ec600761af22de24a2367ee749501b76be"
+        },
+        "effect:star glow": {
+          "delta": 0,
+          "change": 0,
+          "hash": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+        },
+        "effect:bloom": {
+          "delta": 0,
+          "change": 0,
+          "hash": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+        },
+        "effect:vignette": {
+          "delta": 0,
+          "change": 48195,
+          "hash": "eb6ddc023ca758f3d18bc5dfaa015f3783f87c01f1f79bdd8d3263bab5643eba"
+        },
+        "effect:apple ii": {
+          "delta": 0,
+          "change": 68599,
+          "hash": "055199542fbdc403b9509695473778d0ee020b1850c7ee7f5c82d93fcb837f98"
+        },
+        "effect:macpaint": {
+          "delta": 0,
+          "change": 7875,
+          "hash": "9fde1e298075f72cd5b3d79f0eb7acd312e2d4876a109acda4d2ed83fa2edcc2"
+        },
+        "effect:vhs": {
+          "delta": 0,
+          "change": 18645,
+          "hash": "f5f2ee0ad79b3691f5b7751c746a87e48f97072ba6b1594c1529735cdd8deb1b"
+        },
+        "effect:ascii": {
+          "delta": 0,
+          "change": 91498,
+          "hash": "d2f805317a575a889cfeadc3c4d09f37dd017d5348d084aa0526f706bb25e1ab"
+        },
+        "effect:dither": {
+          "delta": 0,
+          "change": 69077,
+          "hash": "f327ed69a39e5e4a667fb04c9b70543c4472f34888706e98c7da61b089575c47"
+        },
+        "effect:crt screen": {
+          "delta": 0,
+          "change": 13578,
+          "hash": "569738bf92a45c50985ac6538b33f974d42f203cbf18a132b2c871cf6c819a27"
+        },
+        "effect:ntsc": {
+          "delta": 0,
+          "change": 36662,
+          "hash": "2333526d432e6c78ddb6bcb009f98af45edd091ad8a60aa01432ac6e4a13dcba"
+        },
+        "effect:led screen": {
+          "delta": 0,
+          "change": 40029,
+          "hash": "cf379e9834f34718db702feafe11797364ccf55a38698ef8c9cde8f84699cfbd"
+        },
+        "effect:pixel sort": {
+          "delta": 0,
+          "change": 4679,
+          "hash": "1c451d3a827c181122310c80c67b0752f3fcc227346e412710d780772292a950"
+        },
+        "effect:grid split": {
+          "delta": 0,
+          "change": 27607,
+          "hash": "4d1e223c02f280ba6b5d3fd32fa6494de6ac95fe94e4d275efcf2513ff212162"
+        },
+        "effect:jpeg glitch": {
+          "delta": 0,
+          "change": 35382,
+          "hash": "f4cb1280b7ec9ca4471ad21b64699504a2044d91299ebf6960bf14d5127d2ecc"
+        },
+        "effect:frame drop": {
+          "delta": 0,
+          "change": 0,
+          "hash": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+        },
+        "effect:modulation": {
+          "delta": 0,
+          "change": 66967,
+          "hash": "9da7d741df50e9a91a220beddedd6164dad9fde204973a83703723a18f2d12ef"
+        },
+        "effect:glitch": {
+          "delta": 0,
+          "change": 10517,
+          "hash": "9e8a0cdb6d4370768b734d27be81a1e7a952fab13f0adb04022333f2a04e3c9d"
+        },
+        "effect:rgb shift": {
+          "delta": 0,
+          "change": 712,
+          "hash": "78eb15fdc279d5b9c98953dee5eaa351768056d1b8ea4b5e856b19af03075679"
+        },
+        "effect:stripe": {
+          "delta": 0,
+          "change": 27919,
+          "hash": "a295ec6cca1361ba89184c8f6df2e56dbb795672b84cf2d55eb594771da7cb51"
+        },
+        "effect:crystal prism": {
+          "delta": 0,
+          "change": 15607,
+          "hash": "8c3e1c200948c10b6c02e069e619d4b75b003e996cb6b3ec4322479e8145fdd7"
+        },
+        "effect:scatter": {
+          "delta": 0,
+          "change": 91516,
+          "hash": "379d8a574d6b9e36ad748d9f2112d0c1af6aa5efc732b51204511fc5f9f29974"
+        },
+        "effect:displacement": {
+          "delta": 0,
+          "change": 14633,
+          "hash": "8c7fd37166b8d201d84db1e702f741fa16352c9a7534b944372caa91be1023d1"
+        },
+        "effect:reeded glass": {
+          "delta": 0,
+          "change": 13861,
+          "hash": "9621bdb9c33718260d8e61af25ee8a3461a273daea089cdb32d32d04c4f114be"
+        },
+        "effect:elastic grid": {
+          "delta": 0,
+          "change": 7074,
+          "hash": "905def95bf1d8219f66ad4e48935c392dc2388ad3948a02488d477d7d987a9b1"
+        },
+        "effect:cubify": {
+          "delta": 0,
+          "change": 15963,
+          "hash": "7c35f006139f6808777b05ce6d497f24bbd7f5e7f345a73e8351250fb38c6f15"
+        },
+        "effect:ripple": {
+          "delta": 0,
+          "change": 14027,
+          "hash": "79c84ba5cc3aa7c5aaefac47b35c621ede572d5c15b2f2d978e98d59330edfc3"
+        },
+        "effect:transform": {
+          "delta": 0,
+          "change": 14078,
+          "hash": "cc2aea8fd3a02f37a5e0858cde102831cd6832cafc1ed8cd74705ae814439fdb"
+        },
+        "effect:polar to rectangular": {
+          "delta": 0,
+          "change": 27630,
+          "hash": "fb5615f77d5528e41e03159450c8f688a6cfec7862b767eae355ba1c886636a2"
+        },
+        "effect:pinch": {
+          "delta": 0,
+          "change": 5469,
+          "hash": "bdf52a9538a91d0aff85b65e19f3555d5d65f0fd8a0f76ff99c0bed96e57e522"
+        },
+        "effect:perspective": {
+          "delta": 0,
+          "change": 12468,
+          "hash": "0020ecd5bed503d752afda5f2a6ea52953d70ebc9c1521577acfbe9af5033785"
+        },
+        "effect:swirl": {
+          "delta": 0,
+          "change": 6651,
+          "hash": "e9a822db13dfcf46bbdf872c5ed964abd6ac5d498b89c90bcbb8af5b977c224d"
+        },
+        "effect:rectangular to polar": {
+          "delta": 0,
+          "change": 14087,
+          "hash": "d296fadb01941c3a08afe68d00c2c6d746fcd2160c3688709272cc771d227c3f"
+        },
+        "effect:paper texture": {
+          "delta": 0,
+          "change": 91547,
+          "hash": "d278d398950e554d26b55887c8a8e8ead2c11f2062711ea4a2c15d0d76769ddc"
+        },
+        "effect:bevel": {
+          "delta": 0,
+          "change": 8107,
+          "hash": "ea233db61af40afa2b74677c9842cc5c456f41e94e46776d40e72f56044b8e8e"
+        },
+        "effect:paper cutout": {
+          "delta": 0,
+          "change": 46174,
+          "hash": "7bb8502b0b6a2f77ec8bd6f72220dedb2d8d19bb13767bf7f681cfe99b8b41cb"
+        },
+        "effect:risograph": {
+          "delta": 0,
+          "change": 91494,
+          "hash": "44c312bbec53b2cb2e75a4f74af24838647ab6222367e45503ac8e6f1ee8506c"
+        },
+        "effect:ink bleed": {
+          "delta": 0,
+          "change": 7790,
+          "hash": "88b5e1fd86f6493bc9a7724a2d2600a1f97edb0b889f4c88fae60b132893ac9f"
+        },
+        "effect:halftone screen": {
+          "delta": 0,
+          "change": 91615,
+          "hash": "45473d8e797ffc739a5674e91ee2fa3ade07e9d1481bd07a5e191a22fb1f5946"
+        },
+        "effect:paper scan": {
+          "delta": 0,
+          "change": 54617,
+          "hash": "f114ce800d96b694b04413e73b498880f94e3ea9d8d4a4523258367093ad0491"
+        },
+        "effect:emboss": {
+          "delta": 0,
+          "change": 66530,
+          "hash": "5c9faed605e173d4756f36769edc10608b08c31a307871af8e6ab51c3fd448ce"
+        },
+        "effect:camera shake": {
+          "delta": 0,
+          "change": 16886,
+          "hash": "8262d7f1d440ac287de7a9a63229a2e2cd5c13765d85580d694d123c52aa315e"
+        },
+        "effect:motion trails": {
+          "delta": 0,
+          "change": 31298,
+          "hash": "29475dcddd486586977fde39b0f59d9109347579aa2408f14816685b9705ffc2"
+        },
+        "effect:texture blur": {
+          "delta": 0,
+          "change": 42384,
+          "hash": "bbef2bb5dc3224d60a44baa2f1a0c43b4c39e23b1da59e426ad5c4a586d1eb6d"
+        },
+        "effect:depth of field": {
+          "delta": 0,
+          "change": 38946,
+          "hash": "ebbed072a3ea3133e10dd1754c7a05859cc1b6b7f04e7e0ee76d78886fbfa5de"
+        },
+        "effect:circular blur": {
+          "delta": 0,
+          "change": 32370,
+          "hash": "e03feacd2294c5b727c25e0d1098eb2399a2b3a990ea8f5da60f05818050e0b7"
+        },
+        "effect:motion blur": {
+          "delta": 0,
+          "change": 25223,
+          "hash": "06d6fa481deafc60b041bc694e9d52be034823fca0fb61f217f7a6cdb60284c3"
+        },
+        "effect:radial blur": {
+          "delta": 0,
+          "change": 22405,
+          "hash": "3e571d755303463a68ba96fb716288044e20eb97478bf8fe38b699a7ebcc0c3a"
+        },
+        "effect:zoom blur": {
+          "delta": 0,
+          "change": 25916,
+          "hash": "d4b35b326f4903005ea96103c050757c011ce9c1082f8ea3d07ddc0e06bfd398"
+        },
+        "effect:blur/sharp": {
+          "delta": 0,
+          "change": 2859,
+          "hash": "c97461fd2cb9275ad6535702f125772bacbd46e1d25f34be93aa5164c4a313dd"
+        },
+        "effect:gaussian blur": {
+          "delta": 0,
+          "change": 29523,
+          "hash": "90753ee85bfdf30e0b87c7b4dd15090e41fffa44f3e0a8b3b31708fc9054444f"
+        },
+        "effect:text": {
+          "delta": 0,
+          "change": 18828,
+          "hash": "659d132553fead419bbbbab7e486d3f10feacba6a0c831ac0be709bcf46a2fea"
+        },
+        "effect:blob tracker": {
+          "delta": 0,
+          "change": 53,
+          "hash": "975fb36688101851e67581c168d1790e171d13104ca9e6677c58385ead91e5f8"
+        },
+        "effect:layer mix": {
+          "delta": 0,
+          "change": 69076,
+          "hash": "e35030916f236febf7bf72daea488f5014b541566d5776f3d82a9170568f2084"
+        },
+        "effect:noise": {
+          "delta": 0,
+          "change": 36670,
+          "hash": "7a56d98490821b1b23770a9406a7761892e771d2b6c662473f3d8056044ec1d5"
+        }
+      }
+    },
+    "atlas3": {
+      "source": "e9d382dc6e99a10c1c95c58e167d7009e993f5d61ae6abda7fec8345150fec11",
+      "width": 360,
+      "height": 560,
+      "results": {
+        "preset:shift": {
+          "delta": 0,
+          "change": 599041,
+          "hash": "3cece824bc937edce1ba6575d0b8b43c1e3cec6e953441a2a9e87d1f36679d4f"
+        },
+        "preset:abstract frames": {
+          "delta": 0,
+          "change": 604079,
+          "hash": "482e4c67f7440cfa72210ed6766035918ab81a4e62e418de7fb0ec677ab99e7a"
+        },
+        "preset:chromatic light streaks": {
+          "delta": 0,
+          "change": 597376,
+          "hash": "d653a06b526214ccb82e38dc8f5b2c52eb5c4addd88037484b8b83a481ea6fd1"
+        },
+        "preset:polaroid transfer": {
+          "delta": 0,
+          "change": 601379,
+          "hash": "7f59d2edb9cbaaba6c31e9c15d1995d07a32273ea99e8f303914c920211c0006"
+        },
+        "preset:abstract comics": {
+          "delta": 0,
+          "change": 602821,
+          "hash": "9704d2624d22ad578e1d89e6d96e02a3a6a27187b9eabe23588424ce6af2db51"
+        },
+        "preset:echo": {
+          "delta": 0,
+          "change": 601593,
+          "hash": "b953106a70027754c818c46bb28f3d3662e4e1a451ef65fe1c269f7cd835b9fc"
+        },
+        "preset:amber print": {
+          "delta": 0,
+          "change": 600570,
+          "hash": "c08a8a914e50ad3cf3bd72dc388d26ce40ffce2f01b2e0b49abfea2fcbc2c813"
+        },
+        "preset:solarized print": {
+          "delta": 0,
+          "change": 601749,
+          "hash": "2b9d4865d4f31bc8a31f9ee9ffdbe2e67eaf3dc587f54b724c314ea3f93fbca9"
+        },
+        "preset:paper towel print": {
+          "delta": 0,
+          "change": 600966,
+          "hash": "cb5c4946ef8aac7fe7ddd47931bd7e345905f7a2e68f7bd9c68d38c0712fe850"
+        },
+        "preset:torn photo": {
+          "delta": 0,
+          "change": 602875,
+          "hash": "4a3f49543adc6dbf00cf0d6943bd6f73a6262f5e0b122b29bbe0c76710b21e14"
+        },
+        "preset:faded copy": {
+          "delta": 0,
+          "change": 603087,
+          "hash": "5660daa76e998a23366597a83c21ce3bf19979432b5dc492dfd7c051a0386c52"
+        },
+        "preset:receipt scans": {
+          "delta": 0,
+          "change": 653052,
+          "hash": "dd397d887a656fa12349317a507147ad4c1cc61eccc00651b92086b54e6ddec3"
+        },
+        "preset:receipt": {
+          "delta": 0,
+          "change": 604283,
+          "hash": "00fb25fed9934d0267a745a1753566dfb95ac0a2b7002aaea4285b055ebbf2e1"
+        },
+        "preset:thin paper print": {
+          "delta": 0,
+          "change": 599296,
+          "hash": "e5881487f6ee16b69189a2fe878d7444041ab2a22963addc87acc52f9de40c4f"
+        },
+        "preset:riso print": {
+          "delta": 0,
+          "change": 600777,
+          "hash": "d946877c9b8ef2b429cf16ed21a14194cc893630c3b15e93423db81af127fdfb"
+        },
+        "preset:grainy riso": {
+          "delta": 0,
+          "change": 602394,
+          "hash": "1bddc0d2800403fe6beeb500d4be5e733d6519c347c1820952dcae5ff6412784"
+        },
+        "preset:cyanotype": {
+          "delta": 0,
+          "change": 599267,
+          "hash": "ecb97694041fb7fd05e402a7025cd226d090b5248fa0a4e6260af83a59c7256d"
+        },
+        "preset:vintage poster": {
+          "delta": 0,
+          "change": 604295,
+          "hash": "27f59ba1245719b172e943337c050a68d41b0aba690768c1f1ae823ca82731b7"
+        },
+        "preset:vintage print": {
+          "delta": 0,
+          "change": 603055,
+          "hash": "8b10fb06499a1edd46a371f3b99681db9adce1eddcae24b895da8f4e6795c41c"
+        },
+        "preset:print stamp": {
+          "delta": 0,
+          "change": 677001,
+          "hash": "0a5bd063bb2eceddac2744484373b060a8145c373aaa53c1c73f9ad91e8bdade"
+        },
+        "preset:xerox": {
+          "delta": 0,
+          "change": 603797,
+          "hash": "257b158dfa0cc39dc562877e0ede5f8e7dbca68e6b8e08df25cf55842d071f06"
+        },
+        "preset:richter glitch": {
+          "delta": 0,
+          "change": 598881,
+          "hash": "fc1dab75b15aed1183bb95b3041d712c0be651c2c0c6b83bf0cc7a0c001a4435"
+        },
+        "preset:pink paint brush": {
+          "delta": 0,
+          "change": 602002,
+          "hash": "2821771dba41514264975da28f4717f8c33c2138faf32d623418b759595c49b8"
+        },
+        "preset:cross hatch": {
+          "delta": 0,
+          "change": 603516,
+          "hash": "b6d3dc8e99fdf08870fc0e2ec7349a68266ad324476bee7981de1b131d452de9"
+        },
+        "preset:pencil drawing": {
+          "delta": 0,
+          "change": 598822,
+          "hash": "cefc5550368264e5f52d4abf7f2776f53ea1f6a58eb0f628a14e3ec8d60568dc"
+        },
+        "preset:cube hatch": {
+          "delta": 0,
+          "change": 590710,
+          "hash": "67a70904f59c051deeaa86dbd71419242a572174d624ff280ca6bc29b5db135c"
+        },
+        "preset:pointillism": {
+          "delta": 0,
+          "change": 599582,
+          "hash": "eeb4d82d9a99c015786aa07d86e58922efca480238303d9eb37cd1e9f555a2df"
+        },
+        "preset:stippling": {
+          "delta": 0,
+          "change": 603446,
+          "hash": "63e1238f8c07aca1f8fe594c3369dce4945953b7da640985146764e0e2737ae1"
+        },
+        "preset:scribble": {
+          "delta": 0,
+          "change": 601446,
+          "hash": "0781cb325b3213fc8f0432e94418a5c5815257ebd3fe6ff38a2a7fcb45319b2c"
+        },
+        "preset:pastel": {
+          "delta": 0,
+          "change": 594162,
+          "hash": "410e1a86f0ddab86439ecc3433173213a86f44a23697ee34379da39f78492002"
+        },
+        "preset:spray paint": {
+          "delta": 0,
+          "change": 602441,
+          "hash": "3fa739bf26f24f3f41a4a989d5d93d973e1c6d2cf3abd76a6097b109802502a7"
+        },
+        "preset:old painting": {
+          "delta": 0,
+          "change": 603391,
+          "hash": "6f3fd09df7c868e6e67bd74b2206ba2f0f1fb6aa1eb0b68a328060b5af0bd550"
+        },
+        "preset:y2k flash": {
+          "delta": 0,
+          "change": 600251,
+          "hash": "621422b641a6bb0b0494e18c9137dda68f7e5e3f503d86a3e87e9a038bcfe6cc"
+        },
+        "preset:y2k brush": {
+          "delta": 0,
+          "change": 600502,
+          "hash": "29de9f91d45c090c723b5bd4f72e796846fede5b8f70cb429ba1f89390a2a3f6"
+        },
+        "preset:y2k ghost glow": {
+          "delta": 0,
+          "change": 600579,
+          "hash": "fe1447468016b15a5539c4153bcb2b1a79f7b9801176a3053640de3759b320dc"
+        },
+        "preset:photo booth": {
+          "delta": 0,
+          "change": 599458,
+          "hash": "da401fa4212325caebe3d1a65ed49884fd810b56581cd95301291024896b657a"
+        },
+        "preset:y2k street": {
+          "delta": 0,
+          "change": 602129,
+          "hash": "962433011363b80cc13fbb1310f9c072e336dc85794fb25eae855e403ae4dad1"
+        },
+        "preset:y2k summer": {
+          "delta": 0,
+          "change": 598617,
+          "hash": "cad4e6659f56d1148dcde4eeb9bbdc22af58ccc6e49cdea59382c5ddd9f3fbde"
+        },
+        "preset:star confetti": {
+          "delta": 0,
+          "change": 602271,
+          "hash": "56a01e2ebe583c7c020c3ca4db55db4b547414f6edafec4cd1998e924efd9466"
+        },
+        "preset:gameboy camera": {
+          "delta": 0,
+          "change": 600951,
+          "hash": "7d029a03c19bba38b545b249c6c1299f369d7f2c177722fe958a2b375c4b9e3a"
+        },
+        "preset:teleshopping": {
+          "delta": 0,
+          "change": 469710,
+          "hash": "d07ce4e5551bc8ea213d418ccbe0a0bf3ed12c5fb055c415af062fa0fd0b3d07"
+        },
+        "preset:y2k blue": {
+          "delta": 0,
+          "change": 601340,
+          "hash": "bef8a40bceb6342904a5166cdbc5cdbb9caa789beb195d896ef962869d5b425d"
+        },
+        "preset:soft editorial": {
+          "delta": 0,
+          "change": 596541,
+          "hash": "cc8585b339cec4e8f1231ecab8c53d3e499a52ba9b999cd43dd54cc99a812faf"
+        },
+        "preset:euphoria": {
+          "delta": 0,
+          "change": 595693,
+          "hash": "e68508d6b3380a73507f235f09e8e588788d139eb1011f7c4b0c169f6ad00b29"
+        },
+        "preset:fight club": {
+          "delta": 0,
+          "change": 601268,
+          "hash": "2f75c22b5c94be5a99eabc5f2e6186366b800a0c386a62cbd1b8e5f11a21a48b"
+        },
+        "preset:kill bill": {
+          "delta": 0,
+          "change": 602142,
+          "hash": "eaff6146043511d44cd50db4981baf07e9d37a0d0ce5e8d7aa9581c1bd44e75c"
+        },
+        "preset:twin peaks": {
+          "delta": 0,
+          "change": 600000,
+          "hash": "d8a772e4aafd189ecab074a7faf56abf67cf31aef166ce2a1220e1ec5c023a9b"
+        },
+        "preset:backrooms": {
+          "delta": 0,
+          "change": 576629,
+          "hash": "60a09ecd31f98ad61d82c93fe40eb30b098106c1832ca975fbe43631a3feac32"
+        },
+        "preset:fallen angels": {
+          "delta": 0,
+          "change": 596142,
+          "hash": "e6d2cc1d84b06b3c17a629c96e397f39b868a05be46c56a9d9f4a0bc5cc11b6e"
+        },
+        "preset:night vision": {
+          "delta": 0,
+          "change": 603832,
+          "hash": "56b08d0ad5235728062e81ac58521d0196c83709606d64711f2614d494a9c924"
+        },
+        "preset:printed ink": {
+          "delta": 0,
+          "change": 604008,
+          "hash": "42e1a12a39fb7fc3de7756d482e0747d69aee419f143bd294906af1c321b44dc"
+        },
+        "preset:line halftone": {
+          "delta": 0,
+          "change": 602390,
+          "hash": "5f05bac715ffccd2f3bf7a77e7f507b6c60c8dea5cf2ef1a7390f09a5815fd3e"
+        },
+        "preset:thermal scan": {
+          "delta": 0,
+          "change": 603087,
+          "hash": "74b3eabb1b2a5aca0b80cafc3e7aadc6b064b22db7add329e1a0d428c9b17b99"
+        },
+        "preset:twilight": {
+          "delta": 0,
+          "change": 595196,
+          "hash": "3f70127ec21abd9960090e6c47a8d1fc70a7a0b4907117a11912016dec32dec8"
+        },
+        "preset:emulsion lift": {
+          "delta": 0,
+          "change": 599886,
+          "hash": "5893f21b10556cb9d2dcd05f09a2f00826767148ed9c9a252f6aec603583cca2"
+        },
+        "preset:cotton halftone": {
+          "delta": 0,
+          "change": 602950,
+          "hash": "e4e111472e51ab1ee7c9f8598556818e3b4f7cafb1c67bf98820d8e8723c806e"
+        },
+        "preset:gritty risograph": {
+          "delta": 0,
+          "change": 601833,
+          "hash": "21e6f2ffd6aad0d91a65605e43c9f4d9f552902c7300baf83a800c17c87e3ae0"
+        },
+        "preset:watercolor paper texture": {
+          "delta": 0,
+          "change": 590438,
+          "hash": "06caeacba434ed8beb81a5c7559340b106942b68d53123f130ca0353fae2f37c"
+        },
+        "preset:pink led": {
+          "delta": 0,
+          "change": 602862,
+          "hash": "7a22b4efb0b8b8f0584db9410de882b2d4a16f43b32c0dca6a698d777628d0d0"
+        },
+        "preset:kaleidoscope": {
+          "delta": 0,
+          "change": 602501,
+          "hash": "b0ddeec592a3ee2a31e4a695e687d3dae0f9a7910c0ea315924b448a57c92f11"
+        },
+        "preset:smudged scan": {
+          "delta": 0,
+          "change": 597372,
+          "hash": "d82e96243e322563cd4ec07dc19ebaca9cd1962751f122b07c998286b6932beb"
+        },
+        "preset:acid gradient": {
+          "delta": 0,
+          "change": 603238,
+          "hash": "8c738b2589209a67f4655f0016de1201366129cc0d0d1be0b3082ca5ad87af94"
+        },
+        "preset:prism streak": {
+          "delta": 0,
+          "change": 593202,
+          "hash": "52aa644bae62638abf2b77c3e1018a57e36e8c0bdb64256f303e4770bd0684c7"
+        },
+        "preset:neon split": {
+          "delta": 0,
+          "change": 600280,
+          "hash": "3607643eb07d8ba7203151003f60d09e816ceff8e3ae4aeee20c16ab19a42171"
+        },
+        "preset:teal and peach": {
+          "delta": 0,
+          "change": 598169,
+          "hash": "9e1f5549f490753d710b2f26a9930755ac34cf5ab820a372f1a7666ef911d402"
+        },
+        "preset:figure in blue": {
+          "delta": 0,
+          "change": 602928,
+          "hash": "fc9d41bbe07ef8b41cdd135b91b5e5d9cccd7a862ee454b8875553f3caa97c7a"
+        },
+        "preset:vintage soft focus film": {
+          "delta": 0,
+          "change": 599395,
+          "hash": "a192c8d5d71ffc4a5066a548723f1647155535306ab8ae9802e6e3a78d7a3a3b"
+        },
+        "preset:old tape": {
+          "delta": 0,
+          "change": 598270,
+          "hash": "2a5e5ed9a9e642d74e29a31ef7c4580acba0f4a312e0a38541a8a5f0f1850def"
+        },
+        "preset:cyberpunk": {
+          "delta": 0,
+          "change": 603851,
+          "hash": "33361cd974749ab4bdd9c0588189a824bd19c1097b17dae0cb85c1878b42d295"
+        },
+        "preset:infrared pink": {
+          "delta": 0,
+          "change": 604713,
+          "hash": "e1a7f6faf1d0bb2fc79cafe81b6820ad44b20324b8b9dfae17e44d8d1c94a08a"
+        },
+        "preset:acid dream": {
+          "delta": 0,
+          "change": 603210,
+          "hash": "b0bd0c3c1cf1c5e9aad24afdeb1d64ae0198bbcc01492e60a0df9486d39c8688"
+        },
+        "preset:washed green": {
+          "delta": 0,
+          "change": 602948,
+          "hash": "55c96b1fad2d8d5063edf206c022273ffd530e29b81295b3dcdd24000ac39c14"
+        },
+        "preset:heatwave": {
+          "delta": 0,
+          "change": 603553,
+          "hash": "e662023993b9cd4dee1163ccae630cd8b542dc5754429b1b803e1688a6d8f3e7"
+        },
+        "preset:ascii cut": {
+          "delta": 0,
+          "change": 583353,
+          "hash": "a55f660d5df183fd719f3805924eab6983fb169910733e2112fb680bff513992"
+        },
+        "preset:polaroid 600": {
+          "delta": 0,
+          "change": 597486,
+          "hash": "97ca2cc51bf3cf312deaf716830ce15e8e7f02c4c652f53a25ae7d107cc833a8"
+        },
+        "preset:a kind of blue": {
+          "delta": 0,
+          "change": 604113,
+          "hash": "80bfa2677da7544af246ac28a32986ac146433a919012dfb8fa0ca3b67651722"
+        },
+        "preset:bubble type": {
+          "delta": 0,
+          "change": 602275,
+          "hash": "517f6531b06f263978e20e85f1dfe216243777847c39f60f45172b6e17d7b3b7"
+        },
+        "preset:handheld portra": {
+          "delta": 0,
+          "change": 601551,
+          "hash": "16725d8332d5de4f4bd658a697058dd775dcebe96f818c3cbe190781ef9febb1"
+        },
+        "preset:kitsch": {
+          "delta": 0,
+          "change": 603530,
+          "hash": "9e9439e75c46526f3b80a23dde3941825ce4738fd9e9e06005d8f14c6d477231"
+        },
+        "preset:liquid lines": {
+          "delta": 0,
+          "change": 603659,
+          "hash": "8d12ed58aecdc3fdcadbb11cc13cd2867401069f714d4320c029e704db258618"
+        },
+        "preset:damaged jpeg": {
+          "delta": 0,
+          "change": 602190,
+          "hash": "48810ea9003b582be5044847b621a177760124e42997194dd168773a79f70e7d"
+        },
+        "preset:tile shift": {
+          "delta": 0,
+          "change": 496283,
+          "hash": "8c876b130cb682e16bbb92a5831bd57a856f69bce70ba3c3e7dbefcb5be1a5b1"
+        },
+        "preset:contour lines": {
+          "delta": 0,
+          "change": 604530,
+          "hash": "2f68c2a08158dbae2a726d1159bbc4338426a89edd6c637a9d21565c8128d28b"
+        },
+        "preset:jpeg compression": {
+          "delta": 0,
+          "change": 324652,
+          "hash": "0839dae347ddc8163177e14197caf1adbd2eb37623c53df1a10db355e5fd5b3a"
+        },
+        "preset:old editorial": {
+          "delta": 0,
+          "change": 599106,
+          "hash": "764f2e2ad97edeee4e5a9d275e45721733872f24ffbc616de01fe9ded1531696"
+        },
+        "preset:hrungy light glow": {
+          "delta": 0,
+          "change": 601276,
+          "hash": "a24eb8c5a6178e7336bc308c0461b5acacdbc6d3ca83df75091a4bc5b4ecb9cd"
+        },
+        "preset:scribble frames": {
+          "delta": 0,
+          "change": 652898,
+          "hash": "16e8f693ff947ac547a3bfe97b654959c2f65b9f24fee6c8eacd14482e8aada0"
+        },
+        "preset:cute fungus": {
+          "delta": 0,
+          "change": 603598,
+          "hash": "31ead7fb90161f6cc4db928c371d8c96144d36460d7fdbb5d311eac79d5f251a"
+        },
+        "preset:bvel wave": {
+          "delta": 0,
+          "change": 602340,
+          "hash": "7e51208c8142d5cb73d2094224c4bed8f25856286ad73331c707b08d9349ab02"
+        },
+        "preset:messy desktop": {
+          "delta": 0,
+          "change": 595254,
+          "hash": "8360c66d90b06d7324a3f7a861d03f94b69127fa2d435328cf34ab10c4b32a3f"
+        },
+        "preset:dot matrix": {
+          "delta": 0,
+          "change": 602599,
+          "hash": "0047c6b5feaccc70f140e409186628b0ca3e157bfd25cf26de9f51b6160dcd39"
+        },
+        "preset:tranquil": {
+          "delta": 0,
+          "change": 596661,
+          "hash": "3e1c654904bcfd21abd11c62eac10aa3d9063737f2f3ae79b3985d7774624728"
+        },
+        "preset:glitch blur": {
+          "delta": 0,
+          "change": 429194,
+          "hash": "faa7a89e2141f735509db35947ebe780cf3a62885963e7f4bb77ef96253e5fa4"
+        },
+        "preset:blue steel": {
+          "delta": 0,
+          "change": 601765,
+          "hash": "7d260557e058bca47c66c0a28281079ebada42621d7c030f88cd9d93d3a0dc56"
+        },
+        "preset:bad signal": {
+          "delta": 0,
+          "change": 604332,
+          "hash": "d288071062e1468271bedbbe07615ec426e665484b0210729497f6d0a37416e7"
+        },
+        "preset:glass panes": {
+          "delta": 0,
+          "change": 596249,
+          "hash": "9907028ed85b319e229ae8af4c78701467f9d33d9d5ab6fba0380f6cc0614eb2"
+        },
+        "preset:slow shutter": {
+          "delta": 0,
+          "change": 603257,
+          "hash": "e3054eeaa908eb684f3d263957aff25a7b3d5a0add0e93e87cfb3f0939a3e5cb"
+        },
+        "preset:star burst": {
+          "delta": 0,
+          "change": 603531,
+          "hash": "083761fd88190051322a61d0283e2e42a58bcb374ce144a89302d90037f83c81"
+        },
+        "preset:ps1": {
+          "delta": 0,
+          "change": 601478,
+          "hash": "16803f0a9d4790e0f19eefa335525c297eff85988016985679c6acea73727b0d"
+        },
+        "preset:wet paper": {
+          "delta": 0,
+          "change": 600031,
+          "hash": "1d1ed3ca9b39c7afa641047ab2b3bef6e7e651f8677e1362b68ad026fdf6300c"
+        },
+        "preset:grunge dither": {
+          "delta": 0,
+          "change": 603485,
+          "hash": "0c82ec4f1f8b9fcf15450b95846060aa997dc252f45522807b805482b4586fd3"
+        },
+        "preset:mixed media": {
+          "delta": 0,
+          "change": 602708,
+          "hash": "656060b7c4441d39d60c84cdf2e3a61b9434b7d67850f04a82d8289433ae4997"
+        },
+        "preset:motion freeze": {
+          "delta": 0,
+          "change": 491646,
+          "hash": "16725c1e63e8c79db3e1ca36d5814ad55d31f4c57945a897905b50a186666a46"
+        },
+        "preset:1d": {
+          "delta": 0,
+          "change": 598161,
+          "hash": "c5531aac2e67919cd7d47156169c764d4df9ec18eba40a14e4d6a52d8195eda0"
+        },
+        "preset:light streaks": {
+          "delta": 0,
+          "change": 601608,
+          "hash": "b6f548635ac91df99f7991c0ccfb332da92d34885c7e782e0bc68fe0bf718351"
+        },
+        "preset:sepia": {
+          "delta": 0,
+          "change": 590136,
+          "hash": "9612c4060a00fe0c7dbe7b7cc29c84bbec21503de4f2770ec7fac6d6796b0c01"
+        },
+        "preset:icy tones": {
+          "delta": 0,
+          "change": 586177,
+          "hash": "dca0bafd2b105775fbc3220f9014cc98d5e25c58eff22ef4a734be65fddc72bd"
+        },
+        "preset:broken glass": {
+          "delta": 0,
+          "change": 597923,
+          "hash": "1b88668404112930c6627c73e51ef7d99b5d8c769d302f0b1fb935b7d8d998d0"
+        },
+        "preset:red lights": {
+          "delta": 0,
+          "change": 603376,
+          "hash": "50743edd50adfd50a696b4f985eddbb12a204e6c9819aaeb2eee662f1366c6cf"
+        },
+        "preset:luma pulse": {
+          "delta": 0,
+          "change": 601586,
+          "hash": "84c270ab367298f8c809d84b85ce37c1dd4777b15ee0bf65bdd74a9a7399e6b7"
+        },
+        "preset:motion blur shake": {
+          "delta": 0,
+          "change": 522506,
+          "hash": "54d970e4bf77670c331eb6369ae75adf1885e37c9cdb6966f73d27592802e0e3"
+        },
+        "preset:ghosts": {
+          "delta": 0,
+          "change": 603779,
+          "hash": "679be0e0ee618332c3c8936542540319dc0a05917dc98c4a1455e067df0a0e6d"
+        },
+        "preset:nokia 3310": {
+          "delta": 0,
+          "change": 602083,
+          "hash": "68bf2b9ce60bbf282e0f29b21b73d0caf46e6abbef542ba9a92ff993c0e9f86b"
+        },
+        "preset:kodak gold 200": {
+          "delta": 0,
+          "change": 600552,
+          "hash": "bc4d2e224bbb7f09d2ef54364beada992b50f9741b3016a49d63e51021a5677b"
+        },
+        "preset:tonal compression": {
+          "delta": 0,
+          "change": 599831,
+          "hash": "92bdc025e893edd81d90783432ac07125239b33808bbbc27e65e190c8634f290"
+        },
+        "preset:thermal camera": {
+          "delta": 0,
+          "change": 602962,
+          "hash": "9e0e89aba36eccb2abf0ef93f52c5d8778e016e4da1c891f0d3f2f80d467ca1e"
+        },
+        "preset:angelic": {
+          "delta": 0,
+          "change": 604184,
+          "hash": "a8dbdbd5ed90722196d9e6b49406a127b816b04799fd81aeb1b9ce88f29e703c"
+        },
+        "preset:radiant": {
+          "delta": 0,
+          "change": 603047,
+          "hash": "790bbecef984530fc7cf20cc79983e28db8dd581a6336b85f65f1328ae5aca36"
+        },
+        "preset:broken halftone": {
+          "delta": 0,
+          "change": 604401,
+          "hash": "fa12e4a0abac77d760dd37c59395298ce9776ab0661f50d24eef65fa2bda7c92"
+        },
+        "preset:screen dof": {
+          "delta": 0,
+          "change": 680892,
+          "hash": "ee0ef6769b9dcf70079aa15b6807352566decebd885cddc54aa493fce12c5840"
+        },
+        "preset:face spin": {
+          "delta": 0,
+          "change": 537691,
+          "hash": "8ea85cb5655c144b0cb077bccac54fd06adc929dd64e9130fa124cbacfbd9ecd"
+        },
+        "preset:bronze vessel": {
+          "delta": 0,
+          "change": 603569,
+          "hash": "740c6e7791fb48b5806e0ce597ae627d72450374f64292988a6490eb9cd4806e"
+        },
+        "preset:interlacing": {
+          "delta": 0,
+          "change": 458143,
+          "hash": "7a5375d283783cd289d1ea95fc65e13e6ccf18f9f5e3d76e70162c40bc5f70e9"
+        },
+        "preset:strobe": {
+          "delta": 0,
+          "change": 604226,
+          "hash": "660b9b97f0814e17736c3f8f92011964d17182fa71c70cae43f1ea8864c99854"
+        },
+        "preset:crumpled paper": {
+          "delta": 0,
+          "change": 595571,
+          "hash": "2d2927b735e0a61518c3830cd8c81d33f3d51a49fa6ca7b5ad7b988394c9a4db"
+        },
+        "preset:folded paper": {
+          "delta": 0,
+          "change": 599161,
+          "hash": "6a62e3d742ba14702326620c23c061ad8855012620edbb32da4229f6e631006d"
+        },
+        "preset:tracing paper": {
+          "delta": 0,
+          "change": 595301,
+          "hash": "0701f68bd0a5690b9443e8bd961c6a6e86d158eedb956d0e7553140fba4b9c88"
+        },
+        "preset:tv": {
+          "delta": 0,
+          "change": 604212,
+          "hash": "279fd50d51986c4acb59e4ec49ede369a4a3a30295f72f262ebad855fdb3e8ed"
+        },
+        "preset:marathon": {
+          "delta": 0,
+          "change": 604765,
+          "hash": "a6efc2a361421facf980b56826abe28d8a0d15a13da5184f5e908840cf4bcb65"
+        },
+        "preset:high-tech low-life": {
+          "delta": 0,
+          "change": 604769,
+          "hash": "19c78f7f2cd4c83adef26898855f4e438e3e9b26d36d96dc9e76608226614177"
+        },
+        "preset:modulation dither": {
+          "delta": 0,
+          "change": 602717,
+          "hash": "7d17e91b7258ad4164bf3c1d1f5706e821ffff30aeb1e7ae64eafa2b09b21ec8"
+        },
+        "preset:type distreess ii": {
+          "delta": 0,
+          "change": 604798,
+          "hash": "4d88ba9445d365d593055e9b087ef9539c75e40ebef45f3d4e07cddb4220498e"
+        },
+        "preset:type distress i": {
+          "delta": 0,
+          "change": 602278,
+          "hash": "b7b664610a0b8016fbc1b4a62a41a0c5970178a723d3b2851a7acea6d45f8f12"
+        },
+        "preset:soft bleed cracks": {
+          "delta": 0,
+          "change": 600627,
+          "hash": "d75f7d090455a96d2d4edf9edf6b16a8e69319efd9eebc8fc186be2bf9f8e6c5"
+        },
+        "preset:msx ascii": {
+          "delta": 0,
+          "change": 604187,
+          "hash": "f60fc258e58ab9b91ba7970c58f01b06ed251197b2a2a8fb536ff8a18c41be51"
+        },
+        "preset:emboss dirt": {
+          "delta": 0,
+          "change": 603146,
+          "hash": "7c0a42c81b3ebd58d3d88513088123d7790587aab50efa33921aeb3b421a927d"
+        },
+        "preset:rgb hatch": {
+          "delta": 0,
+          "change": 604395,
+          "hash": "cbd194fb5f1db3d67b4123b459094d0723c7f31048d7da11ed2d3331a4252803"
+        },
+        "preset:digital gobelen": {
+          "delta": 0,
+          "change": 601540,
+          "hash": "921e06567cef8d69114faf8e3672050d4971f51221804becd1f1de0338d10a01"
+        },
+        "preset:orb": {
+          "delta": 0,
+          "change": 599799,
+          "hash": "e12261da9324248f731e6b607a55b0ecdd7e74ca2953fc67e09e6a986d526587"
+        },
+        "preset:grunge": {
+          "delta": 0,
+          "change": 603509,
+          "hash": "b5e36d99951d1950dd2cf3fcab52fbb0c2fdaf4bd66955d3c3a1e75e2328e35a"
+        },
+        "preset:static grain": {
+          "delta": 0,
+          "change": 602114,
+          "hash": "1ef87f50a7d179d87998a3a501a8f19ce29ce2f877f7da41c9e343572fb773ae"
+        },
+        "preset:pinkish off-white": {
+          "delta": 0,
+          "change": 596481,
+          "hash": "cc9ba29d257f5e73a9aa735733a1926937653b3c0b4942ee33dd13b807705216"
+        },
+        "preset:dry brush": {
+          "delta": 0,
+          "change": 601801,
+          "hash": "2833f0b5e9bbbeb1c45f0aa0c88b31b4a7bcdf0636b65ab6dfb9ac70e1d2a4ae"
+        },
+        "effect:color grading": {
+          "delta": 0,
+          "change": 475618,
+          "hash": "16428704226ca5c052a7ef03a46c808d05b9cddf7eb35abb99fe64b7f5dccc11"
+        },
+        "effect:hue curves": {
+          "delta": 0,
+          "change": 255571,
+          "hash": "fa1e4fb90a8c1e1b1db118f18efc17b8f72a294a881d11e6d592a72783d9c441"
+        },
+        "effect:curves": {
+          "delta": 0,
+          "change": 598971,
+          "hash": "a91fc33a7afba70a004ba7de39830a388facbac6854a897470a19cd472e2392d"
+        },
+        "effect:exposure": {
+          "delta": 0,
+          "change": 0,
+          "hash": "c8049cb7f98cc9156ac3330112aabce0f39a3e32507b7664c4973c6718ebe529"
+        },
+        "effect:hue/saturation": {
+          "delta": 0,
+          "change": 0,
+          "hash": "c8049cb7f98cc9156ac3330112aabce0f39a3e32507b7664c4973c6718ebe529"
+        },
+        "effect:color balance": {
+          "delta": 0,
+          "change": 402626,
+          "hash": "b43542ebd95a1840237c5752dbe2630c4aaa0a37df145693957a6b0c3e97c9fa"
+        },
+        "effect:color matrix": {
+          "delta": 0,
+          "change": 594875,
+          "hash": "6a1d9ef41426c85dc85dc250dc286e3bc43bb618a9c8d674084538716da796db"
+        },
+        "effect:levels": {
+          "delta": 0,
+          "change": 589854,
+          "hash": "62d58b7d3e264ad5c9e07abc7f315321fac66475b316e842b0fdcdaba85202d5"
+        },
+        "effect:rgb gain": {
+          "delta": 0,
+          "change": 402626,
+          "hash": "77d9feb4d2e5a94ef68d085897e524d7aa5514aa3ddf47520b60f2773ddde370"
+        },
+        "effect:color temperature": {
+          "delta": 0,
+          "change": 402626,
+          "hash": "ae2c37ca81008d25b6d085e6bcf98f997d139c3eeb6f75217e050cf53cdad232"
+        },
+        "effect:contrast": {
+          "delta": 0,
+          "change": 551096,
+          "hash": "7a7402c59a6061c5b3b5a7ff990e0691a658f308098015b7063a383913622b51"
+        },
+        "effect:gradient map": {
+          "delta": 0,
+          "change": 601787,
+          "hash": "e40fb0c84b8608f0a0eca98309b98155d57ec0bff3e1563b9ee247ae549839d3"
+        },
+        "effect:thermal": {
+          "delta": 0,
+          "change": 603501,
+          "hash": "6b09886d1ca3a1e76aa0224dd11a690906cd27c8906d08c31eb2568998fc6770"
+        },
+        "effect:threshold": {
+          "delta": 0,
+          "change": 603879,
+          "hash": "da25f80bdd156b9794e9c1bce8550f190c4afa8cfd6ddd1cd1904a3cadf1e1fb"
+        },
+        "effect:monochrome": {
+          "delta": 0,
+          "change": 556057,
+          "hash": "f4f2e9411d4e8ff77aa1c45e1ffce8e464e128bb8161b1fac300683b5e308e95"
+        },
+        "effect:duotone": {
+          "delta": 0,
+          "change": 597697,
+          "hash": "0558423f9f6be0447ac5e328ae43ca9b83a4c2875a52dc0e87be43081cdd91a5"
+        },
+        "effect:instant film": {
+          "delta": 0,
+          "change": 597234,
+          "hash": "1c6b84f9918475c7690cd0374080c726fe1eba1085dd7c0fe4c3997ad20a780d"
+        },
+        "effect:infrared film": {
+          "delta": 0,
+          "change": 600114,
+          "hash": "3aa7a553d375c554755cb3a5de2343fbe6632151d76b59c3a5b629b5e6a300c1"
+        },
+        "effect:classic film": {
+          "delta": 0,
+          "change": 593256,
+          "hash": "8bbed448d4310d39538dd6666ac1ead55e8ff238f2dd93c46cc41894ea8d28f3"
+        },
+        "effect:halation": {
+          "delta": 0,
+          "change": 325850,
+          "hash": "337897cb73509c52dd18b2a3cf2f6376a12d40589bd0f2ebce6dbc11abb3716c"
+        },
+        "effect:film grain": {
+          "delta": 0,
+          "change": 583987,
+          "hash": "c1da702d3b3833d0001002dee91bb8a482efb3fea9c2d0ca6fa701b82d4a2f9d"
+        },
+        "effect:black & white": {
+          "delta": 0,
+          "change": 584813,
+          "hash": "263493c967560f9e00c592c186cc6300962651e84009f789b66d4abb16c0b89f"
+        },
+        "effect:vintage film": {
+          "delta": 0,
+          "change": 597079,
+          "hash": "32afb06edf54d7d03501fc5603ed660299399328d0bd3707071021c52b3ad2f3"
+        },
+        "effect:star glow": {
+          "delta": 0,
+          "change": 300334,
+          "hash": "82f76d8be27dcb8831b619591de3bd9e0aae5861634a83fad6a07007478faa41"
+        },
+        "effect:bloom": {
+          "delta": 0,
+          "change": 401452,
+          "hash": "e6e32e285ecd93caceaa342da3b1c3b444096461722b59552f512b885eabb012"
+        },
+        "effect:vignette": {
+          "delta": 0,
+          "change": 430634,
+          "hash": "c6c4848716a12367a69d9807a0c4b1e77007a610a8d6555f02e8693f970bba03"
+        },
+        "effect:apple ii": {
+          "delta": 0,
+          "change": 603300,
+          "hash": "40f4c2beed7809b23bce87ec1235ad5f11310c5fd6a188a68d52bdd121749a60"
+        },
+        "effect:macpaint": {
+          "delta": 0,
+          "change": 604313,
+          "hash": "f8c44535bced3e05e14fb0ee66e7c862998dc3bc459e998103ac80d1542dea3a"
+        },
+        "effect:vhs": {
+          "delta": 0,
+          "change": 377938,
+          "hash": "1e984d9a1866f32a22828e625f23d75ea2969fff507f43daf0bd0da14eaf65b1"
+        },
+        "effect:ascii": {
+          "delta": 0,
+          "change": 594591,
+          "hash": "bc358a544393e8a3b8ed108f81ce90460b177cc72e4c0cbb692ff9fb6ef9a144"
+        },
+        "effect:dither": {
+          "delta": 0,
+          "change": 600225,
+          "hash": "042ff16a24fecbc756c5c5578a51a3b7ac928ba17091527da2e5cc4afcf106bb"
+        },
+        "effect:crt screen": {
+          "delta": 0,
+          "change": 592546,
+          "hash": "058052a89671761e8ffc2aa76ced5d7562504853280f509431f7402dbd85033d"
+        },
+        "effect:ntsc": {
+          "delta": 0,
+          "change": 579503,
+          "hash": "a7e97f356f838d9ae3563c4e03d9e95c05630990aa2ef3fabe761edddf76a403"
+        },
+        "effect:led screen": {
+          "delta": 0,
+          "change": 599486,
+          "hash": "fcdf9fe21ceadbd93e72821eff0f8dde0b198510f24cf758ff1c41712a3d9fb0"
+        },
+        "effect:pixel sort": {
+          "delta": 0,
+          "change": 206630,
+          "hash": "8b61a06c351fc3e5f6db2d1073ae52bfe685dff18b71602bb72833c4e265c44f"
+        },
+        "effect:grid split": {
+          "delta": 0,
+          "change": 506930,
+          "hash": "a2aab3c2ff7e8cc8d2cbdffb448f34361a02c072d02ac7c2de36dad0b0fa095c"
+        },
+        "effect:jpeg glitch": {
+          "delta": 0,
+          "change": 569780,
+          "hash": "ce291c3c8e3b83d8b3ca8829ed573168475066c8f18419986ce84e11af5e7b93"
+        },
+        "effect:frame drop": {
+          "delta": 0,
+          "change": 0,
+          "hash": "c8049cb7f98cc9156ac3330112aabce0f39a3e32507b7664c4973c6718ebe529"
+        },
+        "effect:modulation": {
+          "delta": 0,
+          "change": 602542,
+          "hash": "f51ed7a01c77216a04af22cd0ae866b36dd4056cae7068e676892568066cc37f"
+        },
+        "effect:glitch": {
+          "delta": 0,
+          "change": 240956,
+          "hash": "8cf6422fee860066eaf2b065d7fe3b53e02ed7f7227f90930735f89d131ebd9c"
+        },
+        "effect:rgb shift": {
+          "delta": 0,
+          "change": 298895,
+          "hash": "1a9095395d357822c675562d34f92628e209417d7c342c446f84c036ba50dfbd"
+        },
+        "effect:stripe": {
+          "delta": 0,
+          "change": 244159,
+          "hash": "e41e1d7fd2e0e8bf0904ecccd03f20220b3c97fb8340e87722fe2ca29140559d"
+        },
+        "effect:crystal prism": {
+          "delta": 0,
+          "change": 588116,
+          "hash": "aa784f09c072a165832d72a8504e876493a9ad93966c7a247e2b54a8588db6fc"
+        },
+        "effect:scatter": {
+          "delta": 0,
+          "change": 603632,
+          "hash": "d0bd9ef30c53416cc9b57fbbe0347ae394e9f205e98c164b277e26fa421b0488"
+        },
+        "effect:displacement": {
+          "delta": 0,
+          "change": 447625,
+          "hash": "60a70ffe0e295f1bd4fbe42ae9ecf729c01782995244aad8d3903f9edf8cbbd6"
+        },
+        "effect:reeded glass": {
+          "delta": 0,
+          "change": 401021,
+          "hash": "9a699848615537991ec6ea4f262d3349eeb18285ce3252aaf5f5144bd1169026"
+        },
+        "effect:elastic grid": {
+          "delta": 0,
+          "change": 231240,
+          "hash": "2c26c2614370fd4df699b49915c5b34a333b6de2e8b161d15f25ceaf4cfc88bf"
+        },
+        "effect:cubify": {
+          "delta": 0,
+          "change": 479281,
+          "hash": "3d7cc399cfd31bef4733a544aee6c420349562cb4963040b71142928e55db2cc"
+        },
+        "effect:ripple": {
+          "delta": 0,
+          "change": 399702,
+          "hash": "d793c71fcf4e5d5b9ecb25b5b210dd4c52183051c7144f2cad6a316d6b82ae59"
+        },
+        "effect:transform": {
+          "delta": 0,
+          "change": 574775,
+          "hash": "c3d6a1e0a6ab842566ac8981ce60d8677f6a02b6b4b63ffcd6b663000e060c12"
+        },
+        "effect:polar to rectangular": {
+          "delta": 0,
+          "change": 553194,
+          "hash": "6ba57ab79d29f99039900c42498accc1dccd12e5d2e7e2cc11d41f1ae6202ae6"
+        },
+        "effect:pinch": {
+          "delta": 0,
+          "change": 218942,
+          "hash": "ce80000726f08f2cc01c920c38609f6deee5271ef3e57f8c3358a0e72d092638"
+        },
+        "effect:perspective": {
+          "delta": 0,
+          "change": 492317,
+          "hash": "66eac030fbbd61a4fcc256fa2cdcbf4f74270e85f40855538fd24913fd2b4394"
+        },
+        "effect:swirl": {
+          "delta": 0,
+          "change": 274976,
+          "hash": "9c38664278f096a04f55a3456b9a2d53f9cb9a9e4cc1dd578886db5bf38d741f"
+        },
+        "effect:rectangular to polar": {
+          "delta": 0,
+          "change": 579314,
+          "hash": "7a4dd6750af6e481f8a17e75b0a460dfb2ad3da0eff7e2eeb9b83462b6e7da03"
+        },
+        "effect:paper texture": {
+          "delta": 0,
+          "change": 586016,
+          "hash": "582c257ed0b76171a0fda367b3ffb83839b97391900870b886814eeb21cb6afc"
+        },
+        "effect:bevel": {
+          "delta": 0,
+          "change": 506956,
+          "hash": "f5265ebc3a5f4a8c585cd762f71debda371d0a1c81d24c292600edb42a4a8de7"
+        },
+        "effect:paper cutout": {
+          "delta": 0,
+          "change": 466178,
+          "hash": "f53d17e6c65b39499c96df0c8d0e0a08fa55e0f297440cd088df994d90de39ab"
+        },
+        "effect:risograph": {
+          "delta": 0,
+          "change": 595729,
+          "hash": "364e57cdbfed9a57a489ded1b6ea002bfd01e0ccdf869b3ad8720539a3560c32"
+        },
+        "effect:ink bleed": {
+          "delta": 0,
+          "change": 435274,
+          "hash": "f94cefeb2d706d07ec1a4e3b90cf95c85e8ff3a141e838faac3abfa94f58c138"
+        },
+        "effect:halftone screen": {
+          "delta": 0,
+          "change": 589283,
+          "hash": "c31d632f545f1526128905a8033d136758bcbdb56da1c04105e920cf1a289aca"
+        },
+        "effect:paper scan": {
+          "delta": 0,
+          "change": 589304,
+          "hash": "37700ad4da61c506ed93b410850e43c3dc839cc20594d48c76981f7f8ea1d905"
+        },
+        "effect:emboss": {
+          "delta": 0,
+          "change": 601877,
+          "hash": "e35f8d26a6cf8562d7b91e04507d15cca0357a4d8731890cace3b607baa28e97"
+        },
+        "effect:camera shake": {
+          "delta": 0,
+          "change": 458896,
+          "hash": "cac80a6f01d79bd235a083115b318e21c08d4a819d9452d4893858a3a46cc2a7"
+        },
+        "effect:motion trails": {
+          "delta": 0,
+          "change": 586247,
+          "hash": "340393e679e9ac55314758120d27bbf6d53ac6e9d29f26621fa328fb568aa458"
+        },
+        "effect:texture blur": {
+          "delta": 0,
+          "change": 361345,
+          "hash": "0916581555c4a91f8ddfe70a26380c58f953bcc1474b00f986ab85d537a1aebe"
+        },
+        "effect:depth of field": {
+          "delta": 0,
+          "change": 356323,
+          "hash": "38e9f07ea63c5df6e80d2970f14d4714024e6b0ab70996bcc804e12c99d8b343"
+        },
+        "effect:circular blur": {
+          "delta": 0,
+          "change": 309445,
+          "hash": "7addfde18ac11616e8775bfde0c767e1f6726ca8dd72561b7bc8ccce40b7d87f"
+        },
+        "effect:motion blur": {
+          "delta": 0,
+          "change": 294508,
+          "hash": "b48bf3a4e8f81504aeb3a6b9358472c8dd2be52475ac93b5aa9501efaeb715ce"
+        },
+        "effect:radial blur": {
+          "delta": 0,
+          "change": 349669,
+          "hash": "a0e3fccc3c8a012d9d6278a89851deb6005d7d2657dee2f47d291dbce7e7d769"
+        },
+        "effect:zoom blur": {
+          "delta": 0,
+          "change": 483331,
+          "hash": "3200f1f04af6fa31d87318489209375dad2517a40ef9c9f4f2c7eee423c7d91e"
+        },
+        "effect:blur/sharp": {
+          "delta": 0,
+          "change": 300142,
+          "hash": "0ead65552446e6e8f1aae21c171840c1dd2ec3c1056ee5f0ec90d5d72cd7c0b7"
+        },
+        "effect:gaussian blur": {
+          "delta": 0,
+          "change": 280374,
+          "hash": "2d18f8abb8263c5f136a5604ffa8340b1819637c7f042b294d9580a97b6571f2"
+        },
+        "effect:text": {
+          "delta": 0,
+          "change": 14871,
+          "hash": "522993f6ae9e0838f88966dd133e05bd84e9bf76ed0bc757addcbf4d3b760d6e"
+        },
+        "effect:blob tracker": {
+          "delta": 0,
+          "change": 34973,
+          "hash": "5fc36f85fab80f12f4111b6ca9c88e8f6ccff219cedd002ad9756cd4cc63cc05"
+        },
+        "effect:layer mix": {
+          "delta": 0,
+          "change": 596348,
+          "hash": "fe0846ca4355c501c69536f10a83466274c442d6e68b4b3cbf1f3be801516f92"
+        },
+        "effect:noise": {
+          "delta": 0,
+          "change": 588549,
+          "hash": "524c50fe0d11d33a81b76aff916badea8a7056bc7334583876b0519f75977c7f"
+        }
+      }
+    }
+  }
+}

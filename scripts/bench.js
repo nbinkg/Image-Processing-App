@@ -1,3 +1,11 @@
+import {
+  root as resultsRoot,
+  scratch,
+  identity,
+  artifact,
+  hash,
+} from "../scripts/case.js";
+fs.mkdirSync(resultsRoot, { recursive: true });
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { render } from "../app/src/render.js";
 import { graph } from "../app/src/graph.js";
@@ -39,7 +47,7 @@ for (let [width, height] of [
   }
 }
 fs.writeFileSync(
-  "qa/v3/bench.json",
+  resultsRoot + "bench.json",
   JSON.stringify(
     { cpu: os.cpus()[0].model, node: process.version, rows },
     null,

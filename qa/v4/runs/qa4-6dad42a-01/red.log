@@ -1,0 +1,19 @@
+✖ transparent RGB immunity 30 (4.529ms)
+✖ transparent RGB immunity 56 (4.973167ms)
+✖ transparent RGB immunity 62 (3.331167ms)
+✖ transparent RGB immunity 28 (3.975917ms)
+✖ transparent RGB immunity 32 (3.809292ms)
+✖ W3C opaque endpoints (0.141875ms)
+✖ Gaussian aspect, internal Screen and zero opacity (0.135125ms)
+✖ smooth gradient is independent of reflection (5.222333ms)
+✖ blur edge, threshold, ringing, motion mask and direction (0.602208ms)
+✖ palette, cells, swirl and camera (0.182958ms)
+✖ observed recipes (0.167958ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 0
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.987167

@@ -1,3 +1,11 @@
+import {
+  root as resultsRoot,
+  scratch,
+  identity,
+  artifact,
+  hash,
+} from "../scripts/case.js";
+fs.mkdirSync(resultsRoot, { recursive: true });
 import { chromium } from "playwright";
 import { specs } from "../app/src/spec.js";
 import fs from "node:fs";
@@ -159,7 +167,7 @@ try {
   assert.deepEqual(errors, []);
   assert.equal(Object.keys(rows).length, 76);
   fs.writeFileSync(
-    "qa/v3/reset.json",
+    resultsRoot + "reset.json",
     JSON.stringify({ source, chrome: browser.version(), blank, rows }, null, 2),
   );
   console.log("PASS Add and Reset panels and canvas", Object.keys(rows).length);

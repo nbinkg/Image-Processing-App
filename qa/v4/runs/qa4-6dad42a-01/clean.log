@@ -1,0 +1,234 @@
+added 26 packages in 1s
+> raster-still@1.0.0 test
+> raster-still@1.0.0 build
+PASS_IDENTICAL_HTML
+> raster-still@1.0.0 e2e
+PASS browser A/B/A, nested edits, crop, undo, masks, relink, batch isolation, reload, PNG, JPEG, narrow layout
+> raster-still@1.0.0 offline
+PASS browser A/B/A, nested edits, crop, undo, masks, relink, batch isolation, reload, PNG, JPEG, narrow layout
+PASS keyboard group moves, focus, menu, help, zoom, IME guards, rename, reopen, keyboard and button PNG e2697439899fe9d0b3d7c7111e8b6edba4012b1ad6080dc39601c06807d6946c
+PASS crop A → B replaced C → A, remove/undo, ZIP crop, Esc batch 1
+PASS H, paste event (editable and canvas), crop Shift+Alt and Escape, keyboard JPEG
+PASS ordering, duplicate, selection, cancel, undo
+PASS media A/B/A, red overlay, ZIP 2/3, cancel 1/2
+PASS local storage favorite, save and update
+PASS curves, stops, perspective, scan, relink
+PASS mobile trial, commit, add, discard and layout
+> raster-still@1.0.0 flows
+PASS Media A-D and D-A, Escape and empty space
+PASS Update B excludes A, no extra wrapper, Duplicate
+PASS Fold, eye, Escape on mask menu
+PASS Relink restores mask selection
+PASS Mobile repeated effect, cancel and single undo
+
+> raster-still@1.0.0 test
+> node --test tests/*.test.js
+
+✔ arbitrary IDs, two sources, ROI, alpha and exactness require verified state (13.025667ms)
+✔ missing manifest invalidates an old receipt in both CLIs (215.881333ms)
+pitch coverage [ 16, 0.26953125 ] [ 8, 0.328125 ] [ 16, 0.42578125 ]
+x64 source offsets 64 89 89
+✔ chart → four passes → decoded RGBA (175.10525ms)
+✔ Curves & threshold on ramp (2.060875ms)
+✔ Halftone pitch and ink (111.336084ms)
+✔ Grid UV, guide width and shared edges (152.200917ms)
+semi-transparent samples per matte 85743
+✔ Pixel sort by contiguous selection, both directions and rotated axes (1.702125ms)
+✔ Wrapper, group, inverse, intersections and mask opacity (1.548458ms)
+✔ Tone landmark does not move and order matters (1.9045ms)
+✔ Repeatable seed, A B A, graph integrity (1.401375ms)
+✔ Alpha glyphs roundtrip and premultiplied blur on black and white (141.850583ms)
+✔ Independent complete recipe structures (4.574959ms)
+✔ Observed sequences of 16 Explore recipes and the footer (0.737375ms)
+✔ 43 documented partial sequences and selected masks, modes, counts (0.230042ms)
+K phase sweep 15.76078431372549 21.964705882352938
+✔ neutral HSV and exposure, hue wrap, primaries, CMY, ramp (5.90525ms)
+✔ hidden RGB does not tint visible edges, ink, paper or bypass (26.368167ms)
+✔ JPEG mismatch only with quantization damage, pinned elastic perimeter, Soft light (20.604375ms)
+✔ Halftone 256 phases, fixed K plate. Bound ink relative to the input mark only (257.73125ms)
+✔ Draft integrates one-pixel stripes and ignores hidden channels in partial blocks (0.281166ms)
+✔ Keyboard layout punctuation and IME guard (0.15775ms)
+✔ V2 converts a copy, keeps saved exposure and does not resolve factory by name (1.322333ms)
+✔ Checkpoints and live UI order across 142 observed groups (8.797084ms)
+✔ Grid merge, Zoom Blur sampling and Pixel Sort cells alter different structures (43.379291ms)
+integrated black area [ 15.76078431372549, 15.76078431372549 ]
+✔ 4×4 mark translated two pixels keeps ink within the cell (35.532667ms)
+✔ Hidden RGB, fractional edges, both mattes and paper modes (234.118416ms)
+✔ Masks work on the input to their owner. Overlay never modifies output. (1.549917ms)
+✔ Mapped UV ignores seed and hard light uses the upper channel (60.503584ms)
+✔ Portrait comparator uses actual dimensions, explicit ID and half-open exclusion (25.233792ms)
+✔ Empty stacks, independent instances and v1 migration (11.561042ms)
+✔ v1 catalog migration, per-channel curve points do not alias (12.442125ms)
+portrait pitch and ink [ [ 12, 0.3125 ], [ 6, 0.25 ], [ 12, 0.4236111111111111 ] ]
+✔ transparent RGB immunity 30 (5.000166ms)
+✔ transparent RGB immunity 56 (4.383042ms)
+✔ transparent RGB immunity 62 (3.145791ms)
+✔ transparent RGB immunity 28 (4.336ms)
+✔ transparent RGB immunity 32 (5.029792ms)
+✔ W3C opaque endpoints (0.154583ms)
+✔ Gaussian aspect, internal Screen and zero opacity (20.762291ms)
+✔ smooth gradient is independent of reflection (2.166292ms)
+✔ blur edge, threshold, ringing, motion mask and direction (62.404458ms)
+✔ palette, cells, swirl and camera (58.069ms)
+✔ observed recipes (0.202917ms)
+✔ orthonormal DCT round trip, DC and quantizer gating (5.114292ms)
+✔ EV pivots, Oklab neutral and nonlinear knots (6.188708ms)
+✔ 2D grid merge removes both inner strokes. Frame-relative grain repeats at 2x (22.468542ms)
+✔ portrait halftone separates pitch from plate coverage and translation (179.045291ms)
+✔ PNG sprite stays inside the keyed region and shadow extends the mark (1463.884375ms)
+✔ two blobs produce a caption above and a connection only between boxes (10.611166ms)
+✔ smooth masks restrict edited ROI through subtract, intersect and invert (7.180875ms)
+✔ Zoom Box changes impulse falloff along the radial line (15.494791ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2130.454875
+
+> raster-still@1.0.0 build
+> vite build app --outDir ../dist --emptyOutDir && node scripts/offline.js
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 2244 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   7.39 kB │ gzip:  2.15 kB
+dist/assets/worker-sD0P4Oq3.js  117.51 kB
+dist/assets/index-DEW-4fj0.css   16.51 kB │ gzip:  5.06 kB
+dist/assets/index-DLMk_lHx.js   163.94 kB │ gzip: 52.87 kB
+
+✓ built in 255ms
+Offline HTML built. Distribution excludes both native references.
+
+> raster-still@1.0.0 qa
+> node scripts/run4.js
+
+RUN 4d5eda08-bc6 qa/v4/runs/4d5eda08-bc6/
+77 [ 'Exposure', 'Hue/saturation', 'Frame drop' ]
+BLOCKED_REFERENCE · private chart and poster unavailable
+BLOCKED_REFERENCE: missing private manifest 4d5eda08-bc6
+[vite] connecting...
+[vite] connected.
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:frame drop 0 0
+offset 220 preview / PNG byte checks
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:halation 0 0
+effect:star glow 0 0
+effect:bloom 0 0
+effect:frame drop 0 0
+orbital 220 preview / PNG byte checks
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:frame drop 0 0
+atlas3 220 preview / PNG byte checks
+{
+  run: '4d5eda08-bc6',
+  ids: 220,
+  explore: 219,
+  added: [],
+  missing: [ 'preset:pinkish off-white' ],
+  localCases: 660,
+  uiDownloads: 0,
+  localFields: 673,
+  localChanged: 673,
+  addRows: 973,
+  unknownAdd: 393,
+  settingRows: 10747,
+  unknownBindings: 4846,
+  blockedBindings: 55,
+  dropdowns: 88,
+  dropdownsWithSomeObserved: 88,
+  completeOptionLists: 0,
+  review: 165,
+  reviewWithProbe: 64,
+  previewsFromV3: 219,
+  resets: 0,
+  tidalDownloads: 0,
+  tidalPreviewPass: 0,
+  tidalNodeDifferences: [],
+  outcomeRepeats: 0,
+  prefixChecks: 0,
+  prefixUnchanged: 0,
+  appearance: 0,
+  reference: 'BLOCKED_REFERENCE',
+  referenceExact: 0,
+  verifiedVendorState: 0
+}
+COMPLETE
+
+Final suite after adding 0.3 graph migration coverage
+
+> raster-still@1.0.0 test
+> node --test tests/*.test.js
+
+✔ arbitrary IDs, two sources, ROI, alpha and exactness require verified state (14.257042ms)
+✔ missing manifest invalidates an old receipt in both CLIs (274.253833ms)
+pitch coverage [ 16, 0.26953125 ] [ 8, 0.328125 ] [ 16, 0.42578125 ]
+x64 source offsets 64 89 89
+✔ chart → four passes → decoded RGBA (188.5ms)
+✔ Curves & threshold on ramp (1.627542ms)
+✔ Halftone pitch and ink (86.691375ms)
+✔ Grid UV, guide width and shared edges (153.224708ms)
+semi-transparent samples per matte 85743
+✔ Pixel sort by contiguous selection, both directions and rotated axes (1.779667ms)
+✔ Wrapper, group, inverse, intersections and mask opacity (1.533083ms)
+✔ Tone landmark does not move and order matters (1.947542ms)
+✔ Repeatable seed, A B A, graph integrity (2.303041ms)
+✔ Alpha glyphs roundtrip and premultiplied blur on black and white (167.880875ms)
+✔ Independent complete recipe structures (4.02ms)
+✔ Observed sequences of 16 Explore recipes and the footer (0.772667ms)
+✔ 43 documented partial sequences and selected masks, modes, counts (0.251583ms)
+K phase sweep 15.76078431372549 21.964705882352938
+✔ neutral HSV and exposure, hue wrap, primaries, CMY, ramp (5.933084ms)
+✔ hidden RGB does not tint visible edges, ink, paper or bypass (35.209916ms)
+✔ JPEG mismatch only with quantization damage, pinned elastic perimeter, Soft light (38.057166ms)
+✔ Halftone 256 phases, fixed K plate. Bound ink relative to the input mark only (280.640083ms)
+✔ Draft integrates one-pixel stripes and ignores hidden channels in partial blocks (0.21925ms)
+✔ Keyboard layout punctuation and IME guard (0.125208ms)
+✔ V2 converts a copy, keeps saved exposure and does not resolve factory by name (1.484958ms)
+✔ Checkpoints and live UI order across 142 observed groups (12.462166ms)
+✔ Grid merge, Zoom Blur sampling and Pixel Sort cells alter different structures (36.101375ms)
+integrated black area [ 15.76078431372549, 15.76078431372549 ]
+✔ 4×4 mark translated two pixels keeps ink within the cell (51.072209ms)
+✔ Hidden RGB, fractional edges, both mattes and paper modes (252.642334ms)
+✔ Masks work on the input to their owner. Overlay never modifies output. (1.321542ms)
+✔ Mapped UV ignores seed and hard light uses the upper channel (65.498875ms)
+✔ Portrait comparator uses actual dimensions, explicit ID and half-open exclusion (25.185875ms)
+✔ Empty stacks, independent instances and v1 migration (11.248209ms)
+✔ v1 catalog migration, per-channel curve points do not alias (14.560875ms)
+portrait pitch and ink [ [ 12, 0.3125 ], [ 6, 0.25 ], [ 12, 0.4236111111111111 ] ]
+✔ transparent RGB immunity 30 (5.136208ms)
+✔ transparent RGB immunity 56 (5.380208ms)
+✔ transparent RGB immunity 62 (4.03425ms)
+✔ transparent RGB immunity 28 (4.486375ms)
+✔ transparent RGB immunity 32 (4.1065ms)
+✔ W3C opaque endpoints (0.141917ms)
+✔ Gaussian aspect, internal Screen and zero opacity (21.378083ms)
+✔ smooth gradient is independent of reflection (2.611208ms)
+✔ blur edge, threshold, ringing, motion mask and direction (63.035958ms)
+✔ palette, cells, swirl and camera (58.708625ms)
+✔ observed recipes (0.185416ms)
+✔ orthonormal DCT round trip, DC and quantizer gating (5.096916ms)
+✔ EV pivots, Oklab neutral and nonlinear knots (5.806208ms)
+✔ 2D grid merge removes both inner strokes. Frame-relative grain repeats at 2x (23.482792ms)
+✔ portrait halftone separates pitch from plate coverage and translation (177.757875ms)
+✔ PNG sprite stays inside the keyed region and shadow extends the mark (278.971292ms)
+✔ two blobs produce a caption above and a connection only between boxes (12.035959ms)
+✔ smooth masks restrict edited ROI through subtract, intersect and invert (7.900167ms)
+✔ Zoom Box changes impulse falloff along the radial line (15.233459ms)
+✔ all 220 saved 0.3 graphs migrate by copy without reapplying revised factory settings (23.327875ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1011.346041

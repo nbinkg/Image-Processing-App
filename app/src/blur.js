@@ -2,16 +2,18 @@ import { clamp, rad, rgb, lum } from "./core.js";
 import { mix } from "./tone.js";
 import { sampler } from "./spatial.js";
 // Three sliding boxes in each axis. Retain premultiplied precision between passes.
-export function gaussian(d, w, h, r) {
-  if (!r) return d;
+export function gaussian(d, w, h, rx, ry = rx) {
+  if (!rx && !ry) return d;
   let a = Float32Array.from(d),
     b = new Float32Array(d.length);
   for (let i = 0; i < d.length; i += 4)
     for (let k = 0; k < 3; k++) a[i + k] *= a[i + 3] / 255;
   for (let pass = 0; pass < 3; pass++) {
-    let n = Math.floor(r),
-      f = r - n;
     for (let vertical of [false, true]) {
+      const r = vertical ? ry : rx,
+        n = Math.floor(r),
+        f = r - n;
+      if (!r) continue;
       let count = vertical ? w : h,
         len = vertical ? h : w,
         stride = vertical ? w * 4 : 4;
@@ -63,19 +65,42 @@ export function blur(id, d, w, h, p, base, assets, blend) {
         src[i + 3] = 255;
       }
     }
-    let b = gaussian(src, w, h, id === 66 ? p.Strength : p.Radius);
+    const rx = id === 66 ? p.Strength : p.Radius,
+      axis = id === 72 ? 2 ** (p.Aspect / 2) : 1;
+    let b = gaussian(src, w, h, rx * axis, rx / axis);
+    if (id === 71) {
+      const broad = p.Ringing ? gaussian(src, w, h, rx * 2) : b;
+      for (let i = 0; i < d.length; i += 4) {
+        const detail = Math.abs(lum(d, i) - lum(b, i)) / 255;
+        const gain =
+          clamp(1 - (1 - p.Threshold) / (detail + 0.00001)) * p.Strength;
+        for (let k = i; k < i + 3; k++)
+          o[k] = d[k] + gain * (d[k] - b[k] + p.Ringing * (b[k] - broad[k]));
+      }
+      return o;
+    }
     if (p.GlobalDiffusion) {
       let glow = gaussian(src, w, h, p.GlobalDiffusion);
       for (let i = 0; i < b.length; i++) b[i] = mix(b[i], glow[i], 0.5);
     }
     if (id === 72) {
-      if (p.BlurOpacity === 1) return b;
+      if (!p.BlurOpacity) return d;
+      if (p.BlurOpacity === 1 && p.InternalBlend === "Normal") return b;
+      if (b === d) b = d.slice();
       for (let i = 0; i < b.length; i += 4) {
         const f = p.BlurOpacity,
           alpha = mix(d[i + 3], b[i + 3], f);
         for (let k = 0; k < 3; k++)
           b[i + k] = alpha
-            ? mix(d[i + k] * d[i + 3], b[i + k] * b[i + 3], f) / alpha
+            ? mix(
+                d[i + k] * d[i + 3],
+                mix(
+                  b[i + k],
+                  blend(d[i + k], b[i + k], p.InternalBlend),
+                  d[i + 3] / 255,
+                ) * b[i + 3],
+                f,
+              ) / alpha
             : 0;
         b[i + 3] = alpha;
       }
@@ -221,6 +246,10 @@ export function blur(id, d, w, h, p, base, assets, blend) {
           }
           if (id === 64) o[i + 3] = Math.max(o[i + 3], 255 * f);
         } else {
+          if (id === 68 && !p.Box)
+            alpha *= p.BothDirections
+              ? ((9 - Math.abs(j - 8)) * 17) / 81
+              : (2 * (steps - j)) / (steps + 1);
           if (id === 70 && !p.Box) alpha *= (2 * (steps - j)) / (steps + 1);
           aa += alpha;
           rr += d[z] * alpha;
@@ -234,18 +263,36 @@ export function blur(id, d, w, h, p, base, assets, blend) {
         o[i + 2] = bb / aa;
         o[i + 3] = (255 * aa) / steps;
         if (id === 68) {
+          let f = p.BlurOpacity;
+          if (p.EnableMask) {
+            const dx = x - w * p.MaskX,
+              dy = y - h * p.MaskY,
+              t = p.MaskRotation * rad;
+            let r =
+              Math.hypot(
+                (dx * Math.cos(t) + dy * Math.sin(t)) / (1 + p.MaskStretch),
+                dy * Math.cos(t) - dx * Math.sin(t),
+              ) /
+              (Math.min(w, h) * p.MaskRadius);
+            const m = clamp(1 - r) ** p.MaskFalloff,
+              weight = p.InvertMask ? 1 - m : m;
+            if (p.DebugMask) {
+              o.fill(255 * weight, i, i + 3);
+              o[i + 3] = 255;
+              continue;
+            }
+            f *= weight;
+          }
           let a = d[i + 3],
             b = o[i + 3],
-            alpha = mix(a, b, p.BlurOpacity);
+            alpha = mix(a, b, f);
           for (let k = 0; k < 3; k++) {
             let top = mix(
               o[i + k],
               blend(d[i + k], o[i + k], p.InternalBlend),
               a / 255,
             );
-            o[i + k] = alpha
-              ? mix(a * d[i + k], b * top, p.BlurOpacity) / alpha
-              : 0;
+            o[i + k] = alpha ? mix(a * d[i + k], b * top, f) / alpha : 0;
           }
           o[i + 3] = alpha;
         }

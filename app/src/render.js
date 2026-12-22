@@ -5,6 +5,18 @@ import { bitmap, draw } from "./draw.js";
 import { blur } from "./blur.js";
 import { validate } from "./graph.js";
 function run(l, d, w, h, base, assets) {
+  // Normalize invisible samples before non-local reads, never on bypass.
+  if ([26, 28, 30, 32, 36, 56, 62].includes(l.id)) {
+    let copy = false;
+    for (let i = 0; i < d.length; i += 4)
+      if (!d[i + 3] && (d[i] || d[i + 1] || d[i + 2])) {
+        if (!copy) {
+          d = d.slice();
+          copy = true;
+        }
+        d[i] = d[i + 1] = d[i + 2] = 0;
+      }
+  }
   let id = l.id,
     args = [id, d, w, h, l.params, base, assets, blend];
   if ([2, 13, 35, 60].includes(id)) return core(...args);
@@ -25,9 +37,17 @@ export function blend(a, b, mode) {
         ? (2 * a * b) / 255
         : 255 - (2 * (255 - a) * (255 - b)) / 255;
     case "Color Dodge":
-      return b === 255 ? 255 : Math.min(255, (a * 255) / (255 - b));
+      return a === 0
+        ? 0
+        : b === 255
+          ? 255
+          : Math.min(255, (a * 255) / (255 - b));
     case "Color Burn":
-      return b === 0 ? 0 : 255 - Math.min(255, ((255 - a) * 255) / b);
+      return a === 255
+        ? 255
+        : b === 0
+          ? 0
+          : 255 - Math.min(255, ((255 - a) * 255) / b);
     case "Exclusion":
       return a + b - (2 * a * b) / 255;
     case "Subtract":
@@ -88,6 +108,7 @@ export function coverage(masks, d, i, w, h) {
     }
     if (m.type === "Gradient")
       a = clamp(m.ramp === "Reflected" ? 1 - Math.abs(u) / r : u / r + 0.5);
+    if (m.type === "Gradient" && m.curve === "Smooth") a = a * a * (3 - 2 * a);
     if (m.type === "Range") {
       let R = d[i],
         G = d[i + 1],

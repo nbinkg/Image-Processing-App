@@ -1,0 +1,57 @@
+import { createHash, randomUUID } from "node:crypto";
+import fs from "node:fs";
+export const hash = (b) => createHash("sha256").update(b).digest("hex");
+export const run = process.env.RASTER_RUN || randomUUID().slice(0, 12);
+if (!/^[a-zA-Z0-9_-]{1,24}$/.test(run)) throw Error("Invalid RASTER_RUN");
+export const root = "qa/v4/runs/" + run + "/",
+  scratch = ".private/runs/" + run + "/";
+export function report(file, value) {
+  fs.mkdirSync(root, { recursive: true });
+  fs.writeFileSync(root + file, JSON.stringify(value, null, 2) + "\n");
+}
+export function identity(
+  id,
+  input,
+  graph,
+  width,
+  height,
+  { frame = "UNKNOWN", repeat = 1, seed, runId = run } = {},
+) {
+  let seeds = [];
+  const visit = (l) =>
+    l.layers
+      ? l.layers.forEach(visit)
+      : l.params?.Seed != null && seeds.push(l.params.Seed);
+  visit(graph);
+  const fields = {
+    id,
+    input,
+    graph: hash(JSON.stringify(graph)),
+    size: width + "x" + height,
+    run: runId,
+    seed: seed ?? (seeds.length ? seeds.join(",") : "NA"),
+    frame,
+    repeat,
+  };
+  const key = Object.values(fields).join("|");
+  const file =
+    Object.values(fields)
+      .map((x) =>
+        String(x)
+          .replace(/[^a-z0-9.-]/gi, "_")
+          .slice(0, 36),
+      )
+      .map((x, i) => (i === 1 || i === 2 ? Object.values(fields)[i] : x))
+      .join("/") +
+    "-" +
+    hash(key).slice(0, 16);
+  return { ...fields, key, file };
+}
+export function artifact(meta, kind, bytes) {
+  const path = scratch + meta.file + "-" + kind + ".png";
+  if (bytes) {
+    fs.mkdirSync(path.slice(0, path.lastIndexOf("/")), { recursive: true });
+    fs.writeFileSync(path, bytes, { flag: "wx" });
+  }
+  return path;
+}

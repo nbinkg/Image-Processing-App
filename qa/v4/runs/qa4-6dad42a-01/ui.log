@@ -1,0 +1,55 @@
+Downloaded chart 1 512 512 6501e5c3a372eb28a585e9997483f65d29309f5f7de676abc40a94906cf812a4
+Downloaded chart 5 512 512 342baf672e127f60034194a77995c2215d1e88a7e01ba2da9cd4eef503bf2a70
+PASS ordering, duplicate, selection, cancel, undo
+PASS media A/B/A, red overlay, ZIP 2/3, cancel 1/2
+PASS local storage favorite, save and update
+PASS curves, stops, perspective, scan, relink
+PASS mobile trial, commit, add, discard and layout
+4K 291.60000000009313 0.8000000000465661 3373.4000000001397
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+PASS keyboard group moves, focus, menu, help, zoom, IME guards, rename, reopen, keyboard and button PNG 15d8a798b21b2d978b068e4919b0da4d0577b156b63f45233d13c36ad9d8be78
+PASS crop A → B replaced C → A, remove/undo, ZIP crop, Esc batch 1
+PASS H, paste event (editable and canvas), crop Shift+Alt and Escape, keyboard JPEG
+PASS Media A-D and D-A, Escape and empty space
+PASS Update B excludes A, no extra wrapper, Duplicate
+PASS Fold, eye, Escape on mask menu
+PASS Relink restores mask selection
+PASS Mobile repeated effect, cancel and single undo
+PASS 219 project downloads, 219 PNG downloads, 1 motion-only disabled
+PASS Add and Reset panels and canvas 76
+PASS sample Echo-v4.project.json b953106a70027754c818c46bb28f3d3662e4e1a451ef65fe1c269f7cd835b9fc
+PASS sample Shift-v4.preset.json 3cece824bc937edce1ba6575d0b8b43c1e3cec6e953441a2a9e87d1f36679d4f
+offset preset:echo b5c61b921c36e882635635b705b9df512fcac265a1743f66f3608f39d9118de5
+offset preset:shift ab760746c8b465b1da59ee7042f1e30fd4bdbf6f3700c6f7d838f5fef223e331
+offset preset:abstract comics 040e5edd8f67bbfccbf22a43cfcac5bfd3e7962845e82cedce11cda80160e0f3
+offset preset:abstract frames 3ccee219ce5f01088ac98652250209575a2d94882acc0956b0af780dd5c528a6
+offset preset:chromatic light streaks 595c5664451b9a452398b539e5d3609e228564a344390dd58dca29be6044acf6
+offset preset:polaroid transfer 4311788e7acb1ef17fd310ee1d619a211ff9d40329c22c81562267193314bc49
+orbital preset:echo bb072b5b887f634c78a997dba8b6dbbdf6f5262e978d5a852d07da2fbc5f4e32
+orbital preset:shift 7a4942df49b5141a2142489c8db784ce85e557c92ce45ba1cc577bee76867ee7
+orbital preset:abstract comics 86ae28ececff4a5d1bfd35b69b4a799ef20b24c18ba7c6f4e7d945c6c79bed30
+orbital preset:abstract frames 78bdacd0ac2844ddc2411f5b24a6c61662c10237601444caf12d7a92462896ff
+orbital preset:chromatic light streaks 6bf99fc77c8d5f90a8cd363c74f5b57fc68cc4387e29babd57dca14cf37438f1
+orbital preset:polaroid transfer 9a1eecc2ee5daa5fc9de638342527c7ff4c73d86ea9e933671acde2081f1ac10
+atlas3 preset:echo b953106a70027754c818c46bb28f3d3662e4e1a451ef65fe1c269f7cd835b9fc
+atlas3 preset:shift 3cece824bc937edce1ba6575d0b8b43c1e3cec6e953441a2a9e87d1f36679d4f
+atlas3 preset:abstract comics 9704d2624d22ad578e1d89e6d96e02a3a6a27187b9eabe23588424ce6af2db51
+atlas3 preset:abstract frames 482e4c67f7440cfa72210ed6766035918ab81a4e62e418de7fb0ec677ab99e7a
+atlas3 preset:chromatic light streaks d653a06b526214ccb82e38dc8f5b2c52eb5c4addd88037484b8b83a481ea6fd1
+atlas3 preset:polaroid transfer 7f59d2edb9cbaaba6c31e9c15d1995d07a32273ea99e8f303914c920211c0006
+offset 220 preview / PNG byte checks
+orbital 220 preview / PNG byte checks
+atlas3 220 preview / PNG byte checks
+PASS full-size PNG and A/B/A restoration 220
+preset:shift full canvas true Node true
+preset:abstract frames full canvas true Node true
+preset:chromatic light streaks full canvas true Node true
+preset:polaroid transfer full canvas true Node true
+preset:abstract comics full canvas true Node true
+preset:echo full canvas true Node true
+preset:faded copy full canvas true Node true
+preset:receipt full canvas true Node false
+preset:smudged scan full canvas true Node true
+preset:neon split full canvas true Node true
+preset:bad signal full canvas true Node true
+preset:dry brush full canvas true Node true

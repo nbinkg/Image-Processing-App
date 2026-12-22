@@ -35,6 +35,7 @@ export const mask = (type = "Shape", props = {}) => ({
   enabled: true,
   shape: "Ellipse",
   ramp: "Linear",
+  curve: "Linear",
   channel: "Luminance",
   operation: "Add",
   invert: false,
@@ -52,8 +53,8 @@ export const mask = (type = "Shape", props = {}) => ({
 });
 export const full = [0, 0, 1, 1];
 export const graph = (layers = [], crop = full) => ({
-  version: 3,
-  renderer: "raster-3",
+  version: 4,
+  renderer: "raster-4",
   layers,
   crop: [...crop],
 });
@@ -114,7 +115,7 @@ export function valid(c, v) {
   }
 }
 export function validate(g) {
-  check(g.version === 3 && g.renderer === "raster-3", "graph version");
+  check(g.version === 4 && g.renderer === "raster-4", "graph version");
   let [x, y, w, h] = g.crop;
   check(
     g.crop.length === 4 &&
@@ -169,6 +170,7 @@ export function validate(g) {
               "Hexagon",
               "Octagon",
             ].includes(m.shape) &&
+            ["Linear", "Smooth"].includes(m.curve ?? "Linear") &&
             ["Linear", "Reflected"].includes(m.ramp) &&
             ["Luminance", "Saturation", "Hue"].includes(m.channel) &&
             typeof m.invert === "boolean" &&
@@ -211,7 +213,7 @@ export function validate(g) {
 export function unpack(data) {
   check(["project", "preset"].includes(data.kind), "file");
   let { version, renderer, layers, kind } = structuredClone(data);
-  if ([1, 2].includes(version) && renderer === "raster-" + version) {
+  if ([1, 2, 3].includes(version) && renderer === "raster-" + version) {
     function migrate(list, level = 0) {
       check(level < 9 && Array.isArray(list), "legacy group");
       for (let l of list) {
@@ -221,13 +223,21 @@ export function unpack(data) {
             Number.isInteger(l.id) && specs[l.id] && l.params,
             "legacy module",
           );
-          if (l.id === 10 && Number.isFinite(l.params.Contrast)) {
+          if (
+            version < 3 &&
+            l.id === 10 &&
+            Number.isFinite(l.params.Contrast)
+          ) {
             l.params.Contrast = l.params.Contrast - 1;
           }
           for (let [k, v] of Object.entries(specs[l.id].controls))
             if (v.since > version && !Object.hasOwn(l.params, k))
               l.params[k] = structuredClone(
                 {
+                  0: { Model: "Classic" },
+                  20: { RelativeScale: false },
+                  68: { Box: true },
+                  71: { Ringing: 0 },
                   3: { Gamma: 1 },
                   4: { PreserveLightness: false },
                   10: { Gamma: 1, OutputMapping: 0 },
@@ -239,8 +249,8 @@ export function unpack(data) {
       }
     }
     migrate(layers);
-    version = 3;
-    renderer = "raster-3";
+    version = 4;
+    renderer = "raster-4";
   }
   const source = data.source ?? { name: "Original image (unnamed)" };
   let g = validate({

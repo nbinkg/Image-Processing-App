@@ -122,7 +122,7 @@ export function core(id, src, w, h, p) {
     const cols = Array.from({ length: w }, (_, x) => cell(x, dx, 0)),
       rows = Array.from({ length: h }, (_, y) => cell(y, dy, 1)),
       nx = Math.ceil(w / dx);
-    // Merge contiguous horizontal runs whose mean feature passes the cutoff.
+    // Pack eligible adjacent cells into bounded, non-overlapping rectangles.
     const merged = new Map();
     if (p.MergeCutoff && p.MergeDepth) {
       const signals = new Map();
@@ -155,15 +155,36 @@ export function core(id, src, w, h, p) {
       }
       for (let [key, [sum, n]] of signals) {
         if (sum / n < p.MergeCutoff === p.MergeInvert) continue;
-        let a = key % (nx + 2),
-          prev = a && merged.get(key - 1);
-        let rect =
-          prev && prev.count < 2 ** p.MergeDepth
-            ? prev
-            : { a, start: edgePos(a, dx, 0), count: 0 };
-        rect.count++;
-        rect.end = Math.min(w, edgePos(a + 1, dx, 0));
-        merged.set(key, rect);
+        if (merged.has(key)) continue;
+        const stride = nx + 2,
+          a = key % stride,
+          b = Math.floor(key / stride),
+          limit = 2 ** p.MergeDepth;
+        const ok = (k) => {
+          let v = signals.get(k);
+          return (
+            v && !merged.has(k) && v[0] / v[1] < p.MergeCutoff !== p.MergeInvert
+          );
+        };
+        let width = 1,
+          height = 1;
+        while (width < limit && a + width < stride && ok(key + width)) width++;
+        outer: while (height < limit) {
+          for (let x = 0; x < width; x++)
+            if (!ok(key + height * stride + x)) break outer;
+          height++;
+        }
+        const rect = {
+          a,
+          b,
+          start: edgePos(a, dx, 0),
+          end: Math.min(w, edgePos(a + width, dx, 0)),
+          top: edgePos(b, dy, 1),
+          bottom: Math.min(h, edgePos(b + height, dy, 1)),
+        };
+        for (let j = 0; j < height; j++)
+          for (let k = 0; k < width; k++)
+            merged.set(key + j * stride + k, rect);
       }
     }
     for (let y = 0, i = 0; y < h; y++)
@@ -174,6 +195,9 @@ export function core(id, src, w, h, p) {
           let rect = merged.get(b * (nx + 2) + a);
           if (rect) {
             a = rect.a;
+            b = rect.b;
+            dy = rect.bottom - rect.top;
+            v = y + 0.5 - rect.top - dy / 2;
             dx = rect.end - rect.start;
             u = x + 0.5 - rect.start - dx / 2;
           }

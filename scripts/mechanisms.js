@@ -1,3 +1,11 @@
+import {
+  root as resultsRoot,
+  scratch,
+  identity,
+  artifact,
+  hash,
+} from "../scripts/case.js";
+fs.mkdirSync(resultsRoot, { recursive: true });
 import fs from "node:fs";
 import { decode } from "fast-png";
 import { render, coverage } from "../app/src/render.js";
@@ -9,7 +17,7 @@ import { measure } from "./measure.js";
 import assert from "node:assert/strict";
 const results = [];
 const appearances = Object.values(
-  JSON.parse(fs.readFileSync("qa/v3/downloads.json")),
+  JSON.parse(fs.readFileSync(resultsRoot + "downloads.json")).cases,
 );
 for (let file of [privateChart, "samples/atlas3.png", "samples/orbital.png"]) {
   if (!fs.existsSync(file)) continue;
@@ -98,8 +106,8 @@ for (let file of [privateChart, "samples/atlas3.png", "samples/orbital.png"]) {
     }
     if (chart && n !== 6) {
       let a = appearances.find((x) => x.id === preset.ref);
-      assert.equal(r.input, a.source);
-      assert.equal(r.state, a.state);
+      assert.equal(r.input, a.input);
+      assert.equal(r.state, a.graph);
       r.landmarkDistances = a.native.landmarks.map((v, i) => {
         let q = a.local.landmarks[i].centroid;
         return q && v.centroid
@@ -110,4 +118,7 @@ for (let file of [privateChart, "samples/atlas3.png", "samples/orbital.png"]) {
     results.push(r);
   }
 }
-fs.writeFileSync("qa/v3/mechanisms.json", JSON.stringify(results, null, 2));
+fs.writeFileSync(
+  resultsRoot + "mechanisms.json",
+  JSON.stringify(results, null, 2),
+);

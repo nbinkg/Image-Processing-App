@@ -1,3 +1,11 @@
+import {
+  root as resultsRoot,
+  scratch,
+  identity,
+  artifact,
+  hash,
+} from "../scripts/case.js";
+fs.mkdirSync(resultsRoot, { recursive: true });
 import { chartPath } from "../scripts/inputs.js";
 import { createCanvas } from "@napi-rs/canvas";
 import { specs } from "../app/src/spec.js";
@@ -6,7 +14,9 @@ import { render } from "../app/src/render.js";
 import { decode } from "fast-png";
 import fs from "node:fs";
 globalThis.OffscreenCanvas = createCanvas;
-let chart = decode(fs.readFileSync(chartPath()));
+const path = chartPath();
+const synthetic = path.endsWith("/raster-ramp.png");
+let chart = decode(fs.readFileSync(path));
 const small = {
   width: 128,
   height: 128,
@@ -15,6 +25,11 @@ const small = {
       chart.data[((i / 512) | 0) * 8192 + ((i % 512) >> 2) * 16 + (i % 4)],
   ),
 };
+// Keep transparency-dependent controls measurable without the private chart.
+if (synthetic)
+  for (let i = 3; i < small.data.length; i += 4) {
+    if ((i >> 2) % 128 < 16) small.data[i] = 96;
+  }
 let rows = [];
 let blocks = { ...small, data: small.data.slice() };
 for (let y = 0; y < 128; y++)
@@ -28,6 +43,7 @@ for (let s of specs) {
   let l = layer(s.id),
     run = (node) =>
       render(s.id === 74 ? blocks : small, graph([node]), null, {
+        alternative: small,
         probe: {
           ...blocks,
           width: 64,
@@ -37,7 +53,12 @@ for (let s of specs) {
   let base = run(l),
     again = run(l);
   let row = {
-    fixture: s.id === 74 ? "synthetic blocks" : "chart stride 4",
+    fixture:
+      s.id === 74
+        ? "synthetic blocks"
+        : synthetic
+          ? "generated ramp + alpha"
+          : "chart stride 4",
     name: s.name,
     id: s.id,
     defaultChange: diff(base, s.id === 74 ? blocks.data : small.data),
@@ -97,6 +118,25 @@ for (let s of specs) {
       if (["BlendIf", "Shoulder"].includes(key)) a.params.Low = 0.5;
       if (key === "Scan") a.params.Source = "Base";
     }
+    if (c.type === "scan") {
+      a.params.Scan = "alternative";
+      if (s.id === 43) a.params.Shape = "Sprite";
+      else a.params[s.id === 75 ? "Source" : "Map"] = "Scan";
+    }
+    if (c.options?.some((o) => o === "Scan" || o === "Sprite"))
+      a.params.Scan = "probe";
+    if (s.id === 43 && key.startsWith("Shadow") && key !== "ShadowOpacity")
+      a.params.ShadowOpacity = 0.8;
+    if (s.id === 36 && ["QValue", "Target", "QPosition"].includes(key))
+      a.params.QuantDamage = 0.8;
+    if (s.id === 53 && ["Phase", "Frequency"].includes(key))
+      a.params.Amplitude = 100;
+    if (s.id === 46 && ["NoiseSize", "Seed"].includes(key))
+      a.params.NoiseBlend = 1;
+    if (s.id === 34 && key === "ColorBands") a.params.StripeMix = 1;
+    if (s.id === 68 && key === "MaskRotation") a.params.MaskStretch = 2;
+    if (s.id === 26 && key === "Saturation") a.params.Priority = 1;
+    if (s.id === 0 && key === "SpecularSat") a.params.HighlightSpecular = 0.75;
     let b = structuredClone(a),
       v = c.value;
     b.params[key] =
@@ -125,11 +165,19 @@ for (let s of specs) {
                     : c.step === 1
                       ? Math.round(c.min + (c.max - c.min) * 0.78)
                       : c.min + (c.max - c.min) * 0.78;
+    if (s.id === 26 && key === "Saturation") b.params.Saturation = 0;
     if (s.id === 35 && key === "MergeDepth") b.params.MergeDepth = 0;
     if (s.id === 34 && key === "High") b.params.High = 0.3;
     if (s.id === 34 && key === "Segment") b.params.Segment = 5;
-    if (c.type === "scan") b.params[s.id === 75 ? "Source" : "Map"] = "Scan";
     if (s.id === 60 && key === "InkLimit") b.params.InkLimit = 0.35;
+    if (
+      Object.keys(b.params).some(
+        (k) =>
+          k !== key &&
+          JSON.stringify(a.params[k]) !== JSON.stringify(b.params[k]),
+      )
+    )
+      throw Error("Multiple fields changed: " + key);
     let x = run(a),
       y = run(b),
       changed = diff(x, y),
@@ -139,7 +187,7 @@ for (let s of specs) {
       options = Object.fromEntries(
         c.options.map((option) => {
           const node = structuredClone(a);
-          if (option === "Scan") node.params.Scan = "probe";
+
           node.params[key] = option;
           const out = run(node);
           return [
@@ -164,7 +212,7 @@ for (let s of specs) {
   }
   rows.push(row);
 }
-fs.writeFileSync("qa/v3/controls.json", JSON.stringify(rows, null, 2));
+fs.writeFileSync(resultsRoot + "controls.json", JSON.stringify(rows, null, 2));
 console.log(
   rows.length,
   rows.filter((x) => !x.defaultChange || x.noise).map((x) => x.name),

@@ -1,83 +1,90 @@
 import fs from "node:fs";
 import { decode, encode } from "fast-png";
-import { createHash } from "node:crypto";
 import { render } from "../app/src/render.js";
 import { recipes } from "../app/src/recipes.js";
-import { graph } from "../app/src/graph.js";
+import { specs } from "../app/src/spec.js";
+import { graph, layer } from "../app/src/graph.js";
 import { compare } from "./measure.js";
-const dir = "effect-still-codex-handoff-v2-qa/",
-  manifest =
-    fs.existsSync(dir + "reference-manifest.json") &&
-    JSON.parse(fs.readFileSync(dir + "reference-manifest.json"));
-if (!manifest) {
-  console.log("BLOCKED_REFERENCE: missing private manifest");
+import { artifact, run, report, identity, hash } from "./case.js";
+const dir =
+    process.env.RASTER_REFERENCE_DIR || "effect-still-codex-handoff-v2-qa",
+  path = dir + "/reference-manifest.json";
+const downloaded = process.argv.includes("--downloads"),
+  target = downloaded ? "downloads.json" : "chart.json";
+const result = { run, status: "BLOCKED_REFERENCE", cases: {}, missing: [] };
+report(target, result);
+if (!fs.existsSync(path)) {
+  console.log("BLOCKED_REFERENCE: missing private manifest", run);
   process.exit(0);
 }
-const read = (file, hash) => {
-  let b = fs.readFileSync(dir + file);
-  if (createHash("sha256").update(b).digest("hex") !== hash) throw Error(file);
-  return decode(b);
-};
-fs.mkdirSync(".private", { recursive: true });
-let report = {};
-for (let [file, rec] of Object.entries(manifest.records)) {
-  const id = new URL(rec.preset_url).searchParams.get("preset"),
-    r = recipes.find((r) => r.ref === "preset:" + id.replaceAll("-", " "));
-  if (!r) throw Error("Unknown preset " + id);
-  let src = read(rec.corresponding_input, rec.input_sha256),
-    native = read(file, rec.sha256);
-  let downloaded = process.argv.includes("--downloads");
-  let bytes = downloaded
-    ? fs.readFileSync(
-        ".private/" +
-          r.number +
-          "-" +
-          rec.input_sha256 +
-          "-" +
-          src.width +
-          "x" +
-          src.height +
-          "-" +
-          createHash("sha256")
-            .update(JSON.stringify(graph([r.node])))
-            .digest("hex") +
-          "-1.png",
-      )
-    : encode(render(src, graph([r.node])));
-  if (!downloaded) fs.writeFileSync(".private/" + r.number + ".png", bytes);
-  let row = compare(
-    native,
-    decode(bytes),
-    r.ref,
-    rec.watermark.comparison_exclusion_roi_xyxy_pixels_half_open,
-    rec.input_sha256 ===
-      manifest.documentation["inputs/effect-calibration-v1.png"].sha256,
-  );
-  let state = createHash("sha256")
-    .update(JSON.stringify(graph([r.node])))
-    .digest("hex");
-  let key = [
-    r.ref,
-    rec.input_sha256,
-    state,
-    rec.repeat ?? rec.sha256,
-    src.width + "x" + src.height,
-  ].join("|");
-  if (report[key]) throw Error("Duplicate case " + key);
-  report[key] = {
-    state,
-    referenceState: "UNKNOWN",
-    verdict: "APPEARANCE_ONLY",
-    ...row,
-    path: downloaded ? "Chrome PNG download" : "engine PNG",
-    source: rec.input_sha256,
-    reference: rec.sha256,
-  };
-  console.log(id, row.native, row.local);
+const manifest = JSON.parse(fs.readFileSync(path));
+function read(file, sha) {
+  const b = fs.readFileSync(dir + "/" + file);
+  if (hash(b) !== sha) throw Error("Unexpected SHA " + file);
+  const png = decode(b);
+  if (png.depth !== 8 || ![3, 4].includes(png.channels))
+    throw Error("Expected RGB8/RGBA8");
+  if (png.channels === 3) {
+    let data = new Uint8Array(png.width * png.height * 4).fill(255);
+    for (let j = 0; j < data.length; j++)
+      if (j % 4 < 3) data[j] = png.data[(j >> 2) * 3 + (j % 4)];
+    return { ...png, data, channels: 4 };
+  }
+  return png;
 }
-fs.writeFileSync(
-  "qa/v3/" +
-    (process.argv.includes("--downloads") ? "downloads" : "chart") +
-    ".json",
-  JSON.stringify(report, null, 2),
-);
+for (const [file, rec] of Object.entries(manifest.records)) {
+  const ref =
+    rec.id ??
+    "preset:" +
+      new URL(rec.preset_url).searchParams.get("preset").replaceAll("-", " ");
+  const item = [...recipes, ...specs].find((r) => r.ref === ref);
+  if (!item) {
+    result.missing.push({ file, ref, reason: "UNKNOWN ID" });
+    continue;
+  }
+  const src = read(rec.corresponding_input, rec.input_sha256),
+    native = read(file, rec.sha256);
+  const g = graph([item.node ?? layer(item.id)]),
+    meta = identity(ref, rec.input_sha256, g, src.width, src.height, {
+      frame: rec.frame ?? rec.playhead ?? "UNKNOWN",
+      repeat: rec.repeat ?? 1,
+    });
+  const key = meta.key + "|" + rec.sha256;
+  if (result.cases[key]) throw Error("Duplicate " + key);
+  const png = artifact(meta, "download");
+  if (downloaded && !fs.existsSync(png)) {
+    result.missing.push({ key, reason: "No current download" });
+    continue;
+  }
+  const local = downloaded ? decode(fs.readFileSync(png)) : render(src, g),
+    diff = new Uint8Array(src.width * src.height * 4);
+  const roi = rec.watermark?.comparison_exclusion_roi_xyxy_pixels_half_open;
+  if (!roi) {
+    result.missing.push({ key, reason: "Missing explicit watermark ROI" });
+    continue;
+  }
+  const score = compare(
+    native,
+    local,
+    ref,
+    roi,
+    rec.input_sha256 ===
+      manifest.documentation?.["inputs/effect-calibration-v1.png"]?.sha256,
+    { diff },
+  );
+  artifact(
+    meta,
+    (downloaded ? "ui" : "engine") + "-diff-" + rec.sha256,
+    encode({ width: src.width, height: src.height, data: diff }),
+  );
+  result.cases[key] = {
+    ...meta,
+    ...score,
+    reference: rec.sha256,
+    referenceState: "UNKNOWN",
+    path: downloaded ? "Chrome PNG download" : "engine PNG",
+  };
+  console.log(ref, score.verdict, score.pixels);
+}
+if (Object.keys(result.cases).length) result.status = "APPEARANCE_ONLY";
+report(target, result);

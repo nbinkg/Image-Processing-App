@@ -1,3 +1,11 @@
+import {
+  root as resultsRoot,
+  scratch,
+  identity,
+  artifact,
+  hash,
+} from "../scripts/case.js";
+fs.mkdirSync(resultsRoot, { recursive: true });
 import { chromium } from "playwright";
 import fs from "node:fs";
 import { decode } from "fast-png";
@@ -11,8 +19,9 @@ let browser = await chromium.launch({
 });
 try {
   const fixture = "samples/orbital.png";
-  const { source, results } = JSON.parse(fs.readFileSync("qa/v3/workers.json"))
-    .rows.orbital;
+  const { source, results } = JSON.parse(
+    fs.readFileSync(resultsRoot + "workers.json"),
+  ).rows.orbital;
   assert.equal(source, sha(fs.readFileSync(fixture)));
   let checks = {},
     items = [...recipes, ...specs];
@@ -116,7 +125,7 @@ try {
     await p.close();
   }
   fs.writeFileSync(
-    "qa/v3/catalog.json",
+    resultsRoot + "catalog.json",
     JSON.stringify(
       { downloads: true, chrome: browser.version(), source, checks },
       null,

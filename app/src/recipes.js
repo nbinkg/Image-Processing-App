@@ -1,3 +1,4 @@
+import settings from "./recipe-settings.json" with { type: "json" };
 import { layer, group } from "./graph.js";
 import { names } from "./spec.js";
 // Bottom to top. Each tuple holds [module ID, parameter overrides, wrapper].
@@ -3177,8 +3178,29 @@ const stacks = [
 ];
 export const recipes = stacks.map((stack, i) => {
   const [name, category, ref] = names[1][i];
-  const layers = stack.map(([id, params, wrapper]) =>
-    layer(id, params, wrapper),
-  );
+  // Explicit settings by preset ID and render index. These never run on user projects.
+  const layers = stack.map(([id, params, wrapper], index) => {
+    let child = layer(id, { ...params, ...settings[ref]?.[index] }, wrapper);
+    for (const m of child.masks)
+      if (m.type === "Gradient") {
+        if (ref === "preset:smudged scan")
+          Object.assign(m, {
+            curve: "Smooth",
+            x: 0.5315,
+            y: 0.486,
+            angle: 0,
+            feather: index === 0 ? 0.12 : 0.4,
+          });
+        if (ref === "preset:neon split")
+          Object.assign(m, {
+            curve: "Smooth",
+            x: 0.537,
+            y: 0.453,
+            angle: 90,
+            feather: 0.3,
+          });
+      }
+    return child;
+  });
   return { number: i + 1, name, category, ref, node: group(name, layers) };
 });

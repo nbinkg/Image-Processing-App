@@ -40,7 +40,7 @@ import {
   Shuffle,
 } from "lucide";
 import { commands, shortcut, binding } from "./commands.js";
-import { zipSync } from "fflate";
+
 import { specs, defaults, visible, inactive } from "./spec.js";
 import {
   graph,
@@ -155,6 +155,8 @@ const worker = () =>
     : new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
 import { cropEditor } from "./crop-editor.js";
 const mobile = () => innerWidth < 980;
+let anchor = null;
+const applied = new Map();
 let tool = "explore",
   tray = [],
   picked = new Set(),
@@ -458,6 +460,7 @@ function endTrial(ok) {
   if (ok && t.draft) {
     history.commit(t.draft);
     activeLook = t.key;
+    if (t.key?.startsWith("u")) applied.set(t.key, t.draft.g.layers.at(-1).uid);
     panel();
   } else selected = t.path;
   $("picker").hidden = true;
@@ -505,7 +508,9 @@ function useMedia(s) {
   if (s !== prev.source) {
     prev.selection = get()?.uid;
     let crops = new Map(prev.crops);
-    if (prev.source) crops.set(prev.source, prev.g.crop);
+    if (prev.source && tray.includes(prev.source))
+      crops.set(prev.source, prev.g.crop);
+    for (const src of crops.keys()) if (!tray.includes(src)) crops.delete(src);
     let g = { ...prev.g, crop: crops.get(s) || [...full] };
     history.commit({ ...prev, g, crops, source: s });
     zoom = 0;
@@ -520,19 +525,36 @@ $("selectAll").onclick = () => {
 };
 $("tray").onclick = (e) => {
   let el = e.target.closest("[data-i]");
-  if (!el) return;
+  if (!el) {
+    picked.clear();
+    anchor = null;
+    sync();
+    return;
+  }
   let i = +el.dataset.i,
     s = tray[i],
     op = e.target.closest("[data-media]")?.dataset.media;
   if (op === "remove") {
     if (state().source !== s) history.commit({ ...state() });
     tray.splice(i, 1);
+    if (anchor === s) anchor = null;
+    if (state().source !== s) {
+      state().crops = new Map(state().crops);
+      state().crops.delete(s);
+    }
     picked.delete(s);
     if (state().source === s) useMedia(tray[i] || tray.at(-1) || null);
+  } else if (e.shiftKey && tray.includes(anchor)) {
+    const a = tray.indexOf(anchor);
+    picked = new Set(tray.slice(Math.min(a, i), Math.max(a, i) + 1));
   } else if (op === "pick" || e.metaKey || e.ctrlKey) {
+    anchor = s;
     if (picked.has(s)) picked.delete(s);
     else picked.add(s);
-  } else useMedia(s);
+  } else {
+    anchor = s;
+    useMedia(s);
+  }
   sync();
 };
 $("runSelected").onclick = () => exportWindow(true);
@@ -600,8 +622,11 @@ document.onpaste = (e) => {
 };
 function saveLocal(index = -1) {
   const current = saved[index];
+  const target = current && locate(state().g, applied.get("u" + current.id));
+  if (current && !target)
+    return toast("Apply this preset first to update its layers.");
   modal(
-    current ? "Update preset" : "Save to My presets",
+    current ? "Update applied preset" : "Save whole stack as new",
     '<p>Layers, settings and masks only. Custom scans need to be relinked.</p><input id="lookName" maxlength="80" value="' +
       esc(current?.name || get()?.name || "My look") +
       '"><button id="storeLook" class="accent">' +
@@ -609,7 +634,7 @@ function saveLocal(index = -1) {
       "</button>",
   );
   $("storeLook").onclick = () => {
-    let data = pack(state().g),
+    let data = pack(current ? graph(get(target).layers) : state().g),
       name = $("lookName").value.trim();
     if (!name) return;
     let item = { name, data, id: current?.id || crypto.randomUUID() };
@@ -698,7 +723,9 @@ function tiles() {
           (own
             ? '<button data-save="' +
               r.index +
-              '">Update</button><button data-forget="' +
+              '">Update</button><button data-copy="' +
+              r.index +
+              '">Duplicate</button><button data-forget="' +
               r.index +
               '">Delete</button>'
             : "") +
@@ -738,6 +765,27 @@ $("query").oninput = $("category").onchange = tiles;
 function append(node, key) {
   const copy = structuredClone(node);
   identify([copy], true);
+  if (trial && trial.key === key && key?.startsWith("e")) {
+    const old = trial.draft.g.layers.at(-1);
+    Object.assign(copy.params, old.params);
+    for (const [k, c] of Object.entries(specs[copy.id].controls)) {
+      if (
+        c.type !== "number" ||
+        !visible(c, copy.params) ||
+        inactive(copy.id, k, copy.params)
+      )
+        continue;
+      copy.params[k] = +Math.min(
+        c.max,
+        c.min + c.step * Math.round((Math.random() * (c.max - c.min)) / c.step),
+      ).toFixed(5);
+    }
+    if (copy.id === 2)
+      copy.params.Master[1][1] = Math.round(10 + Math.random() * 70);
+    if (copy.id === 52)
+      for (const k of ["TL", "TR", "BL", "BR"])
+        for (const a of ["X", "Y"]) copy.params[k + a] = old.params[k + a];
+  }
   if (trial) {
     let g = structuredClone(trial.base.g);
     g.layers.push(copy);
@@ -750,6 +798,7 @@ function append(node, key) {
   } else {
     change((g) => g.layers.push(copy), String(state().g.layers.length));
     activeLook = key;
+    if (key?.startsWith("u")) applied.set(key, copy.uid);
   }
   $("layers").scrollTop = 0;
   document
@@ -770,6 +819,17 @@ $("tiles").onclick = catchIt(async (e) => {
       ? stars.filter((x) => x !== star)
       : [...stars, star];
     persist("stars", stars);
+    tiles();
+    return;
+  }
+  if (b.dataset.copy != null) {
+    const original = saved[+b.dataset.copy];
+    saved.push({
+      ...structuredClone(original),
+      name: original.name + " copy",
+      id: crypto.randomUUID(),
+    });
+    persist("saved", saved);
     tiles();
     return;
   }
@@ -882,7 +942,8 @@ function scanKeys(g, all = false) {
       else if (
         (all && l.params.Scan) ||
         l.params.Source === "Scan" ||
-        l.params.Map === "Scan"
+        l.params.Map === "Scan" ||
+        l.params.Shape === "Sprite"
       )
         keys.add(l.params.Scan);
   }
@@ -948,7 +1009,7 @@ function gradientUI() {
   let stops = gradientStops(get().params);
   return (
     '<div class="section">Gradient stops<div class="spacer"></div>' +
-    btn("addStop", "Add stop", "plus") +
+    (stops.length >= 64 ? "" : btn("addStop", "Add stop", "plus")) +
     '</div><div id="ramp" style="background:linear-gradient(90deg,' +
     stops.map((s) => s.color + " " + 100 * s.at + "%").join(",") +
     ')">' +
@@ -998,6 +1059,9 @@ function stopsEdit(fn) {
   });
 }
 function insertStop(x) {
+  const list = gradientStops(get().params);
+  if (list.length >= 64) return toast("Maximum 64 stops");
+  if (x != null && list.some((s) => Math.abs(s.at - x) < 1e-7)) return;
   stopsEdit((a) => {
     let j = 1;
     for (let i = 2; i < a.length; i++)
@@ -1195,9 +1259,11 @@ function menu(e, entries) {
     if (i == null) return;
     panel.hidePopover();
     entries[i][1]();
+    if (!dialog.open) panel.restoreFocus?.();
   };
   const uid = get()?.uid;
-  panel.restoreFocus = () => focusLayer("more", uid);
+  const mi = maskIndex;
+  panel.restoreFocus = () => focusLayer("more", uid, mi);
   panel.showPopover();
   panel.querySelector("button")?.focus();
   panel.style.left =
@@ -1277,16 +1343,19 @@ function layerAction(e) {
         let m = get(k, g).masks[i];
         m.enabled = !m.enabled;
       });
+      focusLayer("toggle", get(k).uid, i);
       return;
     }
     if (op === "view") {
       let on = previewMask && selected === k && maskIndex === i;
       select(k, i);
       previewMask = !on;
+      focusLayer("view", get(k).uid, i);
       preview();
       return;
     }
     select(k, i);
+    if (op === "select") focusLayer("select", get(k).uid, i);
     if (op === "more")
       menu(e, [
         ...["Add", "Subtract", "Intersect"].map((t) => [
@@ -1312,10 +1381,12 @@ function layerAction(e) {
     if (folds.has(id)) folds.delete(id);
     else folds.add(id);
     tree();
+    focusLayer("fold", id);
     return;
   }
   if (op === "eye") {
     change((g) => (get(k, g).enabled = !get(k, g).enabled));
+    focusLayer("eye", get(k).uid);
     return;
   }
   select(k);
@@ -1582,7 +1653,10 @@ function inspect(keep = false) {
           size: number(0, 2),
           aspect: number(0.1, 5),
         });
-      if (m.type === "Gradient") fields.ramp = choose(["Linear", "Reflected"]);
+      if (m.type === "Gradient") {
+        fields.ramp = choose(["Linear", "Reflected"]);
+        fields.curve = choose(["Linear", "Smooth"]);
+      }
       if (m.type === "Gradient") fields.angle = number(-180, 180, 1, "°");
       if (m.type === "Range")
         Object.assign(fields, {
@@ -1742,13 +1816,13 @@ function chooseScan() {
       g = structuredClone(state().g);
     let params = get(selected, g).params;
     params.Scan = ref;
-    params[lKey(params)] = "Scan";
+    params[lKey(params)] = "Shape" in params ? "Sprite" : "Scan";
     history.commit({ ...state(), g, assets: { ...state().assets, [ref]: s } });
     refresh();
   });
 }
 function lKey(p) {
-  return "Source" in p ? "Source" : "Map";
+  return "Shape" in p ? "Shape" : "Source" in p ? "Source" : "Map";
 }
 function update(e, finish) {
   let el = e.target,
@@ -1756,8 +1830,8 @@ function update(e, finish) {
   if (!key && !el.dataset.point) return;
   if (
     finish &&
-    ["params.Source", "params.Map"].includes(key) &&
-    el.value === "Scan" &&
+    ["params.Source", "params.Map", "params.Shape"].includes(key) &&
+    ["Scan", "Sprite"].includes(el.value) &&
     !state().assets?.[get().params.Scan]
   ) {
     el.value = get().params[lKey(get().params)];
@@ -1913,12 +1987,13 @@ async function open(file, mode = "open") {
           let s = await sourceFile(f);
           cache.set(s, await pixels(s));
           dialog.close();
-          restore(s, g, false, await resolveAssets(g, record.assets || {}));
+          await openWithSource(s);
         });
       return;
     }
-    if (token === loadVersion) {
+    async function openWithSource(source) {
       const assets = await resolveAssets(g, record.assets || {});
+      if (token !== loadVersion) return;
       restore(source, g, false, assets);
       if (
         typeof record.selection === "string" &&
@@ -1933,6 +2008,7 @@ async function open(file, mode = "open") {
             : null,
         );
     }
+    await openWithSource(source);
   } else {
     if (mode === "preset") throw Error("Expected a preset JSON.");
     let s = await sourceFile(file);
@@ -1946,7 +2022,12 @@ function restore(source, g, keep = false, assets = keep ? state().assets : {}) {
   identify(g.layers);
   const prev = state(),
     crops = new Map(prev.crops);
-  if (prev.source) crops.set(prev.source, prev.g.crop);
+  if (keep && prev.source) {
+    crops.delete(prev.source);
+    cache.delete(prev.source);
+  } else if (prev.source && tray.includes(prev.source))
+    crops.set(prev.source, prev.g.crop);
+  for (const src of crops.keys()) if (!tray.includes(src)) crops.delete(src);
   if (!keep) {
     const same = tray.find(
       (item) => item.name === source.name && item.data === source.data,
@@ -2101,16 +2182,24 @@ function exportWindow(batch = false) {
   function archive() {
     if (archived || !finished.length) return;
     archived = true;
-    const entries = finished.slice();
-    catchIt(async () => {
-      const files = {};
-      for (let [name, blob] of entries)
-        files[name] = new Uint8Array(await blob.arrayBuffer());
-      download(
-        new Blob([zipSync(files, { level: 0 })], { type: "application/zip" }),
-        "Raster-" + entries.length + ".zip",
-      );
-    })();
+    // Stream each blob in the worker. Split before ZIP32 offsets overflow.
+    const entries = finished.splice(0);
+    const job = worker();
+    let part = 0;
+    job.onmessage = ({ data }) => {
+      if (data.error) toast(data.error);
+      if (data.blob)
+        download(
+          data.blob,
+          "Raster-" + entries.length + (part++ ? "-" + part : "") + ".zip",
+        );
+      if (data.done || data.error) job.terminate();
+    };
+    job.onerror = () => {
+      job.terminate();
+      toast("ZIP failed. Download finished images individually.");
+    };
+    job.postMessage({ archive: entries });
   }
   cancel = () => {
     dialog.oncancel = null;
@@ -2228,8 +2317,17 @@ const caption = (c) => c.label + "  " + shortcut(c, mac);
 const editable = (e) =>
   e.target?.isContentEditable ||
   e.target?.closest?.("input,textarea,select,[role=textbox]");
-function focusLayer(op = "select", uid = get()?.uid) {
+function focusLayer(op = "select", uid = get()?.uid, mi = null) {
   let k = locate(state().g, uid);
+  if (k != null && mi != null) {
+    const b = $("layers").querySelector(
+      '[data-parent="' + k + '"][data-mi="' + mi + '"] [data-op="' + op + '"]',
+    );
+    if (b) {
+      b.focus();
+      return;
+    }
+  }
   if (k != null)
     $("layers")
       .querySelector('[data-path="' + k + '"] [data-op="' + op + '"]')
@@ -2299,6 +2397,11 @@ document.onkeydown = (e) => {
   }
   if (e.key === "Escape") {
     if (trial) endTrial(false);
+    else if (picked.size && tool === "media") {
+      picked.clear();
+      anchor = null;
+      sync();
+    }
     panel();
     return;
   }

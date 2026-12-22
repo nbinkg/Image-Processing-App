@@ -1,0 +1,1508 @@
+[
+  {
+    "ref": "preset:abstract frames",
+    "instance": "2-ui6",
+    "frame": "0:00.8",
+    "render": 1,
+    "params": {
+      "Radius": 1.88,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:chromatic light streaks",
+    "instance": "3-ui3",
+    "frame": "0:01.0",
+    "render": 3,
+    "params": {
+      "Box": true,
+      "BothDirections": false,
+      "InternalBlend": "Lighten",
+      "BlurOpacity": 0.19,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:polaroid transfer",
+    "instance": "4-ui5",
+    "frame": "UNKNOWN",
+    "render": 3,
+    "params": {
+      "Radius": 0.75,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:abstract comics",
+    "instance": "5-ui4",
+    "frame": "0:01.2",
+    "render": 5,
+    "params": {
+      "Radius": 5.67,
+      "Aspect": 0,
+      "BlurOpacity": 0.38,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:abstract comics",
+    "instance": "5-ui8",
+    "frame": "0:01.2",
+    "render": 1,
+    "params": {
+      "Radius": 0.53,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:amber print",
+    "instance": "7-ui2",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Radius": 14,
+      "Aspect": 0,
+      "BlurOpacity": 0.37,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:amber print",
+    "instance": "7-ui5",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 6.09,
+      "Aspect": 0,
+      "BlurOpacity": 0.4,
+      "InternalBlend": "Multiply"
+    }
+  },
+  {
+    "ref": "preset:solarized print",
+    "instance": "8-ui1",
+    "frame": "UNKNOWN",
+    "render": 7,
+    "params": {
+      "Strength": 0.3,
+      "Threshold": 1,
+      "Ringing": 0.25
+    }
+  },
+  {
+    "ref": "preset:solarized print",
+    "instance": "8-ui6",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 3.42,
+      "Aspect": 0,
+      "BlurOpacity": 0.89,
+      "InternalBlend": "Multiply"
+    }
+  },
+  {
+    "ref": "preset:paper towel print",
+    "instance": "9-ui5",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 6.99,
+      "Aspect": -0.01,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:faded copy",
+    "instance": "11-ui4",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 4.31,
+      "Aspect": -1.16,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:receipt scans",
+    "instance": "12-ui6",
+    "frame": "0:02.1",
+    "render": 9,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.54
+    }
+  },
+  {
+    "ref": "preset:receipt scans",
+    "instance": "12-ui12",
+    "frame": "0:02.1",
+    "render": 3,
+    "params": {
+      "Box": true,
+      "BothDirections": false,
+      "InternalBlend": "Screen",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.01,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:receipt",
+    "instance": "13-ui3",
+    "frame": "UNKNOWN",
+    "render": 7,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.28
+    }
+  },
+  {
+    "ref": "preset:receipt",
+    "instance": "13-ui8",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Text": "ORDER RECEIPT #3498",
+      "Weight": "Regular",
+      "Font": "monospace",
+      "RelativeSize": 0.02,
+      "CenterX": 0.406,
+      "CenterY": 0.024,
+      "Color": "#000000",
+      "LineHeight": 1.2,
+      "Anchor": "Top",
+      "Alignment": "Left"
+    }
+  },
+  {
+    "ref": "preset:receipt",
+    "instance": "13-ui9",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Box": true,
+      "BothDirections": false,
+      "InternalBlend": "Screen",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.01,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:vintage print",
+    "instance": "19-ui1",
+    "frame": "UNKNOWN",
+    "render": 10,
+    "params": {
+      "Strength": 3.68,
+      "Threshold": 0.324,
+      "Ringing": 0.54
+    }
+  },
+  {
+    "ref": "preset:print stamp",
+    "instance": "20-ui1",
+    "frame": "UNKNOWN",
+    "render": 11,
+    "params": {
+      "Strength": 5,
+      "Threshold": 0.667,
+      "Ringing": 0.53
+    }
+  },
+  {
+    "ref": "preset:print stamp",
+    "instance": "20-ui4",
+    "frame": "UNKNOWN",
+    "render": 8,
+    "params": {
+      "Radius": 6.34,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Multiply"
+    }
+  },
+  {
+    "ref": "preset:print stamp",
+    "instance": "20-ui11",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 1.42,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Subtract"
+    }
+  },
+  {
+    "ref": "preset:richter glitch",
+    "instance": "22-ui1",
+    "frame": "0:02.6",
+    "render": 7,
+    "params": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Lighten",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.44,
+      "MaskY": 0.48,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:richter glitch",
+    "instance": "22-ui2",
+    "frame": "0:02.6",
+    "render": 6,
+    "params": {
+      "Strength": 0.3,
+      "Threshold": 1,
+      "Ringing": 0.25
+    }
+  },
+  {
+    "ref": "preset:pointillism",
+    "instance": "27-ui1",
+    "frame": "UNKNOWN",
+    "render": 5,
+    "params": {
+      "Strength": 3.92,
+      "Threshold": 0.556,
+      "Ringing": 0.28
+    }
+  },
+  {
+    "ref": "preset:pointillism",
+    "instance": "27-ui3",
+    "frame": "UNKNOWN",
+    "render": 3,
+    "params": {
+      "Radius": 1.64,
+      "Aspect": 0,
+      "BlurOpacity": 0.5,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:stippling",
+    "instance": "28-ui1",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Strength": 5,
+      "Threshold": 0.785,
+      "Ringing": 0.65
+    }
+  },
+  {
+    "ref": "preset:pastel",
+    "instance": "30-ui1",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Strength": 3.17,
+      "Threshold": 0.112,
+      "Ringing": 0.06
+    }
+  },
+  {
+    "ref": "preset:spray paint",
+    "instance": "31-ui3",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 6.09,
+      "Aspect": 0,
+      "BlurOpacity": 0.61,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:y2k flash",
+    "instance": "33-ui1",
+    "frame": "UNKNOWN",
+    "render": 7,
+    "params": {
+      "Radius": 44.41,
+      "Aspect": 1.23,
+      "BlurOpacity": 0.07,
+      "InternalBlend": "Lighten"
+    }
+  },
+  {
+    "ref": "preset:y2k ghost glow",
+    "instance": "35-ui5",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Lighten",
+      "BlurOpacity": 0.16,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:y2k ghost glow",
+    "instance": "35-ui6",
+    "frame": "UNKNOWN",
+    "render": 3,
+    "params": {
+      "Radius": 28,
+      "Aspect": 0,
+      "BlurOpacity": 0.6,
+      "InternalBlend": "Multiply"
+    }
+  },
+  {
+    "ref": "preset:photo booth",
+    "instance": "36-ui5",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 15.23,
+      "Aspect": 0,
+      "BlurOpacity": 0.24,
+      "InternalBlend": "Multiply"
+    }
+  },
+  {
+    "ref": "preset:y2k blue",
+    "instance": "42-ui5",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 7.43,
+      "Aspect": -1.01,
+      "BlurOpacity": 0.59,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:euphoria",
+    "instance": "44-ui2",
+    "frame": "UNKNOWN",
+    "render": 3,
+    "params": {
+      "Strength": 1.24,
+      "Threshold": 1,
+      "Ringing": 0.2
+    }
+  },
+  {
+    "ref": "preset:kill bill",
+    "instance": "46-ui4",
+    "frame": "UNKNOWN",
+    "render": 3,
+    "params": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Multiply",
+      "BlurOpacity": 0.42,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.48,
+      "MaskRadius": 0.92,
+      "MaskFalloff": 1.7,
+      "MaskStretch": 3,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:backrooms",
+    "instance": "48-ui3",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 3.87,
+      "Aspect": 0,
+      "BlurOpacity": 0.05,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:fallen angels",
+    "instance": "49-ui4",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 2.62,
+      "Aspect": 0,
+      "BlurOpacity": 0.26,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:printed ink",
+    "instance": "51-ui2",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 50,
+      "Aspect": 0,
+      "BlurOpacity": 0.5,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:twilight",
+    "instance": "54-ui4",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 38.63,
+      "Aspect": 0,
+      "BlurOpacity": 0.33,
+      "InternalBlend": "Lighten"
+    }
+  },
+  {
+    "ref": "preset:twilight",
+    "instance": "54-ui5",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 8.3,
+      "Aspect": 0,
+      "BlurOpacity": 0.37,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:emulsion lift",
+    "instance": "55-ui6",
+    "frame": "UNKNOWN",
+    "render": 3,
+    "params": {
+      "Radius": 1.5,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:smudged scan",
+    "instance": "61-ui2",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:smudged scan",
+    "instance": "61-ui3",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.58,
+      "MaskY": 0.26,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:acid gradient",
+    "instance": "62-ui2",
+    "frame": "0:02.0",
+    "render": 3,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.2
+    }
+  },
+  {
+    "ref": "preset:teal and peach",
+    "instance": "65-ui4",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 2.97,
+      "Aspect": 0,
+      "BlurOpacity": 0.23,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:vintage soft focus film",
+    "instance": "67-ui5",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 2,
+      "Aspect": 0,
+      "BlurOpacity": 0.75,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:cyberpunk",
+    "instance": "69-ui1",
+    "frame": "0:02.5",
+    "render": 10,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.59
+    }
+  },
+  {
+    "ref": "preset:infrared pink",
+    "instance": "70-ui4",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Multiply",
+      "BlurOpacity": 0.59,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.48,
+      "MaskRadius": 0.92,
+      "MaskFalloff": 1.7,
+      "MaskStretch": 3.35,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:heatwave",
+    "instance": "73-ui1",
+    "frame": "UNKNOWN",
+    "render": 7,
+    "params": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Multiply",
+      "BlurOpacity": 0.3,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.5,
+      "MaskFalloff": 2.5,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:polaroid 600",
+    "instance": "75-ui4",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 0.39,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:a kind of blue",
+    "instance": "76-ui5",
+    "frame": "UNKNOWN",
+    "render": 12,
+    "params": {
+      "Radius": 7.43,
+      "Aspect": -1.01,
+      "BlurOpacity": 0.59,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:kitsch",
+    "instance": "79-ui1",
+    "frame": "UNKNOWN",
+    "render": 24,
+    "params": {
+      "Radius": 2.51,
+      "Aspect": 0.25,
+      "BlurOpacity": 0.86,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:kitsch",
+    "instance": "79-ui5",
+    "frame": "UNKNOWN",
+    "render": 20,
+    "params": {
+      "Strength": -0.18,
+      "Threshold": 0.556,
+      "Ringing": 0.28
+    }
+  },
+  {
+    "ref": "preset:kitsch",
+    "instance": "79-ui12",
+    "frame": "UNKNOWN",
+    "render": 13,
+    "params": {
+      "Strength": -1,
+      "Threshold": 1,
+      "Ringing": 1
+    }
+  },
+  {
+    "ref": "preset:kitsch",
+    "instance": "79-ui18",
+    "frame": "UNKNOWN",
+    "render": 7,
+    "params": {
+      "Radius": 1.64,
+      "Aspect": 0,
+      "BlurOpacity": 0.5,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:kitsch",
+    "instance": "79-ui21",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Strength": -0.18,
+      "Threshold": 0.556,
+      "Ringing": 0.28
+    }
+  },
+  {
+    "ref": "preset:liquid lines",
+    "instance": "80-ui5",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 0.97,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:damaged jpeg",
+    "instance": "81-ui1",
+    "frame": "UNKNOWN",
+    "render": 5,
+    "params": {
+      "Strength": 1.77,
+      "Threshold": 1,
+      "Ringing": 1
+    }
+  },
+  {
+    "ref": "preset:contour lines",
+    "instance": "83-ui1",
+    "frame": "0:03.9",
+    "render": 12,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.2
+    }
+  },
+  {
+    "ref": "preset:contour lines",
+    "instance": "83-ui9",
+    "frame": "0:03.9",
+    "render": 4,
+    "params": {
+      "Radius": 4.31,
+      "Aspect": 0,
+      "BlurOpacity": 0.27,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:contour lines",
+    "instance": "83-ui11",
+    "frame": "0:03.9",
+    "render": 2,
+    "params": {
+      "Radius": 2.53,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:hrungy light glow",
+    "instance": "86-ui5",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 20.58,
+      "Aspect": 0,
+      "BlurOpacity": 0.17,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:bvel wave",
+    "instance": "89-ui5",
+    "frame": "0:00.5",
+    "render": 18,
+    "params": {
+      "Radius": 4.31,
+      "Aspect": -1.16,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:bvel wave",
+    "instance": "89-ui10",
+    "frame": "0:00.5",
+    "render": 13,
+    "params": {
+      "Radius": 6.63,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:bvel wave",
+    "instance": "89-ui22",
+    "frame": "0:00.5",
+    "render": 1,
+    "params": {
+      "Radius": 3.42,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:blue steel",
+    "instance": "94-ui6",
+    "frame": "UNKNOWN",
+    "render": 1,
+    "params": {
+      "Radius": 3.42,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:bad signal",
+    "instance": "95-ui1",
+    "frame": "0:01.3",
+    "render": 5,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.28
+    }
+  },
+  {
+    "ref": "preset:bad signal",
+    "instance": "95-ui3",
+    "frame": "0:01.3",
+    "render": 3,
+    "params": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Screen",
+      "BlurOpacity": 0.78,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.01,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:glass panes",
+    "instance": "96-ui1",
+    "frame": "0:01.5",
+    "render": 6,
+    "params": {
+      "Strength": 5,
+      "Threshold": 0.448,
+      "Ringing": 0.48
+    }
+  },
+  {
+    "ref": "preset:glass panes",
+    "instance": "96-ui3",
+    "frame": "0:01.5",
+    "render": 4,
+    "params": {
+      "Radius": 13.9,
+      "Aspect": 0,
+      "BlurOpacity": 0.55,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:glass panes",
+    "instance": "96-ui6",
+    "frame": "0:01.5",
+    "render": 1,
+    "params": {
+      "Radius": 4.98,
+      "Aspect": 0,
+      "BlurOpacity": 0.89,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:slow shutter",
+    "instance": "97-ui3",
+    "frame": "0:01.8",
+    "render": 7,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.2
+    }
+  },
+  {
+    "ref": "preset:star burst",
+    "instance": "98-ui1",
+    "frame": "0:02.1",
+    "render": 4,
+    "params": {
+      "Radius": 7.3,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:ps1",
+    "instance": "99-ui5",
+    "frame": "0:02.3",
+    "render": 1,
+    "params": {
+      "Radius": 1.6,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:wet paper",
+    "instance": "100-ui2",
+    "frame": "UNKNOWN",
+    "render": 7,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.59
+    }
+  },
+  {
+    "ref": "preset:grunge dither",
+    "instance": "101-ui4",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 20.58,
+      "Aspect": 0,
+      "BlurOpacity": 0.17,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:light streaks",
+    "instance": "105-ui3",
+    "frame": "UNKNOWN",
+    "render": 5,
+    "params": {
+      "Box": false,
+      "BothDirections": true,
+      "InternalBlend": "Lighten",
+      "BlurOpacity": 1,
+      "EnableMask": true,
+      "MaskX": 0.46,
+      "MaskY": 0.56,
+      "MaskRadius": 0.8,
+      "MaskFalloff": 1,
+      "MaskStretch": 2.05,
+      "MaskRotation": 96,
+      "InvertMask": true,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:light streaks",
+    "instance": "105-ui4",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Box": false,
+      "BothDirections": false,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 0.32,
+      "EnableMask": true,
+      "MaskX": 0.48,
+      "MaskY": 0.91,
+      "MaskRadius": 1.89,
+      "MaskFalloff": 6,
+      "MaskStretch": 5,
+      "MaskRotation": 0,
+      "InvertMask": true,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:luma pulse",
+    "instance": "110-ui3",
+    "frame": "0:00.2",
+    "render": 1,
+    "params": {
+      "Radius": 6.63,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:motion blur shake",
+    "instance": "111-ui1",
+    "frame": "0:00.5",
+    "render": 1,
+    "params": {
+      "Box": true,
+      "BothDirections": false,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 0.9,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.01,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:ghosts",
+    "instance": "112-ui1",
+    "frame": "UNKNOWN",
+    "render": 12,
+    "params": {
+      "Radius": 1.19,
+      "Aspect": 0,
+      "BlurOpacity": 0.45,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:ghosts",
+    "instance": "112-ui9",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Radius": 9.66,
+      "Aspect": 0,
+      "BlurOpacity": 0.2,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:thermal camera",
+    "instance": "116-ui5",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 0.52,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:angelic",
+    "instance": "117-ui2",
+    "frame": "UNKNOWN",
+    "render": 5,
+    "params": {
+      "Radius": 14,
+      "Aspect": 0,
+      "BlurOpacity": 0.43,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:angelic",
+    "instance": "117-ui4",
+    "frame": "UNKNOWN",
+    "render": 3,
+    "params": {
+      "Radius": 24.59,
+      "Aspect": 0,
+      "BlurOpacity": 0.48,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:broken halftone",
+    "instance": "119-ui1",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Radius": 1.5,
+      "Aspect": 0,
+      "BlurOpacity": 0.56,
+      "InternalBlend": "Multiply"
+    }
+  },
+  {
+    "ref": "preset:broken halftone",
+    "instance": "119-ui3",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 1.5,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:screen dof",
+    "instance": "120-ui1",
+    "frame": "UNKNOWN",
+    "render": 6,
+    "params": {
+      "Radius": 36.85,
+      "Aspect": -0.03,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:interlacing",
+    "instance": "123-ui1",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Strength": 4.49,
+      "Threshold": 0.977,
+      "Ringing": 0.09
+    }
+  },
+  {
+    "ref": "preset:tv",
+    "instance": "128-ui1",
+    "frame": "UNKNOWN",
+    "render": 8,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 1
+    }
+  },
+  {
+    "ref": "preset:tv",
+    "instance": "128-ui6",
+    "frame": "UNKNOWN",
+    "render": 3,
+    "params": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Lighten",
+      "BlurOpacity": 0.35,
+      "EnableMask": true,
+      "MaskX": 0.52,
+      "MaskY": 0.35,
+      "MaskRadius": 0.54,
+      "MaskFalloff": 3.4,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:marathon",
+    "instance": "129-ui10",
+    "frame": "UNKNOWN",
+    "render": 6,
+    "params": {
+      "Radius": 7.43,
+      "Aspect": -1.01,
+      "BlurOpacity": 0.59,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:marathon",
+    "instance": "129-ui12",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Radius": 0.97,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:high-tech low-life",
+    "instance": "130-ui3",
+    "frame": "UNKNOWN",
+    "render": 3,
+    "params": {
+      "Radius": 6.99,
+      "Aspect": 0.2,
+      "BlurOpacity": 0.39,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:modulation dither",
+    "instance": "131-ui6",
+    "frame": "UNKNOWN",
+    "render": 6,
+    "params": {
+      "Radius": 7.43,
+      "Aspect": -1.01,
+      "BlurOpacity": 0.59,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:modulation dither",
+    "instance": "131-ui8",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Radius": 0.97,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Screen"
+    }
+  },
+  {
+    "ref": "preset:type distreess ii",
+    "instance": "132-ui5",
+    "frame": "UNKNOWN",
+    "render": 5,
+    "params": {
+      "Radius": 10.77,
+      "Aspect": 0,
+      "BlurOpacity": 0.46,
+      "InternalBlend": "Lighten"
+    }
+  },
+  {
+    "ref": "preset:type distreess ii",
+    "instance": "132-ui8",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 4.09,
+      "Aspect": 0,
+      "BlurOpacity": 0.09,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:type distress i",
+    "instance": "133-ui6",
+    "frame": "UNKNOWN",
+    "render": 3,
+    "params": {
+      "Radius": 10.33,
+      "Aspect": 0,
+      "BlurOpacity": 0.46,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:msx ascii",
+    "instance": "135-ui6",
+    "frame": "0:01.3",
+    "render": 3,
+    "params": {
+      "Radius": 5.23,
+      "Aspect": 0,
+      "BlurOpacity": 0.52,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:emboss dirt",
+    "instance": "136-ui4",
+    "frame": "0:01.5",
+    "render": 5,
+    "params": {
+      "Strength": 0.99,
+      "Threshold": 0.413,
+      "Ringing": 0.1
+    }
+  },
+  {
+    "ref": "preset:emboss dirt",
+    "instance": "136-ui7",
+    "frame": "0:01.5",
+    "render": 2,
+    "params": {
+      "Radius": 1.19,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:rgb hatch",
+    "instance": "137-ui1",
+    "frame": "0:01.7",
+    "render": 11,
+    "params": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:rgb hatch",
+    "instance": "137-ui4",
+    "frame": "0:01.7",
+    "render": 8,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 1
+    }
+  },
+  {
+    "ref": "preset:rgb hatch",
+    "instance": "137-ui10",
+    "frame": "0:01.7",
+    "render": 2,
+    "params": {
+      "Radius": 5.44,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:orb",
+    "instance": "139-ui3",
+    "frame": "0:01.8",
+    "render": 8,
+    "params": {
+      "Radius": 10.28,
+      "Aspect": -1.2,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:orb",
+    "instance": "139-ui9",
+    "frame": "0:01.8",
+    "render": 2,
+    "params": {
+      "Radius": 43.79,
+      "Aspect": 0.89,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:static grain",
+    "instance": "141-ui2",
+    "frame": "UNKNOWN",
+    "render": 14,
+    "params": {
+      "Strength": 0.39,
+      "Threshold": 0.713,
+      "Ringing": 0.95
+    }
+  },
+  {
+    "ref": "preset:static grain",
+    "instance": "141-ui7",
+    "frame": "UNKNOWN",
+    "render": 9,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.09
+    }
+  },
+  {
+    "ref": "preset:static grain",
+    "instance": "141-ui9",
+    "frame": "UNKNOWN",
+    "render": 7,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.2
+    }
+  },
+  {
+    "ref": "preset:static grain",
+    "instance": "141-ui10",
+    "frame": "UNKNOWN",
+    "render": 6,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 0.2
+    }
+  },
+  {
+    "ref": "preset:static grain",
+    "instance": "141-ui11",
+    "frame": "UNKNOWN",
+    "render": 5,
+    "params": {
+      "Strength": 5,
+      "Threshold": 1,
+      "Ringing": 1
+    }
+  },
+  {
+    "ref": "preset:dry brush",
+    "instance": "143-ui4",
+    "frame": "UNKNOWN",
+    "render": 8,
+    "params": {
+      "Box": true,
+      "BothDirections": true,
+      "InternalBlend": "Normal",
+      "BlurOpacity": 1,
+      "EnableMask": false,
+      "MaskX": 0.5,
+      "MaskY": 0.5,
+      "MaskRadius": 0.35,
+      "MaskFalloff": 2,
+      "MaskStretch": 0,
+      "MaskRotation": 0,
+      "InvertMask": false,
+      "DebugMask": false
+    }
+  },
+  {
+    "ref": "preset:dry brush",
+    "instance": "143-ui8",
+    "frame": "UNKNOWN",
+    "render": 4,
+    "params": {
+      "Radius": 0.3,
+      "Aspect": 1.05,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  },
+  {
+    "ref": "preset:dry brush",
+    "instance": "143-ui10",
+    "frame": "UNKNOWN",
+    "render": 2,
+    "params": {
+      "Radius": 3.01,
+      "Aspect": 0,
+      "BlurOpacity": 1,
+      "InternalBlend": "Normal"
+    }
+  }
+]

@@ -1,3 +1,11 @@
+import {
+  root as resultsRoot,
+  scratch,
+  identity,
+  artifact,
+  hash,
+} from "../scripts/case.js";
+fs.mkdirSync(resultsRoot, { recursive: true });
 import { chromium } from "playwright";
 import { decode } from "fast-png";
 import fs from "node:fs";
@@ -7,7 +15,7 @@ import assert from "node:assert/strict";
 const browser = await chromium.launch({
   channel: process.env.CHANNEL || "chrome",
 });
-const expected = JSON.parse(fs.readFileSync("qa/v3/workers.json")).rows;
+const expected = JSON.parse(fs.readFileSync(resultsRoot + "workers.json")).rows;
 try {
   let page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   page.on("dialog", async (d) => {
@@ -29,10 +37,10 @@ try {
         document.getElementById("activity").hidden,
     );
   await ready();
-  fs.mkdirSync(".private", { recursive: true });
+  fs.mkdirSync(scratch, { recursive: true });
   for (const [selector, sample, ref] of [
-    ["#open", "Echo-v3.project.json", "preset:echo"],
-    ["#loadpreset", "Shift-v3.preset.json", "preset:shift"],
+    ["#open", "Echo-v4.project.json", "preset:echo"],
+    ["#loadpreset", "Shift-v4.preset.json", "preset:shift"],
   ]) {
     if (selector === "#loadpreset") await click("#clear");
     await upload(selector, sample);
@@ -83,7 +91,22 @@ try {
       assert.equal(img.width, src.width);
       assert.equal(img.height, src.height);
       assert.equal(sha(img.data), src.results[r.ref].hash);
-      await file.saveAs(".private/" + key + "-" + i + ".png");
+      artifact(
+        identity(
+          r.ref,
+          src.source,
+          {
+            version: 4,
+            renderer: "raster-4",
+            layers: [r.node],
+            crop: [0, 0, 1, 1],
+          },
+          src.width,
+          src.height,
+        ),
+        "artwork",
+        fs.readFileSync(await file.path()),
+      );
       console.log(key, r.ref, sha(img.data));
     }
   }

@@ -36,3 +36,7 @@ Ngày kiểm 21/12/2026, macOS arm64. Trạng thái chung **verification**. [Pac
 Trạng thái verification. Không phát hành.
 
 [Reset trên ORBITAL](../../qa/v3/reset.json) đổi và phục hồi canvas cho 76 effect, mỗi effect thử một input. PNG stack trống đúng RGBA nguồn. Lần đọc canvas đầu còn sai khác tối đa một mức RGB trên phần bán trong suốt.
+
+### Raster 0.4 · 22/12/2026 · verification
+
+[Run trên macOS](../../qa/v4/README.md) từ 6dad42a qua 50 test và build sạch tái lập HTML. Chrome kiểm Media, preset, focus, relink, mobile, keyboard, 4K và batch. [220 ID](../../qa/v4/runs/qa4-6dad42a-01/index.html) có 660 phép so nội bộ, 219 lượt tải project và PNG offline, Frame Drop bypass. [TIDAL](../../qa/v4/runs/qa4-6dad42a-01/tidal-ui.json) có 12 PNG khớp canvas Chrome, Receipt khác Node. [Hai đối chiếu](../../qa/v4/runs/qa4-6dad42a-01/downloads.json) chỉ có giá trị ngoại hình, chưa xác minh parity. Chưa phát hành.

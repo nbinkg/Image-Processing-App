@@ -1,0 +1,1105 @@
+{
+  "downloads": true,
+  "chrome": "159.0.8154.113",
+  "source": "00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31",
+  "checks": {
+    "preset:shift": {
+      "instances": 5,
+      "stack": "8081d9a0056091936e4f0477c58030452bb6333efec03e54d0c9a23acbb5f358",
+      "rgba": "7a4942df49b5141a2142489c8db784ce85e557c92ce45ba1cc577bee76867ee7"
+    },
+    "preset:abstract frames": {
+      "instances": 7,
+      "stack": "2374d2a6dbb812650d28561ce27e4fb450910af44c743cdeb99ec57097696ab8",
+      "rgba": "78bdacd0ac2844ddc2411f5b24a6c61662c10237601444caf12d7a92462896ff"
+    },
+    "preset:chromatic light streaks": {
+      "instances": 6,
+      "stack": "4fb699ccdbeaa0dab5bce997032c17c3ece2bde47270cf5b82c0c55b2eff2859",
+      "rgba": "6bf99fc77c8d5f90a8cd363c74f5b57fc68cc4387e29babd57dca14cf37438f1"
+    },
+    "preset:polaroid transfer": {
+      "instances": 8,
+      "stack": "d3e109ae85cd1d953214ccf2d8446c917a57a2f7378549055f685a30696c224d",
+      "rgba": "9a1eecc2ee5daa5fc9de638342527c7ff4c73d86ea9e933671acde2081f1ac10"
+    },
+    "preset:abstract comics": {
+      "instances": 9,
+      "stack": "d3d2fc5709579147ba4bb9a8c343a1f07b7089f0381890bd96bce096d664b4e7",
+      "rgba": "86ae28ececff4a5d1bfd35b69b4a799ef20b24c18ba7c6f4e7d945c6c79bed30"
+    },
+    "preset:echo": {
+      "instances": 5,
+      "stack": "409679fcf817953e25aa83d90cd1ee9eb7662f3ae651346adf42eb007a67b2cb",
+      "rgba": "bb072b5b887f634c78a997dba8b6dbbdf6f5262e978d5a852d07da2fbc5f4e32"
+    },
+    "preset:amber print": {
+      "instances": 6,
+      "stack": "e74868b2c7fac01f932b7f2522df4c0c9f13e68b8d74fd24e9da39aa3cf2148d",
+      "rgba": "41e28d9d217561b2b99db5d6fead8fc1f50bd619009e01b47a7a7d27c1f64689"
+    },
+    "preset:solarized print": {
+      "instances": 8,
+      "stack": "787324c44db1da54344497f6b23322a4c12896d6fb9901d880cbf19ae5c177ce",
+      "rgba": "2fd3c1695b4d2e41092f40ef9585ba92a4a953c0f943b669239a1d57bd259b6c"
+    },
+    "preset:paper towel print": {
+      "instances": 6,
+      "stack": "759986b17e5ae640e5a7213d43c6e5fa62835524c20ec89f4c64b3c145b33965",
+      "rgba": "6dbd4721c64389a84d9d903e9c1326572f99c338bba33a105163f42b4333877e"
+    },
+    "preset:torn photo": {
+      "instances": 8,
+      "stack": "edf66f9ef695b27cdaf75a5e69a5c01b4c7069785c8d685244731abcc9ecc394",
+      "rgba": "6796255eb57c9127c69f0c244623934abb45a26383365dcb1d265dc4b27ad7f8"
+    },
+    "preset:faded copy": {
+      "instances": 5,
+      "stack": "dd8e215ba9ba15e1212d7a199c43e70b1186e37104d07fbac53f05a84f064a7e",
+      "rgba": "ac26e7f3d443e08f7b03b4d3ef3e165ae59408d90b7605003d7aa307facf5e84"
+    },
+    "preset:receipt scans": {
+      "instances": 15,
+      "stack": "e25f63972d5c9d32f9e26408d43fc5cb5cd4ff5f1431e2629f2361b8c026c1cf",
+      "rgba": "5bd438197fac34304c5bebee4a0275591cce60e116b72e92d87223e2f54de5f2"
+    },
+    "preset:receipt": {
+      "instances": 10,
+      "stack": "de53085e883e1a9e3f5fa6a49c017f7eb74823ac240d57f4b77b90c6455e399e",
+      "rgba": "59d833da36dd4962f111399c9a08443fa187271322cf6bcd42baf06fe18388ef"
+    },
+    "preset:thin paper print": {
+      "instances": 6,
+      "stack": "d0a18a64e006dc4170df211c0c4b77a4610d643c7fb8c6880633c8bea011fbc8",
+      "rgba": "ee8a814d14d08186794ff57841fa3692a436e3019ca53d5a692f885b41edaa66"
+    },
+    "preset:riso print": {
+      "instances": 11,
+      "stack": "487e2e3441ba3a09de661c8318b9931eb938063bac9e4f68898ce8b479416664",
+      "rgba": "58f81e436b746ae5d8705d7a56e79e5b92ebd186b4869f12a43188b87cb997a2"
+    },
+    "preset:grainy riso": {
+      "instances": 3,
+      "stack": "f4157583e0d36f0441526ddb530f8e5f4409e0c3ec5a4c80cff0f71a7cec7677",
+      "rgba": "0d5ed741280e31dfb68eed4f4ce0e53fc4d1c85d12ad650c3f876d3d233c17d9"
+    },
+    "preset:cyanotype": {
+      "instances": 5,
+      "stack": "4ee5572a32d9a675f9576617eb0e8be0ab231c1a81986dbb7b52abc2fe0a9be3",
+      "rgba": "0e34b89d604ea7fa4633344fb3f6c638f9cf3723a3a8c01a2b33b32de571753b"
+    },
+    "preset:vintage poster": {
+      "instances": 7,
+      "stack": "1fe3ea33bbc4712030d6630425f74918654fb451357df9beabb13ed100e87697",
+      "rgba": "adcf0df154d85e2b4d7ec768d6c28fb2a8c8abe5e9dfc880367ac0e6a27fe1ac"
+    },
+    "preset:vintage print": {
+      "instances": 11,
+      "stack": "8b459d14a96b9252ccd074c533787c4f0e748518da60743efc9ba668b5637b5f",
+      "rgba": "7dd863f01ec9ef2fe21eadbb5d25d1a57bb1bff060a9ac9528c093150512c6ed"
+    },
+    "preset:print stamp": {
+      "instances": 12,
+      "stack": "1c24170fc204d7b0be513902c7516cf4726462be1efef2a8704bd0377bad803f",
+      "rgba": "d66a96e233e64c7444d0d070353891cf3b6bbeda3d5db082d18bc210f09e6239"
+    },
+    "preset:xerox": {
+      "instances": 4,
+      "stack": "cba691ec494c7b42455036d3ebc9bc1968c726d70a17ff70784b8f26ad635494",
+      "rgba": "85d8b304d3cc94011f180226304700e8d4c525c71049e01e10427a2879a68f28"
+    },
+    "preset:richter glitch": {
+      "instances": 8,
+      "stack": "24b6ce797c21fbc0e2301193e6e62f46e6d6e0dfee52b938e41526b609530684",
+      "rgba": "1c10a2333966919bb6c03393257f211bf76879810dba9b6fa98e84971548c54f"
+    },
+    "preset:pink paint brush": {
+      "instances": 7,
+      "stack": "6236508f0b360aff1ccef638a4ab7f21b15627215fb4cc3ad5ba34968868a14c",
+      "rgba": "b9ef4fbcbe64d6f6d3171119534bfe62f9b231336dab6803b03985521147863b"
+    },
+    "preset:cross hatch": {
+      "instances": 3,
+      "stack": "735ca9749b17c75ee22a568772d7d17b6fa59df90124ccfa2152b6eb79a4aed7",
+      "rgba": "4abbd0c81ee32b2d45a98e2dc8d32c18e0c6dcf1e4e28bc7e045d65299101da1"
+    },
+    "preset:pencil drawing": {
+      "instances": 5,
+      "stack": "f17463640bcfca9db2c37914c5f551a4eecc8af1baf6a38719438ffcb6118aa6",
+      "rgba": "9379704f5020d6ea74afa1abf05a90f3c03e89803b1b28bca1081ad38b177bfa"
+    },
+    "preset:cube hatch": {
+      "instances": 4,
+      "stack": "4685b69899dd29e216ef8388cfdb3653ab9b4f7f520f4b83f4b74479bca266b5",
+      "rgba": "458665a83f209a54cb89c24f3e8b016f03619c791edd7f324600d6c1161a75e3"
+    },
+    "preset:pointillism": {
+      "instances": 6,
+      "stack": "e7c03342de6376653b04817dfe79276b3eef72c43c686845b51c203bfff8de80",
+      "rgba": "f15325f977689c63123f35aabbf72a9c8423f2c7d7b1937a33663f5ab90ea7f7"
+    },
+    "preset:stippling": {
+      "instances": 5,
+      "stack": "b3d6345d03379595026d176addf3e6fed0cf159aa61376024a059441eda84cb2",
+      "rgba": "f3425b3c6c1ea86af4efe2d52a6e750a87b2bf40a5280d836b1eefee95177efb"
+    },
+    "preset:scribble": {
+      "instances": 6,
+      "stack": "1e92799818f6eb1cb9aa39821b9925403e14d48257f9c9adb353f62fccfb2683",
+      "rgba": "ba30ca3b6fa8c4211b806af458aa9b4467706e7421295db9d1f3642e610753da"
+    },
+    "preset:pastel": {
+      "instances": 5,
+      "stack": "e2f66e19fc6e8d0e0c8ad8e435d1bdb01ea7e49cd415bec69f125da30e7214d1",
+      "rgba": "502da156187d5135da8fe94b3976338ac4a423cfe27399e793ff51449bf7cecd"
+    },
+    "preset:spray paint": {
+      "instances": 4,
+      "stack": "12f8614bb6c5b0a3fc25aa07d99919f14649c11c633659d69698ea1e6ef45b4c",
+      "rgba": "6a8f50e59374629d24a763ca549f6477fb03dd6b66138f4015a4b059eecb5308"
+    },
+    "preset:old painting": {
+      "instances": 14,
+      "stack": "d26004dd43ba585d554762c9f89a5f58d18cdf38a806e732c8ef573d17430b66",
+      "rgba": "f8b8e1497e3b688a82fe2ffb1fd91863fd471d9f256fb1f41e167ae2f3d27e40"
+    },
+    "preset:y2k flash": {
+      "instances": 8,
+      "stack": "30851bc4387848436cf3fce0a5da9a0946ede70f122f7cc7c4804969972f9416",
+      "rgba": "64dcc8567b42a37ebc9a03d8b61ee5a2439a379fe261887f3b12b640d4919379"
+    },
+    "preset:y2k brush": {
+      "instances": 5,
+      "stack": "8d2d07c34f7725a376cf3c4e4c195790ad507effe1cb6375559e942b889eb8f5",
+      "rgba": "114679b4bab7620d3aa9cc04994185d20f1a36e8d9845e9551d475842cb27ef0"
+    },
+    "preset:y2k ghost glow": {
+      "instances": 9,
+      "stack": "5fc11c8c7747793bfb3d795cde39a57583d49c27f337a8b66806650f999d5655",
+      "rgba": "edf14cf69280b479cd4e110276b79337005d0424b9ea963193211c41081bcaf2"
+    },
+    "preset:photo booth": {
+      "instances": 6,
+      "stack": "7ce2bc5c2cf929293ca7e12295ec4f9158cc668f192d3ea4af42d41abcac17b4",
+      "rgba": "b98829eb61d906b724d91e0bbc3a974515e006e9010fe44bc606eb1ad117adb3"
+    },
+    "preset:y2k street": {
+      "instances": 9,
+      "stack": "f16b692b64d1ae8e6107df1f786730e69736745ec671a5878be46431ab747cc0",
+      "rgba": "0e1b209fca3b5474038eee266d56f6f0a8743d3fbf9ee4a545261ae4a7fd5728"
+    },
+    "preset:y2k summer": {
+      "instances": 6,
+      "stack": "3acf57f0f9a8a7605b0b955d6f45fb96d17424bb2b1a9e0e705dd83717d17a71",
+      "rgba": "9be7219fccf65382fe1bc59bde5925206bc3e453ea24f5b28d0bc7584a8f2218"
+    },
+    "preset:star confetti": {
+      "instances": 4,
+      "stack": "ba738050cfb368e83786dc0f0ee0fa513254be21eeb3cdc27da1061379adacef",
+      "rgba": "17f2a56edd9db736ce1d874a18da7111399dbe2ec1c3f202a73d7800fbc78790"
+    },
+    "preset:gameboy camera": {
+      "instances": 3,
+      "stack": "7a60efefce5c0e1b5b6f8dbb943cb15b2e63321c9751abed7a7575be523c4181",
+      "rgba": "ce543a036001ce82126f8451474ab7106734661e2c07c9528c0d1372f0fb86e0"
+    },
+    "preset:teleshopping": {
+      "instances": 3,
+      "stack": "b23eb2da602fa74364baa9608602f840397926fc01f45b09bc7f986d29470b71",
+      "rgba": "f5f2ee0ad79b3691f5b7751c746a87e48f97072ba6b1594c1529735cdd8deb1b"
+    },
+    "preset:y2k blue": {
+      "instances": 7,
+      "stack": "19a0b25fb177bc60f4d77800dfc487ea5794aa6e2fc37662a351ed719c95ec43",
+      "rgba": "f21d4d8c826df19f9ee842585c6bca84fab37fcc18ca18a271be22d1885eeb2b"
+    },
+    "preset:soft editorial": {
+      "instances": 6,
+      "stack": "20302aa00741642661bd0c876117e95037b31765b6360925e75132b696a2d4ba",
+      "rgba": "5850e37dcaf4ebc0fe26ad1d0510752d10dc5da96090c8208e27bfb8898d9e59"
+    },
+    "preset:euphoria": {
+      "instances": 5,
+      "stack": "ec2b6b6c3b60e871f1d602ada761d41b00e4e4e5f830a81117dc5819e96df1a9",
+      "rgba": "daa55b7c8f11cb9e30cefb44e8b8f0cebaa56be11ceae8291b13cf96783ef566"
+    },
+    "preset:fight club": {
+      "instances": 4,
+      "stack": "467e83c78ab2720fa011e0294ad75610176ff59b54691fa1f3ad935202d0198d",
+      "rgba": "82654d907b1f610451ec8c66811d0fc7fff8f75b40bff61b1994b374c4de18b3"
+    },
+    "preset:kill bill": {
+      "instances": 7,
+      "stack": "fe3b25378ed657ab4eb3aa37cedc88dce9539b610e275331fa47215e64d1fd57",
+      "rgba": "cf4d3a440844056b6cb3a4abfffa6e6291ca1d817e6cb835e86dc9fa030b7bb3"
+    },
+    "preset:twin peaks": {
+      "instances": 5,
+      "stack": "7b1b2681f5798635615ed28777841ffe0979c385202723999dc53c2dbbcf71d8",
+      "rgba": "99eeb9cdb34bbb89b9a98e150a089766d06178c645d64f066a52361201cd21aa"
+    },
+    "preset:backrooms": {
+      "instances": 4,
+      "stack": "7fb8bbf8cdb1b39ead5473e85a73e15b844c473951cea3f23fecba46ded6256f",
+      "rgba": "332fb18c91462f1387460152f344a1cf91f2467443532d77c22d4f2e90102b89"
+    },
+    "preset:fallen angels": {
+      "instances": 5,
+      "stack": "8e6342de543113031aafbabc935dc63b5eb45549fd6f24b281ea348d4e436d41",
+      "rgba": "ee5af773f557d7685a77e0b132b2138721b5af525a52060fe7825d71a3ebbc26"
+    },
+    "preset:night vision": {
+      "instances": 7,
+      "stack": "7d1b7572f1141334b512b40447796e03337fbc2107ce0018719d6337ec280abc",
+      "rgba": "3fe5702209e929b5d01ce6f9004bd3f2cc835d6529e5ddcd9b618e8ee2ec3fcb"
+    },
+    "preset:printed ink": {
+      "instances": 4,
+      "stack": "204a8f630b390739eafeb8a8c332a1f0c457179d67325e9d224070ff063a7988",
+      "rgba": "75a73d98723a395428a5af90899b6b4999469b720799f50f7780fc8fb070d8cc"
+    },
+    "preset:line halftone": {
+      "instances": 5,
+      "stack": "9a0c2e9fbb39a98b35d8b645cda612ceea7347feb723590c2e582a40a841ac15",
+      "rgba": "f1481a127ac42395f54f470df177586eb5791acade1121435f43b812ac65692e"
+    },
+    "preset:thermal scan": {
+      "instances": 6,
+      "stack": "58251e6393a1173e9c722f6612a1f137b6f7d0208a2f7e42a6975c45931e5f59",
+      "rgba": "8f81039566feab6c7721c34de7d8f32cd076c6d45b300286743e276efdf3f170"
+    },
+    "preset:twilight": {
+      "instances": 6,
+      "stack": "f3d2f6fcb613e8c0b6cc0d536c7525307b19d9263e84343d3272882744461625",
+      "rgba": "5b884565f9d774c068a0ddc62c02fa818d4b7b19372470f8a20c6181d706b828"
+    },
+    "preset:emulsion lift": {
+      "instances": 9,
+      "stack": "98f6e5e702ca7ae931239959884d3e83dfb051f86dbda98f172c6bfe547af0cf",
+      "rgba": "f35eeb31aa70c04ee82ed69a0f0713e84a41cc503b80e5d833319be133b2e4a6"
+    },
+    "preset:cotton halftone": {
+      "instances": 5,
+      "stack": "d76cc6d330a92b284b850ecf363b94e31ed2b31973110ecbbf62ff1306772cc7",
+      "rgba": "de5b826168434dde445d1b37ab93bc378c96c55054a6e2d0b9df66fd6297ee86"
+    },
+    "preset:gritty risograph": {
+      "instances": 6,
+      "stack": "14b7aa4f08948c53b655d03d45378edea8bec5feadf50e25f7ebb03b13da16ee",
+      "rgba": "7813d1014932a97cf579cf833f52de83cde870e81ce3075a16554f4a03c26602"
+    },
+    "preset:watercolor paper texture": {
+      "instances": 3,
+      "stack": "dfff9aec527bde487bddc7ed57722df91de6bc2b64cf9032396aee37e31c2376",
+      "rgba": "5be0a4cbf486c9bbc6e10ea4671032911016e93ea1867361f6595909cbddabb9"
+    },
+    "preset:pink led": {
+      "instances": 7,
+      "stack": "005a9494f4bbc1a1ea125640077590f755085c0023e9d8bbbda3414534c14f11",
+      "rgba": "a4a2f83f346610a23ceb7556fa7c30fc009c9c82f7e4a1f77ffb77166c86ec09"
+    },
+    "preset:kaleidoscope": {
+      "instances": 2,
+      "stack": "8acddbe7c8360cb213b53bbb21a84e071c645c036333f763d08f3e275dd8b60c",
+      "rgba": "bb090dd21ec81bf845a1880f057074795df49fff771e9a163e4c17235218b88c"
+    },
+    "preset:smudged scan": {
+      "instances": 4,
+      "stack": "1dd458f2b631aa8901878f5456f3b1e98069dcdda3e15a5db857418bd4456847",
+      "rgba": "2bd11ba90eeae16f69298fce38782f80ef75d0e4a3ad2a30929d849f14c31271"
+    },
+    "preset:acid gradient": {
+      "instances": 5,
+      "stack": "13982fdefaec86e843179609e07015e466f60d194083977a154fef96eba87f1f",
+      "rgba": "2214b2fce590522dd514e487f2774fc06857e984a9fd74b5aa6380d4ee587d80"
+    },
+    "preset:prism streak": {
+      "instances": 2,
+      "stack": "0403dc09aceba1357f26b47a63be607fe5779ff9ae66b27ffa36aaf207abafdb",
+      "rgba": "895cb03af8a1f8f6cd41161d1ef788370cd2d2c9c4c336278d66a28150d75cd2"
+    },
+    "preset:neon split": {
+      "instances": 8,
+      "stack": "061bdb03a202552454e341eb669e929e7adb82828d96ebb88a71672b6d6060b6",
+      "rgba": "ce5a05852124bc113deae33c1b521c3031e298d044d6af7d8334b8f465869e8a"
+    },
+    "preset:teal and peach": {
+      "instances": 6,
+      "stack": "b91c230bb2aa052009d4145f716859b6f5e9c7ac42ed50ba3951efbda4369fa3",
+      "rgba": "ed53e391e3a6c197dd1ec97094518721594c0533fb68e77a93b330e8d6267a03"
+    },
+    "preset:figure in blue": {
+      "instances": 8,
+      "stack": "8339638c20d1c4ff718638dbad19273d33ecb73adf312ca93ab4cf8e19e899b3",
+      "rgba": "1d76c5816f218dddf4cd6759a0c5ef40f8d2f389f5e2146e0a2b9bbb0067a1d2"
+    },
+    "preset:vintage soft focus film": {
+      "instances": 7,
+      "stack": "228265da78f45945fa9f9ab91b971359c34fdec842f2aa6211d1d1ac31c51b8d",
+      "rgba": "5d640ec7a0077f426a614fad70a14a254587905b41e9efc417efba04e5611656"
+    },
+    "preset:old tape": {
+      "instances": 4,
+      "stack": "99bbc3a87b639b98aa609c90f8e7d9a1339ef8608f935ebec325060c3e4f946e",
+      "rgba": "aa8612a501ab70b7d790463612a07f8f008ad0d2daf34f8c3422cdcb629d151e"
+    },
+    "preset:cyberpunk": {
+      "instances": 11,
+      "stack": "89b3031bbe23ca69afdcda4d74472e5951e7eaf3f5b08d054fe26bc5a81a02fb",
+      "rgba": "782667b0fd77084797ad2aa082bc03a90e423d906cfd109fd87ddf7712b55e37"
+    },
+    "preset:infrared pink": {
+      "instances": 6,
+      "stack": "f9068fa9e3b7feabbea104a1ad7a1c7de0e5d1dc66ca871dc572c26461e63a6e",
+      "rgba": "1b65e253d565507d02bce526bdbea6e53ac9007404800b6a8f780823ecb7748c"
+    },
+    "preset:acid dream": {
+      "instances": 5,
+      "stack": "05257af724c1af2151648f8f4e18215f98cc7d83188ec28af14290fd98448295",
+      "rgba": "9110a2449c583f22fe82a494e1ba1649bde91acea806e7fc8248e502ef8a2760"
+    },
+    "preset:washed green": {
+      "instances": 7,
+      "stack": "db1bdfe38149bbd363e90df9678534e4c65b12bd03a8901808b8ba0f571b96bd",
+      "rgba": "b4054a37db72ebe339a9979359df0b45e4bc7f165abc8bd7497efa1739c2ec0b"
+    },
+    "preset:heatwave": {
+      "instances": 8,
+      "stack": "108c1e542466304e94826535c1d182bdd08e209d460d3d8d87d60a7eb08afc82",
+      "rgba": "39866803afbe1fd55009ce5a964801f4884629a79fe8092f99423eaf0197be47"
+    },
+    "preset:ascii cut": {
+      "instances": 4,
+      "stack": "25aa119313ba7c9dd5fb72902df18eba72b5fc42457e47b2af5d1a16762e4e04",
+      "rgba": "2f1a13b1006047584cbaebcbb6c7354f4aa8326f6fc305bc8b2a47f0ad344a52"
+    },
+    "preset:polaroid 600": {
+      "instances": 5,
+      "stack": "d88687f209b4a3fb95ea194800c638ab75edabe153aedea0416701bf3f68276c",
+      "rgba": "65ea9269aa808d045f59a579a736d7d1db44897c6cbfd884b5b1ea9bf3bb5841"
+    },
+    "preset:a kind of blue": {
+      "instances": 17,
+      "stack": "4be5e52ea2dbda829df59696d0734184109a722cfb06c9e4e81370cf2bbda2b3",
+      "rgba": "824ef05ad328fa89ba2f0c7c4238a720b1ea55a43e138b6c13a374893eb0e6a4"
+    },
+    "preset:bubble type": {
+      "instances": 10,
+      "stack": "395e45b67555738477001dd8b09742c45b48ca80944f58fd5639145ba2137410",
+      "rgba": "316b854c8c31b56d08f683881f4cd9f2e793d2411014a58e38d21ca490811487"
+    },
+    "preset:handheld portra": {
+      "instances": 9,
+      "stack": "26bda85203283ad28214c102b15d6138cd15f7eda83bb9f3ca6c9425ace58141",
+      "rgba": "d12d27414eaee25a194b61d373c6f7555c077d53b8f13776c3c0228e1fcee62c"
+    },
+    "preset:kitsch": {
+      "instances": 25,
+      "stack": "aeeff6fcdbe9bb4e5dc1dccdf7c39358c961cba244b0bde51138bef2fcd24216",
+      "rgba": "2b8fe580be58177105e7eaa051daf931a06ad22debef06a1cd844933f76a92ff"
+    },
+    "preset:liquid lines": {
+      "instances": 6,
+      "stack": "e31299512892bc71d8fd1d4831405038cd8134ddd27854da3b67c024c866317a",
+      "rgba": "76314a4db3d683d08c841464ee963700bbd57f2eccad33021bef8be47dd32e77"
+    },
+    "preset:damaged jpeg": {
+      "instances": 6,
+      "stack": "a2d588216d3240bdc001c468cab52d6b092281f745cc6e5d3557907979b4f828",
+      "rgba": "b0313478a62821a25eca9297f8d23a69bcaa415cd6cf18c5f10e27cc90e3c6d8"
+    },
+    "preset:tile shift": {
+      "instances": 2,
+      "stack": "952039a108b0c5e7682a6486f9928e443e759250ff164bd7b21006035a1f4313",
+      "rgba": "2fa1f8c1208908651129b6418a18c7d3313dcb1954c43dd46828c86612df574a"
+    },
+    "preset:contour lines": {
+      "instances": 13,
+      "stack": "ceb0c3a82e38e4f0e151fa4cfeb344b384005a71b5355d91482784b60c637fa7",
+      "rgba": "6af1a3b29973ec9c1ed519150a40a95f1c2ce61e8e9e2996c72b2d328746a672"
+    },
+    "preset:jpeg compression": {
+      "instances": 2,
+      "stack": "91c30d81d6e1ea3fe54a8e9d8f1e65a78ddf437f145b5174ba6e0e1ca8267bf3",
+      "rgba": "8bc7c83f818a6748a8a24f913e8f17b67af6f6ffc364f5d3eb1974fb815fa3de"
+    },
+    "preset:old editorial": {
+      "instances": 5,
+      "stack": "ba715dd30323e6b14cfd0467dc075d8ff04bb6251a902536d16a7d95a39c5667",
+      "rgba": "696634fb0acc35f14bd7bbb977ee328959897f606002ceb0378443018e19aae2"
+    },
+    "preset:hrungy light glow": {
+      "instances": 7,
+      "stack": "1c7734c1f19245d4a2e0ae2948858c97f2ae7b6e0d929304e6c621e35cc4c0c5",
+      "rgba": "b6703aff98f03a60701e1eb2b6d6c3a1cbb473b3fcad267c8c087d048b600748"
+    },
+    "preset:scribble frames": {
+      "instances": 8,
+      "stack": "5290721240e9414f6411f95d3c718103927a80ae7a75e10a056cc2262b84e370",
+      "rgba": "073dc8efa4448e0a039a81a37cf57bc0984fc326a1929c084bfe9e279c58ba9c"
+    },
+    "preset:cute fungus": {
+      "instances": 10,
+      "stack": "26f91f5ba42d96821e97e73c4d5d85843ffe474bb49ad49d129605c27ed6532d",
+      "rgba": "d4696dea70cd35231c27091f32b5dbd6a5f8aad476f47f05d5f3dccaa6e8a07c"
+    },
+    "preset:bvel wave": {
+      "instances": 23,
+      "stack": "03bed68a5f03c295bb1405dbb520aca45876ed468b7612ffd22725336d73e826",
+      "rgba": "b02028dc7c55b9a11768e90341d31b899fd19dff0df05644b071d039df906455"
+    },
+    "preset:messy desktop": {
+      "instances": 5,
+      "stack": "01eebdb717e52681c4b88397a2932360eb5bf2052b795ac7859444d291da34ce",
+      "rgba": "89c68bc67999e112abba3e5c2a11f7e9217c124a8ed179e8380130598c4230c2"
+    },
+    "preset:dot matrix": {
+      "instances": 6,
+      "stack": "ac094ade0ce3f8dd62b59731f4833209050c5db01fbd1737eada292738665706",
+      "rgba": "58d5694baf573c9e2df9cf05c74d219e87fab38974d6ef67d5563bb23b3b98d8"
+    },
+    "preset:tranquil": {
+      "instances": 3,
+      "stack": "c4ce97c083ecbcf8fcf05ac5b4850daffcab4c6c302dc81685a2c3db93255ab8",
+      "rgba": "b75d30a0d5f8ff04d7200feec59c11ad0ffe3db56b207fa3263e3ed5fcc1e691"
+    },
+    "preset:glitch blur": {
+      "instances": 3,
+      "stack": "3ad82f3bd48add93182f88bb335f442e4e2a6cd4e6c9ada170764516a80fb3cc",
+      "rgba": "25126032da5509773ccd515de38bbb1e09f8306f21fc9a6b18a621c32ad0697c"
+    },
+    "preset:blue steel": {
+      "instances": 7,
+      "stack": "97751ee1f559573578a6b8401e837486fb1d5a1671425876e9a0be6a5a22d24d",
+      "rgba": "cfcde9f4e8f4095d7c0db52599e3f5467424c27b29dda58d06aab726e9940c34"
+    },
+    "preset:bad signal": {
+      "instances": 6,
+      "stack": "a386baea0bf80e2be2c266f2d63bf3221baede80a103f8ad79cc12a259afa607",
+      "rgba": "d2d0ea87796f3236796d90e54928ab376bf0002e4dfd791b03a1e8d7bfddf0e0"
+    },
+    "preset:glass panes": {
+      "instances": 7,
+      "stack": "5eb0aa3df5e1f51927225d4191197fca5bef820d6a61a22dcb22a8cb4f00154a",
+      "rgba": "3972d507e6a134f72d9f9a1fb24f3ff852ce5f8b7ee07bc56524f6c2b5f0f6d4"
+    },
+    "preset:slow shutter": {
+      "instances": 10,
+      "stack": "05aa1147ed5fa0867690359736c760ba703a60ad0bf8561bcaa3e646c6532f62",
+      "rgba": "6513ef4e09c3275f46d2b41b2c5d50a4c5b28d6056c1c0b74a32861fc3560cf1"
+    },
+    "preset:star burst": {
+      "instances": 5,
+      "stack": "f89b14504a5c0d14e0df3fbb4cb0abbac2fb28345505c73821214ef36f49a289",
+      "rgba": "5213870af22c635729adf6eabafecc2e9df56b9f73c5e76ee2e7f4d1afbd0067"
+    },
+    "preset:ps1": {
+      "instances": 6,
+      "stack": "4ed71cf1629a47cfb03b25232d3907508d52a2e735be1b133d31f78d83a9b232",
+      "rgba": "1261d255cf9a47428d3d7020c474203b49a6ee16c08b54697bcaff5e8573c37a"
+    },
+    "preset:wet paper": {
+      "instances": 9,
+      "stack": "c6d86248b047e2dc2f10e7fc962319277b0cdde504d28d8526444d959e4949e4",
+      "rgba": "34c483e8743df0624ab5dbb9ac420cca6083205860ee64630c6d97a5f7aed736"
+    },
+    "preset:grunge dither": {
+      "instances": 6,
+      "stack": "05ac1803108bda1c02b7fb2911483684c40f8b2b990ed8c882d1472cae014b14",
+      "rgba": "fbbe32b339a2adcc16c4d03e25f74332cde7b07bed7092b9e6ba22c87908567e"
+    },
+    "preset:mixed media": {
+      "instances": 7,
+      "stack": "b7876ea1b2a15ddbee8e26a5ead6136999d45f1f5e68531c4a959f244f48e681",
+      "rgba": "b53354c23fe9e5ed8ffb4a863f2f89777f2b15ab7ee920f1826aee8d8d1416ea"
+    },
+    "preset:motion freeze": {
+      "instances": 3,
+      "stack": "f8b8ead6826641b36feaa573e9ee1beefcc4991303904eb82d37477d16e48c69",
+      "rgba": "dd66f9efb69fce5de638794ccaaabfbf4dbf2ef4cc89eedacd5569ff3dd2b7d6"
+    },
+    "preset:1d": {
+      "instances": 3,
+      "stack": "6da6069f03a45521eebca0de37fc5080c916a61170565608b27d7be5d41dd465",
+      "rgba": "68e2908f32aaeb9397e9e56113ca9d49b6cec8dd8e802ec5592014f811683035"
+    },
+    "preset:light streaks": {
+      "instances": 8,
+      "stack": "b5351bb0c4d73bb95c85ec458de67b24ac769b10db7aeb48b9d9fd82abf5ad97",
+      "rgba": "421f9c5c2ffe8221c45acf4f187169979d3b7273ad1c717de6568e4959680a58"
+    },
+    "preset:sepia": {
+      "instances": 3,
+      "stack": "0cb6f03b026880e9094df0fd56502a1b9b0f236317177596b4acd3109d0f8f1a",
+      "rgba": "cc0981f13113f5b8d730f53bca4c391607cbe5e980ce4f71b5c7a3c1aa41ba01"
+    },
+    "preset:icy tones": {
+      "instances": 2,
+      "stack": "0de45ec6ade33b373c859f93440af9759f8133e1b6bd66f89fa8dae80ae2367f",
+      "rgba": "a4836a37dd572841097d7dd1cf000523f943c5f03059417af237b7ffd4bc4fbb"
+    },
+    "preset:broken glass": {
+      "instances": 4,
+      "stack": "8832d942586521b611de0992be04ce97d0dd928d0cc62d4bdb6170e757723d4e",
+      "rgba": "f3a8a5efcbb0cd0618a4ca93941f926b843c75815154032f3141cff35ee55303"
+    },
+    "preset:red lights": {
+      "instances": 6,
+      "stack": "4ef4d4de04b8d2de613478a055f176ecbc05111066a8de13a5682c18cf28fa74",
+      "rgba": "98b32b0eb240947138ef099eabf39838b65298e65b12df8650fabedd066984e3"
+    },
+    "preset:luma pulse": {
+      "instances": 4,
+      "stack": "d227a8fa9b126a195529eae7fa6d5e825a201e975518c5f345b8f3413e070c59",
+      "rgba": "4fae8d053b7e8479635ff8bce15cfb880fa2e6c47cefaf9a2ee7773703fd12da"
+    },
+    "preset:motion blur shake": {
+      "instances": 2,
+      "stack": "e33753589774270255950b4cfd3ac3fa5b8f807d92865c00d3200b7c0aaf96ba",
+      "rgba": "0ae3393adea52264d74ebfdc3283e5829ac6f59ece8712ed12469383edf64f35"
+    },
+    "preset:ghosts": {
+      "instances": 13,
+      "stack": "f253d2bf8ab08e52ff4f134702773d1ebc61c3a15a27d80fdded527697111fc3",
+      "rgba": "67fe867043674872e6507224e76e2b09a8680f5a4b5d6ff48d3dd0d812d1e5df"
+    },
+    "preset:nokia 3310": {
+      "instances": 3,
+      "stack": "39b54ec26f3022f9e19b808fb43676b58a2f9980101dad8146d1314071ff57b5",
+      "rgba": "8f778c832bbbff122b17dc15d9db6cc29d32a845ac728348c0d6727c5b31b37d"
+    },
+    "preset:kodak gold 200": {
+      "instances": 6,
+      "stack": "166634599a9ff0c80b68df0e8365b161b857353bd559c35ea8f56c367104175d",
+      "rgba": "318cb0f0085f286df08fe0e1f37fc9132132e4064305f40d652f92c094b444e0"
+    },
+    "preset:tonal compression": {
+      "instances": 2,
+      "stack": "cee82fa16101ebb7791fdc42a44042cc83e5a46cbf1d124e700bf90bd51f8cfa",
+      "rgba": "2b2eb818082854dc2d171631d9956c063cd80bb2d09783db101d03bcb8375000"
+    },
+    "preset:thermal camera": {
+      "instances": 7,
+      "stack": "73d180627cc03317b0905499299fb200c50b4ea7cbff1d3561e2ecba5f183a12",
+      "rgba": "6d6c3e0f428bcf35ec62dbaf00938ca5f31436ba84caa71e3ce8daa428194401"
+    },
+    "preset:angelic": {
+      "instances": 7,
+      "stack": "0278d36beb7e880e23cfd16ceedd63f3d15a705d24eab1fb689380fa987d7586",
+      "rgba": "3f00fadec98c1a8eba09f52d5fbbd5774c5660f673986dbafff42d27b5abded1"
+    },
+    "preset:radiant": {
+      "instances": 7,
+      "stack": "ef55f601785fa20b00793fbab03264d56c2fd517e984ada18fa73b45cc9f9e90",
+      "rgba": "dfe676cae871dc20bfb57554426834d8a985413362040fe623437df186ed99d4"
+    },
+    "preset:broken halftone": {
+      "instances": 5,
+      "stack": "309f1f200268665a16f5a43b9acf7c61548e5aeacba173536a6f7b54abda0e7a",
+      "rgba": "e8fad8b99cced2b7ab8bf0e7cc1b847e31927357ce9611193eb95be5f379c534"
+    },
+    "preset:screen dof": {
+      "instances": 7,
+      "stack": "305fe9150ff2c8df8488374cbde07116f3fabb8ed542ea3b77fd2d0f903545bd",
+      "rgba": "43346a19a8eabc41e67d7167d9abe2ef2d7eeabf19c14539c32d651caeb96cde"
+    },
+    "preset:face spin": {
+      "instances": 4,
+      "stack": "4dd0450032cdea7213fad854bdc80ac16b2d770c0f9967389322ff6ac859b974",
+      "rgba": "9942d0035ac6807a9c08f99014039c53b36e06b8215133a457eef52c21dd4143"
+    },
+    "preset:bronze vessel": {
+      "instances": 23,
+      "stack": "e675e237847a0589e00f9c9baa7809581159352c18c3136bf2fe6b0fa5e12580",
+      "rgba": "193a6724d90019794eba32c33158f6a6584e6d6230120e74e18df05bb2056be6"
+    },
+    "preset:interlacing": {
+      "instances": 3,
+      "stack": "020f515148de7a04678817cdb1527c2a3d4760ff14f99e5610102f6c81225fba",
+      "rgba": "2ecb27df658a3c0b63e47726853c3fc549e3467fef7b1ac0c91a5a464243203e"
+    },
+    "preset:strobe": {
+      "instances": 2,
+      "stack": "bc0beeb1ecae17adee57933839334a414a260b0723b84d426525125705c02ea1",
+      "rgba": "85621ac722c975efbd2900b9d17d2c04fe135e65b2fc8e6e5a3f293e8ba83e5d"
+    },
+    "preset:crumpled paper": {
+      "instances": 3,
+      "stack": "dedf8cb4cd9d389d4ec04cd44d1b2f1534e5bb8240e4cafcdedd9157b5f6127b",
+      "rgba": "3e14d45a6eb51199065c42d8a87d884a83efd6e1d36655e055df3cbeb3bccda7"
+    },
+    "preset:folded paper": {
+      "instances": 4,
+      "stack": "3029d7acb451e124dd48cac01ae823aa780249627bf476ff8e0ccf2edcda3e85",
+      "rgba": "2e67ad776e4ac5528a997886a87fc0103ccfea60536e2cc0b05f7a902899bacd"
+    },
+    "preset:tracing paper": {
+      "instances": 5,
+      "stack": "a095eea799fa3f32d3cb8cedf07bdfb18ae32085a7eeabeef51ee4a579311826",
+      "rgba": "c157f914e08a0ffc8867c416e5cb14a71d7d58359e3f01587c482f1da6288c4b"
+    },
+    "preset:tv": {
+      "instances": 9,
+      "stack": "46632b757c5926e38faf99494be8f88685b78609ac024f66e4cc263f9175ac58",
+      "rgba": "893b8ca17bebc8fa4a6bb5cab3b48ab660ebc382b9dd6ec4a9f7ae0f8588b795"
+    },
+    "preset:marathon": {
+      "instances": 16,
+      "stack": "90ed37e5a178e2281ccf9c39498ab492be06c3074e5871e24428c63575164810",
+      "rgba": "3ff672b0d2ba3a8ec31cf2aa8859bb8084759f6c7259f453ad58b28a67f96100"
+    },
+    "preset:high-tech low-life": {
+      "instances": 6,
+      "stack": "a0cc652e2906aa3de86e74670649d2a10fd73a188b0a2f9be36bc74b48e0ef82",
+      "rgba": "e7196753a7097baf9358bdb2fd94dd01eb8c5ba15d23a30b04c4c9f75a0fbdb7"
+    },
+    "preset:modulation dither": {
+      "instances": 12,
+      "stack": "a7cb58e520bc5fd42edb09345c7faf6116f35dbe3cf7dc8e98e85fb2939a16fb",
+      "rgba": "c6678bc2a2341c2d7ba437047703ba7b05311b9c0c5f4bda05d37b38c6074d61"
+    },
+    "preset:type distreess ii": {
+      "instances": 10,
+      "stack": "e4270d483f71c78315757dd51aa412baa9dc33925bfaac6d9b98cebc1a7bddc9",
+      "rgba": "8ed5bec391e5b50fd7cd07ca43bea7ea26af9adb0370b7cbb5d677b218678159"
+    },
+    "preset:type distress i": {
+      "instances": 9,
+      "stack": "d68c449654feb71a1a49a37e273570f5e5d9232b0e91fc4991cba9c4fe2adf5b",
+      "rgba": "a7bc2a81bd6fb81e2a3b39d6c7d836211e6815cff08b70387a9d8b7812c41279"
+    },
+    "preset:soft bleed cracks": {
+      "instances": 4,
+      "stack": "55c9e307ffa4acb4d533be8ad610d2ad77ad1bebdc8aeb987ca504817b19c147",
+      "rgba": "2247f44577137be0202e6fb449e0aba0725a3711cd70dcfde2d3c01ba7e1800d"
+    },
+    "preset:msx ascii": {
+      "instances": 9,
+      "stack": "08cc18fb9ac117f276585109fb1ecf3b3ad9ae0ac3c9b55c0c3ad514e29a011d",
+      "rgba": "55f5f407ebf141b9fe38dc9b6f236dda0c4bbf0ab8a238f616f79ac34fb0415e"
+    },
+    "preset:emboss dirt": {
+      "instances": 9,
+      "stack": "5de4545e4b0d1be34553c5f5781fbc5b215a4a0b96877a12b654fae9547b13e0",
+      "rgba": "44d8aea2cd8e8d584ce99e75b2105cf2ff27cdd0aee23d0fc49ebae007562c80"
+    },
+    "preset:rgb hatch": {
+      "instances": 12,
+      "stack": "b90abc65bbaa71859a4bb5d8da886519ff8cb89e9d4e4c15f04f0bbe02d6faa6",
+      "rgba": "2a9aae6856ed38103565ca56820f30232b2661c90c6cca77f918118e5401c7ce"
+    },
+    "preset:digital gobelen": {
+      "instances": 6,
+      "stack": "799d97b45ba0fa7b31275f425e14ed7156cf2cf56cd33f026f9350420ac9f6fc",
+      "rgba": "602045d09298becdfc001a955762bea163b2eb707b29deda76aa5a3c21817824"
+    },
+    "preset:orb": {
+      "instances": 11,
+      "stack": "5a53fd74b75133d920e6bf79aa4c531fb95eaf94b70ad52f0bc4897d4989f6a8",
+      "rgba": "f9ed1caed57691c6500c631285d5211e3f22bb51e0bb34d41655191843f91643"
+    },
+    "preset:grunge": {
+      "instances": 4,
+      "stack": "4ffcf7daacf55ba4101ec6f1cd0336bff63bba297a56b173e05d4bcc22ad43f8",
+      "rgba": "482c077616f79da89cd85e31d5dddad1e35cf0281bb647e8f98c0f06533d5110"
+    },
+    "preset:static grain": {
+      "instances": 16,
+      "stack": "39a4f22e9ccca51f6a328f4556019ee2371022d9cd3efe53cca31d6ba72fe950",
+      "rgba": "5e2ca5b77d07b8355c3ceac0f6c82fdeda84f9d7a0cd5cb2cb5758657670d677"
+    },
+    "preset:pinkish off-white": {
+      "instances": 2,
+      "stack": "029dd3ea44b3c43a0ac826290cbc6650d76412d68e6bc10829100767476f0b85",
+      "rgba": "a55aa87f2af9272f201b61550eaedd105e85219189d754184d8d4cc562c87506"
+    },
+    "preset:dry brush": {
+      "instances": 12,
+      "stack": "e2b00f80dea4eb6a3d476d5c87ef4537b88bb48ae0cb52d405d1533592d034a2",
+      "rgba": "e54d75cac52b2a89633bfd1714c4ebe4b5fe87497fbf81389c23644e8bb4387d"
+    },
+    "effect:color grading": {
+      "instances": 1,
+      "stack": "b7068feac6d9c61cee7b8d23e72eb0d48d2f2569f00713fddc059276b58a71bc",
+      "rgba": "91719dafdc8645a4a14ebc24e2570838166aeaf9bc8043a3a567abe073b69bca"
+    },
+    "effect:hue curves": {
+      "instances": 1,
+      "stack": "a2d120a370b59af89e98c9b8bf7ad3fde786bfbecc6e9c7d0423bd5a93398467",
+      "rgba": "92b23fc0b851e9c0aa38a028c28a5c5e3b4dc8767f0b5aaa3fa2aefe7c281c79"
+    },
+    "effect:curves": {
+      "instances": 1,
+      "stack": "e22dfb323cbe131aac117a311b689b5ba78b84ee91221df609a033b375a312e2",
+      "rgba": "bfbc6273c86d9417a59510ee8fc379c616abb2dd11e41dd2c0e0dd63ae0c649f"
+    },
+    "effect:exposure": {
+      "instances": 1,
+      "stack": "c1bf80eaa5ca5f187ebb1fa2b77b12d8648be00385fb7e0a34a3a744e279f2ca",
+      "rgba": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:hue/saturation": {
+      "instances": 1,
+      "stack": "dde053e50741efc0848fa6aadf733e17db1d0e3d1795796b68b3756cadefbcfa",
+      "rgba": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:color balance": {
+      "instances": 1,
+      "stack": "431dd69f7ac1a55a4641e0fe9b79630652fceb67e71aa9ac40189f903bbf044b",
+      "rgba": "dd2efab1dfa45ae5ea7dbd584ea911f2fcff14b39f294ea9cb647d48866ec030"
+    },
+    "effect:color matrix": {
+      "instances": 1,
+      "stack": "714fcce56632da5a2b3a679ba9f51fa4c4429dae44a42aaa42ed72bd00a32d7e",
+      "rgba": "ff4dcbfb4a5799579c0e54b05e9fe9553682af77d2e7e76f84f0dc0083c4fd38"
+    },
+    "effect:levels": {
+      "instances": 1,
+      "stack": "127ce656fa4ec9397991f1f98fb4e18dd6d5919b3fd6e877fac45c328329ad76",
+      "rgba": "115b15f6753184283d8b06e42726bc0b04fdec38ed7112c9044db6135e8f6041"
+    },
+    "effect:rgb gain": {
+      "instances": 1,
+      "stack": "dbea7f39b31adfdd525646e44bd5531ccfd358f7e072f0a978e62ca9e5ae72ac",
+      "rgba": "06578e24bf2a659b00b0b18a591ef60ab70b9fa8756cc92de63c5b07e032acab"
+    },
+    "effect:color temperature": {
+      "instances": 1,
+      "stack": "bd2166a36d56778950e925e3798cfeb5f43e6beb871f922cfa7665b882357d74",
+      "rgba": "c6c32b41b9d84f2553ece77e96997dcd9cf42c96f308cb831aefcaeb317c0c5e"
+    },
+    "effect:contrast": {
+      "instances": 1,
+      "stack": "b7d3b20abe9b14e26f63caade6ac0ba7f3789a4514632df6b51fb04181ad6719",
+      "rgba": "4f3518bd1fcddd6e4dcd7ac46e619101083fbfa1325603a414d244ce6691f42c"
+    },
+    "effect:gradient map": {
+      "instances": 1,
+      "stack": "4e8005443b17038cb29e7bb6086c799e4bf277e0b9d0316d4fe59d7fec29a1cd",
+      "rgba": "4aa4fa3df7bf9c0fdd190f7c091ff0448e156d0ba22d84a87023c765213ba07f"
+    },
+    "effect:thermal": {
+      "instances": 1,
+      "stack": "3182b7be5016c1dd370a87d941bd1f83b57325b27a317b0a7c26021b1f4e6746",
+      "rgba": "0286749a69a29ac7d1142748aa3cdea5e82be3a0faca7879d4d2316825fdd7e7"
+    },
+    "effect:threshold": {
+      "instances": 1,
+      "stack": "9733c78f26d5bfa13028499ae364693e6e22fa903ccdee13472ae098e4fd9fed",
+      "rgba": "0a6a5c85062f4026c66174a80b38ef512ec1c41bfc605af8c4fb0d8ebe0cc88d"
+    },
+    "effect:monochrome": {
+      "instances": 1,
+      "stack": "b6c0c958ed4d328c50dfcfaef67339950a1d33ebed84e5bf8dd3e61b759a6c1c",
+      "rgba": "50d9141d3a8c750988f22369201547bc1221bbea3ed1e0769af86bbd0c32826c"
+    },
+    "effect:duotone": {
+      "instances": 1,
+      "stack": "55822b7da3f8407e4fb8f7fa3384858b5e54452e0179957e20893711a14b0818",
+      "rgba": "1b46ab978467367b538539ea5ebcae215846a72821aa893b4fd69020eeb9a0d0"
+    },
+    "effect:instant film": {
+      "instances": 1,
+      "stack": "fe4e28f7515060c1814e325e59d2ec2b7b6a32e5770750655dae99c00b33f8ec",
+      "rgba": "703883e9c18c237c16793fd32c5b541372301bc7c0c9eb6387ea378c5132a1f1"
+    },
+    "effect:infrared film": {
+      "instances": 1,
+      "stack": "c1c1b1aa3086f6089276f6a3177999471ac0a0f07ccac5ce93078a269972db29",
+      "rgba": "8d4edd1245cf762c360c2f94764b0d039e98bea1f361c451574f377a2c5a44cd"
+    },
+    "effect:classic film": {
+      "instances": 1,
+      "stack": "5c40e151427949226c6d197586b815749853ddf3994b92444ac5ed0462834c1b",
+      "rgba": "1f81610340c5230fc8004abbd46e84788455689f5b45ff21fd2289ac1944060b"
+    },
+    "effect:halation": {
+      "instances": 1,
+      "stack": "3dc459f75fb607a37c0561a4b448ce9af90a2f2f62a923af894647e1d426175d",
+      "rgba": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:film grain": {
+      "instances": 1,
+      "stack": "5b947513414d5b679ef21243add4e0299ff531bf11f3face337ff2cd5fb67f5a",
+      "rgba": "8557e111a0cb703142a600767197136dfb1791ba6a8588171254e6166320498b"
+    },
+    "effect:black & white": {
+      "instances": 1,
+      "stack": "d16c16a360a4eee19f52f402028399ec28b5c1a2c146628d6ebd12dcf37b1ffe",
+      "rgba": "cdef732bdade39678dbfcc1db958f6dc999847e1e281a2ee1f1a72b836a01954"
+    },
+    "effect:vintage film": {
+      "instances": 1,
+      "stack": "85a89c8817a426c1fc4945d5c1871647372cbfb89d7c4678ec38e0ebff181f81",
+      "rgba": "bd20f96a1321d5ba1a0112de735c31ec600761af22de24a2367ee749501b76be"
+    },
+    "effect:star glow": {
+      "instances": 1,
+      "stack": "a0be7bf159439db5e7405181295bfcae6b6b7caadd6207712ea0799cb3003f69",
+      "rgba": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:bloom": {
+      "instances": 1,
+      "stack": "6bc945b0f0b50ab21daf31b109b21d01a3127e04a52fe5a7fb7eab702470d14f",
+      "rgba": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:vignette": {
+      "instances": 1,
+      "stack": "904988a6e88af9da4ab4c2f58b1b3f9bd6c27ec71acc0c6c7fc3aeb7d7d08468",
+      "rgba": "eb6ddc023ca758f3d18bc5dfaa015f3783f87c01f1f79bdd8d3263bab5643eba"
+    },
+    "effect:apple ii": {
+      "instances": 1,
+      "stack": "853fee5c2621ced2cbb3198ea37d929133551aa9124b4e8bec3bcb4d90938151",
+      "rgba": "055199542fbdc403b9509695473778d0ee020b1850c7ee7f5c82d93fcb837f98"
+    },
+    "effect:macpaint": {
+      "instances": 1,
+      "stack": "60fdf099e8da1083a1e502c67fdc36cac9c60e939a8e017ba3e4be97146a2f6f",
+      "rgba": "9fde1e298075f72cd5b3d79f0eb7acd312e2d4876a109acda4d2ed83fa2edcc2"
+    },
+    "effect:vhs": {
+      "instances": 1,
+      "stack": "abed0b1f653023946de1cb805f27baaa15a22cb62ba5a5eff2c8417342bb52ed",
+      "rgba": "f5f2ee0ad79b3691f5b7751c746a87e48f97072ba6b1594c1529735cdd8deb1b"
+    },
+    "effect:ascii": {
+      "instances": 1,
+      "stack": "c87e39cb1a1b3fbb49e44b32a051c6e1887f5b1b6bb778a3dcd333dc8ce90e6f",
+      "rgba": "d2f805317a575a889cfeadc3c4d09f37dd017d5348d084aa0526f706bb25e1ab"
+    },
+    "effect:dither": {
+      "instances": 1,
+      "stack": "67f941e8e15802611c3c6b436ebbf0bca6c4ef89153d4cb23891b67a49f8d23c",
+      "rgba": "f327ed69a39e5e4a667fb04c9b70543c4472f34888706e98c7da61b089575c47"
+    },
+    "effect:crt screen": {
+      "instances": 1,
+      "stack": "88af55203fbba317f21aa76f69fbccfcd43925cb886d9ce429861ebf2057fd6c",
+      "rgba": "569738bf92a45c50985ac6538b33f974d42f203cbf18a132b2c871cf6c819a27"
+    },
+    "effect:ntsc": {
+      "instances": 1,
+      "stack": "e4af02e2155323a0d5ab070a743737c02429d3bdad25d42624568e93c23bfa4f",
+      "rgba": "2333526d432e6c78ddb6bcb009f98af45edd091ad8a60aa01432ac6e4a13dcba"
+    },
+    "effect:led screen": {
+      "instances": 1,
+      "stack": "e02b2cc875acfabd0bdf703a2952a888bc0e5fdde7cb8605912f5c331bd3ec69",
+      "rgba": "cf379e9834f34718db702feafe11797364ccf55a38698ef8c9cde8f84699cfbd"
+    },
+    "effect:pixel sort": {
+      "instances": 1,
+      "stack": "5a73245a00762bb37e48ad64e1815ba27553b820912a879a478d75bb5b619188",
+      "rgba": "1c451d3a827c181122310c80c67b0752f3fcc227346e412710d780772292a950"
+    },
+    "effect:grid split": {
+      "instances": 1,
+      "stack": "a720a470cde7e6db59fe7a1fe59519e17d0bdddd847947e0d799208b29f99a0d",
+      "rgba": "4d1e223c02f280ba6b5d3fd32fa6494de6ac95fe94e4d275efcf2513ff212162"
+    },
+    "effect:jpeg glitch": {
+      "instances": 1,
+      "stack": "73b4b7f361912b8a8d31d52e0936794de9a10ba95a838d8e2ed83d9447c3574b",
+      "rgba": "f4cb1280b7ec9ca4471ad21b64699504a2044d91299ebf6960bf14d5127d2ecc"
+    },
+    "effect:frame drop": {
+      "status": "motion-only"
+    },
+    "effect:modulation": {
+      "instances": 1,
+      "stack": "4cb4f1c6ec4c70e73a4694832fadbe526e9ff85b88a714938198cdcba9d5d70e",
+      "rgba": "9da7d741df50e9a91a220beddedd6164dad9fde204973a83703723a18f2d12ef"
+    },
+    "effect:glitch": {
+      "instances": 1,
+      "stack": "0e6b29c034052bce31bda6aed875bcdafa63c3907738091a307873a783ea8b7f",
+      "rgba": "9e8a0cdb6d4370768b734d27be81a1e7a952fab13f0adb04022333f2a04e3c9d"
+    },
+    "effect:rgb shift": {
+      "instances": 1,
+      "stack": "88024dc088f3065c4afa99f1a8303c16192deb22d4b63cb5d38a7b84dca4a9da",
+      "rgba": "78eb15fdc279d5b9c98953dee5eaa351768056d1b8ea4b5e856b19af03075679"
+    },
+    "effect:stripe": {
+      "instances": 1,
+      "stack": "9cbac61857de8862dd3fb84a0cb40344cf15c29d26272ecbc2fed855bf79014f",
+      "rgba": "a295ec6cca1361ba89184c8f6df2e56dbb795672b84cf2d55eb594771da7cb51"
+    },
+    "effect:crystal prism": {
+      "instances": 1,
+      "stack": "166721e33dc128719a706970954720b6086b32a2fac4d87d81e73bd0fcd4ee97",
+      "rgba": "8c3e1c200948c10b6c02e069e619d4b75b003e996cb6b3ec4322479e8145fdd7"
+    },
+    "effect:scatter": {
+      "instances": 1,
+      "stack": "13868ff58b2410ac12605cf033295cf02e36509dfa5c35c0b54852ae5c36bae6",
+      "rgba": "379d8a574d6b9e36ad748d9f2112d0c1af6aa5efc732b51204511fc5f9f29974"
+    },
+    "effect:displacement": {
+      "instances": 1,
+      "stack": "dc0ff5cd15be2bcf7ab05cf248129303201ba0680b59d93af968b9ccad8dfc82",
+      "rgba": "8c7fd37166b8d201d84db1e702f741fa16352c9a7534b944372caa91be1023d1"
+    },
+    "effect:reeded glass": {
+      "instances": 1,
+      "stack": "c7234eae799261a458dd285c0e7c5d55780962ceacabc76963f8505b23042493",
+      "rgba": "9621bdb9c33718260d8e61af25ee8a3461a273daea089cdb32d32d04c4f114be"
+    },
+    "effect:elastic grid": {
+      "instances": 1,
+      "stack": "7fd35bd1dd083a00284ee408fa9b63ad9109446376e76c8a24e9bed05953e008",
+      "rgba": "905def95bf1d8219f66ad4e48935c392dc2388ad3948a02488d477d7d987a9b1"
+    },
+    "effect:cubify": {
+      "instances": 1,
+      "stack": "cfbd353d2354deb985c5863a872572f864fe329b16891b697849fa4f62936973",
+      "rgba": "7c35f006139f6808777b05ce6d497f24bbd7f5e7f345a73e8351250fb38c6f15"
+    },
+    "effect:ripple": {
+      "instances": 1,
+      "stack": "a21971ac44f5a36d5ce6d5e8f3587b37e46949cfda7be3f8a847a299423ad8c1",
+      "rgba": "79c84ba5cc3aa7c5aaefac47b35c621ede572d5c15b2f2d978e98d59330edfc3"
+    },
+    "effect:transform": {
+      "instances": 1,
+      "stack": "8f8c9040699370abfbea93d985276330535cb224023e50de3a98559005beaecf",
+      "rgba": "cc2aea8fd3a02f37a5e0858cde102831cd6832cafc1ed8cd74705ae814439fdb"
+    },
+    "effect:polar to rectangular": {
+      "instances": 1,
+      "stack": "8c902fe5c27ef8debf4c1b5dd50c75ab86b53189f92ee1f7531388deaacb7328",
+      "rgba": "fb5615f77d5528e41e03159450c8f688a6cfec7862b767eae355ba1c886636a2"
+    },
+    "effect:pinch": {
+      "instances": 1,
+      "stack": "dd9cd8bbccf9a90e8c507555e26c4f03388dd8bdfbd3615cdf011abf6d411891",
+      "rgba": "bdf52a9538a91d0aff85b65e19f3555d5d65f0fd8a0f76ff99c0bed96e57e522"
+    },
+    "effect:perspective": {
+      "instances": 1,
+      "stack": "da0ff6031e26fcdfd08d0ca1705d63d6c5b1114d11d10b132fd18c50d4742440",
+      "rgba": "0020ecd5bed503d752afda5f2a6ea52953d70ebc9c1521577acfbe9af5033785"
+    },
+    "effect:swirl": {
+      "instances": 1,
+      "stack": "0220f68c2ebd608f809a35008919e43d5b47d9ef1e71a4de2c125ce432c79ebe",
+      "rgba": "e9a822db13dfcf46bbdf872c5ed964abd6ac5d498b89c90bcbb8af5b977c224d"
+    },
+    "effect:rectangular to polar": {
+      "instances": 1,
+      "stack": "febf83d555d7c51bbff41266d6a5dbeec91ca1b6a38a6303563671939357e3ea",
+      "rgba": "d296fadb01941c3a08afe68d00c2c6d746fcd2160c3688709272cc771d227c3f"
+    },
+    "effect:paper texture": {
+      "instances": 1,
+      "stack": "c0c646607b28831b2880f5788801eede9d0d181a2185750dba923592fab65642",
+      "rgba": "d278d398950e554d26b55887c8a8e8ead2c11f2062711ea4a2c15d0d76769ddc"
+    },
+    "effect:bevel": {
+      "instances": 1,
+      "stack": "c0dea5ab8099ea6e1c1039ed869010685617d4896c43435795d30de24909d46e",
+      "rgba": "ea233db61af40afa2b74677c9842cc5c456f41e94e46776d40e72f56044b8e8e"
+    },
+    "effect:paper cutout": {
+      "instances": 1,
+      "stack": "b1f6be3062f6b8ae67494faa9aee2605e0480e9172c9e5eff93e33e9aa331c1a",
+      "rgba": "7bb8502b0b6a2f77ec8bd6f72220dedb2d8d19bb13767bf7f681cfe99b8b41cb"
+    },
+    "effect:risograph": {
+      "instances": 1,
+      "stack": "db774ea3d5f14bad39f34c503e834dc808d510f904a5e6803abb87b719e8eeb5",
+      "rgba": "44c312bbec53b2cb2e75a4f74af24838647ab6222367e45503ac8e6f1ee8506c"
+    },
+    "effect:ink bleed": {
+      "instances": 1,
+      "stack": "3d300e32fbb267149e6a9903cf78c37e3c41ae3371977071b4cc985336808936",
+      "rgba": "88b5e1fd86f6493bc9a7724a2d2600a1f97edb0b889f4c88fae60b132893ac9f"
+    },
+    "effect:halftone screen": {
+      "instances": 1,
+      "stack": "8a1ae2e7892bdebfdcbeee9fb3759050badaf6be82524ee76d53f7e52b2340b1",
+      "rgba": "45473d8e797ffc739a5674e91ee2fa3ade07e9d1481bd07a5e191a22fb1f5946"
+    },
+    "effect:paper scan": {
+      "instances": 1,
+      "stack": "9a0bf0fa4e422bdedf536772b48fd655757713be1d9e58620ed3e61a2f6a2004",
+      "rgba": "f114ce800d96b694b04413e73b498880f94e3ea9d8d4a4523258367093ad0491"
+    },
+    "effect:emboss": {
+      "instances": 1,
+      "stack": "c7046a9c471947dffa2aafa93cf1eede8ecd20b7a4948ad103d46982ee5c6a56",
+      "rgba": "5c9faed605e173d4756f36769edc10608b08c31a307871af8e6ab51c3fd448ce"
+    },
+    "effect:camera shake": {
+      "instances": 1,
+      "stack": "2682a5c823ce9a00563802704d72059d3b0f02437772176d320b45fff99b12db",
+      "rgba": "8262d7f1d440ac287de7a9a63229a2e2cd5c13765d85580d694d123c52aa315e"
+    },
+    "effect:motion trails": {
+      "instances": 1,
+      "stack": "a3a6a91c90b03e9b0aa28fcd1595b969e3b185a064b5b3f09b1c6c954e768720",
+      "rgba": "29475dcddd486586977fde39b0f59d9109347579aa2408f14816685b9705ffc2"
+    },
+    "effect:texture blur": {
+      "instances": 1,
+      "stack": "f74382408cdc984e21cf62ab5e50af801419c02eb9bb8e648b74e43e9ba5df60",
+      "rgba": "bbef2bb5dc3224d60a44baa2f1a0c43b4c39e23b1da59e426ad5c4a586d1eb6d"
+    },
+    "effect:depth of field": {
+      "instances": 1,
+      "stack": "5c7bc3c8b55265550dbff6a7be8996cc147d608ee71c2610ebce812657352fb2",
+      "rgba": "ebbed072a3ea3133e10dd1754c7a05859cc1b6b7f04e7e0ee76d78886fbfa5de"
+    },
+    "effect:circular blur": {
+      "instances": 1,
+      "stack": "57367dc4593a21ec4e52616b48cbfe59409a1ea3e8f3d722fa9c7a29983efa25",
+      "rgba": "e03feacd2294c5b727c25e0d1098eb2399a2b3a990ea8f5da60f05818050e0b7"
+    },
+    "effect:motion blur": {
+      "instances": 1,
+      "stack": "a0907a4ff93dead551f0233e021642de67a7ff6df68769882085a0c12dc25fa8",
+      "rgba": "06d6fa481deafc60b041bc694e9d52be034823fca0fb61f217f7a6cdb60284c3"
+    },
+    "effect:radial blur": {
+      "instances": 1,
+      "stack": "005449efd7bb542ee998163b6b27c88e3f83416c3c9374f1724dc974120d8e2b",
+      "rgba": "3e571d755303463a68ba96fb716288044e20eb97478bf8fe38b699a7ebcc0c3a"
+    },
+    "effect:zoom blur": {
+      "instances": 1,
+      "stack": "f2cfebd6fc2e50a646a49a1ff505bc60f77e273817f336996ec62b3b623b91ef",
+      "rgba": "d4b35b326f4903005ea96103c050757c011ce9c1082f8ea3d07ddc0e06bfd398"
+    },
+    "effect:blur/sharp": {
+      "instances": 1,
+      "stack": "254b906cc81efa8843ff0c7fa76b9d03eb203092d09f66849c48825727a72a3e",
+      "rgba": "c97461fd2cb9275ad6535702f125772bacbd46e1d25f34be93aa5164c4a313dd"
+    },
+    "effect:gaussian blur": {
+      "instances": 1,
+      "stack": "c3be682b666b546116dc8f37e8b583fa3b9814143d69423d22cb488b1e8c2105",
+      "rgba": "90753ee85bfdf30e0b87c7b4dd15090e41fffa44f3e0a8b3b31708fc9054444f"
+    },
+    "effect:text": {
+      "instances": 1,
+      "stack": "538490a9e90a1a94ec89291f50c0c9d022b864e2f20fb29c824d8e492e732edf",
+      "rgba": "659d132553fead419bbbbab7e486d3f10feacba6a0c831ac0be709bcf46a2fea"
+    },
+    "effect:blob tracker": {
+      "instances": 1,
+      "stack": "b65ec125056d255912ecac0eb13d305c2a9d9a6912494ba646a0de762664d82a",
+      "rgba": "975fb36688101851e67581c168d1790e171d13104ca9e6677c58385ead91e5f8"
+    },
+    "effect:layer mix": {
+      "instances": 1,
+      "stack": "41effae6f5810e104dc054de0cef1fe4b5fd04729b4a248b47836778368490fb",
+      "rgba": "e35030916f236febf7bf72daea488f5014b541566d5776f3d82a9170568f2084"
+    },
+    "effect:noise": {
+      "instances": 1,
+      "stack": "e9b8902c4a8da0a5ce6f2e962a7e98c3de3ea55504ab60057d8f71d649df06b9",
+      "rgba": "7a56d98490821b1b23770a9406a7761892e771d2b6c662473f3d8056044ec1d5"
+    }
+  }
+}

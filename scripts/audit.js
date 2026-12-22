@@ -1,3 +1,11 @@
+import {
+  root as resultsRoot,
+  scratch,
+  identity,
+  artifact,
+  hash,
+} from "../scripts/case.js";
+fs.mkdirSync(resultsRoot, { recursive: true });
 import { createCanvas } from "@napi-rs/canvas";
 import { decode, encode } from "fast-png";
 import fs from "node:fs";
@@ -8,7 +16,7 @@ import { layer, graph, pack, unpack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 import { recipes } from "../app/src/recipes.js";
 globalThis.OffscreenCanvas = createCanvas;
-let { frozenAt, ...expected } = JSON.parse(fs.readFileSync("qa/v3/lock.json"));
+let { frozenAt, ...expected } = JSON.parse(fs.readFileSync("qa/v4/lock.json"));
 assert.deepEqual(lock, expected, "Renderer changed after holdout freeze");
 const dir = "effect-still-codex-handoff-v2-qa/";
 if (!fs.existsSync(dir + "reference-manifest.json")) {
@@ -25,7 +33,7 @@ let fixtures = ["calibration", "poster-holdout"].map((k) =>
   decode(fs.readFileSync(dir + "inputs/effect-" + k + "-v1.png")),
 );
 let rows = [];
-fs.mkdirSync(".private", { recursive: true });
+fs.mkdirSync(scratch, { recursive: true });
 const same = (x, y) => Buffer.compare(Buffer.from(x), Buffer.from(y)) === 0;
 const started = new Date().toISOString();
 for (let r of [...recipes, ...specs]) {
@@ -66,7 +74,17 @@ for (let r of [...recipes, ...specs]) {
       console.log("inspect", index, r.name, changed, min, max);
     if (r.id === 37) assert.equal(changed, 0);
     if (isPreset && [1, 5].includes(r.number) && index === 1)
-      fs.writeFileSync(".private/holdout-" + r.number + ".png", file);
+      artifact(
+        identity(
+          r.ref,
+          sha(fs.readFileSync(dir + "inputs/effect-poster-holdout-v1.png")),
+          g,
+          src.width,
+          src.height,
+        ),
+        "holdout",
+        file,
+      );
     row[index ? "poster" : "chart"] = {
       sha256: sha(png.data),
       ms,
@@ -85,7 +103,7 @@ for (let r of [...recipes, ...specs]) {
 }
 assert.equal(rows.length, 220);
 fs.writeFileSync(
-  "qa/v3/renders.json",
+  resultsRoot + "renders.json",
   JSON.stringify(
     {
       frozenAt,

@@ -1,3 +1,34 @@
+import { Zip, ZipPassThrough } from "fflate";
+async function bundle(entries) {
+  let parts = [],
+    bytes = 0;
+  const start = () =>
+    new Zip((err, chunk, final) => {
+      if (err) throw err;
+      parts.push(chunk);
+      if (final) {
+        self.postMessage({
+          blob: new Blob(parts, { type: "application/zip" }),
+        });
+        parts = [];
+      } else if (parts.length >= 64) parts = [new Blob(parts)];
+    });
+  let zip = start();
+  for (let [name, blob] of entries) {
+    if (bytes && bytes + blob.size > 512 * 1024 * 1024) {
+      zip.end();
+      zip = start();
+      bytes = 0;
+    }
+    const stream = new ZipPassThrough(name);
+    zip.add(stream);
+    for await (const chunk of blob.stream()) stream.push(chunk, false);
+    stream.push(new Uint8Array(), true);
+    bytes += blob.size;
+  }
+  zip.end();
+  self.postMessage({ done: true });
+}
 import { pixels, output } from "./io.js";
 import { render } from "./render.js";
 import { specs } from "./spec.js";
@@ -12,7 +43,11 @@ function proxy(src, g) {
       if (l.layers) scale(l.layers);
       else
         for (let [key, c] of Object.entries(specs[l.id].controls)) {
-          if (c.unit === "px" && c.type === "number") {
+          if (
+            !(l.id === 20 && l.params.RelativeScale && key === "Size") &&
+            c.unit === "px" &&
+            c.type === "number"
+          ) {
             let v = l.params[key] * ratio;
             l.params[key] = Math.min(
               c.max,
@@ -26,9 +61,10 @@ function proxy(src, g) {
   return small;
 }
 self.onmessage = async ({
-  data: { source, graph, mask, options, token, draft, assets = {} },
+  data: { archive, source, graph, mask, options, token, draft, assets = {} },
 }) => {
   try {
+    if (archive) return await bundle(archive);
     if (source) {
       last = await pixels(source);
       small = null;
