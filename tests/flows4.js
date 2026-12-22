@@ -95,6 +95,7 @@ try {
   await k("Escape");
   assert.deepEqual(await focus(), ["more", "0"]);
   pass("Fold, eye, Escape on mask menu");
+  p.on("dialog", (d) => d.accept());
   let g = JSON.parse(fs.readFileSync("samples/Echo-v4.project.json"));
   delete g.source.data;
   await file("#open", {

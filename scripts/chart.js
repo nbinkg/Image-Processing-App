@@ -1,3 +1,5 @@
+import { createCanvas } from "@napi-rs/canvas";
+globalThis.OffscreenCanvas = createCanvas;
 import fs from "node:fs";
 import { decode, encode } from "fast-png";
 import { render } from "../app/src/render.js";
@@ -59,18 +61,34 @@ for (const [file, rec] of Object.entries(manifest.records)) {
   const local = downloaded ? decode(fs.readFileSync(png)) : render(src, g),
     diff = new Uint8Array(src.width * src.height * 4);
   const roi = rec.watermark?.comparison_exclusion_roi_xyxy_pixels_half_open;
-  if (!roi) {
+  if (!roi && rec.watermark !== false) {
     result.missing.push({ key, reason: "Missing explicit watermark ROI" });
     continue;
   }
+  // Explicit evidence binding is required. Matching pixels alone never proves state.
+  const proof = rec.state;
+  const verifiedState =
+    rec.referenceState === "VERIFIED" &&
+    !!proof &&
+    proof.run === meta.run &&
+    proof.id === ref &&
+    proof.input === meta.input &&
+    proof.graph === meta.graph &&
+    proof.size === meta.size &&
+    JSON.stringify(proof.crop) === JSON.stringify(meta.crop) &&
+    proof.seed === meta.seed &&
+    proof.frame === meta.frame &&
+    meta.frame !== "UNKNOWN" &&
+    proof.repeat === meta.repeat &&
+    proof.rendererLock === meta.rendererLock;
   const score = compare(
     native,
     local,
     ref,
-    roi,
+    roi ?? [0, 0, 0, 0],
     rec.input_sha256 ===
       manifest.documentation?.["inputs/effect-calibration-v1.png"]?.sha256,
-    { diff },
+    { diff, verifiedState },
   );
   artifact(
     meta,
@@ -81,10 +99,16 @@ for (const [file, rec] of Object.entries(manifest.records)) {
     ...meta,
     ...score,
     reference: rec.sha256,
-    referenceState: "UNKNOWN",
+    recordHash: hash(JSON.stringify(rec)),
+    referenceState: verifiedState ? "VERIFIED" : "UNKNOWN",
+    synthetic: manifest.synthetic === true,
     path: downloaded ? "Chrome PNG download" : "engine PNG",
   };
   console.log(ref, score.verdict, score.pixels);
 }
-if (Object.keys(result.cases).length) result.status = "APPEARANCE_ONLY";
+const statuses = [
+  ...new Set(Object.values(result.cases).map((c) => c.verdict)),
+];
+if (statuses.length)
+  result.status = statuses.length === 1 ? statuses[0] : "MIXED";
 report(target, result);

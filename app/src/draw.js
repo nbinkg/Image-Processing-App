@@ -10,6 +10,10 @@ export function bitmap(id, d, w, h, p) {
             ? [
                 "#000000",
                 "#992050",
+                "#663322",
+                "#c9c9c9",
+                "#335dde",
+                "#35a57a",
                 "#343398",
                 "#8e49ee",
                 "#267032",
@@ -87,23 +91,61 @@ export function bitmap(id, d, w, h, p) {
           4,
         t = lum(d, j) / 255,
         q = (bayer[(u % 4) + 4 * (v % 4)] + 0.5) / 16;
+      if (id === 26 && p.Mode === "Double Hi-Res") {
+        u = Math.floor((x * 560) / w);
+        j = 4 * (v * n * w + Math.floor((u * w) / 560));
+        t = lum(d, j) / 255;
+      }
       if (id === 27) {
+        const scale = p.BitmapWidth ? Math.max(w, h) / p.BitmapWidth : n;
+        u = Math.floor(x / scale);
+        v = Math.floor(y / scale);
+        const sample = (x, y) =>
+          lum(
+            d,
+            4 * (clamp(Math.floor(y), h - 1) * w + clamp(Math.floor(x), w - 1)),
+          ) / 255;
+        const sx = u * scale,
+          sy = v * scale;
+        t = sample(sx, sy);
+        const width = p.Blur || 1,
+          avg =
+            (sample(sx - width, sy) +
+              sample(sx + width, sy) +
+              sample(sx, sy + width) +
+              sample(sx, sy - width)) /
+            4;
+        const edge =
+          Math.abs(t - sample(sx + p.EdgeWidth, sy)) +
+          Math.abs(t - sample(sx, sy + p.EdgeWidth));
+        t = (p.Blur ? avg : t) + p.Sharpen * (t - avg);
+        if (p.Edges !== "Off" && edge > p.EdgeThreshold)
+          t = p.Edges === "Shade" ? t * 0.5 : 0;
+        q = (bayer[(u % 4) + 4 * (v % 4)] + 0.5) / 16;
         let thr =
           p.Pattern === "Weave"
             ? q
             : p.Pattern === "Dots"
               ? Math.hypot((u % 4) - 1.5, (v % 4) - 1.5) / 2.3
               : (u % 4) / 4;
-        o[i] =
-          o[i + 1] =
-          o[i + 2] =
-            mix(0.5, t, p.Contrast) +
-              0.5 -
-              p.Threshold +
-              (rand(u, v, p.Seed) - 0.5) * p.Grain >
-            thr
-              ? 255
-              : 0;
+        const level = clamp(
+          mix(0.5, t, p.Contrast) +
+            0.5 -
+            p.Threshold +
+            (rand(u, v, p.Seed) - 0.5) * p.Grain,
+        );
+        const density = p.Patterns.reduce((a, b) =>
+          Math.abs(b - 37 * level) < Math.abs(a - 37 * level) ? b : a,
+        );
+        const pattern =
+          p.Pattern === "Weave"
+            ? (bayer[(u % 4) + 4 * (v % 4)] * 4 +
+                2 * ((u >> 2) % 2) +
+                ((v >> 2) % 2) +
+                0.5) /
+              64
+            : thr;
+        o.set(rgb(density / 37 > pattern ? p.Paper : p.Ink), i);
       }
       if (id === 26) {
         q =
@@ -335,6 +377,8 @@ export function draw(id, d, w, h, p, base, assets) {
             y = ((t + b + 1) * stride) / 2;
           if (previous && p.Connections !== "None") {
             c.save();
+            c.strokeStyle = p.LineColor;
+            c.lineWidth = p.LineWidth;
             if (p.Connections === "Dashed") c.setLineDash([4, 4]);
             c.beginPath();
             c.moveTo(...previous);
@@ -352,17 +396,25 @@ export function draw(id, d, w, h, p, base, assets) {
             c.fillText(
               "#" + count,
               l * stride,
-              Math.max(0, t * stride - p.CaptionSize),
+              p.CaptionPosition === "Bottom"
+                ? (b + 1) * stride
+                : p.CaptionPosition === "Center"
+                  ? y
+                  : Math.max(0, t * stride - p.CaptionSize),
             );
             c.restore();
           }
-          if (p.Markers)
-            c.fillRect(
-              ((l + r) * stride) / 2 - 2,
-              ((t + b) * stride) / 2 - 2,
-              5,
-              5,
-            );
+          if (p.Markers) {
+            const m = p.CenterSize / 2;
+            if (p.CenterStyle === "Dot") {
+              c.beginPath();
+              c.arc(x, y, m, 0, 2 * Math.PI);
+              c.fill();
+            } else if (p.CenterStyle === "Cross") {
+              c.fillRect(x - m, y - 1, 2 * m, 2);
+              c.fillRect(x - 1, y - m, 2, 2 * m);
+            } else c.fillRect(x - m, y - m, m * 2, m * 2);
+          }
         }
       }
   } else {
@@ -432,7 +484,9 @@ export function draw(id, d, w, h, p, base, assets) {
             p.Size *
             0.6 *
             (1 - p.Variation * rand(x, y, p.Seed + 2)) *
-            Math.sqrt(p.Original ? 0.66 : 1 - t);
+            (p.SizeMode === "Fixed" || p.ColorKey
+              ? 1
+              : Math.sqrt(p.Original ? 0.66 : 1 - t));
         c.beginPath();
         if (sprite) {
           c.save();

@@ -3180,7 +3180,8 @@ export const recipes = stacks.map((stack, i) => {
   const [name, category, ref] = names[1][i];
   // Explicit settings by preset ID and render index. These never run on user projects.
   const layers = stack.map(([id, params, wrapper], index) => {
-    let child = layer(id, { ...params, ...settings[ref]?.[index] }, wrapper);
+    let child = layer(id, { ...(id===0?{Shadows:"#254062", Mids:"#fa9979", Highlights:"#ffeeac"}:{}),...params, ...settings[ref]?.[index] }, wrapper);
+    if(id===75 && ({"preset:gritty risograph":[0],"preset:dot matrix":[3],"preset:type distreess ii":[2,6],"preset:type distress i":[5]})[ref]?.includes(index))child.params.InternalBlend="Hard Mix";
     for (const m of child.masks)
       if (m.type === "Gradient") {
         if (ref === "preset:smudged scan")

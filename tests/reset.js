@@ -42,6 +42,10 @@ try {
         .getContext("2d")
         .getImageData(0, 0, c.width, c.height).data;
       return {
+        contracts: Array.from(
+          document.querySelectorAll("[data-contract]"),
+          (e) => e.dataset.contract,
+        ),
         fields: [
           ...document.querySelectorAll('[data-field^="params."],[data-point]'),
         ].map((f) => [
@@ -159,6 +163,7 @@ try {
     assert.deepEqual(reset, first, r.ref);
     rows[r.ref] = {
       edit,
+      contracts: first.contracts,
       fields: first.fields.length,
       addAndResetCanvas: first.hash,
     };

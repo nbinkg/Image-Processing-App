@@ -213,6 +213,25 @@ export function core(id, src, w, h, p) {
           ang = p.Rotate * rad * s,
           c = Math.cos(ang),
           l = Math.sin(ang);
+        const seed = p.Layout === "Mapped" ? 0 : p.Seed;
+        const signal = (kind, salt) => {
+          if (kind === "Horizontal") return clamp((x - u) / w);
+          if (kind === "Vertical") return clamp((y - v) / h);
+          if (kind === "Luminance")
+            return lum(src, at(Math.floor(x - u), Math.floor(y - v))) / 255;
+          return rand(
+            Math.floor(a / p.NoiseSize),
+            Math.floor(b / p.NoiseSize),
+            seed + salt,
+          );
+        };
+        if (p.TransformSource !== "Random" || p.NoiseSize !== 1) {
+          s = signal(p.TransformSource, 0) * 2 - 1;
+          t = signal(p.TransformSource, 1) * 2 - 1;
+          ang = p.Rotate * rad * s;
+          c = Math.cos(ang);
+          l = Math.sin(ang);
+        }
         let pair = offsets[(b * nx + a) % offsets.length];
         if (pair) {
           s = pair[0];
@@ -221,12 +240,22 @@ export function core(id, src, w, h, p) {
           c = Math.cos(ang);
           l = Math.sin(ang);
         }
-        const seed = p.Layout === "Mapped" ? 0 : p.Seed,
-          hidden = rand(a, b, seed + 5) < p.Hidden;
+        const hidden = signal(p.HideSource, 5) < p.Hidden !== p.HideInvert;
+        const active = signal(p.ActivationSource, 6);
+        const factor =
+          p.Activation === 1
+            ? 1
+            : clamp(
+                (p.Activation - (p.ActivationInvert ? 1 - active : active)) /
+                  Math.max(0.0001, p.ActivationSoftness) +
+                  0.5,
+              );
         let scale = p.Scale * (1 + (rand(a, b, seed + 3) - 0.5) * p.Variation);
         let px = x - u + (u * c - v * l) / scale / p.StretchX + dx * p.UVx * s,
           py = y - v + (v * c + u * l) / scale / p.StretchY + dy * p.UVy * t;
 
+        px = x + (px - x) * factor;
+        py = y + (py - y) * factor;
         const wrap = (v, n) => ((v % n) + n) % n;
         const reflect = (v, n) =>
           n - 1 - Math.abs(wrap(Math.round(v), 2 * n - 2 || 1) - (n - 1));
@@ -241,8 +270,15 @@ export function core(id, src, w, h, p) {
                   0.5 -
                   edge,
               );
-        if (hidden && p.Reveal) j = i;
-        const solid = hidden && !p.Reveal,
+        const reveal =
+          hidden &&
+          (p.Reveal ||
+            signal(p.BackgroundSource, 7) > p.BackgroundCutoff !==
+              p.BackgroundInvert);
+        const drawGuides = hidden ? p.ShowHidden : p.ShowVisible;
+        if (!drawGuides) line = 0;
+        if (reveal) j = i;
+        const solid = hidden && !reveal,
           A = solid ? 1 : src[j + 3] / 255,
           alpha = A * (1 - line) + line;
         for (let k = 0; k < 3; k++)
@@ -252,7 +288,7 @@ export function core(id, src, w, h, p) {
               alpha
             : 0;
         out[i + 3] = 255 * alpha;
-        if (p.Marker !== "Off") {
+        if (drawGuides && p.Marker !== "Off") {
           let x = Math.abs(u),
             y = Math.abs(v),
             r = p.MarkerSize;
@@ -273,7 +309,8 @@ export function core(id, src, w, h, p) {
             out[i + 3] = 255;
           }
         }
-        if (p.Guide === "Frames" && edge < p.Gap / 2) out[i + 3] = 0;
+        if (drawGuides && p.Guide === "Frames" && edge < p.Gap / 2)
+          out[i + 3] = 0;
       }
   } else if (id === 60) {
     let size = Math.min(w, h) / p.Frequency,

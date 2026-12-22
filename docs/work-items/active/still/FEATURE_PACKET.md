@@ -54,3 +54,9 @@ Kiểm bổ sung [node tests/reset.js](../../../../qa/v3/reset.json) trên logo 
 Yêu cầu trực tiếp về alpha, blend, blur, mask, màu, in, biến dạng, recipe và editor offline. Đã giữ skin, chỉ ảnh tĩnh. Graph 4 mở file cũ thành bản sao, chưa đảm bảo giữ hình. Đã kiểm npm ci, 50 test, build tái lập HTML, e2e, offline, editor, phím, flows và npm run qa trên bản sao sạch. Kiểm riêng toàn catalog, 76 Add/Reset, 4K, batch 20, 100 Replace và 50 Undo/Redo. [Số liệu và giới hạn](../../../../qa/v4/README.md).
 
 220 ID × 3 nguồn qua so Worker và PNG. Đã tải 219 project và 219 PNG qua HTML, Frame Drop chỉ bypass. TIDAL sau khóa có 12/12 canvas Chrome trùng PNG tải. Receipt lệch Node 72 pixel. Hai PNG cũ chỉ đo ngoại hình. Chưa có ảnh hãng cùng trạng thái. [Tra theo ID](../../../../qa/v4/runs/qa4-6dad42a-01/index.html). Chưa deploy.
+
+## Raster 0.5 · 22/12/2026 · kiểm chứng local
+
+Phạm vi bảo trì được yêu cầu trên 13cbc1e, graph 5, còn mở v1–v4 qua bản sao. Không đổi skin, không video, không deploy. [Bàn giao](../../../../qa/v5/README.md) và [matrix](../../../../qa/v5/runs/qa5-13cbc1e-01/index.html) tách quan sát và quyết định độc lập.
+
+Trong clone có áp diff và không có QA riêng, npm ci, test, build, e2e, offline, editor, phím tắt, flows và qa chạy thành công. [CI local](../../../../qa/v5/logs/ci05.log) và [bổ sung 66/66](../../../../qa/v5/logs/supp05.log). 842 descriptor trên 135 trạng thái panel. 1.622 ca biên trong Chrome. 219 lượt tải project và PNG, 660 so sánh Worker, ARC và TIDAL mỗi ảnh 12/12 canvas trùng PNG Chrome. Giữ hạn chế Receipt Node, vân giấy và vật liệu thay thế. Hai PNG hãng thiếu state, không xác nhận parity. Xem phần capture trong báo cáo.

@@ -21,4 +21,6 @@ jobs:
       - run: node tests/editor.js --offline --keys
       - run: node tests/editor.js --offline
       - run: npm run flows
+      - run: node tests/flows5.js
+      - run: node tests/boundaries.js
       - run: npm run qa

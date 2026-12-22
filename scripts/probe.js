@@ -42,14 +42,27 @@ const diff = (a, b) => a.reduce((n, x, j) => n + (x !== b[j]), 0);
 for (let s of specs) {
   let l = layer(s.id),
     run = (node) =>
-      render(s.id === 74 ? blocks : small, graph([node]), null, {
-        alternative: small,
-        probe: {
-          ...blocks,
-          width: 64,
-          data: blocks.data.slice(0, 64 * 128 * 4),
+      render(
+        s.id === 74 ? blocks : small,
+        graph([node]),
+        null,
+        {
+          alternative: small,
+          probe: {
+            ...blocks,
+            width: 64,
+            data: small.data.slice(-64 * 128 * 4),
+          },
         },
-      }).data;
+        ["ShowZones", "DebugMask", "ShowClipping"].some((k) => node.params[k])
+          ? {
+              uid: node.uid,
+              key: ["ShowZones", "DebugMask", "ShowClipping"].find(
+                (k) => node.params[k],
+              ),
+            }
+          : null,
+      ).data;
   let base = run(l),
     again = run(l);
   let row = {
@@ -137,34 +150,139 @@ for (let s of specs) {
     if (s.id === 68 && key === "MaskRotation") a.params.MaskStretch = 2;
     if (s.id === 26 && key === "Saturation") a.params.Priority = 1;
     if (s.id === 0 && key === "SpecularSat") a.params.HighlightSpecular = 0.75;
+    if (
+      s.id === 0 &&
+      [
+        "Falloff",
+        "BlackShadow",
+        "ShadowLight",
+        "LightHighlight",
+        "HighlightSpecular",
+      ].includes(key)
+    )
+      Object.assign(a.params, {
+        ShadowsEV: 1,
+        BlacksEV: -1,
+        MidsEV: -0.5,
+        HighlightsEV: 0.8,
+        SpecularEV: -1,
+      });
+    if (s.id === 0 && ["Strength", "PreserveLightness"].includes(key))
+      a.params.Tint = "#ff5533";
+    if (s.id === 34 && key === "ColorAmount") a.params.ColorMode = "Rainbow";
+    if (s.id === 49 && key === "AxisAngle") a.params.Axes = 4;
+    if (
+      s.id === 52 &&
+      [
+        "BackgroundAlpha",
+        "Background",
+        "DepthKey",
+        "DepthValue",
+        "DepthInvert",
+        "DepthRange",
+      ].includes(key)
+    )
+      Object.assign(a.params, { RotateY: 30, BackgroundAlpha: 0.5 });
+    if (s.id === 52 && key === "BackgroundAlpha") a.params.BackgroundAlpha = 0;
+    if (s.id === 67 && key === "Decay") a.params.Passes = 2;
+    if (s.id === 74 && ["LineWidth", "LineColor"].includes(key))
+      a.params.Connections = "Solid";
+    if (s.id === 74 && key === "CaptionPosition") a.params.Caption = true;
+    if (
+      s.id === 75 &&
+      [
+        "Despill",
+        "Key",
+        "Tolerance",
+        "KeyEnabled",
+        "Softness",
+        "Channel",
+        "Rotation",
+        "Matte",
+        "InvertMatte",
+      ].includes(key)
+    )
+      Object.assign(a.params, {
+        Source: "Scan",
+        Scan: "probe",
+        Key: "#777777",
+        Tolerance: 0.35,
+        Softness: 0.5,
+      });
+    if (s.id === 12 && ["Shadows", "Middle", "Highlights"].includes(key))
+      a.params.Gradient = "Linear";
+    if (s.id === 27 && ["EdgeWidth", "EdgeThreshold"].includes(key))
+      a.params.Edges = "Ink";
+    if (
+      s.id === 35 &&
+      ["ActivationInvert", "ActivationSoftness", "ActivationSource"].includes(
+        key,
+      )
+    )
+      a.params.Activation = 0.4;
+    if (
+      s.id === 35 &&
+      [
+        "ShowHidden",
+        "HideSource",
+        "HideInvert",
+        "BackgroundSource",
+        "BackgroundCutoff",
+        "BackgroundInvert",
+      ].includes(key)
+    )
+      Object.assign(a.params, { Hidden: 0.7, BackgroundCutoff: 0.45 });
+    if (s.id === 55 && key === "FiberColor") a.params.FiberAmount = 0.5;
+    if (s.id === 55 && key === "FeltSize") a.params.Felt = 0.5;
+    if (s.id === 0 && ["ZoneMix", "Pivot", "Model"].includes(key))
+      Object.assign(a.params, {
+        Model: key === "Model" ? "Oklab" : "Classic",
+        Blacks: "#ff6644",
+        Highlights: "#4499ff",
+        Shadows: "#ffee99",
+        ZoneMix: key === "ZoneMix" ? 0 : 1,
+      });
+    if (s.id === 14 && key === "Normalize") a.params.Red = 1.2;
+    if (s.id === 12 && key === "Range")
+      Object.assign(a.params, { Low: 0.4, High: 0.6 });
+    if (s.id === 40 && key.startsWith("Center")) a.params.Stretch = 1.2;
+    if (s.id === 75 && key === "Despill")
+      Object.assign(a.params, {
+        KeyEnabled: true,
+        Key: "#00ff00",
+        Tolerance: 0.4,
+        Softness: 0.7,
+      });
     let b = structuredClone(a),
       v = c.value;
     b.params[key] =
-      c.type === "stops"
-        ? [
-            { at: 0, color: "#fff000", mid: 0.4, mode: "Linear" },
-            { at: 1, color: "#000000", mid: 0.6, mode: "Smooth" },
-          ]
-        : c.type === "scan"
-          ? "probe"
-          : c.type === "select"
-            ? c.options.find((o) => o !== a.params[key])
-            : c.type === "color"
-              ? "#28fc14"
-              : c.type === "curve"
-                ? [
-                    [0, 90],
-                    [100, 10],
-                  ]
-                : c.type === "boolean"
-                  ? !v
-                  : c.type === "text"
-                    ? key === "Offsets"
-                      ? ".52,.2"
-                      : "1A7"
-                    : c.step === 1
-                      ? Math.round(c.min + (c.max - c.min) * 0.78)
-                      : c.min + (c.max - c.min) * 0.78;
+      c.type === "patterns"
+        ? [0, 18, 37]
+        : c.type === "stops"
+          ? [
+              { at: 0, color: "#fff000", mid: 0.4, mode: "Linear" },
+              { at: 1, color: "#000000", mid: 0.6, mode: "Smooth" },
+            ]
+          : c.type === "scan"
+            ? "probe"
+            : c.type === "select"
+              ? c.options.find((o) => o !== a.params[key])
+              : c.type === "color"
+                ? "#28fc14"
+                : c.type === "curve"
+                  ? [
+                      [0, 90],
+                      [100, 10],
+                    ]
+                  : c.type === "boolean"
+                    ? !v
+                    : c.type === "text"
+                      ? key === "Offsets"
+                        ? ".52,.2"
+                        : "1A7"
+                      : c.step === 1
+                        ? Math.round(c.min + (c.max - c.min) * 0.78)
+                        : c.min + (c.max - c.min) * 0.78;
     if (s.id === 26 && key === "Saturation") b.params.Saturation = 0;
     if (s.id === 35 && key === "MergeDepth") b.params.MergeDepth = 0;
     if (s.id === 34 && key === "High") b.params.High = 0.3;

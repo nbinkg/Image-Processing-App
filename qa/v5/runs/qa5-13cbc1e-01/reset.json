@@ -1,0 +1,1874 @@
+{
+  "source": "00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31",
+  "chrome": "159.0.8154.113",
+  "blank": {
+    "initial": {
+      "diff": [
+        29,
+        13,
+        11,
+        0
+      ],
+      "max": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "opaque": 0,
+      "translucent": 53,
+      "clear": 0
+    },
+    "repainted": {
+      "diff": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opaque": 0,
+      "translucent": 0,
+      "clear": 0
+    },
+    "decodedPNG": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc",
+    "inputRGBA": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+  },
+  "rows": {
+    "effect:color grading": {
+      "edit": {
+        "key": "params.Exposure",
+        "a": 0,
+        "requested": 4,
+        "read": "4",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:color grading.global.Model",
+        "effect:color grading.global.Tint",
+        "effect:color grading.global.Exposure",
+        "effect:color grading.global.Saturation",
+        "effect:color grading.global.Strength",
+        "effect:color grading.global.PreserveLightness",
+        "effect:color grading.black.Blacks",
+        "effect:color grading.black.BlacksEV",
+        "effect:color grading.black.BlacksSat",
+        "effect:color grading.shadow.Shadows",
+        "effect:color grading.shadow.ShadowsEV",
+        "effect:color grading.shadow.ShadowsSat",
+        "effect:color grading.light.Mids",
+        "effect:color grading.light.MidsEV",
+        "effect:color grading.light.MidsSat",
+        "effect:color grading.highlight.Highlights",
+        "effect:color grading.highlight.HighlightsEV",
+        "effect:color grading.highlight.HighlightsSat",
+        "effect:color grading.specular.Specular",
+        "effect:color grading.specular.SpecularEV",
+        "effect:color grading.specular.SpecularSat",
+        "effect:color grading.zones.ShowZones",
+        "effect:color grading.zones.BlackShadow",
+        "effect:color grading.zones.ShadowLight",
+        "effect:color grading.zones.LightHighlight",
+        "effect:color grading.zones.HighlightSpecular",
+        "effect:color grading.zones.Falloff"
+      ],
+      "fields": 45,
+      "addAndResetCanvas": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:hue curves": {
+      "edit": {
+        "key": "params.Target",
+        "a": 0,
+        "requested": 180,
+        "read": "180",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:hue curves.hue-band.Model",
+        "effect:hue curves.hue-band.Target",
+        "effect:hue curves.hue-band.Width",
+        "effect:hue curves.hue-band.Shift",
+        "effect:hue curves.hue-band.Saturation",
+        "effect:hue curves.hue-band.Light",
+        "effect:hue curves.hue-band.Amount",
+        "effect:hue curves.hue-band.HueSoftness",
+        "effect:hue curves.hue-band.LumaSoftness",
+        "effect:hue curves.curves.HueVsHue",
+        "effect:hue curves.curves.HueVsSaturation",
+        "effect:hue curves.curves.HueVsLight"
+      ],
+      "fields": 29,
+      "addAndResetCanvas": "189243b583aa9916d17064e62723e1aba4a11c13c16a4a3194f20ea2aa601a1f"
+    },
+    "effect:curves": {
+      "edit": {
+        "key": "params.Master:1:1",
+        "a": 18,
+        "requested": 75,
+        "read": "75",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:curves.curves.Master",
+        "effect:curves.curves.Red",
+        "effect:curves.curves.Green",
+        "effect:curves.curves.Blue"
+      ],
+      "fields": 20,
+      "addAndResetCanvas": "fe098a879c842f2751e3bfbe209059483dc83ee927d688df26d0f2a11e43e07c"
+    },
+    "effect:exposure": {
+      "edit": {
+        "key": "params.Exposure",
+        "a": 0,
+        "requested": 0.55,
+        "read": "0.55",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:exposure.exposure.Exposure",
+        "effect:exposure.exposure.Gamma",
+        "effect:exposure.exposure.Reinhard",
+        "effect:exposure.exposure.ShowClipping",
+        "effect:exposure.advanced.GamutMapping"
+      ],
+      "fields": 8,
+      "addAndResetCanvas": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:hue/saturation": {
+      "edit": {
+        "key": "params.Hue",
+        "a": 0,
+        "requested": 120,
+        "read": "120",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:hue/saturation.hue/saturation.Hue",
+        "effect:hue/saturation.hue/saturation.Saturation",
+        "effect:hue/saturation.hue/saturation.InvertColors",
+        "effect:hue/saturation.hue/saturation.PreserveLightness"
+      ],
+      "fields": 6,
+      "addAndResetCanvas": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:color balance": {
+      "edit": {
+        "key": "params.Red",
+        "a": 0.18,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:color balance.color-balance.Zone",
+        "effect:color balance.color-balance.Red",
+        "effect:color balance.color-balance.Green",
+        "effect:color balance.color-balance.Blue",
+        "effect:color balance.color-balance.KeepLuma",
+        "effect:color balance.color-balance.Gamma"
+      ],
+      "fields": 10,
+      "addAndResetCanvas": "4390a9e4000805c1d9925b5250998063abd4bd254f30e7db3b75a027f2a61aff"
+    },
+    "effect:color matrix": {
+      "edit": {
+        "key": "params.RR",
+        "a": 0.8,
+        "requested": 2,
+        "read": "2",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:color matrix.red-output.RR",
+        "effect:color matrix.red-output.RG",
+        "effect:color matrix.red-output.RB",
+        "effect:color matrix.red-output.OffsetR",
+        "effect:color matrix.green-output.GR",
+        "effect:color matrix.green-output.GG",
+        "effect:color matrix.green-output.GB",
+        "effect:color matrix.green-output.OffsetG",
+        "effect:color matrix.blue-output.BR",
+        "effect:color matrix.blue-output.BG",
+        "effect:color matrix.blue-output.BB",
+        "effect:color matrix.blue-output.OffsetB"
+      ],
+      "fields": 24,
+      "addAndResetCanvas": "47665f2f06c35fe39db85200303d641536b5a5183b1234d7ab8bc93dc210720d"
+    },
+    "effect:levels": {
+      "edit": {
+        "key": "params.Black",
+        "a": 24,
+        "requested": 254,
+        "read": "254",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:levels.input.Black",
+        "effect:levels.input.White",
+        "effect:levels.input.Gamma",
+        "effect:levels.output.OutputBlack",
+        "effect:levels.output.OutputWhite",
+        "effect:levels.output.LumaOnly",
+        "effect:levels.output.Invert"
+      ],
+      "fields": 12,
+      "addAndResetCanvas": "de9abac5076ed7e197013b8278998d8271fea3de06309917507686c022e46ab6"
+    },
+    "effect:rgb gain": {
+      "edit": {
+        "key": "params.Gamma",
+        "a": 1,
+        "requested": 3,
+        "read": "3",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:rgb gain.master.Gamma",
+        "effect:rgb gain.red.Red",
+        "effect:rgb gain.red.RedMidpoint",
+        "effect:rgb gain.red.RedGamma",
+        "effect:rgb gain.green.Green",
+        "effect:rgb gain.green.GreenMidpoint",
+        "effect:rgb gain.green.GreenGamma",
+        "effect:rgb gain.blue.Blue",
+        "effect:rgb gain.blue.BlueMidpoint",
+        "effect:rgb gain.blue.BlueGamma"
+      ],
+      "fields": 20,
+      "addAndResetCanvas": "494a1553fa7dcd394a58927014d9f01ab8abe6ce9362ef32c00d2c7a4f535c76"
+    },
+    "effect:color temperature": {
+      "edit": {
+        "key": "params.Warmth",
+        "a": 0.4,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:color temperature.color-temperature.Warmth",
+        "effect:color temperature.color-temperature.Tint",
+        "effect:color temperature.color-temperature.DarkKelvin",
+        "effect:color temperature.color-temperature.HighlightKelvin",
+        "effect:color temperature.color-temperature.Gamma"
+      ],
+      "fields": 10,
+      "addAndResetCanvas": "13ae67da5dc652b7ee1ca87a95ca802bb5613e2159cab7f774e743080b4f9c77"
+    },
+    "effect:contrast": {
+      "edit": {
+        "key": "params.Contrast",
+        "a": 0.2,
+        "requested": 3,
+        "read": "3",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:contrast.contrast.Contrast",
+        "effect:contrast.contrast.Pivot",
+        "effect:contrast.contrast.Gamma",
+        "effect:contrast.advanced.OutputMapping"
+      ],
+      "fields": 8,
+      "addAndResetCanvas": "242b4efefb27e29be678e430af6454d4e815b2b5ca7a7a24b453d12678732b9b"
+    },
+    "effect:gradient map": {
+      "edit": {
+        "key": "params.Shift",
+        "a": 0,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": false,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:gradient map.gradient.Stops",
+        "effect:gradient map.gradient.Shift",
+        "effect:gradient map.gradient.Repeat",
+        "effect:gradient map.three-color-base.Shadows",
+        "effect:gradient map.three-color-base.Middle",
+        "effect:gradient map.three-color-base.Highlights",
+        "effect:gradient map.three-color-base.Pivot",
+        "effect:gradient map.three-color-base.Mode"
+      ],
+      "fields": 10,
+      "addAndResetCanvas": "1d1b285ea34ed916ddb58a911d6c3fdf7dc2a122f599fcc4d9ba076d6bf1eb26"
+    },
+    "effect:thermal": {
+      "edit": {
+        "key": "params.Strength",
+        "a": 1,
+        "requested": 0,
+        "read": "0",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:thermal.heat-map.Gradient",
+        "effect:thermal.heat-map.Strength",
+        "effect:thermal.heat-map.Shadows",
+        "effect:thermal.heat-map.Middle",
+        "effect:thermal.heat-map.Highlights",
+        "effect:thermal.heat-map.Repeat",
+        "effect:thermal.heat-map.Phase",
+        "effect:thermal.heat-map.Reverse",
+        "effect:thermal.edges.Edges",
+        "effect:thermal.range.Range"
+      ],
+      "fields": 13,
+      "addAndResetCanvas": "c2b9a65e8f1b40e1c383ded14a7b1e2f4834f5d9313f22d19f1a0c721a5852bb"
+    },
+    "effect:threshold": {
+      "edit": {
+        "key": "params.Threshold",
+        "a": 128,
+        "requested": 255,
+        "read": "255",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:threshold.threshold.Mode",
+        "effect:threshold.threshold.Ink",
+        "effect:threshold.threshold.Paper",
+        "effect:threshold.advanced.Threshold"
+      ],
+      "fields": 5,
+      "addAndResetCanvas": "c213d645b77d5bba6d11ec192e95026904136ca8c38f709ec0cac777179c241e"
+    },
+    "effect:monochrome": {
+      "edit": {
+        "key": "params.Red",
+        "a": 0.3,
+        "requested": 2,
+        "read": "2",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:monochrome.monochrome.Red",
+        "effect:monochrome.monochrome.Green",
+        "effect:monochrome.monochrome.Blue",
+        "effect:monochrome.monochrome.Tint",
+        "effect:monochrome.monochrome.Normalize"
+      ],
+      "fields": 8,
+      "addAndResetCanvas": "5aa86bec690f84ffc2d627ca262b65710945ee720eb2243c65b60bda75b8ad1b"
+    },
+    "effect:duotone": {
+      "edit": {
+        "key": "params.Gamma",
+        "a": 1,
+        "requested": 3,
+        "read": "3",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:duotone.duotone.Shadows",
+        "effect:duotone.duotone.Highlights",
+        "effect:duotone.duotone.Gamma",
+        "effect:duotone.duotone.RedGamma",
+        "effect:duotone.duotone.GreenGamma",
+        "effect:duotone.duotone.BlueGamma"
+      ],
+      "fields": 10,
+      "addAndResetCanvas": "69b3e82bcf0d0080657e0c8755edffb790f2ef67246a1f4ae951915434f627ee"
+    },
+    "effect:instant film": {
+      "edit": {
+        "key": "params.Amount",
+        "a": 0.9,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:instant film.instant-film.Stock",
+        "effect:instant film.instant-film.Amount",
+        "effect:instant film.instant-film.Contrast"
+      ],
+      "fields": 5,
+      "addAndResetCanvas": "f2e626c713174d85a3cf49bd06acbd096cd1c0deb404379a36fac13ebcaae450"
+    },
+    "effect:infrared film": {
+      "edit": {
+        "key": "params.Amount",
+        "a": 0.9,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:infrared film.infrared-film.Stock",
+        "effect:infrared film.infrared-film.Amount",
+        "effect:infrared film.infrared-film.Contrast"
+      ],
+      "fields": 5,
+      "addAndResetCanvas": "c30bc7d2b2f499e2ce2c18cdf88d4de8e01696d4e62571d35540def2d67a29dc"
+    },
+    "effect:classic film": {
+      "edit": {
+        "key": "params.Amount",
+        "a": 0.9,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:classic film.classic-film.Stock",
+        "effect:classic film.classic-film.Amount",
+        "effect:classic film.classic-film.Contrast"
+      ],
+      "fields": 5,
+      "addAndResetCanvas": "7972a124ab07b7ee028a44ee41677b22cb7b427cae68505d48a41f98244b38b1"
+    },
+    "effect:halation": {
+      "edit": {
+        "key": "params.Radius",
+        "a": 8,
+        "requested": 60,
+        "read": "60",
+        "visibleResponse": false,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:halation.halation.Radius",
+        "effect:halation.halation.Intensity",
+        "effect:halation.halation.Color",
+        "effect:halation.halation.Boost",
+        "effect:halation.halation.BackgroundGain",
+        "effect:halation.halation.Spread",
+        "effect:halation.halation.Composite",
+        "effect:halation.halation.GlobalDiffusion",
+        "effect:halation.advanced.Threshold",
+        "effect:halation.advanced.Knee",
+        "effect:halation.advanced.Compensation"
+      ],
+      "fields": 20,
+      "addAndResetCanvas": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:film grain": {
+      "edit": {
+        "key": "params.Size",
+        "a": 1,
+        "requested": 12,
+        "read": "12",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:film grain.grain.Format",
+        "effect:film grain.grain.Size",
+        "effect:film grain.grain.RelativeScale",
+        "effect:film grain.grain.Amount",
+        "effect:film grain.grain.Chroma",
+        "effect:film grain.grain.Seed",
+        "effect:film grain.grain.Crystals",
+        "effect:film grain.response.Peak",
+        "effect:film grain.response.Width",
+        "effect:film grain.response.Red",
+        "effect:film grain.response.Green",
+        "effect:film grain.response.Blue",
+        "effect:film grain.response.Midtones",
+        "effect:film grain.response.Shadows",
+        "effect:film grain.response.Mids",
+        "effect:film grain.response.Highlights"
+      ],
+      "fields": 30,
+      "addAndResetCanvas": "e27b04ea3e12494eaa8f08a7ae5c14fd3745fe29e86c8c5ea7069a18f369af3e"
+    },
+    "effect:black & white": {
+      "edit": {
+        "key": "params.Amount",
+        "a": 0.9,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:black & white.black-&-white.Stock",
+        "effect:black & white.black-&-white.Amount",
+        "effect:black & white.black-&-white.Contrast"
+      ],
+      "fields": 5,
+      "addAndResetCanvas": "020c31949d6a325488fbb26f16f7b27307cd0b33e44e3dd85aecd450a7281129"
+    },
+    "effect:vintage film": {
+      "edit": {
+        "key": "params.Amount",
+        "a": 0.9,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:vintage film.vintage-film.Stock",
+        "effect:vintage film.vintage-film.Amount",
+        "effect:vintage film.vintage-film.Contrast"
+      ],
+      "fields": 5,
+      "addAndResetCanvas": "0013b83a8c307f7213009904cd1559a7f3a5b3e0f1f84312bc4121d88ec05729"
+    },
+    "effect:star glow": {
+      "edit": {
+        "key": "params.Threshold",
+        "a": 192,
+        "requested": 5,
+        "read": "5",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:star glow.rays.Threshold",
+        "effect:star glow.rays.Knee",
+        "effect:star glow.rays.Intensity",
+        "effect:star glow.rays.Rays",
+        "effect:star glow.rays.SampleDensity",
+        "effect:star glow.rays.Angle",
+        "effect:star glow.rays.Length",
+        "effect:star glow.rays.AlternateLength",
+        "effect:star glow.rays.Falloff",
+        "effect:star glow.color.Colorize",
+        "effect:star glow.color.Tint",
+        "effect:star glow.color.EndTint",
+        "effect:star glow.color.GradientShift",
+        "effect:star glow.color.Stops"
+      ],
+      "fields": 23,
+      "addAndResetCanvas": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:bloom": {
+      "edit": {
+        "key": "params.Radius",
+        "a": 12,
+        "requested": 64,
+        "read": "64",
+        "visibleResponse": false,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:bloom.bloom.Radius",
+        "effect:bloom.bloom.Intensity",
+        "effect:bloom.bloom.Boost",
+        "effect:bloom.bloom.BackgroundGain",
+        "effect:bloom.bloom.Spread",
+        "effect:bloom.bloom.Composite",
+        "effect:bloom.advanced.Threshold",
+        "effect:bloom.advanced.Knee"
+      ],
+      "fields": 15,
+      "addAndResetCanvas": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:vignette": {
+      "edit": {
+        "key": "params.CenterX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:vignette.vignette.CenterX",
+        "effect:vignette.vignette.CenterY",
+        "effect:vignette.vignette.Radius",
+        "effect:vignette.vignette.Strength",
+        "effect:vignette.vignette.Color",
+        "effect:vignette.vignette.Transparent",
+        "effect:vignette.vignette.Shape",
+        "effect:vignette.vignette.Aspect",
+        "effect:vignette.vignette.Angle",
+        "effect:vignette.vignette.Composite",
+        "effect:vignette.vignette.Transparency",
+        "effect:vignette.vignette.Dither",
+        "effect:vignette.advanced.Softness"
+      ],
+      "fields": 22,
+      "addAndResetCanvas": "ffda241214405b524fd6ddbecd4c8a75d379743aa23652e21144a9d1bd148762"
+    },
+    "effect:apple ii": {
+      "edit": {
+        "key": "params.Scale",
+        "a": 3,
+        "requested": 16,
+        "read": "16",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:apple ii.apple-ii.Mode",
+        "effect:apple ii.apple-ii.Scale",
+        "effect:apple ii.apple-ii.Dither",
+        "effect:apple ii.apple-ii.Raster43",
+        "effect:apple ii.apple-ii.Priority",
+        "effect:apple ii.apple-ii.Pattern",
+        "effect:apple ii.apple-ii.Exposure",
+        "effect:apple ii.apple-ii.Saturation",
+        "effect:apple ii.apple-ii.Scanlines"
+      ],
+      "fields": 15,
+      "addAndResetCanvas": "24e56cd319a988ef247b7d8ac32fb01f0077861899c5ad3e22e6ebf18ac13971"
+    },
+    "effect:macpaint": {
+      "edit": {
+        "key": "params.BitmapWidth",
+        "a": 0,
+        "requested": 4096,
+        "read": "4096",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:macpaint.bitmap.BitmapWidth",
+        "effect:macpaint.bitmap.Scale",
+        "effect:macpaint.bitmap.Ink",
+        "effect:macpaint.bitmap.Paper",
+        "effect:macpaint.bitmap.Contrast",
+        "effect:macpaint.bitmap.Pattern",
+        "effect:macpaint.bitmap.Threshold",
+        "effect:macpaint.bitmap.Grain",
+        "effect:macpaint.bitmap.Seed",
+        "effect:macpaint.bitmap.Patterns",
+        "effect:macpaint.edges.Edges",
+        "effect:macpaint.edges.EdgeThreshold",
+        "effect:macpaint.edges.EdgeWidth",
+        "effect:macpaint.edges.Blur",
+        "effect:macpaint.edges.Sharpen"
+      ],
+      "fields": 24,
+      "addAndResetCanvas": "51e287aaf3b3a0139e6feeee0f804f25bf5e685a6473e91f4b7c0a97f3f06f89"
+    },
+    "effect:vhs": {
+      "edit": {
+        "key": "params.Wobble",
+        "a": 7,
+        "requested": 100,
+        "read": "100",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:vhs.vhs.Wobble",
+        "effect:vhs.vhs.Dropout",
+        "effect:vhs.vhs.Tracking",
+        "effect:vhs.vhs.Crease",
+        "effect:vhs.vhs.Red",
+        "effect:vhs.vhs.Green",
+        "effect:vhs.vhs.Blue",
+        "effect:vhs.vhs.Signal",
+        "effect:vhs.advanced.Bleed",
+        "effect:vhs.advanced.Seed",
+        "effect:vhs.advanced.Noise",
+        "effect:vhs.advanced.Ringing",
+        "effect:vhs.advanced.Threshold"
+      ],
+      "fields": 25,
+      "addAndResetCanvas": "40175185564a185f5be422cdfbae95508b0a19a1b6aa0253c607dd2003f433f1"
+    },
+    "effect:ascii": {
+      "edit": {
+        "key": "params.Size",
+        "a": 11,
+        "requested": 80,
+        "read": "80",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:ascii.ascii.Size",
+        "effect:ascii.ascii.Glyphs",
+        "effect:ascii.ascii.Original",
+        "effect:ascii.ascii.Paper",
+        "effect:ascii.ascii.Contrast",
+        "effect:ascii.ascii.Aspect",
+        "effect:ascii.ascii.Invert",
+        "effect:ascii.advanced.Threshold"
+      ],
+      "fields": 12,
+      "addAndResetCanvas": "d2f805317a575a889cfeadc3c4d09f37dd017d5348d084aa0526f706bb25e1ab"
+    },
+    "effect:dither": {
+      "edit": {
+        "key": "params.Colors",
+        "a": 4,
+        "requested": 18,
+        "read": "18",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:dither.dither.Colors",
+        "effect:dither.dither.Palette",
+        "effect:dither.dither.Strength",
+        "effect:dither.dither.Gamma",
+        "effect:dither.dither.Scale",
+        "effect:dither.dither.Pattern",
+        "effect:dither.dither.Distance",
+        "effect:dither.dither.Invert"
+      ],
+      "fields": 12,
+      "addAndResetCanvas": "9d3d54b2516437b558ad57fcf075da51ff56b5228262c38d78f5d1ab9e555c26"
+    },
+    "effect:crt screen": {
+      "edit": {
+        "key": "params.Curvature",
+        "a": 0.22,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:crt screen.crt-screen.Curvature",
+        "effect:crt screen.crt-screen.Scanlines",
+        "effect:crt screen.crt-screen.Pitch",
+        "effect:crt screen.crt-screen.Phosphor",
+        "effect:crt screen.crt-screen.ShadowMask",
+        "effect:crt screen.crt-screen.Brightness"
+      ],
+      "fields": 11,
+      "addAndResetCanvas": "dbf15a5d636b50311e2562f970f1af3e6c94fde0c12c034fcd8822eec4cc43bf"
+    },
+    "effect:ntsc": {
+      "edit": {
+        "key": "params.Scanlines",
+        "a": 0,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:ntsc.ntsc.Scanlines",
+        "effect:ntsc.ntsc.Warp",
+        "effect:ntsc.ntsc.Red",
+        "effect:ntsc.ntsc.Green",
+        "effect:ntsc.ntsc.Blue",
+        "effect:ntsc.ntsc.Signal",
+        "effect:ntsc.advanced.Bleed",
+        "effect:ntsc.advanced.Ringing",
+        "effect:ntsc.advanced.Noise",
+        "effect:ntsc.advanced.Seed",
+        "effect:ntsc.advanced.Threshold"
+      ],
+      "fields": 21,
+      "addAndResetCanvas": "47ce44b41f7b2de20b5a16f0433ecce0cda5c44595068b25ac1b1da6fa56ac1e"
+    },
+    "effect:led screen": {
+      "edit": {
+        "key": "params.Scale",
+        "a": 9,
+        "requested": 60,
+        "read": "60",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:led screen.led-screen.Scale",
+        "effect:led screen.led-screen.Gap",
+        "effect:led screen.led-screen.Round",
+        "effect:led screen.led-screen.Brightness",
+        "effect:led screen.led-screen.GridColor",
+        "effect:led screen.led-screen.RGB",
+        "effect:led screen.led-screen.Transparent",
+        "effect:led screen.led-screen.PixelBlur"
+      ],
+      "fields": 12,
+      "addAndResetCanvas": "009b8b70704516b4a1603143a1ecc59c794748b5d95897eaf4b3004ae0215b44"
+    },
+    "effect:pixel sort": {
+      "edit": {
+        "key": "params.Low",
+        "a": 0.18,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:pixel sort.selection.MaskBy",
+        "effect:pixel sort.selection.Low",
+        "effect:pixel sort.selection.High",
+        "effect:pixel sort.selection.Invert",
+        "effect:pixel sort.cells.SortBy",
+        "effect:pixel sort.cells.Angle",
+        "effect:pixel sort.cells.Reverse",
+        "effect:pixel sort.cells.CellWidth",
+        "effect:pixel sort.cells.CellSize",
+        "effect:pixel sort.cells.Segment",
+        "effect:pixel sort.cells.Breaks",
+        "effect:pixel sort.cells.Seed",
+        "effect:pixel sort.patches.Stage",
+        "effect:pixel sort.patches.PatchMode",
+        "effect:pixel sort.patches.PatchSize",
+        "effect:pixel sort.patches.PatchAmount",
+        "effect:pixel sort.color.ColorMode",
+        "effect:pixel sort.color.ColorAmount",
+        "effect:pixel sort.color.StripeMix",
+        "effect:pixel sort.color.ColorBands"
+      ],
+      "fields": 33,
+      "addAndResetCanvas": "1c451d3a827c181122310c80c67b0752f3fcc227346e412710d780772292a950"
+    },
+    "effect:grid split": {
+      "edit": {
+        "key": "params.Density",
+        "a": 4,
+        "requested": 64,
+        "read": "64",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:grid split.grid.Density",
+        "effect:grid split.grid.Aspect",
+        "effect:grid split.grid.Seed",
+        "effect:grid split.grid.MergeCutoff",
+        "effect:grid split.grid.MergeSource",
+        "effect:grid split.grid.MergeInvert",
+        "effect:grid split.grid.MergeDepth",
+        "effect:grid split.irregularity.Irregularity",
+        "effect:grid split.irregularity.Activation",
+        "effect:grid split.irregularity.ActivationSource",
+        "effect:grid split.irregularity.ActivationInvert",
+        "effect:grid split.irregularity.ActivationSoftness",
+        "effect:grid split.irregularity.NoiseSize",
+        "effect:grid split.tile-transforms.Layout",
+        "effect:grid split.tile-transforms.TransformSource",
+        "effect:grid split.tile-transforms.UVx",
+        "effect:grid split.tile-transforms.UVy",
+        "effect:grid split.tile-transforms.StretchX",
+        "effect:grid split.tile-transforms.StretchY",
+        "effect:grid split.tile-transforms.Scale",
+        "effect:grid split.tile-transforms.Rotate",
+        "effect:grid split.tile-transforms.Wrap",
+        "effect:grid split.tile-transforms.Variation",
+        "effect:grid split.grid-guides.Guide",
+        "effect:grid split.grid-guides.Stroke",
+        "effect:grid split.grid-guides.Color",
+        "effect:grid split.grid-guides.Marker",
+        "effect:grid split.grid-guides.MarkerSize",
+        "effect:grid split.grid-guides.MarkerColor",
+        "effect:grid split.grid-guides.ShowHidden",
+        "effect:grid split.grid-guides.ShowVisible",
+        "effect:grid split.hide-tiles.Hidden",
+        "effect:grid split.hide-tiles.HideSource",
+        "effect:grid split.hide-tiles.HideInvert",
+        "effect:grid split.background.Background",
+        "effect:grid split.background.BackgroundSource",
+        "effect:grid split.background.BackgroundCutoff",
+        "effect:grid split.background.BackgroundInvert",
+        "effect:grid split.background.Reveal"
+      ],
+      "fields": 59,
+      "addAndResetCanvas": "4d1e223c02f280ba6b5d3fd32fa6494de6ac95fe94e4d275efcf2513ff212162"
+    },
+    "effect:jpeg glitch": {
+      "edit": {
+        "key": "params.Compression",
+        "a": 0.6,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:jpeg glitch.encoder.Compression",
+        "effect:jpeg glitch.encoder.Sampling",
+        "effect:jpeg glitch.encoder.ACGain",
+        "effect:jpeg glitch.encoder.Block",
+        "effect:jpeg glitch.encoder.DetailLoss",
+        "effect:jpeg glitch.damage.Corruption",
+        "effect:jpeg glitch.damage.Seed",
+        "effect:jpeg glitch.damage.DropBlocks",
+        "effect:jpeg glitch.damage.QuantDamage",
+        "effect:jpeg glitch.damage.QPosition",
+        "effect:jpeg glitch.damage.QValue",
+        "effect:jpeg glitch.damage.Target",
+        "effect:jpeg glitch.decoder.Mismatch",
+        "effect:jpeg glitch.decoder.InverseDCT",
+        "effect:jpeg glitch.decoder.Dequantize",
+        "effect:jpeg glitch.decoder.ToRGB"
+      ],
+      "fields": 27,
+      "addAndResetCanvas": "2e1942d5beca84ede6780cc65c690c304dd7d3f5c89e4f22ef9e44e662e89497"
+    },
+    "effect:modulation": {
+      "edit": {
+        "key": "params.Frequency",
+        "a": 45,
+        "requested": 300,
+        "read": "300",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:modulation.modulation.Frequency",
+        "effect:modulation.modulation.Amplitude",
+        "effect:modulation.modulation.Angle",
+        "effect:modulation.modulation.Sensitivity",
+        "effect:modulation.modulation.Wave",
+        "effect:modulation.modulation.Red",
+        "effect:modulation.modulation.Green",
+        "effect:modulation.modulation.Blue",
+        "effect:modulation.advanced.Phase"
+      ],
+      "fields": 14,
+      "addAndResetCanvas": "5a4838a61cf53ed0a30c6246fdb24fc7048a210f1d70bec3c59d115fdce82a2f"
+    },
+    "effect:glitch": {
+      "edit": {
+        "key": "params.Angle",
+        "a": 0,
+        "requested": 180,
+        "read": "180",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:glitch.glitch.Angle",
+        "effect:glitch.glitch.Strength",
+        "effect:glitch.glitch.Height",
+        "effect:glitch.glitch.Red",
+        "effect:glitch.glitch.Green",
+        "effect:glitch.glitch.Blue",
+        "effect:glitch.glitch.Signal",
+        "effect:glitch.advanced.Threshold",
+        "effect:glitch.advanced.Seed",
+        "effect:glitch.advanced.Noise",
+        "effect:glitch.advanced.Ringing"
+      ],
+      "fields": 21,
+      "addAndResetCanvas": "f77d4c68508f00def1e3be0f70e3cdebe8f97ce9b8c9639f066b84575ddc8ffa"
+    },
+    "effect:rgb shift": {
+      "edit": {
+        "key": "params.Distance",
+        "a": 6,
+        "requested": 100,
+        "read": "100",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:rgb shift.channels.Distance",
+        "effect:rgb shift.channels.Angle",
+        "effect:rgb shift.channels.RedX",
+        "effect:rgb shift.channels.RedY",
+        "effect:rgb shift.channels.BlueX",
+        "effect:rgb shift.channels.BlueY",
+        "effect:rgb shift.transform.Stretch",
+        "effect:rgb shift.transform.CenterX",
+        "effect:rgb shift.transform.CenterY"
+      ],
+      "fields": 18,
+      "addAndResetCanvas": "c269fca2a37008878932f4590fa032ab3bf4ea13b10bfefc0f6c242e028b36c5"
+    },
+    "effect:stripe": {
+      "edit": {
+        "key": "params.Pitch",
+        "a": 10,
+        "requested": 120,
+        "read": "120",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:stripe.stripe.Mode",
+        "effect:stripe.stripe.Pitch",
+        "effect:stripe.stripe.Width",
+        "effect:stripe.stripe.Angle",
+        "effect:stripe.stripe.Color",
+        "effect:stripe.stripe.Offset"
+      ],
+      "fields": 10,
+      "addAndResetCanvas": "b55a89b6950cb616973a419367e03b3a31d354f5f80ad4dd88c644da225bf3e4"
+    },
+    "effect:crystal prism": {
+      "edit": {
+        "key": "params.Facets",
+        "a": 7,
+        "requested": 24,
+        "read": "24",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:crystal prism.stone.Stone",
+        "effect:crystal prism.stone.Facets",
+        "effect:crystal prism.stone.Scale",
+        "effect:crystal prism.stone.Irregularity",
+        "effect:crystal prism.stone.Seed",
+        "effect:crystal prism.pose.CenterX",
+        "effect:crystal prism.pose.CenterY",
+        "effect:crystal prism.pose.TiltX",
+        "effect:crystal prism.pose.TiltY",
+        "effect:crystal prism.pose.Spin",
+        "effect:crystal prism.optics.Chroma",
+        "effect:crystal prism.optics.Roundness"
+      ],
+      "fields": 23,
+      "addAndResetCanvas": "7b7adbe28ea9dc7e361f1e7c1fbfe9e38cc5004f9b321219163f45b760622f8f"
+    },
+    "effect:scatter": {
+      "edit": {
+        "key": "params.Size",
+        "a": 1,
+        "requested": 3,
+        "read": "3",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:scatter.sprite.Shape",
+        "effect:scatter.sprite.SizeMode",
+        "effect:scatter.sprite.Size",
+        "effect:scatter.sprite.Variation",
+        "effect:scatter.sprite.Rotation",
+        "effect:scatter.placement.Pitch",
+        "effect:scatter.placement.Spread",
+        "effect:scatter.placement.Seed",
+        "effect:scatter.color.ColorKey",
+        "effect:scatter.color.Original",
+        "effect:scatter.color.Threshold",
+        "effect:scatter.color.Ink",
+        "effect:scatter.color.Paper",
+        "effect:scatter.shadow.ShadowOpacity",
+        "effect:scatter.shadow.ShadowBlur",
+        "effect:scatter.shadow.ShadowX",
+        "effect:scatter.shadow.ShadowY",
+        "effect:scatter.shadow.ShadowColor"
+      ],
+      "fields": 29,
+      "addAndResetCanvas": "379d8a574d6b9e36ad748d9f2112d0c1af6aa5efc732b51204511fc5f9f29974"
+    },
+    "effect:displacement": {
+      "edit": {
+        "key": "params.Scale",
+        "a": 48,
+        "requested": 240,
+        "read": "240",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:displacement.displacement.Map",
+        "effect:displacement.displacement.Scale",
+        "effect:displacement.displacement.Amount",
+        "effect:displacement.displacement.Angle",
+        "effect:displacement.advanced.MapCurve"
+      ],
+      "fields": 11,
+      "addAndResetCanvas": "8c7fd37166b8d201d84db1e702f741fa16352c9a7534b944372caa91be1023d1"
+    },
+    "effect:reeded glass": {
+      "edit": {
+        "key": "params.Pitch",
+        "a": 19,
+        "requested": 160,
+        "read": "160",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:reeded glass.reeded-glass.Pitch",
+        "effect:reeded glass.reeded-glass.Refraction",
+        "effect:reeded glass.reeded-glass.Angle",
+        "effect:reeded glass.reeded-glass.Chroma",
+        "effect:reeded glass.reeded-glass.Pattern",
+        "effect:reeded glass.reeded-glass.Reflection",
+        "effect:reeded glass.advanced.Phase"
+      ],
+      "fields": 13,
+      "addAndResetCanvas": "d3d643bc93c7205a096d8c2041ea75ecb291d1c6289c1ffd2279c04964bb4cd5"
+    },
+    "effect:elastic grid": {
+      "edit": {
+        "key": "params.GridX",
+        "a": 4,
+        "requested": 24,
+        "read": "24",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:elastic grid.elastic-grid.GridX",
+        "effect:elastic grid.elastic-grid.GridY",
+        "effect:elastic grid.elastic-grid.Strength",
+        "effect:elastic grid.elastic-grid.CenterX",
+        "effect:elastic grid.elastic-grid.CenterY",
+        "effect:elastic grid.elastic-grid.Radius",
+        "effect:elastic grid.advanced.NoiseSize",
+        "effect:elastic grid.advanced.NoiseBlend",
+        "effect:elastic grid.advanced.Seed"
+      ],
+      "fields": 18,
+      "addAndResetCanvas": "905def95bf1d8219f66ad4e48935c392dc2388ad3948a02488d477d7d987a9b1"
+    },
+    "effect:cubify": {
+      "edit": {
+        "key": "params.Scale",
+        "a": 18,
+        "requested": 150,
+        "read": "150",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:cubify.cubify.Scale",
+        "effect:cubify.cubify.Strength",
+        "effect:cubify.advanced.Seed"
+      ],
+      "fields": 6,
+      "addAndResetCanvas": "7c35f006139f6808777b05ce6d497f24bbd7f5e7f345a73e8351250fb38c6f15"
+    },
+    "effect:ripple": {
+      "edit": {
+        "key": "params.CenterX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:ripple.ripple.CenterX",
+        "effect:ripple.ripple.CenterY",
+        "effect:ripple.ripple.Frequency",
+        "effect:ripple.ripple.Intensity",
+        "effect:ripple.advanced.Phase"
+      ],
+      "fields": 10,
+      "addAndResetCanvas": "79c84ba5cc3aa7c5aaefac47b35c621ede572d5c15b2f2d978e98d59330edfc3"
+    },
+    "effect:transform": {
+      "edit": {
+        "key": "params.InputX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:transform.input-center.InputX",
+        "effect:transform.input-center.InputY",
+        "effect:transform.output-center.CenterX",
+        "effect:transform.output-center.CenterY",
+        "effect:transform.output-center.Scale",
+        "effect:transform.output-center.Rotation",
+        "effect:transform.output-center.Mirror",
+        "effect:transform.output-center.Transparent",
+        "effect:transform.symmetry.Axes",
+        "effect:transform.symmetry.AxisAngle"
+      ],
+      "fields": 18,
+      "addAndResetCanvas": "cc2aea8fd3a02f37a5e0858cde102831cd6832cafc1ed8cd74705ae814439fdb"
+    },
+    "effect:polar to rectangular": {
+      "edit": {
+        "key": "params.CenterX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:polar to rectangular.polar-to-rectangular.CenterX",
+        "effect:polar to rectangular.polar-to-rectangular.CenterY",
+        "effect:polar to rectangular.polar-to-rectangular.Radius",
+        "effect:polar to rectangular.polar-to-rectangular.Angle"
+      ],
+      "fields": 8,
+      "addAndResetCanvas": "fb5615f77d5528e41e03159450c8f688a6cfec7862b767eae355ba1c886636a2"
+    },
+    "effect:pinch": {
+      "edit": {
+        "key": "params.CenterX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:pinch.pinch.CenterX",
+        "effect:pinch.pinch.CenterY",
+        "effect:pinch.pinch.Radius",
+        "effect:pinch.pinch.Pinch"
+      ],
+      "fields": 8,
+      "addAndResetCanvas": "bdf52a9538a91d0aff85b65e19f3555d5d65f0fd8a0f76ff99c0bed96e57e522"
+    },
+    "effect:perspective": {
+      "edit": {
+        "key": "params.FOV",
+        "a": 60,
+        "requested": 170,
+        "read": "170",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:perspective.camera.FOV",
+        "effect:perspective.camera.CameraZoom",
+        "effect:perspective.camera.CameraX",
+        "effect:perspective.camera.CameraY",
+        "effect:perspective.camera.RotateX",
+        "effect:perspective.camera.RotateY",
+        "effect:perspective.camera.RotateZ",
+        "effect:perspective.corners.TLX",
+        "effect:perspective.corners.TLY",
+        "effect:perspective.corners.TRX",
+        "effect:perspective.corners.TRY",
+        "effect:perspective.corners.BRX",
+        "effect:perspective.corners.BRY",
+        "effect:perspective.corners.BLX",
+        "effect:perspective.corners.BLY",
+        "effect:perspective.corners.TiltX",
+        "effect:perspective.corners.TiltY",
+        "effect:perspective.corners.Shear",
+        "effect:perspective.depth.DepthKey",
+        "effect:perspective.depth.BackgroundAlpha",
+        "effect:perspective.depth.Background"
+      ],
+      "fields": 40,
+      "addAndResetCanvas": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:swirl": {
+      "edit": {
+        "key": "params.CenterX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:swirl.swirl.CenterX",
+        "effect:swirl.swirl.CenterY",
+        "effect:swirl.swirl.Radius",
+        "effect:swirl.swirl.Angle",
+        "effect:swirl.swirl.Amplitude",
+        "effect:swirl.swirl.Frequency",
+        "effect:swirl.advanced.Phase"
+      ],
+      "fields": 14,
+      "addAndResetCanvas": "e9a822db13dfcf46bbdf872c5ed964abd6ac5d498b89c90bcbb8af5b977c224d"
+    },
+    "effect:rectangular to polar": {
+      "edit": {
+        "key": "params.CenterX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:rectangular to polar.rectangular-to-polar.CenterX",
+        "effect:rectangular to polar.rectangular-to-polar.CenterY",
+        "effect:rectangular to polar.rectangular-to-polar.Radius",
+        "effect:rectangular to polar.rectangular-to-polar.Angle"
+      ],
+      "fields": 8,
+      "addAndResetCanvas": "d296fadb01941c3a08afe68d00c2c6d746fcd2160c3688709272cc771d227c3f"
+    },
+    "effect:paper texture": {
+      "edit": {
+        "key": "params.Sheet",
+        "a": 209,
+        "requested": 900,
+        "read": "900",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:paper texture.sheet.Sheet",
+        "effect:paper texture.sheet.Paper",
+        "effect:paper texture.sheet.Seed",
+        "effect:paper texture.sheet.Grain",
+        "effect:paper texture.sheet.Opaque",
+        "effect:paper texture.sheet.Backing",
+        "effect:paper texture.sheet.Direction",
+        "effect:paper texture.fiber.Fiber",
+        "effect:paper texture.fiber.FiberLength",
+        "effect:paper texture.fiber.FiberColor",
+        "effect:paper texture.fiber.FiberAmount",
+        "effect:paper texture.fiber.Curl",
+        "effect:paper texture.fiber.Density",
+        "effect:paper texture.surface.Mottling",
+        "effect:paper texture.surface.CloudSize",
+        "effect:paper texture.surface.Pattern",
+        "effect:paper texture.surface.Felt",
+        "effect:paper texture.surface.FeltSize",
+        "effect:paper texture.surface.Coating",
+        "effect:paper texture.surface.Smoothing",
+        "effect:paper texture.ink.InkTexture",
+        "effect:paper texture.ink.Feather",
+        "effect:paper texture.light.LightHeight",
+        "effect:paper texture.light.Sheen"
+      ],
+      "fields": 43,
+      "addAndResetCanvas": "d9d531090f8835d43d6b1faca4e6a38b35c46e09a080f56165fc9d44e8f998c6"
+    },
+    "effect:bevel": {
+      "edit": {
+        "key": "params.Size",
+        "a": 3,
+        "requested": 40,
+        "read": "40",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:bevel.bevel.From",
+        "effect:bevel.bevel.Size",
+        "effect:bevel.bevel.Depth",
+        "effect:bevel.bevel.Angle",
+        "effect:bevel.bevel.Invert",
+        "effect:bevel.bevel.Direction",
+        "effect:bevel.bevel.Profile",
+        "effect:bevel.bevel.LightX",
+        "effect:bevel.bevel.LightY",
+        "effect:bevel.bevel.Fill",
+        "effect:bevel.bevel.ShadowColor"
+      ],
+      "fields": 17,
+      "addAndResetCanvas": "7daa675830cc6b4f71e6081b0f4f84d8a33274a0f413b6d093f1cf0be1395b5b"
+    },
+    "effect:paper cutout": {
+      "edit": {
+        "key": "params.Columns",
+        "a": 3,
+        "requested": 32,
+        "read": "32",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:paper cutout.paper-cutout.Columns",
+        "effect:paper cutout.paper-cutout.Rows",
+        "effect:paper cutout.paper-cutout.Missing",
+        "effect:paper cutout.paper-cutout.Tear",
+        "effect:paper cutout.paper-cutout.Shift",
+        "effect:paper cutout.paper-cutout.Paper",
+        "effect:paper cutout.paper-cutout.Chunk",
+        "effect:paper cutout.paper-cutout.UVX",
+        "effect:paper cutout.paper-cutout.UVY",
+        "effect:paper cutout.paper-cutout.SizeX",
+        "effect:paper cutout.paper-cutout.SizeY",
+        "effect:paper cutout.paper-cutout.WhiteEdge",
+        "effect:paper cutout.paper-cutout.Shadow",
+        "effect:paper cutout.paper-cutout.BackgroundAlpha",
+        "effect:paper cutout.advanced.Seed",
+        "effect:paper cutout.advanced.ColorVariation"
+      ],
+      "fields": 31,
+      "addAndResetCanvas": "7bb8502b0b6a2f77ec8bd6f72220dedb2d8d19bb13767bf7f681cfe99b8b41cb"
+    },
+    "effect:risograph": {
+      "edit": {
+        "key": "params.Grain",
+        "a": 0.17,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:risograph.print.Solo",
+        "effect:risograph.print.Paper",
+        "effect:risograph.print.Grain",
+        "effect:risograph.print.GrainSize",
+        "effect:risograph.print.Contrast",
+        "effect:risograph.plate-a.EnableA",
+        "effect:risograph.plate-a.InkA",
+        "effect:risograph.plate-a.ARed",
+        "effect:risograph.plate-a.AYellow",
+        "effect:risograph.plate-a.AGreen",
+        "effect:risograph.plate-a.ACyan",
+        "effect:risograph.plate-a.ABlue",
+        "effect:risograph.plate-a.AMagenta",
+        "effect:risograph.plate-a.ShiftAX",
+        "effect:risograph.plate-a.ShiftAY",
+        "effect:risograph.plate-b.EnableB",
+        "effect:risograph.plate-b.InkB",
+        "effect:risograph.plate-b.BRed",
+        "effect:risograph.plate-b.BYellow",
+        "effect:risograph.plate-b.BGreen",
+        "effect:risograph.plate-b.BCyan",
+        "effect:risograph.plate-b.BBlue",
+        "effect:risograph.plate-b.BMagenta",
+        "effect:risograph.plate-b.ShiftX",
+        "effect:risograph.plate-b.ShiftY",
+        "effect:risograph.plate-c.EnableC",
+        "effect:risograph.plate-d.EnableD",
+        "effect:risograph.other.Seed"
+      ],
+      "fields": 48,
+      "addAndResetCanvas": "44c312bbec53b2cb2e75a4f74af24838647ab6222367e45503ac8e6f1ee8506c"
+    },
+    "effect:ink bleed": {
+      "edit": {
+        "key": "params.Spread",
+        "a": 4,
+        "requested": 36,
+        "read": "36",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:ink bleed.ink-bleed.Spread",
+        "effect:ink bleed.ink-bleed.Intensity",
+        "effect:ink bleed.ink-bleed.Roughness",
+        "effect:ink bleed.ink-bleed.Direction",
+        "effect:ink bleed.ink-bleed.Grain",
+        "effect:ink bleed.ink-bleed.GrainSize",
+        "effect:ink bleed.ink-bleed.Map",
+        "effect:ink bleed.advanced.Seed",
+        "effect:ink bleed.advanced.Decay",
+        "effect:ink bleed.advanced.NoiseSize"
+      ],
+      "fields": 19,
+      "addAndResetCanvas": "66292649f1b10bd9ce96c97b2e5fcd95bc8e0ca99759214652c4bf7dc4cdc77b"
+    },
+    "effect:halftone screen": {
+      "edit": {
+        "key": "params.Frequency",
+        "a": 55,
+        "requested": 600,
+        "read": "600",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:halftone screen.screen.Shape",
+        "effect:halftone screen.screen.Frequency",
+        "effect:halftone screen.screen.Black",
+        "effect:halftone screen.screen.Gain",
+        "effect:halftone screen.screen.InkLimit",
+        "effect:halftone screen.screen.InkMix",
+        "effect:halftone screen.screen.Opaque",
+        "effect:halftone screen.screen.Paper",
+        "effect:halftone screen.screen.Ragged",
+        "effect:halftone screen.screen.Seed",
+        "effect:halftone screen.plate-c.C",
+        "effect:halftone screen.plate-c.CInk",
+        "effect:halftone screen.plate-c.CCoverage",
+        "effect:halftone screen.plate-c.CAngle",
+        "effect:halftone screen.plate-c.COffsetX",
+        "effect:halftone screen.plate-c.COffsetY",
+        "effect:halftone screen.plate-m.M",
+        "effect:halftone screen.plate-m.MInk",
+        "effect:halftone screen.plate-m.MCoverage",
+        "effect:halftone screen.plate-m.MAngle",
+        "effect:halftone screen.plate-m.MOffsetX",
+        "effect:halftone screen.plate-m.MOffsetY",
+        "effect:halftone screen.plate-y.Y",
+        "effect:halftone screen.plate-y.YInk",
+        "effect:halftone screen.plate-y.YCoverage",
+        "effect:halftone screen.plate-y.YAngle",
+        "effect:halftone screen.plate-y.YOffsetX",
+        "effect:halftone screen.plate-y.YOffsetY",
+        "effect:halftone screen.plate-k.K",
+        "effect:halftone screen.plate-k.KInk",
+        "effect:halftone screen.plate-k.KCoverage",
+        "effect:halftone screen.plate-k.KAngle",
+        "effect:halftone screen.plate-k.KOffsetX",
+        "effect:halftone screen.plate-k.KOffsetY"
+      ],
+      "fields": 57,
+      "addAndResetCanvas": "45473d8e797ffc739a5674e91ee2fa3ade07e9d1481bd07a5e191a22fb1f5946"
+    },
+    "effect:paper scan": {
+      "edit": {
+        "key": "params.Amount",
+        "a": 0.4,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:paper scan.paper-scan.Mode",
+        "effect:paper scan.paper-scan.Amount",
+        "effect:paper scan.paper-scan.Scale",
+        "effect:paper scan.paper-scan.Contrast",
+        "effect:paper scan.paper-scan.Brightness",
+        "effect:paper scan.advanced.Seed",
+        "effect:paper scan.advanced.Distortion"
+      ],
+      "fields": 13,
+      "addAndResetCanvas": "c3d5ac5c20b61ab6cb69f1ecda60f256b883ef3022e0ca3c86c39651b368c355"
+    },
+    "effect:emboss": {
+      "edit": {
+        "key": "params.Angle",
+        "a": 45,
+        "requested": 180,
+        "read": "180",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:emboss.emboss.Angle",
+        "effect:emboss.emboss.Depth",
+        "effect:emboss.emboss.Size",
+        "effect:emboss.emboss.Color",
+        "effect:emboss.emboss.Highlight",
+        "effect:emboss.emboss.Shadow",
+        "effect:emboss.emboss.LightX",
+        "effect:emboss.emboss.LightY",
+        "effect:emboss.emboss.Fill",
+        "effect:emboss.emboss.ShadowColor"
+      ],
+      "fields": 19,
+      "addAndResetCanvas": "e054d57a3c827f4e253c7c4b80710ef14c9e5cf99b69bce0019fe6648efe04e8"
+    },
+    "effect:camera shake": {
+      "edit": {
+        "key": "params.Pan",
+        "a": 14,
+        "requested": 100,
+        "read": "100",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:camera shake.camera-shake.Pan",
+        "effect:camera shake.camera-shake.Rotation",
+        "effect:camera shake.camera-shake.Scale",
+        "effect:camera shake.camera-shake.TiltX",
+        "effect:camera shake.camera-shake.TiltY",
+        "effect:camera shake.advanced.Seed",
+        "effect:camera shake.advanced.Phase"
+      ],
+      "fields": 14,
+      "addAndResetCanvas": "8262d7f1d440ac287de7a9a63229a2e2cd5c13765d85580d694d123c52aa315e"
+    },
+    "effect:motion trails": {
+      "edit": {
+        "key": "params.Angle",
+        "a": 15,
+        "requested": 180,
+        "read": "180",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:motion trails.motion-trails.Angle",
+        "effect:motion trails.motion-trails.Length",
+        "effect:motion trails.motion-trails.Copies",
+        "effect:motion trails.motion-trails.Mode",
+        "effect:motion trails.motion-trails.Intensity",
+        "effect:motion trails.motion-trails.SourceDim",
+        "effect:motion trails.advanced.Decay",
+        "effect:motion trails.advanced.Threshold",
+        "effect:motion trails.advanced.Knee"
+      ],
+      "fields": 17,
+      "addAndResetCanvas": "f77a4899a45524b4d7c49189a7da8d1762b3a6ec9df67314556ae424ac75e44b"
+    },
+    "effect:texture blur": {
+      "edit": {
+        "key": "params.Scale",
+        "a": 48,
+        "requested": 240,
+        "read": "240",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:texture blur.texture-blur.Map",
+        "effect:texture blur.texture-blur.Scale",
+        "effect:texture blur.texture-blur.Radius",
+        "effect:texture blur.texture-blur.Strength",
+        "effect:texture blur.advanced.HighlightBoost",
+        "effect:texture blur.advanced.MapCurve"
+      ],
+      "fields": 13,
+      "addAndResetCanvas": "c94289f6200b66da0a7c1b00849aebad24a8d6aa2c6919d4402f27997c1324ab"
+    },
+    "effect:depth of field": {
+      "edit": {
+        "key": "params.CenterX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:depth of field.focus.CenterX",
+        "effect:depth of field.focus.CenterY",
+        "effect:depth of field.focus.Radius",
+        "effect:depth of field.focus.Aspect",
+        "effect:depth of field.focus.Rotation",
+        "effect:depth of field.focus.Feather",
+        "effect:depth of field.focus.Focus",
+        "effect:depth of field.focus.Strength",
+        "effect:depth of field.bokeh.Blades",
+        "effect:depth of field.bokeh.Roundness",
+        "effect:depth of field.bokeh.BladeRotation",
+        "effect:depth of field.bokeh.Anamorphic",
+        "effect:depth of field.bokeh.Catadioptric",
+        "effect:depth of field.bokeh.ApertureFeather"
+      ],
+      "fields": 27,
+      "addAndResetCanvas": "91c6d36373b438955ffecc95db9307c3a145bba2981100569639758730149280"
+    },
+    "effect:circular blur": {
+      "edit": {
+        "key": "params.CenterX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:circular blur.circular-blur.CenterX",
+        "effect:circular blur.circular-blur.CenterY",
+        "effect:circular blur.circular-blur.Radius",
+        "effect:circular blur.circular-blur.Strength",
+        "effect:circular blur.circular-blur.Repetitions",
+        "effect:circular blur.circular-blur.Passes",
+        "effect:circular blur.advanced.Falloff",
+        "effect:circular blur.advanced.Decay"
+      ],
+      "fields": 16,
+      "addAndResetCanvas": "ea05eae9657ffae7a32827556b64942c0958dcac43d229b5eb96bdac84c945d1"
+    },
+    "effect:motion blur": {
+      "edit": {
+        "key": "params.Length",
+        "a": 20,
+        "requested": 120,
+        "read": "120",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:motion blur.blur.Length",
+        "effect:motion blur.blur.Angle",
+        "effect:motion blur.blur.BothDirections",
+        "effect:motion blur.blur.Box",
+        "effect:motion blur.blur.InternalBlend",
+        "effect:motion blur.blur.BlurOpacity",
+        "effect:motion blur.mask.EnableMask"
+      ],
+      "fields": 10,
+      "addAndResetCanvas": "5b0f6278816af663a9b05bc887d00534df46334a3bc9d7e08506f2504d7f6875"
+    },
+    "effect:radial blur": {
+      "edit": {
+        "key": "params.CenterX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:radial blur.radial-blur.CenterX",
+        "effect:radial blur.radial-blur.CenterY",
+        "effect:radial blur.radial-blur.Angle",
+        "effect:radial blur.radial-blur.Samples",
+        "effect:radial blur.radial-blur.Box"
+      ],
+      "fields": 9,
+      "addAndResetCanvas": "60e7d9516b2d8ae18d8049d1612c0d807000a08917c8a7b158631322b979f201"
+    },
+    "effect:zoom blur": {
+      "edit": {
+        "key": "params.CenterX",
+        "a": 0.5,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:zoom blur.zoom-blur.CenterX",
+        "effect:zoom blur.zoom-blur.CenterY",
+        "effect:zoom blur.zoom-blur.Strength",
+        "effect:zoom blur.zoom-blur.Samples",
+        "effect:zoom blur.zoom-blur.Box"
+      ],
+      "fields": 9,
+      "addAndResetCanvas": "6d3ba1b44c10053e230355256f0c63047b5d6ef9b8e8ccfd3871968d1cb6c42b"
+    },
+    "effect:blur/sharp": {
+      "edit": {
+        "key": "params.Radius",
+        "a": 2,
+        "requested": 18,
+        "read": "18",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:blur/sharp.blur/sharp.Radius",
+        "effect:blur/sharp.blur/sharp.Strength",
+        "effect:blur/sharp.advanced.Threshold",
+        "effect:blur/sharp.advanced.Ringing"
+      ],
+      "fields": 8,
+      "addAndResetCanvas": "68b3f3fdd790169c586a39d9f243887c404913dca82ba690295456f4510089c4"
+    },
+    "effect:gaussian blur": {
+      "edit": {
+        "key": "params.Radius",
+        "a": 2,
+        "requested": 60,
+        "read": "60",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:gaussian blur.gaussian-blur.Radius",
+        "effect:gaussian blur.gaussian-blur.BlurOpacity",
+        "effect:gaussian blur.gaussian-blur.Aspect",
+        "effect:gaussian blur.gaussian-blur.InternalBlend"
+      ],
+      "fields": 7,
+      "addAndResetCanvas": "a4a538ad2989859af550c1a020f1a52f961879a3a23dabd042117317d277f246"
+    },
+    "effect:text": {
+      "edit": {
+        "key": "params.Size",
+        "a": 72,
+        "requested": 650,
+        "read": "650",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:text.type.Text",
+        "effect:text.type.Font",
+        "effect:text.type.Weight",
+        "effect:text.type.Italic",
+        "effect:text.type.Size",
+        "effect:text.type.RelativeSize",
+        "effect:text.type.LineHeight",
+        "effect:text.type.LetterSpacing",
+        "effect:text.placement.Alignment",
+        "effect:text.placement.Anchor",
+        "effect:text.placement.CenterX",
+        "effect:text.placement.CenterY",
+        "effect:text.placement.Rotation",
+        "effect:text.stroke.Color",
+        "effect:text.stroke.Stroke",
+        "effect:text.stroke.Outline"
+      ],
+      "fields": 24,
+      "addAndResetCanvas": "62200d58da013e7060eb19844be4d752520b1dc1ce0a47c1459db221ab2fd624"
+    },
+    "effect:blob tracker": {
+      "edit": {
+        "key": "params.Tolerance",
+        "a": 0.28,
+        "requested": 1,
+        "read": "1",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:blob tracker.selection.Key",
+        "effect:blob tracker.selection.Tolerance",
+        "effect:blob tracker.selection.Minimum",
+        "effect:blob tracker.selection.DebugMask",
+        "effect:blob tracker.box.Box",
+        "effect:blob tracker.box.Color",
+        "effect:blob tracker.box.Stroke",
+        "effect:blob tracker.center.Markers",
+        "effect:blob tracker.center.CenterStyle",
+        "effect:blob tracker.center.CenterSize",
+        "effect:blob tracker.caption.Caption",
+        "effect:blob tracker.caption.CaptionPosition",
+        "effect:blob tracker.lines.Connections",
+        "effect:blob tracker.lines.LineColor",
+        "effect:blob tracker.lines.LineWidth"
+      ],
+      "fields": 20,
+      "addAndResetCanvas": "10143cd810633c514d9e6b2f83b727aad9d1220ad21c6512c5026d78fd6688fc"
+    },
+    "effect:layer mix": {
+      "edit": {
+        "key": "params.Rotation",
+        "a": 0,
+        "requested": 180,
+        "read": "180",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:layer mix.edit.Source",
+        "effect:layer mix.edit.Rotation",
+        "effect:layer mix.edit.Scale",
+        "effect:layer mix.edit.Seed",
+        "effect:layer mix.edit.Channel",
+        "effect:layer mix.blend.InternalBlend",
+        "effect:layer mix.blend.Mix",
+        "effect:layer mix.blend.BlendIf",
+        "effect:layer mix.blend.Low",
+        "effect:layer mix.blend.High",
+        "effect:layer mix.blend.UnderLow",
+        "effect:layer mix.blend.UnderHigh",
+        "effect:layer mix.blend.Shoulder",
+        "effect:layer mix.blend.MixCurve",
+        "effect:layer mix.key.KeyEnabled",
+        "effect:layer mix.matte.Matte"
+      ],
+      "fields": 28,
+      "addAndResetCanvas": "4db247e4ef66b8e6e6488f164843ed81d91b25b3ed35c94c96bc0a58002f84ce"
+    },
+    "effect:noise": {
+      "edit": {
+        "key": "params.Amount",
+        "a": 0.35,
+        "requested": 2,
+        "read": "2",
+        "visibleResponse": true,
+        "fieldsChanged": true
+      },
+      "contracts": [
+        "effect:noise.noise.Amount",
+        "effect:noise.noise.Size",
+        "effect:noise.noise.Chroma",
+        "effect:noise.noise.Shadows",
+        "effect:noise.noise.Mids",
+        "effect:noise.noise.Highlights",
+        "effect:noise.advanced.Seed"
+      ],
+      "fields": 14,
+      "addAndResetCanvas": "dc4dc74afa640dbb090ec03e86caa784eae2996c43d140f1f488c61e3a6a19c7"
+    }
+  }
+}

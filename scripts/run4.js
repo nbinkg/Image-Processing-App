@@ -23,6 +23,11 @@ const tasks = editor
             "tests/stress4.js --batch",
             "scripts/outcome4.js",
             "tests/holdout4.js",
+            "tests/holdout4.js --new",
+            "tests/boundaries.js",
+            "tests/flows5.js",
+            "tests/limits5.js",
+            "tests/panels5.js",
           ]
         : []),
       "scripts/round3.js",

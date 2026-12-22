@@ -39,8 +39,8 @@ try {
   await ready();
   fs.mkdirSync(scratch, { recursive: true });
   for (const [selector, sample, ref] of [
-    ["#open", "Echo-v4.project.json", "preset:echo"],
-    ["#loadpreset", "Shift-v4.preset.json", "preset:shift"],
+    ["#open", "Echo-v5.project.json", "preset:echo"],
+    ["#loadpreset", "Shift-v5.preset.json", "preset:shift"],
   ]) {
     if (selector === "#loadpreset") await click("#clear");
     await upload(selector, sample);
@@ -96,8 +96,8 @@ try {
           r.ref,
           src.source,
           {
-            version: 4,
-            renderer: "raster-4",
+            version: 5,
+            renderer: "raster-5",
             layers: [r.node],
             crop: [0, 0, 1, 1],
           },

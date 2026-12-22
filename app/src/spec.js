@@ -831,6 +831,7 @@ export function inactive(id, key, p) {
     return "Choose Brush to rotate the marks.";
   if (
     id === 0 &&
+    p.Model === "Classic" &&
     ["Falloff", "Pivot"].includes(key) &&
     !p.ShowZones &&
     !p.ZoneMix &&
@@ -880,7 +881,12 @@ export function inactive(id, key, p) {
     return "Seed varies ragged edges. Increase Ragged first.";
   if (id === 55 && key === "CloudSize" && !p.Mottling)
     return "Increase Mottling first.";
-  if (id === 0 && ["Blacks", "Specular"].includes(key) && !p.ZoneMix)
+  if (
+    id === 0 &&
+    p.Model === "Classic" &&
+    ["Blacks", "Specular"].includes(key) &&
+    !p.ZoneMix
+  )
     return "Increase Zone Mix to use the outer tint swatches.";
   if (
     id === 11 &&
@@ -1210,4 +1216,186 @@ add4(26, {
   Exposure: n(0, -2, 2, 0.01, "EV"),
   Saturation: n(1, 0, 2),
   Scanlines: n(0),
+});
+
+// Raster 5. These are local controls. Observed panel values live outside the runtime.
+const v5 = (id, c) => extend(id, c, 5),
+  channel = n(1, 0, 2),
+  frac = n(0, -0.2, 0.2, 0.001),
+  offset = n(0, -1, 1, 0.001);
+for (const k of zones) specs[0].controls[k].value = "#808080";
+for (const k of ["TiltX", "TiltY", "Shear"]) specs[52].controls[k].value = 0;
+v5(1, { HueSoftness: n(0), LumaSoftness: n(0), Amount: n(1) });
+v5(5, { KeepLuma: false, Gamma: gamma });
+v5(6, { OffsetR: offset, OffsetG: offset, OffsetB: offset });
+v5(7, {
+  OutputBlack: int(0, 0, 255),
+  OutputWhite: int(255, 0, 255),
+  LumaOnly: false,
+});
+for (const k of ["Red", "Green", "Blue"]) {
+  v5(8, { [k + "Midpoint"]: n(0.5, 0.01, 0.99), [k + "Gamma"]: gamma });
+  v5(15, { [k + "Gamma"]: gamma });
+  const c = specs[14].controls[k];
+  c.min = -2;
+  c.max = 2;
+}
+v5(9, {
+  DarkKelvin: int(6500, 1000, 20000, "K"),
+  HighlightKelvin: int(6500, 1000, 20000, "K"),
+  Gamma: gamma,
+});
+v5(12, {
+  Gradient: opt("Heat|Smooth|Linear"),
+  Shadows: "#14095d",
+  Middle: "#f7274e",
+  Highlights: "#ffe765",
+  Repeat: int(1, 1, 16),
+  Edges: false,
+  EdgeStrength: when(n(0.7), "Edges", true),
+  Range: false,
+  Low: when(n(0), "Range", true),
+  High: when(n(1), "Range", true),
+});
+v5(14, { Normalize: false });
+choices(20, "Format", "120");
+v5(20, {
+  Peak: n(0.5),
+  Width: n(0.5, 0.01, 1),
+  Red: channel,
+  Green: channel,
+  Blue: channel,
+});
+v5(23, {
+  Colorize: true,
+  Stops: { type: "stops", value: [], when: ["Colorize", true] },
+});
+choices(25, "Shape", "Horizontal|Vertical|Superellipse");
+choices(
+  25,
+  "Composite",
+  "Overlay|Hard Light|Soft light|Lighten|Darken|Color Burn|Color Dodge",
+);
+v5(25, { Transparency: n(0), Dither: n(0) });
+v5(27, {
+  Patterns: {
+    type: "patterns",
+    value: Array.from({ length: 38 }, (_, i) => i),
+  },
+  BitmapWidth: int(0, 0, 4096, "px"),
+  Ink: "#000000",
+  Paper: "#ffffff",
+  Edges: opt("Off|Ink|Shade"),
+  EdgeWidth: px(1, 12),
+  EdgeThreshold: n(0.2),
+  Blur: px(0, 12),
+  Sharpen: n(0, 0, 3),
+});
+for (const id of [28, 32, 39])
+  v5(id, {
+    Red: channel,
+    Green: channel,
+    Blue: channel,
+    ...(id === 32 ? {} : { Noise: n(0), Ringing: n(0) }),
+    ...(id === 39 ? {} : { Threshold: n(0) }),
+    Signal: opt("RGB|Luma|Chroma"),
+  });
+v5(33, { RGB: false, Transparent: false, PixelBlur: px(0, 12) });
+choices(34, "Stage", "Before mask");
+v5(34, { ColorMode: opt("Original|Random|Rainbow"), ColorAmount: n(1) });
+const source = opt("Random|Luminance|Horizontal|Vertical");
+v5(35, {
+  Activation: n(1),
+  ActivationSource: source,
+  ActivationInvert: false,
+  ActivationSoftness: n(0),
+  TransformSource: source,
+  HideSource: source,
+  HideInvert: false,
+  ShowHidden: true,
+  ShowVisible: true,
+  BackgroundSource: source,
+  BackgroundCutoff: n(1),
+  BackgroundInvert: false,
+  NoiseSize: int(1, 1, 16),
+});
+v5(36, { Sampling: opt("4:4:4|4:2:0"), DetailLoss: n(0), DropBlocks: n(0) });
+v5(40, {
+  RedX: frac,
+  RedY: frac,
+  BlueX: frac,
+  BlueY: frac,
+  Stretch: n(1, 0.1, 5),
+  ...center,
+});
+v5(42, { Stone: opt("Prism|Wedge|Kaleidoscope|Strips") });
+v5(43, { SizeMode: opt("Luminance|Fixed") });
+v5(49, { Axes: int(0, 0, 16), AxisAngle: angle() });
+v5(52, {
+  BackgroundAlpha: n(0),
+  Background: "#000000",
+  DepthKey: false,
+  DepthValue: when(n(0.5), "DepthKey", true),
+  DepthRange: when(n(0.2, 0.001, 1, 0.001), "DepthKey", true),
+  DepthInvert: when(false, "DepthKey", true),
+});
+v5(55, {
+  FiberColor: "#c79b66",
+  FiberAmount: n(0),
+  Felt: n(0),
+  FeltSize: px(8, 64),
+  Coating: n(0),
+  Smoothing: n(0),
+  Feather: n(0),
+  LightHeight: int(45, 0, 90, "°"),
+});
+specs[55].controls.Sheet.unit = "mm";
+for (const id of [56, 62])
+  v5(id, {
+    LightX: offset,
+    LightY: offset,
+    Fill: n(1),
+    ShadowColor: "#000000",
+  });
+v5(57, {
+  UVX: offset,
+  UVY: offset,
+  SizeX: n(1, 0.1, 2),
+  SizeY: n(1, 0.1, 2),
+  WhiteEdge: px(0, 30),
+  Shadow: n(0),
+  BackgroundAlpha: n(1),
+});
+for (const q of "ABCD")
+  for (const name of ["Yellow", "Cyan", "Magenta"])
+    v5(58, { [q + name]: when(n(0, -1, 1), "Enable" + q, true) });
+v5(63, { Phase: angle() });
+v5(66, {
+  Blades: int(6, 3, 12),
+  Roundness: n(0.2),
+  BladeRotation: angle(),
+  Anamorphic: n(1, 0.25, 4),
+  Catadioptric: n(0, 0, 0.95),
+  ApertureFeather: n(0.1),
+});
+v5(67, { Repetitions: int(17, 3, 64), Passes: int(1, 1, 5), Decay: n(1) });
+v5(69, { Samples: int(17, 2, 128), Box: true });
+v5(74, {
+  LineWidth: int(2, 1, 16, "px"),
+  LineColor: "#c9ff36",
+  CaptionPosition: opt("Top|Bottom|Center"),
+  CenterStyle: opt("Square|Cross|Dot"),
+  CenterSize: int(5, 1, 40, "px"),
+});
+choices(75, "InternalBlend", "Hard Mix");
+v5(75, {
+  Rotation: angle(),
+  Channel: opt("RGB|Red|Green|Blue|Luma|Alpha"),
+  KeyEnabled: false,
+  Key: when("#00ff00", "KeyEnabled", true),
+  Tolerance: when(n(0.15), "KeyEnabled", true),
+  Softness: when(n(0.08), "KeyEnabled", true),
+  Despill: when(n(0), "KeyEnabled", true),
+  Matte: false,
+  InvertMatte: when(false, "Matte", true),
 });

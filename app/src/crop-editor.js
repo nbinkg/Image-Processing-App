@@ -15,6 +15,7 @@ export function cropEditor({ src, rect, modal, dialog, apply }) {
         "Original",
         "1:1",
         "4:5",
+        "5:4",
         "4:3",
         "3:4",
         "3:2",
@@ -89,11 +90,12 @@ export function cropEditor({ src, rect, modal, dialog, apply }) {
   $("swap").onclick = () => {
     ratio = ratio ? 1 / ratio : 0;
     let [x, y] = $("ratio").value.split(":");
-    $("ratio").value =
-      y && [...$("ratio").options].some((o) => o.value === y + ":" + x)
-        ? y + ":" + x
-        : "Free";
-    if ($("ratio").value === "Free") ratio = 0;
+    if (ratio) {
+      const reverse = y ? y + ":" + x : H + ":" + W;
+      if (![...$("ratio").options].some((o) => o.value === reverse))
+        $("ratio").add(new Option(reverse, reverse));
+      $("ratio").value = reverse;
+    }
     fit(a[3], a[2]);
   };
   $("resetcrop").onclick = () => {

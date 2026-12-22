@@ -1,6 +1,7 @@
+import { contracts } from "../app/src/inspector.js";
 import fs from "node:fs";
 import { parse } from "csv-parse/sync";
-import { root, report, run, identity } from "./case.js";
+import { root, report, run, identity, rendererLock, hash } from "./case.js";
 import { mapping } from "./field-map.js";
 import { specs, inactive, visible } from "../app/src/spec.js";
 import { recipes } from "../app/src/recipes.js";
@@ -43,24 +44,34 @@ const manifest = read(
   (process.env.RASTER_REFERENCE_DIR || "effect-still-codex-handoff-v2-qa") +
     "/reference-manifest.json",
 );
-let downloads = current("downloads", blocked);
+let downloads = current("downloads", current("chart", blocked));
+if (!Object.keys(downloads.cases || {}).length)
+  downloads = current("chart", downloads);
 if (
   !manifest ||
   downloads.run !== run ||
   Object.values(downloads.cases || {}).some(
     (r) =>
+      r.rendererLock !== rendererLock ||
+      r.run !== run ||
+      r.synthetic !== (manifest.synthetic === true) ||
       !Object.values(manifest.records).some(
-        (m) => m.sha256 === r.reference && m.input_sha256 === r.input,
+        (m) =>
+          hash(JSON.stringify(m)) === r.recordHash &&
+          m.sha256 === r.reference &&
+          m.input_sha256 === r.input,
       ),
   )
 )
   downloads = blocked;
-report("downloads.json", downloads);
+if (downloads === blocked || !fs.existsSync(root + "downloads.json"))
+  report("downloads.json", blocked);
 const w = current("workers", {}).rows || {},
   probes = current("controls", []),
   receipts = current("catalog", {}).checks || {},
   reset = current("reset", {}).rows || {},
   outcomes = current("outcome", []),
+  arc = current("arc-ui", {}).rows || [],
   tidal = current("tidal-ui", {}).rows || [];
 const ui = Object.values(obs).flatMap((e) => e.ui || []);
 const fields = [],
@@ -71,17 +82,29 @@ const fields = [],
   inventory = [],
   cases = [];
 const unknown = "UNKNOWN";
+const variants = current("panels5", {}).rows || [],
+  seen = new Set(variants.flatMap((v) => v.observed.map((f) => f.id)));
+const overrides = read("qa/v4/recipe-fields.json");
+
 const label = (c) => c.display?.split(" / ").slice(1).join(" / ");
 for (const s of specs) {
   const e = obs[s.ref],
     add = e.add.controls;
   for (const [order, c] of add.entries()) {
-    const binding = mapping(s, c, c),
+    const binding = mapping(s, c, add),
       opts = new Set();
     if (c.widget.includes("dropdown")) {
       for (const v of [
         c,
-        ...ui.filter((l) => l.id === s.id).map((l) => l.controls[order]),
+        ...ui
+          .filter((l) => l.id === s.id)
+          .flatMap((l) =>
+            l.controls.filter(
+              (t) =>
+                t.widget === c.widget &&
+                mapping(s, t, l.controls).id === binding.id,
+            ),
+          ),
       ]) {
         if (v?.label === c.label && label(v)) opts.add(label(v));
       }
@@ -91,6 +114,7 @@ for (const s of specs) {
       .map((k) => ({ key: k, ...s.controls[k] }));
     const row = {
       field: binding.id,
+      historicalRow: s.ref + "#" + order,
       order,
       source: s.ref,
       label: c.label,
@@ -106,11 +130,20 @@ for (const s of specs) {
         .filter((t) => t.order === order && t.mode)
         .map((t) => t.mode.controls.map((c) => c.label)),
       raster: local,
-      binding: binding.status,
+      binding: binding.path ? "CANDIDATE" : "UNKNOWN",
+      accessAndMapping: binding.status,
+      axisFields: binding.path
+        ?.split("+")
+        .map(
+          (k) =>
+            contracts[s.id].flatMap((g) => g.fields).find((f) => f.key === k)
+              ?.id ?? k,
+        ),
+      nativeOutput: "BLOCKED_REFERENCE",
       rationale:
         binding.reason ||
         (binding.status === "CANDIDATE"
-          ? "Candidate by module, slot, label and widget. Unit and rendered equivalence unverified."
+          ? "Candidate by module, group context and field signature. Unit and rendered equivalence unverified."
           : binding.status),
       needs: c.widget.includes("dropdown")
         ? "Open complete option list, record disabled items and repeat Add/Reset per mode"
@@ -118,10 +151,13 @@ for (const s of specs) {
       scale: binding.scale,
     };
     fields.push(row);
-    index[binding.id] = row;
+    index[s.ref + "#" + order] = row;
   }
   for (const [key, control] of Object.entries(s.controls)) {
     const p = probes[s.id]?.controls[key];
+    const f = contracts[s.id]
+      .flatMap((g) => g.fields)
+      .find((f) => f.key === key);
     local.push([
       s.ref + "." + key,
       s.ref,
@@ -143,6 +179,29 @@ for (const s of specs) {
       p?.changedBytes,
       p?.repeatDelta,
       p?.options,
+      f.id,
+      f.group,
+      f.axis,
+      f.widget,
+      f.role,
+      f.scale,
+      reset[s.ref]?.contracts?.includes(f.id)
+        ? "DOM_AT_ADD"
+        : !visible(control, layer(s.id).params)
+          ? seen.has(f.id)
+            ? "DOM_CONDITIONAL"
+            : "CONDITIONAL"
+          : "NOT_OBSERVED",
+      !p
+        ? "NOT_RUN"
+        : p.repeatDelta
+          ? "UNSTABLE"
+          : p.changedBytes
+            ? f.role === "preview"
+              ? "PREVIEW_RESPONSE"
+              : "LOCAL_RESPONSE"
+            : "NO_RESPONSE",
+      "BLOCKED_REFERENCE",
     ]);
   }
 }
@@ -184,7 +243,9 @@ for (let r of [...specs, ...recipes]) {
     asks.push(
       "TIDAL 320×480 · cùng SHA, crop đầy đủ. Ghi mode, seed, playhead, trạng thái lưu riêng. Hai PNG gốc và PNG từng tầng, ROI watermark theo file.",
     );
-  const fieldsMissing = [];
+  const fieldsMissing = e
+    ? []
+    : ["UNKNOWN_DENOMINATOR · capture full footer panel"];
   for (const [fixture, group] of Object.entries(w)) {
     let item = group.results[id];
     assert.equal(item.delta, 0);
@@ -213,7 +274,7 @@ for (let r of [...specs, ...recipes]) {
         child = preset ? node.layers[l.render - 1] : node;
       assert.equal(child.id, l.id);
       for (const c of l.controls) {
-        const b = mapping(s, c, a[c.order]),
+        const b = mapping(s, c, l.controls),
           raw = b.path
             ?.split("+")
             .map((k) =>
@@ -281,14 +342,23 @@ for (let r of [...specs, ...recipes]) {
     output:
       (byId.length ? "LOCAL_PASS × " + byId.length : "NOT_RUN") +
       " · " +
-      (native.length ? "APPEARANCE_ONLY" : "BLOCKED_REFERENCE") +
+      (native.length
+        ? native
+            .map((n) => (n.synthetic ? "SYNTHETIC " : "") + n.verdict)
+            .join(", ")
+        : "BLOCKED_REFERENCE") +
+      (arc.some((a) => a.id === id && a.previewEqual)
+        ? " · ARC UI ↔ PNG LOCAL_PASS"
+        : "") +
       (holdout
         ? " · TIDAL UI ↔ PNG " +
           (holdout.previewEqual ? "LOCAL_PASS" : "FAIL") +
           (holdout.nodeEqual ? "" : " · Node differs")
         : ""),
     observation: e ? "REFERENCE_PREVIEW · v3" : "BLOCKED_REFERENCE",
-    state: "UNKNOWN",
+    state: native.some((n) => !n.synthetic && n.referenceState === "VERIFIED")
+      ? "VERIFIED_CASES_ONLY"
+      : "UNKNOWN",
     source: old.source,
     missing: fieldsMissing,
     asks,
@@ -297,7 +367,7 @@ for (let r of [...specs, ...recipes]) {
     prefixes: prefixes.map((o) => ({
       fixture: o.fixture,
       key: o.key,
-      firstDeltaVersus03: o.v3?.firstDelta,
+      firstDeltaVersus04: o.v4?.firstDelta,
       noResponse: o.prefix
         .filter((p) => !p.roi.changed)
         .map((p) => p.render + " " + p.effect),
@@ -315,6 +385,7 @@ const col = [
   "recipe",
   "output",
   "observation",
+  "state",
   "still",
   "missing",
   "asks",
@@ -348,6 +419,15 @@ csv(
     "Changed bytes",
     "Repeat delta",
     "Options tested",
+    "Descriptor ID",
+    "Group",
+    "Axes",
+    "UI widget",
+    "Role",
+    "Local conversion",
+    "UI presence",
+    "Behavior",
+    "Native outcome",
   ],
   local,
 );
@@ -401,6 +481,16 @@ const addOnly = fields.filter((f) => f.widget.includes("dropdown"));
 const totals = {
   run,
   ids: inventory.length,
+  explorePresets: recipes.filter((r) => explore.ids.includes(r.ref)).length,
+  footer: recipes.filter((r) => !explore.ids.includes(r.ref)).map((r) => r.ref),
+  uiVerifiedDescriptors: seen.size,
+  historicalOverrides: overrides.length,
+  unknownOverrideFrame: overrides.filter((r) => r.frame === "UNKNOWN").length,
+  observedInstances: recipes.reduce(
+    (n, r) => n + (obs[r.ref]?.ui.length || 0),
+    0,
+  ),
+  independentInstances: recipes.reduce((n, r) => n + r.node.layers.length, 0),
   explore: explore.ids.length,
   added: explore.ids.filter((id) => !inventory.some((r) => r.id === id)),
   missing: inventory
@@ -424,6 +514,11 @@ const totals = {
   previewsFromV3: inventory.filter((r) => r.observation.startsWith("REFERENCE"))
     .length,
   resets: Object.keys(reset).length,
+  arcDownloads: arc.length,
+  arcPreviewPass: arc.filter((t) => t.previewEqual).length,
+  arcNodeDifferences: arc.filter((t) => !t.nodeEqual).map((t) => t.id),
+  domFields: local.filter((r) => r[26] === "DOM_AT_ADD").length,
+  rendererLock,
   tidalDownloads: tidal.length,
   tidalPreviewPass: tidal.filter((t) => t.previewEqual).length,
   tidalNodeDifferences: tidal.filter((t) => !t.nodeEqual).map((t) => t.id),
@@ -432,12 +527,113 @@ const totals = {
   prefixUnchanged: outcomes
     .flatMap((c) => c.prefix || [])
     .filter((p) => !p.roi.changed).length,
-  appearance: Object.keys(downloads.cases).length,
+  appearance: Object.values(downloads.cases).filter(
+    (n) => !n.synthetic && n.verdict === "APPEARANCE_ONLY",
+  ).length,
   reference: downloads.status,
-  referenceExact: 0,
-  verifiedVendorState: 0,
+  referenceExact: Object.values(downloads.cases).filter(
+    (c) => !c.synthetic && c.verdict === "PIXEL_EXACT",
+  ).length,
+  matchedStatePNG: Object.values(downloads.cases).filter(
+    (c) => !c.synthetic && c.referenceState === "VERIFIED",
+  ).length,
+  synthetic: Object.values(downloads.cases)
+    .filter((c) => c.synthetic)
+    .map((c) => c.verdict),
+  verifiedVendorState: Object.values(downloads.cases).filter(
+    (c) => !c.synthetic && c.referenceState === "VERIFIED",
+  ).length,
 };
 report("summary.json", totals);
+report(
+  "contract.json",
+  specs.map((s) => ({
+    id: s.ref,
+    still: s.mode,
+    groups: contracts[s.id],
+    native: fields.filter((r) => r.source === s.ref),
+    reset: reset[s.ref],
+    modeScenarios: variants.filter((v) => v.id === s.ref),
+    localProbes: probes[s.id]?.controls,
+  })),
+);
+csv(
+  "instances",
+  [
+    "Preset",
+    "Instance",
+    "Render",
+    "UI",
+    "Effect",
+    "Local enabled",
+    "Archived",
+    "Blend",
+    "Opacity",
+    "Masks in order",
+    "Internal blend",
+    "Scan",
+    "Local parameters",
+    "Observed enabled",
+    "Observed archived",
+    "Observed blend",
+    "Observed opacity",
+    "Observed crop",
+    "Observed wrapper",
+    "Mask observations by owner name",
+    "Historical override (snapshot only)",
+    "Local asset status",
+    "Frame observed",
+    "Saved native",
+    "Panel",
+    "Binding candidates",
+    "Unresolved",
+    "Native outcome",
+  ],
+  recipes.flatMap((r) =>
+    r.node.layers.map((l, j) => {
+      const a = obs[r.ref]?.ui.find((o) => o.render === j + 1),
+        rows = instances.filter((i) => i[0] === r.ref && i[1] === a?.instance);
+      return [
+        r.ref,
+        a?.instance ?? r.ref + "." + j,
+        j + 1,
+        a?.ui,
+        specs[l.id].ref,
+        l.enabled,
+        l.archived ?? false,
+        l.blend,
+        l.opacity,
+        l.masks,
+        l.params.InternalBlend,
+        l.params.Scan,
+        l.params,
+        a?.enabled,
+        a?.archived,
+        a?.blend,
+        a?.opacity,
+        obs[r.ref]?.crop,
+        obs[r.ref]?.group,
+        obs[r.ref]?.masks.filter((m) => m.ownerTitle === a?.name),
+        overrides.find((o) => o.ref === r.ref && o.instance === a?.instance),
+        l.params.Scan
+          ? "RELINK"
+          : l.id === 73
+            ? "SYSTEM_FONT"
+            : [16, 17, 18, 21, 22, 55, 61, 75].includes(l.id)
+              ? "INDEPENDENT_SUBSTITUTE"
+              : "NO_EXTERNAL_ASSET",
+        a?.frame,
+        "UNKNOWN",
+        a ? "OBSERVED" : "UNKNOWN_DENOMINATOR",
+        a ? rows.filter((i) => i[12] === "CANDIDATE").length : null,
+        a
+          ? rows.filter((i) => ["UNKNOWN", "BLOCKED"].includes(i[12])).length
+          : "UNKNOWN_DENOMINATOR",
+        "BLOCKED_REFERENCE",
+      ];
+    }),
+  ),
+);
 report("cases.json", cases);
 report("inventory.json", inventory);
 const escape = (x) =>
@@ -447,7 +643,7 @@ const escape = (x) =>
     .replaceAll(">", "&gt;");
 fs.writeFileSync(
   root + "index.html",
-  `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raster · QA 04</title><style>body{background:#181818;color:#eee;font:14px/1.55 system-ui;margin:3vw}a,summary,th{color:#dbfd78}table{border-collapse:collapse}td,th{padding:10px;vertical-align:top;text-align:left;border-bottom:1px solid #444}th{position:sticky;top:0;background:#222}td:first-child{min-width:200px}td:nth-child(4){width:33%}input{padding:12px;width:300px;margin:16px 0}details{max-width:27vw;font-size:12px}summary{cursor:pointer}</style><h1>Raster · QA 04</h1><p>${run} · 220 ID · ${cases.length} ca nội bộ · ${totals.appearance} mẫu ngoại hình · 0 PNG hãng đã xác nhận cùng trạng thái.</p><p>Panel tham chiếu từ v3. Mở từng ID để xem phần còn thiếu. LOCAL_PASS chỉ so RGBA preview đầy đủ với PNG Raster.</p>${["matrix", "fields", "settings", "controls", "review"].map((k) => '<a href="' + k + '.csv">' + k + ".csv</a>").join("　")}<p><a href="cases.json">Ca Worker</a> · <a href="inventory.json">Graph và yêu cầu capture</a> · <a href="summary.json">Tổng hợp</a>${outcomes.length ? ' · <a href="outcome.json">Prefix và ROI</a>' : ""}</p><input placeholder="Lọc ID, tên hoặc trạng thái…" oninput="for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())"><table><thead><tr><th>ID</th><th>UX</th><th>Control</th><th>Recipe</th><th>Output</th></tr></thead><tbody>${inventory
+  `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raster · QA 05</title><style>body{background:#181818;color:#eee;font:14px/1.55 system-ui;margin:3vw}a,summary,th{color:#dbfd78}table{border-collapse:collapse}td,th{padding:10px;vertical-align:top;text-align:left;border-bottom:1px solid #444}th{position:sticky;top:0;background:#222}td:first-child{min-width:200px}td:nth-child(4){width:33%}input{padding:12px;width:300px;margin:16px 0}details{max-width:27vw;font-size:12px}summary{cursor:pointer}</style><h1>Raster · QA 05</h1><p>${run} · 220 ID · ${cases.length} ca nội bộ · ${totals.appearance} mẫu ngoại hình · ${totals.matchedStatePNG} PNG hãng cùng trạng thái · ${totals.referenceExact} PIXEL_EXACT. Synthetic ${totals.synthetic.join(", ")}</p><p>Panel tham chiếu từ v3. Mở từng ID để xem phần còn thiếu. LOCAL_PASS chỉ so RGBA preview đầy đủ với PNG Raster.</p>${["matrix", "instances", "fields", "settings", "controls", "review"].map((k) => '<a href="' + k + '.csv">' + k + ".csv</a>").join("　")}<p><a href="contract.json">Inspector</a> · <a href="cases.json">Ca Worker</a> · <a href="inventory.json">Graph và yêu cầu capture</a> · <a href="summary.json">Tổng hợp</a>${outcomes.length ? ' · <a href="outcome.json">Prefix và ROI</a>' : ""}</p><input placeholder="Lọc ID, tên hoặc trạng thái…" oninput="for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())"><table><thead><tr><th>ID</th><th>UX</th><th>Control</th><th>Recipe</th><th>Output</th></tr></thead><tbody>${inventory
     .map(
       (r) =>
         "<tr><td>" +

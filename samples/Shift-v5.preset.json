@@ -1,0 +1,212 @@
+{
+  "kind": "preset",
+  "version": 5,
+  "renderer": "raster-5",
+  "layers": [
+    {
+      "name": "Shift",
+      "enabled": true,
+      "opacity": 1,
+      "blend": "Normal",
+      "masks": [],
+      "layers": [
+        {
+          "name": "Noise",
+          "enabled": true,
+          "opacity": 0.095,
+          "blend": "Normal",
+          "masks": [],
+          "id": 76,
+          "params": {
+            "Amount": 1.25,
+            "Size": 0.5,
+            "Chroma": 0.2,
+            "Seed": 0,
+            "Shadows": 1,
+            "Mids": 1,
+            "Highlights": 1
+          }
+        },
+        {
+          "name": "Curves",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 2,
+          "params": {
+            "Master": [
+              [
+                0,
+                10.56
+              ],
+              [
+                28.97,
+                21.77
+              ],
+              [
+                61.68,
+                64.76
+              ],
+              [
+                80.37,
+                83.46
+              ],
+              [
+                100,
+                99.34
+              ]
+            ],
+            "Red": [
+              [
+                5.61,
+                0
+              ],
+              [
+                53.27,
+                55.42
+              ],
+              [
+                100,
+                100
+              ]
+            ],
+            "Green": [
+              [
+                3.27,
+                0
+              ],
+              [
+                55.61,
+                53.55
+              ],
+              [
+                100,
+                100
+              ]
+            ],
+            "Blue": [
+              [
+                4.21,
+                0
+              ],
+              [
+                24.77,
+                23.64
+              ],
+              [
+                67.76,
+                75.98
+              ],
+              [
+                100,
+                100
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Halftone screen",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 60,
+          "params": {
+            "Frequency": 145,
+            "InkMix": 0.18,
+            "Gain": 0.05,
+            "Shape": "Round",
+            "Paper": "#f0f2f5",
+            "Opaque": true,
+            "Black": 0.97,
+            "C": true,
+            "CAngle": 15,
+            "CInk": "#345577",
+            "M": true,
+            "MAngle": 75,
+            "MInk": "#d43871",
+            "Y": true,
+            "YAngle": 0,
+            "YInk": "#f6b33c",
+            "K": true,
+            "KAngle": 45,
+            "KInk": "#29282e",
+            "InkLimit": 4,
+            "Ragged": 0.045,
+            "Seed": 27,
+            "COffsetX": 0,
+            "COffsetY": 0,
+            "CCoverage": 0.71,
+            "MOffsetX": 0,
+            "MOffsetY": 0,
+            "MCoverage": 0.84,
+            "YOffsetX": 0,
+            "YOffsetY": 0,
+            "YCoverage": 0.76,
+            "KOffsetX": 0,
+            "KOffsetY": 0,
+            "KCoverage": 1
+          }
+        },
+        {
+          "name": "Grid split",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 35,
+          "params": {
+            "Density": 4,
+            "Aspect": 0,
+            "UVx": 2,
+            "UVy": -2,
+            "Seed": 155,
+            "Scale": 1,
+            "Rotate": 0,
+            "Wrap": false,
+            "Layout": "Mapped",
+            "Offsets": "0.02,-0.82 0.38,-0.18 -0.88,0 -0.06,0 0,0.5 0.023,-0.461 -0.58,0.14 -0.46,0 0.59,-0.652 0.35,-0.242 0.023,0.074 -0.027,-0.117 0.598,0.11 0.81,0.203 0.336,-0.113 -0.65,-0.18",
+            "Guide": "Lattice",
+            "Stroke": 2.9,
+            "Gap": 4,
+            "Color": "#ffffff",
+            "StretchX": 1,
+            "StretchY": 1,
+            "Irregularity": 0,
+            "Variation": 0,
+            "Hidden": 0,
+            "Background": "#181818",
+            "Reveal": false,
+            "Marker": "Off",
+            "MarkerColor": "#ff3654",
+            "MarkerSize": 4,
+            "MergeCutoff": 0,
+            "MergeSource": "Lightness",
+            "MergeInvert": false,
+            "MergeDepth": 5,
+            "Activation": 1,
+            "ActivationSource": "Random",
+            "ActivationInvert": false,
+            "ActivationSoftness": 0,
+            "TransformSource": "Random",
+            "HideSource": "Random",
+            "HideInvert": false,
+            "ShowHidden": true,
+            "ShowVisible": true,
+            "BackgroundSource": "Random",
+            "BackgroundCutoff": 1,
+            "BackgroundInvert": false,
+            "NoiseSize": 1
+          }
+        }
+      ]
+    }
+  ],
+  "crop": [
+    0,
+    0,
+    1,
+    1
+  ]
+}

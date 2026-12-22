@@ -32,12 +32,12 @@ export const lock = {
     restorationMismatch: 0,
     reference: "BLOCKED_REFERENCE",
     holdout:
-      "384x512. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical.",
+      "ARC 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical.",
   },
 };
 if (process.argv.includes("--freeze"))
   fs.writeFileSync(
-    "qa/v4/lock.json",
+    "qa/v5/lock.json",
     JSON.stringify({ ...lock, frozenAt: new Date().toISOString() }, null, 2),
     { flag: "wx" },
   );

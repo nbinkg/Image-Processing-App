@@ -106,6 +106,9 @@ try {
     await page.click("[data-key=e3]");
     await page.fill('input[type=number][data-field="params.Exposure"]', "0.6");
     await page.keyboard.press("Enter");
+    await page.click("[data-key=e72]");
+    await page.click("[data-key=e76]");
+    stats.stack = ["Exposure .6", "Gaussian blur", "Noise"];
     await ready();
     await page.click("[data-tool=media]");
     await page.click("#selectAll");
@@ -128,7 +131,7 @@ try {
       });
       window.begin = performance.now();
     });
-    const req = page.waitForEvent("download", { timeout: 300000 });
+    const req = page.waitForEvent("download", { timeout: 650000 });
     await page.click("#go");
     const dl = await req;
     const filePath = dir + "result.zip";

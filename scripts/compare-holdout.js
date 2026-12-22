@@ -1,16 +1,16 @@
-// Local re-render of our own TIDAL artwork through both working trees.
+// Local re-render of our own ARC artwork through both working trees.
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { readFileSync, writeFileSync } from "node:fs";
 import { root, artifact } from "./case.js";
-import { render } from "../.private/v3-base/app/src/render.js";
-import { graph } from "../.private/v3-base/app/src/graph.js";
-import { recipes } from "../.private/v3-base/app/src/recipes.js";
+import { render } from "../.private/base04/app/src/render.js";
+import { graph } from "../.private/base04/app/src/graph.js";
+import { recipes } from "../.private/base04/app/src/recipes.js";
 import { decode, encode } from "fast-png";
 globalThis.OffscreenCanvas = createCanvas;
 const out = JSON.parse(readFileSync(root + "outcome.json")).filter(
-    (r) => r.fixture === "tidal4.png" && r.repeat === 1,
+    (r) => r.fixture === "arc5.png" && r.repeat === 1,
   ),
-  src = decode(readFileSync("samples/tidal4.png"));
+  src = decode(readFileSync("samples/arc5.png"));
 for (let sheet = 0; sheet < 2; sheet++) {
   const c = createCanvas(1248, 733),
     ctx = c.getContext("2d");
@@ -24,8 +24,8 @@ for (let sheet = 0; sheet < 2; sheet++) {
     ctx.font = "bold 16px sans-serif";
     ctx.fillText(o.id.slice(7).toUpperCase(), x, y + 16);
     ctx.font = "14px sans-serif";
-    ctx.fillText("0.3", x, y + 37);
-    ctx.fillText("0.4", x + 202, y + 37);
+    ctx.fillText("0.4", x, y + 37);
+    ctx.fillText("0.5", x + 202, y + 37);
     ctx.drawImage(
       await loadImage(Buffer.from(encode(old))),
       x,
@@ -41,8 +41,5 @@ for (let sheet = 0; sheet < 2; sheet++) {
       297,
     );
   }
-  writeFileSync(
-    root + "tidal-" + (sheet + 1) + ".png",
-    c.toBuffer("image/png"),
-  );
+  writeFileSync(root + "arc-" + (sheet + 1) + ".png", c.toBuffer("image/png"));
 }

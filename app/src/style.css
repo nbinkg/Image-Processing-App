@@ -1376,3 +1376,215 @@ fieldset:disabled .control {
   outline: 1px solid currentColor;
   outline-offset: -1px;
 }
+.toolGroup {
+  border-top: 1px solid #ffffff17;
+  padding: 4px 0 7px;
+}
+.toolGroup > summary {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  padding: 9px 0;
+  color: #c8c9ce;
+}
+.toolGroup > summary:hover {
+  color: #dbfd78;
+}
+.axisPad {
+  margin: 8px auto;
+  position: relative;
+  touch-action: none;
+  background: #16171a;
+  border: 1px solid #ffffff2a;
+  width: 96px;
+  aspect-ratio: 1;
+  cursor: crosshair;
+  background-image:
+    linear-gradient(90deg, transparent 49.5%, #ffffff33 50%, transparent 51%),
+    linear-gradient(transparent 49.5%, #ffffff33 50%, transparent 51%);
+}
+.axisPad.angle,
+.axisPad.wheel {
+  border-radius: 100%;
+  width: 74px;
+}
+.axisPad.wheel {
+  width: 106px;
+  background:
+    radial-gradient(#808080, transparent 70%),
+    conic-gradient(
+      from 90deg,
+      #ff4242,
+      #bfbf01,
+      #42ff42,
+      #01bfbf,
+      #4242ff,
+      #bf01bf,
+      #ff4242
+    );
+}
+.axisPad:after {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  content: "";
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow:
+    0 0 2px black,
+    inset 0 0 2px black;
+}
+#ramp .mid {
+  position: absolute;
+  top: -8px;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #444;
+  background: white;
+  transform: translate(-50%, -50%) rotate(45deg);
+  cursor: ew-resize;
+  touch-action: none;
+}
+#ramp {
+  margin-top: 18px;
+}
+.segments,
+.patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 6px 0;
+}
+.segments button,
+.patterns button {
+  font-size: 10px;
+  padding: 4px 6px;
+  min-height: 24px;
+  height: auto;
+  border: 1px solid #ffffff18;
+}
+.patterns button {
+  color: #fff;
+  text-shadow: 0 1px 2px #111;
+  width: 30px;
+  background: repeating-conic-gradient(
+      #fff 0 calc(var(--tone) * 25%),
+      #29292b 0 25%
+    )
+    0/6px 6px;
+}
+.segments [aria-pressed="true"],
+.patterns [aria-pressed="true"],
+#inspector button[aria-pressed="true"] {
+  border: 1px solid #ceff72;
+  color: #ceff72;
+}
+.interval {
+  height: 4px;
+  margin: 7px;
+  background: linear-gradient(
+    90deg,
+    #555 var(--a),
+    #ceff72 var(--a),
+    #ceff72 var(--b),
+    #555 var(--b)
+  );
+}
+.scanThumb {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.skip {
+  position: fixed;
+  left: 8px;
+  top: -200px;
+  z-index: 30;
+  padding: 10px;
+  background: #151515;
+  color: #ceff72;
+}
+.skip:focus {
+  top: 6px;
+}
+body.compact .toolGroup .control {
+  margin-block: 3px;
+  min-height: 22px;
+}
+@media (max-width: 979px) {
+  .status #one,
+  .status #fit {
+    display: inline-flex !important;
+    min-width: 32px;
+    padding: 2px;
+    font-size: 10px;
+  }
+  .status {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  #handles button:after,
+  #bounds i:after,
+  #ramp i:after {
+    position: absolute;
+    content: "";
+    inset: -10px;
+  }
+  #inspector .toolGroup button {
+    min-height: 32px;
+  }
+  #inspector .toolGroup #ramp .mid {
+    min-height: 12px;
+  }
+}
+.interval {
+  position: relative;
+  margin: 14px 8px;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.interval:before,
+.interval:after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: var(--a);
+  transform: translateX(-50%);
+  border: 1px solid #181818;
+  border-radius: 50%;
+  background: #eee;
+  width: 11px;
+  height: 11px;
+}
+.interval:after {
+  left: var(--b);
+}
+.toolGroup [data-contract] {
+  min-width: 0;
+}
+.toolGroup .segments button {
+  white-space: normal;
+}
+@media (pointer: coarse) {
+  .toolGroup input[type="range"] {
+    border-block: 10px solid transparent;
+    background-clip: content-box;
+    height: 24px;
+  }
+  .interval {
+    height: 10px;
+  }
+  .interval:before,
+  .interval:after {
+    width: 16px;
+    height: 16px;
+  }
+}

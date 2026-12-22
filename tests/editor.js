@@ -481,6 +481,10 @@ try {
     assert.equal((await project()).layers[0].masks[0].enabled, false);
     await click("#undo");
     await ready();
+    assert.notEqual(await preview(), normal);
+    assert.equal((await project()).maskIndex, 0);
+    await click("[data-op=preview]");
+    await ready();
     assert.equal(await preview(), normal);
     await click("[data-tool=media]");
     for (let n of [1, 0]) {
@@ -499,9 +503,13 @@ try {
     await click("#go");
     await page.waitForSelector("#job0 a");
     let partial = unzipSync(await get("#cancel", "partial.zip"));
-    assert.equal(Object.keys(partial).length, 1);
+    assert.equal(Object.keys(partial).length, 2);
+    assert.equal(sha(decode(Object.values(partial)[0]).data), raw);
+    await click("#cancel");
     assert.equal(await preview(), normal);
-    console.log("PASS media A/B/A, red overlay, ZIP 2/3, cancel 1/2");
+    console.log(
+      "PASS media A/B/A, red overlay, ZIP 2/3, cancel finishes current",
+    );
     await click("[data-tool=explore]");
     await click("[data-star=e3]");
     await click("#bookmark");
@@ -619,6 +627,7 @@ try {
       const slider = el('input[type=range][data-field="params.Stroke"]');
       await slider.scrollIntoViewIfNeeded();
       let bounds = await slider.boundingBox();
+      assert.ok(bounds.width > 60);
       await page.evaluate(() => {
         const frame = document.querySelector("#frame"),
           control = document.querySelector(
@@ -637,7 +646,10 @@ try {
         );
         new MutationObserver(() => {
           if (frame.dataset.resolution === "draft" && first != null) {
-            stats.draft.push(performance.now() - first);
+            let since = first;
+            requestAnimationFrame(() =>
+              stats.draft.push(performance.now() - since),
+            );
             first = null;
           }
           if (frame.dataset.resolution === "full" && stats.release)
@@ -658,6 +670,18 @@ try {
           x + bounds.width * (0.38 + 0.34 * Math.sin(moves * 0.17)),
           y,
         );
+        if (moves === 34) {
+          const check = await page.evaluate(() => {
+            const f = document.getElementById("frame"),
+              before = f.getBoundingClientRect().width;
+            document.getElementById("plus").click();
+            return (stats.zoom = {
+              resolution: f.dataset.resolution,
+              ratio: f.getBoundingClientRect().width / before,
+            });
+          });
+          assert.ok(Math.abs(check.ratio - 1.25) < 0.002);
+        }
         moves++;
       }
       const elapsed = performance.now() - started;
@@ -672,7 +696,7 @@ try {
       }
       metrics.durationMs = elapsed;
       metrics.moves = moves;
-      assert.ok(metrics.draft.length > 0);
+      assert.ok(metrics.raf.length > 30 && metrics.draft.length > 2);
       metrics.inputToRafP95 = p95(metrics.raf);
       metrics.draftP95 = p95(metrics.draft);
       metrics.rgba = sha(actual.data);

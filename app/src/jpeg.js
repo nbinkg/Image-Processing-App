@@ -1,4 +1,4 @@
-// Independent spatial JPEG simulation. Orthonormal separable 8x8 DCT, full-resolution chroma.
+// Independent spatial JPEG simulation. Orthonormal separable 8x8 DCT, optional subsampled chroma.
 // Frequency weights are Raster's, not an extracted encoder table or bitstream.
 import { rand, clamp } from "./core.js";
 const basis = Float64Array.from({ length: 64 }, (_, i) => {
@@ -37,24 +37,42 @@ export function jpeg(d, w, h, p) {
       );
     }),
   );
-  for (let y = 0; y < h; y += 8)
-    for (let x = 0; x < w; x += 8) {
-      const bx = Math.floor(x / p.Block),
-        by = Math.floor(y / p.Block);
-      for (let j = 0; j < 64; j++) {
-        const i =
-            4 *
-            (Math.min(h - 1, y + (j >> 3)) * w + Math.min(w - 1, x + (j & 7))),
-          r = d[i],
-          g = d[i + 1],
-          b = d[i + 2];
-        planes[0][j] = 0.299 * r + 0.587 * g + 0.114 * b - 128;
-        planes[1][j] = -0.168736 * r - 0.331264 * g + 0.5 * b;
-        planes[2][j] = 0.5 * r - 0.418688 * g - 0.081312 * b;
-      }
-      for (let ch = 0; ch < 3; ch++) {
+  // Each chroma DCT spans sixteen source pixels per axis in 4:2:0.
+  const chroma = p.Sampling === "4:2:0" ? 2 : 1;
+  const widths = [w, Math.ceil(w / chroma), Math.ceil(w / chroma)];
+  const values = widths.map(
+    (width, k) => new Float32Array(width * Math.ceil(h / (k ? chroma : 1))),
+  );
+  for (let ch = 0; ch < 3; ch++) {
+    const step = ch ? chroma : 1,
+      W = widths[ch],
+      H = Math.ceil(h / step);
+    for (let y = 0; y < H; y += 8)
+      for (let x = 0; x < W; x += 8) {
+        const bx = Math.floor((x * step) / p.Block),
+          by = Math.floor((y * step) / p.Block);
         const a = planes[ch],
           target = p.Target === "Both" || (ch ? "Chroma" : "Luma") === p.Target;
+        for (let j = 0; j < 64; j++) {
+          let v = 0;
+          for (let m = 0; m < step; m++)
+            for (let n = 0; n < step; n++) {
+              const i =
+                4 *
+                (Math.min(h - 1, (y + (j >> 3)) * step + m) * w +
+                  Math.min(w - 1, (x + (j & 7)) * step + n));
+              const r = d[i],
+                g = d[i + 1],
+                b = d[i + 2];
+              v +=
+                ch === 0
+                  ? 0.299 * r + 0.587 * g + 0.114 * b - 128
+                  : ch === 1
+                    ? -0.168736 * r - 0.331264 * g + 0.5 * b
+                    : 0.5 * r - 0.418688 * g - 0.081312 * b;
+            }
+          a[j] = v / (step * step);
+        }
         transform8(a, tmp);
         for (let j = 0; j < 64; j++) {
           const orig = tables[ch][j],
@@ -73,22 +91,29 @@ export function jpeg(d, w, h, p) {
             n += Math.round(
               (rand(bx, by, j + p.Seed + 300) - 0.5) * (j ? 9 : 85),
             );
+          if (j && Math.hypot(j & 7, j >> 3) > (1 - p.DetailLoss) * 10) n = 0;
           a[j] = n * (p.Dequantize ? decoder : 1);
         }
         if (p.InverseDCT) transform8(a, tmp, true);
+
+        const dropped =
+          target && rand(bx, by, p.Seed + 400 + ch) < p.DropBlocks;
+        for (let j = 0; j < 64; j++) {
+          let xx = x + (j & 7),
+            yy = y + (j >> 3);
+          if (xx < W && yy < H) values[ch][yy * W + xx] = dropped ? 0 : a[j];
+        }
       }
-      for (let j = 0; j < 64; j++) {
-        let xx = x + (j & 7),
-          yy = y + (j >> 3);
-        if (xx >= w || yy >= h) continue;
-        let i = 4 * (yy * w + xx),
-          Y = planes[0][j] + 128,
-          Cb = planes[1][j],
-          Cr = planes[2][j];
-        out[i] = p.ToRGB ? Y + 1.402 * Cr : Y;
-        out[i + 1] = p.ToRGB ? Y - 0.344136 * Cb - 0.714136 * Cr : Cb + 128;
-        out[i + 2] = p.ToRGB ? Y + 1.772 * Cb : Cr + 128;
-      }
+  }
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      const k = Math.floor(y / chroma) * widths[1] + Math.floor(x / chroma),
+        Y = values[0][y * w + x] + 128,
+        Cb = values[1][k],
+        Cr = values[2][k];
+      out[i] = p.ToRGB ? Y + 1.402 * Cr : Y;
+      out[i + 1] = p.ToRGB ? Y - 0.344136 * Cb - 0.714136 * Cr : Cb + 128;
+      out[i + 2] = p.ToRGB ? Y + 1.772 * Cb : Cr + 128;
     }
   return out;
 }

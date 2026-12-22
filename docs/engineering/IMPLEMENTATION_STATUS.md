@@ -40,3 +40,7 @@ Trạng thái verification. Không phát hành.
 ### Raster 0.4 · 22/12/2026 · verification
 
 [Run trên macOS](../../qa/v4/README.md) từ 6dad42a qua 50 test và build sạch tái lập HTML. Chrome kiểm Media, preset, focus, relink, mobile, keyboard, 4K và batch. [220 ID](../../qa/v4/runs/qa4-6dad42a-01/index.html) có 660 phép so nội bộ, 219 lượt tải project và PNG offline, Frame Drop bypass. [TIDAL](../../qa/v4/runs/qa4-6dad42a-01/tidal-ui.json) có 12 PNG khớp canvas Chrome, Receipt khác Node. [Hai đối chiếu](../../qa/v4/runs/qa4-6dad42a-01/downloads.json) chỉ có giá trị ngoại hình, chưa xác minh parity. Chưa phát hành.
+
+## Raster 0.5 · 22/12/2026 · verification
+
+[CI local](../../qa/v5/logs/ci05.log) và [bộ test bổ sung](../../qa/v5/logs/supp05.log) qua trên macOS Chrome. Graph 5 mở 220 graph v4 qua bản sao. [Inspector](../../qa/v5/runs/qa5-13cbc1e-01/panels5.json) ghi 842 field, 135 trạng thái. Kiểm preset 249/250 layer, độ sâu 8, 4K xuất sau kéo, 20 PNG 4K nén gói ZIP, 219 project/PNG qua HTML. [Kết quả và giới hạn](../../qa/v5/README.md) gồm 2 ca đối chiếu ngoại hình, 0 reference cùng state. Chưa kiểm thiết bị thật, Windows, Safari hoặc parity hãng.

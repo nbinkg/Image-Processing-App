@@ -1,9 +1,17 @@
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
 export const hash = (b) => createHash("sha256").update(b).digest("hex");
+import { lock } from "./lock.js";
+export const rendererLock = hash(
+  JSON.stringify({
+    engine: lock.engine,
+    recipes: lock.recipes,
+    controls: lock.controls,
+  }),
+);
 export const run = process.env.RASTER_RUN || randomUUID().slice(0, 12);
 if (!/^[a-zA-Z0-9_-]{1,24}$/.test(run)) throw Error("Invalid RASTER_RUN");
-export const root = "qa/v4/runs/" + run + "/",
+export const root = "qa/v5/runs/" + run + "/",
   scratch = ".private/runs/" + run + "/";
 export function report(file, value) {
   fs.mkdirSync(root, { recursive: true });
@@ -27,6 +35,8 @@ export function identity(
     id,
     input,
     graph: hash(JSON.stringify(graph)),
+    rendererLock,
+    crop: graph.crop || [0, 0, 1, 1],
     size: width + "x" + height,
     run: runId,
     seed: seed ?? (seeds.length ? seeds.join(",") : "NA"),

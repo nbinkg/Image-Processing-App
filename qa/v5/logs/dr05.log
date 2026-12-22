@@ -1,0 +1,51 @@
+Downloaded chart 1 512 512 6501e5c3a372eb28a585e9997483f65d29309f5f7de676abc40a94906cf812a4
+Downloaded chart 5 512 512 342baf672e127f60034194a77995c2215d1e88a7e01ba2da9cd4eef503bf2a70
+PASS ordering, duplicate, selection, cancel, undo
+PASS media A/B/A, red overlay, ZIP 2/3, cancel finishes current
+PASS local storage favorite, save and update
+PASS curves, stops, perspective, scan, relink
+PASS mobile trial, commit, add, discard and layout
+4K 283.70000000018626 0.6000000005587935 3786.7000000001863
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+preset:shift APPEARANCE_ONLY 248410
+preset:abstract comics APPEARANCE_ONLY 248638
+{
+  run: 'qa5-13cbc1e-ui',
+  ids: 220,
+  explore: 219,
+  added: [],
+  missing: [ 'preset:pinkish off-white' ],
+  localCases: 0,
+  uiDownloads: 0,
+  localFields: 842,
+  localChanged: 0,
+  addRows: 973,
+  unknownAdd: 252,
+  settingRows: 10747,
+  unknownBindings: 3886,
+  blockedBindings: 176,
+  dropdowns: 88,
+  dropdownsWithSomeObserved: 88,
+  completeOptionLists: 0,
+  review: 165,
+  reviewWithProbe: 0,
+  previewsFromV3: 219,
+  resets: 0,
+  arcDownloads: 0,
+  arcPreviewPass: 0,
+  arcNodeDifferences: [],
+  domFields: 0,
+  rendererLock: 'b2db03c7a212e1c28ead8d1626255eeefef16b67673b37a5cb1fa92657d3587d',
+  tidalDownloads: 0,
+  tidalPreviewPass: 0,
+  tidalNodeDifferences: [],
+  outcomeRepeats: 0,
+  prefixChecks: 0,
+  prefixUnchanged: 0,
+  appearance: 2,
+  reference: 'APPEARANCE_ONLY',
+  referenceExact: 0,
+  matchedStatePNG: 0,
+  synthetic: [],
+  verifiedVendorState: 0
+}

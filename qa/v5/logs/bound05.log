@@ -1,0 +1,8 @@
+browser 77 boundaries 1622
+77 [ 'Frame drop' ]
+PASS Media A-D and D-A, Escape and empty space
+PASS Update B excludes A, no extra wrapper, Duplicate
+PASS Fold, eye, Escape on mask menu
+PASS Relink restores mask selection
+PASS Mobile repeated effect, cancel and single undo
+PASS {"browser":"159.0.8154.113","scope":"Sum RSS Chrome process tree, KiB, shared pages may be counted repeatedly","peakKiB":1025280,"replaced":100,"afterReplaceKiB":1018080,"history":"50 Undo + 50 Redo","startKiB":989568,"endKiB":1025280,"cards":1}

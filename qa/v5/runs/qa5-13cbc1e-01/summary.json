@@ -1,0 +1,55 @@
+{
+  "run": "qa5-13cbc1e-01",
+  "ids": 220,
+  "explorePresets": 142,
+  "footer": [
+    "preset:pinkish off-white"
+  ],
+  "uiVerifiedDescriptors": 842,
+  "historicalOverrides": 114,
+  "unknownOverrideFrame": 80,
+  "observedInstances": 832,
+  "independentInstances": 833,
+  "explore": 219,
+  "added": [],
+  "missing": [
+    "preset:pinkish off-white"
+  ],
+  "localCases": 660,
+  "uiDownloads": 219,
+  "localFields": 842,
+  "localChanged": 842,
+  "addRows": 973,
+  "unknownAdd": 252,
+  "settingRows": 10747,
+  "unknownBindings": 3886,
+  "blockedBindings": 176,
+  "dropdowns": 88,
+  "dropdownsWithSomeObserved": 88,
+  "completeOptionLists": 0,
+  "review": 165,
+  "reviewWithProbe": 105,
+  "previewsFromV3": 219,
+  "resets": 76,
+  "arcDownloads": 12,
+  "arcPreviewPass": 12,
+  "arcNodeDifferences": [
+    "preset:receipt"
+  ],
+  "domFields": 766,
+  "rendererLock": "b2db03c7a212e1c28ead8d1626255eeefef16b67673b37a5cb1fa92657d3587d",
+  "tidalDownloads": 12,
+  "tidalPreviewPass": 12,
+  "tidalNodeDifferences": [
+    "preset:receipt"
+  ],
+  "outcomeRepeats": 96,
+  "prefixChecks": 292,
+  "prefixUnchanged": 9,
+  "appearance": 2,
+  "reference": "APPEARANCE_ONLY",
+  "referenceExact": 0,
+  "matchedStatePNG": 0,
+  "synthetic": [],
+  "verifiedVendorState": 0
+}

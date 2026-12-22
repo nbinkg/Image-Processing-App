@@ -7,7 +7,8 @@ import { decode } from "fast-png";
 import { recipes } from "../app/src/recipes.js";
 import { graph } from "../app/src/graph.js";
 import { identity, root, artifact, hash, report } from "../scripts/case.js";
-const file = "samples/tidal4.png",
+const fresh = process.argv.includes("--new"),
+  file = fresh ? "samples/arc5.png" : "samples/tidal4.png",
   input = hash(fs.readFileSync(file)),
   rows = [];
 const cases = JSON.parse(fs.readFileSync(root + "outcome.json")).filter(
@@ -37,7 +38,8 @@ try {
   await click("#replace");
   await (await chooser).setFiles(file);
   await p.waitForFunction(
-    () => document.getElementById("filename").textContent === "tidal4.png",
+    (name) => document.getElementById("filename").textContent === name,
+    file.split("/").pop(),
   );
   await ready();
   for (const row of cases) {
@@ -76,7 +78,10 @@ try {
     });
     console.log(r.ref, "full canvas", same, "Node", row.hash === rgba);
   }
-  report("tidal-ui.json", { browser: browser.version(), rows });
+  report(fresh ? "arc-ui.json" : "tidal-ui.json", {
+    browser: browser.version(),
+    rows,
+  });
   assert.ok(rows.every((c) => c.previewEqual));
 } finally {
   await browser.close();

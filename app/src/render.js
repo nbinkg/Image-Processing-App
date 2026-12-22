@@ -4,9 +4,9 @@ import { spatial, print, sort } from "./spatial.js";
 import { bitmap, draw } from "./draw.js";
 import { blur } from "./blur.js";
 import { validate } from "./graph.js";
-function run(l, d, w, h, base, assets) {
+function visibleData(d) {
   // Normalize invisible samples before non-local reads, never on bypass.
-  if ([26, 28, 30, 32, 36, 56, 62].includes(l.id)) {
+  {
     let copy = false;
     for (let i = 0; i < d.length; i += 4)
       if (!d[i + 3] && (d[i] || d[i + 1] || d[i + 2])) {
@@ -17,6 +17,9 @@ function run(l, d, w, h, base, assets) {
         d[i] = d[i + 1] = d[i + 2] = 0;
       }
   }
+  return d;
+}
+function run(l, d, w, h, base, assets) {
   let id = l.id,
     args = [id, d, w, h, l.params, base, assets, blend];
   if ([2, 13, 35, 60].includes(id)) return core(...args);
@@ -32,6 +35,8 @@ function run(l, d, w, h, base, assets) {
 }
 export function blend(a, b, mode) {
   switch (mode) {
+    case "Hard Mix":
+      return a + b >= 255 ? 255 : 0;
     case "Hard Light":
       return b < 128
         ? (2 * a * b) / 255
@@ -158,8 +163,14 @@ export function crop(src, rect) {
   }
   return { width, height, data };
 }
-export function render(src, g, show = null, assets = {}) {
+export function render(src, g, show = null, assets = {}, debug = null) {
   validate(g);
+  assets = Object.fromEntries(
+    Object.entries(assets).map(([key, a]) => [
+      key,
+      { ...a, data: visibleData(a.data) },
+    ]),
+  );
   let { width: w, height: h, data: base } = crop(src, g.crop),
     maskPreview;
   function compose(list, d, path = "") {
@@ -178,9 +189,23 @@ export function render(src, g, show = null, assets = {}) {
         }
       }
       if (!l.enabled || l.opacity === 0 || l.id === 37) continue;
+      let active = l;
+      if (
+        !l.layers &&
+        ((debug?.uid === l.uid && debug) ||
+          l.params.DebugMask ||
+          l.params.ShowZones ||
+          l.params.ShowClipping)
+      ) {
+        const params = { ...l.params };
+        for (const key of ["DebugMask", "ShowZones", "ShowClipping"])
+          if (key in params) params[key] = false;
+        if (debug && debug.uid === l.uid) params[debug.key] = true;
+        active = { ...l, params };
+      }
       let top = l.layers
         ? compose(l.layers, d, ref + ".")
-        : run(l, d, w, h, base, assets);
+        : run(active, visibleData(d), w, h, visibleData(base), assets);
       if (l.opacity === 1 && l.blend === "Normal" && !l.masks.length) {
         d = top;
         continue;
@@ -193,14 +218,26 @@ export function render(src, g, show = null, assets = {}) {
           b = top[i + 3],
           alpha = mix(a, b, f);
         out[i + 3] = alpha;
-        let delta = l.blend === "Luminosity" ? lum(top, i) - lum(d, i) : 0;
+        const luminosity = l.blend === "Luminosity";
+        let L = 0,
+          target = 0,
+          scale = 1;
+        if (luminosity) {
+          const Y = (v) => 0.3 * v[i] + 0.59 * v[i + 1] + 0.11 * v[i + 2];
+          L = Y(d);
+          target = Y(top);
+          const lo = Math.min(d[i], d[i + 1], d[i + 2]) - L,
+            hi = Math.max(d[i], d[i + 1], d[i + 2]) - L;
+          if (target + lo < 0) scale = -target / lo;
+          if (target + hi > 255) scale = (255 - target) / hi;
+        }
         for (let k = 0; k < 3; k++) {
           let x = d[i + k],
             y = top[i + k],
             v = mix(
               y,
               l.blend === "Luminosity"
-                ? clamp(x + delta, 255)
+                ? target + (x - L) * scale
                 : blend(x, y, l.blend),
               a / 255,
             );

@@ -103,6 +103,10 @@ try {
           assert.ok(l.uid && !ids.has(l.uid), r.ref);
           ids.add(l.uid);
           delete l.uid;
+          for (const m of l.masks) {
+            assert.ok(m.uid);
+            delete m.uid;
+          }
           if (l.layers) strip(l.layers);
         }
       }

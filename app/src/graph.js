@@ -53,8 +53,8 @@ export const mask = (type = "Shape", props = {}) => ({
 });
 export const full = [0, 0, 1, 1];
 export const graph = (layers = [], crop = full) => ({
-  version: 4,
-  renderer: "raster-4",
+  version: 5,
+  renderer: "raster-5",
   layers,
   crop: [...crop],
 });
@@ -85,6 +85,14 @@ export function valid(c, v) {
       return typeof v === "string" && v.length <= 500;
     case "scan":
       return typeof v === "string" && v.length <= 512;
+    case "patterns":
+      return (
+        Array.isArray(v) &&
+        v.length > 0 &&
+        v.length <= 38 &&
+        new Set(v).size === v.length &&
+        v.every((x) => Number.isInteger(x) && num(x, 0, 37))
+      );
     case "stops":
       return (
         Array.isArray(v) &&
@@ -115,7 +123,7 @@ export function valid(c, v) {
   }
 }
 export function validate(g) {
-  check(g.version === 4 && g.renderer === "raster-4", "graph version");
+  check(g.version === 5 && g.renderer === "raster-5", "graph version");
   let [x, y, w, h] = g.crop;
   check(
     g.crop.length === 4 &&
@@ -144,6 +152,8 @@ export function validate(g) {
         Object.keys(l).every((k) =>
           [
             "uid",
+            "originPresetId",
+            "originRevision",
             "archived",
             "name",
             "enabled",
@@ -158,7 +168,9 @@ export function validate(g) {
       check(Array.isArray(l.masks) && l.masks.length <= 32, "mask list");
       for (let m of l.masks)
         check(
-          Object.keys(m).every((k) => Object.hasOwn(mask(), k)) &&
+          Object.keys(m).every(
+            (k) => k === "uid" || Object.hasOwn(mask(), k),
+          ) &&
             ["Shape", "Range", "Gradient", "Color"].includes(m.type) &&
             ["Add", "Subtract", "Intersect"].includes(m.operation) &&
             typeof m.enabled === "boolean" &&
@@ -213,7 +225,7 @@ export function validate(g) {
 export function unpack(data) {
   check(["project", "preset"].includes(data.kind), "file");
   let { version, renderer, layers, kind } = structuredClone(data);
-  if ([1, 2, 3].includes(version) && renderer === "raster-" + version) {
+  if ([1, 2, 3, 4].includes(version) && renderer === "raster-" + version) {
     function migrate(list, level = 0) {
       check(level < 9 && Array.isArray(list), "legacy group");
       for (let l of list) {
@@ -249,8 +261,8 @@ export function unpack(data) {
       }
     }
     migrate(layers);
-    version = 4;
-    renderer = "raster-4";
+    version = 5;
+    renderer = "raster-5";
   }
   const source = data.source ?? { name: "Original image (unnamed)" };
   let g = validate({

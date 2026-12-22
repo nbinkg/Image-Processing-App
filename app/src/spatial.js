@@ -37,6 +37,24 @@ function score(d, i, by, key) {
         : lum(d, i) / 255;
 }
 export function sort(d, w, h, p) {
+  if (p.Stage === "Before mask" && p.PatchAmount) {
+    const old = d;
+    d = d.slice();
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const u = Math.floor(x / p.PatchSize),
+          v = Math.floor(y / p.PatchSize);
+        if (rand(u, v, p.Seed) >= p.PatchAmount) continue;
+        const j = 4 * (y * w + x),
+          i = 4 * (y * w + ((x + Math.ceil(w * rand(u, v, p.Seed + 1))) % w));
+        for (let k = 0; k < 4; k++)
+          d[j + k] = mix(
+            old[j + k],
+            old[i + k],
+            p.PatchMode === "Mix" ? p.PatchAmount : 1,
+          );
+      }
+  }
   let o = d.slice(),
     a = p.Angle * rad,
     c = Math.cos(a),
@@ -66,7 +84,8 @@ export function sort(d, w, h, p) {
                   if (dest >= n) continue;
                   let pos = j + (dest - line) * (row ? w : 1) * 4;
                   let t = score(d, pos, p.MaskBy, key);
-                  if ((t >= p.Low && t <= p.High) === p.Invert) continue;
+                  if (!d[pos + 3] || (t >= p.Low && t <= p.High) === p.Invert)
+                    continue;
                   v += score(d, pos, p.SortBy, key);
                   count++;
                 }
@@ -97,12 +116,12 @@ export function sort(d, w, h, p) {
               );
           }
         };
-        if (p.Stage !== "After sort") patch(11);
+        if (p.Stage !== "After sort" && p.Stage !== "Before mask") patch(11);
         cells.sort(
           (x, y) =>
             (x.value - y.value) * Math.sign(row ? c : s) * (p.Reverse ? -1 : 1),
         );
-        if (p.Stage !== "Before sort") patch(17);
+        if (p.Stage !== "Before sort" && p.Stage !== "Before mask") patch(17);
         const indices = cells.flatMap(({ block, value }, z) =>
           block.map((j, i) => [
             j,
@@ -116,6 +135,7 @@ export function sort(d, w, h, p) {
             o[run[j] + k] =
               p.PatchMode === "Mix" &&
               p.Stage !== "Before sort" &&
+              p.Stage !== "Before mask" &&
               p.PatchAmount &&
               k < 3
                 ? mix(
@@ -125,6 +145,20 @@ export function sort(d, w, h, p) {
                       rand(Math.floor(j / p.PatchSize), b, p.Seed),
                   )
                 : d[indices[j][0] + k];
+        if (p.ColorMode !== "Original")
+          for (let j = 0; j < run.length; j++) {
+            const z = Math.floor(j / p.CellSize),
+              t =
+                p.ColorMode === "Random"
+                  ? rand(z, Math.floor(b / p.CellWidth), p.Seed)
+                  : Math.floor((j * p.ColorBands) / run.length) / p.ColorBands;
+            for (let k = 0; k < 3; k++)
+              o[run[j] + k] = mix(
+                o[run[j] + k],
+                127.5 * (1 + Math.cos(2 * Math.PI * (t - k / 3))),
+                p.ColorAmount,
+              );
+          }
         if (p.StripeMix)
           for (let j = 0; j < run.length; j++) {
             const from = run[j - (j % p.CellSize)];
@@ -150,7 +184,7 @@ export function sort(d, w, h, p) {
         (p.Breaks && rand(j, b, p.Seed) < p.Breaks)
       )
         flush();
-      if ((t >= p.Low && t <= p.High) !== p.Invert) run.push(i);
+      if (d[i + 3] && (t >= p.Low && t <= p.High) !== p.Invert) run.push(i);
       else if (run.length) flush();
     }
     flush();
@@ -172,7 +206,8 @@ function perspective(p) {
       y1 = y * Math.cos(ax),
       x1 = x * Math.cos(ay) + z0 * Math.sin(ay),
       z = z0 * Math.cos(ay) - x * Math.sin(ay);
-    const scale = (2 ** p.CameraZoom * 0.8660254) / Math.max(0.03, fd + z);
+    const scale =
+      (2 ** p.CameraZoom * (Math.sqrt(3) / 2)) / Math.max(0.03, fd + z);
     p[key + "X"] =
       0.5 + p.CameraX + scale * (x1 * Math.cos(az) - y1 * Math.sin(az));
     p[key + "Y"] =
@@ -186,8 +221,7 @@ function perspective(p) {
     f = x - r + u - l,
     g = y - s + v - b,
     det = dx * ey - dy * ex;
-  if (Math.abs(det) < 1e-7)
-    throw Error("Degenerate perspective. Separate corners.");
+  if (Math.abs(det) < 1e-7) return () => [-1, -1];
   let a = (f * ey - ex * g) / det,
     z = (dx * g - f * dy) / det;
   const A = r - x + a * r,
@@ -319,6 +353,18 @@ export function spatial(id, d, w, h, p, base, assets) {
             len = Math.hypot(X, Y) / p.Scale;
           U = cx + mix(len * Math.cos(theta), X, p.Roundness) + Y * p.TiltX;
           V = cy + mix(len * Math.sin(theta), Y, p.Roundness) + X * p.TiltY;
+          if (p.Stone === "Strips") {
+            U = x + Math.sin(y * arc) * len * 0.15;
+            V = y;
+          }
+          if (p.Stone === "Kaleidoscope") {
+            U = cx + Math.abs(U - cx);
+            V = cy + Math.abs(V - cy);
+          }
+          if (p.Stone === "Wedge") {
+            U = x + Y * Math.sin(theta);
+            V = y + X * Math.cos(theta);
+          }
           off = p.Chroma;
           break;
         }
@@ -406,7 +452,24 @@ export function spatial(id, d, w, h, p, base, assets) {
             ((X * cs + Y * sn) * (p.Mirror ? -1 : 1)) / z +
             (p.InputX ?? 0.5) * w;
           V = (Y * cs - X * sn) / z + (p.InputY ?? 0.5) * h;
+          if (id === 49 && p.Axes) {
+            const arc = (Math.PI * 2) / p.Axes,
+              a = p.AxisAngle * rad,
+              t =
+                Math.abs(
+                  ((Math.atan2(Y, X) - a + Math.PI * 6 + arc / 2) % arc) -
+                    arc / 2,
+                ) +
+                a -
+                p.Rotation * rad;
+            U =
+              p.InputX * w +
+              ((Math.cos(t) * Math.hypot(X, Y)) / z) * (p.Mirror ? -1 : 1);
+            V = p.InputY * h + (Math.sin(t) * Math.hypot(X, Y)) / z;
+          }
           if (id === 63) {
+            U += p.Pan * Math.sin(p.Phase * rad);
+            V += p.Pan * (Math.cos(p.Phase * rad) - 1);
             U += Y * p.TiltX;
             V += X * p.TiltY;
             U += p.Pan * (rand(2, 0, p.Seed) * 2 - 1);
@@ -422,10 +485,16 @@ export function spatial(id, d, w, h, p, base, assets) {
           break;
         }
         case 52: {
-          let [u, v] = project(x / w, y / h);
+          let [u, v] = project((x + 0.5) / w, (y + 0.5) / h);
+          if (p.DepthKey) {
+            const f = clamp(1 - Math.abs(t - p.DepthValue) / p.DepthRange);
+            const g = p.DepthInvert ? 1 - f : f;
+            u = mix((x + 0.5) / w, u, g);
+            v = mix((y + 0.5) / h, v, g);
+          }
           blank = u < 0 || v < 0 || u >= 1 || v >= 1;
-          X = u * w - cx;
-          Y = v * h - cy;
+          X = u * w - cx - 0.5;
+          Y = v * h - cy - 0.5;
           let q = 1 + (p.TiltX * X) / w + (p.TiltY * Y) / h;
           U = cx + (X + p.Shear * Y) / q;
           V = cy + Y / q;
@@ -477,6 +546,10 @@ export function spatial(id, d, w, h, p, base, assets) {
       if (blank) {
         o.fill(0, i, i + 4);
         if (id === 31) o[i + 3] = 255;
+        if (id === 52 && p.BackgroundAlpha) {
+          o.set(rgb(p.Background), i);
+          o[i + 3] = 255 * p.BackgroundAlpha;
+        }
         continue;
       }
       let j = at(U, V);
@@ -485,7 +558,13 @@ export function spatial(id, d, w, h, p, base, assets) {
         let l = 1 - k,
           v = d[(l && (off || vert) ? at(U + l * off, V + l * vert) : j) + k];
         if (id === 40) {
-          let z = at(U + l * off, V + l * vert);
+          const rx = k === 0 ? p.RedX : k === 2 ? p.BlueX : 0,
+            ry = k === 0 ? p.RedY : k === 2 ? p.BlueY : 0;
+          let z = at(
+            U + l * off + rx * w + (p.Stretch - 1) * X * l,
+            V + l * vert + ry * h + (p.Stretch - 1) * Y * l,
+          );
+          v = d[z + k];
           v = d[i + 3]
             ? (v * d[z + 3]) / 255 + d[i + k] * (1 - d[z + 3] / 255)
             : 0;
@@ -532,6 +611,19 @@ export function spatial(id, d, w, h, p, base, assets) {
                 : Math.max(Math.abs(x + 0.5 - U), Math.abs(y + 0.5 - V))) *
                 2) /
               p.Scale;
+            if (p.PixelBlur) {
+              let q = 0;
+              for (let [dx, dy] of [
+                [-1, 0],
+                [1, 0],
+                [0, -1],
+                [0, 1],
+              ])
+                q += d[at(U + dx * p.PixelBlur, V + dy * p.PixelBlur) + k];
+              v = (v + q) / 5;
+            }
+            if (p.RGB && Math.floor((3 * x) / p.Scale) % 3 !== k) v *= 0.22;
+            if (p.Transparent && f > 1 - p.Gap) o[i + 3] = 0;
             v =
               f > 1 - p.Gap
                 ? rgb(p.GridColor)[k]
@@ -548,6 +640,18 @@ export function spatial(id, d, w, h, p, base, assets) {
                 p.Grain;
             o[i + 3] = d[i + 3];
             break;
+        }
+        if (id === 28 || id === 32 || id === 39) {
+          if (id !== 32)
+            v +=
+              (rand(x, y, p.Seed + k) - 0.5) * p.Noise * 100 +
+              (v - d[at(U - 1, V) + k]) * p.Ringing;
+          if (p.Signal === "Luma") v = lum(d, j) + v - d[j + k];
+          if (p.Signal === "Chroma") v += lum(d, i) - lum(d, j);
+          v =
+            id !== 39 && t < p.Threshold
+              ? d[i + k]
+              : v * p[["Red", "Green", "Blue"][k]];
         }
         o[i + k] = v;
       }
@@ -589,7 +693,13 @@ export function print(id, d, w, h, p, base, assets, blend) {
                 d[j + 2] * p[q + "Blue"]) /
                 255) *
               p.Contrast +
-            (noise - 0.5) * p.Grain,
+            (noise - 0.5) * p.Grain +
+            (Math.max(0, Math.min(d[j], d[j + 1]) - d[j + 2]) *
+              p[q + "Yellow"] +
+              Math.max(0, Math.min(d[j + 1], d[j + 2]) - d[j]) * p[q + "Cyan"] +
+              Math.max(0, Math.min(d[j], d[j + 2]) - d[j + 1]) *
+                p[q + "Magenta"]) /
+              255,
         )
       : 0;
   for (let y = 0, i = 0; y < h; y++)
@@ -599,8 +709,8 @@ export function print(id, d, w, h, p, base, assets, blend) {
       if (id === 57) {
         let u = (x / w) * p.Columns,
           v = (y / h) * p.Rows,
-          fx = u % 1,
-          fy = v % 1,
+          fx = 0.5 + ((u % 1) - 0.5) / p.SizeX,
+          fy = 0.5 + ((v % 1) - 0.5) / p.SizeY,
           edge = Math.min(
             (Math.min(fx, 1 - fx) * w) / p.Columns,
             (Math.min(fy, 1 - fy) * h) / p.Rows,
@@ -610,13 +720,20 @@ export function print(id, d, w, h, p, base, assets, blend) {
           edge < p.Tear * rand((x / p.Chunk) | 0, (y / p.Chunk) | 0, p.Seed)
         ) {
           o.set(paper, i);
-          o[i + 3] = 255;
+          if (p.Shadow)
+            for (let k = 0; k < 3; k++)
+              o[i + k] *= 1 - p.Shadow * Math.exp(-Math.abs(edge) / 6);
+          o[i + 3] = 255 * p.BackgroundAlpha;
           continue;
         }
         let j = at(
-          x + (rand(u | 0, v | 0, p.Seed + 1) - 0.5) * p.Shift * 2,
-          y + (rand(u | 0, v | 0, p.Seed + 2) - 0.5) * p.Shift * 2,
+          x + p.UVX * w + (rand(u | 0, v | 0, p.Seed + 1) - 0.5) * p.Shift * 2,
+          y + p.UVY * h + (rand(u | 0, v | 0, p.Seed + 2) - 0.5) * p.Shift * 2,
         );
+        if (edge < p.WhiteEdge) {
+          o.fill(255, i, i + 4);
+          continue;
+        }
         for (let k = 0; k < 4; k++)
           o[i + k] =
             d[j + k] +
@@ -631,7 +748,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
         let v = d[i + k];
         switch (id) {
           case 55: {
-            let scale = 209 / p.Sheet,
+            let scale = ((p.Sheet / 209) * 512) / Math.min(w, h),
               c = Math.cos(p.Direction * rad),
               s = Math.sin(p.Direction * rad),
               u = (x * c + y * s) * scale,
@@ -667,6 +784,20 @@ export function print(id, d, w, h, p, base, assets, blend) {
                         ? Math.cos(a + Math.sin(b) + l)
                         : Math.sin(a * b * 0.02 + l));
             }
+            const fibers =
+              rand(x, Math.floor(y / 3), p.Seed + 9) * p.FiberAmount;
+            v = mix(v, rgb(p.FiberColor)[k], fibers);
+            if (p.Feather) v = mix(v, d[at(x + 1, y) + k], p.Feather * 0.5);
+            f =
+              (f +
+                p.Felt *
+                  35 *
+                  Math.sin(x / Math.max(1, p.FeltSize)) *
+                  Math.cos(y / Math.max(1, p.FeltSize))) *
+              (1 - p.Smoothing) *
+              Math.SQRT2 *
+              Math.cos(p.LightHeight * rad);
+            f += p.Coating * 24 * t * t;
             v =
               (mix(
                 p.Opaque ? mix(back[k], v, d[i + 3] / 255) : v,
@@ -681,8 +812,8 @@ export function print(id, d, w, h, p, base, assets, blend) {
           }
           case 56:
           case 62: {
-            let u = cs * p.Size,
-              z = sn * p.Size,
+            let u = (cs + p.LightX) * p.Size,
+              z = (sn + p.LightY) * p.Size,
               left = at(x - u, y - z),
               right = at(x + u, y + z),
               diff =
@@ -699,7 +830,9 @@ export function print(id, d, w, h, p, base, assets, blend) {
               if (p.Profile === "Ridge") diff *= Math.cos(q * 6.283);
               if (p.Profile === "Cone") diff *= q < 0.5 ? 1 : -1;
             } else diff *= diff > 0 ? p.Highlight : p.Shadow;
-            v = (id === 56 ? v : mix(128, v, p.Color)) + p.Depth * diff;
+            v =
+              mix(128, id === 56 ? v : mix(128, v, p.Color), p.Fill) +
+              p.Depth * diff * (diff < 0 ? 1 - rgb(p.ShadowColor)[k] / 255 : 1);
             break;
           }
           case 58: {
@@ -759,22 +892,54 @@ export function print(id, d, w, h, p, base, assets, blend) {
           }
           case 75:
             {
-              let z = p.Source === "Scan" ? lookup(x, y) : i;
+              const angle = p.Rotation * rad,
+                xx =
+                  (x - w / 2) * Math.cos(angle) +
+                  (y - h / 2) * Math.sin(angle) +
+                  w / 2,
+                yy =
+                  (y - h / 2) * Math.cos(angle) -
+                  (x - w / 2) * Math.sin(angle) +
+                  h / 2;
+              let z = p.Source === "Scan" ? lookup(xx, yy) : at(xx, yy);
               if (z < 0) break;
               let q =
                 p.Source === "Scan"
                   ? scan.data[z + k]
                   : p.Source === "Base"
-                    ? base[i + k]
+                    ? base[z + k]
                     : p.Source === "Frame"
                       ? Math.min(x, w - x, y, (h - y) * 0.45) < p.Scale
                         ? 245
                         : v
-                      : 255 * surface(p.Source, x, y, p.Scale, p.Seed, t);
+                      : 255 * surface(p.Source, xx, yy, p.Scale, p.Seed, t);
               let under = p.Source === "Scan" ? scan.data : base;
               let factor =
                 range(d, i, p.Low, p.High) *
                 range(under, z, p.UnderLow, p.UnderHigh);
+              const channel = ["Red", "Green", "Blue", "Alpha"].indexOf(
+                p.Channel,
+              );
+              if (channel >= 0) q = under[z + channel];
+              if (p.Channel === "Luma") q = lum(under, z);
+              if (p.KeyEnabled) {
+                const c = rgb(p.Key),
+                  distance =
+                    Math.hypot(
+                      under[z] - c[0],
+                      under[z + 1] - c[1],
+                      under[z + 2] - c[2],
+                    ) / 442;
+                const gate = clamp(
+                  (distance - p.Tolerance) / Math.max(0.0001, p.Softness) + 0.5,
+                );
+                factor *= gate;
+                q -= p.Despill * (1 - gate) * Math.max(0, c[k] - lum(c, 0));
+              }
+              if (p.Matte) {
+                const m = lum(under, z) / 255;
+                factor *= p.InvertMatte ? 1 - m : m;
+              }
               v = mix(
                 v,
                 blend(v, q, p.InternalBlend),

@@ -123,7 +123,28 @@ function grade(d, o, p, co, names) {
   }
   return o;
 }
-export function tone(id, d, w, h, p) {
+// The inspector samples the same piecewise transfer as render.
+export function gradient(stops) {
+  const points = stops.map((s) => ({ ...s, rgb: rgb(s.color) }));
+  return (t, k) => {
+    const i = points.findIndex((s) => s.at >= t);
+    if (i <= 0) return points[i === 0 ? 0 : points.length - 1].rgb[k];
+    const a = points[i - 1],
+      b = points[i],
+      u = (t - a.at) / (b.at - a.at),
+      q = u < a.mid ? (0.5 * u) / a.mid : 1 - (0.5 * (1 - u)) / (1 - a.mid);
+    return mix(
+      a.rgb[k],
+      b.rgb[k],
+      a.mode === "Smooth"
+        ? q * q * (3 - 2 * q)
+        : a.mode === "Constant"
+          ? Math.round(q)
+          : q,
+    );
+  };
+}
+export function tone(id, d, w, h, p, base, assets, blend) {
   let o = d.slice(),
     co = Object.fromEntries(
       Object.entries(p)
@@ -133,7 +154,11 @@ export function tone(id, d, w, h, p) {
   const zoneNames = ["Blacks", "Shadows", "Mids", "Highlights", "Specular"];
   if (id === 0 && p.Model === "Oklab") return grade(d, o, p, co, zoneNames);
   let grainSize =
-    p.Size * (id === 20 && p.RelativeScale ? Math.min(w, h) / 512 : 1);
+    p.Size *
+    (id === 20
+      ? { "8 mm": 2.4, "16 mm": 1.6, "35 mm": 0.75, 120: 0.45 }[p.Format] || 1
+      : 1) *
+    (id === 20 && p.RelativeScale ? Math.min(w, h) / 512 : 1);
   let zoneTable;
   if (id === 0) {
     zoneTable = Array.from({ length: 256 }, (_, j) => {
@@ -178,8 +203,18 @@ export function tone(id, d, w, h, p) {
     id === 1
       ? [p.HueVsHue, p.HueVsSaturation, p.HueVsLight].map(transfer)
       : null;
-  let stops =
-    id === 11 ? p.Stops.map((s) => ({ ...s, rgb: rgb(s.color) })) : [];
+  const lut = id === 11 && p.Stops.length ? gradient(p.Stops) : null;
+  const heat =
+    id === 12 && p.Gradient !== "Heat"
+      ? gradient(
+          [p.Shadows, p.Middle, p.Highlights].map((color, i) => ({
+            color,
+            at: i * 0.5,
+            mid: 0.5,
+            mode: p.Gradient,
+          })),
+        )
+      : null;
   let cs = Math.cos(p.Angle * rad),
     sn = Math.sin(p.Angle * rad);
   for (let i = 0; i < d.length; i += 4) {
@@ -196,6 +231,14 @@ export function tone(id, d, w, h, p) {
       a = 0;
     if (p.Model === "OKLab") {
       labEdit(o, i, p, curves);
+      for (let k = 0; k < 3; k++)
+        o[i + k] = mix(
+          d[i + k],
+          o[i + k],
+          p.Amount *
+            (1 - p.LumaSoftness * Math.abs(2 * t - 1)) *
+            (1 - p.HueSoftness * Math.abs(2 * hue(r, g, b) - 1)),
+        );
       continue;
     }
     if (id === 1 || id === 4) {
@@ -223,7 +266,7 @@ export function tone(id, d, w, h, p) {
       t = p.Shift || p.Repeat !== 1 ? (t * p.Repeat + p.Shift + 1) % 1 : t;
     if (id === 12) {
       if (p.Reverse) t = 1 - t;
-      if (p.Phase) t = (t + p.Phase) % 1;
+      if (p.Phase || p.Repeat !== 1) t = (t * p.Repeat + p.Phase) % 1;
     }
     if (id === 25) {
       let dx = x / w - p.CenterX,
@@ -237,16 +280,20 @@ export function tone(id, d, w, h, p) {
             ? Math.max(u, v)
             : p.Shape === "Diamond"
               ? u + v
-              : Math.hypot(u, v)) *
+              : p.Shape === "Horizontal"
+                ? u
+                : p.Shape === "Vertical"
+                  ? v
+                  : p.Shape === "Superellipse"
+                    ? (u ** 4 + v ** 4) ** 0.25
+                    : Math.hypot(u, v)) *
             2 -
             p.Radius) /
             Math.max(0.001, p.Softness),
         );
     }
     if (id === 20 || id === 76) {
-      let size =
-        grainSize *
-        ({ "8 mm": 2.4, "16 mm": 1.6, "35 mm": 0.75 }[p.Format] || 1);
+      let size = grainSize;
       a = rand(Math.floor(x / size), Math.floor(z / size), p.Seed) - 0.5;
       if (p.Crystals)
         a = mix(a, Math.sign(a) * Math.sqrt(Math.abs(a) * 0.5), p.Crystals);
@@ -292,6 +339,7 @@ export function tone(id, d, w, h, p) {
           }
           break;
         case 5:
+          v = 255 * u ** (1 / p.Gamma);
           v +=
             128 *
             p[["Red", "Green", "Blue"][k]] *
@@ -301,19 +349,36 @@ export function tone(id, d, w, h, p) {
           break;
         case 6: {
           let q = "RGB"[k];
-          v = r * p[q + "R"] + g * p[q + "G"] + b * p[q + "B"];
+          v =
+            255 * p["Offset" + q] +
+            r * p[q + "R"] +
+            g * p[q + "G"] +
+            b * p[q + "B"];
           break;
         }
         case 7:
-          v =
-            255 *
-            clamp((v - p.Black) / (p.White - p.Black || 1)) ** (1 / p.Gamma);
-          if (p.Invert) v = 255 - v;
+          {
+            let val = p.LumaOnly ? y : v;
+            let a =
+              clamp((val - p.Black) / (p.White - p.Black || 1)) **
+              (1 / p.Gamma);
+            v += mix(p.OutputBlack, p.OutputWhite, p.Invert ? 1 - a : a) - val;
+          }
           break;
         case 8:
-          v = 255 * u ** (1 / p.Gamma) * p[["Red", "Green", "Blue"][k]];
+          {
+            const q = ["Red", "Green", "Blue"][k],
+              m = p[q + "Midpoint"];
+            v =
+              255 *
+              u ** (Math.log(0.5) / Math.log(m) / p.Gamma / p[q + "Gamma"]) *
+              p[q];
+          }
           break;
         case 9:
+          v =
+            255 * u ** (1 / p.Gamma) +
+            l * 110 * Math.log2(mix(p.DarkKelvin, p.HighlightKelvin, t) / 6500);
           v += l * 70 * p.Warmth + (k === 1 ? 48 : -20) * p.Tint;
           break;
         case 10:
@@ -327,27 +392,8 @@ export function tone(id, d, w, h, p) {
           }
           break;
         case 11: {
-          if (stops.length) {
-            let i = stops.findIndex((s) => s.at >= t);
-            if (i <= 0) v = stops[i === 0 ? 0 : stops.length - 1].rgb[k];
-            else {
-              let a = stops[i - 1],
-                b = stops[i],
-                u = (t - a.at) / (b.at - a.at),
-                q =
-                  u < a.mid
-                    ? (0.5 * u) / a.mid
-                    : 1 - (0.5 * (1 - u)) / (1 - a.mid);
-              v = mix(
-                a.rgb[k],
-                b.rgb[k],
-                a.mode === "Smooth"
-                  ? q * q * (3 - 2 * q)
-                  : a.mode === "Constant"
-                    ? Math.round(q)
-                    : q,
-              );
-            }
+          if (lut) {
+            v = lut(t, k);
             break;
           }
           let low = t < p.Pivot,
@@ -364,24 +410,40 @@ export function tone(id, d, w, h, p) {
           break;
         }
         case 12:
-          v = mix(
-            v,
-            255 *
-              clamp(
-                k === 0
-                  ? t * 3 - 0.4
-                  : k === 1
-                    ? t * 3 - 1.35
-                    : Math.max(1 - Math.abs(t - 0.25) * 4, t * 5 - 4),
-              ),
-            p.Strength,
-          );
+          if (p.Range && (y / 255 < p.Low || y / 255 > p.High)) break;
+          if (heat) v = mix(v, heat(t, k), p.Strength);
+          else
+            v = mix(
+              v,
+              255 *
+                clamp(
+                  k === 0
+                    ? t * 3 - 0.4
+                    : k === 1
+                      ? t * 3 - 1.35
+                      : Math.max(1 - Math.abs(t - 0.25) * 4, t * 5 - 4),
+                ),
+              p.Strength,
+            );
+          if (p.Edges) {
+            let edge =
+              Math.abs(y - lum(d, x ? i - 4 : i)) +
+              Math.abs(y - lum(d, z ? i - w * 4 : i));
+            v += p.EdgeStrength * edge;
+          }
           break;
         case 14:
-          v = ((p.Red * r + p.Green * g + p.Blue * b) * co.Tint[k]) / 255;
+          v =
+            ((p.Red * r + p.Green * g + p.Blue * b) * co.Tint[k]) /
+            255 /
+            (p.Normalize ? p.Red + p.Green + p.Blue || 1 : 1);
           break;
         case 15:
-          v = mix(co.Shadows[k], co.Highlights[k], t ** (1 / p.Gamma));
+          v = mix(
+            co.Shadows[k],
+            co.Highlights[k],
+            t ** (1 / p.Gamma / p[["RedGamma", "GreenGamma", "BlueGamma"][k]]),
+          );
           break;
         case 16:
         case 17:
@@ -435,20 +497,19 @@ export function tone(id, d, w, h, p) {
               ) - 0.5,
               p.Chroma,
             ) *
-            (id === 20 ? mix(1, 4 * t * (1 - t), p.Midtones) : 1);
+            (id === 20
+              ? p[["Red", "Green", "Blue"][k]] *
+                mix(1, clamp(1 - ((t - p.Peak) / p.Width) ** 2), p.Midtones)
+              : 1);
           break;
         case 25:
-          if (p.Transparent) o[i + 3] = d[i + 3] * (1 - a);
-          else
-            v = mix(
-              v,
-              p.Composite === "Multiply"
-                ? (v * co.Color[k]) / 255
-                : p.Composite === "Screen"
-                  ? 255 - ((255 - v) * (255 - co.Color[k])) / 255
-                  : co.Color[k],
-              a,
-            );
+          {
+            const opacity = p.Transparent ? 1 : p.Transparency;
+            o[i + 3] = d[i + 3] * (1 - a * opacity);
+            v =
+              mix(v, blend(v, co.Color[k], p.Composite), a * (1 - opacity)) +
+              (rand(x, z, 0) - 0.5) * p.Dither * 6 * a;
+          }
           break;
         case 38: {
           if (!p[["Red", "Green", "Blue"][k]]) break;
@@ -488,7 +549,20 @@ export function tone(id, d, w, h, p) {
         default:
           throw Error("Unknown tone");
       }
-      o[i + k] = v;
+      o[i + k] =
+        id === 1
+          ? mix(
+              d[i + k],
+              v,
+              p.Amount *
+                (1 - p.LumaSoftness * Math.abs(2 * t - 1)) *
+                (1 - p.HueSoftness * Math.abs(2 * hue(r, g, b) - 1)),
+            )
+          : v;
+    }
+    if (id === 5 && p.KeepLuma) {
+      const delta = y - lum(o, i);
+      for (let k = 0; k < 3; k++) o[i + k] += delta;
     }
     if (id === 4) {
       let delta = p.PreserveLightness ? y - lum(o, i) : 0;

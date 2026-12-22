@@ -1,33 +1,36 @@
 import { Zip, ZipPassThrough } from "fflate";
-async function bundle(entries) {
-  let parts = [],
-    bytes = 0;
-  const start = () =>
-    new Zip((err, chunk, final) => {
-      if (err) throw err;
-      parts.push(chunk);
-      if (final) {
-        self.postMessage({
-          blob: new Blob(parts, { type: "application/zip" }),
-        });
-        parts = [];
-      } else if (parts.length >= 64) parts = [new Blob(parts)];
-    });
-  let zip = start();
-  for (let [name, blob] of entries) {
-    if (bytes && bytes + blob.size > 512 * 1024 * 1024) {
-      zip.end();
-      zip = start();
-      bytes = 0;
-    }
-    const stream = new ZipPassThrough(name);
-    zip.add(stream);
-    for await (const chunk of blob.stream()) stream.push(chunk, false);
-    stream.push(new Uint8Array(), true);
-    bytes += blob.size;
+// One writer per batch worker. Process entries in arrival order even if stream reads yield.
+let queue = Promise.resolve(),
+  archiveWriter,
+  bytes = 0,
+  parts = [];
+const start = () =>
+  new Zip((err, chunk, final) => {
+    if (err) throw err;
+    parts.push(chunk);
+    if (final) {
+      self.postMessage({ blob: new Blob(parts, { type: "application/zip" }) });
+      parts = [];
+    } else if (parts.length >= 64) parts = [new Blob(parts)];
+  });
+async function bundle({ entry, end, limit = 512 * 1024 * 1024 }) {
+  if (end) {
+    archiveWriter?.end();
+    self.postMessage({ done: true });
+    return;
   }
-  zip.end();
-  self.postMessage({ done: true });
+  const [name, blob] = entry;
+  if (bytes && bytes + blob.size > limit) {
+    archiveWriter.end();
+    archiveWriter = null;
+    bytes = 0;
+  }
+  archiveWriter ??= start();
+  const stream = new ZipPassThrough(name);
+  archiveWriter.add(stream);
+  for await (const chunk of blob.stream()) stream.push(chunk, false);
+  stream.push(new Uint8Array(), true);
+  bytes += blob.size;
 }
 import { pixels, output } from "./io.js";
 import { render } from "./render.js";
@@ -61,10 +64,20 @@ function proxy(src, g) {
   return small;
 }
 self.onmessage = async ({
-  data: { archive, source, graph, mask, options, token, draft, assets = {} },
+  data: {
+    archive,
+    source,
+    graph,
+    mask,
+    debug,
+    options,
+    token,
+    draft,
+    assets = {},
+  },
 }) => {
   try {
-    if (archive) return await bundle(archive);
+    if (archive) return await (queue = queue.then(() => bundle(archive)));
     if (source) {
       last = await pixels(source);
       small = null;
@@ -78,7 +91,13 @@ self.onmessage = async ({
       decoded[k] = scans.get(k);
     }
     let src = draft && !options ? proxy(last, graph) : last;
-    let img = render(src, graph, options ? null : mask, decoded);
+    let img = render(
+      src,
+      graph,
+      options ? null : mask,
+      decoded,
+      options ? null : debug,
+    );
     if (options) self.postMessage({ blob: await output(img, options), token });
     else
       self.postMessage({ img, token, draft: src !== last }, [img.data.buffer]);

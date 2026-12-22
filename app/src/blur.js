@@ -43,7 +43,84 @@ export function gaussian(d, w, h, rx, ry = rx) {
   }
   return o;
 }
+import { gradient } from "./tone.js";
+// Stratified samples in a polygonal pupil. The focus mask remains independent.
+function aperture(d, w, h, p, debug) {
+  const out = d.slice(),
+    N = p.Blades,
+    arc = (2 * Math.PI) / N,
+    r = Math.max(0.5, p.Strength),
+    taps = [];
+  const extent = (a) =>
+    mix(
+      Math.cos(arc / 2) /
+        Math.cos(
+          ((a - p.BladeRotation * rad + Math.PI * 4 + arc / 2) % arc) - arc / 2,
+        ),
+      1,
+      p.Roundness,
+    );
+  if (debug) {
+    for (let i = 0; i < d.length; i += 4) {
+      const x = (((i / 4) % w) - w / 2) / p.Anamorphic,
+        y = ((i / 4 / w) | 0) - h / 2,
+        q =
+          Math.hypot(x, y) / (0.43 * Math.min(w, h) * extent(Math.atan2(y, x)));
+      out.fill(q >= p.Catadioptric && q <= 1 ? 255 : 0, i, i + 3);
+      out[i + 3] = 255;
+    }
+    return out;
+  }
+  if (!p.Strength) return out;
+  const span = Math.min(10, Math.ceil(r));
+  for (let u = -span; u <= span; u++)
+    for (let v = -span; v <= span; v++) {
+      const q = Math.hypot(u, v) / span / extent(Math.atan2(v, u));
+      if (q > 1 || q < p.Catadioptric) continue;
+      taps.push([
+        Math.round((u * r * p.Anamorphic) / span),
+        Math.round((v * r) / span),
+        clamp((1 - q) / Math.max(0.001, p.ApertureFeather) + 0.05),
+      ]);
+    }
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      let R = 0,
+        G = 0,
+        B = 0,
+        A = 0;
+      for (let n = 0; n < taps.length; n++) {
+        const [u, v, f] = taps[n],
+          j = (clamp(y + v, h - 1) * w + clamp(x + u, w - 1)) * 4,
+          a = d[j + 3] * f;
+        A += a;
+        R += d[j] * a;
+        G += d[j + 1] * a;
+        B += d[j + 2] * a;
+      }
+      if (A) {
+        out[i] = R / A;
+        out[i + 1] = G / A;
+        out[i + 2] = B / A;
+      }
+    }
+  return out;
+}
 export function blur(id, d, w, h, p, base, assets, blend) {
+  if (id === 67 && p.Passes > 1) {
+    for (let i = 0; i < p.Passes; i++)
+      d = blur(
+        id,
+        d,
+        w,
+        h,
+        { ...p, Passes: 1, Strength: p.Strength * p.Decay ** i },
+        base,
+        assets,
+        blend,
+      );
+    return d;
+  }
   const map = id === 65 ? sampler(w, h, p, assets) : null;
   let o = d.slice(),
     cx = w * (p.CenterX ?? 0.5),
@@ -67,7 +144,11 @@ export function blur(id, d, w, h, p, base, assets, blend) {
     }
     const rx = id === 66 ? p.Strength : p.Radius,
       axis = id === 72 ? 2 ** (p.Aspect / 2) : 1;
-    let b = gaussian(src, w, h, rx * axis, rx / axis);
+    let b =
+      id === 66
+        ? aperture(d, w, h, p, p.PreviewAperture)
+        : gaussian(src, w, h, rx * axis, rx / axis);
+    if (p.PreviewAperture) return b;
     if (id === 71) {
       const broad = p.Ringing ? gaussian(src, w, h, rx * 2) : b;
       for (let i = 0; i < d.length; i += 4) {
@@ -131,6 +212,15 @@ export function blur(id, d, w, h, p, base, assets, blend) {
                     Math.max(0.001, p.Feather),
                 )
               : -p.Strength;
+      if (p.PreviewFocus || p.PreviewTexture) {
+        o.fill(
+          255 * (p.PreviewFocus ? 1 - f : map(x, y, lum(d, i) / 255)),
+          i,
+          i + 3,
+        );
+        o[i + 3] = 255;
+        continue;
+      }
       for (let k = 0; k < 3; k++) {
         let q = i + k;
         if (id === 19 || id === 24) {
@@ -159,14 +249,17 @@ export function blur(id, d, w, h, p, base, assets, blend) {
     at = (x, y) =>
       4 * (clamp(Math.round(y), h - 1) * w + clamp(Math.round(x), w - 1));
   const end = p.EndTint && rgb(p.EndTint);
+  const colorRamp = p.Stops?.length ? gradient(p.Stops) : null;
   const steps =
     id === 23
       ? p.Rays * p.SampleDensity
       : id === 64
         ? p.Copies
-        : id === 70
-          ? p.Samples
-          : 17;
+        : id === 67
+          ? p.Repetitions
+          : id === 69 || id === 70
+            ? p.Samples
+            : 17;
   const offsets = Array.from({ length: steps }, (_, j) => {
     let phi =
       id === 23
@@ -201,6 +294,9 @@ export function blur(id, d, w, h, p, base, assets, blend) {
         gg = 0,
         bb = 0,
         aa = 0;
+      let glowR = d[i],
+        glowG = d[i + 1],
+        glowB = d[i + 2];
       for (let j = 0; j < steps; j++) {
         let [u, v, c, l] = offsets[j],
           z =
@@ -237,6 +333,17 @@ export function blur(id, d, w, h, p, base, assets, blend) {
                     : tint[k])) /
                 255,
               b = o[i + k] * (id === 64 && !j ? p.SourceDim : 1);
+            if (id === 23) {
+              const phase = clamp(
+                (j % p.SampleDensity) / p.SampleDensity + p.GradientShift,
+              );
+              if (!p.Colorize) t = d[z + k];
+              else if (colorRamp) t = (d[z + k] * colorRamp(phase, k)) / 255;
+              if (k === 0) glowR += (1 - glowR / 255) * t * f;
+              else if (k === 1) glowG += (1 - glowG / 255) * t * f;
+              else glowB += (1 - glowB / 255) * t * f;
+              continue;
+            }
             o[i + k] =
               p.Mode === "Mix"
                 ? mix(b, t, f)
@@ -250,12 +357,23 @@ export function blur(id, d, w, h, p, base, assets, blend) {
             alpha *= p.BothDirections
               ? ((9 - Math.abs(j - 8)) * 17) / 81
               : (2 * (steps - j)) / (steps + 1);
+          if (id === 69 && !p.Box)
+            alpha *=
+              ((1 - Math.abs(j - (steps - 1) / 2) / ((steps + 1) / 2)) *
+                2 *
+                (steps + 1)) /
+              (steps + 2 + (steps % 2) / steps);
           if (id === 70 && !p.Box) alpha *= (2 * (steps - j)) / (steps + 1);
           aa += alpha;
           rr += d[z] * alpha;
           gg += d[z + 1] * alpha;
           bb += d[z + 2] * alpha;
         }
+      }
+      if (id === 23) {
+        o[i] = glowR;
+        o[i + 1] = glowG;
+        o[i + 2] = glowB;
       }
       if (id !== 64 && id !== 23) {
         o[i] = rr / aa;
