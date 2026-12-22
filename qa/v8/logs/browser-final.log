@@ -1,0 +1,53 @@
+8:23:59 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PROFILE_OK
+[
+  [ 1067.300000000745, 18.300000000745058 ],
+  [ 1121.5, 17.200000002980232 ],
+  [ 1123, 17.699999999254942 ]
+] [
+  888,   81,  80, 935,
+  118,  112, 953,  32,
+   32, 1381, 292, 294
+]
+LATENCY_OK
+{
+  width: 1920,
+  height: 1080,
+  name: 'Shift',
+  ms: 823.661958,
+  pngMs: 253.10691700000007,
+  hash: '6e3a0447c6143b331688e4bfc01774a9b39d04873860f85a06e7b2f7371ba038',
+  bytes: 5166677,
+  peakRSSKiB: 238048
+}
+{
+  width: 1920,
+  height: 1080,
+  name: 'Abstract comics',
+  ms: 2575.9440830000003,
+  pngMs: 165.61195799999996,
+  hash: '0e264c7e0ae2d1bdc822dbc1fee3b98072c7b2c364cc0dfd27295b496b82e8d5',
+  bytes: 1579561,
+  peakRSSKiB: 319712
+}
+{
+  width: 3840,
+  height: 2160,
+  name: 'Shift',
+  ms: 3061.7508749999997,
+  pngMs: 1006.0869160000002,
+  hash: '0aa9bdacd52acffe21a12e8a44a04c804f8fabf30eedd4aaf189e76012ba626e',
+  bytes: 19291165,
+  peakRSSKiB: 709120
+}
+{
+  width: 3840,
+  height: 2160,
+  name: 'Abstract comics',
+  ms: 10980.558417,
+  pngMs: 535.1539999999986,
+  hash: '46f9c24035e4c4015cea4dce4bf0a53aa4c3768ae61ad64fb6f42b89e31b9a04',
+  bytes: 4616632,
+  peakRSSKiB: 1008448
+}
+BENCH_OK

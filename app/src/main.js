@@ -378,11 +378,12 @@ async function reusableFull(snapshot, item, assets) {
     Object.keys({ ...assets, ...a.assets }).every(
       (k) => assets[k] === a.assets[k],
     );
-  const start = performance.now();
+  // Wait only for this exact in-flight preview. A newer edit, source
+  // replacement or worker error ends the wait and exports the snapshot.
   while (
     !matches(lastFull) &&
     matches(lastImage) &&
-    performance.now() - start < 1400
+    (lastImage.queued || (busy && !pendingDraft && currentSource === item))
   )
     await new Promise((r) => setTimeout(r, 16));
   if (matches(lastFull)) return lastFull.img;
@@ -445,64 +446,79 @@ function preview(delay = 0) {
     return;
   }
   let token = ++rev;
+  const queued = lastImage;
+  if (queued) queued.queued = true;
   clearTimeout(timer);
   $("activity").hidden = false;
   $("activity").textContent = "Rendering…";
   timer = setTimeout(
     catchIt(async () => {
-      let { source, g } = state();
-      if ((busy && !pendingDraft) || !job || source !== currentSource) {
-        job?.terminate();
-        job = worker();
-        currentSource = null;
-        job.onerror = (e) => {
-          busy = false;
-          draftPending = false;
+      try {
+        let { source, g } = state();
+        if ((busy && !pendingDraft) || !job || source !== currentSource) {
+          job?.terminate();
+          job = worker();
           currentSource = null;
-          $("activity").textContent = "Preview error";
-          toast(e.message);
-        };
-        job.onmessage = ({ data }) => {
-          if (data.token !== rev) return;
-          busy = false;
-          draftPending = false;
-          if (data.error) {
+          job.onerror = (e) => {
+            busy = false;
+            draftPending = false;
             currentSource = null;
             $("activity").textContent = "Preview error";
-            toast(data.error);
-            return;
-          }
-          if (!data.draft) lastFull = { ...lastImage, img: data.img };
-          $("frame").dataset.passes = JSON.stringify(data.profile);
-          paint($("result"), data.img);
-          $("frame").dataset.resolution = data.draft ? "draft" : "full";
-          if (data.draft) $("activity").textContent = "Draft";
-          handles();
-          $("activity").hidden = !data.draft;
-          fit();
-          if (draftAgain) preview(1);
-        };
+            toast(e.message);
+          };
+          job.onmessage = ({ data }) => {
+            if (data.token !== rev) return;
+            busy = false;
+            draftPending = false;
+            if (data.error) {
+              currentSource = null;
+              $("activity").textContent = "Preview error";
+              toast(data.error);
+              return;
+            }
+            if (!data.draft) lastFull = { ...lastImage, img: data.img };
+            $("frame").dataset.passes = JSON.stringify(data.profile);
+            paint($("result"), data.img);
+            $("frame").dataset.resolution = data.draft ? "draft" : "full";
+            if (data.draft) $("activity").textContent = "Draft";
+            handles();
+            $("activity").hidden = !data.draft;
+            fit();
+            if (draftAgain) preview(1);
+          };
+        }
+        let changed = currentSource !== source;
+        if (!cache.has(source)) cache.set(source, await pixels(source));
+        if (token !== rev) return;
+        if (changed || $("before").dataset.crop !== String(g.crop)) {
+          paint($("before"), crop(cache.get(source), g.crop));
+          $("before").dataset.crop = String(g.crop);
+          $("size").textContent =
+            $("before").width + " × " + $("before").height;
+        }
+        busy = true;
+        pendingDraft = !!delay;
+        job.postMessage({
+          source: changed ? source : null,
+          graph: g,
+          active: get()?.uid,
+          debug: debug?.uid === get()?.uid ? debug : null,
+          assets: usedAssets(g),
+          mask: previewMask ? { path: selected, index: maskIndex } : null,
+          draft: !!delay,
+          token,
+        });
+        currentSource = source;
+      } catch (e) {
+        if (token === rev) {
+          busy = false;
+          lastImage = null;
+          currentSource = null;
+        }
+        throw e;
+      } finally {
+        if (queued) queued.queued = false;
       }
-      let changed = currentSource !== source;
-      if (!cache.has(source)) cache.set(source, await pixels(source));
-      if (token !== rev) return;
-      if (changed || $("before").dataset.crop !== String(g.crop)) {
-        paint($("before"), crop(cache.get(source), g.crop));
-        $("before").dataset.crop = String(g.crop);
-        $("size").textContent = $("before").width + " × " + $("before").height;
-      }
-      busy = true;
-      pendingDraft = !!delay;
-      job.postMessage({
-        source: changed ? source : null,
-        graph: g,
-        debug: debug?.uid === get()?.uid ? debug : null,
-        assets: usedAssets(g),
-        mask: previewMask ? { path: selected, index: maskIndex } : null,
-        draft: !!delay,
-        token,
-      });
-      currentSource = source;
     }),
     delay,
   );
@@ -862,13 +878,25 @@ function saveLocal(index = -1) {
   };
 }
 $("bookmark").onclick = () => saveLocal();
+import observedDither from "./observed-dither.json" with { type: "json" };
+import observedKnots from "./observed-knots.json" with { type: "json" };
+import originalBook from "./originals.json" with { type: "json" };
+const originalProfile = () => $("profile").value === "original";
+$("profile").onchange = tiles;
 function tiles() {
+  $("profile").hidden = !((tool === "explore" && tab) || tool === "favorites");
   const category = $("category").value,
     query = $("query").value.toLowerCase().trim();
   let items = [
     ...preferred.map((i) => recipes[i - 1]),
     ...recipes.filter((r) => !preferred.includes(r.number)),
-  ].map((r) => ({ ...r, key: "p" + r.number }));
+  ]
+    .map((r) =>
+      originalProfile()
+        ? { ...r, key: "o" + r.number, node: originalBook.port[r.ref] }
+        : { ...r, key: "p" + r.number },
+    )
+    .filter((r) => r.node);
   const effects = specs.map((s) => ({ ...s, key: "e" + s.id }));
   const mine = saved.map((r, i) => ({
     ...r,
@@ -1100,9 +1128,11 @@ $("tiles").onclick = catchIt(async (e) => {
     return attachPreset(r.name, g, k, r.wrapper);
   }
   append(
-    k[0] === "p"
-      ? recipes[+k.slice(1) - 1].node
-      : resolveFactory(specs[+k.slice(1)].ref).node,
+    k[0] === "o"
+      ? originalBook.port[recipes[+k.slice(1) - 1].ref]
+      : k[0] === "p"
+        ? recipes[+k.slice(1) - 1].node
+        : resolveFactory(specs[+k.slice(1)].ref).node,
     k,
   );
 });
@@ -1782,7 +1812,10 @@ $("inspector").onpointerdown = (e) => {
         ).value = a[i][z];
       el.querySelector("polyline").setAttribute(
         "points",
-        Array.from(transfer(a), (v, j) => j + "," + (255 - v)).join(" "),
+        Array.from(
+          transfer(a, get()?.params?.Interpolation),
+          (v, j) => j + "," + (255 - v),
+        ).join(" "),
       );
     });
   if (stop != null)
@@ -2166,9 +2199,10 @@ function field(key, c, v, label = c.label || key) {
     );
   if (c.type === "stops") return gradientUI(v);
   if (c.type === "curve") {
-    let points = Array.from(transfer(v), (y, x) => x + "," + (255 - y)).join(
-      " ",
-    );
+    let points = Array.from(
+      transfer(v, get()?.params?.Interpolation),
+      (y, x) => x + "," + (255 - y),
+    ).join(" ");
     return (
       '<details class="curve" ' +
       (get()?.id === 2 ? "open" : "") +
@@ -2455,7 +2489,7 @@ function inspectorFields(spec, l, p) {
       .filter(
         (f) =>
           included(l, f) &&
-          (l.id !== 2 || active === f.key) &&
+          (l.id !== 2 || active === f.key || f.key === "Interpolation") &&
           (l.id !== 52 || group.role !== "corners" || f.key.startsWith(active)),
       )
       .map((f) => {
@@ -2519,6 +2553,24 @@ function inspectorFields(spec, l, p) {
         '">' +
         title +
         "</button>";
+  if (l.id === 2 && Object.hasOwn(observedKnots, l.slot))
+    html += btn(
+      "observedKnots",
+      "Replace all four curves using panel measurements. Saved native state unknown.",
+      "sliders-horizontal",
+      "Try observed knots · approx.",
+    );
+  if (l.id === 30 && Object.hasOwn(observedDither, l.slot)) {
+    const values = observedDither[l.slot];
+    if (Object.keys(values).some((k) => values[k] !== p[k])) {
+      html += btn(
+        "observedDither",
+        "Use panel values for pixel step, gamma and strength where observed. Pattern, distance and palette stay unchanged.",
+        "sliders-horizontal",
+        "Try measured step " + values.Scale + " px · approx.",
+      );
+    }
+  }
   return html;
 }
 $("inspector").addEventListener(
@@ -2837,7 +2889,19 @@ $("inspector").onclick = catchIt((e) => {
     if (action === "wrap") get(parent, g).layers[j] = group("Group", [a]);
     if (action === "random") randomize(a);
     if (action === "reset") a.params = resetDefaults(a.id);
+    if (
+      action === "observedKnots" &&
+      a.id === 2 &&
+      Object.hasOwn(observedKnots, a.slot)
+    )
+      a.params = structuredClone(observedKnots[a.slot]);
 
+    if (
+      action === "observedDither" &&
+      a.id === 30 &&
+      Object.hasOwn(observedDither, a.slot)
+    )
+      Object.assign(a.params, observedDither[a.slot]);
     if (action === "unmask") a.masks.splice(+key, 1);
     if (action === "point" || action === "deletePoint") {
       let arr = a.params[key.split(".")[1]];

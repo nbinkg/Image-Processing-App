@@ -24,6 +24,8 @@ export const lock = {
       "gpu",
     ].map((k) => [k, sha(fs.readFileSync("app/src/" + k + ".js"))]),
   ),
+  observedKnots: sha(fs.readFileSync("app/src/observed-knots.json")),
+  originals: sha(fs.readFileSync("app/src/originals.json")),
   recipes: sha(JSON.stringify(recipes)),
   controls: sha(JSON.stringify(specs)),
   measure: sha(fs.readFileSync("scripts/measure.js")),
@@ -40,7 +42,7 @@ export const lock = {
 };
 if (process.argv.includes("--freeze"))
   fs.writeFileSync(
-    "qa/v7/lock.json",
+    "qa/v8/lock.json",
     JSON.stringify({ ...lock, frozenAt: new Date().toISOString() }, null, 2),
     { flag: "wx" },
   );

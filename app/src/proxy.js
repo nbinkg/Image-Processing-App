@@ -29,3 +29,13 @@ export function shrink({ width: w, height: h, data: d }, step) {
     }
   return { width, height, data };
 }
+
+// Only image-space lengths shrink. A scan in Fill or Stretch is already
+// mapped against the draft dimensions. Tile instead uses source pixels.
+// Material pitch is evaluated as a float even if its UI step is whole px.
+export function draftParams(id, p, ratio) {
+  if (ratio === 1 || ![44, 65, 75].includes(id)) return p;
+  if (p.Map === "Scan" || p.Source === "Scan")
+    return p.Fit === "Tile" ? { ...p, Zoom: p.Zoom * ratio } : p;
+  return { ...p, Scale: p.Scale * ratio };
+}

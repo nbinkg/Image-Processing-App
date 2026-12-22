@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "presets": {
   "preset:shift": {
    "order": [
@@ -102,7 +102,8 @@
         100,
         100
        ]
-      ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -515,7 +516,7 @@
      "params": {
       "Mix": 1,
       "InternalBlend": "Hard Light",
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Seed": 6666
      },
@@ -544,7 +545,7 @@
      "instance": "4-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Deckle",
       "Scale": 36,
       "Mix": 1,
       "Seed": 9624,
@@ -638,7 +639,38 @@
         71.96,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -719,7 +751,7 @@
      "instance": "5-ui3",
      "frame": "0:01.2",
      "params": {
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Seed": 5779,
       "InternalBlend": "Multiply",
@@ -874,6 +906,24 @@
      "instance": "6-ui2",
      "frame": "UNKNOWN",
      "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
       "Red": [
        [
         0,
@@ -915,7 +965,8 @@
         100,
         100
        ]
-      ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -1000,7 +1051,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -1016,7 +1098,57 @@
      "operator": "effect:curves",
      "instance": "7-ui3",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -1135,7 +1267,38 @@
         100,
         95
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -1301,7 +1464,7 @@
      "instance": "9-ui4",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Cotton",
       "Scale": 36,
       "Amount": 4,
       "Seed": 5709
@@ -1332,7 +1495,7 @@
       "Scale": 36,
       "Mix": 0.52,
       "InternalBlend": "Overlay",
-      "Source": "Relief",
+      "Source": "Cotton",
       "Seed": 5709
      },
      "origin": {
@@ -1360,7 +1523,7 @@
      "instance": "9-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Cotton",
       "Scale": 36,
       "Mix": 0.11,
       "InternalBlend": "Multiply",
@@ -1408,7 +1571,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -1487,7 +1681,57 @@
      "operator": "effect:curves",
      "instance": "10-ui4",
      "frame": "0:01.7",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -1589,7 +1833,7 @@
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Dust",
       "Seed": 7422
      },
      "origin": {
@@ -1619,9 +1863,15 @@
      "params": {
       "Colors": 18,
       "Palette": "Custom",
-      "Scale": 1,
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 0.6,
-      "Strength": 2
+      "Scale": 1,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -1648,7 +1898,7 @@
      "instance": "11-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
@@ -1698,7 +1948,57 @@
      "operator": "effect:curves",
      "instance": "12-ui14",
      "frame": "0:02.1",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -1763,7 +2063,7 @@
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Overlay",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Seed": 1860
      },
      "origin": {
@@ -1792,7 +2092,7 @@
      "frame": "0:02.1",
      "params": {
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Seed": 9794,
       "Mix": 0.52
@@ -1845,8 +2145,16 @@
      "params": {
       "Colors": 2,
       "Palette": "Adaptive",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 0.5,
-      "Strength": 2
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -1944,7 +2252,57 @@
      "operator": "effect:curves",
      "instance": "12-ui3",
      "frame": "0:02.1",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -2066,7 +2424,7 @@
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Overlay",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Seed": 1860
      },
      "origin": {
@@ -2094,7 +2452,7 @@
      "instance": "13-ui6",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
@@ -2127,8 +2485,16 @@
      "params": {
       "Colors": 2,
       "Palette": "Adaptive",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 0.5,
-      "Strength": 2
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -2228,7 +2594,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -2297,7 +2694,7 @@
      "instance": "14-ui3",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Cotton",
       "Scale": 36,
       "Amount": 2,
       "Seed": 4901
@@ -2328,7 +2725,7 @@
       "Scale": 36,
       "Mix": 0.61,
       "InternalBlend": "Multiply",
-      "Source": "Relief",
+      "Source": "Cotton",
       "Seed": 4901
      },
      "origin": {
@@ -2356,7 +2753,7 @@
      "instance": "14-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Overlay",
@@ -2420,7 +2817,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -2525,7 +2953,7 @@
      "instance": "15-ui8",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
@@ -2577,7 +3005,7 @@
      "frame": "UNKNOWN",
      "params": {
       "InternalBlend": "Multiply",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Seed": 9061,
       "Mix": 0.61
@@ -2608,7 +3036,7 @@
      "frame": "UNKNOWN",
      "params": {
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Seed": 9061,
       "Mix": 0.83
@@ -2653,7 +3081,7 @@
      "instance": "15-ui3",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Amount": 2,
       "Seed": 9693
@@ -2682,7 +3110,7 @@
      "frame": "UNKNOWN",
      "params": {
       "InternalBlend": "Hard Light",
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Seed": 9693,
       "Mix": 1
@@ -2711,7 +3139,57 @@
      "operator": "effect:curves",
      "instance": "15-ui1",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -2868,7 +3346,7 @@
      "instance": "17-ui3",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Cotton",
       "Scale": 36,
       "Mix": 0.86,
       "InternalBlend": "Overlay",
@@ -2964,7 +3442,7 @@
      "instance": "18-ui6",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
@@ -3012,7 +3490,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -3049,7 +3558,18 @@
      "instance": "18-ui3",
      "frame": "UNKNOWN",
      "params": {
-      "Palette": "Sunset"
+      "Colors": 4,
+      "Palette": "Sunset",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 0.65,
+      "Gamma": 1,
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Indexed",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {},
      "wrapper": {
@@ -3149,7 +3669,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -3183,7 +3734,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -3635,7 +4217,57 @@
      "operator": "effect:curves",
      "instance": "22-ui7",
      "frame": "0:02.6",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -3831,7 +4463,7 @@
      "instance": "23-ui6",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Amount": 9,
       "Seed": 6693
@@ -3859,7 +4491,7 @@
      "instance": "23-ui5",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Seed": 6693
      },
@@ -3964,7 +4596,7 @@
      "instance": "23-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Mix": 0.39,
       "InternalBlend": "Soft light",
@@ -4039,7 +4671,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -4106,7 +4769,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -4126,7 +4820,7 @@
       "Scale": 36,
       "Mix": 0.3,
       "InternalBlend": "Hard Light",
-      "Source": "Relief",
+      "Source": "Fibres",
       "Seed": 4840
      },
      "origin": {
@@ -4154,7 +4848,7 @@
      "instance": "25-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
@@ -4300,7 +4994,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -4379,7 +5104,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -4501,7 +5257,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -4584,7 +5371,7 @@
      "instance": "29-ui5",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Seed": 3251
      },
@@ -4613,8 +5400,15 @@
      "params": {
       "Colors": 8,
       "Palette": "Custom",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 1.4,
-      "Strength": 2
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -4641,7 +5435,7 @@
      "instance": "29-ui3",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Amount": 6,
       "Seed": 4840
@@ -4669,7 +5463,7 @@
      "instance": "29-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Amount": 3,
       "Seed": 4840
@@ -4697,7 +5491,7 @@
      "instance": "29-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Hard Light",
@@ -4738,7 +5532,7 @@
      "instance": "30-ui4",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 8028
      },
@@ -4765,7 +5559,7 @@
      "instance": "30-ui3",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Mix": 0.52,
       "InternalBlend": "Overlay",
@@ -4799,7 +5593,7 @@
       "Scale": 36,
       "Mix": 0.79,
       "InternalBlend": "Hard Light",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Seed": 8028
      },
      "origin": {
@@ -4878,7 +5672,7 @@
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Hard Light",
-      "Source": "Relief",
+      "Source": "Fibres",
       "Seed": 1879
      },
      "origin": {
@@ -4985,7 +5779,7 @@
      "instance": "32-ui12",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Cotton",
       "Scale": 36,
       "Mix": 0.42,
       "InternalBlend": "Multiply",
@@ -5087,7 +5881,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -5180,7 +6005,57 @@
      "operator": "effect:curves",
      "instance": "32-ui3",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": false,
@@ -5195,7 +6070,57 @@
      "operator": "effect:curves",
      "instance": "32-ui2",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": false,
@@ -5412,7 +6337,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -5716,7 +6672,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -5782,7 +6769,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -6184,7 +7202,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -6201,11 +7250,18 @@
      "instance": "40-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Palette": "Adaptive",
-      "Scale": 5,
       "Colors": 4,
+      "Palette": "Adaptive",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 0.9,
-      "Strength": 2
+      "Scale": 5,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -6304,7 +7360,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -6378,7 +7465,57 @@
      "operator": "effect:curves",
      "instance": "42-ui2",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -6393,7 +7530,57 @@
      "operator": "effect:curves",
      "instance": "42-ui1",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -6493,7 +7680,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -6509,7 +7727,57 @@
      "operator": "effect:curves",
      "instance": "43-ui1",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -6674,7 +7942,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -6904,7 +8203,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -7299,7 +8629,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -7581,7 +8942,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -7690,7 +9082,7 @@
      "instance": "55-ui4",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Amount": 5,
       "Seed": 4783
@@ -7718,7 +9110,7 @@
      "instance": "55-ui3",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Overlay",
@@ -7751,7 +9143,7 @@
      "params": {
       "Scale": 36,
       "Mix": 1,
-      "Source": "Relief",
+      "Source": "Deckle",
       "Seed": 9046,
       "InternalBlend": "Normal"
      },
@@ -7842,7 +9234,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -7914,7 +9337,7 @@
      "frame": "UNKNOWN",
      "params": {
       "InternalBlend": "Hard Mix",
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Seed": 7422,
       "Mix": 1
@@ -8180,7 +9603,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -8293,7 +9747,57 @@
      "operator": "effect:curves",
      "instance": "59-ui1",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -8451,7 +9955,7 @@
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Seed": 1860
      },
      "origin": {
@@ -8781,7 +10285,57 @@
      "operator": "effect:curves",
      "instance": "64-ui3",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -8797,7 +10351,7 @@
      "instance": "64-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Mix": 0.8,
       "InternalBlend": "Screen",
@@ -8828,7 +10382,7 @@
      "instance": "64-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Mix": 0.32,
       "InternalBlend": "Hard Light",
@@ -8870,6 +10424,24 @@
      "instance": "65-ui5",
      "frame": "UNKNOWN",
      "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
       "Red": [
        [
         0,
@@ -8903,7 +10475,8 @@
         100,
         88
        ]
-      ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -8939,7 +10512,57 @@
      "operator": "effect:curves",
      "instance": "65-ui3",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -9002,7 +10625,57 @@
      "operator": "effect:curves",
      "instance": "66-ui7",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -9279,7 +10952,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -9393,7 +11097,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -9476,7 +11211,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -9744,7 +11510,7 @@
      "instance": "71-ui4",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 5779
      },
@@ -9833,7 +11599,7 @@
      "instance": "72-ui6",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 5779
      },
@@ -9984,7 +11750,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -10051,7 +11848,7 @@
      "instance": "73-ui7",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 5779
      },
@@ -10220,7 +12017,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -10454,7 +12282,7 @@
      "instance": "75-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Deckle",
       "Mix": 1,
       "Scale": 36,
       "Seed": 13,
@@ -10522,7 +12350,57 @@
      "operator": "effect:curves",
      "instance": "76-ui15",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -10582,7 +12460,57 @@
      "operator": "effect:curves",
      "instance": "76-ui11",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -10597,7 +12525,57 @@
      "operator": "effect:curves",
      "instance": "76-ui10",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -10731,7 +12709,57 @@
      "operator": "effect:curves",
      "instance": "76-ui6",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -10803,7 +12831,57 @@
      "operator": "effect:curves",
      "instance": "76-ui2",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -10818,7 +12896,57 @@
      "operator": "effect:curves",
      "instance": "76-ui1",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -10949,7 +13077,57 @@
      "operator": "effect:curves",
      "instance": "77-ui5",
      "frame": "0:03.1",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -10966,7 +13144,7 @@
      "frame": "0:03.1",
      "params": {
       "InternalBlend": "Hard Light",
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Seed": 4840,
       "Mix": 0.3
@@ -10997,7 +13175,7 @@
      "frame": "0:03.1",
      "params": {
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Seed": 8028,
       "Mix": 1
@@ -11321,7 +13499,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -11473,7 +13682,57 @@
      "operator": "effect:curves",
      "instance": "79-ui15",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": false,
@@ -11557,7 +13816,57 @@
      "operator": "effect:curves",
      "instance": "79-ui10",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": false,
@@ -11676,7 +13985,57 @@
      "operator": "effect:curves",
      "instance": "79-ui3",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -11693,7 +14052,7 @@
      "frame": "UNKNOWN",
      "params": {
       "Radius": 3,
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 5779
      },
@@ -11842,7 +14201,7 @@
      "instance": "80-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Overlay",
@@ -11899,7 +14258,7 @@
      "instance": "81-ui4",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Amount": 12,
       "Seed": 7993
@@ -11944,7 +14303,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -12150,7 +14540,7 @@
      "params": {
       "Scale": 36,
       "Mix": 1,
-      "Source": "Relief",
+      "Source": "Scratches",
       "Seed": 1860,
       "InternalBlend": "Normal"
      },
@@ -12209,7 +14599,7 @@
      "instance": "83-ui3",
      "frame": "0:03.9",
      "params": {
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Mix": 0.32,
       "InternalBlend": "Screen",
@@ -12432,7 +14822,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -12470,7 +14891,7 @@
      "frame": "UNKNOWN",
      "params": {
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Seed": 5779,
       "Mix": 1
@@ -12502,8 +14923,15 @@
      "params": {
       "Colors": 12,
       "Palette": "Custom",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 1.4,
       "Gamma": 1.8,
-      "Strength": 1.4
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -12613,7 +15041,7 @@
      "instance": "87-ui5",
      "frame": "0:04.4",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Amount": 17,
       "Seed": 4840
@@ -12641,7 +15069,7 @@
      "instance": "87-ui4",
      "frame": "0:04.4",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Seed": 3251
      },
@@ -12668,7 +15096,7 @@
      "instance": "87-ui3",
      "frame": "0:04.4",
      "params": {
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Mix": 0.35,
       "InternalBlend": "Hard Light",
@@ -12701,8 +15129,15 @@
      "params": {
       "Colors": 18,
       "Palette": "Custom",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 1.3,
-      "Strength": 2
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -12792,7 +15227,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -12878,7 +15344,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -12894,7 +15391,57 @@
      "operator": "effect:curves",
      "instance": "88-ui3",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -12989,7 +15536,57 @@
      "operator": "effect:curves",
      "instance": "89-ui21",
      "frame": "0:00.5",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": false,
@@ -13022,8 +15619,16 @@
      "params": {
       "Colors": 18,
       "Palette": "Adaptive",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 1.3,
-      "Strength": 2
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -13086,7 +15691,57 @@
      "operator": "effect:curves",
      "instance": "89-ui16",
      "frame": "0:00.5",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": false,
@@ -13138,7 +15793,57 @@
      "operator": "effect:curves",
      "instance": "89-ui13",
      "frame": "0:00.5",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": false,
@@ -13168,7 +15873,57 @@
      "operator": "effect:curves",
      "instance": "89-ui11",
      "frame": "0:00.5",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": false,
@@ -13395,7 +16150,7 @@
      "instance": "89-ui4",
      "frame": "0:00.5",
      "params": {
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
@@ -13428,8 +16183,15 @@
      "params": {
       "Colors": 18,
       "Palette": "Custom",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 0.6,
-      "Strength": 2
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -13457,7 +16219,7 @@
      "frame": "0:00.5",
      "params": {
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Seed": 1860,
       "Mix": 1
@@ -13591,7 +16353,7 @@
       "Scale": 36,
       "Mix": 0.52,
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Dust",
       "Seed": 9794
      },
      "origin": {
@@ -13653,7 +16415,7 @@
      "instance": "91-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Hard Mix",
@@ -13727,7 +16489,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -13744,7 +16537,7 @@
      "instance": "92-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Deckle",
       "Scale": 36,
       "Mix": 1,
       "Seed": 7504,
@@ -13869,7 +16662,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -13903,8 +16727,16 @@
      "params": {
       "Colors": 18,
       "Palette": "Adaptive",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 1.3,
-      "Strength": 2
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -14043,8 +16875,16 @@
      "params": {
       "Colors": 2,
       "Palette": "Adaptive",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 0.5,
-      "Strength": 2
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -14276,7 +17116,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -14532,7 +17403,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -14586,8 +17488,16 @@
      "params": {
       "Colors": 18,
       "Palette": "Adaptive",
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 1.3,
       "Gamma": 1.2,
-      "Strength": 1.3
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -14659,7 +17569,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -14716,7 +17657,7 @@
       "Scale": 36,
       "Mix": 0.63,
       "InternalBlend": "Overlay",
-      "Source": "Relief",
+      "Source": "Fibres",
       "Seed": 7498
      },
      "origin": {
@@ -14761,7 +17702,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -14914,7 +17886,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -14954,7 +17957,7 @@
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Seed": 5779
      },
      "origin": {
@@ -14984,9 +17987,15 @@
      "params": {
       "Colors": 12,
       "Palette": "Custom",
-      "Scale": 3,
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 2,
       "Gamma": 1.8,
-      "Strength": 2
+      "Scale": 3,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -15076,7 +18085,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -15296,7 +18336,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -15410,7 +18481,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -15528,7 +18630,7 @@
      "instance": "108-ui3",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Seed": 5143
      },
@@ -15555,7 +18657,7 @@
      "instance": "108-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Amount": 26,
       "Seed": 5143
@@ -15583,7 +18685,7 @@
      "instance": "108-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
@@ -15888,7 +18990,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -15984,7 +19117,7 @@
      "instance": "112-ui7",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Mix": 0.49,
       "InternalBlend": "Screen",
@@ -16018,7 +19151,7 @@
       "Scale": 36,
       "Mix": 0.78,
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Dust",
       "Seed": 1275
      },
      "origin": {
@@ -16047,7 +19180,7 @@
      "frame": "UNKNOWN",
      "params": {
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Seed": 5779,
       "Mix": 1
@@ -16078,7 +19211,7 @@
      "frame": "UNKNOWN",
      "params": {
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Seed": 5779,
       "Mix": 0.86
@@ -16109,7 +19242,7 @@
      "frame": "UNKNOWN",
      "params": {
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Seed": 5779,
       "Mix": 0.97
@@ -16138,7 +19271,57 @@
      "operator": "effect:curves",
      "instance": "112-ui2",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -16201,9 +19384,14 @@
       "Palette": "Adaptive",
       "Dark": "#1c332c",
       "Light": "#b7cd80",
-      "Scale": 6,
+      "Strength": 2,
       "Gamma": 2.2,
-      "Strength": 2
+      "Scale": 6,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {
       "Colors": "OBSERVED",
@@ -16272,7 +19460,57 @@
      "operator": "effect:curves",
      "instance": "114-ui3",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -16308,7 +19546,7 @@
       "Scale": 36,
       "Mix": 0.35,
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Dust",
       "Seed": 5205
      },
      "origin": {
@@ -16390,7 +19628,8 @@
         100,
         95
        ]
-      ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -16604,7 +19843,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -16640,7 +19910,57 @@
      "operator": "effect:curves",
      "instance": "117-ui1",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -16685,7 +20005,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -16756,7 +20107,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -16790,7 +20172,57 @@
      "operator": "effect:curves",
      "instance": "118-ui1",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -16963,7 +20395,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -17009,7 +20472,57 @@
      "operator": "effect:curves",
      "instance": "120-ui2",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -17162,7 +20675,7 @@
      "instance": "122-ui20",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 5779
      },
@@ -17240,7 +20753,7 @@
      "instance": "122-ui16",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 5779
      },
@@ -17270,7 +20783,7 @@
       "Scale": 36,
       "Mix": 0.89,
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Dust",
       "Seed": 1940
      },
      "origin": {
@@ -17315,7 +20828,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -17332,7 +20876,7 @@
      "instance": "122-ui13",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
@@ -17379,7 +20923,7 @@
      "frame": "UNKNOWN",
      "params": {
       "InternalBlend": "Multiply",
-      "Source": "Relief",
+      "Source": "Cotton",
       "Scale": 36,
       "Seed": 4815,
       "Mix": 0.42
@@ -17441,7 +20985,57 @@
      "operator": "effect:curves",
      "instance": "122-ui9",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -17518,7 +21112,57 @@
      "operator": "effect:curves",
      "instance": "122-ui4",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -17533,7 +21177,57 @@
      "operator": "effect:curves",
      "instance": "122-ui3",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -17611,7 +21305,7 @@
      "instance": "123-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Amount": 9,
       "Seed": 7993
@@ -17694,7 +21388,7 @@
      "params": {
       "Scale": 36,
       "Amount": 7,
-      "Map": "Relief",
+      "Map": "Fibres",
       "Seed": 669
      },
      "origin": {
@@ -17720,7 +21414,7 @@
      "instance": "125-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Overlay",
@@ -17762,7 +21456,7 @@
      "params": {
       "Scale": 36,
       "Amount": 12,
-      "Map": "Relief",
+      "Map": "Fibres",
       "Seed": 5292
      },
      "origin": {
@@ -17805,7 +21499,7 @@
      "instance": "126-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Fibres",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Hard Light",
@@ -17846,7 +21540,7 @@
      "instance": "127-ui4",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 5779
      },
@@ -17876,7 +21570,7 @@
       "Scale": 36,
       "Mix": 0.89,
       "InternalBlend": "Screen",
-      "Source": "Relief",
+      "Source": "Dust",
       "Seed": 1940
      },
      "origin": {
@@ -17921,7 +21615,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -17938,7 +21663,7 @@
      "instance": "127-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Screen",
@@ -17983,7 +21708,7 @@
      "instance": "128-ui8",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Fibres",
       "Scale": 36,
       "Amount": 3,
       "Seed": 7993
@@ -18108,7 +21833,57 @@
      "operator": "effect:curves",
      "instance": "128-ui2",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -18179,7 +21954,57 @@
      "operator": "effect:curves",
      "instance": "129-ui14",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -18229,7 +22054,57 @@
      "operator": "effect:curves",
      "instance": "129-ui11",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -18336,7 +22211,57 @@
      "operator": "effect:curves",
      "instance": "129-ui5",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -18369,7 +22294,7 @@
      "instance": "129-ui3",
      "frame": "UNKNOWN",
      "params": {
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 5779
      },
@@ -18412,7 +22337,57 @@
      "operator": "effect:curves",
      "instance": "129-ui1",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -18457,7 +22432,7 @@
      "frame": "UNKNOWN",
      "params": {
       "Radius": 3,
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 5779
      },
@@ -18538,7 +22513,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -18597,7 +22603,38 @@
         100,
         0
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -18648,7 +22685,57 @@
      "operator": "effect:curves",
      "instance": "131-ui7",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -18754,7 +22841,57 @@
      "operator": "effect:curves",
      "instance": "131-ui1",
      "frame": "UNKNOWN",
-     "params": {},
+     "params": {
+      "Master": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        18
+       ],
+       [
+        75,
+        84
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
+     },
      "origin": {},
      "wrapper": {
       "enabled": true,
@@ -18827,7 +22964,7 @@
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Hard Mix",
-      "Source": "Relief",
+      "Source": "Fibres",
       "Seed": 1159
      },
      "origin": {
@@ -18911,7 +23048,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -18928,7 +23096,7 @@
      "instance": "132-ui3",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Relief",
+      "Source": "Scratches",
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Hard Mix",
@@ -19058,7 +23226,7 @@
      "frame": "UNKNOWN",
      "params": {
       "Radius": 4,
-      "Map": "Relief",
+      "Map": "Scratches",
       "Scale": 36,
       "Seed": 5779
      },
@@ -19102,7 +23270,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -19122,7 +23321,7 @@
       "Scale": 36,
       "Mix": 1,
       "InternalBlend": "Hard Mix",
-      "Source": "Relief",
+      "Source": "Scratches",
       "Seed": 5779
      },
      "origin": {
@@ -19266,7 +23465,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -19370,7 +23600,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -19904,7 +24165,16 @@
      "params": {
       "Colors": 6,
       "Palette": "Sunset",
-      "Pattern": "Cross"
+      "Dark": "#152348",
+      "Light": "#faf6a2",
+      "Strength": 0.65,
+      "Gamma": 1,
+      "Scale": 2,
+      "Pattern": "Cross",
+      "Seed": 27,
+      "Distance": "Indexed",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {},
      "wrapper": {
@@ -20161,7 +24431,14 @@
       "Palette": "Custom",
       "Dark": "#151411",
       "Light": "#ffdfe9",
-      "Gamma": 1.28
+      "Strength": 0.65,
+      "Gamma": 1.28,
+      "Scale": 2,
+      "Pattern": "Bayer",
+      "Seed": 27,
+      "Distance": "Luma",
+      "Invert": false,
+      "Swatches": []
      },
      "origin": {},
      "wrapper": {
@@ -20523,7 +24800,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -20715,7 +25023,7 @@
      "params": {
       "Mix": 0.47,
       "InternalBlend": "Color Dodge",
-      "Source": "Relief",
+      "Source": "Dust",
       "Scale": 36,
       "Seed": 3088
      },
@@ -20761,7 +25069,38 @@
         100,
         100
        ]
-      ]
+      ],
+      "Red": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Green": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Blue": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Interpolation": "Legacy"
      },
      "origin": {},
      "wrapper": {
@@ -20797,304 +25136,304 @@
  "materials": {
   "ma0b28f5abdd3": {
    "seed": 6666,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m877d0d882b09": {
    "seed": 9624,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Deckle",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m83c8d0230212": {
    "seed": 5779,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Scratches",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mfb63dc6ddace": {
    "seed": 5709,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Cotton",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mbb8db95e449f": {
    "seed": 7422,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m1a7e414490e8": {
    "seed": 1860,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Scratches",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mdc68b5c20b98": {
    "seed": 9794,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m9bceb3b5bb21": {
    "seed": 4901,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Cotton",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m121d85e5630d": {
    "seed": 4709,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "ma2da66de65a8": {
    "seed": 2174,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m7f8f51f5789a": {
    "seed": 9061,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Scratches",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m957f059dc073": {
    "seed": 9693,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mc3b6eaef5d81": {
    "seed": 4815,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Cotton",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m3428c5660a2f": {
    "seed": 7206,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m71016495edd4": {
    "seed": 6693,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m97f6a968b116": {
    "seed": 4840,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "ma9d80abc5712": {
    "seed": 8028,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Scratches",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mc7a55d135a6e": {
    "seed": 3251,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "me5218f774477": {
    "seed": 1879,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m30f221ff0518": {
    "seed": 4783,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m02a3228402f8": {
    "seed": 5636,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mf32837264a2b": {
    "seed": 9046,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Deckle",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mee86e68fdd7c": {
    "seed": 8255,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m7bb627bc99bd": {
    "seed": 5292,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m083e988da238": {
    "seed": 13,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Deckle",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m2ee791fd3337": {
    "seed": 8125,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mb21850c9a5e1": {
    "seed": 7993,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m71cddf805da0": {
    "seed": 7504,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Deckle",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mdd67310aad20": {
    "seed": 7498,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m8d2fe0979005": {
    "seed": 5143,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m0a733082a40a": {
    "seed": 1218,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m3aef9adb48a7": {
    "seed": 1275,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m3dd0aa150692": {
    "seed": 5205,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "ma8150d44d193": {
    "seed": 1940,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mbedb7b213eca": {
    "seed": 4945,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m881b4d6d9b7f": {
    "seed": 669,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "m656cada72c36": {
    "seed": 1159,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Fibres",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36
   },
   "mf6612ad0962e": {
    "seed": 3088,
-   "version": 1,
-   "role": "paper relief",
+   "version": 2,
+   "role": "Dust",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36

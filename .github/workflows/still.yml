@@ -34,6 +34,7 @@ jobs:
         run: |
           npm run qa:full
           node scripts/review7.js
+          node tests/profile8.js
           node tests/polish7.js
           node tests/night7.js
           node tests/scan7.js
@@ -44,4 +45,4 @@ jobs:
           name: raster-offline-qa
           path: |
             Raster.html
-            qa/v7/
+            qa/v8/

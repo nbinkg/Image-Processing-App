@@ -1,0 +1,35 @@
+{
+  "engine": {
+    "film": "6cd28fd5384b1c243029edb1523787feb046d7bf56de91981858526bc267fe25",
+    "jpeg": "a3c8fe30e915231c638ff2e1fbc6da07b2f6e741a1aa307774f412d837fa3d7f",
+    "core": "13c2061d8329bc77daa5ab0b55d5cf42bf904708411b3664286f0fadfa46445c",
+    "tone": "8580ed5110414e5736639351d6f54812e3a6de65dc37e216686c2036c8e86fc3",
+    "spatial": "a3958e71841578d4815838b3075195cac92747af105186bfaa64125d4fb72ddf",
+    "draw": "d94260c9f03004ad0b31d3548d1a55f0378cbf30f20742ef4fe36df77d8a3b9d",
+    "blur": "4d7d58b5af3b48766acbc0c5e0de0a3db8bb9744511e0c8eebd663ad60f14dae",
+    "spec": "6d83e561926f4392a3d4f74d3fad8a5b339411142ddfd97e90ec82e1e1e5b12f",
+    "graph": "becb62fc8ba46fe508a80ee7ad35ce07a3c1fabf7faae30237d1c0d552f9391c",
+    "render": "9714c1dae7bf358b3b9450f6e01987bf332e00363a384acccd9e9fc6ddf9a8d4",
+    "recipes": "dd65d2e0e14e43b0a0972f24230f66f9df4ca49beb8a6e1b3f1455b309904279",
+    "io": "0158719d837f1259cea1e7168c04074d47d13c3a8fc1b286947e3021159da5bf",
+    "worker": "ca1ae1bf47478d029951c4380aee103ed38739c5023cd0e1229ce398c979bba0",
+    "proxy": "ac8127edf2dca987abfd69f277d997e7bcf94a71b09a595ee2e732f95e4ef908",
+    "accelerate": "02899791d7f4ce65b3b87afe035bab4e610f982814ae07b3f0d37aabf2a958dd",
+    "gpu": "3e65df16ba004ec50cec9b9a64a60a3256d16ea4257214136d3eda0ae0a10497"
+  },
+  "observedKnots": "561c09534464409c2c02a6a64e6332d9767e6e59cfb758ebba243e58e20b9c75",
+  "originals": "6ddadc8abadbd59483caa43190d73eccd990aa9e808042921b63a4efac4c9a2d",
+  "recipes": "6a2ba0d3c30c982fcbea9220914ac010525c14eb18543622a677fd52059a5ca2",
+  "controls": "a5aaa8b2e198ef2e5ee6926097806bc8140e10941ac20349534cb58f13812bed",
+  "measure": "afee671e98691b9c55a64c1a127315d89d21b682d314aed82829205fa645910f",
+  "comparator": "227ca80c61acac2f7848f99121e0d84f4f8e378bd86aa5ce282936fc6a68d79d",
+  "checks": {
+    "rgbaMismatch": 0,
+    "widthMismatch": 0,
+    "heightMismatch": 0,
+    "restorationMismatch": 0,
+    "reference": "BLOCKED_REFERENCE",
+    "holdout": "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
+  },
+  "frozenAt": "2026-12-22T13:16:20.300Z"
+}

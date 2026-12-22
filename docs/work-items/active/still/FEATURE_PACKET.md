@@ -5,7 +5,7 @@ title: Raster Still
 status: verification
 owner: Codex
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 # Still · Editable render
 ## Outcome and authority
@@ -74,3 +74,8 @@ Bảo trì trong phạm vi người dùng giao trên 7966d31. Giữ editor ảnh
 Bảo trì cục bộ trên 05a2c4b theo yêu cầu người dùng. [Báo cáo](../../../../qa/v7/README.md) tách graph, panel, output và giới hạn. Giữ skin và standalone. Slot/renderer v7, film và vật liệu Raster tự tạo. [Clone sạch](../../../../qa/v7/logs/release.log) đã qua npm ci, 97 test, build, Chrome online cục bộ và offline, phím và qa:full. [Kiểm cuối](../../../../qa/v7/logs/final.log) xác nhận build trùng, NIGHT, scan và review.
 
 [Matrix](../../../../qa/v7/runs/qa7-05a2c4b-02/index.html) có 220 ID. 219 tải PNG và project, Frame Drop bypass. Sáu lượt kéo Shift 4K qua ngưỡng rig và khớp PNG full. Teal giữ bốn hash. Red Lights từ v6 đổi 1.682 pixel trên Orbital. Hai chart lịch sử chỉ APPEARANCE_ONLY. Chưa có PNG hãng đúng state, CI từ xa hoặc kiểm duyệt stock thật. Không deploy.
+
+
+### 0.8 · Kiểm chứng ngày 22/12/2026
+
+Bảo trì theo yêu cầu từ 31a17e4, giữ skin và ảnh tĩnh. [Kết quả, các trường hợp lệch và cách chạy](../../../../qa/v8/README.md). 111 test, build, E2E, offline, phím, editor và QA cơ bản qua trên bản sao không có QA riêng, HTML giống từng byte. QA tổng qua trên workspace. 143 graph v7 mở lại trùng RGBA trên Portrait7 96×128. Original Teal trùng v1 trên ba ảnh đục. So từng tầng Raster trên PRISM và LINE, 7 cặp xuất Effect.app trên PRISM. Chưa có preset xác minh đủ state hoặc prefix hãng. Cần panel và ảnh riêng từng tầng theo [ma trận](../../../../qa/v8/runs/qa8-31a17e4-04/index.html). Giữ trạng thái verification. Không phát hành.

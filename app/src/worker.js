@@ -52,6 +52,7 @@ function proxy(src, g) {
       else
         for (let [key, c] of Object.entries(specs[l.id].controls)) {
           if (
+            !(key === "Scale" && [44, 65, 75].includes(l.id)) &&
             !(l.id === 20 && l.params.RelativeScale && key === "Size") &&
             c.unit === "px" &&
             c.type === "number"
@@ -73,6 +74,7 @@ self.onmessage = (event) => {
 };
 const processJob = async ({
   data: {
+    active,
     archive,
     full,
     source,
@@ -106,6 +108,13 @@ const processJob = async ({
       if (!scans.has(k))
         scans.set(k, { ...(await pixels(s)), dataURL: s.data });
       decoded[k] = scans.get(k);
+      scans.delete(k);
+      scans.set(k, decoded[k]);
+      let total = 0;
+      for (const [key, bitmap] of [...scans].reverse()) {
+        total += bitmap.data.byteLength;
+        if (total > 64 * 1024 * 1024) scans.delete(key);
+      }
     }
     let src = draft && !options ? proxy(last, graph) : last;
     const profile = [];
@@ -119,7 +128,11 @@ const processJob = async ({
       options
         ? {}
         : {
+            ratio: proxyMode
+              ? 1 / Math.ceil(Math.max(last.width, last.height) / 960)
+              : 1,
             cache: proxyMode ? draftCache : fullCache,
+            active,
             profile,
             gpu: proxyMode ? gpu : null,
           },

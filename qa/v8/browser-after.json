@@ -1,0 +1,841 @@
+{
+  "browser": "159.0.8154.113",
+  "decodeDrawReadMs": 313.80000000074506,
+  "rows": [
+    {
+      "id": "Shift",
+      "cold": {
+        "median": 2921.5,
+        "max": 2973.5
+      },
+      "warm": {
+        "median": 0.19999999925494194,
+        "max": 0.30000000074505806
+      },
+      "measures": [
+        {
+          "trial": 0,
+          "phase": "cold",
+          "cacheBytes": 132710400,
+          "heap": 324989556,
+          "ms": 2369.599999997765,
+          "passes": [
+            {
+              "id": 76,
+              "ms": 302.1000000014901,
+              "backend": "CPU"
+            },
+            {
+              "id": 2,
+              "ms": 85.19999999925494,
+              "backend": "CPU"
+            },
+            {
+              "id": 60,
+              "ms": 1447.3999999985099,
+              "backend": "CPU"
+            },
+            {
+              "id": 35,
+              "ms": 64.60000000149012,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "4b939895aaf23d46ca1cd9a0e09e4e7a43e1c6afb78fbd62baa25025cfaa538f"
+        },
+        {
+          "trial": 0,
+          "phase": "warm",
+          "cacheBytes": 132710400,
+          "heap": 324989556,
+          "ms": 0.19999999925494194,
+          "passes": [
+            {
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "4b939895aaf23d46ca1cd9a0e09e4e7a43e1c6afb78fbd62baa25025cfaa538f"
+        },
+        {
+          "trial": 1,
+          "phase": "cold",
+          "cacheBytes": 132710400,
+          "heap": 361959167,
+          "ms": 2973.5,
+          "passes": [
+            {
+              "id": 76,
+              "ms": 291.5999999977648,
+              "backend": "CPU"
+            },
+            {
+              "id": 2,
+              "ms": 126.40000000223517,
+              "backend": "CPU"
+            },
+            {
+              "id": 60,
+              "ms": 2014.0999999977648,
+              "backend": "CPU"
+            },
+            {
+              "id": 35,
+              "ms": 66.10000000149012,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "4b939895aaf23d46ca1cd9a0e09e4e7a43e1c6afb78fbd62baa25025cfaa538f"
+        },
+        {
+          "trial": 1,
+          "phase": "warm",
+          "cacheBytes": 132710400,
+          "heap": 361959167,
+          "ms": 0.19999999925494194,
+          "passes": [
+            {
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "4b939895aaf23d46ca1cd9a0e09e4e7a43e1c6afb78fbd62baa25025cfaa538f"
+        },
+        {
+          "trial": 2,
+          "phase": "cold",
+          "cacheBytes": 132710400,
+          "heap": 365641743,
+          "ms": 2921.5,
+          "passes": [
+            {
+              "id": 76,
+              "ms": 292.9000000022352,
+              "backend": "CPU"
+            },
+            {
+              "id": 2,
+              "ms": 81.39999999850988,
+              "backend": "CPU"
+            },
+            {
+              "id": 60,
+              "ms": 1993.800000000745,
+              "backend": "CPU"
+            },
+            {
+              "id": 35,
+              "ms": 67.30000000074506,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "4b939895aaf23d46ca1cd9a0e09e4e7a43e1c6afb78fbd62baa25025cfaa538f"
+        },
+        {
+          "trial": 2,
+          "phase": "warm",
+          "cacheBytes": 132710400,
+          "heap": 365641743,
+          "ms": 0.30000000074505806,
+          "passes": [
+            {
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "4b939895aaf23d46ca1cd9a0e09e4e7a43e1c6afb78fbd62baa25025cfaa538f"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "cold": {
+        "median": 286,
+        "max": 300.69999999925494
+      },
+      "warm": {
+        "median": 0.19999999925494194,
+        "max": 0.19999999925494194
+      },
+      "measures": [
+        {
+          "trial": 0,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 398836487,
+          "ms": 300.69999999925494,
+          "passes": [
+            {
+              "id": 30,
+              "ms": 294.5,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "f63fd251b2f76b1f840e4d8f40c6c4c2ee147bbd17e1980b142ef0a300e5cddd"
+        },
+        {
+          "trial": 0,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 398836487,
+          "ms": 0.19999999925494194,
+          "passes": [
+            {
+              "id": 30,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "f63fd251b2f76b1f840e4d8f40c6c4c2ee147bbd17e1980b142ef0a300e5cddd"
+        },
+        {
+          "trial": 1,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 430034071,
+          "ms": 286,
+          "passes": [
+            {
+              "id": 30,
+              "ms": 279.80000000074506,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "f63fd251b2f76b1f840e4d8f40c6c4c2ee147bbd17e1980b142ef0a300e5cddd"
+        },
+        {
+          "trial": 1,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 430034071,
+          "ms": 0.10000000149011612,
+          "passes": [
+            {
+              "id": 30,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "f63fd251b2f76b1f840e4d8f40c6c4c2ee147bbd17e1980b142ef0a300e5cddd"
+        },
+        {
+          "trial": 2,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 461414251,
+          "ms": 286,
+          "passes": [
+            {
+              "id": 30,
+              "ms": 279.80000000074506,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "f63fd251b2f76b1f840e4d8f40c6c4c2ee147bbd17e1980b142ef0a300e5cddd"
+        },
+        {
+          "trial": 2,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 461414251,
+          "ms": 0.19999999925494194,
+          "passes": [
+            {
+              "id": 30,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "f63fd251b2f76b1f840e4d8f40c6c4c2ee147bbd17e1980b142ef0a300e5cddd"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "cold": {
+        "median": 1069.3999999985099,
+        "max": 1074.6000000014901
+      },
+      "warm": {
+        "median": 0,
+        "max": 0.19999999925494194
+      },
+      "measures": [
+        {
+          "trial": 0,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 494088735,
+          "ms": 979.1999999992549,
+          "passes": [
+            {
+              "id": 35,
+              "ms": 972.8000000007451,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "10d2375dff1bc114c48b41ba415350568bc211a4ca672a48ea81ce349948ae91"
+        },
+        {
+          "trial": 0,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 494088735,
+          "ms": 0,
+          "passes": [
+            {
+              "id": 35,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "10d2375dff1bc114c48b41ba415350568bc211a4ca672a48ea81ce349948ae91"
+        },
+        {
+          "trial": 1,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 136182263,
+          "ms": 1074.6000000014901,
+          "passes": [
+            {
+              "id": 35,
+              "ms": 1066.699999999255,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "10d2375dff1bc114c48b41ba415350568bc211a4ca672a48ea81ce349948ae91"
+        },
+        {
+          "trial": 1,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 136182263,
+          "ms": 0.19999999925494194,
+          "passes": [
+            {
+              "id": 35,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "10d2375dff1bc114c48b41ba415350568bc211a4ca672a48ea81ce349948ae91"
+        },
+        {
+          "trial": 2,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 170047095,
+          "ms": 1069.3999999985099,
+          "passes": [
+            {
+              "id": 35,
+              "ms": 1063,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "10d2375dff1bc114c48b41ba415350568bc211a4ca672a48ea81ce349948ae91"
+        },
+        {
+          "trial": 2,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 170047095,
+          "ms": 0,
+          "passes": [
+            {
+              "id": 35,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "10d2375dff1bc114c48b41ba415350568bc211a4ca672a48ea81ce349948ae91"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "cold": {
+        "median": 1281.0999999977648,
+        "max": 1326
+      },
+      "warm": {
+        "median": 0.09999999776482582,
+        "max": 0.10000000149011612
+      },
+      "measures": [
+        {
+          "trial": 0,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 294032271,
+          "ms": 1281,
+          "passes": [
+            {
+              "id": 60,
+              "ms": 1274.800000000745,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "c37419c0c4cf6e12a721d53cd757561fa8a0e61952445c7552eb6144bf65b66f"
+        },
+        {
+          "trial": 0,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 294032271,
+          "ms": 0.09999999776482582,
+          "passes": [
+            {
+              "id": 60,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "c37419c0c4cf6e12a721d53cd757561fa8a0e61952445c7552eb6144bf65b66f"
+        },
+        {
+          "trial": 1,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 226731959,
+          "ms": 1281.0999999977648,
+          "passes": [
+            {
+              "id": 60,
+              "ms": 1273.8999999985099,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "c37419c0c4cf6e12a721d53cd757561fa8a0e61952445c7552eb6144bf65b66f"
+        },
+        {
+          "trial": 1,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 226731959,
+          "ms": 0.10000000149011612,
+          "passes": [
+            {
+              "id": 60,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "c37419c0c4cf6e12a721d53cd757561fa8a0e61952445c7552eb6144bf65b66f"
+        },
+        {
+          "trial": 2,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 371986367,
+          "ms": 1326,
+          "passes": [
+            {
+              "id": 60,
+              "ms": 1319.6000000014901,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "c37419c0c4cf6e12a721d53cd757561fa8a0e61952445c7552eb6144bf65b66f"
+        },
+        {
+          "trial": 2,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 371986367,
+          "ms": 0,
+          "passes": [
+            {
+              "id": 60,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "c37419c0c4cf6e12a721d53cd757561fa8a0e61952445c7552eb6144bf65b66f"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "cold": {
+        "median": 10863.5,
+        "max": 10888.199999999255
+      },
+      "warm": {
+        "median": 0,
+        "max": 0
+      },
+      "measures": [
+        {
+          "trial": 0,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 166744691,
+          "ms": 10852.5,
+          "passes": [
+            {
+              "id": 66,
+              "ms": 10845.39999999851,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "f587aacb5a041d50e93e3ec16e169d763d3b9f9eac693be4e160f6e8fe5e0031"
+        },
+        {
+          "trial": 0,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 166744691,
+          "ms": 0,
+          "passes": [
+            {
+              "id": 66,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "f587aacb5a041d50e93e3ec16e169d763d3b9f9eac693be4e160f6e8fe5e0031"
+        },
+        {
+          "trial": 1,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 227313511,
+          "ms": 10863.5,
+          "passes": [
+            {
+              "id": 66,
+              "ms": 10857.099999997765,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "f587aacb5a041d50e93e3ec16e169d763d3b9f9eac693be4e160f6e8fe5e0031"
+        },
+        {
+          "trial": 1,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 227313511,
+          "ms": 0,
+          "passes": [
+            {
+              "id": 66,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "f587aacb5a041d50e93e3ec16e169d763d3b9f9eac693be4e160f6e8fe5e0031"
+        },
+        {
+          "trial": 2,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 165744183,
+          "ms": 10888.199999999255,
+          "passes": [
+            {
+              "id": 66,
+              "ms": 10881.199999999255,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "f587aacb5a041d50e93e3ec16e169d763d3b9f9eac693be4e160f6e8fe5e0031"
+        },
+        {
+          "trial": 2,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 165744183,
+          "ms": 0,
+          "passes": [
+            {
+              "id": 66,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "f587aacb5a041d50e93e3ec16e169d763d3b9f9eac693be4e160f6e8fe5e0031"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "cold": {
+        "median": 1951.6000000014901,
+        "max": 2041.699999999255
+      },
+      "warm": {
+        "median": 0.10000000149011612,
+        "max": 0.30000000074505806
+      },
+      "measures": [
+        {
+          "trial": 0,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 427931807,
+          "ms": 2041.699999999255,
+          "passes": [
+            {
+              "id": 72,
+              "ms": 2035.300000000745,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "56e52efe2e4faa5e3f737b4420b0ff780c282cde2ad87d75d82ec5fb93b825df"
+        },
+        {
+          "trial": 0,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 427931807,
+          "ms": 0.10000000149011612,
+          "passes": [
+            {
+              "id": 72,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "56e52efe2e4faa5e3f737b4420b0ff780c282cde2ad87d75d82ec5fb93b825df"
+        },
+        {
+          "trial": 1,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 618694835,
+          "ms": 1868.6000000014901,
+          "passes": [
+            {
+              "id": 72,
+              "ms": 1862.5,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "56e52efe2e4faa5e3f737b4420b0ff780c282cde2ad87d75d82ec5fb93b825df"
+        },
+        {
+          "trial": 1,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 618694835,
+          "ms": 0.10000000149011612,
+          "passes": [
+            {
+              "id": 72,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "56e52efe2e4faa5e3f737b4420b0ff780c282cde2ad87d75d82ec5fb93b825df"
+        },
+        {
+          "trial": 2,
+          "phase": "cold",
+          "cacheBytes": 33177600,
+          "heap": 950489023,
+          "ms": 1951.6000000014901,
+          "passes": [
+            {
+              "id": 72,
+              "ms": 1945.5,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "56e52efe2e4faa5e3f737b4420b0ff780c282cde2ad87d75d82ec5fb93b825df"
+        },
+        {
+          "trial": 2,
+          "phase": "warm",
+          "cacheBytes": 33177600,
+          "heap": 950489023,
+          "ms": 0.30000000074505806,
+          "passes": [
+            {
+              "id": 72,
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "56e52efe2e4faa5e3f737b4420b0ff780c282cde2ad87d75d82ec5fb93b825df"
+        }
+      ]
+    },
+    {
+      "id": "Abstract Comics",
+      "cold": {
+        "median": 9948.60000000149,
+        "max": 10386.199999999255
+      },
+      "warm": {
+        "median": 0.20000000298023224,
+        "max": 0.30000000074505806
+      },
+      "measures": [
+        {
+          "trial": 0,
+          "phase": "cold",
+          "cacheBytes": 165888000,
+          "heap": 488667655,
+          "ms": 9948.60000000149,
+          "passes": [
+            {
+              "id": 72,
+              "ms": 1985.4000000022352,
+              "backend": "CPU"
+            },
+            {
+              "id": 2,
+              "ms": 115.30000000074506,
+              "backend": "CPU"
+            },
+            {
+              "id": 13,
+              "ms": 386.8999999985099,
+              "backend": "CPU"
+            },
+            {
+              "id": 35,
+              "ms": 64.30000000074506,
+              "backend": "CPU"
+            },
+            {
+              "id": 72,
+              "ms": 2447,
+              "backend": "CPU"
+            },
+            {
+              "id": 55,
+              "ms": 4515.400000002235,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "50ed63b6f047c55beedfa81d210b202336881132f77f66ab06bbef43a5f101d8"
+        },
+        {
+          "trial": 0,
+          "phase": "warm",
+          "cacheBytes": 165888000,
+          "heap": 488667655,
+          "ms": 0.10000000149011612,
+          "passes": [
+            {
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "50ed63b6f047c55beedfa81d210b202336881132f77f66ab06bbef43a5f101d8"
+        },
+        {
+          "trial": 1,
+          "phase": "cold",
+          "cacheBytes": 165888000,
+          "heap": 627950279,
+          "ms": 9893.900000002235,
+          "passes": [
+            {
+              "id": 72,
+              "ms": 1976.199999999255,
+              "backend": "CPU"
+            },
+            {
+              "id": 2,
+              "ms": 77.5,
+              "backend": "CPU"
+            },
+            {
+              "id": 13,
+              "ms": 365.0999999977648,
+              "backend": "CPU"
+            },
+            {
+              "id": 35,
+              "ms": 65.40000000223517,
+              "backend": "CPU"
+            },
+            {
+              "id": 72,
+              "ms": 2516.800000000745,
+              "backend": "CPU"
+            },
+            {
+              "id": 55,
+              "ms": 4460.79999999702,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "50ed63b6f047c55beedfa81d210b202336881132f77f66ab06bbef43a5f101d8"
+        },
+        {
+          "trial": 1,
+          "phase": "warm",
+          "cacheBytes": 165888000,
+          "heap": 627950279,
+          "ms": 0.20000000298023224,
+          "passes": [
+            {
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "50ed63b6f047c55beedfa81d210b202336881132f77f66ab06bbef43a5f101d8"
+        },
+        {
+          "trial": 2,
+          "phase": "cold",
+          "cacheBytes": 165888000,
+          "heap": 592280803,
+          "ms": 10386.199999999255,
+          "passes": [
+            {
+              "id": 72,
+              "ms": 2032.699999999255,
+              "backend": "CPU"
+            },
+            {
+              "id": 2,
+              "ms": 118.19999999925494,
+              "backend": "CPU"
+            },
+            {
+              "id": 13,
+              "ms": 1073.699999999255,
+              "backend": "CPU"
+            },
+            {
+              "id": 35,
+              "ms": 59.400000002235174,
+              "backend": "CPU"
+            },
+            {
+              "id": 72,
+              "ms": 2326.199999999255,
+              "backend": "CPU"
+            },
+            {
+              "id": 55,
+              "ms": 4351.5,
+              "backend": "CPU"
+            }
+          ],
+          "hash": "50ed63b6f047c55beedfa81d210b202336881132f77f66ab06bbef43a5f101d8"
+        },
+        {
+          "trial": 2,
+          "phase": "warm",
+          "cacheBytes": 165888000,
+          "heap": 592280803,
+          "ms": 0.30000000074505806,
+          "passes": [
+            {
+              "hit": true,
+              "depth": 1
+            }
+          ],
+          "hash": "50ed63b6f047c55beedfa81d210b202336881132f77f66ab06bbef43a5f101d8"
+        }
+      ]
+    }
+  ]
+}

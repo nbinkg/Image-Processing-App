@@ -38,7 +38,19 @@ export async function pixels(source) {
     dimensions(view.getUint32(16), view.getUint32(20));
     if (bytes[24] === 8 && [2, 6].includes(bytes[25]) && !bytes[28]) {
       let png = decode(bytes, { checkCrc: true });
-      if (!png.iccEmbeddedProfile && !png.transparency) {
+      // Avoid premultiply/unpremultiply on untagged 8-bit RGBA. Delegate
+      // tagged non-sRGB conversions to the same browser path used for JPEG.
+      let managed = false;
+      for (let at = 8; at + 12 <= bytes.length; at += view.getUint32(at) + 12) {
+        const tag = String.fromCharCode(...bytes.subarray(at + 4, at + 8));
+        if (tag === "IDAT") break;
+        if (
+          ["iCCP", "cICP", "cHRM"].includes(tag) ||
+          (tag === "gAMA" && view.getUint32(at + 8) !== 45455)
+        )
+          managed = true;
+      }
+      if (!managed && !png.iccEmbeddedProfile && !png.transparency) {
         let { width, height, data, channels } = png;
         if (channels === 4)
           return { width, height, data: new Uint8ClampedArray(data) };
@@ -56,12 +68,14 @@ export async function pixels(source) {
   }
   const bitmap = await createImageBitmap(new Blob([bytes]), {
     imageOrientation: "from-image",
+    colorSpaceConversion: "default",
   });
   let { width, height } = bitmap;
   try {
     dimensions(width, height);
     let c = new OffscreenCanvas(width, height).getContext("2d", {
       willReadFrequently: true,
+      colorSpace: "srgb",
     });
     c.drawImage(bitmap, 0, 0);
     return { width, height, data: c.getImageData(0, 0, width, height).data };

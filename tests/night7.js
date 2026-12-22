@@ -10,7 +10,7 @@ import { resolveFactory, recipes } from "../app/src/recipes.js";
 import { unpack, graph } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v7/lock.json"),
+  fs.readFileSync("qa/v8/lock.json"),
 );
 assert.deepEqual(lock, expected);
 const file = "samples/night7.png",

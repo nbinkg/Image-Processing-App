@@ -12,6 +12,58 @@ const tiles = {
 import { lum, clamp, rgb, rand, rad } from "./core.js";
 import { mix, hue } from "./tone.js";
 const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+// Deterministic, alpha-weighted median cuts of a 5-bit RGB histogram.
+// Empty bins never contribute. Tiny palettes need not repeat swatches.
+export function adaptivePalette(data, count) {
+  const bins = new Map();
+  for (let i = 0; i < data.length; i += 4) {
+    const a = data[i + 3];
+    if (!a) continue;
+    const key =
+      (data[i] >> 3) * 1024 + (data[i + 1] >> 3) * 32 + (data[i + 2] >> 3);
+    let bin = bins.get(key);
+    if (!bin) bins.set(key, (bin = [0, 0, 0, 0, key]));
+    for (let c = 0; c < 3; c++) bin[c] += data[i + c] * a;
+    bin[3] += a;
+  }
+  if (!bins.size) return [[0, 0, 0]];
+  function box(list) {
+    const lo = [255, 255, 255],
+      hi = [0, 0, 0],
+      sum = [0, 0, 0, 0];
+    for (const v of list) {
+      for (let c = 0; c < 3; c++) {
+        lo[c] = Math.min(lo[c], v[c] / v[3]);
+        hi[c] = Math.max(hi[c], v[c] / v[3]);
+        sum[c] += v[c];
+      }
+      sum[3] += v[3];
+    }
+    const spans = hi.map((v, c) => v - lo[c]),
+      span = Math.max(...spans);
+    return {
+      list,
+      axis: spans.indexOf(span),
+      weight: sum[3],
+      score: span * sum[3],
+      mean: sum.slice(0, 3).map((v) => Math.round(v / sum[3])),
+    };
+  }
+  const boxes = [box([...bins.values()])];
+  while (boxes.length < count) {
+    boxes.sort((a, b) => b.score - a.score);
+    const { list, axis, weight, score } = boxes[0];
+    if (!score) break;
+    list.sort((a, b) => a[axis] / a[3] - b[axis] / b[3] || a[4] - b[4]);
+    let i = 0,
+      mass = 0;
+    while (mass < weight / 2 && i < list.length - 1) mass += list[i++][3];
+    boxes.splice(0, 1, box(list.slice(0, i)), box(list.slice(i)));
+  }
+  return boxes.map((b) => b.mean).sort(byLuma);
+}
+const byLuma = (a, b) =>
+  lum(a, 0) - lum(b, 0) || a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 export function bitmap(id, d, w, h, p) {
   let o = d.slice(),
     n = p.Scale,
@@ -84,7 +136,8 @@ export function bitmap(id, d, w, h, p) {
       b = rgb(p.Light);
     }
   }
-  if (p.Palette === "Adaptive") {
+  if (p.Palette === "Adaptive") palette = adaptivePalette(d, p.Colors);
+  if (p.Palette === "Adaptive v7") {
     let samples = [];
     const stride = Math.max(1, Math.ceil((w * h) / 32000));
     for (let i = 0; i < d.length; i += 4 * stride)
@@ -98,8 +151,32 @@ export function bitmap(id, d, w, h, p) {
     a = palette[0];
     b = palette.at(-1);
   }
+  if (id === 30 && p.Distance === "Luma") {
+    if (!palette)
+      palette = Array.from({ length: p.Colors }, (_, i) =>
+        a.map((x, k) => Math.round(mix(x, b[k], i / (p.Colors - 1)))),
+      );
+    palette.sort(byLuma);
+  }
+  const levels = palette?.map((c) => lum(c, 0));
+  const gamma =
+    id === 30 && palette && p.Distance !== "Indexed"
+      ? Float64Array.from(
+          { length: 256 },
+          (_, i) => (p.Invert ? 1 - i / 255 : i / 255) ** (1 / p.Gamma),
+        )
+      : null;
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
+      // Dither is constant over the cell, including its threshold and seed.
+      // Reuse the first pixel's quantized RGB but retain each pixel's alpha.
+      if (id === 30 && n > 1 && (x % n || y % n)) {
+        const anchor = i - (x % n ? 4 : w * 4);
+        o[i] = o[anchor];
+        o[i + 1] = o[anchor + 1];
+        o[i + 2] = o[anchor + 2];
+        continue;
+      }
       let u = (x / n) | 0,
         v = (y / n) | 0,
         j =
@@ -219,25 +296,31 @@ export function bitmap(id, d, w, h, p) {
           i,
         );
       }
-      if (id === 30 && palette && p.Distance !== "Luma") {
+      if (id === 30 && palette && p.Distance !== "Indexed") {
         const f =
           p.Pattern === "Random"
             ? rand(u, v, p.Seed)
             : threshold(p.Pattern, u, v, q);
+        const offset = ((f - 0.5) * p.Strength) / p.Colors;
+        const luma = p.Distance === "Luma",
+          grey = luma
+            ? 255 * ((p.Invert ? 1 - t : t) ** (1 / p.Gamma) + offset)
+            : 0;
+        const r = 255 * (gamma[d[j]] + offset),
+          g = 255 * (gamma[d[j + 1]] + offset),
+          b = 255 * (gamma[d[j + 2]] + offset);
         let best = Infinity,
           color;
-        for (const ink of palette) {
-          let err = 0;
-          for (let k = 0; k < 3; k++) {
-            const t = d[j + k] / 255;
-            const target =
-              255 *
-              ((p.Invert ? 1 - t : t) ** (1 / p.Gamma) +
-                ((f - 0.5) * p.Strength) / p.Colors);
-            err +=
-              (target - ink[k]) ** 2 *
-              (p.Distance === "RGB" ? 1 : [0.213, 0.715, 0.072][k]);
-          }
+        for (let k = 0; k < palette.length; k++) {
+          const ink = palette[k],
+            dr = (r - ink[0]) ** 2,
+            dg = (g - ink[1]) ** 2,
+            db = (b - ink[2]) ** 2;
+          const err = luma
+            ? (grey - levels[k]) ** 2
+            : p.Distance === "RGB"
+              ? dr + dg + db
+              : dr * 0.213 + dg * 0.715 + db * 0.072;
           if (err < best) {
             best = err;
             color = ink;
@@ -247,7 +330,7 @@ export function bitmap(id, d, w, h, p) {
         continue;
       }
       if (id === 30) {
-        if (p.Distance !== "Luma") {
+        if (p.Distance !== "Indexed") {
           let dot = 0,
             norm = 0;
           for (let k = 0; k < 3; k++) {

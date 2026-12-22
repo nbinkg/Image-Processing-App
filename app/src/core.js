@@ -12,7 +12,49 @@ export function rand(x, y, seed = 0) {
 }
 export const lum = (d, i) =>
   0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
-export function transfer(points) {
+// Natural cubic in encoded channel units. Solve the tridiagonal system for
+// second derivatives once per edit. Endpoints extend horizontally outside.
+export function naturalCurve(points) {
+  const n = points.length,
+    x = points.map((p) => (p[0] * 255) / 100),
+    y = points.map((p) => (p[1] * 255) / 100);
+  const right = new Float64Array(n),
+    second = new Float64Array(n);
+  for (let j = 1; j < n - 1; j++) {
+    const l = x[j] - x[j - 1],
+      r = x[j + 1] - x[j],
+      diag = 2 * (l + r) - l * right[j - 1];
+    right[j] = r / diag;
+    second[j] =
+      (6 * ((y[j + 1] - y[j]) / r - (y[j] - y[j - 1]) / l) -
+        l * second[j - 1]) /
+      diag;
+  }
+  for (let j = n - 2; j > 0; j--) second[j] -= right[j] * second[j + 1];
+  return (v) => {
+    if (v <= x[0]) return y[0];
+    if (v >= x[n - 1]) return y[n - 1];
+    let j = 1;
+    while (x[j] < v) j++;
+    const h = x[j] - x[j - 1],
+      b = (v - x[j - 1]) / h,
+      a = 1 - b;
+    return clamp(
+      a * y[j - 1] +
+        b * y[j] +
+        (((a * a * a - a) * second[j - 1] + (b * b * b - b) * second[j]) *
+          h *
+          h) /
+          6,
+      255,
+    );
+  };
+}
+export function transfer(points, method) {
+  if (method === "Natural")
+    return Float64Array.from({ length: 256 }, (_, i) => i).map(
+      naturalCurve(points),
+    );
   const pts = points.map((p) => p.map((v) => v * 2.55)),
     table = new Float32Array(256);
   for (let i = 0; i < 256; i++) {
@@ -43,6 +85,16 @@ export function core(id, src, w, h, p) {
     at = (x, y) =>
       4 * (clamp(Math.round(y), h - 1) * w + clamp(Math.round(x), w - 1));
   if (id === 2) {
+    if (p.Interpolation === "Natural") {
+      // Compose continuously before the single quantisation at output.
+      const master = transfer(p.Master, "Natural");
+      const tables = [p.Red, p.Green, p.Blue].map((pts) =>
+        Uint8ClampedArray.from(master, naturalCurve(pts)),
+      );
+      for (let i = 0; i < src.length; i += 4)
+        for (let k = 0; k < 3; k++) out[i + k] = tables[k][src[i + k]];
+      return out;
+    }
     let [master, ...channels] = [p.Master, p.Red, p.Green, p.Blue].map(
       transfer,
     );

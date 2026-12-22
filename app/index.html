@@ -91,7 +91,11 @@
               placeholder="Search presets"
               aria-label="Search library"
           /></label>
-          <div id="filters">
+          <select id="profile" aria-label="Recipe profile" style="margin:0 var(--g);font-size:12px" hidden>
+<option value="match">Effect.app Match · approx.</option>
+<option value="original">Raster Original · v1 recipes</option>
+</select>
+<div id="filters">
             <strong id="collection"></strong>
             <select aria-label="Category" id="category"></select
             ><small id="count"></small>

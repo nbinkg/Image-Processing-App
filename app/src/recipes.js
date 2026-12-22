@@ -1,7 +1,7 @@
 import contract from "./recipe-settings.json" with { type: "json" };
 import { layer, group, graph, validate } from "./graph.js";
 import { names, specs, defaults } from "./spec.js";
-export const factoryVersion = 7;
+export const factoryVersion = 8;
 export const resetDefaults = (id) => defaults(id);
 export function resolveFactory(ref, book = contract, action = "add") {
   if (book.version !== factoryVersion)
@@ -34,7 +34,7 @@ export function resolveFactory(ref, book = contract, action = "add") {
       params.Swatches?.length !== params.Colors
     )
       throw Error("Incomplete palette " + slot);
-    if (material && book.materials[material]?.version !== 1)
+    if (material && book.materials[material]?.version !== 2)
       throw Error("Missing material " + material);
     const node = layer(id, params, {
       ...structuredClone(wrapper),

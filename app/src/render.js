@@ -1,3 +1,4 @@
+import { draftParams } from "./proxy.js";
 import { mappedGrid, fastGrid } from "./accelerate.js";
 import { core, rgb, lum, clamp, rad } from "./core.js";
 import { tone, mix, hue } from "./tone.js";
@@ -237,7 +238,7 @@ export function render(
   ctx = {},
 ) {
   const cache = !debug && !show && ctx.cache;
-  if (cache) cache.begin(src, g, assets);
+  if (cache) cache.begin(src, g, assets, ctx.ratio);
 
   validate(g);
   // Decoded bitmaps are immutable. Resolve only scans actually read on a cache miss.
@@ -262,8 +263,39 @@ export function render(
   const safeBase = cache
     ? (cache.safe ??= visibleData(base))
     : visibleData(base);
+  // Find reusable prefixes before a single cache write. Otherwise a cold
+  // early layer can evict the only useful checkpoint later in the group.
+  const keys = new WeakMap();
+  if (cache) {
+    cache.pin = null;
+    function plan(list, prefix = "") {
+      for (const l of list) {
+        if (!activeLayer(l)) continue;
+        if (ctx.active && l.uid === ctx.active) cache.pin = prefix;
+        if (l.layers) plan(l.layers, prefix);
+        prefix = cache.key(prefix, l);
+        keys.set(l, prefix);
+      }
+    }
+    plan(g.layers);
+  }
   function compose(list, d, path = "", prefix = "") {
-    for (let [j, l] of list.entries()) {
+    let first = 0;
+    if (cache)
+      for (let j = list.length - 1; j >= 0; j--) {
+        const key = keys.get(list[j]);
+        if (!key) continue;
+        const prior = cache.get(key);
+        if (prior) {
+          first = j + 1;
+          prefix = key;
+          d = prior;
+          ctx.profile?.push({ id: list[j].id, hit: true, depth: first });
+          break;
+        }
+      }
+    for (let j = first; j < list.length; j++) {
+      const l = list[j];
       let ref = path + j;
       if (ref === show || ref === show?.path) {
         maskPreview = d.slice();
@@ -292,23 +324,34 @@ export function render(
         if (debug && debug.uid === l.uid) params[debug.key] = true;
         active = { ...l, params };
       }
-      const key = cache ? cache.key(prefix, active) : "";
-      const prior = cache && cache.get(key);
+      if (!l.layers && ctx.ratio && ctx.ratio !== 1)
+        active = {
+          ...active,
+          params: draftParams(active.id, active.params, ctx.ratio),
+        };
+      const key = cache ? keys.get(l) : "";
       const start = ctx.profile && performance.now();
       const overlay = l.id === 73 || l.id === 74;
-      if (prior) {
-        d = prior;
-        prefix = key;
-        ctx.profile?.push({ id: l.id, hit: true });
-        continue;
-      }
       const oldPrefix = prefix;
       prefix = key;
       const store = (value) => {
         if (cache) cache.set(key, value);
         return value;
       };
-      const safe = d === base ? safeBase : visibleData(d);
+      const identityCurve =
+        l.id === 2 &&
+        l.params.Interpolation === "Natural" &&
+        ["Master", "Red", "Green", "Blue"].every((key) => {
+          const points = l.params[key];
+          return (
+            points.length === 2 &&
+            points[0][0] === 0 &&
+            points[0][1] === 0 &&
+            points[1][0] === 100 &&
+            points[1][1] === 100
+          );
+        });
+      const safe = identityCurve ? d : d === base ? safeBase : visibleData(d);
       const gpu =
         ctx.gpu &&
         !l.layers &&

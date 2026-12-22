@@ -2,11 +2,53 @@ import { jpeg } from "./jpeg.js";
 import { transfer } from "./core.js";
 import { rand, clamp, lum, rgb, rad } from "./core.js";
 import { mix, hue } from "./tone.js";
+// Raster paper v2: texture coordinates are in material space. No blend,
+// image content or layer opacity participates in generating these plates.
+const materials = new Set(["Scratches", "Dust", "Fibres", "Deckle", "Cotton"]);
+function paperAlpha(mode, x, y, size, seed, w, h) {
+  const u = x / size,
+    v = y / size;
+  if (mode === "Deckle")
+    return clamp(
+      6 *
+        (0.21 +
+          0.07 * rand((u * 9) | 0, (v * 9) | 0, seed) -
+          Math.min(x, w - x, y, (h - y) * 0.55) / size),
+    );
+  if (mode === "Scratches")
+    return clamp(
+      (0.018 -
+        Math.abs(Math.sin(u * 3 + 0.14 * v + 0.04 * Math.sin(v * 4) + seed))) *
+        52 +
+        0.75 * (rand((u * 30) | 0, (v * 30) | 0, seed) > 0.996),
+    );
+  return 1;
+}
 export function surface(mode, x, y, size, seed, luma) {
   let u = x / (size || 1),
     v = y / (size || 1),
     a = rand(u | 0, v | 0, seed);
   switch (mode) {
+    case "Dust": {
+      const p = rand(Math.floor(u * 29), Math.floor(v * 29), seed + 1);
+      return 0.012 + 0.036 * a + 0.16 * p ** 6 + 0.64 * (p > 0.993);
+    }
+    case "Scratches":
+      return 0.82 + 0.18 * a;
+    case "Fibres":
+      return (
+        0.5 +
+        0.2 * (rand((u * 24) | 0, (v * 25) | 0, seed) - 0.5) +
+        0.09 * (rand((u * 10) | 0, (v * 2) | 0, seed + 1) - 0.5)
+      );
+    case "Cotton":
+      return (
+        0.94 +
+        0.05 * (a - 0.5) -
+        0.11 * rand((u * 26) | 0, (v * 26) | 0, seed + 1) ** 4
+      );
+    case "Deckle":
+      return 0.96 + 0.06 * (a - 0.5);
     case "Relief": {
       // Local paper: sparse broken fibres over a folded low-frequency surface.
       const ridge = Math.abs(Math.sin(2 * u + Math.sin(v * 3) + seed));
@@ -313,7 +355,11 @@ export function sampler(w, h, p, assets) {
     if (p.Map === "Scan") {
       let j = lookup(x, y);
       v = j < 0 ? 0 : (lum(scan.data, j) * scan.data[j + 3]) / 65025;
-    } else v = surface(p.Map, x, y, p.Scale, p.Seed, t);
+    } else {
+      v = surface(p.Map, x, y, p.Scale, p.Seed, t);
+      if (materials.has(p.Map))
+        v *= paperAlpha(p.Map, x, y, p.Scale, p.Seed, w, h);
+    }
     let pos = clamp(v) * 255,
       a = Math.floor(pos);
     return mix(table[a], table[Math.min(a + 1, 255)], pos - a) / 255;
@@ -744,8 +790,9 @@ export function print(id, d, w, h, p, base, assets, blend) {
   const scan = p.Source === "Scan" ? assets?.[p.Scan] : null;
   if (id === 75 && p.Source === "Scan" && !scan)
     throw Error("Relink scan: " + (p.Scan || "choose a file"));
+  const blendChannel = ["Red", "Green", "Blue", "Alpha"].indexOf(p.BlendIf);
   function range(d, i, lo, hi) {
-    let k = ["Red", "Green", "Blue", "Alpha"].indexOf(p.BlendIf),
+    let k = blendChannel,
       v = (k < 0 ? lum(d, i) : d[i + k]) / 255;
     return p.Shoulder
       ? clamp(Math.min(v - lo, hi - v) / p.Shoulder + 0.5)
@@ -774,12 +821,12 @@ export function print(id, d, w, h, p, base, assets, blend) {
     const response =
       1 -
       Math.max(r, g, b) +
-      chroma(r, g, b) * p[q + "Red"] +
-      chroma(g, b, r) * p[q + "Green"] +
-      chroma(b, r, g) * p[q + "Blue"] +
-      pair(r, g, b) * p[q + "Yellow"] +
-      pair(g, b, r) * p[q + "Cyan"] +
-      pair(b, r, g) * p[q + "Magenta"];
+      chroma(r, g, b) * q.Red +
+      chroma(g, b, r) * q.Green +
+      chroma(b, r, g) * q.Blue +
+      pair(r, g, b) * q.Yellow +
+      pair(g, b, r) * q.Cyan +
+      pair(b, r, g) * q.Magenta;
     return (
       (clamp(0.5 + (response - 0.5) * p.Contrast + (noise - 0.5) * p.Grain) *
         d[j + 3]) /
@@ -787,28 +834,198 @@ export function print(id, d, w, h, p, base, assets, blend) {
     );
   };
   const density = (q, j, noise) =>
-    p["Enable" + q] && (p.Solo === "All" || p.Solo === q)
-      ? p.Separation === "Six hues"
-        ? separated(q, j, noise)
-        : (d[j + 3] / 255) *
-          clamp(
-            0.5 +
-              (0.5 -
-                (d[j] * p[q + "Red"] +
-                  d[j + 1] * p[q + "Green"] +
-                  d[j + 2] * p[q + "Blue"]) /
-                  255) *
-                p.Contrast +
-              (noise - 0.5) * p.Grain +
-              (Math.max(0, Math.min(d[j], d[j + 1]) - d[j + 2]) *
-                p[q + "Yellow"] +
-                Math.max(0, Math.min(d[j + 1], d[j + 2]) - d[j]) *
-                  p[q + "Cyan"] +
-                Math.max(0, Math.min(d[j], d[j + 2]) - d[j + 1]) *
-                  p[q + "Magenta"]) /
-                255,
+    p.Separation === "Six hues"
+      ? separated(q, j, noise)
+      : (d[j + 3] / 255) *
+        clamp(
+          0.5 +
+            (0.5 -
+              (d[j] * q.Red + d[j + 1] * q.Green + d[j + 2] * q.Blue) / 255) *
+              p.Contrast +
+            (noise - 0.5) * p.Grain +
+            (Math.max(0, Math.min(d[j], d[j + 1]) - d[j + 2]) * q.Yellow +
+              Math.max(0, Math.min(d[j + 1], d[j + 2]) - d[j]) * q.Cyan +
+              Math.max(0, Math.min(d[j], d[j + 2]) - d[j + 1]) * q.Magenta) /
+              255,
+        );
+  const grain = (x, y, s) => {
+    const center = rand(x, y, s);
+    if (!p.GrainSoftness) return center;
+    return mix(
+      center,
+      (center * 4 +
+        rand(x - 1, y, s) +
+        rand(x + 1, y, s) +
+        rand(x, y - 1, s) +
+        rand(x, y + 1, s)) /
+        8,
+      p.GrainSoftness,
+    );
+  };
+
+  if (id === 58) {
+    const plates = ["A", "B", "C", "D"].flatMap((q, j) => {
+      if (!p["Enable" + q] || !(p.Solo === "All" || p.Solo === q)) return [];
+      const offset = q === "B" ? "" : q;
+      return [
+        {
+          q,
+          weights: Object.fromEntries(
+            ["Red", "Green", "Blue", "Yellow", "Cyan", "Magenta"].map((k) => [
+              k,
+              p[q + k],
+            ]),
+          ),
+          dx: p["Shift" + offset + "X"],
+          dy: p["Shift" + offset + "Y"],
+          ink: [ia, ib, ic, inkD][j],
+          seed: p.Seed + Math.max(0, j - 1),
+        },
+      ];
+    });
+    for (let y = 0, i = 0; y < h; y++)
+      for (let x = 0; x < w; x++, i += 4) {
+        const X = (x / p.GrainSize) | 0,
+          Y = (y / p.GrainSize) | 0;
+        let r = paper[0],
+          g = paper[1],
+          b = paper[2];
+        for (const { q, weights, dx, dy, ink, seed } of plates) {
+          const amount = density(
+            weights,
+            at(x + dx, y + dy),
+            q === "B" ? grain(Y, X, seed) : grain(X, Y, seed),
+          );
+          r *= mix(1, ink[0] / 255, amount);
+          g *= mix(1, ink[1] / 255, amount);
+          b *= mix(1, ink[2] / 255, amount);
+        }
+        o[i] = r;
+        o[i + 1] = g;
+        o[i + 2] = b;
+        o[i + 3] = p.Opaque ? 255 : d[i + 3];
+      }
+    return o;
+  }
+  if (id === 75) {
+    const angle = p.Rotation * rad,
+      cos = Math.cos(angle),
+      sin = Math.sin(angle),
+      c = p.KeyEnabled && rgb(p.Key),
+      channel = ["Red", "Green", "Blue", "Alpha"].indexOf(p.Channel),
+      strength =
+        mix(
+          mixer[Math.floor(p.Mix * 255)],
+          mixer[Math.ceil(p.Mix * 255)],
+          (p.Mix * 255) % 1,
+        ) / 255;
+    for (let y = 0, i = 0; y < h; y++)
+      for (let x = 0; x < w; x++, i += 4) {
+        const xx = (x - w / 2) * cos + (y - h / 2) * sin + w / 2,
+          yy = (y - h / 2) * cos - (x - w / 2) * sin + h / 2,
+          t = lum(d, i) / 255;
+        let z = p.Source === "Scan" ? lookup(xx, yy) : at(xx, yy);
+        if (z < 0) continue;
+        if (
+          p.Source === "Frame" &&
+          (xx < 0 ||
+            yy < 0 ||
+            xx >= w ||
+            yy >= h ||
+            Math.min(xx, w - xx, yy, (h - yy) * 0.45) >= p.Scale)
+        )
+          continue;
+        let q =
+          p.Source === "Scan"
+            ? 0
+            : p.Source === "Base"
+              ? 0
+              : p.Source === "Frame"
+                ? 245
+                : 255 * surface(p.Source, xx, yy, p.Scale, p.Seed, t);
+        let under = p.Source === "Scan" ? scan.data : base;
+        if (p.Source !== "Scan" && p.Source !== "Base") {
+          if (
+            p.Source === "Relief" &&
+            ["Multiply", "Darken", "Linear Burn"].includes(p.InternalBlend)
           )
-      : 0;
+            q = 255 - q;
+          // Relief is an amplitude map. Build the plate around the neutral
+          // for each blend. Normal has no neutral RGB, use an alpha matte.
+          let alpha = 255;
+          if (p.Source === "Relief") {
+            if (
+              ["Overlay", "Hard Light", "Soft light", "Hard Mix"].includes(
+                p.InternalBlend,
+              )
+            ) {
+              q = clamp(
+                127.5 +
+                  (q - 20) *
+                    (rand(Math.floor(xx), Math.floor(yy), p.Seed + 8) < 0.5
+                      ? -1
+                      : 1),
+                255,
+              );
+            } else if (p.InternalBlend === "Normal") {
+              const rim = Math.min(xx, w - xx, yy, (h - yy) * 0.55);
+              alpha = rim < p.Scale / 4 ? 255 : q;
+              q = 245;
+            }
+          }
+          if (materials.has(p.Source)) {
+            alpha = paperAlpha(p.Source, xx, yy, p.Scale, p.Seed, w, h) * 255;
+          }
+          under = [q, q, q, alpha];
+          z = 0;
+        }
+        let factor =
+          range(d, i, p.Low, p.High) * range(under, z, p.UnderLow, p.UnderHigh);
+
+        let gate = 1;
+        if (c) {
+          const distance =
+            Math.hypot(
+              under[z] - c[0],
+              under[z + 1] - c[1],
+              under[z + 2] - c[2],
+            ) / 442;
+          gate = !p.Softness
+            ? Number(distance > p.Tolerance)
+            : clamp(
+                (distance - p.Tolerance) / Math.max(0.0001, p.Softness) + 0.5,
+              );
+          factor *= gate;
+        }
+        const brightness = lum(under, z);
+        if (p.Matte)
+          factor *= p.InvertMatte ? 1 - brightness / 255 : brightness / 255;
+        const amount =
+          strength *
+          factor *
+          (p.Source === "Scan" ||
+          p.Source === "Relief" ||
+          materials.has(p.Source)
+            ? under[z + 3] / 255
+            : 1);
+        for (let k = 0; k < 3; k++) {
+          let value =
+            channel >= 0
+              ? under[z + channel]
+              : p.Channel === "Luma"
+                ? brightness
+                : under[z + k];
+          if (c)
+            value -= p.Despill * (1 - gate) * Math.max(0, c[k] - lum(c, 0));
+          o[i + k] = mix(
+            d[i + k],
+            blend(d[i + k], value, p.InternalBlend),
+            amount,
+          );
+        }
+      }
+    return o;
+  }
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
       let t = lum(d, i) / 255;
@@ -942,55 +1159,6 @@ export function print(id, d, w, h, p, base, assets, blend) {
               p.Depth * diff * (diff < 0 ? 1 - rgb(p.ShadowColor)[k] / 255 : 1);
             break;
           }
-          case 58: {
-            let X = (x / p.GrainSize) | 0,
-              Y = (y / p.GrainSize) | 0;
-            const grain = (x, y, s) => {
-              const center = rand(x, y, s);
-              if (!p.GrainSoftness) return center;
-              return mix(
-                center,
-                (center * 4 +
-                  rand(x - 1, y, s) +
-                  rand(x + 1, y, s) +
-                  rand(x, y - 1, s) +
-                  rand(x, y + 1, s)) /
-                  8,
-                p.GrainSoftness,
-              );
-            };
-            let a = density(
-                "A",
-                at(x + p.ShiftAX, y + p.ShiftAY),
-                grain(X, Y, p.Seed),
-              ),
-              b = density(
-                "B",
-                at(x + p.ShiftX, y + p.ShiftY),
-                grain(Y, X, p.Seed),
-              ),
-              c = density(
-                "C",
-                at(x + p.ShiftCX, y + p.ShiftCY),
-                grain(X, Y, p.Seed + 1),
-              );
-            v =
-              paper[k] *
-              mix(1, ia[k] / 255, a) *
-              mix(1, ib[k] / 255, b) *
-              mix(1, ic[k] / 255, c) *
-              mix(
-                1,
-                inkD[k] / 255,
-                density(
-                  "D",
-                  at(x + p.ShiftDX, y + p.ShiftDY),
-                  grain(X, Y, p.Seed + 2),
-                ),
-              );
-            o[i + 3] = p.Opaque ? 255 : d[i + 3];
-            break;
-          }
           case 61: {
             let f =
               rand(x, y, p.Seed) * 0.6 +
@@ -1011,120 +1179,6 @@ export function print(id, d, w, h, p, base, assets, blend) {
             );
             break;
           }
-          case 75:
-            {
-              const angle = p.Rotation * rad,
-                xx =
-                  (x - w / 2) * Math.cos(angle) +
-                  (y - h / 2) * Math.sin(angle) +
-                  w / 2,
-                yy =
-                  (y - h / 2) * Math.cos(angle) -
-                  (x - w / 2) * Math.sin(angle) +
-                  h / 2;
-              let z = p.Source === "Scan" ? lookup(xx, yy) : at(xx, yy);
-              if (z < 0) break;
-              if (
-                p.Source === "Frame" &&
-                (xx < 0 ||
-                  yy < 0 ||
-                  xx >= w ||
-                  yy >= h ||
-                  Math.min(xx, w - xx, yy, (h - yy) * 0.45) >= p.Scale)
-              )
-                break;
-              let q =
-                p.Source === "Scan"
-                  ? scan.data[z + k]
-                  : p.Source === "Base"
-                    ? base[z + k]
-                    : p.Source === "Frame"
-                      ? 245
-                      : 255 * surface(p.Source, xx, yy, p.Scale, p.Seed, t);
-              let under = p.Source === "Scan" ? scan.data : base;
-              if (p.Source !== "Scan" && p.Source !== "Base") {
-                if (
-                  p.Source === "Relief" &&
-                  ["Multiply", "Darken", "Linear Burn"].includes(
-                    p.InternalBlend,
-                  )
-                )
-                  q = 255 - q;
-                // Relief is an amplitude map. Build the plate around the neutral
-                // for each blend. Normal has no neutral RGB, use an alpha matte.
-                let alpha = 255;
-                if (p.Source === "Relief") {
-                  if (
-                    [
-                      "Overlay",
-                      "Hard Light",
-                      "Soft light",
-                      "Hard Mix",
-                    ].includes(p.InternalBlend)
-                  ) {
-                    q = clamp(
-                      127.5 +
-                        (q - 20) *
-                          (rand(Math.floor(xx), Math.floor(yy), p.Seed + 8) <
-                          0.5
-                            ? -1
-                            : 1),
-                      255,
-                    );
-                  } else if (p.InternalBlend === "Normal") {
-                    const rim = Math.min(xx, w - xx, yy, (h - yy) * 0.55);
-                    alpha = rim < p.Scale / 4 ? 255 : q;
-                    q = 245;
-                  }
-                }
-                under = [q, q, q, alpha];
-                z = 0;
-              }
-              let factor =
-                range(d, i, p.Low, p.High) *
-                range(under, z, p.UnderLow, p.UnderHigh);
-              const channel = ["Red", "Green", "Blue", "Alpha"].indexOf(
-                p.Channel,
-              );
-              if (channel >= 0) q = under[z + channel];
-              if (p.Channel === "Luma") q = lum(under, z);
-              if (p.KeyEnabled) {
-                const c = rgb(p.Key),
-                  distance =
-                    Math.hypot(
-                      under[z] - c[0],
-                      under[z + 1] - c[1],
-                      under[z + 2] - c[2],
-                    ) / 442;
-                const gate = !p.Softness
-                  ? Number(distance > p.Tolerance)
-                  : clamp(
-                      (distance - p.Tolerance) / Math.max(0.0001, p.Softness) +
-                        0.5,
-                    );
-                factor *= gate;
-                q -= p.Despill * (1 - gate) * Math.max(0, c[k] - lum(c, 0));
-              }
-              if (p.Matte) {
-                const m = lum(under, z) / 255;
-                factor *= p.InvertMatte ? 1 - m : m;
-              }
-              v = mix(
-                v,
-                blend(v, q, p.InternalBlend),
-                (mix(
-                  mixer[Math.floor(p.Mix * 255)],
-                  mixer[Math.ceil(p.Mix * 255)],
-                  (p.Mix * 255) % 1,
-                ) /
-                  255) *
-                  factor *
-                  (p.Source === "Scan" || p.Source === "Relief"
-                    ? under[z + 3] / 255
-                    : 1),
-              );
-            }
-            break;
         }
         o[i + k] = v;
       }

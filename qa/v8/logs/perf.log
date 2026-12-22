@@ -1,0 +1,69 @@
+4K 34.400000002235174 1 99.5
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+4K 34.5 1.1000000014901161 98.89999999850988
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+4K 34.5 1.199999999254942 88
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+4K 34.900000002235174 0.8999999985098839 99
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+4K 34.600000001490116 1 99.89999999850988
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+4K 34.399999998509884 1.1000000014901161 100.80000000074506
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+4K 34.600000001490116 0.9000000022351742 80.70000000298023
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+4K 34.600000001490116 0.8000000007450581 96.10000000149012
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+4K 35.100000001490116 1.3999999985098839 96.5
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+[
+  [ 1122.800000000745, 20.5 ],
+  [ 1097.3999999985099, 19.5 ],
+  [ 1129.1000000014901, 20.299999997019768 ]
+] [
+  912,   99,  99, 912,
+  116,  114, 846,  32,
+   32, 1383, 308, 307
+]
+8:11:45 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+8:13:10 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+{
+  width: 1920,
+  height: 1080,
+  name: 'Shift',
+  ms: 832.39475,
+  pngMs: 277.4900829999999,
+  hash: '6e3a0447c6143b331688e4bfc01774a9b39d04873860f85a06e7b2f7371ba038',
+  bytes: 5166677,
+  peakRSSKiB: 234688
+}
+{
+  width: 1920,
+  height: 1080,
+  name: 'Abstract comics',
+  ms: 2558.88825,
+  pngMs: 159.28891600000043,
+  hash: '0e264c7e0ae2d1bdc822dbc1fee3b98072c7b2c364cc0dfd27295b496b82e8d5',
+  bytes: 1579561,
+  peakRSSKiB: 318656
+}
+{
+  width: 3840,
+  height: 2160,
+  name: 'Shift',
+  ms: 3112.763083,
+  pngMs: 972.4117500000002,
+  hash: '0aa9bdacd52acffe21a12e8a44a04c804f8fabf30eedd4aaf189e76012ba626e',
+  bytes: 19291165,
+  peakRSSKiB: 709968
+}
+{
+  width: 3840,
+  height: 2160,
+  name: 'Abstract comics',
+  ms: 11515.397917000002,
+  pngMs: 513.0900000000001,
+  hash: '46f9c24035e4c4015cea4dce4bf0a53aa4c3768ae61ad64fb6f42b89e31b9a04',
+  bytes: 4616632,
+  peakRSSKiB: 994432
+}

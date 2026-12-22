@@ -64,12 +64,7 @@ const identity = [
   [100, 100],
 ];
 add(2, "Map tone through master, then RGB curves.", {
-  Master: [
-    [0, 0],
-    [28, 18],
-    [75, 84],
-    [100, 100],
-  ],
+  Master: identity,
   Red: identity,
   Green: identity,
   Blue: identity,
@@ -991,7 +986,7 @@ choices(26, "Mode", "Double Hi-Res");
 extend(27, { Threshold: n(0.5), Grain: n(0), Seed: seed });
 extend(28, { Tracking: n(0), Crease: n(0) });
 extend(29, { Aspect: n(0.6, 0.2, 2), Threshold: n(0.5), Invert: false });
-extend(30, { Distance: opt("Luma|RGB|Perceptual"), Invert: false });
+extend(30, { Distance: opt("Perceptual|RGB|Luma|Indexed"), Invert: false });
 choices(30, "Pattern", "Dots|Lines|Checker");
 extend(31, { ShadowMask: opt("Stripe|Slot|Triad"), Brightness: n(1, 0, 2) });
 extend(32, { Scanlines: n(0), Warp: px(0, 20) });
@@ -1130,7 +1125,11 @@ extend(
   },
   3,
 );
-choices(30, "Palette", "Adaptive");
+choices(30, "Palette", "Adaptive|Adaptive v7");
+Object.assign(specs[30].controls.Palette, { value: "Adaptive" });
+for (const [k, v] of Object.entries({ Colors: 18, Strength: 2, Gamma: 1.6 }))
+  specs[30].controls[k].value = v;
+extend(2, { Interpolation: opt("Natural|Legacy") }, 8);
 choices(
   30,
   "Pattern",
@@ -1486,8 +1485,13 @@ choices(16, "Stock", Object.keys(stocks).join("|"));
 specs[16].controls.Stock.value = "Raster 600";
 for (const id of [16, 17, 18, 21, 22])
   extend(id, { ColorStrength: n(1), ToneStrength: n(1) }, 7);
-for (const id of [44, 65]) choices(id, "Map", "Relief");
-choices(75, "Source", "Relief");
+for (const id of [44, 65])
+  choices(id, "Map", "Relief|Dust|Scratches|Cotton|Fibres|Deckle");
+const papers = "Relief|Dust|Scratches|Cotton|Fibres|Deckle";
+choices(75, "Source", papers);
+for (const id of [44, 65, 75])
+  for (const key of ["Scale", "Seed"])
+    specs[id].controls[key].any[0].push(...papers.split("|"));
 choices(34, "ColorStage", "Before mask");
 choices(74, "Connections", "Arched|Smooth");
 extend(58, { Separation: opt("Legacy|Six hues"), Opaque: true }, 7);

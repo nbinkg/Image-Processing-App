@@ -85,6 +85,12 @@ for (let s of specs) {
     if (s.id === 4 && key === "PreserveLightness") a.params.Hue = 95;
     if (s.id === 3 && ["Gamma", "GamutMapping"].includes(key))
       a.params.Exposure = 1.6;
+    if (s.id === 2 && key === "Interpolation")
+      a.params.Master = [
+        [0, 0],
+        [31, 62],
+        [100, 100],
+      ];
     if (s.id === 36 && key === "Mismatch") a.params.QuantDamage = 0.6;
     if (s.id === 34 && ["Stage", "PatchSize", "PatchMode"].includes(key))
       a.params.PatchAmount = 0.8;

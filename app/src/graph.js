@@ -73,8 +73,8 @@ export const mask = (type = "Shape", props = {}) => ({
 });
 export const full = [0, 0, 1, 1];
 export const graph = (layers = [], crop = full) => ({
-  version: 7,
-  renderer: "raster-7",
+  version: 8,
+  renderer: "raster-8",
   layers,
   crop: [...crop],
 });
@@ -149,7 +149,7 @@ export function valid(c, v) {
   }
 }
 export function validate(g) {
-  check(g.version === 7 && g.renderer === "raster-7", "graph version");
+  check(g.version === 8 && g.renderer === "raster-8", "graph version");
   let [x, y, w, h] = g.crop;
   check(
     g.crop.length === 4 &&
@@ -261,7 +261,7 @@ export function unpack(data) {
   check(["project", "preset"].includes(data.kind), "file");
   let { version, renderer, layers, kind } = structuredClone(data);
   if (
-    [1, 2, 3, 4, 5, 6].includes(version) &&
+    [1, 2, 3, 4, 5, 6, 7].includes(version) &&
     renderer === "raster-" + version
   ) {
     function migrate(list, level = 0) {
@@ -285,6 +285,8 @@ export function unpack(data) {
               l.params[k] = structuredClone(
                 {
                   0: { Model: "Classic" },
+                  2: { Interpolation: "Legacy" },
+                  30: { Distance: "Indexed" },
                   11: { Interpolation: "sRGB" },
                   20: { RelativeScale: false },
                   43: { SizeMode: "Luminance", KeySpace: "RGB" },
@@ -297,12 +299,16 @@ export function unpack(data) {
                 }[l.id]?.[k] ?? v.value,
               );
         }
+        if (l.id === 30) {
+          if (l.params.Distance === "Luma") l.params.Distance = "Indexed";
+          if (l.params.Palette === "Adaptive") l.params.Palette = "Adaptive v7";
+        }
         l.masks = l.masks.map((a) => mask(a.type, a));
       }
     }
     migrate(layers);
-    version = 7;
-    renderer = "raster-7";
+    version = 8;
+    renderer = "raster-8";
   }
   const source = data.source ?? { name: "Original image (unnamed)" };
   let g = validate({

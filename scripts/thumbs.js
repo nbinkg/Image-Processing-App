@@ -1,4 +1,5 @@
 import { createCanvas, loadImage } from "@napi-rs/canvas";
+import originals from "../app/src/originals.json" with { type: "json" };
 import { recipes } from "../app/src/recipes.js";
 import { graph, layer, pack, group, validate } from "../app/src/graph.js";
 import { specs } from "../app/src/spec.js";
@@ -14,6 +15,9 @@ let src = ctx.getImageData(0, 0, w, h);
 const t = createCanvas(192, 156),
   c = t.getContext("2d");
 for (let [name, node] of [
+  ...recipes
+    .filter((r) => originals.port[r.ref])
+    .map((r) => ["o" + r.number, originals.port[r.ref]]),
   ...recipes.map((r) => ["p" + r.number, r.node]),
   ...specs.filter((s) => s.id !== 37).map((s) => ["e" + s.id, layer(s.id)]),
 ]) {

@@ -3,3 +3,6 @@ node_modules/
 dist/
 .private/
 .DS_Store
+
+# Local Effect.app QA exports, including watermarked Free downloads
+/DOTAudit/*-effectapp*.png

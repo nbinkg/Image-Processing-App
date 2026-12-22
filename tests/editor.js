@@ -46,7 +46,7 @@ try {
   await page.goto(
     offline
       ? new URL(
-          before ? "../.private/base06/Raster.html" : "../Raster.html",
+          before ? "../.private/v8/v7/Raster.html" : "../Raster.html",
           import.meta.url,
         ).href
       : server.resolvedUrls.local[0],
@@ -557,8 +557,9 @@ try {
       await click("[data-tool=explore]");
       await click("#effects");
       await effect(2);
+      await click('[data-op="point:params.Master"]');
       await drag('[data-knot="1"]', 16, -14);
-      assert.notEqual((await project()).layers[0].params.Master[1][0], 28);
+      assert.notEqual((await project()).layers[0].params.Master[1][0], 50);
       await effect(11);
       await click("[data-op=addStop]");
       await drag('[data-stop="1"]', 9, 0);

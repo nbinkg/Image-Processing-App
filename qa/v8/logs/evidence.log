@@ -1,0 +1,49 @@
+v1 Teal ce4679a1bc1a183d2fe0f79e29246420eeea5030891f4a76369382b63f0af0e0
+v1 Teal reopen ce4679a1bc1a183d2fe0f79e29246420eeea5030891f4a76369382b63f0af0e0
+Shift observed geometry 4e6f0702845e0fadc0396bbdb4b5301d327bc3662b0450cd9874a055a7283517
+Gameboy camera observed step 8007c7355d3509633340962aeea9cc1ac07531f0b51ccb281d2c570e515ffcbf
+identity f69a83ebe898b67a73a4bb63ff49c3b8f803b50b170d7322d48ecda48926a5a7
+combined 53138aa6965fa194c13bb59d50634ce7000987555f670c46ee30cd96dc0dc820
+reset f69a83ebe898b67a73a4bb63ff49c3b8f803b50b170d7322d48ecda48926a5a7
+effect:curves 0 [ 0, 0, 0, 0 ] true
+effect:dither 11702 [ 197, 172, 138, 0 ] true
+preset:teal and peach 13910 [ 115, 118, 133, 0 ] true
+preset:faded copy 13910 [ 235, 219, 191, 0 ] true
+preset:riso print 13910 [ 236, 218, 228, 0 ] true
+preset:shift 12897 [ 245, 242, 238, 0 ] true
+preset:abstract comics 13508 [ 242, 237, 237, 0 ] true
+step differs 13 { Indexed: 9, Luma: 0 } [
+  [ 'Adaptive', 'Luma', 11714, 0, 0 ],
+  [ 'Adaptive', 'RGB', 11646, 0, 0 ],
+  [ 'Adaptive', 'Perceptual', 11702, 0, 0 ],
+  [ 'Adaptive', 'Indexed', 13458, 0, 0 ],
+  [ 'Custom', 'Luma', 7860, 0, 0 ],
+  [ 'Custom', 'RGB', 6178, 0, 0 ],
+  [ 'Custom', 'Perceptual', 6466, 0, 0 ],
+  [ 'Custom', 'Indexed', 11720, 0, 0 ]
+]
+samples/prism8.png 107 151
+done 220 stages 910
+samples/line8.png 110 72
+done 220 stages 910
+failures []
+Teal [
+  [ 'samples/portrait7.png', true ],
+  [ 'samples/night7.png', true ],
+  [ 'samples/kite6.png', true ],
+  [ 'samples/orbital.png', false ]
+]
+01.jpg
+02.jpg
+03.jpg
+04.jpg
+05.jpg
+06.jpg
+07.jpg
+08.jpg
+09.jpg
+10.jpg
+11.jpg
+12.jpg
+failed [] migration changes []
+EVIDENCE_OK

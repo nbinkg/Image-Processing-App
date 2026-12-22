@@ -375,7 +375,15 @@ test("all 220 saved 0.3 graphs migrate by copy without reapplying revised factor
       before.layers.forEach((old, i) => retains(old, after.layers[i]));
     else
       for (const [key, value] of Object.entries(before.params))
-        assert.deepEqual(after.params[key], value, before.name + "." + key);
+        assert.deepEqual(
+          after.params[key],
+          before.id === 30 && key === "Distance" && value === "Luma"
+            ? "Indexed"
+            : before.id === 30 && key === "Palette" && value === "Adaptive"
+              ? "Adaptive v7"
+              : value,
+          before.name + "." + key,
+        );
     for (const key of ["name", "opacity", "blend", "enabled", "archived"])
       assert.equal(after[key], before[key]);
   }
@@ -388,7 +396,7 @@ test("all 220 saved 0.3 graphs migrate by copy without reapplying revised factor
     };
     const saved = JSON.stringify(old);
     const { g } = unpack(old);
-    assert.equal(g.version, 7);
+    assert.equal(g.version, 8);
     assert.equal(saved, JSON.stringify(old));
     retains(local, g.layers[0]);
     assert.deepEqual(unpack(JSON.parse(JSON.stringify(pack(g)))).g, g);
@@ -396,7 +404,7 @@ test("all 220 saved 0.3 graphs migrate by copy without reapplying revised factor
   for (const file of ["Echo-v3.project.json", "Shift-v3.preset.json"]) {
     const saved = JSON.parse(fs.readFileSync("samples/" + file));
     const { g } = unpack(saved);
-    assert.equal(g.version, 7);
+    assert.equal(g.version, 8);
     assert.equal(saved.version, 3);
   }
 });

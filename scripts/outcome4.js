@@ -12,12 +12,12 @@ import { hash, identity, report, artifact } from "./case.js";
 import { privateChart } from "./inputs.js";
 globalThis.OffscreenCanvas = createCanvas;
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v7/lock.json"),
+  fs.readFileSync("qa/v8/lock.json"),
 );
 assert.deepEqual(lock, expected);
-const root = "../.private/base06/app/src/";
+const root = "../.private/v8/v7/app/src/";
 let old = null;
-if (fs.existsSync(".private/base06/app/src/render.js"))
+if (fs.existsSync(".private/v8/v7/app/src/render.js"))
   old = Object.assign(
     {},
     ...(await Promise.all(
@@ -111,8 +111,8 @@ for (const file of [
           null,
           { cache: previousCache },
         );
-      const sameV6 = previous ? hash(previous.data) === hash(step.data) : null;
-      if (firstDelta === null && sameV6 === false) firstDelta = j + 1;
+      const sameV7 = previous ? hash(previous.data) === hash(step.data) : null;
+      if (firstDelta === null && sameV7 === false) firstDelta = j + 1;
       prefix.push({
         render: j + 1,
         effect: top.name,
@@ -120,22 +120,22 @@ for (const file of [
         state: hash(JSON.stringify(partial)),
         hash: hash(step.data),
         roi,
-        sameV6,
+        sameV7,
       });
     }
-    let v6 = null;
+    let v7 = null;
     if (old) {
       const previous = old.render(src, old.graph([oldNode]));
       const diff = new Uint8Array(width * height * 4);
       const m = compare(previous, baseline, ref, undefined, false, { diff });
-      v6 = {
+      v7 = {
         firstDelta,
         changed: m.pixels,
         features: m.features,
         dark: [m.native.black, m.local.black],
         runs: [m.native.runs, m.local.runs],
       };
-      artifact(meta, "v6diff", encode({ width, height, data: diff }));
+      artifact(meta, "v7diff", encode({ width, height, data: diff }));
     }
     for (const [repeat, image] of [
       [1, baseline],
@@ -150,7 +150,7 @@ for (const file of [
         fixture: file.split("/").at(-1),
         hash: b,
         prefix: repeat === 1 ? prefix : undefined,
-        v6: repeat === 1 ? v6 : undefined,
+        v7: repeat === 1 ? v7 : undefined,
         status: "LOCAL_PASS",
         native: "BLOCKED_REFERENCE",
       });

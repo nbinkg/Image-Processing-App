@@ -1,0 +1,298 @@
+
+> raster-still@1.0.0 qa:full
+> node scripts/run4.js --all
+
+RUN qa8-31a17e4-03 qa/v8/runs/qa8-31a17e4-03/
+BEGIN tests/workers.js
+BEGIN scripts/probe.js
+BEGIN tests/stress4.js --batch
+BEGIN tests/stress4.js --batch --multipart
+BEGIN scripts/factory7.js
+8:16:22 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+[vite] connecting...
+[vite] connected.
+8:16:27 PM [vite] (client) dependency optimized: fflate
+8:16:27 PM [vite] (client) optimized dependencies changed. reloading
+77 [ 'Curves', 'Frame drop' ]
+PASS scripts/probe.js
+BEGIN scripts/audit.js
+effect:color grading 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+25
+offset 220 preview / PNG byte checks
+220 ids 56 changed 38 roles
+PASS scripts/factory7.js
+BEGIN scripts/outcome4.js
+samples/tidal4.png preset:shift null
+samples/tidal4.png preset:abstract frames null
+effect:color grading 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:halation 0 0
+effect:star glow 0 0
+effect:bloom 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+effect:blob tracker 0 0
+orbital 220 preview / PNG byte checks
+samples/tidal4.png preset:chromatic light streaks null
+samples/tidal4.png preset:polaroid transfer 5
+samples/tidal4.png preset:abstract comics null
+samples/tidal4.png preset:echo null
+samples/tidal4.png preset:faded copy 2
+samples/tidal4.png preset:receipt scans 4
+samples/tidal4.png preset:receipt 3
+samples/tidal4.png preset:riso print 3
+samples/tidal4.png preset:emulsion lift 5
+50
+samples/tidal4.png preset:smudged scan 3
+samples/tidal4.png preset:neon split 6
+samples/tidal4.png preset:teal and peach null
+samples/tidal4.png preset:polaroid 600 4
+samples/tidal4.png preset:bad signal 4
+samples/tidal4.png preset:dry brush 9
+samples/arc5.png preset:shift null
+samples/arc5.png preset:abstract frames null
+samples/arc5.png preset:chromatic light streaks null
+samples/arc5.png preset:polaroid transfer 5
+75
+samples/arc5.png preset:abstract comics null
+samples/arc5.png preset:echo null
+samples/arc5.png preset:faded copy 2
+samples/arc5.png preset:receipt scans 4
+samples/arc5.png preset:receipt 3
+samples/arc5.png preset:riso print 3
+samples/arc5.png preset:emulsion lift 5
+samples/arc5.png preset:smudged scan 3
+samples/arc5.png preset:neon split 6
+samples/arc5.png preset:teal and peach null
+samples/arc5.png preset:polaroid 600 4
+effect:color grading 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+samples/arc5.png preset:bad signal 4
+100
+effect:frame drop 0 0
+samples/arc5.png preset:dry brush 9
+effect:perspective 0 0
+samples/kite6.png preset:shift null
+samples/kite6.png preset:abstract frames null
+atlas3 220 preview / PNG byte checks
+PASS tests/workers.js
+BEGIN tests/catalog.js
+checking preset:shift
+checking preset:abstract frames
+checking preset:chromatic light streaks
+checking preset:polaroid transfer
+checking preset:abstract comics
+checking preset:echo
+checking preset:amber print
+checking preset:solarized print
+checking preset:paper towel print
+checking preset:torn photo
+samples/kite6.png preset:chromatic light streaks null
+checking preset:faded copy
+checking preset:receipt scans
+12 preset:receipt scans
+samples/kite6.png preset:polaroid transfer 5
+checking preset:receipt
+checking preset:thin paper print
+checking preset:riso print
+15 preset:riso print
+checking preset:grainy riso
+checking preset:cyanotype
+checking preset:vintage poster
+125
+samples/kite6.png preset:abstract comics null
+samples/kite6.png preset:echo null
+samples/kite6.png preset:faded copy 2
+retry #save 0
+checking preset:vintage print
+19 preset:vintage print
+checking preset:print stamp
+20 preset:print stamp
+checking preset:xerox
+checking preset:richter glitch
+checking preset:pink paint brush
+samples/kite6.png preset:receipt scans 4
+samples/kite6.png preset:receipt 3
+retry #save 0
+checking preset:cross hatch
+PASS {"browser":"159.0.8154.113","scope":"Sum RSS Chrome process tree, KiB, shared pages may be counted repeatedly","peakKiB":2230096,"startKiB":988544,"stack":["Exposure .6","Gaussian blur","Noise"],"parts":["Raster-20.zip"],"elapsed":89825.90000000224,"closeZipMs":60.5,"saveReturnedMs":14261.800000000745,"jobTimes":[3843.10000000149,3881.60000000149,3728.7999999970198,3773.5,3736.
+PASS tests/stress4.js --batch
+BEGIN tests/stress4.js
+samples/kite6.png preset:riso print 3
+checking preset:pencil drawing
+25 preset:pencil drawing
+checking preset:cube hatch
+checking preset:pointillism
+checking preset:stippling
+checking preset:scribble
+checking preset:pastel
+checking preset:spray paint
+samples/kite6.png preset:emulsion lift 5
+checking preset:old painting
+32 preset:old painting
+checking preset:y2k flash
+checking preset:y2k brush
+checking preset:y2k ghost glow
+checking preset:photo booth
+samples/kite6.png preset:smudged scan 3
+inspect 1 Color grading 0 0 231.189
+inspect 0 Curves 0 0 255
+inspect 1 Curves 0 0 231.189
+inspect 1 Exposure 0 0 231.189
+inspect 1 Hue/saturation 0 0 231.189
+150
+samples/kite6.png preset:neon split 6
+checking preset:y2k street
+samples/kite6.png preset:teal and peach null
+checking preset:y2k summer
+checking preset:star confetti
+checking preset:gameboy camera
+checking preset:teleshopping
+checking preset:y2k blue
+samples/kite6.png preset:polaroid 600 4
+checking preset:soft editorial
+checking preset:euphoria
+checking preset:fight club
+checking preset:kill bill
+checking preset:twin peaks
+samples/kite6.png preset:bad signal 4
+checking preset:backrooms
+checking preset:fallen angels
+checking preset:night vision
+50 preset:night vision
+checking preset:printed ink
+175
+checking preset:line halftone
+checking preset:thermal scan
+inspect 1 Pixel sort 0 0 231.189
+checking preset:twilight
+checking preset:emulsion lift
+inspect 0 Frame drop 0 0 255
+inspect 1 Frame drop 0 0 231.189
+checking preset:cotton halftone
+checking preset:gritty risograph
+checking preset:watercolor paper texture
+samples/kite6.png preset:dry brush 9
+checking preset:pink led
+samples/orbital.png preset:shift null
+checking preset:kaleidoscope
+samples/orbital.png preset:abstract frames null
+inspect 1 Perspective 0 0 231.189
+200
+samples/orbital.png preset:chromatic light streaks null
+samples/orbital.png preset:polaroid transfer 5
+samples/orbital.png preset:abstract comics null
+checking preset:smudged scan
+samples/orbital.png preset:echo null
+samples/orbital.png preset:faded copy 2
+checking preset:acid gradient
+checking preset:prism streak
+checking preset:neon split
+samples/orbital.png preset:receipt scans 4
+checking preset:teal and peach
+checking preset:figure in blue
+samples/orbital.png preset:receipt 3
+samples/orbital.png preset:riso print 3
+samples/orbital.png preset:emulsion lift 5
+samples/orbital.png preset:smudged scan 3
+samples/orbital.png preset:neon split 6
+samples/orbital.png preset:teal and peach null
+samples/orbital.png preset:polaroid 600 4
+samples/orbital.png preset:bad signal 4
+samples/orbital.png preset:dry brush 9
+PASS {"browser":"159.0.8154.113","scope":"Sum RSS Chrome process tree, KiB, shared pages may be counted repeatedly","peakKiB":1076128,"replaced":100,"afterReplaceKiB":1071600,"history":"50 Undo + 50 Redo","startKiB":998704,"endKiB":1076128,"cards":1}
+PASS tests/stress4.js
+BEGIN tests/flows4.js
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:shift null
+retry #save 0
+checking preset:vintage soft focus film
+PASS full-size PNG and A/B/A restoration 220
+PASS scripts/audit.js
+BEGIN scripts/chart.js
+checking preset:old tape
+checking preset:cyberpunk
+69 preset:cyberpunk
+checking preset:infrared pink
+preset:shift APPEARANCE_ONLY 248410
+PASS Media A-D and D-A, Escape and empty space
+checking preset:acid dream
+checking preset:washed green
+preset:abstract comics APPEARANCE_ONLY 248638
+PASS scripts/chart.js
+BEGIN tests/active6.js
+PASS Update B excludes A, no extra wrapper, Duplicate
+PASS Fold, eye, Escape on mask menu
+PASS Relink restores mask selection
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:abstract frames null
+PASS Mobile repeated effect, cancel and single undo
+PASS tests/flows4.js
+BEGIN tests/flows5.js
+checking preset:heatwave
+checking preset:ascii cut
+checking preset:polaroid 600
+75 preset:polaroid 600
+checking preset:a kind of blue
+PASS Neutral Add, six wheels and Undo
+76 preset:a kind of blue
+checking preset:bubble type
+checking preset:handheld portra
+PASS Curve point X to Y Tab and Escape without extra Undo
+checking preset:kitsch
+PASS Midpoint click isolated to one segment, single Undo
+0 29
+79 preset:kitsch
+checking preset:liquid lines
+checking preset:damaged jpeg
+1 12
+checking preset:tile shift
+2 5
+checking preset:contour lines
+3 5
+83 preset:contour lines
+checking preset:jpeg compression
+4 4
+5 6
+PASS B1 +0.5 B2 +2.0, reload and update B1 by origin then revision 2
+6 12
+7 7
+8 10
+PASS {"browser":"159.0.8154.113","scope":"Sum RSS Chrome process tree, KiB, shared pages may be counted repeatedly","peakKiB":2349536,"startKiB":986768,"stack":["Exposure .6","Gaussian blur","Paper scan","Noise"],"parts":["Raster-20.zip","Raster-20-2.zip","Raster-20-3.zip","Raster-20-4.zip"],"elapsed":94798.80000000075,"closeZipMs":97.09999999776483,"saveReturnedMs":1609.89999999850
+9 5
+PASS tests/stress4.js --batch --multipart
+BEGIN tests/interactions6.js
+10 4
+PASS Picker A, selection B before file acceptance, asset only A, Undo
+11 9
+PASS 4:5 reciprocal, locked width then swap back
+12 13
+checking preset:old editorial
+PASS Shift range and clear, Mod A/D/B ZIP order
+checking preset:hrungy light glow
+PASS tests/flows5.js
+BEGIN tests/limits5.js
+13 10
+14 5
+checking preset:scribble frames
+15 6
+checking preset:cute fungus
+16 5
+checking preset:bvel wave
+17 5
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:chromatic light streaks null
+89 preset:bvel wave
+checking preset:messy desktop
+18 5
+checking preset:dot matrix
+checking preset:tranquil
+19 11
+checking preset:glitch blur
+checking preset:blue steel

@@ -10,6 +10,11 @@ import { graph, layer } from "../app/src/graph.js";
 import assert from "node:assert/strict";
 const read = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : d);
 const current = (name, d) => read(root + name + ".json", d);
+const supplement = current("supplement8", null);
+const extra8 =
+  supplement?.rendererLock === rendererLock && supplement.run === run
+    ? supplement.rows
+    : {};
 const obs = read("qa/v3/panels.json"),
   historic = read("qa/v3/inventory.json"),
   explore = read("qa/v4/explore.json");
@@ -392,7 +397,7 @@ for (let r of [...specs, ...recipes]) {
     prefixes: prefixes.map((o) => ({
       fixture: o.fixture,
       key: o.key,
-      firstDeltaVersus06: o.v6?.firstDelta,
+      firstDeltaVersus07: o.v7?.firstDelta,
       noResponse: o.prefix
         .filter((p) => !p.roi.changed)
         .map((p) => p.render + " " + p.effect),
@@ -405,7 +410,7 @@ for (let r of [...specs, ...recipes]) {
     rec.output +=
       " · Portrait7 " +
       (diagnostic.prior
-        ? diagnostic.current.changed + " px Δ vs 0.6"
+        ? diagnostic.current.changed + " px Δ vs 0.7"
         : "local only");
     if (trace[id]?.warnings.length)
       rec.recipe +=
@@ -414,6 +419,77 @@ for (let r of [...specs, ...recipes]) {
           .map((x) => x.warning)
           .filter((x, i, a) => i === a.indexOf(x))
           .join(", ");
+  }
+  const proof = extra8[id];
+  if (proof) {
+    rec.comparison8 = proof;
+    const delta = proof.stages.map((x) => x.firstDelta ?? "–").join("/");
+    rec.output +=
+      " · A/A solo + prefix × " +
+      proof.stages[0].stages +
+      " · PRISM/LINE tầng đầu khác v7 " +
+      delta;
+    if (proof.bounds)
+      rec.control +=
+        " · min/max Add " +
+        proof.bounds.changed +
+        "/" +
+        proof.bounds.n +
+        " đổi RGBA";
+    if (proof.original) {
+      rec.recipe += " · Portrait 96×128 Original " + proof.original;
+      rec.output += " · mở lại v7 " + (proof.reopen ? "RGBA =" : "RGBA ≠");
+    }
+    for (const k of proof.curves)
+      rec.control += " · " + k.slot + " Curves " + k.geometry;
+    for (const d of proof.dither)
+      rec.control +=
+        " · " +
+        d.slot +
+        " Dither UI " +
+        d.step +
+        "px " +
+        (d.match ? "= nominal" : "≠ nominal") +
+        " · pattern/distance UNKNOWN";
+    if (proof.prism) {
+      const roi = proof.prism.roi;
+      rec.ux += " · PRISM PNG ×2 mỗi app";
+      rec.native.push(...proof.prism.keys);
+      rec.output =
+        rec.output.replace("BLOCKED_REFERENCE", "BLOCKED_SAME_STATE") +
+        " · PRISM A/A ổn định · khác " +
+        roi.changed +
+        "/" +
+        roi.pixels +
+        " px, y < 130 · " +
+        (id === "effect:curves" ? "Add identity ROI" : "APPEARANCE_ONLY");
+      rec.asks.push(
+        "PRISM 107×151 · ghi panel tại export, seed và frame, PNG sau từng tầng. Giữ nguyên watermark.",
+      );
+    }
+    if (id === "effect:curves") {
+      rec.control += " · Add 4 đường chéo · thử Natural/Legacy";
+      const { reset, combined } = proof.chart;
+      rec.output +=
+        " · chart y < " +
+        reset.to +
+        " Reset? Δ" +
+        reset.changed +
+        ", Master+Red? Δ" +
+        combined.changed +
+        "/" +
+        combined.count;
+      rec.asks.push(
+        "Chart 512, knots 50→75 Master và 50→25 Red, xuất riêng rồi cùng bật, ghi chính xác tọa độ và Reset.",
+      );
+    }
+    if (id === "effect:dither") {
+      rec.control +=
+        " · Add Adaptive 18, codes 0/2, strength 2, gamma 1.6, step 2";
+      rec.asks.push(
+        "PRISM cùng palette, PNG A/B/A cho từng pattern, distance, gamma và bước 1–4.",
+      );
+    }
   }
   inventory.push(rec);
 }
@@ -610,6 +686,8 @@ const totals = {
       c.referenceState === "VERIFIED",
   ).length,
 };
+totals.prismPairs = Object.values(extra8).filter((r) => r.prism).length;
+totals.soloPrefixIDs = Object.keys(extra8).length;
 report("summary.json", totals);
 report(
   "contract.json",
@@ -720,7 +798,7 @@ const escape = (x) =>
     .replaceAll(">", "&gt;");
 fs.writeFileSync(
   root + "index.html",
-  `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raster · QA 07</title><style>body{background:#181818;color:#eee;font:14px/1.55 system-ui;margin:3vw}a,summary,th{color:#dbfd78}table{border-collapse:collapse}td,th{padding:10px;vertical-align:top;text-align:left;border-bottom:1px solid #444}th{position:sticky;top:0;background:#222}td:first-child{min-width:200px}td:nth-child(4){width:33%}input{padding:12px;width:300px;margin:16px 0}details{max-width:27vw;font-size:12px}summary{cursor:pointer}</style><h1>Raster · QA 07</h1><p>${run} · 220 ID · ${cases.length} ca nội bộ · ${totals.appearance} mẫu ngoại hình · ${totals.matchedStatePNG} PNG hãng cùng trạng thái · ${totals.referenceExact} PIXEL_EXACT. Synthetic ${totals.synthetic.join(", ")}</p><p>Panel tham chiếu từ v3. Mở từng ID để xem phần còn thiếu. LOCAL_PASS chỉ so RGBA preview đầy đủ với PNG Raster.</p>${["matrix", "instances", "fields", "settings", "controls", "review"].map((k) => '<a href="' + k + '.csv">' + k + ".csv</a>").join("　")}<p><a href="contract.json">Inspector</a> · <a href="cases.json">Ca Worker</a> · <a href="inventory.json">Graph và yêu cầu capture</a> · <a href="summary.json">Tổng hợp</a>${outcomes.length ? ' · <a href="outcome.json">Prefix và ROI</a>' : ""}</p><input placeholder="Lọc ID, tên hoặc trạng thái…" oninput="for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())"><table><thead><tr><th>ID</th><th>UX</th><th>Control</th><th>Recipe</th><th>Output</th></tr></thead><tbody>${inventory
+  `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raster · QA 08</title><style>body{background:#181818;color:#eee;font:14px/1.55 system-ui;margin:3vw}a,summary,th{color:#dbfd78}table{border-collapse:collapse}td,th{padding:10px;vertical-align:top;text-align:left;border-bottom:1px solid #444}th{position:sticky;top:0;background:#222}td:first-child{min-width:200px}td:nth-child(4){width:33%}input{padding:12px;width:300px;margin:16px 0}details{max-width:27vw;font-size:12px}summary{cursor:pointer}</style><h1>Raster · QA 08</h1><p>${run} · 220 ID · ${cases.length} ca nội bộ · ${totals.appearance} chart ngoại hình · ${totals.prismPairs} cặp PRISM · ${totals.matchedStatePNG} PNG chart xác minh đủ trạng thái · ${totals.referenceExact} PIXEL_EXACT. Synthetic ${totals.synthetic.join(", ")}</p><p>Panel tham chiếu từ v3. Mở từng ID để xem phần còn thiếu. LOCAL_PASS chỉ so RGBA preview đầy đủ với PNG Raster.</p>${["matrix", "instances", "fields", "settings", "controls", "review"].map((k) => '<a href="' + k + '.csv">' + k + ".csv</a>").join("　")}<p><a href="contract.json">Inspector</a> · <a href="cases.json">Ca Worker</a> · <a href="inventory.json">Graph và yêu cầu capture</a> · <a href="summary.json">Tổng hợp</a>${outcomes.length ? ' · <a href="outcome.json">Prefix và ROI</a>' : ""}</p><input placeholder="Lọc ID, tên hoặc trạng thái…" oninput="for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())"><table><thead><tr><th>ID</th><th>UX</th><th>Control</th><th>Recipe</th><th>Output</th></tr></thead><tbody>${inventory
     .map(
       (r) =>
         "<tr><td>" +

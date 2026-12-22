@@ -4,9 +4,9 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 const before = process.argv.includes("--before"),
   root = before ? fs.mkdtempSync("profileBaseline6-") + "/" : "",
-  tag = before ? "before" : "after";
+  tag = before ? "browser-before" : "browser-after";
 if (before) {
-  const archive = execFileSync("git", ["archive", "05a2c4b", "app"], {
+  const archive = execFileSync("git", ["archive", "31a17e4", "app"], {
     maxBuffer: 128 * 1024 * 1024,
   });
   execFileSync("tar", ["-xf", "-", "-C", root], { input: archive });
@@ -79,14 +79,14 @@ try {
           .filter((r) => r.phase === phase)
           .map((r) => r.ms)
           .sort((a, b) => a - b);
-        return { median: m[1], p95: m[2] };
+        return { median: m[1], max: m[2] };
       };
       rows.push({ id, cold: stats("cold"), warm: stats("warm"), measures });
     }
     return { decodeDrawReadMs, rows };
   });
   fs.writeFileSync(
-    (process.env.PROFILE_DIR || "qa/v7") + "/" + tag + ".json",
+    (process.env.PROFILE_DIR || "qa/v8") + "/" + tag + ".json",
     JSON.stringify({ browser: browser.version(), ...results }, null, 2),
   );
 } finally {

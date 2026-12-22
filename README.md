@@ -1,6 +1,6 @@
 # Image-Processing-App
 
-## Raster 0.7 · Ảnh tĩnh
+## Raster 0.8 · Ảnh tĩnh
 
 Mở [Raster.html](Raster.html) bằng Chrome để dùng offline. Mọi phép tính chạy cục bộ. Nếu muốn sửa code, dùng Node 24 và npm trong thư mục này.
 
@@ -11,9 +11,13 @@ npm run dev
 
 Vite in URL loopback. `npm run build` tạo lại `dist/` và `Raster.html` từ app và scripts. Không cần gói QA cho build.
 
+[Báo cáo Raster 0.8](qa/v8/README.md) · [Đối chiếu 220 ID](qa/v8/runs/qa8-31a17e4-04/index.html) · [Ảnh so sánh v1 đến v8](qa/v8/history/index.html) · [Thời gian đo](qa/v8/timings.md)
+
+Trong Effects, chọn **Raster Original · v1 recipes** rồi thêm **Teal and peach** để dùng công thức đầu. Thử [project có ảnh](samples/Teal-Original-v8.project.json) hoặc [preset không ảnh](samples/Teal-Original-v8.preset.json). Original dùng 142 công thức được chuyển sang engine mới, một số khác v1. Profile **Effect.app Match · approx.** có 143 công thức xấp xỉ. Đổi profile chỉ đổi thư viện để thêm look tiếp theo. Curves thêm mới và Reset giữ nguyên màu. Với các lớp có dữ liệu panel, có thể thử điểm Curves hoặc bước Dither quan sát được trong Inspector rồi Undo.
+
 [Báo cáo 0.7](qa/v7/README.md) · [220 ID](qa/v7/runs/qa7-05a2c4b-02/index.html) · [Báo cáo 0.6](qa/v6/README.md) · [Đối chiếu 220 ID](qa/v6/runs/qa6-7966d31-01/index.html) · [Báo cáo 0.5](qa/v5/README.md) · [Báo cáo 0.4](qa/v4/README.md) · [Lịch sử 0.3](qa/v3/README.md) · [Phím tắt](qa/v3/shortcuts.md). Nút **?** mở bảng tra. ⌘S mở Export PNG/JPEG và ⌘⇧S lưu project trên Mac. Raster gán Ctrl trên nền tảng khác, chưa kiểm Windows.
 
-Inspector có nhóm thu gọn và tab cho kênh, góc hoặc bản mực. Trên điện thoại, chạm hàng Layer để mở Blend, Opacity và Masks. Tìm preset có một effect bằng cách nhập `fx:halftone` trong ô tìm preset. Khi mở file v1–v6, Raster 0.7 chuyển thành bản sao. Giữ bản gốc vì renderer mới có thể đổi hình.
+Inspector có nhóm thu gọn và tab cho kênh, góc hoặc bản mực. Trên điện thoại, chạm hàng Layer để mở Blend, Opacity và Masks. Tìm preset có một effect bằng cách nhập `fx:halftone` trong ô tìm preset. Khi mở file v1–v7, Raster 0.8 chuyển thành bản sao. Giữ bản gốc vì renderer mới có thể đổi hình.
 
 ### Thử một vòng
 
@@ -30,7 +34,7 @@ Inspector có nhóm thu gọn và tab cho kênh, góc hoặc bản mực. Trên 
 - `npm test` kiểm cơ chế, alpha, thứ tự, graph và migration. Không có gói handoff thì test dùng ảnh tổng hợp từ script.
 - `npm run e2e` chạy Chrome qua Vite. `npm run offline` chạy cùng luồng với file HTML đã build và tắt mạng. Dùng Chrome desktop đã cài, hoặc đặt biến CHANNEL cho Playwright.
 - `npm run editor` chạy luồng nâng cao, 4K và so PNG tải về. `node tests/editor.js --offline` kiểm phần editor trên bản HTML.
-- `npm run qa` kiểm hash renderer đã khóa, probe, render, khôi phục, Worker và sinh bảng. `npm run workers` chỉ chạy so preview với PNG trên ba ảnh tự tạo. `tests/catalog.js` cần cùng RASTER_RUN với Worker. Dùng `npm run qa:full` để chạy cả catalog và stress cùng một run ID. Xem [chi tiết QA](qa/v7/README.md) trước khi chạy lại.
+- `npm run qa` kiểm hash renderer đã khóa, probe, render, khôi phục, Worker và sinh bảng. `npm run workers` chỉ chạy so preview với PNG trên ba ảnh tự tạo. `tests/catalog.js` cần cùng RASTER_RUN với Worker. Dùng `npm run qa:full` để chạy cả catalog và stress cùng một run ID. Xem [chi tiết QA](qa/v8/README.md) trước khi chạy lại.
 - Các lệnh cần bằng chứng riêng đọc `effect-still-codex-handoff-v2-qa/` ở cạnh app. Thư mục này nằm ngoài Git, không phân phối. Không có API key hoặc máy chủ production. Giới hạn hiện hành là 16.777.216 pixel, cạnh tối đa 16.384 px và 64 MiB mỗi ảnh. Project có giới hạn 256 MiB cả khi lưu và mở, chỉ lưu nguồn hiện hành và scan cần dùng.
 
-Nguồn hình mẫu, texture thủ tục và thumbnail do dự án tự tạo bằng [art.js](scripts/art.js), [fixtures.js](scripts/fixtures.js), [holdout3.js](scripts/holdout3.js), [holdout4.js](scripts/holdout4.js), [holdout5.js](scripts/holdout5.js), [holdout6.js](scripts/holdout6.js) và [thumbs.js](scripts/thumbs.js). Có thể dùng lại các ảnh tự tạo trong samples để kiểm Raster. Không đóng gói font, LUT, scan hay hình tham khảo của hãng. Thư viện runtime có [thông báo bản quyền](THIRD_PARTY.txt).
+Nguồn hình mẫu, texture thủ tục và thumbnail do dự án tự tạo bằng [art.js](scripts/art.js), [fixtures.js](scripts/fixtures.js), [holdout3.js](scripts/holdout3.js), [holdout4.js](scripts/holdout4.js), [holdout5.js](scripts/holdout5.js), [holdout6.js](scripts/holdout6.js), [stages8.js](scripts/stages8.js) và [thumbs.js](scripts/thumbs.js). Có thể dùng lại các ảnh tự tạo trong samples để kiểm Raster. Không đóng gói font, LUT, scan hay hình tham khảo của hãng. Thư viện runtime có [thông báo bản quyền](THIRD_PARTY.txt).

@@ -1,0 +1,307 @@
+31a17e41be9754e360becbe20631997ddb4a085c
+v24.22.1
+
+added 26 packages, and audited 27 packages in 1s
+
+11 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> raster-still@1.0.0 test
+> node --test tests/*.test.js
+
+✔ arbitrary IDs, two sources, ROI, alpha and exactness require verified state (41.549625ms)
+✔ missing manifest invalidates an old receipt in both CLIs (1036.228709ms)
+✔ synthetic CLI through matrix, summary and HTML keeps ROI, unknown state and native counts distinct (941.851791ms)
+pitch coverage [ 16, 0.26953125 ] [ 8, 0.328125 ] [ 16, 0.42578125 ]
+x64 source offsets 64 89 89
+✔ chart → four passes → decoded RGBA (429.45825ms)
+✔ Curves & threshold on ramp (3.980834ms)
+✔ Halftone pitch and ink (202.15975ms)
+✔ Grid UV, guide width and shared edges (394.492625ms)
+semi-transparent samples per matte 85743
+✔ Pixel sort by contiguous selection, both directions and rotated axes (1.669875ms)
+✔ Wrapper, group, inverse, intersections and mask opacity (1.76625ms)
+✔ Tone landmark does not move and order matters (1.607042ms)
+✔ Repeatable seed, A B A, graph integrity (0.882834ms)
+✔ Alpha glyphs roundtrip and premultiplied blur on black and white (362.81775ms)
+✔ Independent complete recipe structures (20.639417ms)
+✔ Observed sequences of 16 Explore recipes and the footer (0.745583ms)
+✔ 43 documented partial sequences and selected masks, modes, counts (0.501958ms)
+K phase sweep 15.76078431372549 21.964705882352938
+✔ neutral HSV and exposure, hue wrap, primaries, CMY, ramp (8.065708ms)
+✔ hidden RGB does not tint visible edges, ink, paper or bypass (121.431166ms)
+✔ JPEG mismatch only with quantization damage, pinned elastic perimeter, Soft light (81.814042ms)
+✔ Halftone 256 phases, fixed K plate. Bound ink relative to the input mark only (614.706ms)
+✔ Draft integrates one-pixel stripes and ignores hidden channels in partial blocks (0.209375ms)
+✔ Keyboard layout punctuation and IME guard (0.114042ms)
+✔ V2 converts a copy, keeps saved exposure and does not resolve factory by name (0.864916ms)
+✔ Checkpoints and live UI order across 142 observed groups (26.875542ms)
+✔ Grid merge, Zoom Blur sampling and Pixel Sort cells alter different structures (108.212834ms)
+integrated black area [ 15.76078431372549, 15.76078431372549 ]
+✔ 4×4 mark translated two pixels keeps ink within the cell (88.311417ms)
+✔ Hidden RGB, fractional edges, both mattes and paper modes (542.734334ms)
+✔ Masks work on the input to their owner. Overlay never modifies output. (1.325208ms)
+✔ Mapped UV ignores seed and hard light uses the upper channel (112.554334ms)
+✔ Portrait comparator uses actual dimensions, explicit ID and half-open exclusion (47.514084ms)
+✔ Empty stacks, independent instances and v1 migration (10.850666ms)
+✔ v1 catalog migration, per-channel curve points do not alias (42.203125ms)
+portrait pitch and ink [ [ 12, 0.3125 ], [ 6, 0.25 ], [ 12, 0.4236111111111111 ] ]
+✔ transparent RGB immunity 30 (7.399417ms)
+✔ transparent RGB immunity 56 (16.419709ms)
+✔ transparent RGB immunity 62 (10.71ms)
+✔ transparent RGB immunity 28 (11.770083ms)
+✔ transparent RGB immunity 32 (13.914792ms)
+✔ W3C opaque endpoints (0.517833ms)
+✔ Gaussian aspect, internal Screen and zero opacity (26.550542ms)
+✔ smooth gradient is independent of reflection (6.879459ms)
+✔ blur edge, threshold, ringing, motion mask and direction (184.824708ms)
+✔ palette, cells, swirl and camera (202.400125ms)
+✔ observed recipes (0.138959ms)
+✔ orthonormal DCT round trip, DC and quantizer gating (21.539709ms)
+✔ EV pivots, Oklab neutral and nonlinear knots (3.261833ms)
+✔ 2D grid merge removes both inner strokes. Frame-relative grain repeats at 2x (42.241542ms)
+✔ portrait halftone separates pitch from plate coverage and translation (245.447208ms)
+✔ PNG sprite stays inside the keyed region and shadow extends the mark (282.364208ms)
+✔ two blobs produce a caption above and a connection only between boxes (25.042458ms)
+✔ smooth masks restrict edited ROI through subtract, intersect and invert (9.522667ms)
+✔ Zoom Box changes impulse falloff along the radial line (18.621541ms)
+✔ all 220 saved 0.3 graphs migrate by copy without reapplying revised factory settings (77.705833ms)
+✔ Star glow retains faint taps along the selected ray and respects silhouette (70.919125ms)
+✔ Neutral grading, independent zone controls (12.875167ms)
+✔ Perspective neutral on odd and even aspects and valid edge-on (57.355125ms)
+✔ all modules visible RGBA invariant under hidden values, exact bypass and zero opacity (854.683083ms)
+✔ W3C SetLum clips white, hard mix is binary and used five times (2.045792ms)
+✔ Scatter keyed white is visible, film format controls color grain (25.734916ms)
+✔ all 220 archived v4 graphs migrate as copies, retaining recorded fields (28.643125ms)
+✔ Levels output lifts black, Red pad preserves Blue, thermal edges and debug are independent (17.026291ms)
+✔ six- versus three-blade response is off-focus, with fixed focal center (10.157625ms)
+✔ yellow plate separation leaves pure cyan, blue and magenta intact (0.421875ms)
+✔ Blob tracker all three regions, clear fourth quadrant (2.648542ms)
+✔ Double Hi-Res samples 560 horizontal addresses and resolves 16 independent swatches (17.492459ms)
+✔ key selection separates equal-luma colors and ignores luminance for fixed sprites (15.964958ms)
+✔ Pixel Sort colors gray only inside threshold and Before mask is a distinct stage (10.880917ms)
+✔ color grain format 120, relative scale and seed remain deterministic (37.828834ms)
+✔ mask previews and group Range ignore transparent RGB (13.414875ms)
+✔ grade strength mixes global and zonal response (87.5415ms)
+✔ Gradient map chromatic midpoint and achromatic path (11.105833ms)
+✔ overlay blends leave non-glyph pixels unchanged (467.248292ms)
+✔ blend list covers all modes and clipping (0.143375ms)
+✔ narrow DOF ring changes far impulse (26.971625ms)
+✔ MacPaint Ink contour follows quantization (4.614833ms)
+✔ Pixel sort and Grid Split gates track kernel (1.013334ms)
+✔ Dither 18 swatches, strength and gamma 4 roundtrip (7.762375ms)
+✔ prefix cache reuse and invalidation (24.39075ms)
+✔ Combined ranges intersect with wraparound hue and shape is metric only on request (10.298583ms)
+✔ Layer Mix gate uses image and scan separately; outer opacity is independent (6.235375ms)
+✔ Three exact white islands yield two links and independent size cutoff; equal key with fixed size (2.541708ms)
+✔ Prism modes respond to pose controls, with seed coupled to irregularity (57.87925ms)
+✔ Text footprint and Star Glow keep uncovered alpha (27.19925ms)
+✔ Teal and Peach retains 0.6 approved local baseline (1513.828791ms)
+✔ factory separates repeat slots, three riso inks and shared paper roles (0.484417ms)
+✔ factory carries ordered Crystals swatches through kernel (9.949167ms)
+✔ Instant Film separates color and tone responses (7.775917ms)
+✔ Mapped fast and scalar agree with invisible lattice (11.67775ms)
+✔ empty nested group cannot blend backdrop with itself (0.419708ms)
+✔ Layer Mix frame reads texture not image and exact zero key rejects exact green (6.511666ms)
+✔ DOF pupil support remains nonempty across annulus sweep (6.652834ms)
+✔ final Perspective projection honors transparent background (4.579833ms)
+✔ Pixel Sort after color uses one color per connected streak (1.148959ms)
+✔ Double Hi-Res raster and chromatic film crystals remain active (29.897375ms)
+✔ all MacPaint density indices remain distinct in each pattern (104.819541ms)
+✔ slot contract rejects schema, ambiguity, missing swatches and operator swaps (17.457917ms)
+✔ Relief is transparent in the gaps of a Normal matte, neutral around middle gray for contrast blends (9.567333ms)
+✔ identity binds scan contents with stable key order (0.551708ms)
+✔ three inks multiply independently, registration moves only selected plate, alpha can be preserved (35.080583ms)
+✔ Curves Add and Reset preserve every code, alpha and invisible RGB (20.488959ms)
+✔ Natural with nonuniform knots fits the five plateau graph samples and stays flat outside endpoints (0.945875ms)
+✔ Master first in encoded RGB, continuous composition through fractional output, one clamp at end (1.755708ms)
+✔ All observed slots instantiate independently. Historical Teal and Peach stays on Legacy. (123.599208ms)
+✔ Nearest luma is order invariant and monotone, Indexed retains the palette ramp (10.428875ms)
+✔ Adaptive ignores invisible colors, weights alpha and keeps distinct populations (1.457ms)
+✔ Gamma threshold, pattern and block pitch operate independently (1.075ms)
+✔ Riso solo plates preserve disabled channels and alpha across patches (1.452917ms)
+✔ Each Instant Film stock has separate tone, color and neutral bypass (42.175125ms)
+✔ Tile is in pixels, Fill is normalized. Paper pitch uses one scale conversion. (1.14075ms)
+✔ Every new material has stable RGBA across blend choices and respects zero Mix (16.498625ms)
+✔ Two-frame cache reuses deepest Riso prefix on raw PNG bytes and counts group alias once (254.413208ms)
+✔ Pin checkpoint before selected layer even with room for one frame (21.848833ms)
+✔ Migrating a V7 project changes neither its bytes nor saved curve and indexed palette behavior (0.648083ms)
+ℹ tests 111
+ℹ suites 0
+ℹ pass 111
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2199.56975
+
+> raster-still@1.0.0 build
+> vite build app --outDir ../dist --emptyOutDir && node scripts/offline.js
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 2251 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   7.77 kB │ gzip:   2.32 kB
+dist/assets/worker-Cantgwa4.js  151.46 kB
+dist/assets/index-yl_JEVMM.css   20.60 kB │ gzip:   6.10 kB
+dist/assets/index-B6HP9VzL.js   689.08 kB │ gzip: 127.58 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 384ms
+Offline HTML built. Distribution excludes both native references.
+HTML_IDENTICAL
+
+> raster-still@1.0.0 e2e
+> node tests/browser.js
+
+8:20:52 PM [vite] (client) dependency optimized: fflate
+8:20:52 PM [vite] (client) optimized dependencies changed. reloading
+loaded Raster — Still image studio
+decoded export equals engine 720 1200
+PASS browser A/B/A, nested edits, crop, undo, masks, relink, batch isolation, reload, PNG, JPEG, narrow layout
+
+> raster-still@1.0.0 offline
+> node tests/browser.js --offline
+
+loaded Raster — Still image studio
+decoded export equals engine 720 1200
+PASS browser A/B/A, nested edits, crop, undo, masks, relink, batch isolation, reload, PNG, JPEG, narrow layout
+v1 Teal ce4679a1bc1a183d2fe0f79e29246420eeea5030891f4a76369382b63f0af0e0
+v1 Teal reopen ce4679a1bc1a183d2fe0f79e29246420eeea5030891f4a76369382b63f0af0e0
+Shift observed geometry 4e6f0702845e0fadc0396bbdb4b5301d327bc3662b0450cd9874a055a7283517
+Gameboy camera observed step 8007c7355d3509633340962aeea9cc1ac07531f0b51ccb281d2c570e515ffcbf
+identity 20dd9bb2380d9006ac14c85ef423f7a24a57da4b2b840b0adb7a702b030f16ea
+combined 847ae58693d8f7f5fe2c7288364e26200bf74ad15c06ec7a6eca26881c36f0ef
+reset 20dd9bb2380d9006ac14c85ef423f7a24a57da4b2b840b0adb7a702b030f16ea
+PASS keyboard group moves, focus, menu, help, zoom, IME guards, rename, reopen, keyboard and button PNG e2697439899fe9d0b3d7c7111e8b6edba4012b1ad6080dc39601c06807d6946c
+PASS crop A → B replaced C → A, remove/undo, ZIP crop, Esc batch 1
+PASS H, paste event (editable and canvas), crop Shift+Alt and Escape, keyboard JPEG
+Downloaded chart 1 512 512 adde5946f6b1375593b2f3074af882f855d03665b636697ce3fdc1adee9d13e7
+Downloaded chart 5 512 512 5d90407abe6b476570b3f63eaf0b4e11466ce74c41269d60bd0b3bb976c5730f
+PASS ordering, duplicate, selection, cancel, undo
+PASS media A/B/A, red overlay, ZIP 2/3, cancel finishes current
+PASS local storage favorite, save and update
+PASS curves, stops, perspective, scan, relink
+PASS mobile trial, commit, add, discard and layout
+
+> raster-still@1.0.0 qa
+> node scripts/run4.js
+
+RUN clean8-qa qa/v8/runs/clean8-qa/
+BEGIN tests/workers.js
+BEGIN scripts/probe.js
+Port 5354 is in use, trying another one...
+[vite] connecting...
+[vite] connected.
+27 MacPaint Edges 0 0
+27 MacPaint EdgeThreshold 0 0
+77 [
+  'Color grading',
+  'Curves',
+  'Exposure',
+  'Hue/saturation',
+  'Frame drop',
+  'Perspective'
+]
+PASS scripts/probe.js
+BEGIN scripts/audit.js
+BLOCKED_REFERENCE · private chart and poster unavailable
+PASS scripts/audit.js
+BEGIN scripts/chart.js
+BLOCKED_REFERENCE: missing private manifest clean8-qa
+PASS scripts/chart.js
+effect:color grading 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+offset 220 preview / PNG byte checks
+effect:color grading 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:halation 0 0
+effect:star glow 0 0
+effect:bloom 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+effect:blob tracker 0 0
+orbital 220 preview / PNG byte checks
+effect:color grading 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+atlas3 220 preview / PNG byte checks
+PASS tests/workers.js
+BEGIN scripts/round3.js
+{
+  run: 'clean8-qa',
+  ids: 220,
+  explorePresets: 142,
+  footer: [ 'preset:pinkish off-white' ],
+  uiVerifiedDescriptors: 0,
+  historicalOverrides: 114,
+  unknownOverrideFrame: 80,
+  observedInstances: 832,
+  independentInstances: 833,
+  explore: 219,
+  added: [],
+  missing: [ 'preset:pinkish off-white' ],
+  activeBrowser: 0,
+  workerPNG: 0,
+  previewOnly: 0,
+  restoredBrowser: 0,
+  nodeDifferences: 0,
+  localCases: 660,
+  uiDownloads: 0,
+  localFields: 860,
+  localChanged: 858,
+  addRows: 973,
+  unknownAdd: 256,
+  settingRows: 10747,
+  unknownBindings: 3902,
+  blockedBindings: 176,
+  dropdowns: 88,
+  dropdownsWithSomeObserved: 88,
+  completeOptionLists: 0,
+  blockedOptionLists: 0,
+  unknownOptionLists: 88,
+  review: 165,
+  reviewWithProbe: 100,
+  previewsFromV3: 219,
+  resets: 0,
+  kiteDownloads: 0,
+  kitePreviewPass: 0,
+  kiteNodeDifferences: [],
+  domFields: 0,
+  rendererLock: '9873c6c54fc81b61538bc05bc1e6138cb34b939bbb7c4ddb41adf4823dabf677',
+  tidalDownloads: 0,
+  tidalPreviewPass: 0,
+  tidalNodeDifferences: [],
+  outcomeRepeats: 0,
+  prefixChecks: 0,
+  prefixUnchanged: 0,
+  appearance: 0,
+  reference: 'BLOCKED_REFERENCE',
+  referenceExact: 0,
+  matchedStatePNG: 0,
+  synthetic: [],
+  verifiedVendorState: 0
+}
+PASS scripts/round3.js
+FINAL_CLEAN_OK

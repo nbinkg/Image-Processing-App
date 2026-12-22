@@ -1,0 +1,929 @@
+
+> raster-still@1.0.0 qa:full
+> node scripts/run4.js --all
+
+RUN qa8-31a17e4-04 qa/v8/runs/qa8-31a17e4-04/
+BEGIN tests/workers.js
+BEGIN scripts/probe.js
+BEGIN tests/stress4.js --batch
+BEGIN tests/stress4.js --batch --multipart
+BEGIN scripts/factory7.js
+[vite] connecting...
+[vite] connected.
+77 [ 'Curves', 'Frame drop' ]
+PASS scripts/probe.js
+BEGIN scripts/audit.js
+effect:color grading 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+offset 220 preview / PNG byte checks
+25
+220 ids 56 changed 38 roles
+PASS scripts/factory7.js
+BEGIN scripts/outcome4.js
+samples/tidal4.png preset:shift null
+samples/tidal4.png preset:abstract frames null
+effect:color grading 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:halation 0 0
+effect:star glow 0 0
+effect:bloom 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+effect:blob tracker 0 0
+orbital 220 preview / PNG byte checks
+samples/tidal4.png preset:chromatic light streaks null
+samples/tidal4.png preset:polaroid transfer 5
+samples/tidal4.png preset:abstract comics null
+samples/tidal4.png preset:echo null
+samples/tidal4.png preset:faded copy 2
+samples/tidal4.png preset:receipt scans 4
+samples/tidal4.png preset:receipt 3
+samples/tidal4.png preset:riso print 3
+samples/tidal4.png preset:emulsion lift 5
+samples/tidal4.png preset:smudged scan 3
+50
+samples/tidal4.png preset:neon split 6
+samples/tidal4.png preset:teal and peach null
+samples/tidal4.png preset:polaroid 600 4
+samples/tidal4.png preset:bad signal 4
+samples/tidal4.png preset:dry brush 9
+samples/arc5.png preset:shift null
+samples/arc5.png preset:abstract frames null
+samples/arc5.png preset:chromatic light streaks null
+samples/arc5.png preset:polaroid transfer 5
+samples/arc5.png preset:abstract comics null
+75
+samples/arc5.png preset:echo null
+samples/arc5.png preset:faded copy 2
+samples/arc5.png preset:receipt scans 4
+samples/arc5.png preset:receipt 3
+samples/arc5.png preset:riso print 3
+effect:color grading 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+samples/arc5.png preset:emulsion lift 5
+samples/arc5.png preset:smudged scan 3
+samples/arc5.png preset:neon split 6
+effect:frame drop 0 0
+samples/arc5.png preset:teal and peach null
+effect:perspective 0 0
+samples/arc5.png preset:polaroid 600 4
+samples/arc5.png preset:bad signal 4
+atlas3 220 preview / PNG byte checks
+PASS tests/workers.js
+BEGIN tests/catalog.js
+samples/arc5.png preset:dry brush 9
+100
+checking preset:shift
+checking preset:abstract frames
+samples/kite6.png preset:shift null
+checking preset:chromatic light streaks
+checking preset:polaroid transfer
+checking preset:abstract comics
+checking preset:echo
+checking preset:amber print
+checking preset:solarized print
+checking preset:paper towel print
+checking preset:torn photo
+samples/kite6.png preset:abstract frames null
+checking preset:faded copy
+checking preset:receipt scans
+12 preset:receipt scans
+checking preset:receipt
+checking preset:thin paper print
+checking preset:riso print
+15 preset:riso print
+checking preset:grainy riso
+checking preset:cyanotype
+checking preset:vintage poster
+checking preset:vintage print
+19 preset:vintage print
+checking preset:print stamp
+20 preset:print stamp
+checking preset:xerox
+checking preset:richter glitch
+checking preset:pink paint brush
+checking preset:cross hatch
+samples/kite6.png preset:chromatic light streaks null
+checking preset:pencil drawing
+25 preset:pencil drawing
+checking preset:cube hatch
+checking preset:pointillism
+checking preset:stippling
+checking preset:scribble
+checking preset:pastel
+samples/kite6.png preset:polaroid transfer 5
+samples/kite6.png preset:abstract comics null
+samples/kite6.png preset:echo null
+125
+samples/kite6.png preset:faded copy 2
+retry #save 0
+checking preset:spray paint
+checking preset:old painting
+32 preset:old painting
+checking preset:y2k flash
+checking preset:y2k brush
+checking preset:y2k ghost glow
+checking preset:photo booth
+samples/kite6.png preset:receipt scans 4
+checking preset:y2k street
+checking preset:y2k summer
+checking preset:star confetti
+checking preset:gameboy camera
+checking preset:teleshopping
+checking preset:y2k blue
+checking preset:soft editorial
+checking preset:euphoria
+checking preset:fight club
+checking preset:kill bill
+checking preset:twin peaks
+PASS {"browser":"159.0.8154.113","scope":"Sum RSS Chrome process tree, KiB, shared pages may be counted repeatedly","peakKiB":2039808,"startKiB":988800,"stack":["Exposure .6","Gaussian blur","Noise"],"parts":["Raster-20.zip"],"elapsed":89758.20000000298,"closeZipMs":67.30000000074506,"saveReturnedMs":14234.900000002235,"jobTimes":[3880.800000000745,3906.199999999255,3703.20000000298
+samples/kite6.png preset:receipt 3
+PASS tests/stress4.js --batch
+BEGIN tests/stress4.js
+samples/kite6.png preset:riso print 3
+retry #save 0
+checking preset:backrooms
+samples/kite6.png preset:emulsion lift 5
+checking preset:fallen angels
+checking preset:night vision
+50 preset:night vision
+checking preset:printed ink
+samples/kite6.png preset:smudged scan 3
+checking preset:line halftone
+checking preset:thermal scan
+checking preset:twilight
+checking preset:emulsion lift
+checking preset:cotton halftone
+checking preset:gritty risograph
+checking preset:watercolor paper texture
+inspect 1 Color grading 0 0 231.189
+checking preset:pink led
+checking preset:kaleidoscope
+inspect 0 Curves 0 0 255
+inspect 1 Curves 0 0 231.189
+samples/kite6.png preset:neon split 6
+inspect 1 Exposure 0 0 231.189
+inspect 1 Hue/saturation 0 0 231.189
+150
+samples/kite6.png preset:teal and peach null
+samples/kite6.png preset:polaroid 600 4
+checking preset:smudged scan
+checking preset:acid gradient
+checking preset:prism streak
+checking preset:neon split
+samples/kite6.png preset:bad signal 4
+checking preset:teal and peach
+checking preset:figure in blue
+checking preset:vintage soft focus film
+checking preset:old tape
+checking preset:cyberpunk
+69 preset:cyberpunk
+checking preset:infrared pink
+checking preset:acid dream
+checking preset:washed green
+175
+inspect 1 Pixel sort 0 0 231.189
+inspect 0 Frame drop 0 0 255
+inspect 1 Frame drop 0 0 231.189
+checking preset:heatwave
+samples/kite6.png preset:dry brush 9
+checking preset:ascii cut
+samples/orbital.png preset:shift null
+checking preset:polaroid 600
+75 preset:polaroid 600
+checking preset:a kind of blue
+samples/orbital.png preset:abstract frames null
+76 preset:a kind of blue
+checking preset:bubble type
+checking preset:handheld portra
+inspect 1 Perspective 0 0 231.189
+checking preset:kitsch
+79 preset:kitsch
+checking preset:liquid lines
+checking preset:damaged jpeg
+checking preset:tile shift
+checking preset:contour lines
+200
+samples/orbital.png preset:chromatic light streaks null
+83 preset:contour lines
+checking preset:jpeg compression
+samples/orbital.png preset:polaroid transfer 5
+samples/orbital.png preset:abstract comics null
+samples/orbital.png preset:echo null
+samples/orbital.png preset:faded copy 2
+samples/orbital.png preset:receipt scans 4
+samples/orbital.png preset:receipt 3
+PASS {"browser":"159.0.8154.113","scope":"Sum RSS Chrome process tree, KiB, shared pages may be counted repeatedly","peakKiB":1075088,"replaced":100,"afterReplaceKiB":1071328,"history":"50 Undo + 50 Redo","startKiB":996128,"endKiB":1075088,"cards":1}
+PASS tests/stress4.js
+BEGIN tests/flows4.js
+checking preset:old editorial
+samples/orbital.png preset:riso print 3
+checking preset:hrungy light glow
+checking preset:scribble frames
+samples/orbital.png preset:emulsion lift 5
+checking preset:cute fungus
+samples/orbital.png preset:smudged scan 3
+checking preset:bvel wave
+samples/orbital.png preset:neon split 6
+samples/orbital.png preset:teal and peach null
+89 preset:bvel wave
+checking preset:messy desktop
+samples/orbital.png preset:polaroid 600 4
+checking preset:dot matrix
+samples/orbital.png preset:bad signal 4
+checking preset:tranquil
+checking preset:glitch blur
+checking preset:blue steel
+samples/orbital.png preset:dry brush 9
+checking preset:bad signal
+PASS Media A-D and D-A, Escape and empty space
+PASS full-size PNG and A/B/A restoration 220
+PASS scripts/audit.js
+BEGIN scripts/chart.js
+PASS Update B excludes A, no extra wrapper, Duplicate
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:shift null
+PASS Fold, eye, Escape on mask menu
+PASS Relink restores mask selection
+preset:shift APPEARANCE_ONLY 248410
+PASS Mobile repeated effect, cancel and single undo
+PASS tests/flows4.js
+BEGIN tests/flows5.js
+preset:abstract comics APPEARANCE_ONLY 248638
+PASS scripts/chart.js
+BEGIN tests/active6.js
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:abstract frames null
+retry #save 0
+checking preset:glass panes
+PASS Neutral Add, six wheels and Undo
+PASS Curve point X to Y Tab and Escape without extra Undo
+PASS Midpoint click isolated to one segment, single Undo
+checking preset:slow shutter
+PASS B1 +0.5 B2 +2.0, reload and update B1 by origin then revision 2
+checking preset:star burst
+checking preset:ps1
+checking preset:wet paper
+100 preset:wet paper
+checking preset:grunge dither
+checking preset:mixed media
+PASS Picker A, selection B before file acceptance, asset only A, Undo
+checking preset:motion freeze
+PASS 4:5 reciprocal, locked width then swap back
+checking preset:1d
+checking preset:light streaks
+PASS Shift range and clear, Mod A/D/B ZIP order
+checking preset:sepia
+checking preset:icy tones
+PASS tests/flows5.js
+BEGIN tests/limits5.js
+checking preset:broken glass
+PASS {"browser":"159.0.8154.113","scope":"Sum RSS Chrome process tree, KiB, shared pages may be counted repeatedly","peakKiB":2095648,"startKiB":989392,"stack":["Exposure .6","Gaussian blur","Paper scan","Noise"],"parts":["Raster-20.zip","Raster-20-2.zip","Raster-20-3.zip","Raster-20-4.zip"],"elapsed":93993.70000000298,"closeZipMs":70.70000000298023,"saveReturnedMs":1876.80000000074
+PASS tests/stress4.js --batch --multipart
+BEGIN tests/interactions6.js
+0 29
+1 12
+2 5
+3 5
+4 4
+5 6
+6 12
+7 7
+8 10
+9 5
+10 4
+11 9
+checking preset:red lights
+12 13
+checking preset:luma pulse
+13 10
+checking preset:motion blur shake
+14 5
+checking preset:ghosts
+15 6
+112 preset:ghosts
+checking preset:nokia 3310
+16 5
+PASS Preset highlight follows undo/redo/clear
+checking preset:kodak gold 200
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:chromatic light streaks null
+17 5
+checking preset:tonal compression
+18 5
+checking preset:thermal camera
+PASS Zero renders rename, tab and fold. Red direct point + Undo
+checking preset:angelic
+19 11
+checking preset:radiant
+PASS range, option restore and commit, 249/250 and depth 8
+PASS tests/limits5.js
+BEGIN tests/panels5.js
+checking preset:broken halftone
+checking preset:screen dof
+20 16
+PASS Independent X/Y rotations and BR outside image after reopen
+21 5
+22 5
+23 14
+24 8
+25 13
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:polaroid transfer 5
+26 9
+checking preset:face spin
+checking preset:bronze vessel
+27 15
+122 preset:bronze vessel
+checking preset:interlacing
+checking preset:strobe
+28 13
+checking preset:crumpled paper
+125 preset:crumpled paper
+checking preset:folded paper
+checking preset:tracing paper
+29 9
+checking preset:tv
+checking preset:marathon
+PASS 10 hovers, 0 full. Custom #9/18, gamma 4 save/open, Strength 0 and Fishnet, actual PNG
+30 12
+129 preset:marathon
+checking preset:high-tech low-life
+31 6
+checking preset:modulation dither
+131 preset:modulation dither
+checking preset:type distreess ii
+32 11
+33 8
+PASS 8/32 stops, clamped readout, 1px midpoint and undo
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:abstract comics null
+PASS Same asset target slow A/fast B, B wins, one Undo
+34 22
+PASS 1 success + 2 retries. ZIP before/after retry, links preserved
+PASS tests/interactions6.js
+BEGIN tests/state6.js
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:echo null
+checking preset:type distress i
+checking preset:soft bleed cracks
+checking preset:msx ascii
+PASS 855 descriptors 154 panels and locked controls
+PASS tests/panels5.js
+35 41
+36 16
+37 0
+checking preset:emboss dirt
+38 9
+checking preset:rgb hatch
+137 preset:rgb hatch
+checking preset:digital gobelen
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:faded copy 2
+39 11
+checking preset:orb
+139 preset:orb
+checking preset:grunge
+40 9
+checking preset:static grain
+41 8
+141 preset:static grain
+checking preset:pinkish off-white
+checking preset:dry brush
+143 preset:dry brush
+checking effect:color grading
+42 12
+PASS 3 synthetic Shift states and 3 rejected swaps
+PASS tests/state6.js
+BEGIN tests/assets7.js
+43 22
+44 9
+45 7
+46 9
+47 3
+48 5
+49 10
+50 4
+51 4
+checking effect:hue curves
+checking effect:curves
+checking effect:exposure
+52 24
+checking effect:hue/saturation
+checking effect:color balance
+53 7
+checking effect:color matrix
+54 4
+PASS two relinked bitmaps, same ID, distinct assets and exports
+PASS tests/assets7.js
+BEGIN tests/transactions7.js
+55 27
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:receipt scans 4
+56 11
+57 16
+58 49
+PASS queued JPEG, source switch, wrapper, tray, cancel and both retry timings
+retry #save 0
+PASS tests/transactions7.js
+BEGIN tests/viewports6.js
+150 effect:color matrix
+checking effect:levels
+checking effect:rgb gain
+59 14
+checking effect:color temperature
+checking effect:contrast
+checking effect:gradient map
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:receipt 3
+60 34
+61 7
+62 10
+63 7
+64 9
+65 10
+[]
+PASS tests/viewports6.js
+66 14
+67 8
+retry #save 0
+checking effect:thermal
+68 15
+69 5
+70 5
+71 4
+72 4
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:riso print 3
+73 16
+checking effect:threshold
+checking effect:monochrome
+74 16
+checking effect:duotone
+checking effect:instant film
+checking effect:infrared film
+checking effect:classic film
+75 24
+76 7
+{
+  LOCAL_PASS: 793,
+  PREVIEW_ONLY: 4,
+  NODE_DIFFERENCE: 58,
+  MIGRATION_ONLY: 5
+}
+PASS tests/active6.js
+BEGIN tests/active6.js --options
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:emulsion lift 5
+0 1
+1 1
+2 1
+3 0
+4 0
+5 3
+6 0
+7 0
+8 0
+9 0
+10 0
+11 3
+12 2
+13 4
+14 0
+15 0
+retry #save 0
+16 16
+checking effect:halation
+17 2
+18 3
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:smudged scan 3
+checking effect:film grain
+19 2
+checking effect:black & white
+20 4
+21 2
+checking effect:vintage film
+22 2
+23 0
+24 2
+checking effect:star glow
+25 14
+26 4
+27 4
+28 2
+29 0
+30 41
+31 2
+32 2
+33 0
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:neon split 6
+34 14
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:teal and peach null
+35 23
+36 3
+37 0
+38 3
+39 2
+40 0
+41 1
+42 11
+retry #save 0
+checking effect:bloom
+43 8
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:polaroid 600 4
+44 14
+45 2
+46 0
+47 0
+48 0
+49 0
+50 0
+51 0
+52 0
+53 0
+54 0
+55 5
+56 7
+57 0
+58 5
+59 3
+60 6
+61 1
+62 0
+63 0
+checking effect:vignette
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:bad signal 4
+64 2
+checking effect:apple ii
+checking effect:macpaint
+checking effect:vhs
+65 14
+checking effect:ascii
+66 2
+67 0
+checking effect:dither
+68 4
+69 0
+70 0
+71 0
+72 10
+73 6
+74 10
+75 33
+76 0
+{ LOCAL_PASS: 279, NODE_DIFFERENCE: 25, MIGRATION_ONLY: 2 }
+PASS tests/active6.js --options
+retry #save 0
+checking effect:crt screen
+175 effect:crt screen
+checking effect:ntsc
+checking effect:led screen
+checking effect:pixel sort
+checking effect:grid split
+effect-still-codex-handoff-v2-qa/inputs/effect-calibration-v1.png preset:dry brush 9
+PASS scripts/outcome4.js
+BEGIN tests/holdout4.js
+preset:shift full canvas true Node true
+preset:abstract frames full canvas true Node true
+preset:chromatic light streaks full canvas true Node true
+retry #save 0
+checking effect:jpeg glitch
+preset:polaroid transfer full canvas true Node true
+preset:abstract comics full canvas true Node true
+preset:echo full canvas true Node true
+preset:faded copy full canvas true Node true
+preset:receipt scans full canvas true Node true
+preset:receipt full canvas true Node false
+checking effect:frame drop
+checking effect:modulation
+preset:riso print full canvas true Node true
+checking effect:glitch
+checking effect:rgb shift
+checking effect:stripe
+preset:emulsion lift full canvas true Node true
+checking effect:crystal prism
+checking effect:scatter
+preset:smudged scan full canvas true Node true
+preset:neon split full canvas true Node true
+preset:teal and peach full canvas true Node true
+preset:polaroid 600 full canvas true Node true
+preset:bad signal full canvas true Node true
+preset:dry brush full canvas true Node true
+PASS tests/holdout4.js
+BEGIN tests/holdout4.js --new
+retry #save 0
+checking effect:displacement
+checking effect:reeded glass
+preset:shift full canvas true Node true
+checking effect:elastic grid
+checking effect:cubify
+checking effect:ripple
+preset:abstract frames full canvas true Node true
+preset:chromatic light streaks full canvas true Node true
+preset:polaroid transfer full canvas true Node true
+preset:abstract comics full canvas true Node true
+preset:echo full canvas true Node true
+preset:faded copy full canvas true Node true
+preset:receipt scans full canvas true Node true
+preset:receipt full canvas true Node false
+preset:riso print full canvas true Node true
+preset:emulsion lift full canvas true Node true
+preset:smudged scan full canvas true Node true
+retry #save 0
+preset:neon split full canvas true Node true
+preset:teal and peach full canvas true Node true
+preset:polaroid 600 full canvas true Node true
+preset:bad signal full canvas true Node true
+preset:dry brush full canvas true Node true
+PASS tests/holdout4.js --new
+checking effect:transform
+checking effect:polar to rectangular
+checking effect:pinch
+checking effect:perspective
+checking effect:swirl
+checking effect:rectangular to polar
+retry #save 0
+checking effect:paper texture
+checking effect:bevel
+200 effect:bevel
+checking effect:paper cutout
+checking effect:risograph
+checking effect:ink bleed
+retry #save 0
+checking effect:halftone screen
+checking effect:paper scan
+checking effect:emboss
+checking effect:camera shake
+checking effect:motion trails
+checking effect:texture blur
+checking effect:depth of field
+retry #save 0
+checking effect:circular blur
+checking effect:motion blur
+checking effect:radial blur
+checking effect:zoom blur
+checking effect:blur/sharp
+retry #save 0
+checking effect:gaussian blur
+checking effect:text
+checking effect:blob tracker
+checking effect:layer mix
+checking effect:noise
+PASS 219 project downloads, 219 PNG downloads, 1 motion-only disabled
+PASS tests/catalog.js
+BEGIN tests/reset.js
+initial {"diff":[29,13,11,0],"max":[1,1,1,0],"opaque":0,"translucent":53,"clear":0}
+repainted {"diff":[0,0,0,0],"max":[0,0,0,0],"opaque":0,"translucent":0,"clear":0}
+effect:color grading params.Exposure true true
+effect:hue curves params.Target true true
+effect:curves params.Master:1:1 true true
+effect:exposure params.Exposure true true
+effect:hue/saturation params.Hue true true
+effect:color balance params.Red true true
+effect:color matrix params.RR true true
+effect:levels params.Black true true
+effect:rgb gain params.Gamma true true
+effect:color temperature params.Warmth true true
+effect:contrast params.Contrast true true
+effect:gradient map params.Shift true false
+effect:thermal params.Strength true true
+effect:threshold params.Threshold true true
+effect:monochrome params.Red true true
+effect:duotone params.Gamma true true
+effect:instant film params.Amount true true
+effect:infrared film params.Amount true true
+effect:classic film params.Amount true true
+effect:halation params.Threshold true true
+effect:film grain params.Size true true
+effect:black & white params.Amount true true
+effect:vintage film params.Amount true true
+effect:star glow params.Threshold true true
+effect:bloom params.Threshold true true
+effect:vignette params.CenterX true true
+effect:apple ii params.Scale true true
+effect:macpaint params.BitmapWidth true true
+effect:vhs params.Wobble true true
+effect:ascii params.Size true true
+effect:dither params.Colors true true
+effect:crt screen params.Curvature true true
+effect:ntsc params.Bleed true true
+effect:led screen params.Scale true true
+effect:pixel sort params.Low true true
+effect:grid split params.Density true true
+effect:jpeg glitch params.Compression true true
+effect:modulation params.Frequency true true
+effect:glitch params.Angle true true
+effect:rgb shift params.Distance true true
+effect:stripe params.Pitch true true
+effect:crystal prism params.Facets true true
+effect:scatter params.Size true true
+effect:displacement params.Scale true true
+effect:reeded glass params.Pitch true true
+effect:elastic grid params.GridX true true
+effect:cubify params.Scale true true
+effect:ripple params.CenterX true true
+effect:transform params.InputX true true
+effect:polar to rectangular params.CenterX true true
+effect:pinch params.CenterX true true
+effect:perspective params.FOV true true
+effect:swirl params.CenterX true true
+effect:rectangular to polar params.CenterX true true
+effect:paper texture params.Sheet true true
+effect:bevel params.Size true true
+effect:paper cutout params.Columns true true
+effect:risograph params.Grain true true
+effect:ink bleed params.Spread true true
+effect:halftone screen params.Frequency true true
+effect:paper scan params.Amount true true
+effect:emboss params.Angle true true
+effect:camera shake params.Pan true true
+effect:motion trails params.Angle true true
+effect:texture blur params.Scale true true
+effect:depth of field params.CenterX true true
+effect:circular blur params.CenterX true true
+effect:motion blur params.Length true true
+effect:radial blur params.CenterX true true
+effect:zoom blur params.CenterX true true
+effect:blur/sharp params.Radius true true
+effect:gaussian blur params.Radius true true
+effect:text params.Size true true
+effect:blob tracker params.Tolerance true true
+effect:layer mix params.Rotation true true
+effect:noise params.Amount true true
+PASS Add and Reset panels and canvas 76
+PASS tests/reset.js
+BEGIN tests/artwork.js
+PASS sample Echo-v6.project.json b953106a70027754c818c46bb28f3d3662e4e1a451ef65fe1c269f7cd835b9fc
+PASS sample Shift-v6.preset.json 3cece824bc937edce1ba6575d0b8b43c1e3cec6e953441a2a9e87d1f36679d4f
+offset preset:echo b5c61b921c36e882635635b705b9df512fcac265a1743f66f3608f39d9118de5
+offset preset:shift ab760746c8b465b1da59ee7042f1e30fd4bdbf6f3700c6f7d838f5fef223e331
+offset preset:abstract comics ca4a31cd8c551e2a924f287e3771cbe07351c3e450a736b6e163af9fd464380d
+offset preset:abstract frames 54be46da47048c94c90be3eee06c07cf8ce1f8f19b6bbd1dff9c5fb94f7a52c1
+offset preset:chromatic light streaks ab0614fc6678fea1893caa54656390da2fdd4ee049a62325d437b4d770ba61ea
+offset preset:polaroid transfer 8ed3aa5aef0ccb571a80b206eaf402280d96168581505c5128879407d2d938e0
+orbital preset:echo 2e65eab992c6e73894c8d79602c7a5086c4e4c39c1e55fe1d3228a24432d2ccb
+orbital preset:shift 7a4942df49b5141a2142489c8db784ce85e557c92ce45ba1cc577bee76867ee7
+orbital preset:abstract comics f32b5aa27484c4fc07fc85b00446305180b5fd55c35db02bbfa09e1b0dcc1335
+orbital preset:abstract frames 62fc27d5b2a06d4b9fa4260dfe9e12615a80b1aceed81d826b5d6f2e41fd8dfd
+orbital preset:chromatic light streaks baaf50e6fdf2bc326077a5a45263bb2de988ec66bb186618ff79351336d62984
+orbital preset:polaroid transfer c39f78778ebf7f399474e4627864b20b7fe746092b6bb05d7a3e18666b53ec7e
+atlas3 preset:echo b953106a70027754c818c46bb28f3d3662e4e1a451ef65fe1c269f7cd835b9fc
+atlas3 preset:shift 3cece824bc937edce1ba6575d0b8b43c1e3cec6e953441a2a9e87d1f36679d4f
+atlas3 preset:abstract comics 7e009bda3cb949dd9b45e6f193ac9bf97525788006abfeb1187d8a1e0e8962a7
+atlas3 preset:abstract frames e83d639756f36de70c829738f20acda7d58c693375ca35ecc164a52593817a1a
+atlas3 preset:chromatic light streaks 508b0f456539e88dae7ad52346627e2c64b3c9f66548f5baea5eb69b6f7ba3b2
+atlas3 preset:polaroid transfer edc4e078b2b6a3b37d071a49a5362d19811e65ed158cc3aa2e14f317ab9f13ac
+PASS tests/artwork.js
+BEGIN tests/gpu6.js
+8:26:18 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+[vite] connecting...
+[vite] connected.
+8:26:20 PM [vite] (client) dependency optimized: fflate
+8:26:20 PM [vite] (client) optimized dependencies changed. reloading
+8:26:20 PM [vite] (client) [console.warn] Draft CPU fallback 
+Draft CPU fallback 
+program isolation, loss and forced fallback WebGL2,CPU,WebGL2,CPU,WebGL2,CPU
+[
+  { id: 35, profile: [ [Object] ], delta: 383, alpha: 0, max: 1 },
+  { id: 66, profile: [ [Object] ], delta: 9, alpha: 0, max: 1 },
+  { id: 66, profile: [ [Object] ], delta: 1537, alpha: 0, max: 1 },
+  { id: 66, profile: [ [Object] ], delta: 3435, alpha: 0, max: 1 },
+  { id: 66, profile: [ [Object] ], delta: 2065, alpha: 0, max: 1 },
+  { id: 66, profile: [ [Object] ], delta: 2455, alpha: 0, max: 1 },
+  { id: 66, profile: [ [Object] ], delta: 1222, alpha: 0, max: 1 },
+  { id: 66, profile: [ [Object] ], delta: 1274, alpha: 0, max: 1 },
+  { id: 66, profile: [ [Object] ], delta: 10, alpha: 0, max: 1 }
+]
+PASS tests/gpu6.js
+BEGIN tests/boundaries.js
+browser 77 boundaries 1710
+PASS tests/boundaries.js
+BEGIN tests/editor.js
+Downloaded chart 1 512 512 6501e5c3a372eb28a585e9997483f65d29309f5f7de676abc40a94906cf812a4
+Downloaded chart 5 512 512 342baf672e127f60034194a77995c2215d1e88a7e01ba2da9cd4eef503bf2a70
+PASS ordering, duplicate, selection, cancel, undo
+PASS media A/B/A, red overlay, ZIP 2/3, cancel finishes current
+PASS local storage favorite, save and update
+PASS curves, stops, perspective, scan, relink
+PASS mobile trial, commit, add, discard and layout
+4K 33.80000000074506 0.5 84.80000000074506
+PASS 4K immediate export vs settled RGBA 7d146bcb84a5bf53899abededd8b758ff121d10cc1b3a72eda5804b699ec4e35
+PASS tests/editor.js
+BEGIN scripts/chart.js --downloads
+preset:shift APPEARANCE_ONLY 248410
+preset:abstract comics APPEARANCE_ONLY 248638
+PASS scripts/chart.js --downloads
+BEGIN scripts/mechanisms.js
+PASS scripts/mechanisms.js
+BEGIN scripts/buildlock6.js
+PASS scripts/buildlock6.js
+BEGIN scripts/round3.js
+{
+  run: 'qa8-31a17e4-04',
+  ids: 220,
+  explorePresets: 142,
+  footer: [ 'preset:pinkish off-white' ],
+  uiVerifiedDescriptors: 855,
+  historicalOverrides: 114,
+  unknownOverrideFrame: 80,
+  observedInstances: 832,
+  independentInstances: 833,
+  explore: 219,
+  added: [],
+  missing: [ 'preset:pinkish off-white' ],
+  activeBrowser: 855,
+  workerPNG: 851,
+  previewOnly: 4,
+  restoredBrowser: 855,
+  nodeDifferences: 58,
+  localCases: 660,
+  uiDownloads: 219,
+  localFields: 860,
+  localChanged: 860,
+  addRows: 973,
+  unknownAdd: 256,
+  settingRows: 10747,
+  unknownBindings: 3902,
+  blockedBindings: 176,
+  dropdowns: 88,
+  dropdownsWithSomeObserved: 88,
+  completeOptionLists: 0,
+  blockedOptionLists: 0,
+  unknownOptionLists: 88,
+  review: 165,
+  reviewWithProbe: 100,
+  previewsFromV3: 219,
+  resets: 76,
+  kiteDownloads: 17,
+  kitePreviewPass: 17,
+  kiteNodeDifferences: [ 'preset:receipt' ],
+  domFields: 717,
+  rendererLock: '9873c6c54fc81b61538bc05bc1e6138cb34b939bbb7c4ddb41adf4823dabf677',
+  tidalDownloads: 17,
+  tidalPreviewPass: 17,
+  tidalNodeDifferences: [ 'preset:receipt' ],
+  outcomeRepeats: 170,
+  prefixChecks: 570,
+  prefixUnchanged: 16,
+  appearance: 2,
+  reference: 'APPEARANCE_ONLY',
+  referenceExact: 0,
+  matchedStatePNG: 0,
+  synthetic: [],
+  verifiedVendorState: 0,
+  prismPairs: 7,
+  soloPrefixIDs: 220
+}
+PASS scripts/round3.js
+[
+  {
+    color: { total: 28, diff: 22, outside: 0, sameRange: 0, stepDiff: 0 },
+    checkbox: { total: 42, diff: 8, outside: 0, sameRange: 0, stepDiff: 0 },
+    number: {
+      total: 369,
+      diff: 341,
+      outside: 46,
+      sameRange: 132,
+      stepDiff: 14
+    }
+  },
+  {
+    color: { total: 28, diff: 22, outside: 0, sameRange: 0, stepDiff: 0 },
+    checkbox: { total: 42, diff: 8, outside: 0, sameRange: 0, stepDiff: 0 },
+    number: {
+      total: 369,
+      diff: 339,
+      outside: 46,
+      sameRange: 132,
+      stepDiff: 10
+    }
+  }
+] 18 dither 83 deltas 10 inconclusive 9 followup responses
+step differs 13 { Indexed: 9, Luma: 0 } [
+  [ 'Adaptive', 'Luma', 11714, 0, 0 ],
+  [ 'Adaptive', 'RGB', 11646, 0, 0 ],
+  [ 'Adaptive', 'Perceptual', 11702, 0, 0 ],
+  [ 'Adaptive', 'Indexed', 13458, 0, 0 ],
+  [ 'Custom', 'Luma', 7860, 0, 0 ],
+  [ 'Custom', 'RGB', 6178, 0, 0 ],
+  [ 'Custom', 'Perceptual', 6466, 0, 0 ],
+  [ 'Custom', 'Indexed', 11720, 0, 0 ]
+]
+8:26:58 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+Port 5173 is in use, trying another one...
+[
+  0.6999999992549419,
+  19.900000002235174,
+  0.19999999925494194,
+  14.300000000745058,
+  0.10000000149011612,
+  13.699999999254942,
+  0,
+  12.800000000745058,
+  0.10000000149011612,
+  13.199999999254942,
+  0.09999999776482582,
+  12.800000000745058
+]
+8:26:59 PM [vite] (client) dependency optimized: fflate
+8:26:59 PM [vite] (client) optimized dependencies changed. reloading
+PASS focus, stop, gallery, resize and trial
+PASS post-lock NIGHT, four factories, save/open and eight actual downloads
+FINAL_FULL_OK

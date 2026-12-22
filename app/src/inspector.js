@@ -18,7 +18,7 @@ const sections = {
       "Model Target Width Shift Saturation Light Amount HueSoftness LumaSoftness",
     Curves: "HueVsHue HueVsSaturation HueVsLight",
   },
-  2: { Curve: "Master Red Green Blue" },
+  2: { Curve: "Master Red Green Blue Interpolation" },
   6: {
     "Red output": "RR RG RB OffsetR",
     "Green output": "GR GG GB OffsetG",

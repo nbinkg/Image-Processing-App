@@ -1,0 +1,145 @@
+{
+  inputs: [ 64, 96, 128, 160, 192 ],
+  plateau: [ [ 0, 0 ], [ 25.35, 50.24 ], [ 74.64, 50.24 ], [ 100, 100 ] ],
+  graphOnly: [ 127, 140, 128, 117, 130 ],
+  Legacy: [
+    127.66290283203125,
+    136.0870819091797,
+    128.04270935058594,
+    120.2123794555664,
+    129.33389282226562
+  ],
+  Natural: [
+    127.47311185687384,
+    139.74942607179082,
+    128.09799624171845,
+    116.71227072606553,
+    129.7846377272755
+  ],
+  count: 111,
+  presets: 71,
+  geometry: { 'WITHIN_0.51pp': 2, COUNT_DIFF: 77, POSITION_DIFF: 32 }
+}
+[
+  [
+    'reset',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 0,
+      max: [Array],
+      mae: [Array]
+    }
+  ],
+  [
+    'combined',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 153236,
+      max: [Array],
+      mae: [Array]
+    }
+  ],
+  [
+    'legacy',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 215670,
+      max: [Array],
+      mae: [Array]
+    }
+  ],
+  [
+    'reversed',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 209874,
+      max: [Array],
+      mae: [Array]
+    }
+  ],
+  [
+    'intermediate8',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 181816,
+      max: [Array],
+      mae: [Array]
+    }
+  ],
+  [
+    'linear',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 218314,
+      max: [Array],
+      mae: [Array]
+    }
+  ],
+  [
+    'linearSample16',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 134731,
+      max: [Array],
+      mae: [Array]
+    }
+  ],
+  [
+    'linearSample64',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 153236,
+      max: [Array],
+      mae: [Array]
+    }
+  ],
+  [
+    'linearSample256',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 153236,
+      max: [Array],
+      mae: [Array]
+    }
+  ],
+  [
+    'linearSample1024',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 153236,
+      max: [Array],
+      mae: [Array]
+    }
+  ],
+  [
+    'linearSample4096',
+    {
+      from: 0,
+      to: 432,
+      count: 221184,
+      changed: 153236,
+      max: [Array],
+      mae: [Array]
+    }
+  ]
+]

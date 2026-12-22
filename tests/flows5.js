@@ -81,6 +81,7 @@ try {
   pass("Neutral Add, six wheels and Undo");
   await c("#clear");
   await fx(2);
+  await c('[data-op="point:params.Master"]');
   const ax = '[data-point="params.Master:1:0"]';
   await p.fill(ax, "48");
   await k("Tab");

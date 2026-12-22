@@ -1,0 +1,136 @@
+{
+  "kind": "preset",
+  "version": 8,
+  "renderer": "raster-8",
+  "layers": [
+    {
+      "name": "Teal and peach · Raster Original",
+      "enabled": true,
+      "opacity": 1,
+      "blend": "Normal",
+      "masks": [],
+      "layers": [
+        {
+          "name": "Curves",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 2,
+          "params": {
+            "Master": [
+              [
+                0,
+                0
+              ],
+              [
+                28,
+                18
+              ],
+              [
+                75,
+                84
+              ],
+              [
+                100,
+                100
+              ]
+            ],
+            "Red": [
+              [
+                0,
+                0
+              ],
+              [
+                55,
+                61
+              ],
+              [
+                100,
+                99
+              ]
+            ],
+            "Green": [
+              [
+                0,
+                10
+              ],
+              [
+                100,
+                95
+              ]
+            ],
+            "Blue": [
+              [
+                0,
+                15
+              ],
+              [
+                100,
+                88
+              ]
+            ],
+            "Interpolation": "Legacy"
+          }
+        },
+        {
+          "name": "Gaussian blur",
+          "enabled": true,
+          "opacity": 0.18,
+          "blend": "Normal",
+          "masks": [],
+          "id": 72,
+          "params": {
+            "Radius": 3,
+            "BlurOpacity": 1,
+            "Aspect": 0,
+            "InternalBlend": "Normal"
+          }
+        },
+        {
+          "name": "Film Grain",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 20,
+          "params": {
+            "Amount": 0.19,
+            "Size": 1,
+            "Chroma": 0.2,
+            "Seed": 27,
+            "Midtones": 0.7,
+            "Shadows": 1,
+            "Mids": 1,
+            "Highlights": 1,
+            "Format": "Digital",
+            "Crystals": 0,
+            "RelativeScale": false,
+            "Peak": 0.5,
+            "Width": 0.5,
+            "Red": 1,
+            "Green": 1,
+            "Blue": 1
+          }
+        },
+        {
+          "name": "Paper scan",
+          "enabled": true,
+          "opacity": 1,
+          "blend": "Normal",
+          "masks": [],
+          "id": 61,
+          "params": {
+            "Mode": "White",
+            "Amount": 0.22,
+            "Scale": 35,
+            "Contrast": 1,
+            "Seed": 27,
+            "Brightness": 0,
+            "Distortion": 0
+          }
+        }
+      ]
+    }
+  ]
+}

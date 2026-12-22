@@ -5,10 +5,17 @@ export class PrefixCache {
   constructor(limit = 160 * 1024 * 1024) {
     this.limit = limit;
     this.entries = new Map();
+    this.refs = new Map();
     this.bytes = 0;
   }
-  begin(src, g, assets) {
-    const scope = JSON.stringify([g.renderer, g.crop, src.width, src.height]);
+  begin(src, g, assets, ratio = 1) {
+    const scope = JSON.stringify([
+      g.renderer,
+      ratio,
+      g.crop,
+      src.width,
+      src.height,
+    ]);
     if (
       this.src !== src ||
       this.scope !== scope ||
@@ -17,12 +24,17 @@ export class PrefixCache {
       )
     ) {
       this.entries.clear();
+      this.refs.clear();
       this.bytes = 0;
       this.safe = null;
       this.src = src;
       this.scope = scope;
       this.assets = assets;
-      this.base = g.crop.every((x, i) => x === [0, 0, 1, 1][i]) ? src : null;
+      this.base =
+        src.data instanceof Uint8ClampedArray &&
+        g.crop.every((x, i) => x === [0, 0, 1, 1][i])
+          ? src
+          : null;
     }
   }
   key(prev, node) {
@@ -43,14 +55,31 @@ export class PrefixCache {
     }
     return value;
   }
+
+  remove(key) {
+    const buffer = this.entries.get(key).buffer;
+    this.entries.delete(key);
+    const n = this.refs.get(buffer) - 1;
+    if (n) this.refs.set(buffer, n);
+    else {
+      this.refs.delete(buffer);
+      this.bytes -= buffer.byteLength;
+    }
+  }
   set(key, value) {
-    if (value.byteLength > this.limit) return;
-    this.bytes += value.byteLength;
+    const buffer = value.buffer;
+    if (buffer.byteLength > this.limit) return;
+    if (this.entries.has(key)) this.remove(key);
+    if (!this.refs.has(buffer)) this.bytes += buffer.byteLength;
+    this.refs.set(buffer, (this.refs.get(buffer) || 0) + 1);
     this.entries.set(key, value);
-    while (this.bytes > this.limit) {
+    while (this.bytes > this.limit || this.entries.size > 512) {
       const oldest = this.entries.keys().next().value;
-      this.bytes -= this.entries.get(oldest).byteLength;
-      this.entries.delete(oldest);
+      if (oldest === this.pin) {
+        this.get(oldest);
+        continue;
+      }
+      this.remove(oldest);
     }
   }
 }

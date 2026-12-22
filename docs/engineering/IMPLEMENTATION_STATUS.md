@@ -52,3 +52,8 @@ Trạng thái verification. Không phát hành.
 ## Raster 0.7 · 22/12/2026
 
 [Release local](../../qa/v7/logs/release.log) và [kiểm cuối](../../qa/v7/logs/final.log) qua trên Chrome macOS từ 05a2c4b phủ thay đổi. Graph 7 mở bản sao v1–6. [Bảng 220 ID](../../qa/v7/runs/qa7-05a2c4b-02/index.html) và [QA](../../qa/v7/README.md) ghi nhận 660 ca Worker, 219 project/PNG catalog, 76 Add/Reset, 854 trường UI, 286 option, 570 prefix, 34 PNG KITE/TIDAL và 8 PNG NIGHT. 0 PNG hãng cùng state. Chênh Node/Chrome, drift Red Lights, giới hạn proxy GPU, timing và phần cần capture nằm trong báo cáo. Chưa chạy CI từ xa hay triển khai.
+
+
+### Raster 0.8 · 22/12/2026 · verification
+
+[QA và giới hạn](../../qa/v8/README.md) · [Lịch sử](../../qa/v8/history/index.html) · [Timing](../../qa/v8/timings.md). 111 test qua, build sạch trùng HTML, 660 ca Worker và 219 lượt UI xuất PNG kèm project. Đo 111 slot Curves, 17 slot Dither, 95 slot vật liệu. Hai ảnh mới kiểm 220 ID qua từng tầng nội bộ. Riso và Faded cùng graph v7 trùng RGBA ở 6 ca full và 6 lần sửa. 5 preset và 2 effect đã có PNG PRISM đối chiếu, chưa xác minh đủ state preset. Original 70/142 trùng v1 trên Portrait7 96×128. Cần capture theo [từng ID](../../qa/v8/runs/qa8-31a17e4-04/inventory.json). Chưa phát hành.
