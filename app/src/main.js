@@ -2082,7 +2082,10 @@ $("layers").addEventListener("pointerdown", (e) => {
   if (
     e.button === 0 &&
     e.target.closest("button") &&
-    $("inspector").contains(document.activeElement)
+    // Keep native row dragging off the eye. A small move inside the
+    // button otherwise starts a drag and suppresses the click.
+    (e.target.closest('[data-op="eye"], [data-op="toggle"]') ||
+      $("inspector").contains(document.activeElement))
   )
     e.preventDefault();
 });

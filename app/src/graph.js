@@ -36,7 +36,11 @@ const common = (name) => ({
 // Graph 11 files without this per-layer marker keep the 1.01 math. Only
 // Add and an explicit Reset opt in, including within mixed saved groups.
 export const operatorRevision = (id) =>
-  [23, 24, 30].includes(id) ? { operatorVersion: 2 } : {};
+  id === 19 || id === 24
+    ? { operatorVersion: 3 }
+    : id === 23 || id === 30
+      ? { operatorVersion: 2 }
+      : {};
 export const layer = (id, params = {}, wrapper = {}) => ({
   ...common(specs[id].name),
   ...operatorRevision(id),
@@ -175,6 +179,7 @@ export function validate(g) {
           l.name.length < 300 &&
           typeof l.enabled === "boolean" &&
           (l.operatorVersion === undefined ||
+            (l.id === 24 && l.operatorVersion === 2) ||
             l.operatorVersion === operatorRevision(l.id).operatorVersion) &&
           (l.legacy10 === undefined || l.legacy10 === true) &&
           (l.legacy9 === undefined || l.legacy9 === true) &&

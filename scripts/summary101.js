@@ -83,10 +83,10 @@ for (const [ref, v] of Object.entries(ledger.cases)) {
     verdict = m.runs.every((t) => !t.roi.changed)
       ? "ROI_EXACT"
       : before === after
-        ? "UNCHANGED"
+        ? "SAME_RGB_MAE"
         : after < before
-          ? "CLOSER"
-          : "WORSE";
+          ? "LOWER_RGB_MAE"
+          : "HIGHER_RGB_MAE";
     text =
       " · " +
       m.scope +
@@ -258,7 +258,7 @@ fs.writeFileSync(
   root + "index.html",
   `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raster 1.01 · QA</title>
 <style>body{color:#eee;background:#171719;font:14px/1.5 system-ui;margin:3vw}h1,th,a{color:#dbfd78}a{margin-right:18px}input{color:inherit;background:#303032;border:0;padding:12px;width:min(82vw,420px);margin:20px 0}table{border-collapse:collapse}th{position:sticky;top:0;background:#222}th,td{padding:11px;text-align:left;vertical-align:top;border-bottom:1px solid #444}td:first-child{font-weight:600;min-width:135px}td:nth-child(4){width:22%}td:nth-child(7){max-width:26vw}td:nth-child(5){overflow-wrap:anywhere}code{overflow-wrap:anywhere}</style>
-<h1>Raster 1.01 · 221 ID</h1><p>77 effect · 143 preset tham chiếu · 1 Raster Original. CORE so preview đầy đủ với PNG trên 3 ảnh. NATIVE dùng 14 PNG PRISM cho 7 ID. Chỉ xét 107 × 130 px đầu, bỏ watermark. CLOSER và WORSE chỉ đánh giá MAE màu. Δ là tầng đầu đổi trong Raster. Chưa có PNG từng tầng từ hãng.</p>
+<h1>Raster 1.01 · 221 ID</h1><p>77 effect · 143 preset tham chiếu · 1 Raster Original. CORE so preview đầy đủ với PNG trên 3 ảnh. NATIVE dùng 14 PNG PRISM cho 7 ID. Chỉ xét 107 × 130 px đầu, bỏ watermark. Nhãn RGB_MAE chỉ so sai số màu trung bình trong vùng đo. Δ là tầng đầu đổi trong Raster. Chưa có PNG từng tầng từ hãng.</p>
 <p><code>${esc(run)} · ${rec.binding.build}</code></p>
 ${["README.md", "matrix.csv", "fields.csv", "ledger.json", "quality.json", "prefix.png", "stones.png", "operators.json", "readback.json", "summary.json", "runs/" + run + "/core.json"].map((f) => '<a href="' + f + '">' + f + "</a>").join(" ")}
 <br><input id="filter" placeholder="Lọc theo ID, operator, verdict…"><span id="total">221</span><table><thead>${tr(head, "th")}</thead><tbody>${rows.map((r) => tr(r)).join("")}</tbody></table>

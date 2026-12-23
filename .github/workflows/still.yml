@@ -24,6 +24,7 @@ jobs:
       - run: node tests/flows5.js
       - run: node tests/boundaries.js
       - run: node tests/watch101.js
+      - run: node tests/reopen101.js
       - run: node tests/crop10.js
       - run: node tests/panels5.js
       - run: node tests/interactions6.js

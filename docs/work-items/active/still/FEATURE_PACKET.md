@@ -99,3 +99,9 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../../../qa/v101/README.md) ·
 ### Kiểm chứng workflow local · 23/12/2026
 
 Thử đọc checkpoint trong tiến trình sạch trên main tại 0c87d09. Xác nhận Git bỏ qua state, nhận biết HEAD giả lập đã cũ và kiểm lại hash bản HTML, renderer cùng sáu fixture từ bằng chứng hiện có. Không thay đổi app hoặc chạy lại bộ QA. Chưa đo token hoặc thử gián đoạn thật trong Codex.
+
+### Bảo trì sau 0c87d09 · 23/12/2026 · verification
+
+Chrome offline tái hiện mất click khi rê 6–8 px trong nút mắt. Đã chặn kéo hàng từ nút, kiểm UID, group/con, Undo/Redo, phản hồi trễ và ảnh cuối so với graph lưu. [Screen](../../../../tests/screen103.test.js) giới hạn phần sáng còn lại ở ngưỡng trắng cho Bloom và Halation mới. Mở file cũ, Reset, Undo, tải PNG và mở lại đã qua [kiểm tra offline](../../../../tests/reopen101.js). Đã kiểm hai trạng thái Adaptive trong panels5. Gate CORE yêu cầu đáp ứng từng A/B, kể cả MacPaint với mảng tương phản.
+
+Chrome Effect.app trên PRISM cho preview và panel của Chromatic light streaks, Crystal Prism, Faded Copy và Receipt. Export mới cần đăng nhập. Bloom không hiện Background Gain, Halation giới hạn gain và intensity ở 1 nên ca Screen 1,5 × 4 chỉ có chứng cứ nội bộ. Hai PNG Faded Copy cũ thiếu state, thử Tile/Fill và zoom 1,4 với vật liệu thay thế làm MAE RGB vùng 107 × 130 tăng từ 27,7281 lên 27,7709 và giảm chi tiết ngang. Giữ look hiện hành. Chưa xác nhận parity.

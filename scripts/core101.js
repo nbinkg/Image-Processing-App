@@ -41,6 +41,7 @@ for (const r of [...specs, ...catalog]) {
       flat.push({
         ref: r.ref,
         key,
+        fixture: val.fixture ?? c.fixture,
         delta: val.changedBytes,
         repeat: val.repeatDelta,
       });
@@ -67,8 +68,10 @@ const report = {
   frozenAt,
   audit,
   fields: flat.length,
-  noResponse: flat.filter((x) => !x.delta),
-  unstable: flat.filter((x) => x.repeat),
+  noResponse: flat.filter(
+    (x) => !Number.isSafeInteger(x.delta) || x.delta <= 0,
+  ),
+  unstable: flat.filter((x) => x.repeat !== 0),
   cases,
 };
 atomic(root + "core.json", report);
@@ -82,4 +85,11 @@ console.log(
   "unstable",
   report.unstable.length,
 );
-assert.equal(report.unstable.length, 0);
+// Every current field has a sensitized A/B fixture in probe.js. A new
+// exception needs a specific fixture, field and documented reason.
+assert.deepEqual(
+  report.noResponse,
+  [],
+  "Control did not respond (see core.json)",
+);
+assert.deepEqual(report.unstable, []);

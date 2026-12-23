@@ -41,9 +41,9 @@ for (let y = 0; y < 128; y++)
 const diff = (a, b) => a.reduce((n, x, j) => n + (x !== b[j]), 0);
 for (let s of specs) {
   let l = layer(s.id),
-    run = (node) =>
+    run = (node, fixture = s.id === 74 ? blocks : small) =>
       render(
-        s.id === 74 ? blocks : small,
+        fixture,
         graph([node]),
         null,
         {
@@ -359,10 +359,14 @@ for (let s of specs) {
       )
     )
       throw Error("Multiple fields changed: " + key);
-    let x = run(a),
-      y = run(b),
+    // The generated ramp lacks contrast across adjacent samples for
+    // MacPaint's edge threshold. Keep A, B, options and repeats on one input.
+    const edgeProbe = s.id === 27 && ["Edges", "EdgeThreshold"].includes(key);
+    const sample = (node) => run(node, edgeProbe ? blocks : undefined);
+    let x = sample(a),
+      y = sample(b),
       changed = diff(x, y),
-      noise = diff(y, run(b)) + diff(x, run(a));
+      noise = diff(y, sample(b)) + diff(x, sample(a));
     let options;
     if (c.options)
       options = Object.fromEntries(
@@ -370,14 +374,18 @@ for (let s of specs) {
           const node = structuredClone(a);
 
           node.params[key] = option;
-          const out = run(node);
+          const out = sample(node);
           return [
             option,
-            { changedBytes: diff(x, out), repeatDelta: diff(out, run(node)) },
+            {
+              changedBytes: diff(x, out),
+              repeatDelta: diff(out, sample(node)),
+            },
           ];
         }),
       );
     row.controls[key] = {
+      fixture: edgeProbe ? "synthetic blocks" : row.fixture,
       options,
       A: a.params[key],
       B: b.params[key],

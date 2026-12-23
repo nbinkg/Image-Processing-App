@@ -6,6 +6,8 @@ import { specs, visible, inactive } from "../app/src/spec.js";
 import { contracts, included } from "../app/src/inspector.js";
 import { graph, pack, layer } from "../app/src/graph.js";
 import { report, hash } from "../scripts/case.js";
+import { decode } from "fast-png";
+import { render } from "../app/src/render.js";
 const scenarios = [];
 for (const s of specs) {
   if (s.mode === "motion") continue;
@@ -89,6 +91,9 @@ try {
             id: e.dataset.contract,
             width: range?.getBoundingClientRect().width,
             widget: widget?.tagName,
+            waiting:
+              e.querySelector("[data-colors]")?.textContent.trim() ===
+              "Waiting for active layer",
             disabled: !!e.querySelector("fieldset:disabled"),
           });
         }
@@ -105,7 +110,37 @@ try {
     for (const [j, f] of fields.entries()) {
       const r = observed.find((r) => r.id === f.id);
       assert.equal(r.disabled, !!inactive(s.id, f.key, node.params), f.id);
-      assert.ok(r.widget, f.id);
+      if (
+        s.id === 30 &&
+        f.key === "Swatches" &&
+        node.params.Palette.startsWith("Adaptive")
+      ) {
+        assert.ok(r.waiting && !r.widget, f.id + " disabled");
+        const eye = p.locator('[data-path="' + i + '"] [data-op=eye]');
+        const colors = p.locator(
+          '[data-contract="' + f.id + '"] [data-swatch]',
+        );
+        const palettes = {};
+        render(
+          decode(fs.readFileSync("samples/orbital.png")),
+          graph([layer(30, params, { uid: "active" })]),
+          null,
+          {},
+          null,
+          { palettes },
+        );
+        await eye.click();
+        await colors.first().waitFor({ state: "attached" });
+        r.resolved = await colors.evaluateAll((es) => es.map((e) => e.value));
+        assert.ok(r.resolved.length);
+        assert.deepEqual(r.resolved, palettes.active, f.id + " enabled");
+        assert.ok(await colors.first().isEnabled());
+        await eye.click();
+        await p
+          .getByText("Waiting for active layer", { exact: true })
+          .waitFor({ state: "attached" });
+        assert.equal(await colors.count(), 0);
+      } else assert.ok(r.widget, f.id);
       if (r.width != null) assert.ok(r.width > 40, f.id + " " + r.width);
       seen.add(f.id);
     }

@@ -281,7 +281,11 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
               ? a + glow
               : p.Composite === "Lighten"
                 ? Math.max(a, glow)
-                : a + (1 - a / 255) * glow;
+                // Above white, Screen has no remaining headroom. A negative
+                // coefficient inverted the light in previously saved graphs.
+                : p.nonnegativeScreen && a >= 255
+                  ? 255
+                  : a + (1 - a / 255) * glow;
           o[q] =
             p.Tonemapper === "Soft shoulder" && composite > 192
               ? p.legacy11

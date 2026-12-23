@@ -126,6 +126,70 @@ try {
   await p.waitForSelector(".layer.chosen");
   await ready();
   console.log("BridglandDamnman in Library, save and reopen", expected);
+  // Releasing inside the eye after moving a few pixels must still click.
+  // Test the child while a different preview is blocked, too.
+  async function toggle(path, enabled, drift = 6) {
+    const row = p.locator('[data-path="' + path + '"]');
+    const uid = await row.getAttribute("data-uid");
+    const { x, y, width, height } = await row
+      .locator("[data-op=eye]")
+      .boundingBox();
+    await p.mouse.move(x + width / 2, y + height / 2);
+    await p.mouse.down();
+    await p.mouse.move(x + width / 2 + drift, y + height / 2, { steps: 4 });
+    await p.mouse.up();
+    assert.equal(await row.getAttribute("data-uid"), uid);
+    assert.equal(
+      await row.evaluate((e) => !e.classList.contains("muted")),
+      enabled,
+    );
+  }
+  await toggle("0", false);
+  await ready();
+  await click("#undo");
+  await ready();
+  await click("#redo");
+  await ready();
+  assert.equal(
+    (await p.locator('[data-path="0"]').getAttribute("class")).includes(
+      "muted",
+    ),
+    true,
+  );
+  await toggle("0", true, 8);
+  await ready();
+  await fault("preview");
+  await toggle("0.0", false);
+  await p.waitForFunction(() => window.blocked);
+  await toggle("0.0", true);
+  await toggle("0.0", false);
+  await ready();
+  await p.waitForFunction(() => window.late === 1);
+  const edited = unpack(JSON.parse(await download("#save"))).g;
+  assert.equal(edited.layers[0].enabled, true);
+  assert.equal(edited.layers[0].layers[0].enabled, false);
+  const resultHash = () =>
+    p
+      .locator("#result")
+      .evaluate((c) =>
+        Array.from(
+          c.getContext("2d").getImageData(0, 0, c.width, c.height).data,
+        ),
+      )
+      .then((a) => hash(Uint8Array.from(a)));
+  const modified = hash(render(src, edited).data);
+  assert.notEqual(modified, expected);
+  assert.equal(await resultHash(), modified);
+  await click("#undo");
+  await ready();
+  assert.equal(await resultHash(), expected);
+  await p.evaluate(() => {
+    window.fast = false;
+    window.late = window.killed = 0;
+  });
+  console.log(
+    "group + child visibility, drift, Undo/Redo, late preview and graph match",
+  );
   await fault("preview");
   await card("e3");
   await p.waitForFunction(

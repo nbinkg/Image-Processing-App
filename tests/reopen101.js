@@ -71,6 +71,8 @@ try {
       0,
       255,
     ],
+    [19, 250, { BackgroundGain: 1.5, Intensity: 4 }, 0, 255],
+    [24, 250, { BackgroundGain: 1.5, Intensity: 4 }, 0, 255],
     [24, 250, { Tonemapper: "Soft shoulder", Intensity: 0.01 }, 230, 250],
     [
       30,
@@ -108,14 +110,17 @@ try {
     await ready();
     assert.equal(
       JSON.parse(await download("#save")).layers[0].operatorVersion,
-      2,
+      layer(id).operatorVersion,
     );
     await p.click("#undo");
     assert.deepEqual(await check(prior, width, height), oldPixels);
     await open(current);
     const newPixels = await check(now, width, height);
     const saved = await download("#save");
-    assert.equal(JSON.parse(saved).layers[0].operatorVersion, 2);
+    assert.equal(
+      JSON.parse(saved).layers[0].operatorVersion,
+      layer(id).operatorVersion,
+    );
     await open(saved);
     assert.deepEqual(await check(now, width, height), newPixels);
     console.log(
