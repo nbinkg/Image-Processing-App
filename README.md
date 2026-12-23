@@ -1,6 +1,6 @@
 # Image-Processing-App
 
-## Raster 1.0 · Ảnh tĩnh
+## Raster 1.01 · Ảnh tĩnh
 
 Mở [Raster.html](Raster.html) bằng Chrome để dùng offline. Mọi phép tính chạy cục bộ. Nếu muốn sửa code, dùng Node 24 và npm trong thư mục này.
 
@@ -10,6 +10,10 @@ npm run dev
 ```
 
 Vite in URL loopback. `npm run build` tạo lại `dist/` và `Raster.html` từ app và scripts. Không cần gói QA cho build.
+
+[Báo cáo 1.01](qa/v101/README.md) · [Tra 221 ID](qa/v101/index.html) · [Bảng CSV](qa/v101/matrix.csv) · [Từng prefix](qa/v101/prefix.png) · [12 kiểu kính](qa/v101/stones.png)
+
+Trong Effects → Presets, tìm **BridglandDamnman** ở thư viện mặc định để thêm nhóm bốn layer từ Teal and Peach v0.1. Teal and Peach Match và Raster Original vẫn có riêng. Các project cũ giữ xử lý tương thích đến khi bạn Reset từng effect. Khi xuất hàng loạt, Esc hoặc **Stop after current** chờ ảnh đang xuất, **Force stop** ngắt ngay và giữ ảnh đã hoàn tất.
 
 [Báo cáo Raster 1.0](qa/v10/README.md) · [Tra 220 ID offline](qa/v10/index.html) · [Ảnh theo từng layer](qa/v10/prefix.png) · [CSV](qa/v10/matrix.csv) · [Mốc 0.9](qa/v9/README.md)
 

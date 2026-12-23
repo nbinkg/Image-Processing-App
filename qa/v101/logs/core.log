@@ -1,0 +1,131 @@
+
+> raster-still@1.0.1 qa
+> node scripts/run4.js
+
+RUN release101-6c76480 qa/v101/runs/release101-6c76480/
+BEGIN tests/workers.js
+[vite] connecting...
+[vite] connected.
+preset:strobe 0 0
+effect:color grading 0 0
+effect:hue curves 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:rgb gain 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+offset 221 preview / PNG byte checks
+preset:strobe 0 0
+effect:color grading 0 0
+effect:hue curves 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:rgb gain 0 0
+effect:halation 0 0
+effect:star glow 0 0
+effect:bloom 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+effect:blob tracker 0 0
+orbital 221 preview / PNG byte checks
+preset:strobe 0 0
+effect:color grading 0 0
+effect:hue curves 0 0
+effect:curves 0 0
+effect:exposure 0 0
+effect:hue/saturation 0 0
+effect:rgb gain 0 0
+effect:frame drop 0 0
+effect:perspective 0 0
+atlas3 221 preview / PNG byte checks
+PASS tests/workers.js
+BEGIN scripts/probe.js
+77 [ 'Curves', 'Frame drop' ]
+PASS scripts/probe.js
+BEGIN scripts/audit.js
+25
+50
+75
+100
+inspect 1 Strobe 0 0 231.189
+125
+inspect 1 Color grading 0 0 231.189
+inspect 1 Hue curves 0 0 231.189
+inspect 0 Curves 0 0 255
+inspect 1 Curves 0 0 231.189
+inspect 1 Exposure 0 0 231.189
+inspect 1 Hue/saturation 0 0 231.189
+150
+inspect 1 RGB Gain 0 0 231.189
+175
+inspect 1 Pixel sort 0 0 231.189
+inspect 0 Frame drop 0 0 255
+inspect 1 Frame drop 0 0 231.189
+inspect 1 Perspective 0 0 231.189
+200
+PASS full-size PNG and A/B/A restoration 221
+PASS scripts/audit.js
+BEGIN scripts/chart.js
+preset:shift APPEARANCE_ONLY 248410
+preset:abstract comics APPEARANCE_ONLY 248638
+PASS scripts/chart.js
+BEGIN scripts/round3.js
+{
+  run: 'release101-6c76480',
+  ids: 220,
+  explorePresets: 142,
+  footer: [ 'preset:pinkish off-white' ],
+  uiVerifiedDescriptors: 0,
+  historicalOverrides: 114,
+  unknownOverrideFrame: 80,
+  observedInstances: 832,
+  independentInstances: 833,
+  explore: 219,
+  added: [],
+  missing: [ 'preset:pinkish off-white' ],
+  activeBrowser: 0,
+  workerPNG: 0,
+  previewOnly: 0,
+  restoredBrowser: 0,
+  nodeDifferences: 0,
+  localCases: 660,
+  uiDownloads: 0,
+  localFields: 894,
+  localChanged: 894,
+  addRows: 973,
+  unknownAdd: 256,
+  settingRows: 10747,
+  unknownBindings: 3902,
+  blockedBindings: 176,
+  dropdowns: 88,
+  dropdownsWithSomeObserved: 88,
+  completeOptionLists: 0,
+  blockedOptionLists: 0,
+  unknownOptionLists: 88,
+  review: 165,
+  reviewWithProbe: 100,
+  previewsFromV3: 219,
+  resets: 0,
+  kiteDownloads: 0,
+  kitePreviewPass: 0,
+  kiteNodeDifferences: [],
+  domFields: 0,
+  rendererLock: '687e1332b56b813ad8e647a937f15ae25d44c9e2bbcf1a58942b4c0940004afc',
+  tidalDownloads: 0,
+  tidalPreviewPass: 0,
+  tidalNodeDifferences: [],
+  outcomeRepeats: 0,
+  prefixChecks: 0,
+  prefixUnchanged: 0,
+  appearance: 2,
+  reference: 'NODE_ONLY',
+  referenceExact: 0,
+  matchedStatePNG: 0,
+  synthetic: [],
+  verifiedVendorState: 0,
+  prismPairs: 0,
+  soloPrefixIDs: 0
+}
+PASS scripts/round3.js

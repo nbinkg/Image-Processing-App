@@ -103,6 +103,7 @@ const processJob = async ({
     options,
     token,
     interactive,
+    heartbeat,
     draft,
     assets = {},
   },
@@ -158,7 +159,15 @@ const processJob = async ({
       decoded,
       options ? null : debug,
       options
-        ? {}
+        ? heartbeat
+          ? {
+              progress: (y, h) =>
+                self.postMessage({
+                  token,
+                  progress: Math.round((100 * y) / h),
+                }),
+            }
+          : {}
         : {
             ratio: proxyMode ? small.ratio : 1,
             cache: proxyMode ? draftCache : fullCache,
@@ -175,6 +184,7 @@ const processJob = async ({
             gpu: proxyMode ? gpu : null,
           },
     );
+    if (options && heartbeat) self.postMessage({ token, progress: 100 });
     if (options) self.postMessage({ blob: await output(img, options), token });
     else {
       img.data = img.data.slice();

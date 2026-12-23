@@ -46,7 +46,7 @@ try {
   await page.goto(
     offline
       ? new URL(
-          before ? "../.private/v10/old/Raster.html" : "../Raster.html",
+          before ? "../.private/v101/old/Raster.html" : "../Raster.html",
           import.meta.url,
         ).href
       : server.resolvedUrls.local[0],

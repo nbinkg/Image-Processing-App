@@ -14,9 +14,9 @@ import { lock, sha } from "./lock.js";
 import { specs } from "../app/src/spec.js";
 import { layer, graph, pack, unpack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
-import { recipes } from "../app/src/recipes.js";
+import { catalog as recipes } from "../app/src/recipes.js";
 globalThis.OffscreenCanvas = createCanvas;
-let { frozenAt, ...expected } = JSON.parse(fs.readFileSync("qa/v10/lock.json"));
+let { frozenAt, ...expected } = JSON.parse(fs.readFileSync("qa/v101/lock.json"));
 assert.deepEqual(lock, expected, "Renderer changed after holdout freeze");
 const dir = "effect-still-codex-handoff-v2-qa/";
 if (!fs.existsSync(dir + "reference-manifest.json")) {
@@ -101,7 +101,7 @@ for (let r of [...recipes, ...specs]) {
   rows.push(row);
   if (rows.length % 25 === 0) console.log(rows.length);
 }
-assert.equal(rows.length, 220);
+assert.equal(rows.length, 221);
 fs.writeFileSync(
   resultsRoot + "renders.json",
   JSON.stringify(

@@ -9,7 +9,7 @@ fs.mkdirSync(resultsRoot, { recursive: true });
 import { chromium } from "playwright";
 import fs from "node:fs";
 import { decode } from "fast-png";
-import { recipes } from "../app/src/recipes.js";
+import { catalog as recipes } from "../app/src/recipes.js";
 import { specs } from "../app/src/spec.js";
 import { layer, unpack } from "../app/src/graph.js";
 import assert from "node:assert/strict";
@@ -23,9 +23,19 @@ try {
     fs.readFileSync(resultsRoot + "workers.json"),
   ).rows.orbital;
   assert.equal(source, sha(fs.readFileSync(fixture)));
+  const checkpoint = resultsRoot + "catalog.partial.json";
+  const build = sha(fs.readFileSync("Raster.html"));
+  const workers = sha(fs.readFileSync(resultsRoot + "workers.json"));
+  const stamp = { build, workers, source, chrome: browser.version() };
   let checks = {},
     items = [...recipes, ...specs];
+  if (process.argv.includes("--resume") && fs.existsSync(checkpoint)) {
+    const partial = JSON.parse(fs.readFileSync(checkpoint));
+    assert.deepEqual(partial.stamp, stamp);
+    checks = partial.checks;
+  }
   for (let start = 0; start < items.length; start += 12) {
+    if (items.slice(start, start + 12).every((r) => checks[r.ref])) continue;
     if (start && start % 36 === 0) {
       await browser.close();
       browser = await chromium.launch({
@@ -128,17 +138,17 @@ try {
     }
     assert.deepEqual(errors, []);
     await p.close();
+    fs.writeFileSync(checkpoint + ".tmp", JSON.stringify({ stamp, checks }));
+    fs.renameSync(checkpoint + ".tmp", checkpoint);
   }
+  assert.equal(Object.keys(checks).length, 221);
   fs.writeFileSync(
     resultsRoot + "catalog.json",
-    JSON.stringify(
-      { downloads: true, chrome: browser.version(), source, checks },
-      null,
-      2,
-    ),
+    JSON.stringify({ downloads: true, ...stamp, checks }, null, 2),
   );
+  fs.rmSync(checkpoint, { force: true });
   console.log(
-    "PASS 219 project downloads, 219 PNG downloads, 1 motion-only disabled",
+    "PASS 220 project downloads, 220 PNG downloads, 1 motion-only disabled",
   );
 } finally {
   await browser.close();

@@ -73,8 +73,8 @@ export const mask = (type = "Shape", props = {}) => ({
 });
 export const full = [0, 0, 1, 1];
 export const graph = (layers = [], crop = full) => ({
-  version: 10,
-  renderer: "raster-10",
+  version: 11,
+  renderer: "raster-11",
   layers,
   crop: [...crop],
 });
@@ -149,7 +149,7 @@ export function valid(c, v) {
   }
 }
 export function validate(g) {
-  check(g.version === 10 && g.renderer === "raster-10", "graph version");
+  check(g.version === 11 && g.renderer === "raster-11", "graph version");
   let [x, y, w, h] = g.crop;
   check(
     g.crop.length === 4 &&
@@ -169,6 +169,7 @@ export function validate(g) {
           typeof l.name === "string" &&
           l.name.length < 300 &&
           typeof l.enabled === "boolean" &&
+          (l.legacy10 === undefined || l.legacy10 === true) &&
           (l.legacy9 === undefined || l.legacy9 === true) &&
           (l.archived === undefined || typeof l.archived === "boolean") &&
           num(l.opacity) &&
@@ -180,6 +181,7 @@ export function validate(g) {
           [
             "uid",
             "legacy9",
+            "legacy10",
             "look",
             "originPresetId",
             "slot",
@@ -251,7 +253,15 @@ export function validate(g) {
           "tile offsets",
         );
       for (let [k, v] of Object.entries(c))
-        check(valid(v, l.params[k]), l.name + " / " + k);
+        check(
+          valid(
+            l.legacy10 && l.id === 28 && k === "Wobble"
+              ? { ...v, max: 100 }
+              : v,
+            l.params[k],
+          ),
+          l.name + " / " + k,
+        );
       for (let k of Object.keys(l.params))
         check(Object.hasOwn(c, k), "control " + k);
     }
@@ -263,16 +273,19 @@ export function unpack(data) {
   check(["project", "preset"].includes(data.kind), "file");
   let { version, renderer, layers, kind } = structuredClone(data);
   if (
-    [1, 2, 3, 4, 5, 6, 7, 8, 9].includes(version) &&
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].includes(version) &&
     renderer === "raster-" + version
   ) {
     function migrate(list, level = 0) {
       check(level < 9 && Array.isArray(list), "legacy group");
       for (let l of list) {
+        if ([8, 20, 23, 24, 28, 30, 40, 42, 58, 61, 75].includes(l.id))
+          l.legacy10 = true;
         if (
-          [0, 20, 28, 30, 40, 49, 58, 61, 68, 75].includes(l.id) ||
-          (l.id === 2 && l.params?.ApplyMode !== "Normal") ||
-          ["Color", "Hue", "Luminosity", "Saturation"].includes(l.blend)
+          version < 10 &&
+          ([0, 20, 28, 30, 40, 49, 58, 61, 68, 75].includes(l.id) ||
+            (l.id === 2 && l.params?.ApplyMode !== "Normal") ||
+            ["Color", "Hue", "Luminosity", "Saturation"].includes(l.blend))
         )
           l.legacy9 = true;
         if (l.layers) migrate(l.layers, level + 1);
@@ -316,8 +329,8 @@ export function unpack(data) {
       }
     }
     migrate(layers);
-    version = 10;
-    renderer = "raster-10";
+    version = 11;
+    renderer = "raster-11";
   }
   const source = data.source ?? { name: "Original image (unnamed)" };
   let g = validate({

@@ -12,12 +12,12 @@ import { hash, identity, report, artifact } from "./case.js";
 import { privateChart } from "./inputs.js";
 globalThis.OffscreenCanvas = createCanvas;
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v10/lock.json"),
+  fs.readFileSync("qa/v101/lock.json"),
 );
 assert.deepEqual(lock, expected);
-const root = "../.private/v9/old/app/src/";
+const root = "../.private/v101/old/app/src/";
 let old = null;
-if (fs.existsSync(".private/v9/old/app/src/render.js"))
+if (fs.existsSync(".private/v101/old/app/src/render.js"))
   old = Object.assign(
     {},
     ...(await Promise.all(

@@ -22,17 +22,22 @@ const tiles = {
   Bars: ranked((x, y) => x * 8 + y),
 };
 import { lum, clamp, rgb, rand, rad } from "./core.js";
-import { mix, hue } from "./tone.js";
+import { mix, hue, lab } from "./tone.js";
 const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-// Deterministic, alpha-weighted median cuts of a 5-bit RGB histogram.
+// Use exact RGB populations for sparse artwork. Cap dense photographs
+// deterministically without losing a rare colour to stride sampling.
 // Empty bins never contribute. Tiny palettes need not repeat swatches.
-export function adaptivePalette(data, count) {
+export function adaptivePalette(data, count, legacy = false, compact = false) {
   const bins = new Map();
   for (let i = 0; i < data.length; i += 4) {
     const a = data[i + 3];
     if (!a) continue;
     const key =
-      (data[i] >> 3) * 1024 + (data[i + 1] >> 3) * 32 + (data[i + 2] >> 3);
+      !legacy && !compact
+        ? (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]
+        : (data[i] >> 3) * 1024 + (data[i + 1] >> 3) * 32 + (data[i + 2] >> 3);
+    if (!compact && !legacy && bins.size >= 65536)
+      return adaptivePalette(data, count, false, true);
     let bin = bins.get(key);
     if (!bin) bins.set(key, (bin = [0, 0, 0, 0, key]));
     for (let c = 0; c < 3; c++) bin[c] += data[i + c] * a;
@@ -42,16 +47,24 @@ export function adaptivePalette(data, count) {
   function box(list) {
     const lo = [255, 255, 255],
       hi = [0, 0, 0],
-      sum = [0, 0, 0, 0];
+      sum = [0, 0, 0, 0],
+      squares = [0, 0, 0];
     for (const v of list) {
       for (let c = 0; c < 3; c++) {
         lo[c] = Math.min(lo[c], v[c] / v[3]);
         hi[c] = Math.max(hi[c], v[c] / v[3]);
         sum[c] += v[c];
+        squares[c] += (v[c] * v[c]) / v[3];
       }
       sum[3] += v[3];
     }
-    const spans = hi.map((v, c) => v - lo[c]),
+    const spans = hi.map((v, c) =>
+        legacy
+          ? v - lo[c]
+          : v === lo[c]
+            ? 0
+            : Math.max(0, squares[c] / sum[3] - (sum[c] / sum[3]) ** 2),
+      ),
       span = Math.max(...spans);
     return {
       list,
@@ -61,7 +74,14 @@ export function adaptivePalette(data, count) {
       mean: sum.slice(0, 3).map((v) => Math.round(v / sum[3])),
     };
   }
-  const boxes = [box([...bins.values()])];
+  let entries = [...bins.values()];
+  if (!legacy && entries.some((b) => b[3] >= 255))
+    entries = entries.filter((b) => b[3] > 1);
+  if (!legacy && entries.length <= count)
+    return entries
+      .map((row) => row.slice(0, 3).map((n) => Math.round(n / row[3])))
+      .sort(byLuma);
+  const boxes = [box(entries)];
   while (boxes.length < count) {
     boxes.sort((a, b) => b.score - a.score);
     const { list, axis, weight, score } = boxes[0];
@@ -70,6 +90,12 @@ export function adaptivePalette(data, count) {
     let i = 0,
       mass = 0;
     while (mass < weight / 2 && i < list.length - 1) mass += list[i++][3];
+    if (!legacy && mass > weight / 2 && list[i - 1][3] >= 510) {
+      const bin = list[i - 1],
+        remain = mass - weight / 2;
+      const split = (n) => bin.map((x, k) => (k === 4 ? x : (x * n) / bin[3]));
+      list.splice(i - 1, 1, split(bin[3] - remain), split(remain));
+    }
     boxes.splice(0, 1, box(list.slice(0, i)), box(list.slice(i)));
   }
   return boxes.map((b) => b.mean).sort(byLuma);
@@ -115,7 +141,8 @@ export function resolvePalette(p, d) {
       b = rgb(p.Light);
     }
   }
-  if (p.Palette === "Adaptive") palette = adaptivePalette(d, p.Colors);
+  if (p.Palette === "Adaptive")
+    palette = adaptivePalette(d, p.Colors, p.legacy10);
   if (p.Palette === "Adaptive v7") {
     let samples = [];
     const stride = Math.max(1, Math.ceil(d.length / (4 * 32000)));
@@ -147,6 +174,13 @@ export function staticPalette(p) {
   if (p.Palette.startsWith("Adaptive")) return [];
   const { palette, a, b } = resolvePalette(p);
   return paletteHex(p, palette, a, b);
+}
+function oklab(r, g, b) {
+  const lin = (v) => {
+    v = clamp(v / 255);
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return lab(lin(r), lin(g), lin(b));
 }
 export function bitmap(id, d, w, h, p, onPalette) {
   let o = d.slice(),
@@ -202,6 +236,8 @@ export function bitmap(id, d, w, h, p, onPalette) {
       );
     palette.sort(byLuma);
   }
+  const labs =
+    p.Distance === "OKLab" && palette ? palette.map((c) => oklab(...c)) : null;
   const levels = palette?.map((c) => lum(c, 0));
   const gamma =
     id === 30 && palette && p.Distance !== "Indexed"
@@ -234,6 +270,19 @@ export function bitmap(id, d, w, h, p, onPalette) {
           4,
         t = lum(d, j) / 255,
         q = (bayer[(u % 4) + 4 * (v % 4)] + 0.5) / 16;
+      if (id === 30 && !p.legacy10 && !d[j + 3] && n > 1) {
+        // A transparent cell origin carries no pigment. Resolve a covered
+        // anchor inside this cell only, preserving each destination alpha.
+        find: for (let dy = y; dy < Math.min(y + n, h); dy++)
+          for (let dx = x; dx < Math.min(x + n, w); dx++) {
+            const a = 4 * (dy * w + dx);
+            if (d[a + 3]) {
+              j = a;
+              t = lum(d, j) / 255;
+              break find;
+            }
+          }
+      }
       if (id === 26 && p.Mode === "Double Hi-Res") {
         u = Math.floor(
           ((p.Raster43
@@ -353,6 +402,7 @@ export function bitmap(id, d, w, h, p, onPalette) {
         const r = 255 * (gamma[d[j]] + offset),
           g = 255 * (gamma[d[j + 1]] + offset),
           b = 255 * (gamma[d[j + 2]] + offset);
+        const pixel = labs ? oklab(r, g, b) : null;
         let best = Infinity,
           color;
         for (let k = 0; k < palette.length; k++) {
@@ -360,11 +410,15 @@ export function bitmap(id, d, w, h, p, onPalette) {
             dr = (r - ink[0]) ** 2,
             dg = (g - ink[1]) ** 2,
             db = (b - ink[2]) ** 2;
-          const err = luma
-            ? (grey - levels[k]) ** 2
-            : p.Distance === "RGB"
-              ? dr + dg + db
-              : dr * 0.213 + dg * 0.715 + db * 0.072;
+          const err = labs
+            ? (labs[k][0] - pixel[0]) ** 2 +
+              (labs[k][1] - pixel[1]) ** 2 +
+              (labs[k][2] - pixel[2]) ** 2
+            : luma
+              ? (grey - levels[k]) ** 2
+              : p.Distance === "RGB"
+                ? dr + dg + db
+                : dr * 0.213 + dg * 0.715 + db * 0.072;
           if (err < best) {
             best = err;
             color = ink;

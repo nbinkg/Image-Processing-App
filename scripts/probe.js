@@ -82,6 +82,9 @@ for (let s of specs) {
     if (c.options && new Set(c.options).size !== c.options.length)
       throw Error(s.name + " duplicate " + key);
     let a = structuredClone(l);
+    if (s.id === 8 && key.endsWith("Midpoint"))
+      a.params[key.slice(0, -8)] = 1.5;
+    if (s.id === 40 && key === "Angle") a.params.Distance = 6;
     if (s.id === 49 && key === "Background") a.params.BackgroundAlpha = 1;
     if (s.id === 30 && key === "Swatches") a.params.Palette = "Custom";
     if (s.id === 4 && key === "PreserveLightness") a.params.Hue = 95;
@@ -184,6 +187,9 @@ for (let s of specs) {
     if (s.id === 0 && ["Strength", "PreserveLightness"].includes(key))
       a.params.Tint = "#ff5533";
     if (s.id === 34 && key === "ColorAmount") a.params.ColorMode = "Rainbow";
+    if (s.id === 8 && key.endsWith("Midpoint"))
+      a.params[key.slice(0, -8)] = 1.5;
+    if (s.id === 40 && key === "Angle") a.params.Distance = 6;
     if (s.id === 49 && key === "AxisAngle") a.params.Axes = 4;
     if (
       s.id === 52 &&
@@ -316,6 +322,29 @@ for (let s of specs) {
                         : c.step === 1
                           ? Math.round(c.min + (c.max - c.min) * 0.78)
                           : c.min + (c.max - c.min) * 0.78;
+    // The storage contract also admits legacy values. Exercise the
+    // current Inspector within the observed travel of the new controls.
+    const panelValues = {
+      40: { Stretch: -1 },
+      42: {
+        Facets: 13,
+        Scale: 2.38,
+        Chroma: 0.78,
+        Seed: 79,
+        TiltX: 101,
+        TiltY: 101,
+        Refraction: 2.09,
+        Proximity: 0.62,
+      },
+    };
+    if (Object.hasOwn(panelValues[s.id] ?? {}, key))
+      b.params[key] = panelValues[s.id][key];
+    if (
+      s.id === 58 &&
+      a.params.NormalizedRegistration &&
+      /^Shift[A-D]?[XY]$/.test(key)
+    )
+      b.params[key] = -0.007;
     if (s.id === 58 && key === "AYellow") b.params.AYellow = -1;
     if (s.id === 26 && key === "Saturation") b.params.Saturation = 0;
     if (s.id === 35 && key === "MergeDepth") b.params.MergeDepth = 0;

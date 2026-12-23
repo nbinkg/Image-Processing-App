@@ -142,6 +142,8 @@ function samplePupil(d, w, h, out, taps) {
   return out;
 }
 export function blur(id, d, w, h, p, base, assets, blend, progress) {
+  if (id === 24 && !p.legacy10 && p.Intensity === 0 && p.BackgroundGain === 1)
+    return d;
   if (id === 67 && p.Passes > 1) {
     for (let i = 0; i < p.Passes; i++)
       d = blur(
@@ -331,7 +333,7 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
     let any = false;
     for (let i = 0; i < gate.length; i++) {
       const f = bright(lum(d, 4 * i)) * (d[4 * i + 3] / 255);
-      gate[i] = f;
+      gate[i] = p.HighlightBoost ? f * (1 + p.HighlightBoost * f) : f;
       if (f) any = true;
     }
     if (!any) return o;
@@ -350,7 +352,10 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
       return {
         dx,
         dy,
-        color,
+        color:
+          p.ColorAmount === 1 || p.ColorAmount == null
+            ? color
+            : color.map((v) => mix(255, v, p.ColorAmount)),
         weight: (p.Intensity * (1 - t) ** p.Falloff) / p.SampleDensity,
       };
     });

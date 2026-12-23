@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { lock } from "./lock.js";
 import assert from "node:assert/strict";
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v10/lock.json"),
+  fs.readFileSync("qa/v101/lock.json"),
 );
 assert.deepEqual(lock, expected);
 const c = createCanvas(320, 480),

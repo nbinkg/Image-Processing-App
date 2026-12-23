@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "presets": {
   "preset:shift": {
    "order": [
@@ -25,7 +25,8 @@
       "enabled": true,
       "opacity": 0.095,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "candidate": {
       "params": {
@@ -126,7 +127,8 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "observed": {
       "applyMode": "0",
@@ -225,7 +227,8 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "candidate": {
       "params": {
@@ -270,7 +273,8 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "candidate": {
       "params": {},
@@ -435,19 +439,21 @@
      "frame": "0:01.0",
      "params": {
       "Distance": 0,
-      "RedX": 0.017,
-      "BlueX": -0.027,
+      "RedX": 0.006,
+      "BlueX": -0.01,
       "CenterX": 0.5,
       "CenterY": 1,
-      "Stretch": 0.5987393523094643
+      "Stretch": -0.74,
+      "BlueY": 0,
+      "RedY": 0
      },
      "origin": {
-      "RedX": "V3_PANEL_VALUE_APPROX",
-      "BlueX": "V3_PANEL_VALUE_APPROX",
-      "CenterX": "V3_SIGNED_CENTER_APPROX",
-      "CenterY": "V3_SIGNED_CENTER_APPROX",
+      "RedX": "PANEL_VALUE",
+      "BlueX": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX",
       "Distance": "V3_NO_DUPLICATE_OFFSET",
-      "Stretch": "V3_LOG_RATIO_APPROX"
+      "Stretch": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -476,7 +482,9 @@
       "SampleDensity": 60,
       "AlternateLength": 0.1,
       "Falloff": 1.5,
-      "EndTint": "#feb4ea"
+      "EndTint": "#feb4ea",
+      "HighlightBoost": 1,
+      "ColorAmount": 1
      },
      "origin": {
       "Knee": "LIVE_UI_APPROX",
@@ -487,7 +495,9 @@
       "AlternateLength": "LIVE_UI_APPROX",
       "Falloff": "LIVE_UI_APPROX",
       "Angle": "LIVE_UI_APPROX",
-      "Threshold": "BYTE_APPROX"
+      "Threshold": "BYTE_APPROX",
+      "HighlightBoost": "PANEL_VALUE",
+      "ColorAmount": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -552,13 +562,15 @@
       "Amount": 0.5,
       "Highlights": 0.5,
       "Mids": 1,
-      "Shadows": 0.5
+      "Shadows": 0.5,
+      "GrainStock": "Fuji Pro 160S"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
       "Highlights": "LIVE_UI_APPROX",
       "Mids": "LIVE_UI_APPROX",
-      "Shadows": "LIVE_UI_APPROX"
+      "Shadows": "LIVE_UI_APPROX",
+      "GrainStock": "PROCEDURAL_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -925,7 +937,8 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "candidate": {
       "params": {},
@@ -990,7 +1003,8 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "observed": {
       "applyMode": "0",
@@ -1038,7 +1052,8 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "candidate": {
       "params": {},
@@ -1066,7 +1081,8 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "candidate": {
       "params": {},
@@ -1094,7 +1110,8 @@
       "enabled": true,
       "opacity": 0.42,
       "blend": "Multiply",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "candidate": {
       "params": {},
@@ -1130,7 +1147,8 @@
       "opacity": 1,
       "blend": "Normal",
       "masks": [],
-      "legacy9": true
+      "legacy9": true,
+      "legacy10": true
      },
      "material": "m83c8d0230212",
      "warnings": [
@@ -1170,7 +1188,8 @@
       "enabled": false,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "candidate": {
       "params": {},
@@ -1195,7 +1214,8 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "candidate": {
       "params": {},
@@ -1940,7 +1960,8 @@
       "Distortion": 0.1,
       "Brightness": 0,
       "TextureScale": 1,
-      "DistortionScale": 800
+      "DistortionScale": 800,
+      "Mode": "Black"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
@@ -1948,7 +1969,8 @@
       "Contrast": "LIVE_UI_APPROX",
       "Distortion": "LIVE_UI_APPROX",
       "TextureScale": "LIVE_UI_APPROX",
-      "DistortionScale": "LIVE_UI_APPROX"
+      "DistortionScale": "LIVE_UI_APPROX",
+      "Mode": "MODE_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -1967,13 +1989,15 @@
       "Amount": 0.24,
       "Highlights": 0.4,
       "Mids": 1,
-      "Shadows": 0.55
+      "Shadows": 0.55,
+      "GrainStock": "Agfa APX 400"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
       "Highlights": "LIVE_UI_APPROX",
       "Mids": "LIVE_UI_APPROX",
-      "Shadows": "LIVE_UI_APPROX"
+      "Shadows": "LIVE_UI_APPROX",
+      "GrainStock": "PROCEDURAL_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -2604,7 +2628,8 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      },
      "candidate": {
       "params": {},
@@ -2640,7 +2665,8 @@
       "opacity": 1,
       "blend": "Normal",
       "masks": [],
-      "legacy9": true
+      "legacy9": true,
+      "legacy10": true
      },
      "material": "mbb8db95e449f",
      "warnings": [
@@ -2701,7 +2727,8 @@
       "opacity": 1,
       "blend": "Normal",
       "masks": [],
-      "legacy9": true
+      "legacy9": true,
+      "legacy10": true
      },
      "palette": "Crystals",
      "paletteId": "p277522f741",
@@ -2746,7 +2773,8 @@
       "opacity": 1,
       "blend": "Normal",
       "masks": [],
-      "legacy9": true
+      "legacy9": true,
+      "legacy10": true
      },
      "material": "m1a7e414490e8",
      "warnings": [
@@ -4624,8 +4652,26 @@
      "operator": "effect:vignette",
      "instance": "16-ui2",
      "frame": "UNKNOWN",
-     "params": {},
-     "origin": {},
+     "params": {
+      "Radius": 0.65,
+      "Aspect": 1.34,
+      "Angle": 0,
+      "Softness": 0.56,
+      "Color": "#ffffff",
+      "Strength": 0.7,
+      "CenterX": 0.5,
+      "CenterY": 0.5625
+     },
+     "origin": {
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Angle": "PANEL_VALUE",
+      "Softness": "PANEL_VALUE",
+      "Color": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -4780,9 +4826,24 @@
      "instance": "17-ui4",
      "frame": "UNKNOWN",
      "params": {
-      "Aspect": 1.6
+      "Aspect": 1.6,
+      "Rotation": -12,
+      "Blades": 5,
+      "Roundness": 0.63,
+      "BladeRotation": -19,
+      "ApertureFeather": 0.9,
+      "Anamorphic": 1.91,
+      "Catadioptric": 0
      },
-     "origin": {},
+     "origin": {
+      "Rotation": "PANEL_VALUE",
+      "Blades": "PANEL_VALUE",
+      "Roundness": "PANEL_VALUE",
+      "BladeRotation": "PANEL_VALUE",
+      "ApertureFeather": "PANEL_VALUE",
+      "Anamorphic": "PANEL_VALUE",
+      "Catadioptric": "PANEL_VALUE"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -5453,7 +5514,8 @@
       "Contrast": "LIVE_UI_APPROX",
       "Distortion": "LIVE_UI_APPROX",
       "TextureScale": "LIVE_UI_APPROX",
-      "DistortionScale": "LIVE_UI_APPROX"
+      "DistortionScale": "LIVE_UI_APPROX",
+      "Mode": "MODE_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -5602,15 +5664,17 @@
       "CenterX": 0.32,
       "CenterY": 0.545,
       "Distance": 0,
-      "Stretch": 1.2397076999389867
+      "Stretch": 0.31,
+      "BlueY": 0,
+      "RedY": 0
      },
      "origin": {
-      "RedX": "V3_PANEL_VALUE_APPROX",
-      "BlueX": "V3_PANEL_VALUE_APPROX",
-      "CenterX": "V3_SIGNED_CENTER_APPROX",
-      "CenterY": "V3_SIGNED_CENTER_APPROX",
+      "RedX": "PANEL_VALUE",
+      "BlueX": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX",
       "Distance": "V3_NO_DUPLICATE_OFFSET",
-      "Stretch": "V3_LOG_RATIO_APPROX"
+      "Stretch": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -6172,7 +6236,8 @@
       "Distortion": 0.1,
       "Brightness": 0,
       "TextureScale": 1,
-      "DistortionScale": 800
+      "DistortionScale": 800,
+      "Mode": "Black"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
@@ -6180,7 +6245,8 @@
       "Contrast": "LIVE_UI_APPROX",
       "Distortion": "LIVE_UI_APPROX",
       "TextureScale": "LIVE_UI_APPROX",
-      "DistortionScale": "LIVE_UI_APPROX"
+      "DistortionScale": "LIVE_UI_APPROX",
+      "Mode": "MODE_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -6199,13 +6265,15 @@
       "Amount": 0.24,
       "Highlights": 0.4,
       "Mids": 1,
-      "Shadows": 0.55
+      "Shadows": 0.55,
+      "GrainStock": "Agfa APX 400"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
       "Highlights": "LIVE_UI_APPROX",
       "Mids": "LIVE_UI_APPROX",
-      "Shadows": "LIVE_UI_APPROX"
+      "Shadows": "LIVE_UI_APPROX",
+      "GrainStock": "PROCEDURAL_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -6501,7 +6569,8 @@
       "Brightness": 0.01,
       "Distortion": 0.5,
       "TextureScale": 1,
-      "DistortionScale": 850
+      "DistortionScale": 850,
+      "Mode": "Black"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
@@ -6509,7 +6578,8 @@
       "Contrast": "LIVE_UI_APPROX",
       "Distortion": "LIVE_UI_APPROX",
       "TextureScale": "LIVE_UI_APPROX",
-      "DistortionScale": "LIVE_UI_APPROX"
+      "DistortionScale": "LIVE_UI_APPROX",
+      "Mode": "MODE_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -8002,8 +8072,24 @@
      "operator": "effect:depth of field",
      "instance": "32-ui13",
      "frame": "UNKNOWN",
-     "params": {},
-     "origin": {},
+     "params": {
+      "Rotation": -12,
+      "Blades": 5,
+      "Roundness": 0.63,
+      "BladeRotation": -19,
+      "ApertureFeather": 0.9,
+      "Anamorphic": 1.91,
+      "Catadioptric": 0
+     },
+     "origin": {
+      "Rotation": "PANEL_VALUE",
+      "Blades": "PANEL_VALUE",
+      "Roundness": "PANEL_VALUE",
+      "BladeRotation": "PANEL_VALUE",
+      "ApertureFeather": "PANEL_VALUE",
+      "Anamorphic": "PANEL_VALUE",
+      "Catadioptric": "PANEL_VALUE"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -8719,9 +8805,25 @@
      "instance": "33-ui4",
      "frame": "UNKNOWN",
      "params": {
-      "Color": "#511737"
+      "Color": "#000526",
+      "Radius": 0.9,
+      "Aspect": 1,
+      "Angle": 0,
+      "Softness": 1,
+      "Strength": 0.6,
+      "CenterX": 0.5,
+      "CenterY": 0.5
      },
-     "origin": {},
+     "origin": {
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Angle": "PANEL_VALUE",
+      "Softness": "PANEL_VALUE",
+      "Color": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -9004,7 +9106,8 @@
       "Distortion": 0.8,
       "Brightness": 0,
       "TextureScale": 1,
-      "DistortionScale": 850
+      "DistortionScale": 850,
+      "Mode": "Black"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
@@ -9012,7 +9115,8 @@
       "Contrast": "LIVE_UI_APPROX",
       "Distortion": "LIVE_UI_APPROX",
       "TextureScale": "LIVE_UI_APPROX",
-      "DistortionScale": "LIVE_UI_APPROX"
+      "DistortionScale": "LIVE_UI_APPROX",
+      "Mode": "MODE_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -9251,15 +9355,17 @@
       "CenterX": 0.5,
       "CenterY": 0.5,
       "Distance": 0,
-      "Stretch": 2.4622888266898326
+      "Stretch": 1.3,
+      "BlueY": 0,
+      "RedY": 0
      },
      "origin": {
-      "RedX": "V3_PANEL_VALUE_APPROX",
-      "BlueX": "V3_PANEL_VALUE_APPROX",
-      "CenterX": "V3_SIGNED_CENTER_APPROX",
-      "CenterY": "V3_SIGNED_CENTER_APPROX",
+      "RedX": "PANEL_VALUE",
+      "BlueX": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX",
       "Distance": "V3_NO_DUPLICATE_OFFSET",
-      "Stretch": "V3_LOG_RATIO_APPROX"
+      "Stretch": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -9278,9 +9384,25 @@
      "instance": "35-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Color": "#eb87b2"
+      "Color": "#ff9ed9",
+      "Radius": 2,
+      "Aspect": 3.16,
+      "Angle": 0,
+      "Softness": 1,
+      "Strength": 0.45,
+      "CenterX": 0.55,
+      "CenterY": 0.04999999999999999
      },
-     "origin": {},
+     "origin": {
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Angle": "PANEL_VALUE",
+      "Softness": "PANEL_VALUE",
+      "Color": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -9712,18 +9834,20 @@
       "GreenGamma": 0.94,
       "Blue": 1.01,
       "BlueGamma": 0.67,
-      "GreenMidpoint": 0.5,
-      "BlueMidpoint": 0.5
+      "GreenMidpoint": 0,
+      "BlueMidpoint": 0,
+      "RedMidpoint": 0.72
      },
      "origin": {
-      "Red": "LIVE_UI_APPROX",
-      "RedGamma": "LIVE_UI_APPROX",
-      "Green": "LIVE_UI_APPROX",
-      "GreenGamma": "LIVE_UI_APPROX",
-      "Blue": "LIVE_UI_APPROX",
-      "BlueGamma": "LIVE_UI_APPROX",
-      "GreenMidpoint": "V3_NEUTRAL_APPROX",
-      "BlueMidpoint": "V3_NEUTRAL_APPROX"
+      "Red": "PANEL_VALUE",
+      "RedGamma": "PANEL_VALUE",
+      "Green": "PANEL_VALUE",
+      "GreenGamma": "PANEL_VALUE",
+      "Blue": "PANEL_VALUE",
+      "BlueGamma": "PANEL_VALUE",
+      "GreenMidpoint": "PANEL_VALUE",
+      "BlueMidpoint": "PANEL_VALUE",
+      "RedMidpoint": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -9769,7 +9893,9 @@
       "Length": 80,
       "AlternateLength": 1,
       "Falloff": 0.45,
-      "Threshold": 158
+      "Threshold": 158,
+      "HighlightBoost": 0,
+      "ColorAmount": 1
      },
      "origin": {
       "Knee": "LIVE_UI_APPROX",
@@ -9780,7 +9906,9 @@
       "AlternateLength": "LIVE_UI_APPROX",
       "Falloff": "LIVE_UI_APPROX",
       "Angle": "LIVE_UI_APPROX",
-      "Threshold": "BYTE_APPROX"
+      "Threshold": "BYTE_APPROX",
+      "HighlightBoost": "PANEL_VALUE",
+      "ColorAmount": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -9935,15 +10063,21 @@
       "Green": 1.18,
       "GreenGamma": 1.1,
       "Blue": 1.24,
-      "BlueGamma": 1.6
+      "BlueGamma": 1.6,
+      "RedMidpoint": 0.07,
+      "GreenMidpoint": 1,
+      "BlueMidpoint": 0.76
      },
      "origin": {
-      "Red": "LIVE_UI_APPROX",
-      "RedGamma": "LIVE_UI_APPROX",
-      "Green": "LIVE_UI_APPROX",
-      "GreenGamma": "LIVE_UI_APPROX",
-      "Blue": "LIVE_UI_APPROX",
-      "BlueGamma": "LIVE_UI_APPROX"
+      "Red": "PANEL_VALUE",
+      "RedGamma": "PANEL_VALUE",
+      "Green": "PANEL_VALUE",
+      "GreenGamma": "PANEL_VALUE",
+      "Blue": "PANEL_VALUE",
+      "BlueGamma": "PANEL_VALUE",
+      "RedMidpoint": "PANEL_VALUE",
+      "GreenMidpoint": "PANEL_VALUE",
+      "BlueMidpoint": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -10141,7 +10275,9 @@
       "Length": 59.5,
       "AlternateLength": 0.5,
       "Falloff": 0.31,
-      "Threshold": 89
+      "Threshold": 89,
+      "HighlightBoost": 0.63,
+      "ColorAmount": 1
      },
      "origin": {
       "Knee": "LIVE_UI_APPROX",
@@ -10152,7 +10288,9 @@
       "AlternateLength": "LIVE_UI_APPROX",
       "Falloff": "LIVE_UI_APPROX",
       "Angle": "LIVE_UI_APPROX",
-      "Threshold": "BYTE_APPROX"
+      "Threshold": "BYTE_APPROX",
+      "HighlightBoost": "PANEL_VALUE",
+      "ColorAmount": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -10547,7 +10685,9 @@
       "Length": 200,
       "AlternateLength": 1,
       "Falloff": 0.46,
-      "Threshold": 117
+      "Threshold": 117,
+      "HighlightBoost": 0.28,
+      "ColorAmount": 1
      },
      "origin": {
       "Knee": "LIVE_UI_APPROX",
@@ -10558,7 +10698,9 @@
       "AlternateLength": "LIVE_UI_APPROX",
       "Falloff": "LIVE_UI_APPROX",
       "Angle": "LIVE_UI_APPROX",
-      "Threshold": "BYTE_APPROX"
+      "Threshold": "BYTE_APPROX",
+      "HighlightBoost": "PANEL_VALUE",
+      "ColorAmount": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -11369,13 +11511,15 @@
       "Amount": 0.33,
       "Highlights": 0.3,
       "Mids": 1,
-      "Shadows": 0.44
+      "Shadows": 0.44,
+      "GrainStock": "Agfa HDC 100"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
       "Highlights": "LIVE_UI_APPROX",
       "Mids": "LIVE_UI_APPROX",
-      "Shadows": "LIVE_UI_APPROX"
+      "Shadows": "LIVE_UI_APPROX",
+      "GrainStock": "PROCEDURAL_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -11676,16 +11820,20 @@
       "GreenGamma": 0.71,
       "Blue": 1.44,
       "BlueGamma": 1.08,
-      "GreenMidpoint": 0.5
+      "GreenMidpoint": 0,
+      "RedMidpoint": 0.29,
+      "BlueMidpoint": 0.17
      },
      "origin": {
-      "Red": "LIVE_UI_APPROX",
-      "RedGamma": "LIVE_UI_APPROX",
-      "Green": "LIVE_UI_APPROX",
-      "GreenGamma": "LIVE_UI_APPROX",
-      "Blue": "LIVE_UI_APPROX",
-      "BlueGamma": "LIVE_UI_APPROX",
-      "GreenMidpoint": "V3_NEUTRAL_APPROX"
+      "Red": "PANEL_VALUE",
+      "RedGamma": "PANEL_VALUE",
+      "Green": "PANEL_VALUE",
+      "GreenGamma": "PANEL_VALUE",
+      "Blue": "PANEL_VALUE",
+      "BlueGamma": "PANEL_VALUE",
+      "GreenMidpoint": "PANEL_VALUE",
+      "RedMidpoint": "PANEL_VALUE",
+      "BlueMidpoint": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -12485,7 +12633,9 @@
       "Intensity": 1.3,
       "Length": 200,
       "AlternateLength": 0.75,
-      "Falloff": 0.51
+      "Falloff": 0.51,
+      "HighlightBoost": 0.35,
+      "ColorAmount": 1
      },
      "origin": {
       "Knee": "LIVE_UI_APPROX",
@@ -12495,7 +12645,9 @@
       "Length": "LIVE_UI_APPROX",
       "AlternateLength": "LIVE_UI_APPROX",
       "Falloff": "LIVE_UI_APPROX",
-      "Angle": "LIVE_UI_APPROX"
+      "Angle": "LIVE_UI_APPROX",
+      "HighlightBoost": "PANEL_VALUE",
+      "ColorAmount": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -13096,13 +13248,15 @@
       "Amount": 0.19,
       "Highlights": 0.35,
       "Mids": 0.8,
-      "Shadows": 0.27
+      "Shadows": 0.27,
+      "GrainStock": "Agfa APX 400"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
       "Highlights": "LIVE_UI_APPROX",
       "Mids": "LIVE_UI_APPROX",
-      "Shadows": "LIVE_UI_APPROX"
+      "Shadows": "LIVE_UI_APPROX",
+      "GrainStock": "PROCEDURAL_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -14418,24 +14572,41 @@
      "frame": "0:01.7",
      "params": {
       "Facets": 5,
-      "Spin": 32,
+      "Spin": -25,
       "Scale": 1.09,
       "Stone": "Kaleidoscope",
       "Irregularity": 0.68,
       "Seed": 45,
       "Roundness": 0,
-      "CenterX": 0.5,
-      "CenterY": 0.49
+      "CenterX": 0,
+      "CenterY": 0.02,
+      "TiltX": 6,
+      "TiltY": 14,
+      "Refraction": 1.47,
+      "Clarity": 0.62,
+      "Chroma": 0.14,
+      "Reflection": 0,
+      "Proximity": 0.29,
+      "Quality": 10
      },
      "origin": {
       "Stone": "LIVE_UI_APPROX",
-      "Scale": "LIVE_UI_APPROX",
-      "Facets": "LIVE_UI_APPROX",
-      "Irregularity": "LIVE_UI_APPROX",
-      "Seed": "LIVE_UI_APPROX",
-      "Roundness": "LIVE_UI_APPROX",
-      "CenterX": "LIVE_UI_APPROX",
-      "CenterY": "LIVE_UI_APPROX"
+      "Scale": "PANEL_VALUE",
+      "Facets": "PANEL_VALUE",
+      "Irregularity": "PANEL_VALUE",
+      "Seed": "PANEL_VALUE",
+      "Roundness": "PANEL_VALUE",
+      "CenterX": "PANEL_VALUE",
+      "CenterY": "PANEL_VALUE",
+      "TiltX": "PANEL_VALUE",
+      "TiltY": "PANEL_VALUE",
+      "Spin": "PANEL_VALUE",
+      "Refraction": "PANEL_VALUE",
+      "Clarity": "PANEL_VALUE",
+      "Chroma": "PANEL_VALUE",
+      "Reflection": "PANEL_VALUE",
+      "Proximity": "PANEL_VALUE",
+      "Quality": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -14826,25 +14997,41 @@
      "frame": "0:02.3",
      "params": {
       "Facets": 6,
-      "Spin": 67,
-      "Chroma": 20,
+      "Spin": 6,
+      "Chroma": 1,
       "Stone": "Strips",
       "Scale": 1.04,
       "Irregularity": 0,
       "Seed": 0,
       "Roundness": 0.24,
-      "CenterX": 0.455,
-      "CenterY": 0.435
+      "CenterX": -0.09,
+      "CenterY": 0.13,
+      "TiltX": 0,
+      "TiltY": 0,
+      "Refraction": 1.94,
+      "Clarity": 0.72,
+      "Reflection": 0.09,
+      "Proximity": 0.04,
+      "Quality": 9
      },
      "origin": {
       "Stone": "LIVE_UI_APPROX",
-      "Scale": "LIVE_UI_APPROX",
-      "Facets": "LIVE_UI_APPROX",
-      "Irregularity": "LIVE_UI_APPROX",
-      "Seed": "LIVE_UI_APPROX",
-      "Roundness": "LIVE_UI_APPROX",
-      "CenterX": "LIVE_UI_APPROX",
-      "CenterY": "LIVE_UI_APPROX"
+      "Scale": "PANEL_VALUE",
+      "Facets": "PANEL_VALUE",
+      "Irregularity": "PANEL_VALUE",
+      "Seed": "PANEL_VALUE",
+      "Roundness": "PANEL_VALUE",
+      "CenterX": "PANEL_VALUE",
+      "CenterY": "PANEL_VALUE",
+      "TiltX": "PANEL_VALUE",
+      "TiltY": "PANEL_VALUE",
+      "Spin": "PANEL_VALUE",
+      "Refraction": "PANEL_VALUE",
+      "Clarity": "PANEL_VALUE",
+      "Chroma": "PANEL_VALUE",
+      "Reflection": "PANEL_VALUE",
+      "Proximity": "PANEL_VALUE",
+      "Quality": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -15853,13 +16040,15 @@
       "Amount": 0.5,
       "Highlights": 0.5,
       "Mids": 1,
-      "Shadows": 0.5
+      "Shadows": 0.5,
+      "GrainStock": "Agfa APX 400"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
       "Highlights": "LIVE_UI_APPROX",
       "Mids": "LIVE_UI_APPROX",
-      "Shadows": "LIVE_UI_APPROX"
+      "Shadows": "LIVE_UI_APPROX",
+      "GrainStock": "PROCEDURAL_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -16019,13 +16208,15 @@
       "Amount": 0.28,
       "Highlights": 0.45,
       "Mids": 0.8,
-      "Shadows": 0.65
+      "Shadows": 0.65,
+      "GrainStock": "Agfa APX 400"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
       "Highlights": "LIVE_UI_APPROX",
       "Mids": "LIVE_UI_APPROX",
-      "Shadows": "LIVE_UI_APPROX"
+      "Shadows": "LIVE_UI_APPROX",
+      "GrainStock": "PROCEDURAL_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -16630,15 +16821,17 @@
       "CenterX": 0.55,
       "CenterY": 0.53,
       "Distance": 0,
-      "Stretch": 1.11728713807222
+      "Stretch": 0.16,
+      "BlueY": 0,
+      "RedY": 0
      },
      "origin": {
-      "RedX": "V3_PANEL_VALUE_APPROX",
-      "BlueX": "V3_PANEL_VALUE_APPROX",
-      "CenterX": "V3_SIGNED_CENTER_APPROX",
-      "CenterY": "V3_SIGNED_CENTER_APPROX",
+      "RedX": "PANEL_VALUE",
+      "BlueX": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX",
       "Distance": "V3_NO_DUPLICATE_OFFSET",
-      "Stretch": "V3_LOG_RATIO_APPROX"
+      "Stretch": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -16799,7 +16992,9 @@
       "Length": 107.6,
       "AlternateLength": 1,
       "Falloff": 0.31,
-      "Threshold": 191
+      "Threshold": 191,
+      "HighlightBoost": 0,
+      "ColorAmount": 1
      },
      "origin": {
       "Knee": "LIVE_UI_APPROX",
@@ -16810,7 +17005,9 @@
       "AlternateLength": "LIVE_UI_APPROX",
       "Falloff": "LIVE_UI_APPROX",
       "Angle": "LIVE_UI_APPROX",
-      "Threshold": "BYTE_APPROX"
+      "Threshold": "BYTE_APPROX",
+      "HighlightBoost": "PANEL_VALUE",
+      "ColorAmount": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -18073,15 +18270,17 @@
       "CenterX": 0,
       "CenterY": 0.5,
       "Distance": 0,
-      "Stretch": 1.0210121257071934
+      "Stretch": 0.03,
+      "BlueY": 0,
+      "RedY": 0
      },
      "origin": {
-      "RedX": "V3_PANEL_VALUE_APPROX",
-      "BlueX": "V3_PANEL_VALUE_APPROX",
-      "CenterX": "V3_SIGNED_CENTER_APPROX",
-      "CenterY": "V3_SIGNED_CENTER_APPROX",
+      "RedX": "PANEL_VALUE",
+      "BlueX": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX",
       "Distance": "V3_NO_DUPLICATE_OFFSET",
-      "Stretch": "V3_LOG_RATIO_APPROX"
+      "Stretch": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -19573,8 +19772,26 @@
      "operator": "effect:vignette",
      "instance": "78-ui4",
      "frame": "0:03.5",
-     "params": {},
-     "origin": {},
+     "params": {
+      "Radius": 2,
+      "Aspect": 0.45,
+      "Angle": 0,
+      "Softness": 0.83,
+      "Color": "#000000",
+      "Strength": 1,
+      "CenterX": 0.5,
+      "CenterY": 0.5
+     },
+     "origin": {
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Angle": "PANEL_VALUE",
+      "Softness": "PANEL_VALUE",
+      "Color": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -21961,7 +22178,8 @@
       "Brightness": 0.03,
       "Distortion": 0.7,
       "TextureScale": 1,
-      "DistortionScale": 463
+      "DistortionScale": 463,
+      "Mode": "Black"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
@@ -21969,7 +22187,8 @@
       "Contrast": "LIVE_UI_APPROX",
       "Distortion": "LIVE_UI_APPROX",
       "TextureScale": "LIVE_UI_APPROX",
-      "DistortionScale": "LIVE_UI_APPROX"
+      "DistortionScale": "LIVE_UI_APPROX",
+      "Mode": "MODE_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -21993,7 +22212,9 @@
       "Length": 80,
       "AlternateLength": 1,
       "Falloff": 0.45,
-      "Threshold": 128
+      "Threshold": 128,
+      "HighlightBoost": 0,
+      "ColorAmount": 1
      },
      "origin": {
       "Knee": "LIVE_UI_APPROX",
@@ -22004,7 +22225,9 @@
       "AlternateLength": "LIVE_UI_APPROX",
       "Falloff": "LIVE_UI_APPROX",
       "Angle": "LIVE_UI_APPROX",
-      "Threshold": "BYTE_APPROX"
+      "Threshold": "BYTE_APPROX",
+      "HighlightBoost": "PANEL_VALUE",
+      "ColorAmount": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -22264,15 +22487,17 @@
       "CenterX": 0,
       "CenterY": 0.5,
       "Distance": 0,
-      "Stretch": 1.0210121257071934
+      "Stretch": 0.03,
+      "BlueY": 0,
+      "RedY": 0
      },
      "origin": {
-      "RedX": "V3_PANEL_VALUE_APPROX",
-      "BlueX": "V3_PANEL_VALUE_APPROX",
-      "CenterX": "V3_SIGNED_CENTER_APPROX",
-      "CenterY": "V3_SIGNED_CENTER_APPROX",
+      "RedX": "PANEL_VALUE",
+      "BlueX": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX",
       "Distance": "V3_NO_DUPLICATE_OFFSET",
-      "Stretch": "V3_LOG_RATIO_APPROX"
+      "Stretch": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -23140,8 +23365,24 @@
      "operator": "effect:depth of field",
      "instance": "89-ui15",
      "frame": "0:00.5",
-     "params": {},
-     "origin": {},
+     "params": {
+      "Rotation": 0,
+      "Blades": 7,
+      "Roundness": 1,
+      "BladeRotation": -180,
+      "ApertureFeather": 0.42,
+      "Anamorphic": 1,
+      "Catadioptric": 0.7
+     },
+     "origin": {
+      "Rotation": "PANEL_VALUE",
+      "Blades": "PANEL_VALUE",
+      "Roundness": "PANEL_VALUE",
+      "BladeRotation": "PANEL_VALUE",
+      "ApertureFeather": "PANEL_VALUE",
+      "Anamorphic": "PANEL_VALUE",
+      "Catadioptric": "PANEL_VALUE"
+     },
      "wrapper": {
       "enabled": false,
       "opacity": 1,
@@ -25239,13 +25480,15 @@
       "Amount": 0.51,
       "Highlights": 1,
       "Mids": 1,
-      "Shadows": 1
+      "Shadows": 1,
+      "GrainStock": "Agfa APX 400"
      },
      "origin": {
       "Amount": "LIVE_UI_APPROX",
       "Highlights": "LIVE_UI_APPROX",
       "Mids": "LIVE_UI_APPROX",
-      "Shadows": "LIVE_UI_APPROX"
+      "Shadows": "LIVE_UI_APPROX",
+      "GrainStock": "PROCEDURAL_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -25452,7 +25695,9 @@
       "SampleDensity": 39,
       "Length": 14.6,
       "AlternateLength": 1,
-      "Falloff": 0.37
+      "Falloff": 0.37,
+      "HighlightBoost": 0.25,
+      "ColorAmount": 0.69
      },
      "origin": {
       "Knee": "LIVE_UI_APPROX",
@@ -25463,7 +25708,9 @@
       "AlternateLength": "LIVE_UI_APPROX",
       "Falloff": "LIVE_UI_APPROX",
       "Angle": "LIVE_UI_APPROX",
-      "Threshold": "BYTE_APPROX"
+      "Threshold": "BYTE_APPROX",
+      "HighlightBoost": "PANEL_VALUE",
+      "ColorAmount": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -27952,9 +28199,25 @@
      "instance": "112-ui10",
      "frame": "UNKNOWN",
      "params": {
-      "Color": "#d1d4bb"
+      "Color": "#ffffff",
+      "Radius": 0.53,
+      "Aspect": 1.33,
+      "Angle": 0,
+      "Softness": 0.44,
+      "Strength": 0.57,
+      "CenterX": 0.5,
+      "CenterY": 0.5
      },
-     "origin": {},
+     "origin": {
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Angle": "PANEL_VALUE",
+      "Softness": "PANEL_VALUE",
+      "Color": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -28459,8 +28722,26 @@
      "operator": "effect:vignette",
      "instance": "114-ui5",
      "frame": "UNKNOWN",
-     "params": {},
-     "origin": {},
+     "params": {
+      "Radius": 0.9,
+      "Aspect": 1,
+      "Angle": 0,
+      "Softness": 1,
+      "Color": "#000000",
+      "Strength": 1,
+      "CenterX": 0.5,
+      "CenterY": 0.5
+     },
+     "origin": {
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Angle": "PANEL_VALUE",
+      "Softness": "PANEL_VALUE",
+      "Color": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -29414,8 +29695,24 @@
      "operator": "effect:depth of field",
      "instance": "118-ui5",
      "frame": "UNKNOWN",
-     "params": {},
-     "origin": {},
+     "params": {
+      "Rotation": 0,
+      "Blades": 7,
+      "Roundness": 1,
+      "BladeRotation": -180,
+      "ApertureFeather": 0.42,
+      "Anamorphic": 1,
+      "Catadioptric": 0.7
+     },
+     "origin": {
+      "Rotation": "PANEL_VALUE",
+      "Blades": "PANEL_VALUE",
+      "Roundness": "PANEL_VALUE",
+      "BladeRotation": "PANEL_VALUE",
+      "ApertureFeather": "PANEL_VALUE",
+      "Anamorphic": "PANEL_VALUE",
+      "Catadioptric": "PANEL_VALUE"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -29989,8 +30286,24 @@
      "operator": "effect:depth of field",
      "instance": "120-ui3",
      "frame": "UNKNOWN",
-     "params": {},
-     "origin": {},
+     "params": {
+      "Rotation": -92,
+      "Blades": 3,
+      "Roundness": 1,
+      "BladeRotation": 0,
+      "ApertureFeather": 0,
+      "Anamorphic": 1,
+      "Catadioptric": 0.7
+     },
+     "origin": {
+      "Rotation": "PANEL_VALUE",
+      "Blades": "PANEL_VALUE",
+      "Roundness": "PANEL_VALUE",
+      "BladeRotation": "PANEL_VALUE",
+      "ApertureFeather": "PANEL_VALUE",
+      "Anamorphic": "PANEL_VALUE",
+      "Catadioptric": "PANEL_VALUE"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -30546,8 +30859,24 @@
      "operator": "effect:depth of field",
      "instance": "122-ui12",
      "frame": "UNKNOWN",
-     "params": {},
-     "origin": {},
+     "params": {
+      "Rotation": -12,
+      "Blades": 5,
+      "Roundness": 0.63,
+      "BladeRotation": -19,
+      "ApertureFeather": 0.9,
+      "Anamorphic": 1.91,
+      "Catadioptric": 0
+     },
+     "origin": {
+      "Rotation": "PANEL_VALUE",
+      "Blades": "PANEL_VALUE",
+      "Roundness": "PANEL_VALUE",
+      "BladeRotation": "PANEL_VALUE",
+      "ApertureFeather": "PANEL_VALUE",
+      "Anamorphic": "PANEL_VALUE",
+      "Catadioptric": "PANEL_VALUE"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -34483,15 +34812,17 @@
       "CenterX": 0.825,
       "CenterY": 0,
       "Distance": 0,
-      "Stretch": 2.070529847682755
+      "Stretch": 1.05,
+      "BlueY": 0,
+      "RedY": 0
      },
      "origin": {
-      "RedX": "V3_PANEL_VALUE_APPROX",
-      "BlueX": "V3_PANEL_VALUE_APPROX",
-      "CenterX": "V3_SIGNED_CENTER_APPROX",
-      "CenterY": "V3_SIGNED_CENTER_APPROX",
+      "RedX": "PANEL_VALUE",
+      "BlueX": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX",
       "Distance": "V3_NO_DUPLICATE_OFFSET",
-      "Stretch": "V3_LOG_RATIO_APPROX"
+      "Stretch": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -34882,15 +35213,17 @@
       "CenterX": 0.86,
       "CenterY": 1,
       "Distance": 0,
-      "Stretch": 4
+      "Stretch": 2,
+      "BlueY": 0,
+      "RedY": 0
      },
      "origin": {
-      "RedX": "V3_PANEL_VALUE_APPROX",
-      "BlueX": "V3_PANEL_VALUE_APPROX",
-      "CenterX": "V3_SIGNED_CENTER_APPROX",
-      "CenterY": "V3_SIGNED_CENTER_APPROX",
+      "RedX": "PANEL_VALUE",
+      "BlueX": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX",
       "Distance": "V3_NO_DUPLICATE_OFFSET",
-      "Stretch": "V3_LOG_RATIO_APPROX"
+      "Stretch": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -34972,15 +35305,17 @@
       "CenterX": 0,
       "CenterY": 0.5,
       "Distance": 0,
-      "Stretch": 2.4622888266898326
+      "Stretch": 1.3,
+      "BlueY": 0,
+      "RedY": 0
      },
      "origin": {
-      "RedX": "V3_PANEL_VALUE_APPROX",
-      "BlueX": "V3_PANEL_VALUE_APPROX",
-      "CenterX": "V3_SIGNED_CENTER_APPROX",
-      "CenterY": "V3_SIGNED_CENTER_APPROX",
+      "RedX": "PANEL_VALUE",
+      "BlueX": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX",
       "Distance": "V3_NO_DUPLICATE_OFFSET",
-      "Stretch": "V3_LOG_RATIO_APPROX"
+      "Stretch": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -35244,15 +35579,17 @@
       "CenterX": 0.64,
       "CenterY": 0.765,
       "Distance": 0,
-      "Stretch": 1.3851094681109246
+      "Stretch": 0.47,
+      "BlueY": 0,
+      "RedY": 0
      },
      "origin": {
-      "RedX": "V3_PANEL_VALUE_APPROX",
-      "BlueX": "V3_PANEL_VALUE_APPROX",
-      "CenterX": "V3_SIGNED_CENTER_APPROX",
-      "CenterY": "V3_SIGNED_CENTER_APPROX",
+      "RedX": "PANEL_VALUE",
+      "BlueX": "PANEL_VALUE",
+      "CenterX": "POSITION_APPROX",
+      "CenterY": "POSITION_APPROX",
       "Distance": "V3_NO_DUPLICATE_OFFSET",
-      "Stretch": "V3_LOG_RATIO_APPROX"
+      "Stretch": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -35469,15 +35806,21 @@
       "Green": 0.34,
       "GreenGamma": 1.89,
       "Blue": 4.06,
-      "BlueGamma": 3.34
+      "BlueGamma": 3.34,
+      "RedMidpoint": 0.63,
+      "GreenMidpoint": 0.32,
+      "BlueMidpoint": 0.7
      },
      "origin": {
-      "Red": "LIVE_UI_APPROX",
-      "RedGamma": "LIVE_UI_APPROX",
-      "Green": "LIVE_UI_APPROX",
-      "GreenGamma": "LIVE_UI_APPROX",
-      "Blue": "LIVE_UI_APPROX",
-      "BlueGamma": "LIVE_UI_APPROX"
+      "Red": "PANEL_VALUE",
+      "RedGamma": "PANEL_VALUE",
+      "Green": "PANEL_VALUE",
+      "GreenGamma": "PANEL_VALUE",
+      "Blue": "PANEL_VALUE",
+      "BlueGamma": "PANEL_VALUE",
+      "RedMidpoint": "PANEL_VALUE",
+      "GreenMidpoint": "PANEL_VALUE",
+      "BlueMidpoint": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -35595,7 +35938,8 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": []
+      "masks": [],
+      "legacy10": true
      }
     }
    }

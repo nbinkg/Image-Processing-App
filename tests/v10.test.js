@@ -139,6 +139,14 @@ test("Risograph black plates: signed coefficients with cross-hue isolation and n
         Grain: 0,
         Paper: "#ffffff",
         Solo: c,
+        ShiftAX: 0,
+        ShiftAY: 0,
+        ShiftX: 0,
+        ShiftY: 0,
+        ShiftCX: 0,
+        ShiftCY: 0,
+        ShiftDX: 0,
+        ShiftDY: 0, // Isolate the mixer from fractional registration.
         EnableD: true,
         ["Ink" + c]: "#000000",
       };

@@ -1,0 +1,36 @@
+0 29
+1 12
+2 6
+3 5
+4 4
+5 6
+6 12
+7 7
+8 10
+9 5
+10 4
+11 9
+12 13
+13 10
+14 5
+15 6
+16 5
+17 5
+18 5
+19 11
+20 17
+21 5
+22 5
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: No result
+    at settle (eval at evaluate (:377:30), <anonymous>:14:15)
+    at async eval (eval at evaluate (:377:30), <anonymous>:64:19)
+    at async <anonymous>:388:23
+    at /Users/phamnam/Developer/GitHub/Image-Processing-App/tests/active6.js:145:30 {
+  log: []
+}
+
+Node.js v24.22.1

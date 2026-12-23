@@ -55,7 +55,11 @@ import {
   valid,
   full,
 } from "./graph.js";
-import { recipes, resolveFactory, resetDefaults } from "./recipes.js";
+import {
+  catalog as recipes,
+  resolveFactory,
+  resetDefaults,
+} from "./recipes.js";
 import { sourceFile, pixels } from "./io.js";
 import {
   contracts,
@@ -396,7 +400,35 @@ async function reusableFull(snapshot, item, assets) {
   }
   if (matches(lastFull)) return lastFull.img;
 }
+// The deadline is absolute even for a worker that emits progress forever.
+function watchJob(fail) {
+  let rolling,
+    limit,
+    closed = false;
+  const stop = () => {
+    closed = true;
+    clearTimeout(rolling);
+    clearTimeout(limit);
+  };
+  const timeout = () => {
+    if (!closed) {
+      stop();
+      fail(Error("Renderer timed out. Retry."));
+    }
+  };
+  const beat = () => {
+    if (!closed) {
+      clearTimeout(rolling);
+      rolling = setTimeout(timeout, 30000);
+    }
+  };
+  limit = setTimeout(timeout, 180000);
+  beat();
+  return { beat, stop };
+}
+let previewWatch;
 function stopRender() {
+  previewWatch?.stop();
   ++rev;
   clearTimeout(timer);
   if (job) {
@@ -459,6 +491,7 @@ function preview(delay = 0) {
   draftPending = !!delay;
   draftAgain = false;
   if (!state().source) {
+    previewWatch?.stop();
     rev++;
     clearTimeout(timer);
     job?.terminate();
@@ -468,6 +501,7 @@ function preview(delay = 0) {
     $("activity").hidden = true;
     return;
   }
+  previewWatch?.stop();
   let token = ++rev;
   const queued = lastImage;
   if (queued) queued.queued = true;
@@ -477,6 +511,12 @@ function preview(delay = 0) {
   timer = setTimeout(
     catchIt(async () => {
       try {
+        previewWatch = watchJob((err) => {
+          if (token !== rev) return;
+          stopRender();
+          $("activity").hidden = true;
+          toast(err.message);
+        });
         let { source, g } = state();
         if ((busy && !pendingDraft) || !job || source !== currentSource) {
           job?.terminate();
@@ -485,14 +525,16 @@ function preview(delay = 0) {
           const owner = job;
           job.onerror = (e) => {
             if (job !== owner) return;
+            previewWatch?.stop();
             busy = false;
             draftPending = false;
             currentSource = null;
-            $("activity").textContent = "Preview error";
+            $("activity").hidden = true;
             toast(e.message);
           };
           job.onmessage = ({ data }) => {
             if (job !== owner || data.token !== rev) return;
+            previewWatch?.beat();
             if (lastImage) lastImage.beat = performance.now();
             if (data.progress != null) {
               $("activity").textContent = "Star Glow " + data.progress + "%";
@@ -505,11 +547,12 @@ function preview(delay = 0) {
               handles();
               return;
             }
+            previewWatch?.stop();
             busy = false;
             draftPending = false;
             if (data.error) {
               currentSource = null;
-              $("activity").textContent = "Preview error";
+              $("activity").hidden = true;
               toast(data.error);
               return;
             }
@@ -557,6 +600,8 @@ function preview(delay = 0) {
       } catch (e) {
         if (token === rev) {
           busy = false;
+          previewWatch?.stop();
+          $("activity").hidden = true;
           lastImage = null;
           currentSource = null;
         }
@@ -2029,6 +2074,16 @@ function select(k, mi = null) {
   if (was) preview();
   if (mobile()) panel("right");
 }
+// Commit a dirty inspector only on an actual action. Its blur can replace
+// every row. Locate the owner again by UID instead of trusting a stale path.
+$("layers").addEventListener("pointerdown", (e) => {
+  if (
+    e.button === 0 &&
+    e.target.closest("button") &&
+    $("inspector").contains(document.activeElement)
+  )
+    e.preventDefault();
+});
 function layerAction(e) {
   e.anchor = e.target.closest("button")?.getBoundingClientRect();
   let row = e.target.closest(".layer");
@@ -2040,6 +2095,11 @@ function layerAction(e) {
         ? "more"
         : e.target.closest("button")?.dataset.op;
   e.preventDefault();
+  const owner = row.dataset.uid || get(k)?.uid;
+  if ($("inspector").contains(document.activeElement))
+    document.activeElement.blur();
+  k = locate(state().g, owner);
+  if (k == null) return;
   if (parent != null) {
     const i = +mi;
     if (op === "toggle") {
@@ -2082,7 +2142,8 @@ function layerAction(e) {
     return;
   }
   if (op === "fold") {
-    const id = get(k).uid;
+    select(k);
+    const id = owner;
     if (folds.has(id)) folds.delete(id);
     else folds.add(id);
     tree();
@@ -2110,7 +2171,7 @@ function layerAction(e) {
           $("rename")?.select();
         },
       ],
-      [caption(command("remove")), () => execute(command("remove"))],
+      [caption(command("remove")), () => removeLayer(owner)],
     ]);
 }
 $("layers").onclick = $("layers").oncontextmenu = layerAction;
@@ -2551,6 +2612,27 @@ function tools(l, f) {
   return "";
 }
 import { toolTabs, included } from "./inspector.js";
+// Keep the broad storage contract for saved Raster controls. A fresh
+// instrument uses the observed panel travel, including normalized dispersion.
+function panelControl(l, key, c) {
+  if (l.legacy10) {
+    if (l.id === 28 && key === "Wobble") return { ...c, max: 100 };
+    return c;
+  }
+  if (l.id === 40 && key === "Stretch") return { ...c, max: 2 };
+  if (l.id === 42) {
+    const overrides = {
+      Facets: { min: 3, max: 16 },
+      Scale: { min: 1, label: "Size" },
+      Chroma: { max: 1, label: "Dispersion" },
+      TiltX: { step: 1 },
+      TiltY: { step: 1 },
+      Seed: { max: 100 },
+    };
+    if (overrides[key]) return { ...c, ...overrides[key] };
+  }
+  return c;
+}
 function inspectorFields(spec, l, p) {
   const tabs = toolTabs(l.id),
     active = view("tab", tabs?.[0]);
@@ -2595,11 +2677,12 @@ function inspectorFields(spec, l, p) {
       .map((f) => {
         const k = f.key,
           reason =
-            l.legacy9 &&
+            (l.legacy10 && f.control.since === 11) ||
+            (l.legacy9 &&
             (f.control.since === 10 ||
               (l.id === 75 &&
                 p.Source !== "Scan" &&
-                ["Fit", "Zoom"].includes(k)))
+                ["Fit", "Zoom"].includes(k))))
               ? "Preserving legacy rendering. Reset this effect to use the current controls."
               : inactive(l.id, k, p),
           c =
@@ -2607,7 +2690,7 @@ function inspectorFields(spec, l, p) {
               ? p.NormalizedRegistration
                 ? { ...f.control, min: -0.01, max: 0.01, unit: "ratio" }
                 : { ...f.control, unit: "px" }
-              : f.control;
+              : panelControl(l, k, f.control);
         const control = field(
           "params." + k,
           c,
@@ -3015,6 +3098,7 @@ $("inspector").onclick = catchIt((e) => {
     if (action === "random") randomize(a);
     if (action === "reset") {
       delete a.legacy9;
+      delete a.legacy10;
       a.params = resetDefaults(a.id);
     }
     if (
@@ -3642,6 +3726,19 @@ function exportWindow(batch = false) {
   let stopped = false,
     runner,
     links = [];
+  let force = false,
+    resume = false;
+  const halt = document.createElement("button");
+  halt.id = "forceStop";
+  halt.textContent = "Force stop";
+  halt.hidden = true;
+  if (batch) $("cancel").after(halt);
+  halt.onclick = () => {
+    if (!running) return;
+    force = finishCurrent = true;
+    halt.disabled = true;
+    interrupted?.(Error("Stopped · Retry available"));
+  };
   let interrupted,
     archived = false;
   let zip,
@@ -3669,6 +3766,7 @@ function exportWindow(batch = false) {
     if (!zip) {
       const writer = (zip = worker());
       zip.onmessage = ({ data }) => {
+        writer.watch?.beat();
         if (data.blob)
           download(
             data.blob,
@@ -3680,6 +3778,7 @@ function exportWindow(batch = false) {
         if (data.error) toast(data.error);
         if (data.error || data.done) finish(data.error);
         function finish(error) {
+          writer.watch?.stop();
           writer.terminate();
           closing = Math.max(0, closing - 1);
           zipError ||= !!error;
@@ -3688,6 +3787,8 @@ function exportWindow(batch = false) {
         }
       };
       zip.onerror = () => {
+        writer.watch?.stop();
+        writer.onmessage = null;
         writer.terminate();
         zipError = true;
         closing = Math.max(0, closing - 1);
@@ -3703,13 +3804,19 @@ function exportWindow(batch = false) {
       closing++;
       ledger.dataset.closing = performance.now();
       status();
-      zip.postMessage({ archive: { end: true } });
+      const writer = zip;
+      writer.watch = watchJob(() => writer.onerror());
+      writer.postMessage({ archive: { end: true } });
     }
   }
   cancel = () => {
     dialog.oncancel = null;
     stopped = true;
     interrupted?.(Error("Canceled"));
+    if (resume && !busy) {
+      resume = false;
+      preview();
+    }
     archive();
     runner?.terminate();
     links.forEach(URL.revokeObjectURL);
@@ -3740,6 +3847,12 @@ function exportWindow(batch = false) {
   const start = async (files, retryIndex = null) => {
     if (running) return;
     running = true;
+    force = false;
+    if (batch) {
+      halt.hidden = false;
+      halt.disabled = false;
+      $("cancel").textContent = "Stop after current";
+    }
     let options = {
       format: $("format").value,
       quality: +$("quality").value / 100,
@@ -3772,6 +3885,7 @@ function exportWindow(batch = false) {
       el.textContent = "Rendering…";
       try {
         let item = batch ? (f.data ? f : await sourceFile(f)) : source;
+        if (force) throw Error("Stopped");
         if (batch && f.data)
           snapshot.crop =
             f === source ? state().g.crop : state().crops?.get(f) || full;
@@ -3779,20 +3893,53 @@ function exportWindow(batch = false) {
         const assets = usedAssets(snapshot),
           cached = batch ? null : await reusableFull(snapshot, item, assets);
         if (stopped) return;
+        if (force) throw Error("Stopped");
+        if (!cached && (busy || lastImage?.queued || draftPending)) {
+          stopRender();
+          $("activity").hidden = true;
+          resume = true;
+        }
         $("frame").dataset.exportSource = cached ? "refined" : "render";
         let blob = await new Promise((resolve, reject) => {
-          interrupted = reject;
-          runner = worker();
-          runner.onerror = (e) => reject(Error(e.message || "Render failed"));
-          runner.onmessage = ({ data }) =>
-            data.error ? reject(Error(data.error)) : resolve(data.blob);
-          runner.postMessage({
-            graph: snapshot,
-            full: cached,
-            source: cached ? null : item,
-            options,
-            assets: cached ? {} : assets,
-          });
+          const active = (runner = worker());
+          let done = false;
+          const guard = watchJob((err) => finish(err));
+          function finish(error, blob) {
+            if (done) return;
+            done = true;
+            guard.stop();
+            active.onmessage = active.onerror = null;
+            active.terminate();
+            interrupted = null;
+            runner = null;
+            if (error) reject(error);
+            else resolve(blob);
+          }
+          interrupted = finish;
+          active.onerror = (e) => finish(Error(e.message || "Render failed"));
+          active.onmessage = ({ data }) => {
+            if (done || active !== runner) return;
+            if (data.progress != null) {
+              guard.beat();
+              el.textContent = "Rendering " + data.progress + "%";
+              return;
+            }
+            if (data.error || !data.blob)
+              finish(Error(data.error || "No image returned"));
+            else finish(null, data.blob);
+          };
+          try {
+            active.postMessage({
+              heartbeat: true,
+              graph: snapshot,
+              full: cached,
+              source: cached ? null : item,
+              options,
+              assets: cached ? {} : assets,
+            });
+          } catch (e) {
+            finish(e);
+          }
         });
         if (stopped) return;
         const name =
@@ -3811,6 +3958,7 @@ function exportWindow(batch = false) {
         links.push(a.href);
         el.replaceChildren(a);
       } catch (e) {
+        if (stopped) return;
         errors++;
         failed.set(i, f);
         el.textContent = e.message;
@@ -3820,6 +3968,11 @@ function exportWindow(batch = false) {
       }
     }
     running = false;
+    halt.hidden = true;
+    if (resume && !busy) {
+      resume = false;
+      preview();
+    }
     if (!stopped) {
       archive();
       $("cancel").textContent = "Done";
@@ -3927,6 +4080,14 @@ const actions = {
     ),
 };
 function execute(c) {
+  if (c.id === "remove" && !trial) {
+    const row = document.activeElement?.closest("#layers .layer[data-uid]");
+    if (row && row.dataset.parent == null) {
+      removeLayer(row.dataset.uid);
+      focusLayer();
+      return;
+    }
+  }
   if (c.scope === "Layer" && (!selected || trial || maskIndex != null)) return;
   if (actions[c.id]) actions[c.id]();
   else $(c.id)?.click();

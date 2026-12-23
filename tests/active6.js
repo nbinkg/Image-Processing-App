@@ -63,15 +63,14 @@ try {
     };
     const post = Worker.prototype.postMessage;
     Worker.prototype.postMessage = function (message, ...args) {
-      if (message.graph && !message.draft) {
+      if (message.graph && !message.options && !message.draft) {
         window.lastRequest = message;
-        this.addEventListener(
-          "message",
-          (e) => {
-            window.response = e.data;
-          },
-          { once: true },
-        );
+        const complete = ({ data }) => {
+          if (data.token !== message.token || !(data.img || data.error)) return;
+          this.removeEventListener("message", complete);
+          if (window.lastRequest === message) window.response = data;
+        };
+        this.addEventListener("message", complete);
       }
       return post.call(this, message, ...args);
     };

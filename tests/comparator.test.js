@@ -48,7 +48,7 @@ import fs from "node:fs";
 import { randomUUID } from "node:crypto";
 test("missing manifest invalidates an old receipt in both CLIs", () => {
   const id = "test-" + randomUUID().slice(0, 10),
-    root = "qa/v10/runs/" + id;
+    root = "qa/v101/runs/" + id;
   fs.mkdirSync(root, { recursive: true });
   try {
     for (const args of [
@@ -85,7 +85,7 @@ import { encode } from "fast-png";
 import { graph, layer } from "../app/src/graph.js";
 test("synthetic CLI through matrix, summary and HTML keeps ROI, unknown state and native counts distinct", () => {
   const runId = "syn-" + randomUUID().slice(0, 10),
-    root = "qa/v10/runs/" + runId,
+    root = "qa/v101/runs/" + runId,
     id = "effect:exposure";
   const input = {
       width: 17,

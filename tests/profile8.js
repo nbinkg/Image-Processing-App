@@ -162,25 +162,37 @@ try {
   assert.equal(colors.length, 18);
   assert.deepEqual(colors, Object.values(palettes)[0]);
   await png("Adaptive actual palette", hash(adaptiveImage.data));
+  // An adaptive swatch can receive zero pixels. Exercise one with real
+  // coverage so that a successful edit must change the downloaded image.
+  const freq = new Map();
+  for (let j = 0; j < adaptiveImage.data.length; j += 4) {
+    const rgb =
+      "#" + Buffer.from(adaptiveImage.data.subarray(j, j + 3)).toString("hex");
+    if (adaptiveImage.data[j + 3] === 255)
+      freq.set(rgb, (freq.get(rgb) || 0) + 1);
+  }
+  const used = colors.indexOf([...freq].sort((a, b) => b[1] - a[1])[0][0]);
+  assert.ok(used >= 0);
   const code = async (v) => {
     await p.fill("[data-swatch-code]", v);
     await p.keyboard.press("Tab");
     await ready();
   };
-  await p.focus('[data-swatch="1"]');
+  await p.focus('[data-swatch="' + used + '"]');
   await code("rgb(3, 42, 255)");
   const expected = colors.slice();
-  expected[1] = "#032aff";
+  expected[used] = "#032aff";
   assert.deepEqual(await resolved(), expected);
   await click("#undo");
   await ready();
   assert.deepEqual((await project()).layers, adaptive.layers);
-  await p.focus('[data-swatch="1"]');
+  await p.focus('[data-swatch="' + used + '"]');
   await code("#032aff");
   const custom = await project();
   assert.equal(custom.layers[0].params.Palette, "Custom");
   assert.deepEqual(custom.layers[0].params.Swatches, expected);
   const edited = hash(render(src, unpack(custom).g).data);
+  assert.notEqual(edited, hash(adaptiveImage.data));
   await png("Edited palette", edited);
   await click("#clear");
   await upload("#open", {
@@ -236,7 +248,7 @@ try {
   await click("[data-op=reset]");
   await png("reset", hash(input.data));
   fs.writeFileSync(
-    "qa/v10/offline8.json",
+    "qa/v101/offline8.json",
     JSON.stringify({ browser: b.version(), rows }, null, 2),
   );
 } finally {

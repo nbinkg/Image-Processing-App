@@ -23,7 +23,8 @@ jobs:
       - run: npm run flows
       - run: node tests/flows5.js
       - run: node tests/boundaries.js
-      - run: npm run qa
+      - run: node tests/watch101.js
+      - run: node tests/crop10.js
       - run: node tests/panels5.js
       - run: node tests/interactions6.js
       - run: node tests/state6.js
@@ -33,7 +34,7 @@ jobs:
           RASTER_PARALLEL: "0"
         run: |
           npm run qa:full
-          node scripts/review7.js
+          node scripts/core101.js
           node tests/profile8.js
           node tests/polish7.js
           node tests/night7.js
@@ -45,4 +46,4 @@ jobs:
           name: raster-offline-qa
           path: |
             Raster.html
-            qa/v10/
+            qa/v101/runs/ci-${{ github.run_id }}/

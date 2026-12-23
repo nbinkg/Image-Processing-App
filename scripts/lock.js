@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
-import { recipes } from "../app/src/recipes.js";
+import { catalog as recipes } from "../app/src/recipes.js";
 import { specs } from "../app/src/spec.js";
 export const sha = (v) => createHash("sha256").update(v).digest("hex");
 export const lock = {
@@ -42,7 +42,7 @@ export const lock = {
 };
 if (process.argv.includes("--freeze"))
   fs.writeFileSync(
-    "qa/v10/lock.json",
+    "qa/v101/lock.json",
     JSON.stringify({ ...lock, frozenAt: new Date().toISOString() }, null, 2),
     { flag: "wx" },
   );

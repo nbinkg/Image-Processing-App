@@ -804,8 +804,15 @@ export function inactive(id, key, p) {
   if (id === 49 && key === "Background" && !p.BackgroundAlpha)
     return "Increase background opacity.";
   if (id === 49 && key === "AxisAngle" && !p.Axes) return "Enable axes.";
-  if (id === 40 && p.Stretch === 1 && ["CenterX", "CenterY"].includes(key))
-    return "Change stretch.";
+  if (
+    id === 40 &&
+    !p.RedX &&
+    !p.BlueX &&
+    !p.RedY &&
+    !p.BlueY &&
+    ["CenterX", "CenterY", "Stretch"].includes(key)
+  )
+    return "Set a channel offset first.";
   if (
     id === 55 &&
     ((key === "FiberColor" && !p.FiberAmount) ||
@@ -1656,3 +1663,82 @@ extend(
 
 specs[7].controls.Black.max = 255;
 specs[7].controls.White.min = 0;
+
+// Raster 1.01. Screen space on new layers is independent of the original
+// fold/warp model. Older saved settings are read by the migration path.
+extend(
+  42,
+  {
+    Refraction: n(1.16, 1, 2.4),
+    Clarity: n(0.66),
+    Reflection: n(0),
+    Proximity: n(0.04, 0, 0.8),
+    Quality: int(12, 4, 32),
+  },
+  11,
+);
+const glass = specs[42].controls;
+for (const k of ["CenterX", "CenterY"])
+  Object.assign(glass[k], {
+    min: -2,
+    max: 2,
+    label: k.replace("Center", "Position "),
+  });
+for (const k of ["TiltX", "TiltY"])
+  Object.assign(glass[k], { min: -180, max: 180, step: 0.01, unit: "°" });
+Object.assign(glass.Chroma, { step: 0.01, unit: "" });
+glass.Stone.options =
+  "Crystal|Prism|Diamond|Drop|Quartz|Kaleidoscope|Strips|Wedge|Ball|Rod|Lens|Melted glass".split(
+    "|",
+  );
+initial(42, {
+  Stone: "Crystal",
+  CenterX: -0.41,
+  CenterY: -0.02,
+  Scale: 2.52,
+  Facets: 11,
+  Irregularity: 0.76,
+  Seed: 22,
+  Roundness: 0.5,
+  TiltX: -85,
+  TiltY: -15,
+  Chroma: 0.33,
+});
+initial(40, {
+  Distance: 0,
+  RedX: 0.2,
+  BlueX: 0.2,
+  Stretch: 1.3,
+  CenterX: 0,
+  CenterY: 0.5,
+});
+Object.assign(specs[40].controls.Stretch, { min: -2, max: 5 });
+for (const key of ["RedX", "RedY", "BlueX", "BlueY"])
+  specs[40].controls[key].step = 0.001;
+for (const k of ["Red", "Green", "Blue"]) {
+  Object.assign(specs[8].controls[k + "Midpoint"], {
+    min: 0,
+    max: 1,
+    value: 0,
+  });
+  specs[8].controls[k].value = 1;
+}
+choices(30, "Distance", "OKLab");
+initial(30, { Distance: "OKLab" });
+extend(23, { HighlightBoost: n(0), ColorAmount: n(1) }, 11);
+extend(
+  20,
+  { GrainStock: opt("Raster|Fuji Pro 160S|Agfa APX 400|Agfa HDC 100") },
+  11,
+);
+extend(58, { InkScatter: n(0.125, 0, 0.4, 0.005) }, 11);
+specs[25].controls.Radius.max = 2;
+Object.assign(specs[28].controls.Wobble, { max: 2 });
+for (const k of ["RedX", "BlueX"])
+  specs[40].controls[k].label = k.slice(0, -1) + " offset";
+for (const k of ["RedY", "BlueY", "Distance", "Angle"])
+  specs[40].controls[k].label += " · Raster";
+specs[42].description =
+  "Refract a bounded glass surface with dispersion, reflection and lens sampling.";
+specs[40].description =
+  "Radial red and blue offsets around an optical center. Directional controls are Raster extras.";

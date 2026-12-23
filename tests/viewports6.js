@@ -55,7 +55,7 @@ try {
       if (width === 390 && [2, 30, 35].includes(id))
         await p
           .locator("#inspector")
-          .screenshot({ path: "qa/v10/panels/" + id + "-mobile.png" });
+          .screenshot({ path: "qa/v101/panels/" + id + "-mobile.png" });
     }
   }
   report("viewports.json", rows);

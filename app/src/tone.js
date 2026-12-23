@@ -62,7 +62,7 @@ export function zoneWeights(ev, p) {
   });
   return [1 - s[0], s[0] - s[1], s[1] - s[2], s[2] - s[3], s[3]];
 }
-function lab(r, g, b) {
+export function lab(r, g, b) {
   let l = Math.cbrt(0.41222147 * r + 0.53633254 * g + 0.05144599 * b),
     m = Math.cbrt(0.2119035 * r + 0.68069955 * g + 0.10739695 * b),
     s = Math.cbrt(0.08830246 * r + 0.28171884 * g + 0.6299787 * b);
@@ -394,8 +394,28 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
         );
     }
     if (id === 20 || id === 76) {
-      let size = grainSize;
+      const profile = p.GrainStock;
+      let size =
+        grainSize *
+        (profile === "Fuji Pro 160S"
+          ? 0.86
+          : profile === "Agfa APX 400"
+            ? 1.4
+            : profile === "Agfa HDC 100"
+              ? 1.12
+              : 1);
       a = rand(Math.floor(x / size), Math.floor(z / size), p.Seed) - 0.5;
+      if (profile && profile !== "Raster") {
+        // Independently synthesized emulsions. A second grain octave avoids
+        // aliasing stocks with the same pitch on small images.
+        const fine = rand(x, z, p.Seed + 79) - 0.5;
+        a =
+          profile === "Fuji Pro 160S"
+            ? a * 0.66 + fine * 0.22
+            : profile === "Agfa APX 400"
+              ? a * 1.14 + fine * 0.19
+              : a * 0.93 + fine * 0.11;
+      }
       if (p.Crystals)
         a = mix(a, Math.sign(a) * Math.sqrt(Math.abs(a) * 0.5), p.Crystals);
     }
@@ -470,6 +490,12 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
           {
             const q = ["Red", "Green", "Blue"][k],
               m = p[q + "Midpoint"];
+            if (!p.legacy10) {
+              v =
+                255 *
+                clamp(m + (u - m) * p[q]) ** (1 / p.Gamma / p[q + "Gamma"]);
+              break;
+            }
             v =
               255 *
               u ** (Math.log(0.5) / Math.log(m) / p.Gamma / p[q + "Gamma"]) *

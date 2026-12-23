@@ -12,7 +12,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import { lock, sha } from "../scripts/lock.js";
 const { frozenAt, ...expected } = JSON.parse(
-  fs.readFileSync("qa/v10/lock.json"),
+  fs.readFileSync("qa/v101/lock.json"),
 );
 assert.deepEqual(lock, expected);
 const server = await createServer({
@@ -33,7 +33,7 @@ try {
       async (data) => {
         const { graph, layer } = await import("/src/graph.js");
         const { specs } = await import("/src/spec.js");
-        const { recipes } = await import("/src/recipes.js");
+        const { catalog:recipes } = await import("/src/recipes.js");
         const { pixels } = await import("/src/io.js");
         const job = new Worker("/src/worker.js", { type: "module" });
         const run = (msg) =>
@@ -88,9 +88,9 @@ try {
       "data:image/png;base64," + bytes.toString("base64"),
     );
     rows[name] = { source: sha(bytes), ...results };
-    assert.equal(Object.keys(results.results).length, 220);
+    assert.equal(Object.keys(results.results).length, 221);
     assert.ok(Object.values(results.results).every((r) => !r.delta));
-    console.log(name, "220 preview / PNG byte checks");
+    console.log(name, "221 preview / PNG byte checks");
   }
   fs.writeFileSync(
     resultsRoot + "workers.json",

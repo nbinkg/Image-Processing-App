@@ -51,7 +51,8 @@ html = html
       notices.replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
       "</pre></body>",
   );
-assert.equal(Object.keys(thumbs).length, 361);
+assert.equal(Object.keys(thumbs).length, 362);
+assert.ok(thumbs.p144);
 assert.match(html, /globalThis.__RASTER_OFFLINE__=/);
 let hashes = fs.existsSync(
   "effect-still-codex-handoff-v2-qa/reference-manifest.json",

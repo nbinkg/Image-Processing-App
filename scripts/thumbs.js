@@ -1,6 +1,6 @@
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import originals from "../app/src/originals.json" with { type: "json" };
-import { recipes } from "../app/src/recipes.js";
+import { catalog as recipes } from "../app/src/recipes.js";
 import { graph, layer, pack, group, validate } from "../app/src/graph.js";
 import { specs } from "../app/src/spec.js";
 import { render } from "../app/src/render.js";

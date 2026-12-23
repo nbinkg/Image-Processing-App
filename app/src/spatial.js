@@ -430,11 +430,21 @@ function tape(d, w, h, p) {
           p.Sharpening * (c - (left + right) / 2) +
           (c - left) * p.Ringing;
         const offset =
-          pitch * (p.ColorDelay + (k - 1) * (p.Fringing + p.ColorShift * 3)) +
+          pitch *
+            (p.ColorDelay +
+              (k - 1) * (p.Fringing + (p.legacy10 ? p.ColorShift * 3 : 0))) +
           (k - 1) * p.Bleed;
         color[k] = mix(
           sample[k],
-          channelAt(d, w, h, u - offset, v, k, f),
+          channelAt(
+            d,
+            w,
+            h,
+            u - offset,
+            v - (p.legacy10 ? 0 : p.ColorShift * pitch),
+            k,
+            f,
+          ),
           p.ColorBlend,
         );
       }
@@ -468,7 +478,13 @@ function scanPaper(d, w, h, p) {
       const t = rand(Math.floor(x / tex), Math.floor(y / tex), p.Seed) - 0.5,
         f = Math.sin(x * frequency * 0.07 + Math.cos(y * frequency * 0.13)),
         g = Math.cos(y * frequency * 0.11 + Math.sin(x * frequency * 0.09)),
-        relief = (t * 24 + 5 * f * g) * (p.Mode === "White" ? 1 : -1);
+        relief =
+          (t * 24 +
+            5 *
+              (p.legacy10
+                ? f * g
+                : Math.sin(x / (tex * 43)) * Math.cos(y / (tex * 23)))) *
+          (p.Mode === "White" ? 1 : -1);
       for (let k = 0; k < 3; k++) {
         const src = channelAt(d, w, h, x + amp * f, y + amp * g, k, d[i + k]);
         const z = (src / 255 - 0.5) * 2;
@@ -490,6 +506,36 @@ function scanPaper(d, w, h, p) {
 
 export function spatial(id, d, w, h, p, base, assets) {
   if (id === 28 && !p.legacy9) return tape(d, w, h, p);
+  if (id === 42 && !p.legacy10) return glass(d, w, h, p);
+  if (id === 40 && !p.legacy10) {
+    if (!(p.RedX || p.RedY || p.BlueX || p.BlueY || p.Distance)) return d;
+    const out = d.slice(),
+      cx = w * p.CenterX - 0.5,
+      cy = h * p.CenterY - 0.5;
+    // The signed ratio changes magnification around the optical centre.
+    // The optional Raster directional shift remains in absolute pixels.
+    const gain = 0.1 * Math.exp(p.Stretch),
+      dx = p.Distance * Math.cos(p.Angle * rad),
+      dy = p.Distance * Math.sin(p.Angle * rad);
+    for (let k = 0; k < 3; k += 2) {
+      const scale = (k ? p.BlueX : p.RedX) * gain,
+        ox = (1 - k) * dx,
+        oy = (1 - k) * dy + h * (k ? p.BlueY : p.RedY);
+      if (!scale && !ox && !oy) continue;
+      for (let y = 0, i = 0; y < h; y++)
+        for (let x = 0; x < w; x++, i += 4)
+          out[i + k] = channelAt(
+            d,
+            w,
+            h,
+            x + (x - cx) * scale + ox,
+            y + (y - cy) * scale + oy,
+            k,
+            d[i + k],
+          );
+    }
+    return out;
+  }
   if (id === 36) return jpeg(d, w, h, p);
   const map = id === 44 || p.Map === "Scan" ? sampler(w, h, p, assets) : null;
 
@@ -946,7 +992,11 @@ export function print(id, d, w, h, p, base, assets, blend) {
       ? clamp(Math.min(v - lo, hi - v) / p.Shoulder + 0.5)
       : Number(v >= lo && v <= hi);
   }
-  const lookup = scan && scanIndex(w, h, p, scan);
+  const bitmap =
+    id === 75 && !p.legacy10 && (p.Source === "Scan" || p.Source === "Base");
+  const lookup = bitmap
+    ? scanIndex(w, h, p, scan ?? { width: w, height: h })
+    : scan && scanIndex(w, h, p, scan);
   const mixer = id === 75 ? transfer(p.MixCurve) : null;
   const at = (x, y) =>
     4 * (clamp(Math.round(y), h - 1) * w + clamp(Math.round(x), w - 1));
@@ -1057,7 +1107,28 @@ export function print(id, d, w, h, p, base, assets, blend) {
             : 0.5 +
               clamp(0.5 + (texture - 0.5) * p.GrainContrast) * 0.25 -
               0.125;
-          const amount = density(weights, at(x + dx, y + dy), grainValue);
+          let amount;
+          if (p.legacy10 || !(dx % 1 || dy % 1))
+            amount = density(weights, at(x + dx, y + dy), grainValue);
+          else {
+            // Register the separated ink plane, not the encoded source.
+            const a = Math.floor(dx),
+              b = Math.floor(dy),
+              u = dx - a,
+              v = dy - b;
+            const plane = (xx, yy) =>
+              density(weights, at(x + xx, y + yy), grainValue);
+            amount = mix(
+              mix(plane(a, b), plane(a + 1, b), u),
+              mix(plane(a, b + 1), plane(a + 1, b + 1), u),
+              v,
+            );
+          }
+          // Approximate limited contrast of printed spot colour. Zero-alpha
+          // paper never receives a wash from a missing sample.
+          if (!p.legacy10 && p.InkScatter && (ink[0] || ink[1] || ink[2])) {
+            amount *= 1 - p.InkScatter;
+          }
           r *= mix(1, ink[0] / 255, amount);
           g *= mix(1, ink[1] / 255, amount);
           b *= mix(1, ink[2] / 255, amount);
@@ -1086,7 +1157,10 @@ export function print(id, d, w, h, p, base, assets, blend) {
         let xx = (x - w / 2) * cos + (y - h / 2) * sin + w / 2,
           yy = (y - h / 2) * cos - (x - w / 2) * sin + h / 2,
           t = lum(d, i) / 255;
-        if (!p.legacy9 && p.Source !== "Scan") {
+        if (bitmap) {
+          xx += 0.5 * (cos + sin);
+          yy += 0.5 * (cos - sin);
+        } else if (!p.legacy9 && p.Source !== "Scan") {
           const size = Math.max(w, h);
           const fill =
             p.Fit === "Fill" && p.Source !== "Base" && p.Source !== "Frame";
@@ -1099,7 +1173,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
             yy = ((yy % h) + h) % h;
           } else if (xx < 0 || xx >= sx || yy < 0 || yy >= sy) continue;
         }
-        let z = p.Source === "Scan" ? lookup(xx, yy) : at(xx, yy);
+        let z = bitmap || p.Source === "Scan" ? lookup(xx, yy) : at(xx, yy);
         if (z < 0) continue;
         if (
           p.Source === "Frame" &&
@@ -1369,4 +1443,178 @@ export function print(id, d, w, h, p, base, assets, blend) {
       }
     }
   return o;
+}
+
+// A finite projected glass surface. The polygon support and its inward
+// normals share a local coordinate frame. Tilt changes path length as well
+// as the silhouette. This is an independent thin-lens approximation.
+function glass(d, w, h, p) {
+  const out = d.slice(),
+    scale = Math.min(w, h) * p.Scale * 0.5,
+    cx = (w - 1 + p.CenterX * w) / 2,
+    cy = (h - 1 - p.CenterY * h) / 2,
+    roll = rad * p.Spin,
+    cs = Math.cos(roll),
+    sn = Math.sin(roll),
+    tx = p.TiltX * rad,
+    ty = p.TiltY * rad,
+    sx = 0.72 + 0.28 * Math.abs(Math.cos(ty)),
+    sy = 0.72 + 0.28 * Math.abs(Math.cos(tx)),
+    pitch = (Math.PI * 2) / p.Facets,
+    n = p.Refraction,
+    refract = 1 - 1 / n,
+    spread = p.Chroma * 0.13,
+    samples = p.Quality,
+    aperture = Array.from({ length: samples }, (_, i) => {
+      const radius = Math.sqrt((i + 0.5) / samples),
+        angle = i * 2.399963229728653;
+      return [radius * Math.cos(angle), radius * Math.sin(angle)];
+    }),
+    cut = Array.from({ length: p.Facets }, (_, j) => {
+      const angle =
+        pitch * (j + (rand(j, 7, p.Seed) - 0.5) * p.Irregularity * 0.8);
+      return [
+        Math.cos(angle),
+        Math.sin(angle),
+        1 - p.Irregularity * rand(j, 1, p.Seed) * 0.42,
+      ];
+    });
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      if (!d[i + 3]) continue;
+      const u = ((x - cx) * cs + (y - cy) * sn) / (scale * sx),
+        v = ((y - cy) * cs - (x - cx) * sn) / (scale * sy);
+      if (Math.abs(u) > 1.5 || Math.abs(v) > 1.5) continue;
+      const r = Math.hypot(u, v),
+        a = Math.atan2(v, u),
+        f = Math.floor(a / pitch + 0.5),
+        theta = a - f * pitch,
+        [ax, ay, z] = cut[(f + p.Facets) % p.Facets],
+        edge = (r * Math.cos(theta)) / Math.cos(pitch / 2),
+        facet = mix(edge, r, p.Roundness);
+      let boundary = facet,
+        gx = ax * z,
+        gy = ay * z,
+        path = 1,
+        fold = 0;
+      switch (p.Stone) {
+        case "Crystal": {
+          const ridge = Math.abs(v) + 0.42 * Math.abs(u);
+          boundary = Math.max(facet * 0.88, ridge, Math.abs(u) * 1.26);
+          const slope = facet < 0.43 ? 0.33 : 1;
+          gx *= slope;
+          gy *= slope;
+          path = 1.22 - 0.56 * facet;
+          break;
+        }
+        case "Prism":
+          boundary = Math.max(0.5 - v, Math.abs(u) * 1.1547 + v * 0.667);
+          gx = v < -0.18 ? 0 : Math.sign(u);
+          gy = v < -0.18 ? -1 : 0.5;
+          break;
+        case "Diamond":
+          boundary = Math.abs(u) * 0.96 + Math.abs(v) * 0.84;
+          path = boundary < 0.34 ? 0.08 : boundary < 0.72 ? 0.77 : 1.62;
+          break;
+        case "Drop":
+          boundary = Math.hypot(u / (0.74 + 0.28 * v), v);
+          gx = u * (1.7 - v);
+          gy = v - 0.29;
+          break;
+        case "Quartz":
+          boundary = Math.max(
+            Math.abs(u) * 1.5,
+            Math.abs(v) + Math.abs(u) * 0.44,
+          );
+          gx = Math.sign(u) * (0.25 + z);
+          gy *= 0.45;
+          break;
+        case "Kaleidoscope":
+          fold = 1;
+          boundary = facet;
+          break;
+        case "Strips": {
+          boundary = Math.max(Math.abs(u), Math.abs(v));
+          let t = u * p.Facets;
+          gx = (t - Math.floor(t) - 0.5) * 2;
+          gy = 0;
+          path = 0.65;
+          break;
+        }
+        case "Wedge":
+          boundary = Math.max(Math.abs(u), Math.abs(v));
+          gx = 0.7;
+          gy = 0.16;
+          path = 0.8 + 0.6 * u;
+          break;
+        case "Ball":
+          boundary = r;
+          gx = u;
+          gy = v;
+          path = 1.9 / Math.sqrt(Math.max(0.12, 1 - r * r));
+          break;
+        case "Rod":
+          boundary = Math.hypot(
+            u * 2.5,
+            Math.max(0, Math.abs(v) - 0.65) * 2.86,
+          );
+          gx = 3 * u;
+          gy = 0.09 * v;
+          break;
+        case "Lens":
+          boundary = r;
+          gx = u;
+          gy = v;
+          path = 1.6 - 0.55 * r * r;
+          break;
+        case "Melted glass":
+          boundary = r + 0.07 * Math.sin(5 * a + u * 3);
+          gx = Math.sin(4 * u + Math.cos(v * 6));
+          gy = Math.cos(5 * v + Math.sin(u * 7));
+          break;
+      }
+      const cover = clamp((1 - boundary) * scale + 0.5);
+      if (!cover) continue;
+      gx+=(ax*z-.5)*p.Irregularity*.12; gy+=(ay*z-.5)*p.Irregularity*.12;
+      const round = p.Roundness * 0.36;
+      gx = mix(gx, u, round) + Math.sin(ty) * 0.46;
+      gy = mix(gy, v, round) - Math.sin(tx) * 0.46;
+      const dx = (gx * cs - gy * sn) * scale,
+        dy = (gx * sn + gy * cs) * scale,
+        dist = path * (1 + p.Proximity),
+        px = fold ? cx + scale * r * Math.cos(Math.abs(theta) + roll) : x,
+        py = fold ? cy + scale * r * Math.sin(Math.abs(theta) + roll) : y,
+        reflection = p.Reflection * (0.25 + 0.75 * clamp(boundary) ** 4),
+        blurRadius =
+          (1 - p.Clarity) ** 2 * (0.013 + 0.065 * p.Proximity) * scale,
+        taps = blurRadius > 0.03 ? samples : 1;
+      for (let k = 0; k < 3; k++) {
+        const travel = dist * (refract + (k - 1) * spread),
+          ox = px - dx * travel,
+          oy = py - dy * travel,
+          fallback = d[i + k];
+        let sum = 0;
+        for (let j = 0; j < taps; j++) {
+          const pair = aperture[j];
+          sum += channelAt(
+            d,
+            w,
+            h,
+            ox + pair[0] * blurRadius,
+            oy + pair[1] * blurRadius,
+            k,
+            fallback,
+          );
+        }
+        let value = sum / taps;
+        if (reflection)
+          value = mix(
+            value,
+            channelAt(d, w, h, px + dx * dist, py + dy * dist, k, fallback),
+            reflection,
+          );
+        out[i + k] = mix(fallback, value, cover);
+      }
+    }
+  return out;
 }

@@ -1,7 +1,7 @@
 import contract from "./recipe-settings.json" with { type: "json" };
 import { layer, group, graph, validate } from "./graph.js";
 import { names, specs, defaults } from "./spec.js";
-export const factoryVersion = 10;
+export const factoryVersion = 11;
 export const resetDefaults = (id) => defaults(id);
 export function resolveFactory(ref, book = contract, action = "add") {
   if (book.version !== factoryVersion)
@@ -107,3 +107,15 @@ export const recipes = names[1].map(([name, category, ref], i) => ({
   ref,
   node: resolveFactory(ref).node,
 }));
+
+// The native-reference set remains 143. The extra local original has its
+// own graph and thumbnail, and does not share an editable object with Teal.
+import bridgland from "./bridgland.json" with { type: "json" };
+export const rasterOriginal = {
+  name: "BridglandDamnman",
+  ref: "raster:bridglanddamnman",
+  number: 144,
+  category: "Raster Original",
+  node: bridgland,
+};
+export const catalog = [...recipes, rasterOriginal];
