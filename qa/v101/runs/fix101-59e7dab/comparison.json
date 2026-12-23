@@ -1,0 +1,398 @@
+{
+  "baseline": "59e7dabff94c1c4a206a25f37b4de62e0a1e1d78",
+  "build": "5554b8a885d5de31d67854885d376b75def17c08d5f26e17e923e652dca182fe",
+  "rendererLock": "3eebce950c2e588365a1495bce1aa5b3ec6963f5bc1ff4421edf83941cee09c7",
+  "consumers": {
+    "effect:star glow": [
+      [
+        "preset:chromatic light streaks",
+        "Star"
+      ],
+      [
+        "preset:y2k street",
+        "Star"
+      ],
+      [
+        "preset:y2k summer",
+        "Star"
+      ],
+      [
+        "preset:teleshopping",
+        "Star"
+      ],
+      [
+        "preset:night vision",
+        "Star"
+      ],
+      [
+        "preset:infrared pink",
+        "Star"
+      ],
+      [
+        "preset:hrungy light glow",
+        "Star"
+      ],
+      [
+        "preset:star burst",
+        "Star"
+      ]
+    ],
+    "effect:bloom": [
+      [
+        "preset:pink paint brush",
+        "Clip"
+      ],
+      [
+        "preset:old painting",
+        "Clip"
+      ],
+      [
+        "preset:y2k flash",
+        "Clip"
+      ],
+      [
+        "preset:soft editorial",
+        "Clip"
+      ],
+      [
+        "preset:twin peaks",
+        "Clip"
+      ],
+      [
+        "preset:night vision",
+        "Clip"
+      ],
+      [
+        "preset:pink led",
+        "Clip"
+      ],
+      [
+        "preset:neon split",
+        "Clip"
+      ],
+      [
+        "preset:vintage soft focus film",
+        "Clip"
+      ],
+      [
+        "preset:a kind of blue",
+        "Clip"
+      ],
+      [
+        "preset:handheld portra",
+        "Clip"
+      ],
+      [
+        "preset:cute fungus",
+        "Clip"
+      ],
+      [
+        "preset:thermal camera",
+        "Clip"
+      ],
+      [
+        "preset:bronze vessel",
+        "Clip"
+      ],
+      [
+        "preset:msx ascii",
+        "Clip"
+      ]
+    ],
+    "effect:dither": [
+      [
+        "preset:faded copy",
+        "Custom"
+      ],
+      [
+        "preset:receipt scans",
+        "Custom"
+      ],
+      [
+        "preset:receipt",
+        "Custom"
+      ],
+      [
+        "preset:vintage poster",
+        "Sunset"
+      ],
+      [
+        "preset:scribble",
+        "Custom"
+      ],
+      [
+        "preset:gameboy camera",
+        "Custom"
+      ],
+      [
+        "preset:hrungy light glow",
+        "Custom"
+      ],
+      [
+        "preset:scribble frames",
+        "Custom"
+      ],
+      [
+        "preset:bvel wave",
+        "Adaptive"
+      ],
+      [
+        "preset:bvel wave",
+        "Custom"
+      ],
+      [
+        "preset:blue steel",
+        "Adaptive"
+      ],
+      [
+        "preset:bad signal",
+        "Custom"
+      ],
+      [
+        "preset:ps1",
+        "Adaptive"
+      ],
+      [
+        "preset:grunge dither",
+        "Custom"
+      ],
+      [
+        "preset:nokia 3310",
+        "Adaptive"
+      ],
+      [
+        "preset:digital gobelen",
+        "Sunset"
+      ],
+      [
+        "preset:grunge",
+        "Custom"
+      ]
+    ],
+    "effect:crystal prism": [
+      [
+        "preset:kaleidoscope",
+        "Kaleidoscope"
+      ],
+      [
+        "preset:prism streak",
+        "Strips"
+      ]
+    ]
+  },
+  "scenes": {
+    "prism8": {
+      "input": "e27ef7e7a519534c706068e3cb6cb43894786558e972cccd0a65551d7b1a59e5",
+      "width": 107,
+      "height": 151,
+      "reopen": 222,
+      "changes": {},
+      "teal": {
+        "preset:teal and peach": "a7b94efa0be79e5881638dcd972ea6f4eaf89e948624d21cc3e993da5a91699d",
+        "raster:bridglanddamnman": "1385614661ad8edcb20abf6909337316f351df6af705d2b4a8c146f965ab3799",
+        "original:teal and peach": "1385614661ad8edcb20abf6909337316f351df6af705d2b4a8c146f965ab3799"
+      },
+      "digest": "0c963166b1a569c475a9f1ccd9395c2c5ed50b9bac90c939995f3b9055d7b0b1"
+    },
+    "hold101": {
+      "input": "46ef16019923b2f2e2b90fc63211ddeaed69ac4ef011e5d27d0ed9e25b02f992",
+      "width": 59,
+      "height": 79,
+      "reopen": 222,
+      "changes": {},
+      "teal": {
+        "preset:teal and peach": "1870411604a441f44ce2afc6de2191e473c984d7c21158639f0bd4e2dd1bd9fe",
+        "raster:bridglanddamnman": "739ee6545f7c03433b14cbefa24c833d71f5758f221d40797709449664eb34c2",
+        "original:teal and peach": "739ee6545f7c03433b14cbefa24c833d71f5758f221d40797709449664eb34c2"
+      },
+      "digest": "b83b06fefec57edecc52cb8acde4ac4178a37cbe59f0eb58cc5076885c954098"
+    },
+    "lab101": {
+      "input": "3c8045da73f99c13f34e51ded0a466764be9bf5e3fd12d4257fe7d35fb3f9782",
+      "width": 256,
+      "height": 192,
+      "reopen": 222,
+      "changes": {},
+      "teal": {
+        "preset:teal and peach": "f5c06018a95ce043236d79b065bd633887e394693fa92f2cac05f5778c238ea9",
+        "raster:bridglanddamnman": "9446cc94cee3685884220f41a2bf5af1167e96720f2d08988b9f6262d9a121a1",
+        "original:teal and peach": "9446cc94cee3685884220f41a2bf5af1167e96720f2d08988b9f6262d9a121a1"
+      },
+      "digest": "0f774016f79a2ac1cc93873dd0af4bc31b96cddb75bfb9418efa5560c0d34468"
+    }
+  },
+  "glass": [
+    {
+      "alpha": false,
+      "Stone": "Crystal",
+      "rgba": "4edbb574262ab11ed66985c2e4d2b2d743df6661cdb58898fa5e4b972c1cc5fc"
+    },
+    {
+      "alpha": false,
+      "Stone": "Prism",
+      "rgba": "8d95a2e048cbe710533eaeeb3ca494d7e89ed618e5a9d52021f27fe640baf39d"
+    },
+    {
+      "alpha": false,
+      "Stone": "Diamond",
+      "rgba": "46e93b6d43770ec2397e8f08379adca05bd3596410c1e8eada0bf0cc271b7d57"
+    },
+    {
+      "alpha": false,
+      "Stone": "Drop",
+      "rgba": "a18bbe2a96640176ea020bcdab3202147c100cf2a35fc37ed8332ebb94247776"
+    },
+    {
+      "alpha": false,
+      "Stone": "Quartz",
+      "rgba": "ad086fac0d045b43362a2c67ed3e9e4659a1732c4b6e773db96c8303ec6ea917"
+    },
+    {
+      "alpha": false,
+      "Stone": "Kaleidoscope",
+      "rgba": "90ca882a879ab1241cfdfadb3ccad98c428a01e726282563876327ebae56a472"
+    },
+    {
+      "alpha": false,
+      "Stone": "Strips",
+      "rgba": "1254a39c4722e3378ef832ce4e50c8adc500ed16d39686f215a46c4c6a4fb926"
+    },
+    {
+      "alpha": false,
+      "Stone": "Wedge",
+      "rgba": "a035131fb0e870bcd76fa7b27b07d590cf34cf405ff68162579595b5c8b02fac"
+    },
+    {
+      "alpha": false,
+      "Stone": "Ball",
+      "rgba": "2987de6baa4f30ef967f25a2f50c026e4d72a3cd7c1a6277f43bb440c8e109dc"
+    },
+    {
+      "alpha": false,
+      "Stone": "Rod",
+      "rgba": "54057bd2147cb26dee09b3a17e10219cb75a00d43741959fede3ed28d2cb21b0"
+    },
+    {
+      "alpha": false,
+      "Stone": "Lens",
+      "rgba": "5fd266d1f4d7d8355388f439566e31ae2db7205733439effd73ae9ab3d117f32"
+    },
+    {
+      "alpha": false,
+      "Stone": "Melted glass",
+      "rgba": "f26f4cb2e4b1971262f2b5d3840270f3b4773d02c8bade9fbce49a7652993831"
+    },
+    {
+      "alpha": true,
+      "Stone": "Crystal",
+      "rgba": "cad71af5546ea1a2133db395f0652a7ccee095becff9821f1dad99d243a0c679"
+    },
+    {
+      "alpha": true,
+      "Stone": "Prism",
+      "rgba": "c6c7f5790adcb881420c9a9579f7ba468ee5eff11645c0831849ddbae7756c2c"
+    },
+    {
+      "alpha": true,
+      "Stone": "Diamond",
+      "rgba": "9c64ff59b7a5c780058404e4954eae2a6671a2cabe41d01b7f59245360d3c8a6"
+    },
+    {
+      "alpha": true,
+      "Stone": "Drop",
+      "rgba": "1195a7f8097e0182af103c272e3025608f5d0b825bd048922145d0f03bb16edf"
+    },
+    {
+      "alpha": true,
+      "Stone": "Quartz",
+      "rgba": "3a5398207bcd1866becec9ec4e896dbe3002614807014c203d38a7c0ef698265"
+    },
+    {
+      "alpha": true,
+      "Stone": "Kaleidoscope",
+      "rgba": "7caefd89ef2110fdd13cbf77c6307cb7904c255eb7dd6c50c552174fa59fe854"
+    },
+    {
+      "alpha": true,
+      "Stone": "Strips",
+      "rgba": "2aa974bc0610902ac3f9589ee40db0c9036c7ca5c26be7b7c7e7cee6309a11a7"
+    },
+    {
+      "alpha": true,
+      "Stone": "Wedge",
+      "rgba": "1876ee52066d6d5549244f85d1ec263273d8ba4b68628cc05f9ac6de0e67ac9c"
+    },
+    {
+      "alpha": true,
+      "Stone": "Ball",
+      "rgba": "8c2bc2419e4ec2d9c421f797e93fa910b6009df0bdd65bd099ab15b9a3242e25"
+    },
+    {
+      "alpha": true,
+      "Stone": "Rod",
+      "rgba": "7b5ea7e66f3ed7a22f8a08f7e702a4b9506a60499e4a9e5336aa4f6ba2682ff4"
+    },
+    {
+      "alpha": true,
+      "Stone": "Lens",
+      "rgba": "cd5d1ca3c3c6fc08c0a6be139440f038b0b5a4d2aed95bce0db2e9112bc392b3"
+    },
+    {
+      "alpha": true,
+      "Stone": "Melted glass",
+      "rgba": "613d923be83653e27d297cdc55536a1bf11d78c7e6e13aabcbc29cfc1ab6b8c3"
+    }
+  ],
+  "nativeDither": [
+    {
+      "repeat": 1,
+      "sha": "4b47c8df4b2b47d0bd6818dcad7625f2ef1215990abb1034a0c1874a189ff3b8",
+      "roi": [
+        0,
+        0,
+        107,
+        130
+      ],
+      "before": {
+        "changes": 11698,
+        "max": 193,
+        "mae": 19.847112389168466
+      },
+      "after": {
+        "changes": 11698,
+        "max": 193,
+        "mae": 19.847112389168466
+      }
+    },
+    {
+      "repeat": 2,
+      "sha": "4b47c8df4b2b47d0bd6818dcad7625f2ef1215990abb1034a0c1874a189ff3b8",
+      "roi": [
+        0,
+        0,
+        107,
+        130
+      ],
+      "before": {
+        "changes": 11698,
+        "max": 193,
+        "mae": 19.847112389168466
+      },
+      "after": {
+        "changes": 11698,
+        "max": 193,
+        "mae": 19.847112389168466
+      }
+    }
+  ],
+  "qa": {
+    "offset": [],
+    "orbital": [
+      "preset:blue steel",
+      "effect:dither"
+    ],
+    "atlas3": [],
+    "chart": [],
+    "poster": []
+  }
+}

@@ -141,6 +141,16 @@ function samplePupil(d, w, h, out, taps) {
     }
   return out;
 }
+// Roll off only *added* light. Above the knee the existing background
+// is the floor, leaving 255 - background for the glow. Unit slope at
+// the knee, identity at zero gain from the glow, including Lighten.
+function softGlow(background, composite) {
+  const knee = Math.max(192, background);
+  if (knee >= 255) return 255;
+  if (composite <= knee) return composite;
+  const room = 255 - knee;
+  return knee - room * Math.expm1((knee - composite) / room);
+}
 export function blur(id, d, w, h, p, base, assets, blend, progress) {
   if (id === 24 && !p.legacy10 && p.Intensity === 0 && p.BackgroundGain === 1)
     return d;
@@ -274,7 +284,9 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
                 : a + (1 - a / 255) * glow;
           o[q] =
             p.Tonemapper === "Soft shoulder" && composite > 192
-              ? 255 - 63 * Math.exp((192 - composite) / 63)
+              ? p.legacy11
+                ? 255 - 63 * Math.exp((192 - composite) / 63)
+                : softGlow(a, composite)
               : composite;
         } else
           o[q] = mix(
@@ -361,13 +373,14 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
     });
     const rows = new Int32Array(steps);
     for (let y = 0, i = 0; y < h; y++) {
-      if (!(y % 32)) progress?.(y, h);
+      if (!(y % 32)) progress?.(y, h, id);
       for (let j = 0; j < steps; j++)
         rows[j] = w * clamp(Math.round(y - taps[j].dy), h - 1);
       for (let x = 0; x < w; x++, i += 4) {
         let r = d[i],
           g = d[i + 1],
           b = d[i + 2];
+        if (r === 255 && g === 255 && b === 255) continue;
         for (let j = 0; j < steps; j++) {
           const tap = taps[j],
             idx = rows[j] + clamp(Math.round(x - tap.dx), w - 1);
@@ -375,6 +388,15 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
           const f = gate[idx] * tap.weight,
             z = idx * 4,
             c = tap.color;
+          // Screen consumes a bounded per-channel light fraction. An
+          // overdriven tap must not leave negative headroom for the next.
+          if (f > 1 && !p.legacy11) {
+            r += (1 - r / 255) * Math.min(255, ((d[z] * c[0]) / 255) * f);
+            g += (1 - g / 255) * Math.min(255, ((d[z + 1] * c[1]) / 255) * f);
+            b += (1 - b / 255) * Math.min(255, ((d[z + 2] * c[2]) / 255) * f);
+            if (r === 255 && g === 255 && b === 255) break;
+            continue;
+          }
           r += (1 - r / 255) * ((d[z] * c[0]) / 255) * f;
           g += (1 - g / 255) * ((d[z + 1] * c[1]) / 255) * f;
           b += (1 - b / 255) * ((d[z + 2] * c[2]) / 255) * f;

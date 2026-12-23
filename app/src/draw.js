@@ -27,8 +27,16 @@ const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 // Use exact RGB populations for sparse artwork. Cap dense photographs
 // deterministically without losing a rare colour to stride sampling.
 // Empty bins never contribute. Tiny palettes need not repeat swatches.
-export function adaptivePalette(data, count, legacy = false, compact = false) {
+export function adaptivePalette(
+  data,
+  count,
+  legacy = false,
+  compact = false,
+  legacy11 = false,
+) {
   const bins = new Map();
+  const stable = !legacy && !legacy11;
+  let opaque = false;
   for (let i = 0; i < data.length; i += 4) {
     const a = data[i + 3];
     if (!a) continue;
@@ -36,10 +44,15 @@ export function adaptivePalette(data, count, legacy = false, compact = false) {
       !legacy && !compact
         ? (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]
         : (data[i] >> 3) * 1024 + (data[i + 1] >> 3) * 32 + (data[i + 2] >> 3);
-    if (!compact && !legacy && bins.size >= 65536)
-      return adaptivePalette(data, count, false, true);
     let bin = bins.get(key);
+    // Only a new distinct colour can overflow the exact histogram.
+    if (!compact && !legacy && bins.size >= 65536 && (!stable || !bin))
+      return adaptivePalette(data, count, false, true, legacy11);
     if (!bin) bins.set(key, (bin = [0, 0, 0, 0, key]));
+    if (stable) {
+      if (a === 255) opaque = true;
+      if (a > 1) bin[5] = 1;
+    }
     for (let c = 0; c < 3; c++) bin[c] += data[i + c] * a;
     bin[3] += a;
   }
@@ -75,12 +88,32 @@ export function adaptivePalette(data, count, legacy = false, compact = false) {
     };
   }
   let entries = [...bins.values()];
-  if (!legacy && entries.some((b) => b[3] >= 255))
+  if (stable) {
+    // Suppress alpha=1 fringe bins against opaque artwork by sample alpha,
+    // never by how many times that fringe appears.
+    if (opaque) entries = entries.filter((b) => b[5]);
+  } else if (!legacy && entries.some((b) => b[3] >= 255))
     entries = entries.filter((b) => b[3] > 1);
   if (!legacy && entries.length <= count)
     return entries
       .map((row) => row.slice(0, 3).map((n) => Math.round(n / row[3])))
       .sort(byLuma);
+  if (stable) {
+    // Canonicalize both order and common multiplicity before computing
+    // moments. Compact bins can have fractional RGB means, so include
+    // their weighted sums as well as mass in the common divisor.
+    entries.sort((a, b) => a[4] - b[4]);
+    let unit = 0;
+    for (const row of entries) {
+      for (let c = compact ? 0 : 3; c <= 3; c++) {
+        let n = row[c];
+        while (n) [unit, n] = [n, unit % n];
+      }
+      if (unit === 1) break;
+    }
+    if (unit > 1)
+      for (const row of entries) for (let c = 0; c <= 3; c++) row[c] /= unit;
+  }
   const boxes = [box(entries)];
   while (boxes.length < count) {
     boxes.sort((a, b) => b.score - a.score);
@@ -90,10 +123,12 @@ export function adaptivePalette(data, count, legacy = false, compact = false) {
     let i = 0,
       mass = 0;
     while (mass < weight / 2 && i < list.length - 1) mass += list[i++][3];
-    if (!legacy && mass > weight / 2 && list[i - 1][3] >= 510) {
+    // Keep a single unit intact. Revised masses are in reduced histogram
+    // units, whereas old graphs use two opaque samples (2 * 255).
+    if (!legacy && mass > weight / 2 && list[i - 1][3] >= (stable ? 2 : 510)) {
       const bin = list[i - 1],
         remain = mass - weight / 2;
-      const split = (n) => bin.map((x, k) => (k === 4 ? x : (x * n) / bin[3]));
+      const split = (n) => bin.map((x, k) => (k >= 4 ? x : (x * n) / bin[3]));
       list.splice(i - 1, 1, split(bin[3] - remain), split(remain));
     }
     boxes.splice(0, 1, box(list.slice(0, i)), box(list.slice(i)));
@@ -142,7 +177,7 @@ export function resolvePalette(p, d) {
     }
   }
   if (p.Palette === "Adaptive")
-    palette = adaptivePalette(d, p.Colors, p.legacy10);
+    palette = adaptivePalette(d, p.Colors, p.legacy10, false, p.legacy11);
   if (p.Palette === "Adaptive v7") {
     let samples = [];
     const stride = Math.max(1, Math.ceil(d.length / (4 * 32000)));

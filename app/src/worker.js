@@ -137,6 +137,14 @@ const processJob = async ({
         if (total > 64 * 1024 * 1024) scans.delete(key);
       }
     }
+    const progress = (options ? heartbeat : interactive)
+      ? (y, h, effect) =>
+          self.postMessage({
+            token,
+            effect,
+            progress: Math.floor((100 * y) / h),
+          })
+      : undefined;
     const glow = interactive && !options && !draft && star(graph.layers);
     if (glow && Math.max(last.width, last.height) > 480) {
       const g = structuredClone(graph),
@@ -144,6 +152,7 @@ const processJob = async ({
       const img = render(tiny, g, mask, decoded, debug, {
         ratio: small.ratio,
         cache: draftCache,
+        progress,
       });
       self.postMessage({ token, intermediate: img });
       await new Promise((resolve) => setTimeout(resolve, 0));
@@ -159,28 +168,14 @@ const processJob = async ({
       decoded,
       options ? null : debug,
       options
-        ? heartbeat
-          ? {
-              progress: (y, h) =>
-                self.postMessage({
-                  token,
-                  progress: Math.round((100 * y) / h),
-                }),
-            }
-          : {}
+        ? { progress }
         : {
             ratio: proxyMode ? small.ratio : 1,
             cache: proxyMode ? draftCache : fullCache,
             active,
             palettes: draft ? undefined : palettes,
             profile,
-            progress: glow
-              ? (y, h) =>
-                  self.postMessage({
-                    token,
-                    progress: Math.round((100 * y) / h),
-                  })
-              : undefined,
+            progress,
             gpu: proxyMode ? gpu : null,
           },
     );

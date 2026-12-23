@@ -91,3 +91,7 @@ Bảo trì engine ảnh tĩnh trên 6c0832f. [Báo cáo](../../../../qa/v10/READ
 ### Raster 1.01 · Kiểm chứng ngày 23/12/2026
 
 Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../../../qa/v101/README.md) · [221 ID](../../../../qa/v101/index.html) · [CORE](../../../../qa/v101/runs/release101-6c76480/core.json) · [NATIVE](../../../../qa/v101/prism-reference.json). Đã sửa primitive kính, RGB Shift, Riso, Dither, sampling, mapping layer, chọn UID khi Delete, timeout render và Force stop. Thêm BridglandDamnman từ fcd4d68. Giữ 142 graph Original trên hold10. 660 lần mở graph 1.0 trùng RGBA trên ba ảnh. npm test 137/137, build sạch trùng HTML, E2E, offline, qa, kiểm 663 cặp worker/PNG, 220 project và 220 PNG tải bằng Chrome. So PRISM có 1 ROI_EXACT, 2 gần hơn, 3 không đổi, 1 tệ hơn theo MAE màu. 213 ID thiếu PNG tương ứng, 1 preset sáng tạo riêng. Chưa có preset xác minh toàn bộ state native. Vẫn ở verification, không triển khai bên ngoài.
+
+### Bảo trì sau 59e7dab · 23/12/2026 · verification
+
+[Ca hồi quy và số đo](../../../../qa/v101/fidelity.md). Sửa Adaptive Dither, Star Glow, Bloom Soft shoulder bằng phiên bản theo layer và cấp tiến độ Crystal Prism. Bản offline chạy bốn Ball 4096² trong 42,56 giây, nhận 512 cập nhật, tải PNG trùng RGBA đầu vào xám. Qua npm test 143/143, build, e2e, offline, qa. 663 cặp worker/PNG và 666 lượt mở graph cũ trùng RGBA. Cả ba đường Teal giữ kết quả. Dither và Blue Steel trên ORBITAL có thay đổi khi Add. Dither so PNG PRISM giữ MAE 19,8471. Các ca mới chưa có đối chứng native cùng state. Không deploy.

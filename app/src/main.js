@@ -49,6 +49,7 @@ import {
   pack,
   unpack,
   timeline,
+  operatorRevision,
   mask,
   modes,
   validate,
@@ -537,7 +538,8 @@ function preview(delay = 0) {
             previewWatch?.beat();
             if (lastImage) lastImage.beat = performance.now();
             if (data.progress != null) {
-              $("activity").textContent = "Star Glow " + data.progress + "%";
+              const name = specs[data.effect]?.name ?? "Rendering";
+              $("activity").textContent = name + " " + data.progress + "%";
               return;
             }
             if (data.intermediate) {
@@ -3099,6 +3101,7 @@ $("inspector").onclick = catchIt((e) => {
     if (action === "reset") {
       delete a.legacy9;
       delete a.legacy10;
+      Object.assign(a, operatorRevision(a.id));
       a.params = resetDefaults(a.id);
     }
     if (

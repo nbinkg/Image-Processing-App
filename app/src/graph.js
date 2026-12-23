@@ -33,8 +33,13 @@ const common = (name) => ({
   blend: "Normal",
   masks: [],
 });
+// Graph 11 files without this per-layer marker keep the 1.01 math. Only
+// Add and an explicit Reset opt in, including within mixed saved groups.
+export const operatorRevision = (id) =>
+  [23, 24, 30].includes(id) ? { operatorVersion: 2 } : {};
 export const layer = (id, params = {}, wrapper = {}) => ({
   ...common(specs[id].name),
+  ...operatorRevision(id),
   id,
   params: { ...defaults(id), ...params },
   ...wrapper,
@@ -169,6 +174,8 @@ export function validate(g) {
           typeof l.name === "string" &&
           l.name.length < 300 &&
           typeof l.enabled === "boolean" &&
+          (l.operatorVersion === undefined ||
+            l.operatorVersion === operatorRevision(l.id).operatorVersion) &&
           (l.legacy10 === undefined || l.legacy10 === true) &&
           (l.legacy9 === undefined || l.legacy9 === true) &&
           (l.archived === undefined || typeof l.archived === "boolean") &&
@@ -193,7 +200,7 @@ export function validate(g) {
             "opacity",
             "blend",
             "masks",
-            ...(l.layers ? ["layers"] : ["id", "params"]),
+            ...(l.layers ? ["layers"] : ["id", "params", "operatorVersion"]),
           ].includes(k),
         ),
         "layer field or external asset in " + l.name,

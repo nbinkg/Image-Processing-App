@@ -1,8 +1,10 @@
 # Raster 1.01 · 23/12/2026
 
+**Bản bảo trì sau 59e7dab** · [Bốn lỗi engine, so ảnh và kiểm tương thích](fidelity.md). Số liệu bên dưới ghi lại baseline 1.01 trước bảo trì.
+
 [App offline](../../Raster.html) · [Tra 221 ID](index.html) · [Ma trận CSV](matrix.csv) · [Trường trong preset](fields.csv) · [Từng graph và hash prefix](ledger.json) · [Kết quả và danh sách preset phụ thuộc từng effect](summary.json)
 
-Bản làm việc trên `6c76480e87ef1d8699fabcde25ecdfc59b8b16a3`, graph 11, gói npm 1.0.1. SHA-256 của HTML `71942184af9ce50299f18f44f91881092d99455f00ff9113dc6fa33b355c6665`. Đây là hash bản làm việc, SHA Git là mốc gốc. [Khóa engine](lock.json) · [Log theo thời gian](logs/run.txt) · [CORE](runs/release101-6c76480/core.json) · [NATIVE](prism-reference.json)
+Bản làm việc trên `6c76480e87ef1d8699fabcde25ecdfc59b8b16a3`, graph 11, gói npm 1.0.1. SHA-256 của HTML `71942184af9ce50299f18f44f91881092d99455f00ff9113dc6fa33b355c6665`. Đây là hash bản làm việc, SHA Git là mốc gốc. [Khóa engine 1.01 ban đầu](runs/release101-6c76480/lock.json) · [Log theo thời gian](logs/run.txt) · [CORE](runs/release101-6c76480/core.json) · [NATIVE](prism-reference.json)
 
 ## Đọc kết quả
 

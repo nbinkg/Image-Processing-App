@@ -504,9 +504,9 @@ function scanPaper(d, w, h, p) {
   return o;
 }
 
-export function spatial(id, d, w, h, p, base, assets) {
+export function spatial(id, d, w, h, p, base, assets, blend, progress) {
   if (id === 28 && !p.legacy9) return tape(d, w, h, p);
-  if (id === 42 && !p.legacy10) return glass(d, w, h, p);
+  if (id === 42 && !p.legacy10) return glass(d, w, h, p, progress);
   if (id === 40 && !p.legacy10) {
     if (!(p.RedX || p.RedY || p.BlueX || p.BlueY || p.Distance)) return d;
     const out = d.slice(),
@@ -1448,7 +1448,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
 // A finite projected glass surface. The polygon support and its inward
 // normals share a local coordinate frame. Tilt changes path length as well
 // as the silhouette. This is an independent thin-lens approximation.
-function glass(d, w, h, p) {
+function glass(d, w, h, p, progress) {
   const out = d.slice(),
     scale = Math.min(w, h) * p.Scale * 0.5,
     cx = (w - 1 + p.CenterX * w) / 2,
@@ -1465,10 +1465,15 @@ function glass(d, w, h, p) {
     refract = 1 - 1 / n,
     spread = p.Chroma * 0.13,
     samples = p.Quality,
+    blurRadius = (1 - p.Clarity) ** 2 * (0.013 + 0.065 * p.Proximity) * scale,
+    taps = blurRadius > 0.03 ? samples : 1,
     aperture = Array.from({ length: samples }, (_, i) => {
       const radius = Math.sqrt((i + 0.5) / samples),
         angle = i * 2.399963229728653;
-      return [radius * Math.cos(angle), radius * Math.sin(angle)];
+      return [
+        radius * Math.cos(angle) * blurRadius,
+        radius * Math.sin(angle) * blurRadius,
+      ];
     }),
     cut = Array.from({ length: p.Facets }, (_, j) => {
       const angle =
@@ -1479,7 +1484,16 @@ function glass(d, w, h, p) {
         1 - p.Irregularity * rand(j, 1, p.Seed) * 0.42,
       ];
     });
-  for (let y = 0, i = 0; y < h; y++)
+  // Opaque neighbours reduce channelAt's alpha interpolation to the
+  // original sample. Keep the same bilinear order and every aperture tap.
+  let opaque = true;
+  for (let i = 3; i < d.length; i += 4)
+    if (d[i] !== 255) {
+      opaque = false;
+      break;
+    }
+  for (let y = 0, i = 0; y < h; y++) {
+    if (!(y % 32)) progress?.(y, h, 42);
     for (let x = 0; x < w; x++, i += 4) {
       if (!d[i + 3]) continue;
       const u = ((x - cx) * cs + (y - cy) * sn) / (scale * sx),
@@ -1575,7 +1589,8 @@ function glass(d, w, h, p) {
       }
       const cover = clamp((1 - boundary) * scale + 0.5);
       if (!cover) continue;
-      gx+=(ax*z-.5)*p.Irregularity*.12; gy+=(ay*z-.5)*p.Irregularity*.12;
+      gx += (ax * z - 0.5) * p.Irregularity * 0.12;
+      gy += (ay * z - 0.5) * p.Irregularity * 0.12;
       const round = p.Roundness * 0.36;
       gx = mix(gx, u, round) + Math.sin(ty) * 0.46;
       gy = mix(gy, v, round) - Math.sin(tx) * 0.46;
@@ -1584,10 +1599,7 @@ function glass(d, w, h, p) {
         dist = path * (1 + p.Proximity),
         px = fold ? cx + scale * r * Math.cos(Math.abs(theta) + roll) : x,
         py = fold ? cy + scale * r * Math.sin(Math.abs(theta) + roll) : y,
-        reflection = p.Reflection * (0.25 + 0.75 * clamp(boundary) ** 4),
-        blurRadius =
-          (1 - p.Clarity) ** 2 * (0.013 + 0.065 * p.Proximity) * scale,
-        taps = blurRadius > 0.03 ? samples : 1;
+        reflection = p.Reflection * (0.25 + 0.75 * clamp(boundary) ** 4);
       for (let k = 0; k < 3; k++) {
         const travel = dist * (refract + (k - 1) * spread),
           ox = px - dx * travel,
@@ -1596,14 +1608,23 @@ function glass(d, w, h, p) {
         let sum = 0;
         for (let j = 0; j < taps; j++) {
           const pair = aperture[j];
-          sum += channelAt(
-            d,
-            w,
-            h,
-            ox + pair[0] * blurRadius,
-            oy + pair[1] * blurRadius,
-            k,
-            fallback,
+          const x = ox + pair[0],
+            y = oy + pair[1];
+          if (!opaque) {
+            sum += channelAt(d, w, h, x, y, k, fallback);
+            continue;
+          }
+          const u = clamp(x, w - 1),
+            v = clamp(y, h - 1),
+            a = Math.floor(u),
+            b = Math.floor(v),
+            at = 4 * (b * w + a) + k,
+            right = a + 1 < w ? at + 4 : at,
+            down = b + 1 < h ? w * 4 : 0;
+          sum += mix(
+            mix(d[at], d[right], u - a),
+            mix(d[at + down], d[right + down], u - a),
+            v - b,
           );
         }
         let value = sum / taps;
@@ -1616,5 +1637,6 @@ function glass(d, w, h, p) {
         out[i + k] = mix(fallback, value, cover);
       }
     }
+  }
   return out;
 }

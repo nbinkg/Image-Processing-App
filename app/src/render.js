@@ -25,8 +25,10 @@ function run(l, d, w, h, base, assets, onPalette, progress) {
   let id = l.id,
     params =
       l.legacy9 || l.legacy10
-        ? { ...l.params, legacy9: l.legacy9, legacy10: true }
-        : l.params,
+        ? { ...l.params, legacy9: l.legacy9, legacy10: true, legacy11: true }
+        : !l.operatorVersion && (id === 23 || id === 24 || id === 30)
+          ? { ...l.params, legacy11: true }
+          : l.params,
     args = [id, d, w, h, params, base, assets, blend, progress];
   if (id === 35) {
     const config = mappedGrid(w, h, l.params);
