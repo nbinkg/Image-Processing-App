@@ -107,3 +107,5 @@ Chrome offline tái hiện mất click khi rê 6–8 px trong nút mắt. Đã c
 Chrome Effect.app trên PRISM cho preview và panel của Chromatic light streaks, Crystal Prism, Faded Copy và Receipt. Export mới cần đăng nhập. Bloom không hiện Background Gain, Halation giới hạn gain và intensity ở 1 nên ca Screen 1,5 × 4 chỉ có chứng cứ nội bộ. Hai PNG Faded Copy cũ thiếu state, thử Tile/Fill và zoom 1,4 với vật liệu thay thế làm MAE RGB vùng 107 × 130 tăng từ 27,7281 lên 27,7709 và giảm chi tiết ngang. Giữ look hiện hành. Chưa xác nhận parity.
 
 Sau panels5, interactions6 tìm Colors khi bảng Custom đã chốt. Kiểm được 18 màu Adaptive giữ nguyên thứ tự và số lượng khi chuyển sang Custom, đổi một màu có pixel thật trong PNG, lưu/mở lại và Gamma. polish7 kiểm đổi số màu khi còn Adaptive và xóa riêng một màu Custom. Hai bài kiểm tra trực tiếp đã qua.
+
+Đã tách Echo và Shift v6 khỏi factory trong artwork.js. Hai PNG tải thật trên ATLAS3 trùng hash RGBA của graph lưu mở bằng 0c87d09. Sáu preset mới × ba ảnh vẫn so riêng với worker hiện hành. Echo v6 khác Echo mới đúng như đường legacy.

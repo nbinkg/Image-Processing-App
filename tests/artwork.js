@@ -10,6 +10,7 @@ import { chromium } from "playwright";
 import { decode } from "fast-png";
 import fs from "node:fs";
 import { sha } from "../scripts/lock.js";
+import { graph } from "../app/src/graph.js";
 import { recipes } from "../app/src/recipes.js";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({
@@ -38,9 +39,23 @@ try {
     );
   await ready();
   fs.mkdirSync(scratch, { recursive: true });
-  for (const [selector, sample, ref] of [
-    ["#open", "Echo-v6.project.json", "preset:echo"],
-    ["#loadpreset", "Shift-v6.preset.json", "preset:shift"],
+  // Stored v6 instances are independent of today's factory. Decoded RGBA
+  // hashes from 0c87d09, using unpack(sample).g on the same ATLAS3 input.
+  assert.equal(
+    expected.atlas3.source,
+    "e9d382dc6e99a10c1c95c58e167d7009e993f5d61ae6abda7fec8345150fec11",
+  );
+  for (const [selector, sample, savedRGBA] of [
+    [
+      "#open",
+      "Echo-v6.project.json",
+      "b953106a70027754c818c46bb28f3d3662e4e1a451ef65fe1c269f7cd835b9fc",
+    ],
+    [
+      "#loadpreset",
+      "Shift-v6.preset.json",
+      "3cece824bc937edce1ba6575d0b8b43c1e3cec6e953441a2a9e87d1f36679d4f",
+    ],
   ]) {
     if (selector === "#loadpreset") await click("#clear");
     await upload(selector, sample);
@@ -54,7 +69,9 @@ try {
     await click("#go");
     const file = await req;
     const img = decode(fs.readFileSync(await file.path()));
-    assert.equal(sha(img.data), expected.atlas3.results[ref].hash);
+    assert.equal(img.width, expected.atlas3.width);
+    assert.equal(img.height, expected.atlas3.height);
+    assert.equal(sha(img.data), savedRGBA, sample);
     console.log("PASS sample", sample, sha(img.data));
   }
   for (let key of ["offset", "orbital", "atlas3"]) {
@@ -92,18 +109,7 @@ try {
       assert.equal(img.height, src.height);
       assert.equal(sha(img.data), src.results[r.ref].hash);
       artifact(
-        identity(
-          r.ref,
-          src.source,
-          {
-            version: 6,
-            renderer: "raster-6",
-            layers: [r.node],
-            crop: [0, 0, 1, 1],
-          },
-          src.width,
-          src.height,
-        ),
+        identity(r.ref, src.source, graph([r.node]), src.width, src.height),
         "artwork",
         fs.readFileSync(await file.path()),
       );
