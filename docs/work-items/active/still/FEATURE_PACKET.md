@@ -109,3 +109,7 @@ Chrome Effect.app trên PRISM cho preview và panel của Chromatic light streak
 Sau panels5, interactions6 tìm Colors khi bảng Custom đã chốt. Kiểm được 18 màu Adaptive giữ nguyên thứ tự và số lượng khi chuyển sang Custom, đổi một màu có pixel thật trong PNG, lưu/mở lại và Gamma. polish7 kiểm đổi số màu khi còn Adaptive và xóa riêng một màu Custom. Hai bài kiểm tra trực tiếp đã qua.
 
 Đã tách Echo và Shift v6 khỏi factory trong artwork.js. Hai PNG tải thật trên ATLAS3 trùng hash RGBA của graph lưu mở bằng 0c87d09. Sáu preset mới × ba ảnh vẫn so riêng với worker hiện hành. Echo v6 khác Echo mới đúng như đường legacy.
+
+### Engine local 104 · verification · 23/12/2026
+
+Từ `cb9581f` đến `73269d2`. [Báo cáo và cách tái lập](../../../../DOTAudit/2312/Raster-104-engine.md). Sửa Dither Custom v3 và Layer Mix bitmap v2, giữ cách đọc layer chưa đánh dấu và Dither v2. 156 unit, E2E, offline, 666 graph cũ, 663 cặp worker/PNG và 221 ID × chart/holdout qua local QA. Đã kiểm 894 field, 328 option, có 60 và 24 khác biệt Canvas/Node như trước. Hai hash đổi ở Dark/Light đã khớp bảng màu tường minh. Giữ ba đường Teal. 200 ca và 75 cặp benchmark bổ sung giữ pixel khi tối ưu. Scatter 160 lượt trên mỗi bản chưa tái hiện mismatch. Chưa có ảnh cùng state của hãng cho 12 Stone và 3 preset. Không thay factory theo ảnh preview. Không chạy CI hoặc deploy.
