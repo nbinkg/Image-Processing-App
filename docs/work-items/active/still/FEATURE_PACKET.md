@@ -95,3 +95,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../../../qa/v101/README.md) ·
 ### Bảo trì sau 59e7dab · 23/12/2026 · verification
 
 [Ca hồi quy và số đo](../../../../qa/v101/fidelity.md). Sửa Adaptive Dither, Star Glow, Bloom Soft shoulder bằng phiên bản theo layer và cấp tiến độ Crystal Prism. Bản offline chạy bốn Ball 4096² trong 42,56 giây, nhận 512 cập nhật, tải PNG trùng RGBA đầu vào xám. Qua npm test 143/143, build, e2e, offline, qa. 663 cặp worker/PNG và 666 lượt mở graph cũ trùng RGBA. Cả ba đường Teal giữ kết quả. Dither và Blue Steel trên ORBITAL có thay đổi khi Add. Dither so PNG PRISM giữ MAE 19,8471. Các ca mới chưa có đối chứng native cùng state. Không deploy.
+
+### Kiểm chứng workflow local · 23/12/2026
+
+Thử đọc checkpoint trong tiến trình sạch trên main tại 0c87d09. Xác nhận Git bỏ qua state, nhận biết HEAD giả lập đã cũ và kiểm lại hash bản HTML, renderer cùng sáu fixture từ bằng chứng hiện có. Không thay đổi app hoặc chạy lại bộ QA. Chưa đo token hoặc thử gián đoạn thật trong Codex.
