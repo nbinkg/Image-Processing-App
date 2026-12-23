@@ -256,6 +256,9 @@ export function bitmap(id, d, w, h, p, onPalette) {
   let palette, a, b;
   if (id === 30) {
     ({ palette, a, b } = resolvePalette(p, d));
+    // Quantize against the same RGB8 stops the inspector exposes. Otherwise
+    // an unexpanded custom ramp silently falls back to encoded projection.
+    if (p.resolveRamp && !palette) palette = paletteHex(p, null, a, b).map(rgb);
     if (
       palette &&
       (p.Palette === "Custom" ||

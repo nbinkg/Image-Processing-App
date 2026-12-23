@@ -57,7 +57,7 @@ try {
   };
   await p.goto(new URL("../Raster.html", import.meta.url).href);
   await ready();
-  for (const [id, value, params, prior, now] of [
+  for (const [id, value, params, prior, now, priorVersion] of [
     [
       23,
       254,
@@ -81,15 +81,41 @@ try {
       43,
       64,
     ],
+    [
+      30,
+      32,
+      {
+        Palette: "Custom",
+        Colors: 4,
+        Dark: "#000000",
+        Light: "#ffffff",
+        Scale: 1,
+        Strength: 0,
+        Gamma: 1,
+        Distance: "OKLab",
+      },
+      0,
+      85,
+      2,
+    ],
+    [
+      75,
+      0,
+      { Source: "Base", Mix: 1, Rotation: 180, Zoom: 0.5, Fit: "Tile" },
+      108,
+      108,
+    ],
   ]) {
     const width = id === 30 ? 3 : 8,
       height = id === 30 ? 2 : 8;
     const data = Uint8Array.from({ length: width * height * 4 }, (_, i) =>
       i % 4 === 3
         ? 255
-        : id === 30
-          ? [0, 128, 255][Math.floor(i / 4) % 3]
-          : value,
+        : id === 75
+          ? (i >> 2) * 4
+          : id === 30 && !priorVersion
+            ? [0, 128, 255][Math.floor(i / 4) % 3]
+            : value,
     );
     const src = {
       name: id + ".png",
@@ -99,12 +125,12 @@ try {
     };
     const doc = pack(graph([layer(id, params)]), src);
     const current = Buffer.from(JSON.stringify(doc));
-    delete doc.layers[0].operatorVersion;
+    doc.layers[0].operatorVersion = priorVersion;
     await open(Buffer.from(JSON.stringify(doc)));
     const oldPixels = await check(prior, width, height);
     assert.equal(
       JSON.parse(await download("#save")).layers[0].operatorVersion,
-      undefined,
+      priorVersion,
     );
     await p.click("[data-op=reset]");
     await ready();
@@ -116,6 +142,7 @@ try {
     assert.deepEqual(await check(prior, width, height), oldPixels);
     await open(current);
     const newPixels = await check(now, width, height);
+    if (id === 75) assert.notDeepEqual(newPixels, oldPixels);
     const saved = await download("#save");
     assert.equal(
       JSON.parse(saved).layers[0].operatorVersion,

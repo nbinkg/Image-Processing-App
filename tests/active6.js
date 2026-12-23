@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { chromium } from "playwright";
 import { encode, decode } from "fast-png";
-import { root, report, hash } from "../scripts/case.js";
+import { root, report, hash, scratch } from "../scripts/case.js";
 import { specs } from "../app/src/spec.js";
 import { contracts, toolTabs } from "../app/src/inspector.js";
 import { pack, layer, graph } from "../app/src/graph.js";
@@ -260,6 +260,14 @@ try {
         row.after = await digest(actual);
         row.before = before;
         const message = window.lastRequest;
+        if (id === 43)
+          row.scatterTrace = {
+            token: message.token,
+            graph: message.graph,
+            profile: window.response.profile,
+            assets: message.assets,
+            rgba: Array.from(preview ? a : actual),
+          };
         const exported = await new Promise((resolve, reject) => {
           encoder.onmessage = ({ data }) =>
             data.error ? reject(Error(data.error)) : resolve(data.blob);
@@ -346,6 +354,43 @@ try {
       if (!row.png) continue;
       const decoded = decode(Buffer.from(row.png, "base64")).data;
       row.pngRGBA = hash(decoded);
+      // Preserve evidence from the first failing UI action before asserting.
+      if (
+        row.scatterTrace &&
+        row.pngRGBA !== (row.status === "PREVIEW_ONLY" ? row.before : row.after)
+      ) {
+        const dir = scratch + "scatter-" + row.scatterTrace.token + "/";
+        fs.mkdirSync(dir, { recursive: true });
+        const { rgba, ...trace } = row.scatterTrace;
+        const diff = Uint8Array.from(rgba, (v, i) => Math.abs(v - decoded[i]));
+        fs.writeFileSync(dir + "input.png", bytes);
+        fs.writeFileSync(dir + "export.png", Buffer.from(row.png, "base64"));
+        for (const [name, data] of [
+          ["preview", Uint8Array.from(rgba)],
+          ["diff", diff],
+        ])
+          fs.writeFileSync(
+            dir + name + ".png",
+            encode({ width, height, data }),
+          );
+        fs.writeFileSync(
+          dir + "trace.json",
+          JSON.stringify(
+            {
+              ...trace,
+              key: row.key,
+              value: row.value,
+              input: hash(bytes),
+              preview: hash(Uint8Array.from(rgba)),
+              png: row.pngRGBA,
+              channels: diff.filter(Boolean).length,
+            },
+            null,
+            2,
+          ),
+        );
+      }
+      delete row.scatterTrace;
       delete row.png;
       assert.equal(
         row.pngRGBA,

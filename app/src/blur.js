@@ -4,34 +4,40 @@ import { sampler } from "./spatial.js";
 // Three sliding boxes in each axis. Retain premultiplied precision between passes.
 export function gaussian(d, w, h, rx, ry = rx) {
   if (!rx && !ry) return d;
-  let a = Float32Array.from(d),
+  let a = new Float32Array(d),
     b = new Float32Array(d.length);
   for (let i = 0; i < d.length; i += 4)
     for (let k = 0; k < 3; k++) a[i + k] *= a[i + 3] / 255;
+  // Carry one sum per column/channel down the image in row-major order.
+  // Float64 preserves the scalar running sum before each Float32 write.
+  const sums = new Float64Array(ry ? 4 * w : 4);
   for (let pass = 0; pass < 3; pass++) {
     for (let vertical of [false, true]) {
       const r = vertical ? ry : rx,
         n = Math.floor(r),
         f = r - n;
       if (!r) continue;
-      let count = vertical ? w : h,
+      const count = vertical ? 1 : h,
         len = vertical ? h : w,
         stride = vertical ? w * 4 : 4;
-      for (let line = 0; line < count; line++)
-        for (let k = 0; k < 4; k++) {
-          let start = (vertical ? line : line * w) * 4 + k,
-            sum = 0;
-          for (let j = -n; j <= n; j++)
-            sum += a[start + clamp(j, len - 1) * stride];
-          for (let j = 0, i = start; j < len; j++, i += stride) {
-            let tail = a[start + clamp(j + n + 1, len - 1) * stride];
-            b[i] =
-              (sum +
-                f * (tail + a[start + clamp(j - n - 1, len - 1) * stride])) /
-              (2 * r + 1);
-            sum += tail - a[start + clamp(j - n, len - 1) * stride];
+      for (let line = 0; line < count; line++) {
+        const start = line * len * stride;
+        sums.fill(0, 0, stride);
+        for (let j = -n; j <= n; j++) {
+          const row = start + clamp(j, len - 1) * stride;
+          for (let k = 0; k < stride; k++) sums[k] += a[row + k];
+        }
+        for (let j = 0, i = start; j < len; j++, i += stride) {
+          const end = start + clamp(j + n + 1, len - 1) * stride,
+            head = start + clamp(j - n, len - 1) * stride,
+            outside = start + clamp(j - n - 1, len - 1) * stride;
+          for (let k = 0; k < stride; k++) {
+            const tail = a[end + k];
+            b[i + k] = (sums[k] + f * (tail + a[outside + k])) / (2 * r + 1);
+            sums[k] += tail - a[head + k];
           }
         }
+      }
       [a, b] = [b, a];
     }
   }
@@ -281,9 +287,9 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
               ? a + glow
               : p.Composite === "Lighten"
                 ? Math.max(a, glow)
-                // Above white, Screen has no remaining headroom. A negative
-                // coefficient inverted the light in previously saved graphs.
-                : p.nonnegativeScreen && a >= 255
+                : // Above white, Screen has no remaining headroom. A negative
+                  // coefficient inverted the light in previously saved graphs.
+                  p.nonnegativeScreen && a >= 255
                   ? 255
                   : a + (1 - a / 255) * glow;
           o[q] =
@@ -375,6 +381,17 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
         weight: (p.Intensity * (1 - t) ** p.Falloff) / p.SampleDensity,
       };
     });
+    // Reuse exact rounded columns across rows, with a 16 MiB scratch cap.
+    // Stay well away from half-pixel ties on purely vertical streaks.
+    const vertical = taps.every((t) => Math.abs(t.dx) < 0.25);
+    const columns =
+      !vertical && w * steps <= 4194304 && h >= 16
+        ? new Int32Array(w * steps)
+        : null;
+    if (columns)
+      for (let x = 0; x < w; x++)
+        for (let j = 0; j < steps; j++)
+          columns[x * steps + j] = clamp(Math.round(x - taps[j].dx), w - 1);
     const rows = new Int32Array(steps);
     for (let y = 0, i = 0; y < h; y++) {
       if (!(y % 32)) progress?.(y, h, id);
@@ -387,7 +404,13 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
         if (r === 255 && g === 255 && b === 255) continue;
         for (let j = 0; j < steps; j++) {
           const tap = taps[j],
-            idx = rows[j] + clamp(Math.round(x - tap.dx), w - 1);
+            idx =
+              rows[j] +
+              (vertical
+                ? x
+                : columns
+                  ? columns[x * steps + j]
+                  : clamp(Math.round(x - tap.dx), w - 1));
           if (!gate[idx]) continue;
           const f = gate[idx] * tap.weight,
             z = idx * 4,
@@ -412,11 +435,13 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
     }
     return o;
   }
-  for (let y = 0, i = 0; y < h; y++)
+  if (id === 68 && !p.legacy9)
+    return motionSamples(d, o, w, h, offsets, p, blend);
+  for (let y = 0, i = 0; y < h; y++) {
     for (let x = 0; x < w; x++, i += 4) {
       let X = x - cx,
         Y = y - cy,
-        len = Math.hypot(X, Y) / Math.min(w, h),
+        len = id === 67 ? Math.hypot(X, Y) / Math.min(w, h) : 0,
         s = id === 67 ? p.Strength * clamp((len - p.Radius) * p.Falloff) : 1;
       let rr = 0,
         gg = 0,
@@ -433,33 +458,6 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
                     y - (Y * j * p.Strength) / steps,
                   )
                 : at(x - u * s, y - v * s);
-        // Preserve the archived nearest-sample contract. Current
-        // motion kernels sample four neighbors in
-        // premultiplied space, including motion shorter than half a pixel.
-        if (id === 68 && !p.legacy9) {
-          const X = clamp(x - u, w - 1),
-            Y = clamp(y - v, h - 1),
-            x0 = Math.floor(X),
-            y0 = Math.floor(Y);
-          const weight = p.Box
-            ? 1
-            : p.BothDirections
-              ? ((9 - Math.abs(j - 8)) * 17) / 81
-              : (2 * (steps - j)) / (steps + 1);
-          for (let iy = 0; iy < 2; iy++)
-            for (let ix = 0; ix < 2; ix++) {
-              const m =
-                (ix ? X - x0 : 1 - (X - x0)) * (iy ? Y - y0 : 1 - (Y - y0));
-              if (!m) continue;
-              const q = 4 * ((y0 + iy) * w + x0 + ix),
-                a = (m * weight * d[q + 3]) / 255;
-              aa += a;
-              rr += a * d[q];
-              gg += a * d[q + 1];
-              bb += a * d[q + 2];
-            }
-          continue;
-        }
         let alpha = d[z + 3] / 255;
         if (id === 64) {
           const f =
@@ -510,41 +508,123 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
         o[i + 1] = gg / aa;
         o[i + 2] = bb / aa;
         o[i + 3] = (255 * aa) / steps;
-        if (id === 68) {
-          let f = p.BlurOpacity;
-          if (p.EnableMask) {
-            const dx = x - w * p.MaskX,
-              dy = y - h * p.MaskY,
-              t = p.MaskRotation * rad;
-            let r =
-              Math.hypot(
-                (dx * Math.cos(t) + dy * Math.sin(t)) / (1 + p.MaskStretch),
-                dy * Math.cos(t) - dx * Math.sin(t),
-              ) /
-              (Math.min(w, h) * p.MaskRadius);
-            const m = clamp(1 - r) ** p.MaskFalloff,
-              weight = p.InvertMask ? 1 - m : m;
-            if (p.DebugMask) {
-              o.fill(255 * weight, i, i + 3);
-              o[i + 3] = 255;
-              continue;
-            }
-            f *= weight;
-          }
-          let a = d[i + 3],
-            b = o[i + 3],
-            alpha = mix(a, b, f);
-          for (let k = 0; k < 3; k++) {
-            let top = mix(
-              o[i + k],
-              blend(d[i + k], o[i + k], p.InternalBlend),
-              a / 255,
-            );
-            o[i + k] = alpha ? mix(a * d[i + k], b * top, f) / alpha : 0;
-          }
-          o[i + 3] = alpha;
-        }
+        if (id === 68) motionComposite(d, o, i, x, y, w, h, p, blend);
       }
     }
+  }
+  return o;
+}
+function motionComposite(d, o, i, x, y, w, h, p, blend) {
+  let f = p.BlurOpacity;
+  if (p.EnableMask) {
+    const dx = x - w * p.MaskX,
+      dy = y - h * p.MaskY,
+      t = p.MaskRotation * rad;
+    let r =
+      Math.hypot(
+        (dx * Math.cos(t) + dy * Math.sin(t)) / (1 + p.MaskStretch),
+        dy * Math.cos(t) - dx * Math.sin(t),
+      ) /
+      (Math.min(w, h) * p.MaskRadius);
+    const m = clamp(1 - r) ** p.MaskFalloff,
+      weight = p.InvertMask ? 1 - m : m;
+    if (p.DebugMask) {
+      o.fill(255 * weight, i, i + 3);
+      o[i + 3] = 255;
+      return;
+    }
+    f *= weight;
+  }
+  let a = d[i + 3],
+    b = o[i + 3],
+    alpha = mix(a, b, f);
+  for (let k = 0; k < 3; k++) {
+    let top = mix(
+      o[i + k],
+      blend(d[i + k], o[i + k], p.InternalBlend),
+      a / 255,
+    );
+    o[i + k] = alpha ? mix(a * d[i + k], b * top, f) / alpha : 0;
+  }
+  o[i + 3] = alpha;
+}
+function motionSamples(d, o, w, h, offsets, p, blend) {
+  const steps = offsets.length;
+  // Motion is separable in coordinates only. Keep the original 17 taps,
+  // premultiplied arithmetic, and neighbour accumulation order.
+
+  const cols = new Int32Array(w * steps);
+  const fx = new Float64Array(w * steps);
+  const rows = new Int32Array(steps);
+  const fy = new Float64Array(steps);
+  const weights = Float64Array.from(offsets, (_, j) =>
+    p.Box
+      ? 1
+      : p.BothDirections
+        ? ((9 - Math.abs(j - 8)) * 17) / 81
+        : (2 * (steps - j)) / (steps + 1),
+  );
+  for (let x = 0; x < w; x++)
+    for (let j = 0; j < steps; j++) {
+      const u = clamp(x - offsets[j][0], w - 1),
+        k = x * steps + j;
+      cols[k] = Math.floor(u);
+      fx[k] = u - cols[k];
+    }
+  for (let y = 0, i = 0; y < h; y++) {
+    for (let j = 0; j < steps; j++) {
+      const v = clamp(y - offsets[j][1], h - 1);
+      rows[j] = Math.floor(v) * w;
+      fy[j] = v - Math.floor(v);
+    }
+
+    for (let x = 0; x < w; x++, i += 4) {
+      let rr = 0,
+        gg = 0,
+        bb = 0,
+        aa = 0;
+      for (let j = 0; j < steps; j++) {
+        const k = x * steps + j,
+          u = fx[k],
+          v = fy[j],
+          q = 4 * (rows[j] + cols[k]),
+          weight = weights[j];
+        // At an integer coordinate the next column or row may be outside
+        // the image. Only read neighbours with a nonzero interpolation weight.
+        const a = ((1 - u) * (1 - v) * weight * d[q + 3]) / 255;
+        aa += a;
+        rr += a * d[q];
+        gg += a * d[q + 1];
+        bb += a * d[q + 2];
+        if (u) {
+          const b = (u * (1 - v) * weight * d[q + 7]) / 255;
+          aa += b;
+          rr += b * d[q + 4];
+          gg += b * d[q + 5];
+          bb += b * d[q + 6];
+        }
+        if (v) {
+          const next = q + 4 * w,
+            c = ((1 - u) * v * weight * d[next + 3]) / 255;
+          aa += c;
+          rr += c * d[next];
+          gg += c * d[next + 1];
+          bb += c * d[next + 2];
+          if (u) {
+            const e = (u * v * weight * d[next + 7]) / 255;
+            aa += e;
+            rr += e * d[next + 4];
+            gg += e * d[next + 5];
+            bb += e * d[next + 6];
+          }
+        }
+      }
+      o[i] = rr / aa;
+      o[i + 1] = gg / aa;
+      o[i + 2] = bb / aa;
+      o[i + 3] = (255 * aa) / steps;
+      motionComposite(d, o, i, x, y, w, h, p, blend);
+    }
+  }
   return o;
 }

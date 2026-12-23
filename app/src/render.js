@@ -22,16 +22,24 @@ function visibleData(d) {
   return d;
 }
 function run(l, d, w, h, base, assets, onPalette, progress) {
-  let id = l.id,
-    params =
-      l.legacy9 || l.legacy10
-        ? { ...l.params, legacy9: l.legacy9, legacy10: true, legacy11: true }
-        : !l.operatorVersion && (id === 23 || id === 24 || id === 30)
-          ? { ...l.params, legacy11: true }
-          : l.operatorVersion === 3
-            ? { ...l.params, nonnegativeScreen: true }
-            : l.params,
-    args = [id, d, w, h, params, base, assets, blend, progress];
+  const { id, operatorVersion } = l;
+  let params = l.params;
+  if (l.legacy9 || l.legacy10)
+    params = { ...params, legacy9: l.legacy9, legacy10: true, legacy11: true };
+  else if (!operatorVersion && (id === 23 || id === 24 || id === 30))
+    params = { ...params, legacy11: true };
+  else if (
+    id === 30 &&
+    operatorVersion === 3 &&
+    params.Palette === "Custom" &&
+    !params.Swatches.length
+  )
+    params = { ...params, resolveRamp: true };
+  else if (id === 75 && operatorVersion === 2)
+    params = { ...params, exactRotation: true };
+  else if ((id === 19 || id === 24) && operatorVersion === 3)
+    params = { ...params, nonnegativeScreen: true };
+  const args = [id, d, w, h, params, base, assets, blend, progress];
   if (id === 35) {
     const config = mappedGrid(w, h, l.params);
     if (config) return fastGrid(d, w, h, l.params, config);

@@ -1141,9 +1141,12 @@ export function print(id, d, w, h, p, base, assets, blend) {
     return o;
   }
   if (id === 75) {
+    // Quarter-turn pixel centers can land exactly on a texel boundary.
+    // A residual sin(pi) or cos(pi/2) changes the side chosen by floor.
     const angle = p.Rotation * rad,
-      cos = Math.cos(angle),
-      sin = Math.sin(angle),
+      cardinal = bitmap && p.exactRotation && p.Rotation % 90 === 0,
+      cos = cardinal ? Math.round(Math.cos(angle)) : Math.cos(angle),
+      sin = cardinal ? Math.round(Math.sin(angle)) : Math.sin(angle),
       c = p.KeyEnabled && rgb(p.Key),
       channel = ["Red", "Green", "Blue", "Alpha"].indexOf(p.Channel),
       strength =
@@ -1606,27 +1609,50 @@ function glass(d, w, h, p, progress) {
           oy = py - dy * travel,
           fallback = d[i + k];
         let sum = 0;
-        for (let j = 0; j < taps; j++) {
-          const pair = aperture[j];
-          const x = ox + pair[0],
-            y = oy + pair[1];
-          if (!opaque) {
-            sum += channelAt(d, w, h, x, y, k, fallback);
-            continue;
+        // A fully interior aperture cannot hit a clamped texel. Leave a
+        // one-pixel guard for rounding and the two bilinear neighbours.
+        if (
+          opaque &&
+          ox > blurRadius + 1 &&
+          ox < w - 2 - blurRadius &&
+          oy > blurRadius + 1 &&
+          oy < h - 2 - blurRadius
+        ) {
+          for (let j = 0; j < taps; j++) {
+            const u = ox + aperture[j][0],
+              v = oy + aperture[j][1],
+              a = Math.floor(u),
+              b = Math.floor(v),
+              at = 4 * (b * w + a) + k,
+              down = at + 4 * w;
+            sum += mix(
+              mix(d[at], d[at + 4], u - a),
+              mix(d[down], d[down + 4], u - a),
+              v - b,
+            );
           }
-          const u = clamp(x, w - 1),
-            v = clamp(y, h - 1),
-            a = Math.floor(u),
-            b = Math.floor(v),
-            at = 4 * (b * w + a) + k,
-            right = a + 1 < w ? at + 4 : at,
-            down = b + 1 < h ? w * 4 : 0;
-          sum += mix(
-            mix(d[at], d[right], u - a),
-            mix(d[at + down], d[right + down], u - a),
-            v - b,
-          );
-        }
+        } else
+          for (let j = 0; j < taps; j++) {
+            const pair = aperture[j];
+            const x = ox + pair[0],
+              y = oy + pair[1];
+            if (!opaque) {
+              sum += channelAt(d, w, h, x, y, k, fallback);
+              continue;
+            }
+            const u = clamp(x, w - 1),
+              v = clamp(y, h - 1),
+              a = Math.floor(u),
+              b = Math.floor(v),
+              at = 4 * (b * w + a) + k,
+              right = a + 1 < w ? at + 4 : at,
+              down = b + 1 < h ? w * 4 : 0;
+            sum += mix(
+              mix(d[at], d[right], u - a),
+              mix(d[at + down], d[right + down], u - a),
+              v - b,
+            );
+          }
         let value = sum / taps;
         if (reflection)
           value = mix(
