@@ -70,12 +70,13 @@ try {
       name: "orbital.png",
       data: "data:image/png;base64," + fs.readFileSync(path, "base64"),
     };
-  const png = async () => {
+  const png = async (observe) => {
     await ready();
     const g = unpack(await save()).g;
     await c("#export");
     const img = decode(await get("#go"));
     assert.equal(hash(img.data), hash(render(src, g).data));
+    observe?.(img.data);
     return hash(img.data);
   };
   const num = async (k, v) => {
@@ -153,6 +154,7 @@ try {
   await png();
   pass("Independent X/Y rotations and BR outside image after reopen");
   await add(30);
+  await num("Colors", 18);
   await c(".gallery:nth-of-type(1) summary");
   const buttons = p.locator("[data-choice=Palette]");
   await p.evaluate(() => (sent.length = 0));
@@ -164,15 +166,36 @@ try {
     await p.evaluate(() => sent.filter((x) => x === "full").length),
     0,
   );
-  await buttons.filter({ hasText: "Custom" }).click();
-  await num("Colors", 18);
-  await num("Gamma", 1);
+
   const colors = () =>
     p.locator("[data-swatch]").evaluateAll((a) => a.map((el) => el.value));
+  const resolved = await colors();
+  assert.equal(resolved.length, 18);
+  await buttons.filter({ hasText: "Custom" }).click();
+  await ready();
+  assert.deepEqual(await colors(), resolved);
+  assert.equal(await p.locator('[data-field="params.Colors"]').count(), 0);
+  const frozen = (await save()).layers[0].params;
+  assert.equal(frozen.Palette, "Custom");
+  assert.equal(frozen.Colors, 18);
+  assert.deepEqual(frozen.Swatches, resolved);
+  await num("Gamma", 1);
   const initial = await colors();
   assert.equal(initial.length, 18);
-  const first = await png();
-  await p.locator("[data-swatch]").nth(8).fill("#ed2787");
+  // A valid adaptive swatch may have zero assignments on this image.
+  // Pick a color that actually occurs in the decoded PNG.
+  const usage = new Map();
+  const first = await png((d) => {
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] !== 255) continue;
+      const color = "#" + Buffer.from(d.subarray(i, i + 3)).toString("hex");
+      usage.set(color, (usage.get(color) ?? 0) + 1);
+    }
+  });
+  const [used] = [...usage].sort((a, b) => b[1] - a[1])[0];
+  const index = initial.indexOf(used);
+  assert.ok(index >= 0);
+  await p.locator("[data-swatch]").nth(index).fill("#ed2787");
   let after = await colors();
   assert.equal(after.filter((v, i) => v !== initial[i]).length, 1);
   const second = await png();
@@ -194,7 +217,7 @@ try {
   await num("Strength", 1);
   assert.notEqual(await png(), off);
   pass(
-    "10 hovers, 0 full. Custom #9/18, gamma 4 save/open, Strength 0 and Fishnet, actual PNG",
+    "10 hovers, 0 full. Custom assigned swatch/18, gamma 4 save/open, Strength 0 and Fishnet, actual PNG",
   );
   for (const count of [8, 32]) {
     const Stops = Array.from({ length: count }, (_, i) => ({

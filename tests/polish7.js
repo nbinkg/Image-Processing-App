@@ -53,6 +53,13 @@ try {
     +(await page.inputValue('.stop:not([hidden]) [data-prop="at"]')),
   );
   await add(30);
+  await page
+    .locator('input[type=number][data-field="params.Colors"]')
+    .fill("12");
+  await key("Enter");
+  await ready();
+  assert.equal(await page.locator("[data-swatch]").count(), 12);
+
   await go(".gallery summary");
   await page.mouse.move(0, 0);
   const choice = page
@@ -64,11 +71,11 @@ try {
   await ready();
   assert.ok(await choice.isVisible());
   assert.equal((await focus()).choice, "Palette");
-  await page
-    .locator('input[type=number][data-field="params.Colors"]')
-    .fill("12");
-  await key("Enter");
+  assert.equal(await page.locator('[data-field="params.Colors"]').count(), 0);
+  assert.equal(await page.locator("[data-swatch]").count(), 12);
+  await go("[data-op=dropColor]");
   await ready();
+  assert.equal(await page.locator("[data-swatch]").count(), 11);
   assert.ok(await choice.isVisible());
   const size = async (width) => {
     await page.setViewportSize({ width, height: 850 });
