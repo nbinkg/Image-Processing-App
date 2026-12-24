@@ -44,6 +44,14 @@ export function resolveFactory(ref, book = contract, action = "add") {
       ...(instance ? { slot } : {}),
       ...(material ? { material } : {}),
     });
+    // Freeze existing factory slots independently from new Add/Reset.
+    // New sampling and material revisions require explicit slot opt-in.
+    if (
+      instance &&
+      [70, 61, 76].includes(id) &&
+      !Object.hasOwn(wrapper, "operatorVersion")
+    )
+      delete node.operatorVersion;
     if (candidate) delete node.legacy9;
     const fields = Object.fromEntries(
       Object.entries(node.params).map(([k, value]) => [

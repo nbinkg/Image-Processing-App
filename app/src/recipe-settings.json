@@ -1244,12 +1244,15 @@
      },
      "origin": {},
      "wrapper": {
+      "operatorVersion": 2,
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": [
        {
         "type": "Shape",
+        "maskVersion": 2,
+        "geometry": "Circle",
         "enabled": true,
         "shape": "Ellipse",
         "ramp": "Linear",
@@ -1269,6 +1272,8 @@
        },
        {
         "type": "Range",
+        "maskVersion": 2,
+        "lightSoft": 0.5,
         "enabled": true,
         "shape": "Ellipse",
         "ramp": "Linear",
@@ -1314,6 +1319,7 @@
       "Floor": "LIVE_UI_APPROX"
      },
      "wrapper": {
+      "operatorVersion": 2,
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
@@ -1441,6 +1447,7 @@
       "DistortionScale": "LIVE_UI_APPROX"
      },
      "wrapper": {
+      "operatorVersion": 2,
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",

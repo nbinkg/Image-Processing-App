@@ -38,7 +38,7 @@ const common = (name) => ({
 export const operatorRevision = (id) =>
   id === 19 || id === 24 || id === 30
     ? { operatorVersion: 3 }
-    : id === 23 || id === 75
+    : id === 23 || id === 75 || id === 76 || id === 61 || id === 70
       ? { operatorVersion: 2 }
       : {};
 export const layer = (id, params = {}, wrapper = {}) => ({
@@ -214,7 +214,10 @@ export function validate(g) {
       for (let m of l.masks)
         check(
           Object.keys(m).every(
-            (k) => k === "uid" || Object.hasOwn(mask(), k),
+            (k) =>
+              k === "uid" ||
+              (k === "maskVersion" && m.maskVersion === 2) ||
+              Object.hasOwn(mask(), k),
           ) &&
             ["Shape", "Range", "Gradient", "Color"].includes(m.type) &&
             ["Add", "Subtract", "Intersect"].includes(m.operation) &&

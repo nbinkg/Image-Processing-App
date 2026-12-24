@@ -228,7 +228,52 @@ export function tone(id, d, w, h, p, ...args) {
   for (let i = 0; i < out.length; i++) out[i] = mix(d[i], out[i], p.Strength);
   return out;
 }
+// Stationary subpixel grain with a short correlation tail. These are
+// statistical fits, not a reconstruction of a particular random field.
+function fineSample(x, y, seed) {
+  return (
+    rand(x, y, seed) -
+    0.5 +
+    0.055 * (rand(x - 1, y, seed) + rand(x, y - 1, seed) - 1)
+  );
+}
+function fineNoise(d, w, p) {
+  if (!p.Amount) return d;
+  const out = d.slice(),
+    pitch = Math.max(1, p.Size),
+    shared = 1 - p.Chroma * p.Chroma,
+    unit = (p.Amount * 75 * Math.min(1, p.Size)) / Math.hypot(shared, p.Chroma),
+    // Channel response rolls off at the ends of the available range.
+    response = Float64Array.from({ length: 256 }, (_, v) => {
+      const u = v / 255;
+      return (4 * u * (1 - u)) ** 0.8 * (0.53 + 0.88 * u);
+    });
+  for (let i = 0; i < d.length; i += 4) {
+    const t = lum(d, i) / 255;
+    if (t < p.Floor || !d[i + 3]) continue;
+    const x = Math.floor(((i / 4) % w) / pitch),
+      y = Math.floor(Math.floor(i / 4 / w) / pitch);
+    const zone =
+      (1 - t) ** 2 * p.Shadows +
+      2 * t * (1 - t) * p.Mids +
+      t * t * p.Highlights;
+    const common = fineSample(x, y, p.Seed) * shared;
+    for (let k = 0; k < 3; k++) {
+      const v = d[i + k],
+        independent = fineSample(x, y, p.Seed + 1 + k) * p.Chroma;
+      const gain = mix(
+        response[Math.round(t * 255)],
+        response[v],
+        Math.min(1, 2 * p.Chroma),
+      );
+      out[i + k] = v + unit * zone * gain * (common + independent);
+    }
+  }
+  return out;
+}
 function composeTone(id, d, w, h, p, base, assets, blend) {
+  if (id === 76 && p.fineNoise) return fineNoise(d, w, p);
+
   let o = d.slice(),
     co = Object.fromEntries(
       Object.entries(p)

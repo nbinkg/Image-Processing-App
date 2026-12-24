@@ -158,6 +158,8 @@ function softGlow(background, composite) {
   return knee - room * Math.expm1((knee - composite) / room);
 }
 export function blur(id, d, w, h, p, base, assets, blend, progress) {
+  if (id === 70 && p.centeredZoom && p.Samples === 3 && !p.Box)
+    return zoomTriplet(d, w, h, p);
   if (id === 24 && !p.legacy10 && p.Intensity === 0 && p.BackgroundGain === 1)
     return d;
   if (id === 67 && p.Passes > 1) {
@@ -626,5 +628,49 @@ function motionSamples(d, o, w, h, offsets, p, blend) {
       motionComposite(d, o, i, x, y, w, h, p, blend);
     }
   }
+  return o;
+}
+
+// Only the three-exposure, non-box kernel has isolated registration data.
+// Coefficients are a local fit on the upper part of the unmasked image.
+// Interpolate premultiplied RGBA in encoded space, then unpremultiply once.
+function zoomTriplet(d, w, h, p) {
+  if (!p.Strength) return d;
+  const o = d.slice(),
+    cx = w * p.CenterX - 0.5,
+    cy = h * p.CenterY - 0.5,
+    shifts = [Math.expm1(-p.Strength / 3), Math.expm1(p.Strength / 3)],
+    weights = [0.184, 0.373],
+    center = 1 - weights[0] - weights[1];
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      let a = d[i + 3] * center,
+        r = a * d[i],
+        g = a * d[i + 1],
+        b = a * d[i + 2];
+      for (let j = 0; j < 2; j++) {
+        const u = clamp(x + (x - cx) * shifts[j], w - 1),
+          v = clamp(y + (y - cy) * shifts[j], h - 1),
+          U = Math.floor(u),
+          V = Math.floor(v),
+          fx = u - U,
+          fy = v - V;
+        for (let yy = 0; yy < 2; yy++)
+          for (let xx = 0; xx < 2; xx++) {
+            const f = (xx ? fx : 1 - fx) * (yy ? fy : 1 - fy) * weights[j];
+            if (!f) continue;
+            const k = 4 * ((V + yy) * w + U + xx),
+              alpha = d[k + 3] * f;
+            a += alpha;
+            r += alpha * d[k];
+            g += alpha * d[k + 1];
+            b += alpha * d[k + 2];
+          }
+      }
+      o[i + 3] = a;
+      o[i] = a ? r / a : 0;
+      o[i + 1] = a ? g / a : 0;
+      o[i + 2] = a ? b / a : 0;
+    }
   return o;
 }

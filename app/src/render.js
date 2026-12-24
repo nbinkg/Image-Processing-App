@@ -4,7 +4,7 @@ import { core, rgb, lum, clamp, rad } from "./core.js";
 import { tone, mix, hue } from "./tone.js";
 import { spatial, print, sort } from "./spatial.js";
 import { bitmap, draw } from "./draw.js";
-import { blur } from "./blur.js";
+import { blur, gaussian } from "./blur.js";
 import { validate } from "./graph.js";
 function visibleData(d) {
   // Normalize invisible samples before non-local reads, never on bypass.
@@ -35,6 +35,12 @@ function run(l, d, w, h, base, assets, onPalette, progress) {
     !params.Swatches.length
   )
     params = { ...params, resolveRamp: true };
+  else if (id === 76 && operatorVersion === 2)
+    params = { ...params, fineNoise: true };
+  else if (id === 61 && operatorVersion === 2 && params.Mode === "White")
+    params = { ...params, whiteRelief: true };
+  else if (id === 70 && operatorVersion === 2)
+    params = { ...params, centeredZoom: true };
   else if (id === 75 && operatorVersion === 2)
     params = { ...params, exactRotation: true };
   else if ((id === 19 || id === 24) && operatorVersion === 3)
@@ -134,6 +140,34 @@ export function blend(a, b, mode) {
       return b;
   }
 }
+// In a revised luminance selection, Smooth acts on the incoming image
+// before the tonal band. Keep this buffer local to the render, never the graph.
+function prepareMasks(masks, d, w, h) {
+  if (
+    !masks.some(
+      (m) =>
+        m.enabled &&
+        m.maskVersion === 2 &&
+        m.type === "Range" &&
+        m.channel === "Luminance" &&
+        m.feather,
+    )
+  )
+    return masks;
+  return masks.map((m) =>
+    m.enabled &&
+    m.maskVersion === 2 &&
+    m.type === "Range" &&
+    m.channel === "Luminance" &&
+    m.feather
+      ? { ...m, filtered: gaussian(d, w, h, (m.feather * Math.min(w, h)) / 90) }
+      : m,
+  );
+}
+function smoothStep(t) {
+  const z = clamp(t);
+  return z * z * (3 - 2 * z);
+}
 export function coverage(masks, d, i, w, h) {
   if (!masks.length) return 1;
   let x = (((i / 4) % w) + 0.5) / w,
@@ -162,7 +196,10 @@ export function coverage(masks, d, i, w, h) {
           Math.cos(((Math.atan2(v, u) + Math.PI * 4) % (2 * q)) - q) /
           Math.cos(q);
       }
-      a = clamp((m.size - dist) / r + 0.5);
+      a =
+        m.maskVersion === 2
+          ? smoothStep((m.size - dist) / (r * Math.max(1e-6, m.size)))
+          : clamp((m.size - dist) / r + 0.5);
     }
     if (m.type === "Gradient")
       a = clamp(m.ramp === "Reflected" ? 1 - Math.abs(u) / r : u / r + 0.5);
@@ -184,6 +221,19 @@ export function coverage(masks, d, i, w, h) {
         band((mx + mn) / 510, m.lightLow, m.lightHigh, m.lightSoft) *
         band((mx - mn) / (mx || 1), m.satLow, m.satHigh, m.satSoft) *
         band(hue(R, G, B), m.hueLow, m.hueHigh, m.hueSoft, true);
+    } else if (
+      m.type === "Range" &&
+      m.maskVersion === 2 &&
+      m.channel === "Luminance"
+    ) {
+      const src = m.filtered ?? d;
+      const value =
+        (0.299 * src[i] + 0.587 * src[i + 1] + 0.114 * src[i + 2]) / 255;
+      const soft = m.lightSoft ?? 0;
+      a = soft
+        ? smoothStep((value - m.low) / soft + 1) *
+          smoothStep((m.high - value) / soft + 1)
+        : Number(value >= m.low && value <= m.high);
     } else if (m.type === "Range") {
       let R = d[i],
         G = d[i + 1],
@@ -341,10 +391,14 @@ export function render(
       let ref = path + j;
       if (ref === show || ref === show?.path) {
         maskPreview = d.slice();
-        const masks =
+        const masks = prepareMasks(
           show?.index != null
             ? [{ ...l.masks[show.index], operation: "Add", enabled: true }]
-            : l.masks;
+            : l.masks,
+          d,
+          w,
+          h,
+        );
         for (let i = 0; i < d.length; i += 4) {
           let v = 255 * coverage(masks, d, i, w, h);
           maskPreview[i] = maskPreview[i + 1] = maskPreview[i + 2] = v;
@@ -436,12 +490,13 @@ export function render(
         d = store(top);
         continue;
       }
+      const selections = prepareMasks(l.masks, d, w, h);
       let out = d.slice();
       const nonsep = ["Luminosity", "Hue", "Saturation", "Color"].includes(
         l.blend,
       );
       for (let i = 0; i < d.length; i += 4) {
-        let f = l.opacity * coverage(l.masks, d, i, w, h);
+        let f = l.opacity * coverage(selections, d, i, w, h);
         if (!f || (overlay && !top[i + 3])) continue;
         let a = d[i + 3],
           b = top[i + 3],

@@ -467,26 +467,64 @@ function tape(d, w, h, p) {
   }
   return out;
 }
+// Independent paper field. Bilinear interpolation of two noise octaves
+// preserves correlated fibres without displacing the source by a whole cell.
+function paperField(x, y, seed) {
+  const i = Math.floor(x),
+    j = Math.floor(y),
+    u = x - i,
+    v = y - j;
+  return (
+    mix(
+      mix(rand(i, j, seed), rand(i + 1, j, seed), u),
+      mix(rand(i, j + 1, seed), rand(i + 1, j + 1, seed), u),
+      v,
+    ) - 0.5
+  );
+}
 function scanPaper(d, w, h, p) {
+  // White stock only. Measured channel lift scales with remaining
+  // headroom, not with the RGB of a global sepia overlay.
+  const response = [0.89, 0.61, 0.39];
+
   const o = d.slice(),
     unit = Math.min(w, h),
     tex = ((p.TextureScale * unit) / 512) * (p.Scale / 35),
-    amp = p.Distortion,
+    amp = p.Distortion * (p.whiteRelief ? 0.32 : 1),
     frequency = p.DistortionScale / unit;
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
       const t = rand(Math.floor(x / tex), Math.floor(y / tex), p.Seed) - 0.5,
         f = Math.sin(x * frequency * 0.07 + Math.cos(y * frequency * 0.13)),
         g = Math.cos(y * frequency * 0.11 + Math.sin(x * frequency * 0.09)),
-        relief =
-          (t * 24 +
-            5 *
-              (p.legacy10
-                ? f * g
-                : Math.sin(x / (tex * 43)) * Math.cos(y / (tex * 23)))) *
-          (p.Mode === "White" ? 1 : -1);
+        relief = p.whiteRelief
+          ? p.Contrast *
+            (0.038 * t +
+              0.049 * paperField(x / (2 * tex), y / (2 * tex), p.Seed + 1) +
+              // Superpose coarse fields so a single cell cannot set the
+              // brightness across an entire region of the print.
+              0.026 *
+                (paperField(x / (90 * tex), y / (90 * tex), p.Seed + 2) +
+                  paperField(x / (90 * tex), y / (90 * tex), p.Seed + 3) +
+                  paperField(x / (90 * tex), y / (90 * tex), p.Seed + 4)))
+          : (t * 24 +
+              5 *
+                (p.legacy10
+                  ? f * g
+                  : Math.sin(x / (tex * 43)) * Math.cos(y / (tex * 23)))) *
+            (p.Mode === "White" ? 1 : -1);
       for (let k = 0; k < 3; k++) {
         const src = channelAt(d, w, h, x + amp * f, y + amp * g, k, d[i + k]);
+        if (p.whiteRelief) {
+          const lift = p.Brightness >= 0 ? p.Brightness * response[k] : 0;
+          const level = src * (1 + Math.min(0, p.Brightness));
+          o[i + k] = mix(
+            d[i + k],
+            level + (255 - level) * Math.max(0, lift + relief),
+            p.Amount,
+          );
+          continue;
+        }
         const z = (src / 255 - 0.5) * 2;
         // Bounded contrast curve with slope Contrast at the pivot.
         const tone =

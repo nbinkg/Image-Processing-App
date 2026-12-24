@@ -113,3 +113,7 @@ Sau panels5, interactions6 tìm Colors khi bảng Custom đã chốt. Kiểm đ�
 ### Engine local 104 · verification · 23/12/2026
 
 Từ `cb9581f` đến `73269d2`. [Báo cáo và cách tái lập](../../../../DOTAudit/2312/Raster-104-engine.md). Sửa Dither Custom v3 và Layer Mix bitmap v2, giữ cách đọc layer chưa đánh dấu và Dither v2. 156 unit, E2E, offline, 666 graph cũ, 663 cặp worker/PNG và 221 ID × chart/holdout qua local QA. Đã kiểm 894 field, 328 option, có 60 và 24 khác biệt Canvas/Node như trước. Hai hash đổi ở Dark/Light đã khớp bảng màu tường minh. Giữ ba đường Teal. 200 ca và 75 cặp benchmark bổ sung giữ pixel khi tối ưu. Scatter 160 lượt trên mỗi bản chưa tái hiện mismatch. Chưa có ảnh cùng state của hãng cho 12 Stone và 3 preset. Không thay factory theo ảnh preview. Không chạy CI hoặc deploy.
+
+### Echo · đối chứng local 24/12/2026
+
+Từ 160fc12. [Kết quả, phạm vi và cách tái lập](../../../../qa/v101/echo105.md). Full Echo trên Pasted sau khi tải PNG 1113×1483 và thu nhỏ về 540×720 có MAE RGB 18,525 → 7,808 trong ROI ngoài watermark. Đã tách Zoom không mask, Shape, Range, Paper và Noise. Giữ Curves. 163 unit, build, browser E2E, offline và hồi quy đích trên 124 graph đã qua. Không chạy sweep catalog hoặc 4K theo yêu cầu. Chưa có đối chứng native holdout.
