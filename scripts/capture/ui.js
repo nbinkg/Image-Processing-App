@@ -1,0 +1,185 @@
+import { digest } from "./paper.js";
+export const fields = [
+  "Blend",
+  "Opacity",
+  "textureMode",
+  "opacity",
+  "texScale",
+  "brightness",
+  "contrast",
+  "distortion",
+  "distorion scale",
+];
+export function expected(item) {
+  if (!item.mode) return [];
+  const p = item.graph.layers[0].params;
+  const layer = item.graph.layers[0];
+  if (
+    item.graph.layers.length !== 1 ||
+    layer.id !== 61 ||
+    !layer.enabled ||
+    layer.opacity !== 1 ||
+    layer.blend !== "Normal" ||
+    layer.masks.length ||
+    p.Mode !== "White"
+  )
+    throw Error("BLOCKED_TARGET");
+  return [
+    "Normal",
+    100,
+    0,
+    p.Amount,
+    p.TextureScale,
+    p.Brightness,
+    p.Contrast,
+    p.Distortion,
+    p.DistortionScale,
+  ];
+}
+const panel = ".aside_controls .param-control:visible";
+const rows = ".layers__item:visible";
+export async function snapshot(page) {
+  const layerState = await page.locator(rows).evaluateAll((nodes) =>
+    nodes.map((el) => ({
+      name: el.querySelector(".layers__name")?.innerText.trim().toLowerCase(),
+      eye: el.querySelector(".layers__icon_eye")?.getAttribute("aria-label"),
+      group: el.classList.contains("layers__group"),
+      masks: el.querySelectorAll(".layers__mask-name").length,
+    })),
+  );
+  const controls = await page.locator(panel).evaluateAll((nodes) =>
+    nodes.map((el, order) => {
+      const text = el.innerText.trim();
+      return {
+        order,
+        label: text.split("\n")[0],
+        text,
+        inputs: Array.from(el.querySelectorAll("input"))
+          .filter((x) => x.getClientRects().length)
+          .map((x) => ({
+            type: x.type,
+            value: x.value,
+            min: x.min,
+            max: x.max,
+            step: x.step,
+            disabled: x.disabled,
+          })),
+      };
+    }),
+  );
+  const frame = await page.locator(".tl-time__current:visible").allInnerTexts();
+  return {
+    layerState,
+    controls,
+    maskCount: await page.locator(".layers__mask-name:visible").count(),
+    frame: frame[0] || "UNKNOWN",
+    seed: "UNKNOWN",
+    format: await page
+      .locator(".export-menu-button__format:visible")
+      .innerText(),
+    canvas: await page.locator(".canvas-container canvas:visible").count(),
+  };
+}
+export function verify(state, item, checkValues = true) {
+  const exp = expected(item);
+  if (
+    state.canvas !== 1 ||
+    state.format !== "PNG" ||
+    state.maskCount ||
+    state.controls.length !== exp.length ||
+    state.layerState.length !== Number(!!item.mode)
+  )
+    throw Error("BLOCKED_STATE");
+  if (!item.mode) return;
+  const l = state.layerState[0];
+  if (l.name !== "paper scan" || l.eye !== "Hide layer" || l.group || l.masks)
+    throw Error("BLOCKED_LAYER");
+  for (const [i, row] of state.controls.entries()) {
+    if (row.label !== fields[i] || row.order !== i)
+      throw Error("BLOCKED_LAYOUT");
+    if (!i) {
+      if (row.text !== "Blend\nNormal" || row.inputs.length)
+        throw Error("BLOCKED_BLEND");
+      continue;
+    }
+    if (
+      row.inputs.length !== 2 ||
+      row.inputs.map((v) => v.type).join() !== "number,range" ||
+      row.inputs.some(
+        (v) => v.disabled || v.value === "" || !Number.isFinite(+v.value),
+      )
+    )
+      throw Error("BLOCKED_CONTROL_" + i);
+    if (checkValues && row.inputs.some((v) => Number(v.value) !== exp[i]))
+      throw Error("BLOCKED_READBACK_" + i);
+  }
+}
+export async function configure(page, item) {
+  const state = await snapshot(page);
+  verify(state, item, false);
+  const values = expected(item);
+  for (let i = 1; i < values.length; i++) {
+    if (state.controls[i].inputs.every((v) => Number(v.value) === values[i]))
+      continue;
+    const input = page
+      .locator(panel)
+      .nth(i)
+      .locator("input[type=number]:visible");
+    await input.fill(String(values[i]));
+    await input.press("Enter");
+    await input.press("Tab");
+    await page.waitForTimeout(160);
+  }
+  await page.waitForTimeout(800);
+  const a = await snapshot(page);
+  verify(a, item);
+  await page.waitForTimeout(350);
+  const b = await snapshot(page);
+  verify(b, item);
+  if (digest(a) !== digest(b)) throw Error("BLOCKED_UNSTABLE");
+  return b;
+}
+export async function openChart(page, bytes, name) {
+  page.setDefaultTimeout(6500);
+  await page.goto("https://effect.app/", {
+    waitUntil: "domcontentloaded",
+    timeout: 30000,
+  });
+  const launch = page.getByRole("link", { name: "Launch App" }).first(),
+    upload = page
+      .getByText("Upload", { exact: true })
+      .filter({ visible: true })
+      .first();
+  await launch.or(upload).first().waitFor({ timeout: 22000 });
+  if (await launch.isVisible()) await launch.click();
+  await upload.waitFor({ timeout: 20000 });
+  await page
+    .getByText(/^free$/i)
+    .filter({ visible: true })
+    .first()
+    .waitFor({ timeout: 12000 })
+    .catch(() => {
+      throw Error("BLOCKED_LOGIN_OR_PLAN");
+    });
+  if (new URL(page.url()).origin !== "https://effect.app")
+    throw Error("BLOCKED_ORIGIN");
+  const [input] = await Promise.all([
+    page.waitForEvent("filechooser"),
+    upload.click(),
+  ]);
+  await input.setFiles({ name, mimeType: "image/png", buffer: bytes });
+  await page
+    .locator(".canvas-container canvas:visible")
+    .waitFor({ timeout: 18000 });
+  await page.waitForTimeout(1200);
+  const s = await snapshot(page);
+  if (s.layerState.length) throw Error("BLOCKED_NONEMPTY_STACK");
+}
+export async function paper(page) {
+  await page
+    .locator(".card__name:visible")
+    .filter({ hasText: /^paper scan$/i })
+    .click();
+  await page.locator(panel).nth(8).waitFor();
+  await page.waitForTimeout(400);
+}

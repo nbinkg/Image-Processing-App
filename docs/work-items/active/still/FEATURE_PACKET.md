@@ -125,3 +125,7 @@ Mốc 8cd6e1b. [Báo cáo](../../../../qa/v101/operators/README.md) · [77 effec
 ### Paper White và Noise · WHITE107 · verification
 
 Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white107/README.md). White v3 chỉ trong graph thử nghiệm, giữ các default, Echo 7,8075 và 54 consumer còn lại. Trên holdout full → 576×720, B MAE 4,508 → 4,440 và C 70,938 → 0,304 so với v2. Đo Noise suy giảm do nội suy sau render, giữ v2. 173 unit, browser E2E, offline, build, QA 663 cặp worker/PNG, 162 ca so consumer, 672 ca lịch sử qua. Chưa nghiệm thu global hoặc suy luận parity ngoài hai mức Contrast đã đo.
+
+### CAP108 · Paper Scan White · capture local
+
+[Hướng dẫn và số đo](../../../../qa/v101/capture108.md). Trên 8fffb947, Chrome Free tự lưu 4 PNG thật 512×512, đã đối chiếu SHA và readback. Base ROI_EXACT. B/C/D APPEARANCE_ONLY, còn thiếu seed, frame và texture đồng nhất. Kiểm resume offline, 14 ảnh báo cáo và 178 unit qua. Không sửa app hoặc nâng revision. Bộ ảnh nằm ngoài Git.

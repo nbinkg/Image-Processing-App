@@ -1,0 +1,70 @@
+import fs from "node:fs";
+import path from "node:path";
+export function listing(dir) {
+  return fs
+    .readdirSync(dir)
+    .filter((f) => !f.startsWith("."))
+    .sort();
+}
+export function expectedDownload(file) {
+  return /^raster-chart-512-effectapp(?: \(\d+\))?\.png$/.test(file);
+}
+export function ready(dir) {
+  const before = listing(dir);
+  if (before.some((f) => !expectedDownload(f)))
+    throw Error("BLOCKED_DOWNLOAD_FOLDER");
+  return before;
+}
+export function fresh(dir, before) {
+  const files = listing(dir).filter(
+    (f) => !before.includes(f) && !f.startsWith("."),
+  );
+  if (files.length > 1) throw Error("BLOCKED_MULTIPLE_DOWNLOADS");
+  if (!files.length || files[0].endsWith(".crdownload")) return null;
+  const file = files[0],
+    meta = fs.lstatSync(path.join(dir, file));
+  if (!meta.isFile() || !expectedDownload(file) || meta.size > 8 * 1024 * 1024)
+    throw Error("BLOCKED_DOWNLOAD_FORMAT");
+  return file;
+}
+export async function download(page, dir, attempt) {
+  const end = Date.now() + 23000;
+  let prior = null;
+  while (Date.now() < end) {
+    await page.waitForTimeout(380);
+    await dismissPromo(page, attempt);
+    const file = fresh(dir, attempt.before);
+    if (file) {
+      const stat = fs.statSync(path.join(dir, file));
+      const stamp = file + ":" + stat.size + ":" + stat.mtimeMs;
+      if (stamp === prior) {
+        attempt.file = file;
+        return fs.readFileSync(path.join(dir, file));
+      }
+      prior = stamp;
+    }
+    if (await page.getByText(/log in or create an account/i).isVisible())
+      throw Error("BLOCKED_LOGIN");
+  }
+  throw Error("BLOCKED_SAVE_OR_PERMISSION");
+}
+
+// Only dismiss the Free export upsell observed in the editor. Never accept a
+// purchase, dismiss a browser permission or retry an ambiguous export.
+export async function dismissPromo(page, attempt) {
+  const modal = page.locator(".promo-modal:visible");
+  if (!(await modal.count())) return false;
+  const text = await modal.innerText();
+  if (
+    !/export full size/i.test(text) ||
+    !/upgrade to pro/i.test(text) ||
+    !/watermark/i.test(text) ||
+    attempt.dismissed
+  )
+    throw Error("BLOCKED_PROMO");
+  const close = modal.getByRole("button", { name: "Close modal", exact: true });
+  if ((await close.count()) !== 1) throw Error("BLOCKED_PROMO");
+  await close.click();
+  attempt.dismissed = "Export full size → Close modal";
+  return true;
+}
