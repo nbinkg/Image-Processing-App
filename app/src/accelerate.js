@@ -46,7 +46,12 @@ export class PrefixCache {
           if (!data) return [v, 0];
           if (!this.identities.has(data))
             this.identities.set(data, ++this.revision);
-          return [v, this.identities.get(data)];
+          return [
+            v,
+            this.identities.get(data),
+            this.assets[v].width,
+            this.assets[v].height,
+          ];
         }
         return [
           "uid",

@@ -117,3 +117,7 @@ Từ `cb9581f` đến `73269d2`. [Báo cáo và cách tái lập](../../../../DO
 ### Echo · đối chứng local 24/12/2026
 
 Từ 160fc12. [Kết quả, phạm vi và cách tái lập](../../../../qa/v101/echo105.md). Full Echo trên Pasted sau khi tải PNG 1113×1483 và thu nhỏ về 540×720 có MAE RGB 18,525 → 7,808 trong ROI ngoài watermark. Đã tách Zoom không mask, Shape, Range, Paper và Noise. Giữ Curves. 163 unit, build, browser E2E, offline và hồi quy đích trên 124 graph đã qua. Không chạy sweep catalog hoặc 4K theo yêu cầu. Chưa có đối chứng native holdout.
+
+### Operator Consistency & Migration · 24/12/2026 · verification
+
+Mốc 8cd6e1b. [Báo cáo](../../../../qa/v101/operators/README.md) · [77 effect](../../../../qa/v101/operators/effects.csv) · [837 slot](../../../../qa/v101/operators/slots.csv) · [Asset](../../../../qa/v101/operators/assets.json). 828 slot chuẩn khớp Add/Reset trên hai fixture, 9 ngoại lệ có lý do. Giữ graph lịch sử, 672 ca so với baseline, Echo MAE 7,8075 và ba đường Teal. Sửa 5 ID vật liệu lệch và khóa cache theo kích thước ảnh phụ. 168 unit, E2E, offline, build và local QA qua, 663 cặp worker/PNG giữ RGBA. Cả năm panel hãng yêu cầu nâng cấp để gắn ảnh ngoài. 95 slot thiếu cùng asset, chưa xác nhận native parity. Không phát hành.

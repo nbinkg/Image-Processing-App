@@ -8,6 +8,9 @@ function image(width, height, fn) {
     for (let x = 0; x < width; x++) data.set(fn(x, y), 4 * (y * width + x));
   return { width, height, data };
 }
+// Exercise the approved v2 calibrations explicitly even when Add uses the
+// general-purpose version. These are also valid markers on saved Add layers.
+const calibrated = (id, params) => layer(id, params, { operatorVersion: 2 });
 const gray = (v, a = 255) => [v, v, v, a];
 const zoom = { Strength: 0.41, Samples: 3, Box: false };
 const run = (s, l) => render(s, graph([l])).data;
@@ -63,7 +66,7 @@ test("Paper lifts dark neutrals in channel order, attenuates relief toward white
   const sample = (x) => {
     const a = run(
       image(64, 48, () => gray(x, 190)),
-      layer(61, paper),
+      calibrated(61, paper),
     );
     const m = [0, 0, 0];
     let sq = 0;
@@ -94,7 +97,7 @@ const noise = {
 test("Fine Noise separates luma/chroma energy, protects shadows and respects floor", () => {
   const stat = (value, p = noise) => {
     const input = image(64, 64, () => gray(value)),
-      out = run(input, layer(76, p));
+      out = run(input, calibrated(76, p));
     let y = 0,
       rg = 0;
     for (let i = 0; i < out.length; i += 4) {
@@ -144,8 +147,9 @@ test("Old and revised Echo operators coexist after serialization and cache swaps
     const fresh = structuredClone(echo.layers.find((l) => l.id === id));
     assert.equal(
       resolveFactory("effect:" + fresh.name.toLowerCase()).node.operatorVersion,
-      2,
+      id === 70 ? 2 : undefined,
     );
+    assert.equal(fresh.operatorVersion, 2);
     const old = structuredClone(fresh);
     delete old.operatorVersion;
     for (const m of old.masks) {
@@ -170,9 +174,9 @@ test("Old and revised Echo operators coexist after serialization and cache swaps
 });
 test("White paper brightness crosses zero without switching off the texture", () => {
   const src = image(48, 48, () => gray(45));
-  const a = run(src, layer(61, { ...paper, Brightness: 0 }));
+  const a = run(src, calibrated(61, { ...paper, Brightness: 0 }));
   for (const Brightness of [-0.01, 0.01]) {
-    const b = run(src, layer(61, { ...paper, Brightness }));
+    const b = run(src, calibrated(61, { ...paper, Brightness }));
     assert.ok(a.every((v, i) => Math.abs(v - b[i]) <= 3));
   }
 });

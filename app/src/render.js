@@ -5,7 +5,7 @@ import { tone, mix, hue } from "./tone.js";
 import { spatial, print, sort } from "./spatial.js";
 import { bitmap, draw } from "./draw.js";
 import { blur, gaussian } from "./blur.js";
-import { validate } from "./graph.js";
+import { validate, operatorFlags } from "./graph.js";
 function visibleData(d) {
   // Normalize invisible samples before non-local reads, never on bypass.
   {
@@ -21,30 +21,11 @@ function visibleData(d) {
   }
   return d;
 }
-function run(l, d, w, h, base, assets, onPalette, progress) {
-  const { id, operatorVersion } = l;
-  let params = l.params;
-  if (l.legacy9 || l.legacy10)
-    params = { ...params, legacy9: l.legacy9, legacy10: true, legacy11: true };
-  else if (!operatorVersion && (id === 23 || id === 24 || id === 30))
-    params = { ...params, legacy11: true };
-  else if (
-    id === 30 &&
-    operatorVersion === 3 &&
-    params.Palette === "Custom" &&
-    !params.Swatches.length
-  )
-    params = { ...params, resolveRamp: true };
-  else if (id === 76 && operatorVersion === 2)
-    params = { ...params, fineNoise: true };
-  else if (id === 61 && operatorVersion === 2 && params.Mode === "White")
-    params = { ...params, whiteRelief: true };
-  else if (id === 70 && operatorVersion === 2)
-    params = { ...params, centeredZoom: true };
-  else if (id === 75 && operatorVersion === 2)
-    params = { ...params, exactRotation: true };
-  else if ((id === 19 || id === 24) && operatorVersion === 3)
-    params = { ...params, nonnegativeScreen: true };
+function run(l, d, w, h, base, assets, onPalette, progress, onOperator) {
+  const { id } = l;
+  const flags = operatorFlags(l);
+  const params = flags ? { ...l.params, ...flags } : l.params;
+  onOperator?.({ id, marker: l.operatorVersion ?? null, flags: flags ?? {} });
   const args = [id, d, w, h, params, base, assets, blend, progress];
   if (id === 35) {
     const config = mappedGrid(w, h, l.params);
@@ -474,6 +455,7 @@ export function render(
                 }
               : undefined,
             ctx.progress,
+            ctx.onOperator,
           );
       if (!l.layers)
         ctx.profile?.push({

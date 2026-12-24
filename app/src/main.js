@@ -49,18 +49,14 @@ import {
   pack,
   unpack,
   timeline,
-  operatorRevision,
+  resetOperator,
   mask,
   modes,
   validate,
   valid,
   full,
 } from "./graph.js";
-import {
-  catalog as recipes,
-  resolveFactory,
-  resetDefaults,
-} from "./recipes.js";
+import { catalog as recipes, resolveFactory } from "./recipes.js";
 import { sourceFile, pixels } from "./io.js";
 import {
   contracts,
@@ -2684,10 +2680,10 @@ function inspectorFields(spec, l, p) {
           reason =
             (l.legacy10 && f.control.since === 11) ||
             (l.legacy9 &&
-            (f.control.since === 10 ||
-              (l.id === 75 &&
-                p.Source !== "Scan" &&
-                ["Fit", "Zoom"].includes(k))))
+              (f.control.since === 10 ||
+                (l.id === 75 &&
+                  p.Source !== "Scan" &&
+                  ["Fit", "Zoom"].includes(k))))
               ? "Preserving legacy rendering. Reset this effect to use the current controls."
               : inactive(l.id, k, p),
           c =
@@ -3101,12 +3097,7 @@ $("inspector").onclick = catchIt((e) => {
     let a = get(selected, g);
     if (action === "wrap") get(parent, g).layers[j] = group("Group", [a]);
     if (action === "random") randomize(a);
-    if (action === "reset") {
-      delete a.legacy9;
-      delete a.legacy10;
-      Object.assign(a, operatorRevision(a.id));
-      a.params = resetDefaults(a.id);
-    }
+    if (action === "reset") resetOperator(a);
     if (
       action === "observedKnots" &&
       a.id === 2 &&

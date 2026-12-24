@@ -1,5 +1,12 @@
 import contract from "./recipe-settings.json" with { type: "json" };
-import { layer, group, graph, validate } from "./graph.js";
+import {
+  layer,
+  group,
+  graph,
+  validate,
+  resetOperator,
+  checkFactoryRevision,
+} from "./graph.js";
 import { names, specs, defaults } from "./spec.js";
 export const factoryVersion = 11;
 export const resetDefaults = (id) => defaults(id);
@@ -37,22 +44,28 @@ export function resolveFactory(ref, book = contract, action = "add") {
       params.Swatches?.length !== params.Colors
     )
       throw Error("Incomplete palette " + slot);
-    if (material && book.materials[material]?.version !== 2)
-      throw Error("Missing material " + material);
+    if (material) {
+      const m = book.materials[material];
+      if (m?.version !== 2) throw Error("Missing material " + material);
+      if (
+        !candidate &&
+        (m.role !== (params.Source ?? params.Map) ||
+          m.seed !== params.Seed ||
+          m.scale !== params.Scale)
+      )
+        throw Error("Material identity mismatch " + slot);
+    }
+    checkFactoryRevision(s);
+    const state = structuredClone(wrapper);
+    if (candidate) {
+      delete state.legacy9;
+      delete state.legacy10;
+    }
     const node = layer(id, params, {
-      ...structuredClone(wrapper),
+      ...state,
       ...(instance ? { slot } : {}),
       ...(material ? { material } : {}),
     });
-    // Freeze existing factory slots independently from new Add/Reset.
-    // New sampling and material revisions require explicit slot opt-in.
-    if (
-      instance &&
-      [70, 61, 76].includes(id) &&
-      !Object.hasOwn(wrapper, "operatorVersion")
-    )
-      delete node.operatorVersion;
-    if (candidate) delete node.legacy9;
     const fields = Object.fromEntries(
       Object.entries(node.params).map(([k, value]) => [
         k,
@@ -72,6 +85,7 @@ export function resolveFactory(ref, book = contract, action = "add") {
       instance,
       frame,
       saved: "UNKNOWN",
+      revisionPolicy: s.revisionPolicy ?? "standard",
       revision: s.wrapper?.archived ? "archived" : "current",
       observed: s.observed,
       fields,
@@ -98,7 +112,7 @@ export function resolveFactory(ref, book = contract, action = "add") {
     const id = specs.findIndex((s) => s.ref === ref);
     if (id < 0) throw Error("Unknown module " + ref);
     node = instantiate({ slot: ref, operator: ref, id, params: {} }, ref);
-    if (action === "reset") node.params = resetDefaults(id);
+    if (action === "reset") resetOperator(node);
   }
   return {
     node,

@@ -25,8 +25,7 @@
       "enabled": true,
       "opacity": 0.095,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "candidate": {
       "params": {
@@ -127,8 +126,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "observed": {
       "applyMode": "0",
@@ -227,8 +225,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "candidate": {
       "params": {
@@ -273,8 +270,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "candidate": {
       "params": {},
@@ -937,8 +933,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "candidate": {
       "params": {},
@@ -1003,8 +998,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "observed": {
       "applyMode": "0",
@@ -1052,8 +1046,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "candidate": {
       "params": {},
@@ -1081,8 +1074,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "candidate": {
       "params": {},
@@ -1110,8 +1102,7 @@
       "enabled": true,
       "opacity": 0.42,
       "blend": "Multiply",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "candidate": {
       "params": {},
@@ -1174,7 +1165,8 @@
        "Despill": "LIVE_UI_APPROX",
        "Matte": "LIVE_UI_APPROX"
       }
-     }
+     },
+     "revisionPolicy": "retain-material"
     },
     "s9d2088890fc0": {
      "slot": "s9d2088890fc0",
@@ -1188,8 +1180,7 @@
       "enabled": false,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "candidate": {
       "params": {},
@@ -1214,8 +1205,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "candidate": {
       "params": {},
@@ -1324,7 +1314,8 @@
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     }
+     },
+     "revisionPolicy": "calibrated"
     },
     "s504fb6002a36": {
      "slot": "s504fb6002a36",
@@ -1452,7 +1443,8 @@
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     }
+     },
+     "revisionPolicy": "calibrated"
     }
    }
   },
@@ -2635,8 +2627,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      },
      "candidate": {
       "params": {},
@@ -2699,7 +2690,8 @@
        "Despill": "LIVE_UI_APPROX",
        "Matte": "LIVE_UI_APPROX"
       }
-     }
+     },
+     "revisionPolicy": "retain-material"
     },
     "se32d58c67d11": {
      "slot": "se32d58c67d11",
@@ -2733,9 +2725,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy9": true,
-      "legacy10": true
+      "masks": []
      },
      "palette": "Crystals",
      "paletteId": "p277522f741",
@@ -2807,7 +2797,8 @@
        "Despill": "LIVE_UI_APPROX",
        "Matte": "LIVE_UI_APPROX"
       }
-     }
+     },
+     "revisionPolicy": "retain-material"
     }
    }
   },
@@ -3026,7 +3017,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "material": "m1a7e414490e8",
+     "material": "m2aac1ad59969",
      "warnings": [
       "Procedural plate replaces scan"
      ]
@@ -3528,7 +3519,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "material": "m1a7e414490e8",
+     "material": "m2aac1ad59969",
      "warnings": [
       "Procedural plate replaces scan"
      ]
@@ -14809,7 +14800,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "material": "m1a7e414490e8",
+     "material": "m2aac1ad59969",
      "warnings": [
       "Procedural plate replaces scan"
      ]
@@ -21565,7 +21556,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "material": "m1a7e414490e8",
+     "material": "m2aac1ad59969",
      "warnings": [
       "Procedural plate replaces scan"
      ]
@@ -24086,7 +24077,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "material": "m1a7e414490e8",
+     "material": "m2aac1ad59969",
      "warnings": [
       "Procedural plate replaces scan"
      ]
@@ -35945,8 +35936,7 @@
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
-      "masks": [],
-      "legacy10": true
+      "masks": []
      }
     }
    }
@@ -36687,6 +36677,14 @@
    "seed": 3088,
    "version": 2,
    "role": "Dust",
+   "origin": "top left",
+   "sampling": "procedural",
+   "scale": 36
+  },
+  "m2aac1ad59969": {
+   "seed": 1860,
+   "version": 2,
+   "role": "Scratches",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36

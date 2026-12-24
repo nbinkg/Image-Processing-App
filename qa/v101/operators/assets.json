@@ -1,0 +1,7647 @@
+{
+ "inputs": [
+  {
+   "width": 32,
+   "height": 24,
+   "rgba": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107"
+  },
+  {
+   "width": 37,
+   "height": 31,
+   "rgba": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b"
+  }
+ ],
+ "materials": [
+  {
+   "preset": "preset:polaroid transfer",
+   "slot": "s2befc29a151f",
+   "id": 75,
+   "material": "ma0b28f5abdd3",
+   "descriptor": {
+    "seed": 6666,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "89b94405694c323c0b4deff5d5346753178105a78dabb26419a3b9b561648fbe",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 6666,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 2,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:polaroid transfer",
+   "slot": "s8d25244b4bae",
+   "id": 75,
+   "material": "m877d0d882b09",
+   "descriptor": {
+    "seed": 9624,
+    "version": 2,
+    "role": "Deckle",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "f40bf8faae6f3660bcfa52a37e98364813a9f4853615acc1e624ff70458a82f8",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Deckle",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 9624,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 2,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:abstract comics",
+   "slot": "sf093818192a0",
+   "id": 75,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "legacy surface",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 0.11,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5779,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:paper towel print",
+   "slot": "se085599ffd45",
+   "id": 44,
+   "material": "mfb63dc6ddace",
+   "descriptor": {
+    "seed": 5709,
+    "version": 2,
+    "role": "Cotton",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5705fb5c9ce477ccae8a40df77c9d92d658a9677a510595d1dd23eeffb7d3f78",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Cotton",
+    "Scale": 36,
+    "Seed": 5709,
+    "Amount": 4,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:paper towel print",
+   "slot": "s35143f7801d4",
+   "id": 75,
+   "material": "mfb63dc6ddace",
+   "descriptor": {
+    "seed": 5709,
+    "version": 2,
+    "role": "Cotton",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5705fb5c9ce477ccae8a40df77c9d92d658a9677a510595d1dd23eeffb7d3f78",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Cotton",
+    "Scale": 36,
+    "Mix": 0.52,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5709,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Overlay",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:paper towel print",
+   "slot": "sea0e8c1c3f46",
+   "id": 75,
+   "material": "mfb63dc6ddace",
+   "descriptor": {
+    "seed": 5709,
+    "version": 2,
+    "role": "Cotton",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5705fb5c9ce477ccae8a40df77c9d92d658a9677a510595d1dd23eeffb7d3f78",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Cotton",
+    "Scale": 36,
+    "Mix": 0.11,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5709,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:faded copy",
+   "slot": "s85490c7f2701",
+   "id": 75,
+   "material": "mbb8db95e449f",
+   "descriptor": {
+    "seed": 7422,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "09ed4c93f5f65e0550157334e541f0487851945870205ca7d4faf431905297c3",
+   "dimensions": "generated at input size",
+   "sampling": "legacy surface",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 7422,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:faded copy",
+   "slot": "sc9ddd3d989c0",
+   "id": 75,
+   "material": "m1a7e414490e8",
+   "descriptor": {
+    "seed": 1860,
+    "version": 2,
+    "role": "Specks",
+    "origin": "top left",
+    "sampling": "procedural v3",
+    "scale": 36
+   },
+   "descriptorHash": "1e8102602d1e784933b41a44cbc20a576ee7f23026369bfb2386db3c298c55fb",
+   "dimensions": "generated at input size",
+   "sampling": "legacy surface",
+   "params": {
+    "Source": "Specks",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1860,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:receipt scans",
+   "slot": "s189308326316",
+   "id": 75,
+   "material": "m2aac1ad59969",
+   "descriptor": {
+    "seed": 1860,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "2aac1ad5996942bd00e76052dbae2c0ae9371f07806df12173a4620bf07b0999",
+   "dimensions": "generated at input size",
+   "sampling": "surface Stretch",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1860,
+    "Scan": "",
+    "Fit": "Stretch",
+    "Zoom": 1.4,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Overlay",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:receipt scans",
+   "slot": "s4f5c52f94d06",
+   "id": 75,
+   "material": "mdc68b5c20b98",
+   "descriptor": {
+    "seed": 9794,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "9d82ebb87a1e9b739c5f147f4cf9095939768219a3dc5a05ed74b892017b9650",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 0.52,
+    "Low": 0,
+    "High": 1,
+    "Seed": 9794,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1.46,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:receipt",
+   "slot": "s3a9ff7c68b9e",
+   "id": 75,
+   "material": "m2aac1ad59969",
+   "descriptor": {
+    "seed": 1860,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "2aac1ad5996942bd00e76052dbae2c0ae9371f07806df12173a4620bf07b0999",
+   "dimensions": "generated at input size",
+   "sampling": "surface Stretch",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1860,
+    "Scan": "",
+    "Fit": "Stretch",
+    "Zoom": 1.4,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Overlay",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:receipt",
+   "slot": "s809230a0457d",
+   "id": 75,
+   "material": "mdc68b5c20b98",
+   "descriptor": {
+    "seed": 9794,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "9d82ebb87a1e9b739c5f147f4cf9095939768219a3dc5a05ed74b892017b9650",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 9794,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:thin paper print",
+   "slot": "s38304f0343e4",
+   "id": 44,
+   "material": "m9bceb3b5bb21",
+   "descriptor": {
+    "seed": 4901,
+    "version": 2,
+    "role": "Cotton",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "08366b7d54f0ce6706ed2c59f89e316be64a115a838911c3aaa570d14431fd6c",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Cotton",
+    "Scale": 36,
+    "Seed": 4901,
+    "Amount": 2,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:thin paper print",
+   "slot": "se8a5d6a0c0b5",
+   "id": 75,
+   "material": "m9bceb3b5bb21",
+   "descriptor": {
+    "seed": 4901,
+    "version": 2,
+    "role": "Cotton",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "08366b7d54f0ce6706ed2c59f89e316be64a115a838911c3aaa570d14431fd6c",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Cotton",
+    "Scale": 36,
+    "Mix": 0.61,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4901,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:thin paper print",
+   "slot": "sc12ed8dd4336",
+   "id": 75,
+   "material": "m121d85e5630d",
+   "descriptor": {
+    "seed": 4709,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "9c548604af82f02d2e7f83472bc0934b36b5bad26665aca8f02923ae8e917693",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4709,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1.4,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Overlay",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:riso print",
+   "slot": "sc69b80c4f877",
+   "id": 75,
+   "material": "ma2da66de65a8",
+   "descriptor": {
+    "seed": 2174,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5f6ead910b8b89a0198c3af9bb037917483113ff9534f49443ef1dc6b832acbc",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 2174,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1.2,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:riso print",
+   "slot": "sf390e396e38a",
+   "id": 75,
+   "material": "m7f8f51f5789a",
+   "descriptor": {
+    "seed": 9061,
+    "version": 2,
+    "role": "Specks",
+    "origin": "top left",
+    "sampling": "procedural v3",
+    "scale": 36
+   },
+   "descriptorHash": "4742fae04756958bbdc5a71b978718eb9b09d0761baf8ad500d442b3ee538337",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Specks",
+    "Scale": 36,
+    "Mix": 0.61,
+    "Low": 0,
+    "High": 1,
+    "Seed": 9061,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:riso print",
+   "slot": "s43243017c5b4",
+   "id": 75,
+   "material": "m7f8f51f5789a",
+   "descriptor": {
+    "seed": 9061,
+    "version": 2,
+    "role": "Specks",
+    "origin": "top left",
+    "sampling": "procedural v3",
+    "scale": 36
+   },
+   "descriptorHash": "4742fae04756958bbdc5a71b978718eb9b09d0761baf8ad500d442b3ee538337",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Specks",
+    "Scale": 36,
+    "Mix": 0.83,
+    "Low": 0,
+    "High": 1,
+    "Seed": 9061,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:riso print",
+   "slot": "sba209ad476d2",
+   "id": 44,
+   "material": "m957f059dc073",
+   "descriptor": {
+    "seed": 9693,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "9ec4f52e04ce82191403aba27ae4f8728dd1d56db568082618bf4234ef014553",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 9693,
+    "Amount": 2,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:riso print",
+   "slot": "sfe8edd610211",
+   "id": 75,
+   "material": "m957f059dc073",
+   "descriptor": {
+    "seed": 9693,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "9ec4f52e04ce82191403aba27ae4f8728dd1d56db568082618bf4234ef014553",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 9693,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:cyanotype",
+   "slot": "s3e3b3838ce54",
+   "id": 75,
+   "material": "mc3b6eaef5d81",
+   "descriptor": {
+    "seed": 4815,
+    "version": 2,
+    "role": "Cotton",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "fbad6d0ab9c21f41084bd519fe2d70b0a073b7e34ac15c8ee76000828e07bd34",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Cotton",
+    "Scale": 36,
+    "Mix": 0.86,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4815,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Overlay",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:vintage poster",
+   "slot": "sc111ae7fb1cb",
+   "id": 75,
+   "material": "m3428c5660a2f",
+   "descriptor": {
+    "seed": 7206,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "f00dd578524fbbc9bf815af2a941dc8a01e019b08ec0db46a005e581c514c0e2",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 7206,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:pink paint brush",
+   "slot": "s3207fa3e0702",
+   "id": 44,
+   "material": "m71016495edd4",
+   "descriptor": {
+    "seed": 6693,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "461e305f616256035b9072660c868a760498d09b52530ae8c18f4545728c6b79",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 6693,
+    "Amount": 9,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:pink paint brush",
+   "slot": "s96e88dbc3534",
+   "id": 65,
+   "material": "m71016495edd4",
+   "descriptor": {
+    "seed": 6693,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "461e305f616256035b9072660c868a760498d09b52530ae8c18f4545728c6b79",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 6693,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:pink paint brush",
+   "slot": "s300d48466bd9",
+   "id": 75,
+   "material": "m71016495edd4",
+   "descriptor": {
+    "seed": 6693,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "461e305f616256035b9072660c868a760498d09b52530ae8c18f4545728c6b79",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 0.39,
+    "Low": 0,
+    "High": 1,
+    "Seed": 6693,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 0.83,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Soft light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:pencil drawing",
+   "slot": "s8355f3b1b2fd",
+   "id": 75,
+   "material": "m97f6a968b116",
+   "descriptor": {
+    "seed": 4840,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "b44571d0179551a2d291170b342a9c64a4eb4ba4ac0c01bab34b6fdfb14e48aa",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 0.3,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4840,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:pencil drawing",
+   "slot": "s6850e65466bc",
+   "id": 75,
+   "material": "ma9d80abc5712",
+   "descriptor": {
+    "seed": 8028,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "974de8a73afb124dd04e1372a27d1d9cd48ba6a1023055cb688f705831a82642",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 8028,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:scribble",
+   "slot": "s433fcbadf01b",
+   "id": 65,
+   "material": "mc7a55d135a6e",
+   "descriptor": {
+    "seed": 3251,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "874dfdfb91bda9ef8ad985c399c96440805af8457aeb60c2f72f0557eb00fcf2",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 3251,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:scribble",
+   "slot": "s2dadd61d5e41",
+   "id": 44,
+   "material": "m97f6a968b116",
+   "descriptor": {
+    "seed": 4840,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "b44571d0179551a2d291170b342a9c64a4eb4ba4ac0c01bab34b6fdfb14e48aa",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 4840,
+    "Amount": 6,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:scribble",
+   "slot": "sb044ed4a92ee",
+   "id": 44,
+   "material": "m97f6a968b116",
+   "descriptor": {
+    "seed": 4840,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "b44571d0179551a2d291170b342a9c64a4eb4ba4ac0c01bab34b6fdfb14e48aa",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 4840,
+    "Amount": 3,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:scribble",
+   "slot": "sda3843f191c6",
+   "id": 75,
+   "material": "m97f6a968b116",
+   "descriptor": {
+    "seed": 4840,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "b44571d0179551a2d291170b342a9c64a4eb4ba4ac0c01bab34b6fdfb14e48aa",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4840,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:pastel",
+   "slot": "s108252eb76d4",
+   "id": 65,
+   "material": "ma9d80abc5712",
+   "descriptor": {
+    "seed": 8028,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "974de8a73afb124dd04e1372a27d1d9cd48ba6a1023055cb688f705831a82642",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 8028,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:pastel",
+   "slot": "s7f326426295c",
+   "id": 75,
+   "material": "ma9d80abc5712",
+   "descriptor": {
+    "seed": 8028,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "974de8a73afb124dd04e1372a27d1d9cd48ba6a1023055cb688f705831a82642",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 0.52,
+    "Low": 0,
+    "High": 1,
+    "Seed": 8028,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Overlay",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:pastel",
+   "slot": "s03bc3ff741c0",
+   "id": 75,
+   "material": "ma9d80abc5712",
+   "descriptor": {
+    "seed": 8028,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "974de8a73afb124dd04e1372a27d1d9cd48ba6a1023055cb688f705831a82642",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 0.79,
+    "Low": 0,
+    "High": 1,
+    "Seed": 8028,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:spray paint",
+   "slot": "s72d9574dd10e",
+   "id": 75,
+   "material": "me5218f774477",
+   "descriptor": {
+    "seed": 1879,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "2f7477d38788e5b1140b8172fb2e4623c03d246bfd90881d0bbe9eac59ed7d3f",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1879,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:old painting",
+   "slot": "s840c02ca8d26",
+   "id": 75,
+   "material": "mc3b6eaef5d81",
+   "descriptor": {
+    "seed": 4815,
+    "version": 2,
+    "role": "Cotton",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "fbad6d0ab9c21f41084bd519fe2d70b0a073b7e34ac15c8ee76000828e07bd34",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Cotton",
+    "Scale": 36,
+    "Mix": 0.42,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4815,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:emulsion lift",
+   "slot": "s859884de1cc6",
+   "id": 44,
+   "material": "m30f221ff0518",
+   "descriptor": {
+    "seed": 4783,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "8921998bdb6da53b3af4f9b6fe1a431abc727167ae205a4addd2f3ffab5cee87",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 4783,
+    "Amount": 5,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:emulsion lift",
+   "slot": "s00a15e5f7258",
+   "id": 75,
+   "material": "m02a3228402f8",
+   "descriptor": {
+    "seed": 5636,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "8673b5b3c6f40db4f0cf1a60418e6be11a92243e4b0fda7071c99c7ae11d79d3",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5636,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Overlay",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 0.79,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:emulsion lift",
+   "slot": "sd27c55d9453c",
+   "id": 75,
+   "material": "mf32837264a2b",
+   "descriptor": {
+    "seed": 9046,
+    "version": 2,
+    "role": "Deckle",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "4d25762e6fc402044a099ba6760351465f16e3176cd65a71f62e34e9c3c4e1cc",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Deckle",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 9046,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.09,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:gritty risograph",
+   "slot": "sf3ae420ea708",
+   "id": 75,
+   "material": "mbb8db95e449f",
+   "descriptor": {
+    "seed": 7422,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "09ed4c93f5f65e0550157334e541f0487851945870205ca7d4faf431905297c3",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 7422,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Mix",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:smudged scan",
+   "slot": "s9a1bf33b0ea6",
+   "id": 75,
+   "material": "m2aac1ad59969",
+   "descriptor": {
+    "seed": 1860,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "2aac1ad5996942bd00e76052dbae2c0ae9371f07806df12173a4620bf07b0999",
+   "dimensions": "generated at input size",
+   "sampling": "surface Stretch",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1860,
+    "Scan": "",
+    "Fit": "Stretch",
+    "Zoom": 1.23,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:neon split",
+   "slot": "s810f8370a42d",
+   "id": 75,
+   "material": "mee86e68fdd7c",
+   "descriptor": {
+    "seed": 8255,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "e3523f5174b8a92c6e1fd0d39ad76abde4c372b74be59bf27ad5a19577d6ee03",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 0.8,
+    "Low": 0,
+    "High": 1,
+    "Seed": 8255,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1.22,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": -180,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:neon split",
+   "slot": "s1e4c90fa61a6",
+   "id": 75,
+   "material": "m7bb627bc99bd",
+   "descriptor": {
+    "seed": 5292,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "de17ea8d38b3c35d28d87043e15567a8efe4e2a615c7ef40730e0ae283951bf4",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 0.32,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5292,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 0.63,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 90,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:acid dream",
+   "slot": "s2bdb2f89a278",
+   "id": 65,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 5779,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:washed green",
+   "slot": "s0c38aa6de9a1",
+   "id": 65,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 5779,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:heatwave",
+   "slot": "s6e8393160db1",
+   "id": 65,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 5779,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:polaroid 600",
+   "slot": "seb5bbc590072",
+   "id": 75,
+   "material": "m083e988da238",
+   "descriptor": {
+    "seed": 13,
+    "version": 2,
+    "role": "Deckle",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "ef92c4f6393fc445b6dd8ef8e7a74759a7e61f93bd690bf2217d9b9085f411ad",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Deckle",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 13,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 0.78,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": true,
+    "Key": "#73ff00",
+    "Tolerance": 0.27,
+    "Softness": 0.09,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:bubble type",
+   "slot": "scfaf1030da55",
+   "id": 75,
+   "material": "m97f6a968b116",
+   "descriptor": {
+    "seed": 4840,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "b44571d0179551a2d291170b342a9c64a4eb4ba4ac0c01bab34b6fdfb14e48aa",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 0.3,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4840,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 5,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:bubble type",
+   "slot": "s1fbb66507630",
+   "id": 75,
+   "material": "ma9d80abc5712",
+   "descriptor": {
+    "seed": 8028,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "974de8a73afb124dd04e1372a27d1d9cd48ba6a1023055cb688f705831a82642",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 8028,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:kitsch",
+   "slot": "sfa8e12882c14",
+   "id": 65,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 5779,
+    "Radius": 3,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:liquid lines",
+   "slot": "s0b5a56615c10",
+   "id": 75,
+   "material": "m2ee791fd3337",
+   "descriptor": {
+    "seed": 8125,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "e6a9a1fb6c5060677ca6adf261326b204e831ce990484fa45bfc89ee8ad31594",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 8125,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Overlay",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:damaged jpeg",
+   "slot": "sa8b6d05b4c48",
+   "id": 44,
+   "material": "mb21850c9a5e1",
+   "descriptor": {
+    "seed": 7993,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "7f697b7e6bd55a3b3e0618fad8dd478dc6816e81424cbbd606353c1b17e8b7fb",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 7993,
+    "Amount": 12,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:contour lines",
+   "slot": "s772d96f3fae6",
+   "id": 75,
+   "material": "m2aac1ad59969",
+   "descriptor": {
+    "seed": 1860,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "2aac1ad5996942bd00e76052dbae2c0ae9371f07806df12173a4620bf07b0999",
+   "dimensions": "generated at input size",
+   "sampling": "surface Stretch",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1860,
+    "Scan": "",
+    "Fit": "Stretch",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:contour lines",
+   "slot": "s97b0f3ed0421",
+   "id": 75,
+   "material": "mdc68b5c20b98",
+   "descriptor": {
+    "seed": 9794,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "9d82ebb87a1e9b739c5f147f4cf9095939768219a3dc5a05ed74b892017b9650",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 0.32,
+    "Low": 0,
+    "High": 1,
+    "Seed": 9794,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:hrungy light glow",
+   "slot": "s426381075428",
+   "id": 75,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5779,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1.93,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:scribble frames",
+   "slot": "s07e3622ec22b",
+   "id": 44,
+   "material": "m97f6a968b116",
+   "descriptor": {
+    "seed": 4840,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "b44571d0179551a2d291170b342a9c64a4eb4ba4ac0c01bab34b6fdfb14e48aa",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 4840,
+    "Amount": 17,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:scribble frames",
+   "slot": "s0b520bc0c6e7",
+   "id": 65,
+   "material": "mc7a55d135a6e",
+   "descriptor": {
+    "seed": 3251,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "874dfdfb91bda9ef8ad985c399c96440805af8457aeb60c2f72f0557eb00fcf2",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 3251,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:scribble frames",
+   "slot": "s7cabb76e4517",
+   "id": 75,
+   "material": "m97f6a968b116",
+   "descriptor": {
+    "seed": 4840,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "b44571d0179551a2d291170b342a9c64a4eb4ba4ac0c01bab34b6fdfb14e48aa",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 0.1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4840,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 2.14,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:bvel wave",
+   "slot": "s4fe4428ccb2e",
+   "id": 75,
+   "material": "mbb8db95e449f",
+   "descriptor": {
+    "seed": 7422,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "09ed4c93f5f65e0550157334e541f0487851945870205ca7d4faf431905297c3",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 7422,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:bvel wave",
+   "slot": "se429cbfc28c0",
+   "id": 75,
+   "material": "m2aac1ad59969",
+   "descriptor": {
+    "seed": 1860,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "2aac1ad5996942bd00e76052dbae2c0ae9371f07806df12173a4620bf07b0999",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1860,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1.4,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:dot matrix",
+   "slot": "s6f967e8e472f",
+   "id": 75,
+   "material": "mdc68b5c20b98",
+   "descriptor": {
+    "seed": 9794,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "9d82ebb87a1e9b739c5f147f4cf9095939768219a3dc5a05ed74b892017b9650",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 0.52,
+    "Low": 0,
+    "High": 1,
+    "Seed": 9794,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:dot matrix",
+   "slot": "s073191f6c9ff",
+   "id": 75,
+   "material": "mbb8db95e449f",
+   "descriptor": {
+    "seed": 7422,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "09ed4c93f5f65e0550157334e541f0487851945870205ca7d4faf431905297c3",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 7422,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 5,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Mix",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:tranquil",
+   "slot": "sbf3979b914cb",
+   "id": 75,
+   "material": "m71cddf805da0",
+   "descriptor": {
+    "seed": 7504,
+    "version": 2,
+    "role": "Deckle",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "01ad7525c836539180725de1f93f10793768c49aebc643d8a2337888cb9ef8a4",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Deckle",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 7504,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:wet paper",
+   "slot": "s03386dcde637",
+   "id": 75,
+   "material": "mdd67310aad20",
+   "descriptor": {
+    "seed": 7498,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "2195c75927954811a2eecbaea104271141ff7050eb626cbca76c673d10ae123e",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 0.63,
+    "Low": 0,
+    "High": 1,
+    "Seed": 7498,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1.97,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Overlay",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:grunge dither",
+   "slot": "sece3e156b5af",
+   "id": 75,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5779,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1.93,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:broken glass",
+   "slot": "sa84ac446f2c7",
+   "id": 65,
+   "material": "m8d2fe0979005",
+   "descriptor": {
+    "seed": 5143,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "d07b9303dcec27f79d32d43fea8ee50d1b3f4e6928ba7f4eb4ed55e730a81764",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 5143,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:broken glass",
+   "slot": "sd81f51acc627",
+   "id": 44,
+   "material": "m8d2fe0979005",
+   "descriptor": {
+    "seed": 5143,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "d07b9303dcec27f79d32d43fea8ee50d1b3f4e6928ba7f4eb4ed55e730a81764",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 5143,
+    "Amount": 26,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:broken glass",
+   "slot": "sc4e19cc39b5d",
+   "id": 75,
+   "material": "m0a733082a40a",
+   "descriptor": {
+    "seed": 1218,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "98254bf288dc781433f303b2854e8a9e38affaeadc577695fcc31b1a8629fe95",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1218,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:ghosts",
+   "slot": "sdf4d545b3e7f",
+   "id": 75,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 0.49,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5779,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:ghosts",
+   "slot": "s765921fef228",
+   "id": 75,
+   "material": "m3aef9adb48a7",
+   "descriptor": {
+    "seed": 1275,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "46794da88b91d440e66b0a18b8afb52da502ee003e6164815572d290d18b2116",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 0.78,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1275,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:ghosts",
+   "slot": "s06d6717048f7",
+   "id": 75,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5779,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:ghosts",
+   "slot": "sa419afba99a0",
+   "id": 75,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 0.86,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5779,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:ghosts",
+   "slot": "s208db1fdd9e0",
+   "id": 75,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 0.97,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5779,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 2.47,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:kodak gold 200",
+   "slot": "sb8f87cffed7f",
+   "id": 75,
+   "material": "m3dd0aa150692",
+   "descriptor": {
+    "seed": 5205,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "73841871a446120069e78ccc1392b7741775570834b7705814745db83af1e6ac",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5205,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:bronze vessel",
+   "slot": "s6ca682d859dc",
+   "id": 44,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 5779,
+    "Amount": 11,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:bronze vessel",
+   "slot": "s15ae2f177e0b",
+   "id": 65,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 5779,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:bronze vessel",
+   "slot": "s2501b1f700aa",
+   "id": 75,
+   "material": "ma8150d44d193",
+   "descriptor": {
+    "seed": 1940,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "e1abebc44cce82173f818ad2d07576f6df577a396a9a579ed233bc61dea0f156",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 0.89,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1940,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:bronze vessel",
+   "slot": "s6d2b20465e78",
+   "id": 75,
+   "material": "mbedb7b213eca",
+   "descriptor": {
+    "seed": 4945,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "62e190c376e27539a33c3c2f9d975c6cbbb238bb146b3fcbcf3c6b9b68828d4b",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4945,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:bronze vessel",
+   "slot": "s2a033a8a88a6",
+   "id": 75,
+   "material": "mc3b6eaef5d81",
+   "descriptor": {
+    "seed": 4815,
+    "version": 2,
+    "role": "Cotton",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "fbad6d0ab9c21f41084bd519fe2d70b0a073b7e34ac15c8ee76000828e07bd34",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Cotton",
+    "Scale": 36,
+    "Mix": 0.42,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4815,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:interlacing",
+   "slot": "s5b268bc4bc17",
+   "id": 44,
+   "material": "mb21850c9a5e1",
+   "descriptor": {
+    "seed": 7993,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "7f697b7e6bd55a3b3e0618fad8dd478dc6816e81424cbbd606353c1b17e8b7fb",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 7993,
+    "Amount": 9,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:crumpled paper",
+   "slot": "sa7e8409e4a14",
+   "id": 44,
+   "material": "m881b4d6d9b7f",
+   "descriptor": {
+    "seed": 669,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "d22b749a55da1e530bebe06dcf6e4e45375b9c629d0d9943cf63ba087bc878d4",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 669,
+    "Amount": 7,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:crumpled paper",
+   "slot": "sd21234c4be32",
+   "id": 75,
+   "material": "m881b4d6d9b7f",
+   "descriptor": {
+    "seed": 669,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "d22b749a55da1e530bebe06dcf6e4e45375b9c629d0d9943cf63ba087bc878d4",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 669,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Overlay",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:folded paper",
+   "slot": "s295f26f0fde5",
+   "id": 44,
+   "material": "m7bb627bc99bd",
+   "descriptor": {
+    "seed": 5292,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "de17ea8d38b3c35d28d87043e15567a8efe4e2a615c7ef40730e0ae283951bf4",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 5292,
+    "Amount": 12,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:folded paper",
+   "slot": "sfe64fc39cff8",
+   "id": 75,
+   "material": "m7bb627bc99bd",
+   "descriptor": {
+    "seed": 5292,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "de17ea8d38b3c35d28d87043e15567a8efe4e2a615c7ef40730e0ae283951bf4",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5292,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Light",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:tracing paper",
+   "slot": "s4b448c1b1d06",
+   "id": 65,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 5779,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:tracing paper",
+   "slot": "s7c7e6b51c85d",
+   "id": 75,
+   "material": "ma8150d44d193",
+   "descriptor": {
+    "seed": 1940,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "e1abebc44cce82173f818ad2d07576f6df577a396a9a579ed233bc61dea0f156",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 0.89,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1940,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:tracing paper",
+   "slot": "s3bdfc5d0d269",
+   "id": 75,
+   "material": "mbedb7b213eca",
+   "descriptor": {
+    "seed": 4945,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "62e190c376e27539a33c3c2f9d975c6cbbb238bb146b3fcbcf3c6b9b68828d4b",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 4945,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:tv",
+   "slot": "s2c72d120eb22",
+   "id": 44,
+   "material": "mb21850c9a5e1",
+   "descriptor": {
+    "seed": 7993,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "7f697b7e6bd55a3b3e0618fad8dd478dc6816e81424cbbd606353c1b17e8b7fb",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Fibres",
+    "Scale": 36,
+    "Seed": 7993,
+    "Amount": 3,
+    "Angle": 28,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:marathon",
+   "slot": "s1b485d6522b3",
+   "id": 65,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 5779,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:high-tech low-life",
+   "slot": "s59344c9ee887",
+   "id": 65,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 5779,
+    "Radius": 3,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:type distreess ii",
+   "slot": "s660e20775ffe",
+   "id": 75,
+   "material": "m656cada72c36",
+   "descriptor": {
+    "seed": 1159,
+    "version": 2,
+    "role": "Fibres",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "60b92246eb004e190a6d7d626e68050d1190535775234c7f3e4fa17d57e45ec7",
+   "dimensions": "generated at input size",
+   "sampling": "surface Fill",
+   "params": {
+    "Source": "Fibres",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 1159,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Mix",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:type distreess ii",
+   "slot": "sc364eeba742e",
+   "id": 75,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5779,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 5,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Mix",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:type distress i",
+   "slot": "sa3ac21c67c9d",
+   "id": 65,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "map surface",
+   "params": {
+    "Map": "Scratches",
+    "Scale": 36,
+    "Seed": 5779,
+    "Radius": 4,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "",
+    "Fit": "Fill",
+    "Zoom": 1,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:type distress i",
+   "slot": "sed4a37ffd52e",
+   "id": 75,
+   "material": "m83c8d0230212",
+   "descriptor": {
+    "seed": 5779,
+    "version": 2,
+    "role": "Scratches",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "5957ca6adf19d7cfe38728541d38880017398eba84987f1ba715be154eed3d43",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Scratches",
+    "Scale": 36,
+    "Mix": 1,
+    "Low": 0,
+    "High": 1,
+    "Seed": 5779,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 3.83,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Hard Mix",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  },
+  {
+   "preset": "preset:dry brush",
+   "slot": "s010527e83523",
+   "id": 75,
+   "material": "mf6612ad0962e",
+   "descriptor": {
+    "seed": 3088,
+    "version": 2,
+    "role": "Dust",
+    "origin": "top left",
+    "sampling": "procedural",
+    "scale": 36
+   },
+   "descriptorHash": "d1b4dababd65946a2725233bc509466b222f36a8f979e4105fef00cdbd8ecbbd",
+   "dimensions": "generated at input size",
+   "sampling": "surface Tile",
+   "params": {
+    "Source": "Dust",
+    "Scale": 36,
+    "Mix": 0.47,
+    "Low": 0,
+    "High": 1,
+    "Seed": 3088,
+    "Scan": "",
+    "Fit": "Tile",
+    "Zoom": 0.47,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Color Dodge",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": -96,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00c745",
+    "Tolerance": 0.05,
+    "Softness": 0.1,
+    "Despill": 1,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "opacity": 1,
+   "blend": "Normal",
+   "masks": [],
+   "nativeHash": null,
+   "nativeDimensions": null,
+   "status": "BLOCKED_ASSET"
+  }
+ ],
+ "assets": [
+  {
+   "id": 43,
+   "mode": {
+    "Shape": "Sprite",
+    "Pitch": 7
+   },
+   "sampling": "Canvas drawImage / centered square / rotated",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Pitch": 7,
+    "Spread": 0.45,
+    "Size": 1,
+    "Shape": "Sprite",
+    "Original": false,
+    "Ink": "#12131c",
+    "Paper": "#fff9ec",
+    "Seed": 27,
+    "Threshold": 1,
+    "Rotation": -34,
+    "Variation": 0,
+    "Scan": "fixture.png",
+    "ColorKey": false,
+    "Key": "#ffffff",
+    "Tolerance": 0.1,
+    "ShadowOpacity": 0,
+    "ShadowBlur": 4,
+    "ShadowX": 3,
+    "ShadowY": 3,
+    "ShadowColor": "#000000",
+    "SizeMode": "Fixed",
+    "KeySpace": "Hue + lightness",
+    "MinSize": 1,
+    "MaxSize": 0,
+    "Density": 64
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "b7d0982bacb7a982fda0caf6e15787faede060338f739ab70906ef0095466245",
+   "altRGBA": "83595c154d7cfe70d26b14d1da956be9497adf79af365cfe2b0589096687cde2",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "c6761c3d214706dd91e859cb9c4a770c389f577736eba9dc78c2881858faecbd",
+   "cold": "c6761c3d214706dd91e859cb9c4a770c389f577736eba9dc78c2881858faecbd",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 43,
+   "mode": {
+    "Shape": "Sprite",
+    "Pitch": 7
+   },
+   "sampling": "Canvas drawImage / centered square / rotated",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Pitch": 7,
+    "Spread": 0.45,
+    "Size": 1,
+    "Shape": "Sprite",
+    "Original": false,
+    "Ink": "#12131c",
+    "Paper": "#fff9ec",
+    "Seed": 27,
+    "Threshold": 1,
+    "Rotation": -34,
+    "Variation": 0,
+    "Scan": "fixture.png",
+    "ColorKey": false,
+    "Key": "#ffffff",
+    "Tolerance": 0.1,
+    "ShadowOpacity": 0,
+    "ShadowBlur": 4,
+    "ShadowX": 3,
+    "ShadowY": 3,
+    "ShadowColor": "#000000",
+    "SizeMode": "Fixed",
+    "KeySpace": "Hue + lightness",
+    "MinSize": 1,
+    "MaxSize": 0,
+    "Density": 64
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "11137f35ff4fb024377a2e585ed7b60ab36c2f07a0d2db5f5d7d97a20745c1b6",
+   "altRGBA": "b902ffb2b2bbde858c15301853f70f4c31afd9b15d38d17cad249729d07730ab",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "f5d3b544e9222df708091791479481361971199e164ca89c1653e3e2eb217d56",
+   "cold": "f5d3b544e9222df708091791479481361971199e164ca89c1653e3e2eb217d56",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 44,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Amount": 11,
+    "Angle": 28,
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "6e2fdcc32f87eca65f5b3cce9d895e81422e1df94542a1231f8e31d1ee1e8826",
+   "altRGBA": "d6dfca756f0d9b3f1eff2db585ef6ab1432c189156252450882d736fd2e8393b",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "b8ffd41516a60d46631220fffb9dea45b2beb48ad82b3e2c7cdaf307d00fe6ee",
+   "cold": "b8ffd41516a60d46631220fffb9dea45b2beb48ad82b3e2c7cdaf307d00fe6ee",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 44,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Amount": 11,
+    "Angle": 28,
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "72c6c2c757db4ea082146f1e0a7e23380b82f91b875277c69d657f55a96945f4",
+   "altRGBA": "d1228f3b18b0b13e4b151bd28e6e6c073d1c0057f8ac01e0505505bc122cb0a1",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "08e6cb28ed68f468b3d8e35ea56262317479a0f28202776b1e43f1c35cf2b135",
+   "cold": "08e6cb28ed68f468b3d8e35ea56262317479a0f28202776b1e43f1c35cf2b135",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 44,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Amount": 11,
+    "Angle": 28,
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "a241a8ca19f953d6a0eef7d887faa914aa9f013683007e9fb2e645abae77f147",
+   "altRGBA": "92b86fcdc40fc063454cf9967e3903f44619dd42fd48d28391143b75b63bc1ed",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "26353ada75bbc7b769da3354dd9271ec41b2b48294ac0e4d6d630969fc7a7120",
+   "cold": "26353ada75bbc7b769da3354dd9271ec41b2b48294ac0e4d6d630969fc7a7120",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 44,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Amount": 11,
+    "Angle": 28,
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "4fc2c61ea0c8638ae63edf79aefc89d7a9c06aac896c8a34219ce32db26c9e29",
+   "altRGBA": "73f296a3c743b847bec4528574b691b1c19cd7972ce86d3fc1ba2d91dc41c75e",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "eb8be1f723d01603a609ad248a8393bc4166209d082f806099600443e53d71c2",
+   "cold": "eb8be1f723d01603a609ad248a8393bc4166209d082f806099600443e53d71c2",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 44,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Amount": 11,
+    "Angle": 28,
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "b5311705d38130faac662e34d5043fa025228ec05fbeab7d845a471738b8283e",
+   "altRGBA": "1f71183df2072ce09cf2d1580f3380180f5ebbea67a286b11040e322fb22ce8b",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "7a0d6d841450bbba10ae30959587bbad5b68d7578e02c1e60ff8a108e7902664",
+   "cold": "7a0d6d841450bbba10ae30959587bbad5b68d7578e02c1e60ff8a108e7902664",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 44,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Amount": 11,
+    "Angle": 28,
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "e8356919a6184b05b88d018ccee1e67540b628904fa0fc99cc703b0d1fcd0fab",
+   "altRGBA": "bbd688fe37ec7027d606a1ffd834509b17cd1813920b65f4565a628ffc57bfc3",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "01ee56e5c0781d7a2dee8e4caa62871e45cf298c897584223a985183b7667344",
+   "cold": "01ee56e5c0781d7a2dee8e4caa62871e45cf298c897584223a985183b7667344",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 59,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Spread": 4,
+    "Intensity": 0.8,
+    "Roughness": 0.6,
+    "Seed": 27,
+    "Decay": 0,
+    "Direction": 0,
+    "NoiseSize": 1,
+    "Grain": 0,
+    "GrainSize": 1,
+    "Map": "Scan",
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "845f690021ac09f86d88e7906078df9904a350372603f872c18c27ef23fda3bc",
+   "altRGBA": "0e9f79add5755a92af82cad35fecfd3338b1d215c34aeee0f859387f1eb458b5",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "8dce7212c79db902c925b610b0dce9894ec339b557784ca9b9e5eba0455bae28",
+   "cold": "8dce7212c79db902c925b610b0dce9894ec339b557784ca9b9e5eba0455bae28",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 59,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Spread": 4,
+    "Intensity": 0.8,
+    "Roughness": 0.6,
+    "Seed": 27,
+    "Decay": 0,
+    "Direction": 0,
+    "NoiseSize": 1,
+    "Grain": 0,
+    "GrainSize": 1,
+    "Map": "Scan",
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "553be3c988b4ff8345f794b95fe89763c8493a5516f74da0633482f4d71e6595",
+   "altRGBA": "a37332f925e68ad42aec359b57bfbe85ac4c014da5847a6b86b8d0527f34d6da",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "a06a6797edaa580f41ac447a6579212621a9690b7153edf1dc2e622ee05ae1e9",
+   "cold": "a06a6797edaa580f41ac447a6579212621a9690b7153edf1dc2e622ee05ae1e9",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 59,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Spread": 4,
+    "Intensity": 0.8,
+    "Roughness": 0.6,
+    "Seed": 27,
+    "Decay": 0,
+    "Direction": 0,
+    "NoiseSize": 1,
+    "Grain": 0,
+    "GrainSize": 1,
+    "Map": "Scan",
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "79cc73619ee273102be66b26e7f16031060b92becd93b64925cd4acb896621eb",
+   "altRGBA": "959fc75c6c8875b2b5341cc1c8f174efdbd114d8da387214dacf06fa3d40c85b",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "008e92af6ccd71813a0e0fc2344b015740b84f027df64f531aaa94b2ab2fd353",
+   "cold": "008e92af6ccd71813a0e0fc2344b015740b84f027df64f531aaa94b2ab2fd353",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 59,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Spread": 4,
+    "Intensity": 0.8,
+    "Roughness": 0.6,
+    "Seed": 27,
+    "Decay": 0,
+    "Direction": 0,
+    "NoiseSize": 1,
+    "Grain": 0,
+    "GrainSize": 1,
+    "Map": "Scan",
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "c12ad1b5b9637014be68276be2d976134c6b56b60df3d791694494be0879f68f",
+   "altRGBA": "123b70136a062f4fe4a73f761bf9de254b205f915eca987d090f346a775a744e",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "4059467cd9e9b9c15bafd7e90c9a2edec054884b8f9cfe61680722200530e389",
+   "cold": "4059467cd9e9b9c15bafd7e90c9a2edec054884b8f9cfe61680722200530e389",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 59,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Spread": 4,
+    "Intensity": 0.8,
+    "Roughness": 0.6,
+    "Seed": 27,
+    "Decay": 0,
+    "Direction": 0,
+    "NoiseSize": 1,
+    "Grain": 0,
+    "GrainSize": 1,
+    "Map": "Scan",
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "732cbfea906590ac37221b81e609c3d0bd212faa64182253bd83bd0b295f7f69",
+   "altRGBA": "bec8bbeb63923872964416399c3d5ebac844816e471703344d8325c5f9656b80",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "3fa9a81f58ed537681dba42a6d78f5bbd2b7f63dfeda33804b5e10fbc46e487a",
+   "cold": "3fa9a81f58ed537681dba42a6d78f5bbd2b7f63dfeda33804b5e10fbc46e487a",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 59,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Spread": 4,
+    "Intensity": 0.8,
+    "Roughness": 0.6,
+    "Seed": 27,
+    "Decay": 0,
+    "Direction": 0,
+    "NoiseSize": 1,
+    "Grain": 0,
+    "GrainSize": 1,
+    "Map": "Scan",
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "4f6d2854bd7ccb660f954af49058f6d4f22c019fef4cd2f1ec522bcf6a352aab",
+   "altRGBA": "a27ec891961bebfc856dc3dd35bc30050b42d3c51e0b1fcff7fe29eb9a85424a",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "34d0746de027788795a2617195e03c1af98e92e63430cf42aeccf666541b8ec2",
+   "cold": "34d0746de027788795a2617195e03c1af98e92e63430cf42aeccf666541b8ec2",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 65,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "adf5e566cb727d328e4ad974884856227979e445e0fdf4edff0b5a6082bea1bc",
+   "altRGBA": "0741ae0b53151d830ea603182cface127b14782abd735aee44e15cc12b7bdd3c",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "35ddf5ac6651a415e9288349125611a3a8b32537d475889848a981a165a61837",
+   "cold": "35ddf5ac6651a415e9288349125611a3a8b32537d475889848a981a165a61837",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 65,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "3492ce104bcb0de11403648944f0ab3f4bf4337964d8417f0559981aefa13024",
+   "altRGBA": "ddbadc3c89ae82d84d9f5793bf43a829801141a1dac6e6853aba3386f9f1b4d4",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "048321c15e60444dd91323b1cbd961aeec7465e85ae7cafab80913bb465af1d7",
+   "cold": "048321c15e60444dd91323b1cbd961aeec7465e85ae7cafab80913bb465af1d7",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 65,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "815608c92ff4c9d59df0da4418256a58f9e2cfec65f2c270c6fd43bb997bcd85",
+   "altRGBA": "8fdff289203cd2930fefca51c439cca2238aad38a428584a0a77045d083bdc08",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "c489a717f13e5c4f6740c9e1b272be95ae0d5a9641cd0a4d6a9a469f7263bc12",
+   "cold": "c489a717f13e5c4f6740c9e1b272be95ae0d5a9641cd0a4d6a9a469f7263bc12",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 65,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "69a7dfa815eac195af81e87f950c636eecff9c69694d27674a51e146aa908462",
+   "altRGBA": "9f4e7c00f67013f28621dd6372f5de97cd30e870be105e3ef49c8c84ef1201e4",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "ab41387ba7d002b122dbf72814563a1f3b9aaeba2d76d88a3e7a8de453181909",
+   "cold": "ab41387ba7d002b122dbf72814563a1f3b9aaeba2d76d88a3e7a8de453181909",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 65,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "46e780b1c7221e358395403f474078242e687b3d3065f40d08afa52820b14024",
+   "altRGBA": "97b31402fadd2092976c167bc516833b401a666253f3b1e4e3b94fb08da4d192",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "f9ece912a10a3b381f6983e7bdd1457bc6d01c6548de0b81b4879e3c4e20b315",
+   "cold": "f9ece912a10a3b381f6983e7bdd1457bc6d01c6548de0b81b4879e3c4e20b315",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 65,
+   "mode": {
+    "Map": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3
+   },
+   "sampling": "floor / Y * alpha / MapCurve",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Map": "Scan",
+    "Scale": 48,
+    "Seed": 27,
+    "Radius": 8,
+    "Strength": 1,
+    "HighlightBoost": 0,
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "MapCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "9928269d8eb8ba0eb1ae40b89aa6acef04f3d2f417e80d96f3417c4b00b8fd28",
+   "altRGBA": "be251ebec15c52741a0c73a0a2d0924287d37e03233981aca4e8b4a04dbf0359",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "7d60a6bb2979e4d5d039ec1f15d8f76ecc257aaa462b082a08f9b430f60b17ed",
+   "cold": "7d60a6bb2979e4d5d039ec1f15d8f76ecc257aaa462b082a08f9b430f60b17ed",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "InternalBlend": "Normal",
+    "Rotation": 0
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "b4f683af8f429110e0699739a6557f8d1b8a144cbf3defb7311c1ad3fd7c2200",
+   "altRGBA": "0b261898cf11b805b1aa0d328464b033e1f3beb57ea0e5bfbcc3732264502642",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "4a989e39afeb808d7a441bd3b53e6cc008f041a277896303a57218a3add4d6f6",
+   "cold": "4a989e39afeb808d7a441bd3b53e6cc008f041a277896303a57218a3add4d6f6",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "InternalBlend": "Normal",
+    "Rotation": 0
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "d507f30cca1cca000ceff98c70bf74da31b0c0a00ed4b3c156a42c918841bfa9",
+   "altRGBA": "a4b639d313401aa468fa9bf49c467bc40796fa29572e571f59ea0f4571720a99",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "c65fafea55a7429ff85c7dc58e28f52d90dbc99ddf2b049e28aefd4ec75da57a",
+   "cold": "c65fafea55a7429ff85c7dc58e28f52d90dbc99ddf2b049e28aefd4ec75da57a",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "InternalBlend": "Multiply",
+    "Rotation": 17
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 17,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "594eb6c77822d86c2a5169294b11038d2639e609efb39aa809aa034e782c99a3",
+   "altRGBA": "d9f875e27fde95719a479ba01004d14348dc89838f4b9f88a0e12f1ae420f599",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "e1ae07e7195f99170c46ee93033c5574138127d1186e78189cdeb84a2486557e",
+   "cold": "e1ae07e7195f99170c46ee93033c5574138127d1186e78189cdeb84a2486557e",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "InternalBlend": "Multiply",
+    "Rotation": 17
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 17,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "1247ba3ed9b25ff62da73f389ca33efb70140719d5dde02b5304491fbb660203",
+   "altRGBA": "cdda660cb42d59e5151c2a692c144ed819960eb8cb1e807d1f6fc1ff9cf47d9d",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "5a44b6427e41c425edd61471125ec8fa5111186838d98b04b39545ce5f6c489e",
+   "cold": "5a44b6427e41c425edd61471125ec8fa5111186838d98b04b39545ce5f6c489e",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "InternalBlend": "Screen",
+    "Rotation": 90
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 90,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "f443888196fae4b747e5652f9f029cb740ad62a80ba5aed4d54f92e8d042b082",
+   "altRGBA": "ba19347f7e0ef3bd811f699aebf0375d7c6f0e3cfac05c6d574ecc670d1274f2",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "d63bbb4bdf02282f8f5da227a9b8f203e1e0ea658215e2eeef33d03c896a2e9d",
+   "cold": "d63bbb4bdf02282f8f5da227a9b8f203e1e0ea658215e2eeef33d03c896a2e9d",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "InternalBlend": "Screen",
+    "Rotation": 90
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Tile",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 90,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "40b5dd80c88b279865a876ff9d828d4f70d5e3216282f59a93cd479753b21f12",
+   "altRGBA": "49693701bfb5bc2cc4aa3c96b9216ca7ef2886d97dde3a8b4b6cb756c131d88c",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "5cb4cca2ebf286edcca3ff1e92863035d55d71adb17a4db2abbb36f0aa6585b2",
+   "cold": "5cb4cca2ebf286edcca3ff1e92863035d55d71adb17a4db2abbb36f0aa6585b2",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "InternalBlend": "Normal",
+    "Rotation": 0
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "a9c3eed367a2f5db5944a80f2904fe87483615b750da43e6a218948ac1006d73",
+   "altRGBA": "703b365f36816769369eeeec78f68ccfe83ad83cbde46f6bc1735b71f36e48db",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "164e66fca8859d7a9c46809a78676fb441391c63d0763be42dda4322c38d4cec",
+   "cold": "164e66fca8859d7a9c46809a78676fb441391c63d0763be42dda4322c38d4cec",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "InternalBlend": "Normal",
+    "Rotation": 0
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "ad36d696bbbd4525439dc2082eb826e8fb1095323f49301aba72d80ab63134fa",
+   "altRGBA": "2c9cd14b7a8372cca8dcc76e822f02bcb74b48fb832ff1efd1dc1b78406e9b4e",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "e73c8be31391443faee83c19f0bd73318e8a5beb9d02d2641613269b061dadd2",
+   "cold": "e73c8be31391443faee83c19f0bd73318e8a5beb9d02d2641613269b061dadd2",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "InternalBlend": "Multiply",
+    "Rotation": 17
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 17,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "0a1a48c54520112c43f1b5efa53c082cbda84e4ae6b69c446ea62069227a0410",
+   "altRGBA": "e7e8acc2c22542770706e22d84e282f3545521fff964828e895534e5c8859acf",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "77efc334251ffad775efc5bd2fb594e52c801f29f3c4fd1ed3c139c14eb03d27",
+   "cold": "77efc334251ffad775efc5bd2fb594e52c801f29f3c4fd1ed3c139c14eb03d27",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "InternalBlend": "Multiply",
+    "Rotation": 17
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 17,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "9068bb3384cf2349c7a7a830ad2a5c834f53303220d7cb2baebe05401764f0d4",
+   "altRGBA": "1c5d0278fa5f58dcc37e65be189531a2b1101baa4ca7859acca2fa3b1d46445b",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "59bbff8047755527907602bc7f88f4c4f300517ec4c8dcc4734ca49f27d51c40",
+   "cold": "59bbff8047755527907602bc7f88f4c4f300517ec4c8dcc4734ca49f27d51c40",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "InternalBlend": "Screen",
+    "Rotation": 90
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 90,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "683fbdcff732550b18f4341fa988b05c147e2de9e987c697c9a28ed06482726c",
+   "altRGBA": "430e1167de6a2c239a536c88406cbef53aae9d8255090aeffb156a82e7e6ea7c",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "88774e04067da97f121b02643d9176231d34f31b14ce1079941067b03f3753cc",
+   "cold": "88774e04067da97f121b02643d9176231d34f31b14ce1079941067b03f3753cc",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "InternalBlend": "Screen",
+    "Rotation": 90
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Stretch",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 90,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "25a7204d2e52efdb07658a827bc2dd8129cc609bddd8af641ac490bad930edbf",
+   "altRGBA": "5a00a93e5e2b1fb7024f520ac8075977608374a8d07a373e46cbcd940beb2a14",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "5b6c717c7a8606468dfc25b78bc9956b2bc8dadcbcd06e255f278ef971304f2d",
+   "cold": "5b6c717c7a8606468dfc25b78bc9956b2bc8dadcbcd06e255f278ef971304f2d",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "InternalBlend": "Normal",
+    "Rotation": 0
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "36be6cefe1abd3290db7ac3d0141a0c74ba74b6114c4783fb4e130c87f19d693",
+   "altRGBA": "12638d7b54478b9f7a976e54beb44953a1f67a58de4aced7f6f7ffaf3cedd7c0",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "675b9e725775829b88732d380ecf825a6a6c4c7ecfd1e0c7e733bf774b1a9df4",
+   "cold": "675b9e725775829b88732d380ecf825a6a6c4c7ecfd1e0c7e733bf774b1a9df4",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "InternalBlend": "Normal",
+    "Rotation": 0
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Normal",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 0,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "9796c898f4a1ab213edb20ce80207b34ef10508137a9f25269be6bbd1235005a",
+   "altRGBA": "a6ceee6e85f54a4e7ae983ff37f254ebfd54acaf895c9a42376cfddfc71fe3e2",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "82dda3e87c63097b698ad67469e2fc573847f60fe647c33619a5db8014a4bdf0",
+   "cold": "82dda3e87c63097b698ad67469e2fc573847f60fe647c33619a5db8014a4bdf0",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "InternalBlend": "Multiply",
+    "Rotation": 17
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 17,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "323c7dc72e2d904cca9cbe9c10c2388c1cd2474859631bca1868eb2cfffdf9bd",
+   "altRGBA": "64462f580ace3fcd2f9a5dd59f3faadf70a37f77e20a1dc59fba0c81d9066447",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "a4cc74deaf7f62741ffe82dd9198c4b01ae829b2ef15276a2004aedf1e584996",
+   "cold": "a4cc74deaf7f62741ffe82dd9198c4b01ae829b2ef15276a2004aedf1e584996",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "InternalBlend": "Multiply",
+    "Rotation": 17
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Multiply",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 17,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "3286c8596d07a888a57f20af6849e10451bf1c9b0538dedc623db914ed80c3ea",
+   "altRGBA": "6ec94d9a9bf7538cbf3c15404b5bb547c479adc8cdf2ca82806aff97e8ad61dc",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "77f840c6187d71d38f395431157a23fa8b93cfda55a5d370988d7093a6921ff7",
+   "cold": "77f840c6187d71d38f395431157a23fa8b93cfda55a5d370988d7093a6921ff7",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "InternalBlend": "Screen",
+    "Rotation": 90
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 90,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "ea224bd2ab0b45030f3262529c4d0714f3e5584f45454bef1bee78dd9350e6ed",
+   "altRGBA": "7303bf4fbf7a0a43eb6e8d5b03cd54c2e2f352ad1d009b61782b3f1158c0f8d2",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "ee94177c33c2e7be55adddc9f72f705cbe137859abb27d4555feac564aab7dce",
+   "cold": "ee94177c33c2e7be55adddc9f72f705cbe137859abb27d4555feac564aab7dce",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  },
+  {
+   "id": 75,
+   "mode": {
+    "Source": "Scan",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "InternalBlend": "Screen",
+    "Rotation": 90
+   },
+   "sampling": "pixel center / floor / RGBA",
+   "blend": "Normal",
+   "opacity": 1,
+   "params": {
+    "Source": "Scan",
+    "Scale": 35,
+    "Mix": 0.35,
+    "Low": 0,
+    "High": 1,
+    "Seed": 27,
+    "Scan": "fixture.png",
+    "Fit": "Fill",
+    "Zoom": 1.3,
+    "BlendIf": "Luminance",
+    "UnderLow": 0,
+    "UnderHigh": 1,
+    "Shoulder": 0,
+    "InternalBlend": "Screen",
+    "MixCurve": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ],
+    "Rotation": 90,
+    "Channel": "RGB",
+    "KeyEnabled": false,
+    "Key": "#00ff00",
+    "Tolerance": 0.15,
+    "Softness": 0.08,
+    "Despill": 0,
+    "Matte": false,
+    "InvertMatte": false
+   },
+   "input": "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+   "asset": "a27fbc0ad203fe8745a1551e1ebc090fd8a73c48e0f3e81c0078b0986eb2fe36",
+   "dimensions": [
+    13,
+    9
+   ],
+   "alt": "adb4e059d0173fd8fa159327c45ff02d038e0650a2d828dba05ec4ee2d63dd30",
+   "rgba": "49a85312f80ddc73f610d508b72692ce573c1175a453053518f5e1fa1a777def",
+   "altRGBA": "549d167e3855fc5a67be30088c80730f50d06e11ad8c582e3e4d9563a69f9247",
+   "reshape": [
+    9,
+    13
+   ],
+   "warm": "34e352b8eeaa58523078d3cd6502d38c8e5d121b3483bf9eb02dc82a9f4c9de2",
+   "cold": "34e352b8eeaa58523078d3cd6502d38c8e5d121b3483bf9eb02dc82a9f4c9de2",
+   "cacheStale": false,
+   "native": "BLOCKED_ASSET"
+  }
+ ],
+ "builtins": [
+  {
+   "id": 43,
+   "option": "Circle",
+   "rgba": [
+    "eba609bd2c3f731a6fccf7ff713c95ed0859e9da62854ba2ee798e3f5145172a",
+    "301b879c46e0498e7b59cbe9b298c213e75af62910e5b1174fb5d886e78cfcda"
+   ]
+  },
+  {
+   "id": 43,
+   "option": "Square",
+   "rgba": [
+    "77279207d29551d3cf6d7061da79851d26e4362bb9ead34249518e6c166f456a",
+    "301b879c46e0498e7b59cbe9b298c213e75af62910e5b1174fb5d886e78cfcda"
+   ]
+  },
+  {
+   "id": 43,
+   "option": "Star",
+   "rgba": [
+    "40d2498ae10bcfafea62b2cc8cbed189ec2b0f2265b125326cc4207900a079c3",
+    "301b879c46e0498e7b59cbe9b298c213e75af62910e5b1174fb5d886e78cfcda"
+   ]
+  },
+  {
+   "id": 43,
+   "option": "Brush",
+   "rgba": [
+    "ee89df7399f1e0b1efa00bde12c61e82159808e5f85045bd493befca368121af",
+    "301b879c46e0498e7b59cbe9b298c213e75af62910e5b1174fb5d886e78cfcda"
+   ]
+  },
+  {
+   "id": 43,
+   "option": "Crescent",
+   "rgba": [
+    "80f62ec5bab25891f9843ff010dd440fdb019d8f9d1c1132fe3d8a670d889eb1",
+    "301b879c46e0498e7b59cbe9b298c213e75af62910e5b1174fb5d886e78cfcda"
+   ]
+  },
+  {
+   "id": 43,
+   "option": "Mix",
+   "rgba": [
+    "697ef469fd8b2abb90d4adb333be96185b108142ebffbf47fff01129c347ab05",
+    "301b879c46e0498e7b59cbe9b298c213e75af62910e5b1174fb5d886e78cfcda"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Fold",
+   "rgba": [
+    "0cc2b0b3d49be26e73c9cf56e1916b1e12eecfcfddd5d8bde195235405523d91",
+    "47afea02cb2cb946c548e2d159024fe7729c089bcc7bf13485f87c8fa8568e57"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Grain",
+   "rgba": [
+    "ced843ca39e5ae743b84e2193f9aebff47a74216979e4d8e842508b912218e49",
+    "8e2708b6785659979bd5718a10718f852d4b9f8df39c6b610900a3dfa99e1323"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Glass",
+   "rgba": [
+    "6b5ad3512535eb716b225178be3a5fd91ad9bad0a790999b0725e2d0b87d7817",
+    "ce759924ea78b7f74b53c2424a4a38822db51f2385a1fd0f2bbf0bcfec91b762"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Wave",
+   "rgba": [
+    "32eb3b597d9af01844653984658bdfefefd404e21f822b5e8b3a238d0ce333a2",
+    "82f7296ee0e0ce4c6dcca4a81d127691362b06f4c008eadeeb02917969b01bae"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Luma",
+   "rgba": [
+    "475e050e7939488c7b62a59f42f571915c9358e9456282d30b03712375abcfd6",
+    "429d7e507882fba2a487bb000f58a2aa6c851e3cf049d97fceaee514815f4962"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Lines",
+   "rgba": [
+    "76edd2269414097e896cb6ff1e276dc5f832978655d26a1a0945c1e85376eb05",
+    "c80079503697b7a426571fdd90f257464976d6751cfcc0023198b288da5b0a48"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Relief",
+   "rgba": [
+    "2aa9530d476d8d8cb6c2d5cab17d10ee3f97be4b77dfa5c7bd65439160d64386",
+    "f0e985c701347ca109a986fb81664bf788e725e55085e4e85e855c09307b0010"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Dust",
+   "rgba": [
+    "b4f1cd16c282ee707c8a9cb49b31b3e6813b6f77c224e1e5a904171f4914df50",
+    "821217f188bf670db52f9960bc28dc24d4b1265d089ae115b658109047ffaa8d"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Scratches",
+   "rgba": [
+    "5e42dbe9fb1def6e7702a2fabeff55221bf943df9104de17b257c8354b93ec56",
+    "f58a0b39845704f9a6eb8e160f83938fe962047c26512d4f66763abf2fb590d1"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Cotton",
+   "rgba": [
+    "c6a3843c6261beeb0b95dd972b845908362fd44587b9e34fa19d343d3ed813c3",
+    "cc5d22320dc65421d36e496161b304c49fc4db7406afb7c9645d8fdf3fac84f9"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Fibres",
+   "rgba": [
+    "039254c9f0f78f88e53db59806fa530ec90b78d7dc3385c1b10c028042ebd751",
+    "1b3a5613b2b3978deae6ad88e061f1771ec8c893c16017fff2475c43036ddfe6"
+   ]
+  },
+  {
+   "id": 44,
+   "option": "Deckle",
+   "rgba": [
+    "326b0b75934d217d2d945c9dc69ab144f880a71d34746e19173299faff7193fe",
+    "15ff3342380d42bdf0dfa23753cb51f98a149ba9481f7588c48d23222bef9206"
+   ]
+  },
+  {
+   "id": 59,
+   "option": "None",
+   "rgba": [
+    "33fbaa96ccbe1ae03c5d46c4be40ed79b550602e046525d75bacb05b6cc2a7cc",
+    "de1f02f52e9e5d8db7ae8e803191cf22f2ba2571f132acac3b4c91f2b6cebfec"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Fold",
+   "rgba": [
+    "a8c940d3fe78be72ca0216b6d16a2fccb290c94e708f6215e2145f9045a3de03",
+    "606d68e35b02c6fb2982acb760ce057131d59fa43585065155ac56d2c50fbf70"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Grain",
+   "rgba": [
+    "44a817dedac9e4f458b3cd1c0b1b52a3905e731b5b111933f0c3359427b21a47",
+    "7c3be969614ab5b68f76aadf1aeae58dbae51e03bf4347fa22d1b155926c0a9e"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Glass",
+   "rgba": [
+    "4b6b7109b9082e70635898335a268349017c47e5e9e9d6da95b7c131073bdeb1",
+    "bac6d674b2b58605a32382661ed054cde96ff808c27bd4113c789313e225f642"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Wave",
+   "rgba": [
+    "101d295041f8498a2c96caeaff25cac7ab09d03062c2c61c3e497ead2603642d",
+    "f6fc85f8f9fdb6c2242f2c3058be7f64d12e54b8cdaebc1628a858ba8eeff862"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Luma",
+   "rgba": [
+    "313077a9899b662421cb2be2339a6e1cf8e450adf489da5824251c7993b35765",
+    "b4a15d661e71d3b0cb2f7a3ab944fa9d91592335c3300b4ac8bcc54c168ae34f"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Lines",
+   "rgba": [
+    "bf18c13d25adaebfb3e659641a4ac09c427a0f0de207429c2f7fe79473fd4019",
+    "8591ce8b7be2bacc4e9fcabd4d553022dad665c7b0320f39996b0e8d6269e0dc"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Relief",
+   "rgba": [
+    "39052461ff4c59bf99b5d5930ad9329e6f1936ccca64b3861f6fa16092c3ba83",
+    "c6afbb4a85f7936ee77fe89377e1e8f29f2e66be3e536245b467ef8246fb2a5c"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Dust",
+   "rgba": [
+    "4ccc015105b458a0a7ee6ef02a4c3131e72a7afef5574d4fc0cb9e96b65c06c3",
+    "aa7f6d0205e43ac199d784ead0e085fd694e9b9d2b69e14ce2815890fd39372f"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Scratches",
+   "rgba": [
+    "5b4a6cce60b18033216beb0b08b96859e93c8d0d7a16ab9799530159333ced55",
+    "042452afe6110b4fbdab941a0960e1e4b302417a107a4ac4c1538983a9ef3a34"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Cotton",
+   "rgba": [
+    "6bc1bbd0c76f28d158583aed1908b55b16a09e88e24ac26b0fc1276c173baf77",
+    "e93c7ffb6eadbcb7ebedb811f076342f42ce5568f9a01238d7578431efb2a63c"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Fibres",
+   "rgba": [
+    "2bd69f8b50746974ded34470f4c20c18f9f5fbc9b27c9861a08bcdb3334a91bd",
+    "2931c6f30753a2cc8d1338e7bc8b082a5c7d11bda05e0302d8dfa126c2a26019"
+   ]
+  },
+  {
+   "id": 65,
+   "option": "Deckle",
+   "rgba": [
+    "675cf952fb256c483c98ea9c4a772c201cb992b791dba4d0e57b2eb4fd1bc8b4",
+    "4b94d6178a5fc9fc4037e942ab08ed6f541ff81ba1a41280eed33749d590fb6e"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Grain",
+   "rgba": [
+    "7196ece323c57b2205fa8df5fe93349d19b0a6d28c9bf1a523bffb8fce574af2",
+    "79f9f2b26c23cae89d296a584c4e21a7fadcc2ae410948a192d08d8093e45010"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Base",
+   "rgba": [
+    "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+    "4bae6215d64c210226d9a3b50eaae8c4330b46fb50007e93471db880edb10f75"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Fold",
+   "rgba": [
+    "3e57e94b03864c9a2f2b7e221096b0b5688b3d2cd2c2185186c52a6112a0a651",
+    "d84fed1a867100dc172c02db6707d2ed3a323252f2ccc035a935cdb15aae0adf"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Wave",
+   "rgba": [
+    "e76fead07aff0a49f30ee91072e8ba31589669e80c04c72bdea4760af4e32abc",
+    "8eba21605f1a01fb2aa1f4591bbbacd58630464237322a636a9b629d6fbab290"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Glass",
+   "rgba": [
+    "eb9e86d6dcf010141e3f7bfdb102b4a3d9c51ae3912d127e5cb59d5268586d33",
+    "44380a67703a4c6782976e62900213f49cc8c85e29e45829a5a0d743529ca6d3"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Lines",
+   "rgba": [
+    "510ddb03e1b13b412fe9f018078b60543b3f727d7b8d014730120cf5ae458d53",
+    "f4c0d5fd5db98a1f22cb5f0646c60cf5293e77171dc2ff70b6043739826d1c33"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Frame",
+   "rgba": [
+    "cd0511c5ea0f20d856209f656054c251a99ed64b303b9176a26bf1b9a0544248",
+    "383e352deff3e7ad4dc5eb9e017e935aef71e343ee6ce5089e8b6e6bb1d2d108"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Relief",
+   "rgba": [
+    "cd0511c5ea0f20d856209f656054c251a99ed64b303b9176a26bf1b9a0544248",
+    "a55bc6a60fd7b90c2db00ee33fd709f70632bb066bd4345276d4be6f63edf0be"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Dust",
+   "rgba": [
+    "70a034bf2147fdc337eeea29fbda9c9ba7301924ab55946cf979e50e2f128aae",
+    "46e25579d3dcb0056d182865311265293c0bf7624115f1915cc6d30ecc34526a"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Scratches",
+   "rgba": [
+    "25f2cf160fd8821bdfe7997ac47c8e5862d1d93bb861af1e677a0b67eb3011b6",
+    "22b43a15359f407767762b3a1650d3dd9a7862940a65f7b54b467b02375bce7d"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Cotton",
+   "rgba": [
+    "9a8406ff67df76792292865ffc8db3c9419e6346732e939e49f931858e286e7d",
+    "09a7bb5067b19e4d3412a63c3230b70529b896ca3e54a5623f23895a1cd9ac59"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Fibres",
+   "rgba": [
+    "1ebd94992eebcd7405276bc234007abaea5c16810292fee74f4b6dee16caadb7",
+    "1fa8f117e2b8f2d3956db3847dd323fd5077573a9bee378e94b542dbf14f19f0"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Deckle",
+   "rgba": [
+    "a3a5b48b03847246659775dc4cc7bb4a05a132462d56a679096d5906d81f687a",
+    "7e28a17569891534e67ab34905ae491b50ea961d3d05617d4daf939b72aa8eba"
+   ]
+  },
+  {
+   "id": 75,
+   "option": "Specks",
+   "rgba": [
+    "4ad2abe622be2b7aa35d32b14c8a67eb65afbc8e7de7f2eba9ab2331850bc44c",
+    "126fe73fbc322d84e93bcf918f0da31e959d9fb898fa3d6b0aa4b7d73a04b39f"
+   ]
+  }
+ ]
+}

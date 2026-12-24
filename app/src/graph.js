@@ -33,17 +33,108 @@ const common = (name) => ({
   blend: "Normal",
   masks: [],
 });
-// Graph 11 files without this per-layer marker keep the 1.01 math. Only
-// Add and an explicit Reset opt in, including within mixed saved groups.
-export const operatorRevision = (id) =>
-  id === 19 || id === 24 || id === 30
-    ? { operatorVersion: 3 }
-    : id === 23 || id === 75 || id === 76 || id === 61 || id === 70
-      ? { operatorVersion: 2 }
-      : {};
+// Graph 11: absence of a marker is a real serialized revision, never
+// shorthand for "latest". A readable revision need not be the Add default.
+// These policies are also used to resolve the actual CPU feature switches.
+const revisions = {
+  19: { standard: 3, readable: [3], feature: () => "nonnegativeScreen" },
+  23: { standard: 2, readable: [2], preMarker: true },
+  24: {
+    standard: 3,
+    readable: [2, 3],
+    preMarker: true,
+    feature: (v) => v === 3 && "nonnegativeScreen",
+  },
+  30: {
+    standard: 3,
+    readable: [2, 3],
+    preMarker: true,
+    feature: (v, p) =>
+      v === 3 && p.Palette === "Custom" && !p.Swatches.length && "resolveRamp",
+  },
+  // White and fine grain v2 are scoped approvals, not general defaults.
+  61: { readable: [2], feature: (_, p) => p.Mode === "White" && "whiteRelief" },
+  70: {
+    standard: 2,
+    readable: [2],
+    feature: (_, p) => p.Samples === 3 && !p.Box && "centeredZoom",
+  },
+  75: {
+    standard: 2,
+    readable: [2],
+    feature: (_, p) =>
+      ["Scan", "Base"].includes(p.Source) &&
+      p.Rotation % 90 === 0 &&
+      "exactRotation",
+  },
+  76: { readable: [2], feature: () => "fineNoise" },
+};
+export function operatorRevision(id, wrapper = {}) {
+  if (wrapper.legacy9 || wrapper.legacy10) return {};
+  const version = revisions[id]?.standard;
+  return version ? { operatorVersion: version } : {};
+}
+// Check factory metadata before instantiation, not during project load.
+// Archived describes the source panel, and is NOT an algorithm selector.
+export function checkFactoryRevision({
+  id,
+  slot,
+  wrapper = {},
+  material,
+  revisionPolicy,
+  params,
+}) {
+  const marker = wrapper.operatorVersion;
+  if (wrapper.legacy9 || wrapper.legacy10) {
+    if (
+      revisionPolicy === "retain-material" &&
+      id === 75 &&
+      material &&
+      wrapper.legacy9 &&
+      wrapper.legacy10 &&
+      marker === undefined
+    )
+      return;
+  } else if (revisionPolicy === "calibrated") {
+    if (
+      marker === 2 &&
+      (id === 76 ||
+        (id === 61 && (params.Mode ?? defaults(id).Mode) === "White"))
+    )
+      return;
+  } else if (
+    revisionPolicy === undefined &&
+    (marker === undefined || marker === operatorRevision(id).operatorVersion)
+  )
+    return;
+  throw Error("Unreviewed factory revision " + slot);
+}
+export function operatorFlags({
+  id,
+  params,
+  operatorVersion,
+  legacy9,
+  legacy10,
+}) {
+  // Older saved graphs may carry BOTH a wrapper and a newer marker.
+  // Preserve historical precedence even for such mixed nodes.
+  if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
+  const policy = revisions[id];
+  if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
+  const feature = policy?.feature?.(operatorVersion, params);
+  return feature ? { [feature]: true } : null;
+}
+export function resetOperator(node) {
+  delete node.legacy9;
+  delete node.legacy10;
+  delete node.operatorVersion;
+  Object.assign(node, operatorRevision(node.id));
+  node.params = defaults(node.id);
+  return node;
+}
 export const layer = (id, params = {}, wrapper = {}) => ({
   ...common(specs[id].name),
-  ...operatorRevision(id),
+  ...operatorRevision(id, wrapper),
   id,
   params: { ...defaults(id), ...params },
   ...wrapper,
@@ -179,8 +270,7 @@ export function validate(g) {
           l.name.length < 300 &&
           typeof l.enabled === "boolean" &&
           (l.operatorVersion === undefined ||
-            ((l.id === 24 || l.id === 30) && l.operatorVersion === 2) ||
-            l.operatorVersion === operatorRevision(l.id).operatorVersion) &&
+            revisions[l.id]?.readable.includes(l.operatorVersion)) &&
           (l.legacy10 === undefined || l.legacy10 === true) &&
           (l.legacy9 === undefined || l.legacy9 === true) &&
           (l.archived === undefined || typeof l.archived === "boolean") &&
