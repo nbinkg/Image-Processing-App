@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { compareCapture } from "../scripts/capture/compare.js";
 import { encode } from "fast-png";
 import {
   dismissPromo,
@@ -9,10 +10,21 @@ import {
   fresh,
   ready,
 } from "../scripts/capture/download.js";
-import { digest, plan, png, resolveCase } from "../scripts/capture/paper.js";
+import {
+  digest,
+  plan,
+  png,
+  resolveCase,
+  sha,
+} from "../scripts/capture/paper.js";
 import { exclusive, runPath } from "../scripts/capture/session.js";
 import { verify, fields } from "../scripts/capture/ui.js";
-import { initialize, finalize, save } from "../scripts/capture/store.js";
+import {
+  initialize,
+  finalize,
+  save,
+  extend,
+} from "../scripts/capture/store.js";
 
 function temporary(t) {
   fs.mkdirSync(".private", { recursive: true });
@@ -102,7 +114,7 @@ test("partial, unrelated, preexisting and ambiguous files cannot satisfy an expo
   add(next);
   assert.throws(() => fresh(dir, before), /MULTIPLE/);
   fs.unlinkSync(path.join(dir, "other.png"));
-  const attempt = { before };
+  const attempt = { before, started: new Date(0).toISOString() };
   const page = {
     waitForTimeout: async () => {},
     locator: () => ({ count: () => 0 }),
@@ -140,10 +152,6 @@ test("offline resume re-renders actual revisions, re-scores valid ROI and refuse
   const dir = temporary(t),
     data = initialize(dir),
     [base, b] = data.cases;
-  assert.deepEqual(
-    b.locals.map((l) => l.operators[0].flags),
-    [{}, { whiteRelief: true }, { screenPaper: true }],
-  );
   assert.equal(
     data.input.sha256,
     "38fe3be19912effa0a69afa824887ea55d61cab141944a98693dbb6e3e629dd7",
@@ -169,16 +177,53 @@ test("offline resume re-renders actual revisions, re-scores valid ROI and refuse
   const sample = Buffer.from(encode(im));
   finalize(dir, data, base, sample);
   assert.equal(base.verdict, "ROI_EXACT");
-  assert.equal(base.locals[0].score.main.count, 212992);
+
   assert.deepEqual(data.watermark.baseDifferenceBounds, [206, 470, 316, 476]);
   b.readback = state(["Normal", 100, 0, 0.77, 1, 0.09, 1, 1, 500]);
   b.attempts.push({ ...attempt, state: digest(b.readback) });
   assert.throws(() => finalize(dir, data, b, sample), /DUPLICATE/);
   b.attempts = [];
-  base.locals[0].score.main.mae = 200;
+
   save(dir, data);
   const restored = initialize(dir);
-  assert.equal(restored.cases[0].locals[0].score.main.mae, 0);
+  const original = fs.readFileSync(path.join(dir, "manifest.json"));
+  const baseline = compareCapture(dir, restored);
+  assert.deepEqual(
+    baseline.data.cases[1].locals.map((l) => l.operators[0].flags),
+    [
+      {},
+      { whiteRelief: true },
+      { screenPaper: true },
+      { displacedPaper: true },
+    ],
+  );
+
+  const old = fs.readFileSync(path.join(baseline.dir, "manifest.json"));
+  assert.equal(baseline.data.cases[0].locals[0].score.main.count, 212992);
+  assert.equal(baseline.data.cases[0].locals[0].score.main.mae, 0);
+  const candidate = compareCapture(dir, initialize(dir), {
+    engine: digest("new build"),
+    renderer: (src) => {
+      const out = structuredClone(src);
+      out.data[0] = 99;
+      return out;
+    },
+  });
+  assert.notEqual(candidate.dir, baseline.dir);
+  assert(candidate.data.cases[0].locals[0].score.main.mae > 0);
+  assert.deepEqual(candidate.data.cases[0].output, base.output);
+  assert.deepEqual(fs.readFileSync(path.join(dir, "manifest.json")), original);
+  assert.deepEqual(
+    fs.readFileSync(path.join(baseline.dir, "manifest.json")),
+    old,
+  );
+  const localFile = path.join(
+    baseline.dir,
+    baseline.data.cases[0].locals[0].file,
+  );
+  fs.writeFileSync(localFile, "corrupt");
+  assert.throws(() => compareCapture(dir, initialize(dir)), /LOCAL_HASH/);
+  assert.equal(initialize(dir).cases[0].status, "COMPLETE");
   assert.equal(restored.cases[0].finished, base.finished);
   assert.equal(restored.cases[1].status, "PENDING");
   attempt.state = "changed";
@@ -189,4 +234,101 @@ test("offline resume re-renders actual revisions, re-scores valid ROI and refuse
   assert.throws(() => initialize(dir), /NATIVE_HASH/);
   fs.writeFileSync(path.join(dir, data.input.file), sample);
   assert.throws(() => initialize(dir), /INPUT_OR_PLAN/);
+});
+
+test("missing, cancelled or late stale download cannot adopt an earlier PNG", async (t) => {
+  const dir = temporary(t);
+  const prior = path.join(dir, file);
+  fs.writeFileSync(prior, "old");
+  const attempt = { started: new Date().toISOString(), before: ready(dir) };
+  const page = {
+    waitForTimeout: async () => {},
+    locator: () => ({ count: () => 0 }),
+    getByText: () => ({ isVisible: () => false }),
+  };
+  await assert.rejects(
+    () => download(page, dir, attempt, 3),
+    /SAVE_OR_PERMISSION/,
+  );
+  let tick = 0;
+  const tmp = path.join(dir, "Unconfirmed.crdownload");
+  page.waitForTimeout = async () => {
+    if (!tick++) fs.writeFileSync(tmp, "partial");
+    else fs.unlinkSync(tmp);
+  };
+  await assert.rejects(() => download(page, dir, attempt), /CANCELLED/);
+  page.waitForTimeout = async () => {};
+  const stale = path.join(dir, "raster-chart-512-effectapp (1).png");
+  fs.copyFileSync(prior, stale);
+  fs.utimesSync(stale, 1, 1);
+  await assert.rejects(() => download(page, dir, attempt), /STALE_FILE/);
+  assert.equal(attempt.file, undefined);
+});
+
+test("CAP108 four-file archive stays immutable across engine changes and paired extension", (t) => {
+  const dir = temporary(t),
+    m = initialize(dir);
+  const im = png(fs.readFileSync(path.join(dir, m.input.file)));
+  for (let y = 468; y < 477; y++)
+    for (let x = 160; x < 356; x++) im.data[(y * 512 + x) * 4] += 3;
+  const capture = (root, data, j) => {
+    const row = data.cases[j],
+      p = row.target.graph.layers[0]?.params;
+    row.readback = state(
+      p
+        ? [
+            "Normal",
+            100,
+            0,
+            0.77,
+            1,
+            p.Brightness,
+            p.Contrast,
+            p.Distortion,
+            500,
+          ]
+        : [],
+    );
+    const now = structuredClone(im);
+    if (j === 5) now.data[1]++;
+    if (j > 0 && j !== 5)
+      for (let i = 0; i < 8192; i += 4) now.data[i] = 10 * j;
+    const bytes = Buffer.from(encode(now));
+    const attempt = {
+      started: new Date().toISOString(),
+      before: [],
+      file: "raster-chart-512-effectapp (" + j + ").png",
+      state: digest(row.readback),
+    };
+    row.attempts.push(attempt);
+    if (j === 5)
+      assert.throws(() => finalize(root, data, row, bytes), /NO_EFFECT/);
+    attempt.fileSHA = sha(bytes);
+    attempt.afterState = attempt.state;
+    finalize(root, data, row, bytes);
+  };
+  for (let i = 0; i < 4; i++) capture(dir, m, i);
+  m.schema = 1;
+  m.comparison = { engine: "retired" };
+  for (const row of m.cases)
+    row.locals = [{ file: "retired-build.png", sha256: "not part of capture" }];
+  save(dir, m);
+  const orig = fs.readFileSync(path.join(dir, "manifest.json"));
+  const reuse = initialize(dir);
+  assert(reuse.cases.every((r) => !r.locals && r.status === "COMPLETE"));
+  const next = path.join(dir, "next");
+  extend(dir, next);
+  const sweep = initialize(next);
+  assert.deepEqual(
+    sweep.cases.slice(0, 4).map((r) => r.output),
+    m.cases.map((r) => r.output),
+  );
+  assert.deepEqual(
+    sweep.cases.filter((r) => r.status === "PENDING").map((r) => r.target.id),
+    ["B-c1-b009-d0", "D-c3-b009-d0"],
+  );
+  for (let i = 4; i < 6; i++) capture(next, sweep, i);
+  save(next, sweep);
+  assert.equal(initialize(next).cases[5].signal.differentPixels, 1);
+  assert.deepEqual(fs.readFileSync(path.join(dir, "manifest.json")), orig);
 });

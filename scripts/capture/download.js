@@ -27,15 +27,33 @@ export function fresh(dir, before) {
     throw Error("BLOCKED_DOWNLOAD_FORMAT");
   return file;
 }
-export async function download(page, dir, attempt) {
-  const end = Date.now() + 23000;
-  let prior = null;
+export async function download(page, dir, attempt, timeout = 23000) {
+  const end = Date.now() + timeout;
+  let prior = null,
+    partial = false;
+  const started = Date.parse(attempt.started);
+  if (!Number.isFinite(started) || !Array.isArray(attempt.before))
+    throw Error("BLOCKED_ATTEMPT");
   while (Date.now() < end) {
     await page.waitForTimeout(380);
     await dismissPromo(page, attempt);
     const file = fresh(dir, attempt.before);
+    if (!file) {
+      if (
+        listing(dir).some(
+          (f) => !attempt.before.includes(f) && f.endsWith(".crdownload"),
+        )
+      )
+        partial = true;
+      else if (prior || partial) throw Error("BLOCKED_CANCELLED");
+    }
     if (file) {
       const stat = fs.statSync(path.join(dir, file));
+      if (
+        stat.mtimeMs < started ||
+        (stat.birthtimeMs > 0 && stat.birthtimeMs < started)
+      )
+        throw Error("BLOCKED_STALE_FILE");
       const stamp = file + ":" + stat.size + ":" + stat.mtimeMs;
       if (stamp === prior) {
         attempt.file = file;

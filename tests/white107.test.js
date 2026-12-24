@@ -105,6 +105,7 @@ test("No implicit promotion, same resolved revision renders identically via Add,
   const echo = resolveFactory("preset:echo").node;
   const cache = new PrefixCache();
   for (const [id, v] of [
+    [61, 4],
     [61, 3],
     [61, 2],
     [76, 2],
@@ -197,4 +198,67 @@ test("Noise v2 on flat fields: amount, pitch, chroma, tonal weights, floor and s
         assert.ok(Math.abs(q[i] - v - (ref[i] - v) * f) <= 1);
     }
   }
+});
+
+test("White v4 opts into signed subpixel displacement only and preserves v3 transfer", () => {
+  const run = (src, params, version = 4) =>
+    draw(
+      src,
+      layer(
+        61,
+        {
+          Mode: "White",
+          Amount: 0.77,
+          Brightness: 0.09,
+          Distortion: 1,
+          DistortionScale: 500,
+          ...params,
+        },
+        { operatorVersion: version },
+      ),
+    );
+  assert(
+    !catalog.some((x) =>
+      x.node.layers.some((l) => l.id === 61 && l.operatorVersion === 4),
+    ),
+  );
+  for (const src of inputs) {
+    for (const Contrast of [0, 1, 1.56, 3])
+      for (const Brightness of [-0.1, 0.09, 0.3]) {
+        const p = { Contrast, Brightness, Distortion: 0 };
+        assert.deepEqual(run(src, p), run(src, p, 3));
+      }
+    const hidden = structuredClone(src);
+    for (let i = 0; i < src.data.length; i += 4)
+      if (!src.data[i + 3]) hidden.data.fill(137, i, i + 3);
+    const a = run(src, {});
+    assert.deepEqual(a, run(hidden, {}));
+    for (let i = 3; i < a.length; i += 4) assert.equal(a[i], src.data[i]);
+  }
+  for (const level of [0, 47, 255])
+    assert.deepEqual(run(flat(level), {}), run(flat(level), { Distortion: 0 }));
+  const src = flat(0);
+  for (let y = 0; y < src.height; y++)
+    for (let x = 0; x < src.width; x++) {
+      const i = 4 * (x + y * src.width);
+      if (x % 8 >= 4) src.data.fill(255, i, i + 3);
+    }
+  const params = { Contrast: 3, Brightness: -1 },
+    out = run(src, params);
+  let changed = 0,
+    n = 0;
+  for (let i = 0; i < out.length; i += 4) {
+    const side = (i / 4) % 4;
+    if (side === 1 || side === 2) assert.equal(out[i], src.data[i]);
+    else {
+      n++;
+      changed += out[i] !== src.data[i];
+      assert(Math.abs(out[i] - src.data[i]) <= Math.ceil(255 * 0.77 * 0.75));
+    }
+    assert.equal(out[i], out[i + 1]);
+    assert.equal(out[i], out[i + 2]);
+  }
+  assert(changed / n > 0.35 && changed / n < 0.6);
+  assert.deepEqual(out, run(src, params));
+  assert.notDeepEqual(out, run(src, { ...params, Seed: 1837 }));
 });

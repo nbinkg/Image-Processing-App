@@ -70,8 +70,11 @@ export const plan = [
   { id: "C-c1-b030", params: { Contrast: 1, Brightness: 0.3, Distortion: 1 } },
   { id: "D-c3-b009", params: { Contrast: 3, Brightness: 0.09, Distortion: 1 } },
 ];
-const echo = resolveFactory("preset:echo").node.layers.find((l) => l.id === 61);
+
 export function resolveCase({ id, params }) {
+  const echo = resolveFactory("preset:echo").node.layers.find(
+    (l) => l.id === 61,
+  );
   const layers = params
     ? [{ ...structuredClone(echo), params: { ...echo.params, ...params } }]
     : [];
@@ -132,15 +135,15 @@ export function scores(native, local, id) {
     }),
   );
 }
-export function locals(root, src, item, check = false) {
+export function locals(root, src, item, check = false, renderer = render) {
   const results = [];
-  for (const revision of item.mode ? [1, 2, 3] : [null]) {
+  for (const revision of item.mode ? [1, 2, 3, 4] : [null]) {
     const g = structuredClone(item.graph);
     if (revision === 1) delete g.layers[0].operatorVersion;
     else if (revision) g.layers[0].operatorVersion = revision;
     const file = item.id + "-" + (revision ? "v" + revision : "input") + ".png";
     const operators = [];
-    const out = render(src, g, null, {}, null, {
+    const out = renderer(src, g, null, {}, null, {
         onOperator: (o) => operators.push(o),
       }),
       bytes = Buffer.from(encode(out));

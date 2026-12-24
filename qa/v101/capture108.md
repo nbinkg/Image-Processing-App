@@ -2,6 +2,8 @@
 
 Đã chạy trên macOS với Google Chrome 159.0.8154.113, tài khoản Free, checkout `8fffb947`. Chạy từ root với dependencies hiện tại của Raster. Runner sử dụng Playwright để thao tác UI Chrome QA riêng. Đăng nhập trực tiếp trong Chrome thường. Không lưu thông tin đăng nhập vào manifest.
 
+> Từ [CAP109](capture109.md), dùng `compare white-pilot` để đối chiếu với engine hiện tại. Báo cáo CAP108 dưới đây giữ nguyên baseline.
+
 ## Xem hoặc kiểm lại pilot
 
 Mở `.private/capture/white-pilot/index.html` hoặc chạy lệnh dưới đây để kiểm lại offline.
@@ -11,7 +13,7 @@ node scripts/capture/run.js check white-pilot
 node --test tests/capture108.test.js
 ```
 
-`check` kiểm SHA input và plan, readback, lần yêu cầu export, SHA PNG và RGBA, render lại graph, đối chiếu file local và tính lại điểm bằng `scripts/measure.js`. Nếu thiếu ca, lệnh trả mã 2. Giữ nguyên file khi graph, input hay ảnh đã lưu không khớp. Ảnh và profile chỉ nằm trong `.private/capture/`, không có trong checkout sạch.
+`check` kiểm SHA input và plan, readback, lần yêu cầu export, SHA PNG và RGBA, render lại graph trong thư mục comparisons riêng theo engine, kiểm file local cùng khóa và tính lại điểm bằng `scripts/measure.js`. Nếu thiếu ca, lệnh trả mã 2. Giữ nguyên file khi graph, input hay ảnh đã lưu không khớp. Ảnh và profile chỉ nằm trong `.private/capture/`, không có trong checkout sạch.
 
 ## Thu bộ mới
 

@@ -11,10 +11,11 @@ import {
   runPath,
   exclusive,
 } from "./session.js";
-import { initialize, save, finalize } from "./store.js";
+import { compareCapture } from "./compare.js";
+import { initialize, save, finalize, extend } from "./store.js";
 import { openChart, paper, snapshot, configure, verify } from "./ui.js";
 import { download, ready } from "./download.js";
-import { digest } from "./paper.js";
+import { digest, sha } from "./paper.js";
 
 const [action, id = "white-pilot", ...other] = process.argv.slice(2);
 async function capture(root, data, todo) {
@@ -61,6 +62,8 @@ async function capture(root, data, todo) {
       const after = await snapshot(page);
       verify(after, row.target);
       if (digest(after) !== attempt.state) throw Error("BLOCKED_CHANGED_STATE");
+      attempt.afterState = digest(after);
+      attempt.fileSHA = sha(bytes);
       finalize(root, data, row, bytes);
       save(root, data);
       console.log(row.target.id, row.status, row.output.sha256);
@@ -82,6 +85,10 @@ async function capture(root, data, todo) {
 }
 
 async function main() {
+  if (action === "extend" && other.length === 1) {
+    extend(runPath(id), runPath(other[0]));
+    return;
+  }
   if (other.length) throw Error("Unexpected arguments");
   if (action === "login") return launch(true);
   if (action === "start") {
@@ -89,29 +96,36 @@ async function main() {
     checkFolder();
     return launch();
   }
-  if (!["prepare", "run", "base", "check"].includes(action))
+  if (!["prepare", "run", "base", "check", "compare"].includes(action))
     throw Error(
-      "Use login | start --allow-autosave | prepare | base | run | check",
+      "Use login | start --allow-autosave | prepare | base | run | check | compare | extend SOURCE DEST",
     );
   const root = runPath(id);
-  if (action === "check" && !fs.existsSync(path.join(root, "manifest.json")))
+  if (
+    ["check", "compare"].includes(action) &&
+    !fs.existsSync(path.join(root, "manifest.json"))
+  )
     throw Error("BLOCKED_NO_MANIFEST");
+  const fresh = !fs.existsSync(path.join(root, "manifest.json"));
   const data = initialize(root);
-  save(root, data);
+  if (fresh) save(root, data);
   console.log(root);
   const todo = data.cases.filter(
     (r) => r.status !== "COMPLETE" && (action !== "base" || !r.target.mode),
   );
   if (todo.length && ["run", "base"].includes(action))
     await capture(root, data, todo);
-  for (const row of data.cases)
+  const result = compareCapture(root, data);
+  console.log(result.dir);
+  for (const row of result.data.cases)
     console.log(
       row.target.id,
       row.status,
       row.reason || row.verdict || "BLOCKED_REFERENCE",
       row.locals.map((l) => l.score?.main.mae.toFixed(4) ?? "—").join(" / "),
     );
-  if (action === "check" && todo.length) throw Error("BLOCKED_INCOMPLETE");
+  if (["check", "compare"].includes(action) && todo.length)
+    throw Error("BLOCKED_INCOMPLETE");
 }
 try {
   prepare();

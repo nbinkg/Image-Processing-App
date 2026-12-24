@@ -511,23 +511,38 @@ function paperScreen(d, w, h, p) {
       if (!d[i + 3]) continue;
       const t = rand(Math.floor(x / tex), Math.floor(y / tex), p.Seed) - 0.5;
       const field = paperRelief(x, y, tex, p.Seed, t);
-      // Approximate the spread of unresolved fibres with symmetric taps.
-      // Displacement does not alter the material or tint the input.
-      const dx =
-        0.32 *
-        p.Distortion *
-        Math.sin(x * frequency * 0.07 + Math.cos(y * frequency * 0.13));
-      const dy =
-        0.32 *
-        p.Distortion *
-        Math.cos(y * frequency * 0.11 + Math.sin(x * frequency * 0.09));
+      // v3 preserves its symmetric blur. The opt-in v4 samples once
+      // along a signed field. At unit strength the observed one-sided
+      // edge RMS is ~0.20 px. Bilinear uniform noise has RMS 1/sqrt(27)
+      // before selecting one side, hence gain ~1.5. Phase is independent
+      // of paper colour and shared by all channels.
+      let dx = 0,
+        dy = 0;
+      if (p.Distortion) {
+        if (p.displacedPaper) {
+          const u = (x + 0.5) * frequency,
+            v = (y + 0.5) * frequency;
+          dx = 1.5 * p.Distortion * paperField(u, v, p.Seed + 5);
+          dy = 1.5 * p.Distortion * paperField(u, v, p.Seed + 6);
+        } else {
+          dx =
+            0.32 *
+            p.Distortion *
+            Math.sin(x * frequency * 0.07 + Math.cos(y * frequency * 0.13));
+          dy =
+            0.32 *
+            p.Distortion *
+            Math.cos(y * frequency * 0.11 + Math.sin(x * frequency * 0.09));
+        }
+      }
       for (let k = 0; k < 3; k++) {
         const base = d[i + k];
-        const sample = p.Distortion
-          ? (channelAt(d, w, h, x + dx, y + dy, k, base) +
-              channelAt(d, w, h, x - dx, y - dy, k, base)) /
-            2
-          : base;
+        let sample = base;
+        if (p.Distortion) {
+          sample = channelAt(d, w, h, x + dx, y + dy, k, base);
+          if (!p.displacedPaper)
+            sample = (sample + channelAt(d, w, h, x - dx, y - dy, k, base)) / 2;
+        }
         const paper = clamp(
           0.5 + p.Contrast * (whiteStock[k] + field + p.Brightness - 0.5),
         );
@@ -1065,7 +1080,8 @@ export function spatial(id, d, w, h, p, base, assets, blend, progress) {
   return o;
 }
 export function print(id, d, w, h, p, base, assets, blend) {
-  if (id === 61 && p.screenPaper) return paperScreen(d, w, h, p);
+  if (id === 61 && (p.screenPaper || p.displacedPaper))
+    return paperScreen(d, w, h, p);
   if (id === 61 && !p.legacy9) return scanPaper(d, w, h, p);
   const scan = p.Source === "Scan" ? assets?.[p.Scan] : null;
   if (id === 75 && p.Source === "Scan" && !scan)

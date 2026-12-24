@@ -129,3 +129,7 @@ Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white10
 ### CAP108 · Paper Scan White · capture local
 
 [Hướng dẫn và số đo](../../../../qa/v101/capture108.md). Trên 8fffb947, Chrome Free tự lưu 4 PNG thật 512×512, đã đối chiếu SHA và readback. Base ROI_EXACT. B/C/D APPEARANCE_ONLY, còn thiếu seed, frame và texture đồng nhất. Kiểm resume offline, 14 ảnh báo cáo và 178 unit qua. Không sửa app hoặc nâng revision. Bộ ảnh nằm ngoài Git.
+
+### CAP109 · Paper White Distortion · kiểm chứng local
+
+[Runner, kết quả và giới hạn](../../../../qa/v101/capture109.md). Từ 6987e03. Giữ nguyên 21 file CAP108, thêm đúng 2 PNG Distortion 0. Tách archive và kết quả của từng engine. White v4 thử nghiệm cải thiện phân bố phản ứng cạnh nhưng tăng MAE trên chart và holdout, không nâng mặc định. 181 unit, build, E2E, offline và QA qua. 432 so sánh graph cũ, 663 cặp worker/PNG, 12 lượt tải PNG offline qua. Không thay preset.
