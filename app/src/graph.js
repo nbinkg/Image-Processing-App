@@ -53,7 +53,12 @@ const revisions = {
       v === 3 && p.Palette === "Custom" && !p.Swatches.length && "resolveRamp",
   },
   // White and fine grain v2 are scoped approvals, not general defaults.
-  61: { readable: [2], feature: (_, p) => p.Mode === "White" && "whiteRelief" },
+  // v3 is opt-in for measurement. No Add/Reset or factory promotion.
+  61: {
+    readable: [2, 3],
+    feature: (v, p) =>
+      p.Mode === "White" && (v === 3 ? "screenPaper" : "whiteRelief"),
+  },
   70: {
     standard: 2,
     readable: [2],

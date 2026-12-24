@@ -121,3 +121,7 @@ Từ 160fc12. [Kết quả, phạm vi và cách tái lập](../../../../qa/v101/
 ### Operator Consistency & Migration · 24/12/2026 · verification
 
 Mốc 8cd6e1b. [Báo cáo](../../../../qa/v101/operators/README.md) · [77 effect](../../../../qa/v101/operators/effects.csv) · [837 slot](../../../../qa/v101/operators/slots.csv) · [Asset](../../../../qa/v101/operators/assets.json). 828 slot chuẩn khớp Add/Reset trên hai fixture, 9 ngoại lệ có lý do. Giữ graph lịch sử, 672 ca so với baseline, Echo MAE 7,8075 và ba đường Teal. Sửa 5 ID vật liệu lệch và khóa cache theo kích thước ảnh phụ. 168 unit, E2E, offline, build và local QA qua, 663 cặp worker/PNG giữ RGBA. Cả năm panel hãng yêu cầu nâng cấp để gắn ảnh ngoài. 95 slot thiếu cùng asset, chưa xác nhận native parity. Không phát hành.
+
+### Paper White và Noise · WHITE107 · verification
+
+Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white107/README.md). White v3 chỉ trong graph thử nghiệm, giữ các default, Echo 7,8075 và 54 consumer còn lại. Trên holdout full → 576×720, B MAE 4,508 → 4,440 và C 70,938 → 0,304 so với v2. Đo Noise suy giảm do nội suy sau render, giữ v2. 173 unit, browser E2E, offline, build, QA 663 cặp worker/PNG, 162 ca so consumer, 672 ca lịch sử qua. Chưa nghiệm thu global hoặc suy luận parity ngoài hai mức Contrast đã đo.

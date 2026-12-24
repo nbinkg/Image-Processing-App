@@ -482,6 +482,61 @@ function paperField(x, y, seed) {
     ) - 0.5
   );
 }
+// Keep the v2 field and operation order for serialized graphs.
+function paperRelief(x, y, tex, seed, t) {
+  return (
+    0.038 * t +
+    0.049 * paperField(x / (2 * tex), y / (2 * tex), seed + 1) +
+    // Superpose coarse fields so a single cell cannot set the
+    // brightness across an entire region of the print.
+    0.026 *
+      (paperField(x / (90 * tex), y / (90 * tex), seed + 2) +
+        paperField(x / (90 * tex), y / (90 * tex), seed + 3) +
+        paperField(x / (90 * tex), y / (90 * tex), seed + 4))
+  );
+}
+
+// Candidate white stock. The tint belongs to the paper. A neutral pivot
+// removes both the texture and its tint as contrast tends to zero.
+// Stock estimates are in encoded RGB before brightness and contrast.
+const whiteStock = [0.138, 0.122, 0.111];
+function paperScreen(d, w, h, p) {
+  if (!p.Amount) return d;
+  const out = d.slice(),
+    unit = Math.min(w, h),
+    tex = ((p.TextureScale * unit) / 512) * (p.Scale / 35),
+    frequency = p.DistortionScale / unit;
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      if (!d[i + 3]) continue;
+      const t = rand(Math.floor(x / tex), Math.floor(y / tex), p.Seed) - 0.5;
+      const field = paperRelief(x, y, tex, p.Seed, t);
+      // Approximate the spread of unresolved fibres with symmetric taps.
+      // Displacement does not alter the material or tint the input.
+      const dx =
+        0.32 *
+        p.Distortion *
+        Math.sin(x * frequency * 0.07 + Math.cos(y * frequency * 0.13));
+      const dy =
+        0.32 *
+        p.Distortion *
+        Math.cos(y * frequency * 0.11 + Math.sin(x * frequency * 0.09));
+      for (let k = 0; k < 3; k++) {
+        const base = d[i + k];
+        const sample = p.Distortion
+          ? (channelAt(d, w, h, x + dx, y + dy, k, base) +
+              channelAt(d, w, h, x - dx, y - dy, k, base)) /
+            2
+          : base;
+        const paper = clamp(
+          0.5 + p.Contrast * (whiteStock[k] + field + p.Brightness - 0.5),
+        );
+        const screen = sample + (255 - sample) * paper;
+        out[i + k] = mix(base, screen, p.Amount);
+      }
+    }
+  return out;
+}
 function scanPaper(d, w, h, p) {
   // White stock only. Measured channel lift scales with remaining
   // headroom, not with the RGB of a global sepia overlay.
@@ -498,15 +553,7 @@ function scanPaper(d, w, h, p) {
         f = Math.sin(x * frequency * 0.07 + Math.cos(y * frequency * 0.13)),
         g = Math.cos(y * frequency * 0.11 + Math.sin(x * frequency * 0.09)),
         relief = p.whiteRelief
-          ? p.Contrast *
-            (0.038 * t +
-              0.049 * paperField(x / (2 * tex), y / (2 * tex), p.Seed + 1) +
-              // Superpose coarse fields so a single cell cannot set the
-              // brightness across an entire region of the print.
-              0.026 *
-                (paperField(x / (90 * tex), y / (90 * tex), p.Seed + 2) +
-                  paperField(x / (90 * tex), y / (90 * tex), p.Seed + 3) +
-                  paperField(x / (90 * tex), y / (90 * tex), p.Seed + 4)))
+          ? p.Contrast * paperRelief(x, y, tex, p.Seed, t)
           : (t * 24 +
               5 *
                 (p.legacy10
@@ -1018,6 +1065,7 @@ export function spatial(id, d, w, h, p, base, assets, blend, progress) {
   return o;
 }
 export function print(id, d, w, h, p, base, assets, blend) {
+  if (id === 61 && p.screenPaper) return paperScreen(d, w, h, p);
   if (id === 61 && !p.legacy9) return scanPaper(d, w, h, p);
   const scan = p.Source === "Scan" ? assets?.[p.Scan] : null;
   if (id === 75 && p.Source === "Scan" && !scan)
