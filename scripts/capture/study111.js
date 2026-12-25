@@ -4,10 +4,22 @@ import { saveSeries } from "./series.js";
 import { studySeries } from "./noise.js";
 const [arg, action] = process.argv.slice(2);
 if (
-  !["512", "256", "sweep", "photo", "transfer", "validation"].includes(arg) ||
+  ![
+    "512",
+    "256",
+    "sweep",
+    "photo",
+    "transfer",
+    "validation",
+    "components",
+    "astro",
+    "fresh",
+  ].includes(arg) ||
   !["run", "check"].includes(action)
 )
-  throw Error("study111.js 512|256|sweep|photo|transfer|validation run|check");
+  throw Error(
+    "study111.js 512|256|sweep|photo|transfer|validation|components|astro|fresh run|check",
+  );
 prepare();
 await exclusive(home, async () => {
   const root = runPath("noise111-" + arg);

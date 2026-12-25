@@ -1,4 +1,4 @@
-import { defaults, specs } from "./spec.js";
+import { defaults, specs, priorNoiseDefaults } from "./spec.js";
 export const modes = [
   "Normal",
   "Luminosity",
@@ -80,6 +80,7 @@ const revisions = {
       "exactRotation",
   },
   76: {
+    standard: 4,
     readable: [2, 3, 4],
     feature: (v) =>
       v === 4 ? "noiseTransfer" : v === 3 ? "correlatedNoise" : "fineNoise",
@@ -88,6 +89,14 @@ const revisions = {
 export function operatorRevision(id, wrapper = {}) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   const version = revisions[id]?.standard;
+  // A pinned revision different from the standard is supplied by the
+  // wrapper. Inserting a default first changes its serialized key order
+  // and invalidates existing capture manifests even after the override.
+  if (
+    Object.hasOwn(wrapper, "operatorVersion") &&
+    wrapper.operatorVersion !== version
+  )
+    return {};
   return version ? { operatorVersion: version } : {};
 }
 // Check factory metadata before instantiation, not during project load.
@@ -152,7 +161,16 @@ export const layer = (id, params = {}, wrapper = {}) => ({
   ...common(specs[id].name),
   ...operatorRevision(id, wrapper),
   id,
-  params: { ...defaults(id), ...params },
+  params: {
+    ...(id === 76 &&
+    (wrapper.legacy9 ||
+      wrapper.legacy10 ||
+      (Object.hasOwn(wrapper, "operatorVersion") &&
+        wrapper.operatorVersion !== 4))
+      ? priorNoiseDefaults
+      : defaults(id)),
+    ...params,
+  },
   ...wrapper,
 });
 export const group = (name, layers) => ({ ...common(name), layers });
@@ -439,6 +457,7 @@ export function unpack(data) {
                   4: { PreserveLightness: false },
                   10: { Gamma: 1, OutputMapping: 0 },
                   70: { Samples: 17, Box: true },
+                  76: priorNoiseDefaults,
                 }[l.id]?.[k] ?? v.value,
               );
         }

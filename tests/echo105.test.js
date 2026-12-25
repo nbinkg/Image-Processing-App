@@ -147,7 +147,7 @@ test("Old and revised Echo operators coexist after serialization and cache swaps
     const fresh = structuredClone(echo.layers.find((l) => l.id === id));
     assert.equal(
       resolveFactory("effect:" + fresh.name.toLowerCase()).node.operatorVersion,
-      id === 70 ? 2 : undefined,
+      id === 70 ? 2 : id === 76 ? 4 : undefined,
     );
     assert.equal(fresh.operatorVersion, 2);
     const old = structuredClone(fresh);

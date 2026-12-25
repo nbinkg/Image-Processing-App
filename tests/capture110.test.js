@@ -152,7 +152,12 @@ test("White consumers and original Teal retain saved pixels under matching font 
     ...consumers,
     { ref: "teal:original", node: originals.port["preset:teal and peach"] },
   ]) {
-    const g = graph([node]),
+    // Replay CAP110 saved graphs against the original golden. Their
+    // standard Noise slots were unmarked. Keep Echo's approved marker.
+    const prior = structuredClone(node);
+    for (const l of prior.layers)
+      if (l.id === 76 && l.operatorVersion === 4) delete l.operatorVersion;
+    const g = graph([prior]),
       saved = reopen(g);
     const expected = baseline.groups.find((x) => x.ref === ref);
     const actual = pixels(saved);
@@ -160,7 +165,7 @@ test("White consumers and original Teal retain saved pixels under matching font 
     if (!fixture || process.platform === "darwin")
       assert.deepEqual(actual, expected.rgba, ref);
     if (fixture) {
-      assert.equal(hash(node), fixture.graph, ref);
+      assert.equal(hash(prior), fixture.graph, ref);
       assert.deepEqual(actual, pixels(g), ref);
       const original = globalThis.OffscreenCanvas;
       try {

@@ -115,7 +115,8 @@ test("No implicit promotion, same resolved revision renders identically via Add,
     assert.equal(factory.operatorVersion, 2);
     const add = resolveFactory("effect:" + factory.name.toLowerCase()).node,
       reset = resetOperator(structuredClone(factory));
-    for (const l of [add, reset]) assert.equal(l.operatorVersion, undefined);
+    for (const l of [add, reset])
+      assert.equal(l.operatorVersion, id === 76 ? 4 : undefined);
     for (const l of [factory, add, reset]) {
       Object.assign(l, {
         operatorVersion: v,

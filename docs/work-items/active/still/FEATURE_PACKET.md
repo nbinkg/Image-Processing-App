@@ -149,3 +149,7 @@ Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white10
 ### CAP113 · Noise Floor và Amount cao
 
 [Phép đo, ảnh đối chứng riêng và giới hạn](../../../../qa/v101/capture113.md). Baseline 3ad06c1. Thêm 8 PNG Free, replay 26 reference Noise. V4 thử nghiệm dùng lại trường hạt v3, sửa transfer và clipping theo kênh. 20/21 ca trong ngưỡng xám, còn sai khác R−G ở Floor 0,30, vùng màu tại Amount 3 và ảnh thật Vintage. Chưa đổi mặc định, preset hay graph cũ. 40/40 test chọn lọc, 126/126 so graph cũ và ba look Teal, build, E2E web/offline, ba PNG v4 trong Chrome qua. Tối ưu full 189,2 → 130,3 ms trên một ảnh 1536×2048, giữ RGBA trong các phép thử.
+
+### CAP114 · Noise v4 mặc định
+
+[Đối chứng và kết quả](../../../../qa/v101/capture114.md). Bật v4 qua registry cho Add, Reset và 41 slot thuộc 38 preset. Echo giữ v2. 9 PNG Free mới gồm 6 ảnh chân dung và 3 chart. Size 3 vẫn hơi nhẹ hơn mẫu. Đã kiểm 45 test, web và offline, PNG tải thật, 126 phép so graph cũ, 112 kết quả replay CAP113. Benchmark một worker 1536×2048, trung vị draft 17,0 ms và full 213,9 ms. Giữ spatial kernel, graph cũ và ba Teal. Không xác nhận parity từng preset.

@@ -2618,6 +2618,15 @@ import { toolTabs, included } from "./inspector.js";
 function panelControl(l, key, c) {
   // Native Noise has hundredths. Retain the extended travel when a
   // saved Raster value exceeds 3, without changing the storage schema.
+  if (
+    l.id === 76 &&
+    l.operatorVersion === 4 &&
+    !l.legacy9 &&
+    !l.legacy10 &&
+    ["Shadows", "Mids", "Highlights"].includes(key) &&
+    l.params[key] <= 1
+  )
+    return { ...c, max: 1 };
   if (l.id === 76 && key === "Size")
     return { ...c, max: l.params.Size > 3 ? c.max : 3, step: 0.01 };
   if (l.legacy10) {

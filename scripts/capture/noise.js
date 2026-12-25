@@ -179,7 +179,77 @@ export function transferPlan(photo) {
   });
   return plan;
 }
+// CAP114. Pin the existing E settings and local seed across the v4 rollout.
+// Reference states never inherit a future Add or a changed catalog layer.
+export function visualPlan(photoBytes, fresh = false) {
+  const plan = noisePlan(512);
+  const anchor = plan.cases[0];
+  const { input, size } = anchor;
+  if (photoBytes) {
+    if (
+      sha(photoBytes) !==
+      "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5"
+    )
+      throw Error("BLOCKED_PHOTO");
+    plan.bytes = photoBytes;
+    input.file = "astro114.png";
+    input.sha256 = sha(photoBytes);
+  }
+  const pair = { Amount: 1.91, Floor: 0.02, Chroma: 0.8 };
+  const cases = fresh
+    ? [["add", { Amount: 0.9, Size: 1, Floor: 0.02, Chroma: 0.8 }]]
+    : photoBytes
+      ? [
+          ["base", null],
+          [
+            "normal",
+            { Amount: 0.35, Chroma: 0.2, Size: 1, Mids: 1, Highlights: 1 },
+          ],
+          ["fine", pair],
+          ["coarse", { ...pair, Size: 3 }],
+          ["strong", { Amount: 3, Floor: 0.02 }],
+        ]
+      : [
+          ["mix80", { Chroma: 0.8 }],
+          ["below", { Amount: 3, Floor: 0.24 }],
+          ["above", { Amount: 3, Floor: 0.26 }],
+        ];
+  plan.source = photoBytes
+    ? "CAP114 NASA astronaut, scikit-image v0.23.2. Local Seed 27."
+    : "CAP114 CAP111 E and CAP112 high controls. Local Seed 27.";
+  plan.cases = cases.map(([id, params]) => {
+    const target = structuredClone(anchor.target);
+    target.id = id;
+    if (params) Object.assign(target.graph.layers[0].params, params);
+    else
+      Object.assign(target, { effect: "Base", mode: null, graph: graph([]) });
+    return {
+      id,
+      input,
+      size,
+      target,
+      key: digest([id, input, size, target]),
+      attempts: [],
+      status: "PENDING",
+    };
+  });
+  return plan;
+}
 export async function studySeries(root, arg) {
+  if (arg === "components") return openSeries(root, visualPlan());
+  if (arg === "astro" || arg === "fresh") {
+    const { readFileSync, existsSync } = await import("node:fs");
+    const source = root + "/astro114.png";
+    return openSeries(
+      root,
+      visualPlan(
+        readFileSync(
+          existsSync(source) ? source : ".private/cap114/astronaut.png",
+        ),
+        arg === "fresh",
+      ),
+    );
+  }
   if (arg === "512" || arg === "256") return noiseSeries(root, Number(arg));
   if (arg === "sweep") return openSeries(root, followupPlan());
   if (arg === "transfer") return openSeries(root, transferPlan());

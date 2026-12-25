@@ -329,9 +329,9 @@ function grainRows(w, sigma, seed, fast = false) {
   };
 }
 
-// CAP113, opt-in only. Empirical transfer on the *same* v3 grain field.
+// CAP114 standard. Empirical transfer on the *same* v3 grain field.
 // Power-domain gain is affine in Floor. At .25 the channel envelope
-// is flat. Larger floors are unverified except for the .30 endpoint.
+// is flat. Native .26 and .30 matched in both measured bands.
 const noiseLight = Float64Array.from(
   { length: 256 },
   (_, v) => (v / 255) ** 2.2,
@@ -387,7 +387,7 @@ function noiseTransfer(d, w, p, common, colors, mono, rgb) {
   });
   const out = new Uint8ClampedArray(d.length);
   for (let y = 0, i = 0; i < d.length; y++) {
-    const shared = common(y),
+    const shared = common?.(y),
       red = colors[0]?.(y),
       green = colors[1]?.(y),
       blue = colors[2]?.(y);
@@ -399,7 +399,7 @@ function noiseTransfer(d, w, p, common, colors, mono, rgb) {
       out[i + 3] = alpha;
       if (!alpha) continue;
       const z = zones[Math.round(lum(d, i) * (1024 / 255))];
-      const n = mono * neutral(shared[x]);
+      const n = shared ? mono * neutral(shared[x]) : 0;
       out[i] = noiseByte(
         noiseLight[r] +
           gain[r] * z * (n + (rgb ? rgb * independent(red[x]) : 0)),
@@ -421,7 +421,12 @@ function correlatedNoise(d, w, p) {
   if (!p.Amount) return d;
   // Approximate lag-1/2 at sizes 0.5, 1 and 2. Larger sizes are extrapolated.
   const sigma = 0.36 + 0.66 * (Math.sqrt(2 * p.Size) - 1);
-  const common = grainRows(w, sigma, p.Seed, p.noiseTransfer);
+  // At full chroma the shared field has zero weight. Its independent
+  // row generator has no state in common with the RGB channels.
+  const common =
+    p.noiseTransfer && p.Chroma === 1
+      ? null
+      : grainRows(w, sigma, p.Seed, p.noiseTransfer);
   const colors = p.Chroma
     ? [1, 2, 3].map((k) => grainRows(w, sigma, p.Seed + k, p.noiseTransfer))
     : [];

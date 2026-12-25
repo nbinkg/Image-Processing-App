@@ -49,9 +49,9 @@ test("CAP113 capture readback targets separate A3 Floor steps, Amount and photo 
   }
 });
 
-test("CAP113 opt-in only, revision survives PNG, cache and reopen without migrating old layers", () => {
+test("CAP113 v4 now standard, revision survives PNG, cache and reopen without migrating old layers", () => {
   assert.equal(E.operatorVersion, 2);
-  assert.equal(layer(76).operatorVersion, undefined);
+  assert.equal(layer(76).operatorVersion, 4);
   assert.throws(
     () =>
       checkFactoryRevision({
@@ -67,7 +67,13 @@ test("CAP113 opt-in only, revision survives PNG, cache and reopen without migrat
   for (const img of inputs) {
     const cache = new PrefixCache(),
       calls = [];
-    for (const l of [op(p, 3), fresh, op(p, 2), layer(76, p), fresh]) {
+    for (const l of [
+      op(p, 3),
+      fresh,
+      op(p, 2),
+      layer(76, p, { operatorVersion: undefined }),
+      fresh,
+    ]) {
       const g = reopen(graph([l]));
       assert.equal(g.layers[0].operatorVersion, l.operatorVersion);
       const out = render(img, g, null, {}, null, {
@@ -84,7 +90,10 @@ test("CAP113 opt-in only, revision survives PNG, cache and reopen without migrat
     }
     assert.ok(calls.some((o) => o.flags?.noiseTransfer));
     const legacy = (l) => render(img, graph([{ ...l, legacy10: true }])).data;
-    assert.deepEqual(legacy(fresh), legacy(layer(76, fresh.params)));
+    assert.deepEqual(
+      legacy(fresh),
+      legacy(layer(76, fresh.params, { operatorVersion: undefined })),
+    );
   }
 });
 

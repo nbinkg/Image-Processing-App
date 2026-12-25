@@ -111,6 +111,14 @@ export function checkCatalog() {
         assert.equal(s.id, id);
         assert.equal(specs[id].ref, s.operator);
         const expected = { ...defaults(id), ...s.params };
+        if (id === 76) {
+          // Explicit v11 recipe defaults, independent of fresh Noise Add.
+          Object.assign(
+            expected,
+            { Amount: 0.35, Floor: 0, Chroma: 0.2, Mids: 1, Highlights: 1 },
+            s.params,
+          );
+        }
         if (s.paletteId) expected.Swatches = book.palettes[s.paletteId];
         assert.deepEqual(p, expected, slot);
         for (const [k, v] of Object.entries(s.wrapper))

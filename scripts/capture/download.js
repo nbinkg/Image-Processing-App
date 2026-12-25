@@ -7,7 +7,7 @@ export function listing(dir) {
     .sort();
 }
 export function expectedDownload(file) {
-  return /^raster-(?:chart-(?:512|256)|holdout)-effectapp(?: \(\d+\))?\.png$/.test(
+  return /^(?:raster-(?:chart-(?:512|256)|holdout)|astro114)-effectapp(?: \(\d+\))?\.png$/.test(
     file,
   );
 }

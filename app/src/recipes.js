@@ -7,7 +7,7 @@ import {
   resetOperator,
   checkFactoryRevision,
 } from "./graph.js";
-import { names, specs, defaults } from "./spec.js";
+import { names, specs, defaults, priorNoiseDefaults } from "./spec.js";
 export const factoryVersion = 11;
 export const resetDefaults = (id) => defaults(id);
 export function resolveFactory(ref, book = contract, action = "add") {
@@ -61,7 +61,9 @@ export function resolveFactory(ref, book = contract, action = "add") {
       delete state.legacy9;
       delete state.legacy10;
     }
-    const node = layer(id, params, {
+    const resolved =
+      id === 76 && instance ? { ...priorNoiseDefaults, ...params } : params;
+    const node = layer(id, resolved, {
       ...state,
       ...(instance ? { slot } : {}),
       ...(material ? { material } : {}),

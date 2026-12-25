@@ -87,14 +87,14 @@ test("CAP111 candidate is explicit only. Legacy, Echo, Reset, cache and lossless
       }),
     /Unreviewed/,
   );
-  assert.equal(layer(76).operatorVersion, undefined);
+  assert.equal(layer(76).operatorVersion, 4);
   assert.equal(
     catalog
       .flatMap((x) => x.node.layers)
       .filter((l) => l.id === 76 && l.operatorVersion === 3).length,
     0,
   );
-  const old = layer(76, E.params);
+  const old = layer(76, E.params, { operatorVersion: undefined });
   for (const src of inputs) {
     const cache = new PrefixCache(),
       l = candidate(),

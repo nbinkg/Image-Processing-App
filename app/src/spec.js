@@ -1640,6 +1640,17 @@ specs[23].controls.Length.max = 200;
 specs[23].controls.Knee.max = 2;
 specs[20].controls.Width.max = 3;
 extend(76, { Floor: n(0, 0, 0.3) }, 10);
+// CAP114. Sparse v11 slots and migration of older files must keep their
+// own parameter defaults even after the standard Add/Reset changes.
+export const priorNoiseDefaults = Object.freeze(defaults(76));
+for (const [k, value] of Object.entries({
+  Amount: 0.9,
+  Floor: 0.02,
+  Chroma: 0.8,
+  Mids: 0.5,
+  Highlights: 0.8,
+}))
+  specs[76].controls[k].value = value;
 for (const k of ["Fit", "Zoom"]) delete specs[75].controls[k].when;
 choices(
   18,

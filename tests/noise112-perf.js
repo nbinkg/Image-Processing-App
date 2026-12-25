@@ -10,7 +10,12 @@ import { sha } from "../scripts/capture/paper.js";
 import { noisePlan } from "../scripts/capture/noise.js";
 import { write } from "../scripts/capture/store.js";
 const cap113 = process.argv.includes("--cap113");
-const dir = cap113 ? ".private/cap113/" : ".private/cap112/";
+const cap114 = process.argv.includes("--cap114");
+const dir = cap114
+  ? ".private/cap114/"
+  : cap113
+    ? ".private/cap113/"
+    : ".private/cap112/";
 fs.mkdirSync(dir, { recursive: true });
 const path = file(0),
   src = fs.readFileSync(path);
@@ -39,7 +44,11 @@ try {
       document.querySelector("#frame")?.dataset.resolution === "full",
   );
   const graph = noisePlan(512).cases[0].target.graph;
-  for (const v of cap113 ? [1, 2, 3, 4] : [1, 2, 3]) {
+  if (cap114) {
+    const { layer } = await import("../app/src/graph.js");
+    graph.layers[0] = layer(76);
+  }
+  for (const v of cap114 ? [1, 4] : cap113 ? [1, 2, 3, 4] : [1, 2, 3]) {
     const layer = graph.layers[0];
     if (v === 1) delete layer.operatorVersion;
     else layer.operatorVersion = v;
@@ -78,7 +87,9 @@ try {
           await time({ graph, options, full: cold.img });
           await time({ graph, options });
           const edited = structuredClone(graph);
-          const amounts = [1.22, 1.23, 1.24, 1.26, 1.27];
+          const amounts = [-3, -2, -1, 1, 2].map((offset) =>
+            Number((graph.layers[0].params.Amount + offset / 100).toFixed(2)),
+          );
           let preview, exported, cached, draft;
           for (let i = 0; i < 5; i++) {
             edited.layers[0].params.Amount = amounts[i];
