@@ -165,3 +165,9 @@ Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white10
 ### CAP117 · Dither và QA
 
 [Báo cáo](../../../../qa/v101/capture117.md) · [77 ID](../../../../qa/v101/ledger117.md). Dither v5 cho Add/Reset/factory, graph v4 giữ nguyên. 60 PNG cũ và 31 mới, 23 pattern đã map, 18 khớp ROI chart chính. Adaptive 8 màu giữ extractor cũ sau hồi quy trên holdout. 18 màu còn lệch thị giác. 58 test chọn lọc, 33 PNG Chrome offline, 80 lần mở graph cũ và 80 lượt graph mới đều qua. Full Adaptive 18 p50 200,7 → 126,1 ms. Chưa xác nhận parity toàn effect.
+
+### CAP118 · QA theo nhóm và đồng bộ palette draft
+
+[Báo cáo](../../../../qa/v101/capture118.md) · [Ledger 77 ID](../../../../qa/v101/ledger118.csv). Dùng `npm run qa:wave -- --scope=30,76 --checks` sau build. 75 effect có khảo sát Add và một thay đổi qua UI, 63 ghép được ít nhất một field để sàng lọc. Dither và Noise dùng 125 PNG cũ, thêm 3 PNG Free Dither. Đã xác minh kích thước canvas lúc Add ảnh hưởng palette trên permute512. Draft dùng palette đúng input layer khi đủ checkpoint, 7/7 ca giữ bảng màu, còn fallback khi thiếu prefix. Không đổi thuật toán full. 310/310 buffer local và 54 graph × 4 fixture khớp CAP117. Kiểm build, browser, offline, alpha, project cũ, Echo và ba đường Teal. Kết quả này chưa chứng minh parity native.
+
+QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../../../../.private/cap118/qa.log). 216 unit tại thời điểm chạy suite, file wave 4/4 sau bổ sung test màu ẩn. Chạy lại từ cache 310 ca mất 12,19 s. Không publish.

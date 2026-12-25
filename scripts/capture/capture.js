@@ -24,6 +24,7 @@ export async function capture(root, data, todo, finish, save, options = {}) {
     ready(downloads);
     browser = await attach();
     const page = await browser.contexts()[0].newPage();
+    if (options.viewport) await page.setViewportSize(options.viewport);
     if (data.chrome && data.chrome !== browser.version())
       throw Error("BLOCKED_CHROME_VERSION");
     data.chrome = browser.version();
@@ -45,6 +46,14 @@ export async function capture(root, data, todo, finish, save, options = {}) {
       },
       profile ? settle : undefined,
     );
+    if (options.requireCanvas) {
+      const size = await page
+        .locator(".canvas-container canvas:visible")
+        .evaluate((e) => [e.width, e.height]);
+      if (size.join() !== options.requireCanvas.join())
+        throw Error("BLOCKED_CANVAS");
+      if (profile) profile.initialCanvas = size;
+    }
     if (profile) profile.openMs = Math.round(performance.now() - started);
     let added = false;
     for (const row of todo) {

@@ -3,7 +3,13 @@ import { mappedGrid, fastGrid } from "./accelerate.js";
 import { core, rgb, lum, clamp, rad } from "./core.js";
 import { tone, mix, hue } from "./tone.js";
 import { spatial, print, sort } from "./spatial.js";
-import { bitmap, draw } from "./draw.js";
+import {
+  bitmap,
+  draw,
+  sampledAdaptive,
+  resolvePalette,
+  paletteHex,
+} from "./draw.js";
 import { blur, gaussian } from "./blur.js";
 import { validate, operatorFlags } from "./graph.js";
 function visibleData(d) {
@@ -294,6 +300,71 @@ function activeLayer(l) {
     (!l.layers || l.layers.some(activeLayer))
   );
 }
+// Gamma, strength, pitch, wrapper and screen operate after extraction.
+// Use the original prefix (including scan identities) and the extraction mode.
+function paletteKey(prefix, l, key) {
+  if (l.params.Palette !== "Adaptive" || !operatorFlags(l)?.dither5) return key;
+  return prefix + "#adaptive5:" + l.params.Colors + ":" + l.params.Distance;
+}
+// The worker owns this disposable draft graph. Resolve against the full
+// layer input before scaling any parameters. Never substitute raw source
+// for an absent upstream checkpoint, or rescan a full histogram on drag.
+export function alignDraftPalettes(
+  src,
+  g,
+  assets,
+  cache,
+  cropped,
+  memo = new Map(),
+) {
+  const usesAdaptive = (l) =>
+    l.enabled &&
+    l.opacity > 0 &&
+    (l.layers
+      ? l.layers.some(usesAdaptive)
+      : l.id === 30 && l.params.Palette === "Adaptive");
+  if (!g.layers.some(usesAdaptive)) return;
+  const same =
+    cache.src === src &&
+    cache.scope === cache.scopeKey(src, g) &&
+    Object.keys({ ...cache.assets, ...assets }).every(
+      (k) => cache.assets[k] === assets[k],
+    );
+  const base = (same && cache.base) || cropped;
+  const resolved = [];
+  function visit(list, prefix) {
+    for (const l of list) {
+      if (!activeLayer(l)) continue;
+      const key = same ? cache.key(prefix, l) : null;
+      if (l.layers) visit(l.layers, prefix);
+      else if (l.id === 30 && l.params.Palette === "Adaptive") {
+        const p = { ...l.params, ...operatorFlags(l) };
+        if (p.dither5) {
+          const pk = paletteKey(prefix, l, key);
+          let colors =
+            (same && cache.palettes.get(pk)) || (prefix === "" && memo.get(pk));
+          const data =
+            prefix === "" ? base?.data : same && cache.entries.get(prefix);
+          if (!colors && data && sampledAdaptive(p, base.width, base.height)) {
+            const { palette } = resolvePalette(
+              p,
+              data,
+              base.width,
+              base.height,
+            );
+            colors = paletteHex(p, palette);
+            if (prefix === "") memo.set(pk, colors);
+          }
+          if (colors) resolved.push([l, colors]);
+        }
+      }
+      prefix = key;
+    }
+  }
+  visit(g.layers, "");
+  for (const [l, Swatches] of resolved)
+    l.params = { ...l.params, Palette: "Custom", Swatches };
+}
 export function render(
   src,
   g,
@@ -340,10 +411,11 @@ export function render(
         if (!activeLayer(l)) continue;
         if (ctx.active && l.uid === ctx.active) cache.pin = prefix;
         if (l.layers) plan(l.layers, prefix);
+        const prev = prefix;
         prefix = cache.key(prefix, l);
         keys.set(l, prefix);
         if (l.id === 30 && ctx.palettes && l.uid) {
-          const colors = cache.palettes.get(prefix);
+          const colors = cache.palettes.get(paletteKey(prev, l, prefix));
           if (colors) ctx.palettes[l.uid] = colors;
           else missingPalette = true;
         }
@@ -450,7 +522,7 @@ export function render(
                   if (cache) {
                     if (cache.palettes.size >= 128)
                       cache.palettes.delete(cache.palettes.keys().next().value);
-                    cache.palettes.set(key, colors);
+                    cache.palettes.set(paletteKey(oldPrefix, l, key), colors);
                   }
                 }
               : undefined,

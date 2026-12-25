@@ -7,7 +7,7 @@ export function listing(dir) {
     .sort();
 }
 export function expectedDownload(file) {
-  return /^(?:raster-(?:chart-(?:512|256)|holdout|odd116|portrait116|bands116|(?:alpha|quant|blind|detail|steps)117)|astro114)-effectapp(?: \(\d+\))?\.png$/.test(
+  return /^(?:raster-(?:chart-(?:512|256)|holdout|(?:permute|photo)118|odd116|portrait116|bands116|(?:alpha|quant|blind|detail|steps)117)|astro114)-effectapp(?: \(\d+\))?\.png$/.test(
     file,
   );
 }

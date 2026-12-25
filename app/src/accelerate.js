@@ -11,14 +11,11 @@ export class PrefixCache {
     this.revision = 0;
     this.bytes = 0;
   }
+  scopeKey(src, g, ratio = 1) {
+    return JSON.stringify([g.renderer, ratio, g.crop, src.width, src.height]);
+  }
   begin(src, g, assets, ratio = 1) {
-    const scope = JSON.stringify([
-      g.renderer,
-      ratio,
-      g.crop,
-      src.width,
-      src.height,
-    ]);
+    const scope = this.scopeKey(src, g, ratio);
     if (this.src !== src || this.scope !== scope) {
       this.entries.clear();
       this.palettes.clear();

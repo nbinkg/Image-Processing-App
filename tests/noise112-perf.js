@@ -9,22 +9,25 @@ import { file } from "./echo/fixtures.js";
 import { sha } from "../scripts/capture/paper.js";
 import { noisePlan } from "../scripts/capture/noise.js";
 import { write } from "../scripts/capture/store.js";
-const cap117 = process.argv.includes("--dither117");
+const cap118 = process.argv.includes("--dither118");
+const cap117 = cap118 || process.argv.includes("--dither117");
 const cap116 = process.argv.includes("--dither116");
 const dither = cap117 || cap116 || process.argv.includes("--dither115");
 const cap113 = process.argv.includes("--cap113");
 const cap114 = process.argv.includes("--cap114");
-const dir = cap117
-  ? ".private/cap117/"
-  : cap116
-    ? ".private/cap116/"
-    : dither
-      ? ".private/cap115/"
-      : cap114
-        ? ".private/cap114/"
-        : cap113
-          ? ".private/cap113/"
-          : ".private/cap112/";
+const dir = cap118
+  ? ".private/cap118/after/"
+  : cap117
+    ? ".private/cap117/"
+    : cap116
+      ? ".private/cap116/"
+      : dither
+        ? ".private/cap115/"
+        : cap114
+          ? ".private/cap114/"
+          : cap113
+            ? ".private/cap113/"
+            : ".private/cap112/";
 fs.mkdirSync(dir, { recursive: true });
 const path = file(0),
   src = fs.readFileSync(path);
@@ -61,17 +64,19 @@ try {
     const { layer } = await import("../app/src/graph.js");
     graph.layers[0] = layer(76);
   }
-  for (const v of cap117
-    ? [4, 5]
-    : cap116
-      ? ["Oblique", "Oblique 256", "Staggered dots", "Clustered print"]
-      : dither
-        ? [3, 4]
-        : cap114
-          ? [1, 4]
-          : cap113
-            ? [1, 2, 3, 4]
-            : [1, 2, 3]) {
+  for (const v of cap118
+    ? [5]
+    : cap117
+      ? [4, 5]
+      : cap116
+        ? ["Oblique", "Oblique 256", "Staggered dots", "Clustered print"]
+        : dither
+          ? [3, 4]
+          : cap114
+            ? [1, 4]
+            : cap113
+              ? [1, 2, 3, 4]
+              : [1, 2, 3]) {
     const layer = graph.layers[0];
     if (cap116) {
       layer.operatorVersion = 4;

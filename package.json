@@ -13,6 +13,7 @@
     "e2e": "node tests/browser.js",
     "offline": "node tests/browser.js --offline",
     "qa:full": "node scripts/run4.js --all",
+    "qa:wave": "node scripts/capture/wave118.js",
     "flows": "node tests/flows4.js"
   },
   "dependencies": {

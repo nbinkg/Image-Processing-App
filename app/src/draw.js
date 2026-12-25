@@ -154,6 +154,15 @@ const byLuma = (a, b) =>
   lum(a, 0) - lum(b, 0) || a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 // Resolve at this layer's input. Keep swatch order separate from the
 // luminance search order and never infer Adaptive from the final canvas.
+export function sampledAdaptive(p, w, h) {
+  return (
+    p.dither5 &&
+    [2, 4, 18].includes(p.Colors) &&
+    w >= 64 &&
+    h >= 64 &&
+    !["Indexed", "Luma"].includes(p.Distance)
+  );
+}
 export function resolvePalette(p, d, w, h) {
   let palette, a, b;
   {
@@ -205,21 +214,9 @@ export function resolvePalette(p, d, w, h) {
   // on a blind photo. Keep v4 for that and unverified counts, sub-grid
   // artwork and the Raster-only distances.
   if (p.Palette === "Adaptive")
-    palette =
-      p.dither5 &&
-      [2, 4, 18].includes(p.Colors) &&
-      w >= 64 &&
-      h >= 64 &&
-      !["Indexed", "Luma"].includes(p.Distance)
-        ? sampledPalette(d, w, h, p.Colors)
-        : adaptivePalette(
-            d,
-            p.Colors,
-            p.legacy10,
-            false,
-            p.legacy11,
-            p.dither4,
-          );
+    palette = sampledAdaptive(p, w, h)
+      ? sampledPalette(d, w, h, p.Colors)
+      : adaptivePalette(d, p.Colors, p.legacy10, false, p.legacy11, p.dither4);
   if (p.Palette === "Adaptive v7") {
     let samples = [];
     const stride = Math.max(1, Math.ceil(d.length / (4 * 32000)));
@@ -237,7 +234,7 @@ export function resolvePalette(p, d, w, h) {
 
   return { palette, a, b };
 }
-function paletteHex(p, palette, a, b) {
+export function paletteHex(p, palette, a, b) {
   const colors =
     palette ??
     Array.from({ length: p.Colors }, (_, i) =>

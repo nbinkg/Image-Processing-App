@@ -5,17 +5,17 @@
     "core": "13c2061d8329bc77daa5ab0b55d5cf42bf904708411b3664286f0fadfa46445c",
     "tone": "7206dc009d1b3c6bb63aa52d8f8ff1ec2efba395f691d9dbc8edf5b4b2f95a32",
     "spatial": "652759127ccb6205549d70b39e85886b72dd6c6133aebcef8f3e2809fa0fee56",
-    "draw": "824f68ef52d7067962d13aacafdfc9407d3f98e67f5917bfcef9fb1f2121d8d8",
+    "draw": "c28333308a7719bbbd2787d7e245db8dbbf9f509c59cf55943e6b76305434b01",
     "dither": "52c2529ba179efe0159fb991ee267890fc996db1e6a1adc79eb877e9201e2e75",
     "blur": "5da5bb5450f1ad0aa7d737a2f3fa89e6b3e4df82fcb713971a785e5f8e41d7f8",
     "spec": "ab9023b677a298477a983247a060de9720bbb760e4c620670e2feb5621098ff1",
     "graph": "5b2ea012ce3ddde858d5954e7bc3ecfa8eb3e5de2952498c79f171bae6cf8af7",
-    "render": "2f7914a87275e4fed42af4b9edbeb54b7ab322116e621b780daab003df9ab3ed",
+    "render": "7cb1494b9e742bea68c220bd3593a74212055e6880e968d3ce07da2e91e8922f",
     "recipes": "0c8dde373df5d8b02d58ac1fe25f50b20a4af215759c38edc155f09c93dac559",
     "io": "0158719d837f1259cea1e7168c04074d47d13c3a8fc1b286947e3021159da5bf",
-    "worker": "1fe572c01fac700be88b7035c01581dac264482bed4d85cc022aa2adf502e57f",
+    "worker": "a77fbff30da8fb813f5110d68a9deb3f6404aaa04e5e89aedd782e2d46ee2aeb",
     "proxy": "ac8127edf2dca987abfd69f277d997e7bcf94a71b09a595ee2e732f95e4ef908",
-    "accelerate": "cc79250e21db055ea962fb85102c169f236fdc44e15d611ed9213b7a9b1fec55",
+    "accelerate": "bf4e349be3af9a4071a5460814b58e227989d2a65ae10dc18db9dea3ad0b0d7a",
     "gpu": "3e65df16ba004ec50cec9b9a64a60a3256d16ea4257214136d3eda0ae0a10497"
   },
   "observedKnots": "561c09534464409c2c02a6a64e6332d9767e6e59cfb758ebba243e58e20b9c75",
@@ -32,5 +32,5 @@
     "reference": "BLOCKED_REFERENCE",
     "holdout": "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
   },
-  "frozenAt": "2026-12-25T03:34:17.748Z"
+  "frozenAt": "2026-12-25T04:09:01.626Z"
 }

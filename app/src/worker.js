@@ -38,7 +38,7 @@ async function bundle({ entry, end, limit = 512 * 1024 * 1024 }) {
   bytes += blob.size;
 }
 import { pixels, output } from "./io.js";
-import { render, crop } from "./render.js";
+import { render, crop, alignDraftPalettes } from "./render.js";
 import { specs } from "./spec.js";
 import { shrink } from "./proxy.js";
 let last, small, smallKey;
@@ -50,18 +50,30 @@ const star = (list) =>
       (l.layers ? star(l.layers) : l.id === 23 && l.params.Intensity),
   );
 const scans = new Map();
-function proxy(src, g) {
+function proxy(src, g, assets) {
+  let cropped;
   const limit = star(g.layers) ? 320 : 960;
   const key = JSON.stringify([limit, g.crop]);
   if (!small || smallKey !== key) {
     const native = g.crop.join() === "0,0,1,1" ? src : crop(src, g.crop);
+    cropped = native;
     const step = Math.ceil(Math.max(native.width, native.height) / limit);
     small = {
       image: step === 1 ? native : shrink(native, step),
       ratio: 1 / step,
+      palettes: new Map(),
     };
     smallKey = key;
   }
+  if (small.ratio !== 1)
+    alignDraftPalettes(
+      src,
+      g,
+      assets,
+      fullCache,
+      cropped ?? (g.crop.join() === "0,0,1,1" ? src : undefined),
+      small.palettes,
+    );
   g.crop = [0, 0, 1, 1];
   const ratio = small.ratio;
   if (ratio === 1) return small.image;
@@ -148,7 +160,7 @@ const processJob = async ({
     const glow = interactive && !options && !draft && star(graph.layers);
     if (glow && Math.max(last.width, last.height) > 480) {
       const g = structuredClone(graph),
-        tiny = proxy(last, g);
+        tiny = proxy(last, g, decoded);
       const img = render(tiny, g, mask, decoded, debug, {
         ratio: small.ratio,
         cache: draftCache,
@@ -157,7 +169,7 @@ const processJob = async ({
       self.postMessage({ token, intermediate: img });
       await new Promise((resolve) => setTimeout(resolve, 0));
     }
-    let src = draft && !options ? proxy(last, graph) : last;
+    let src = draft && !options ? proxy(last, graph, decoded) : last;
     const profile = [],
       palettes = Object.create(null);
     const proxyMode = !!draft && !options;
