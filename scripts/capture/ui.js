@@ -192,13 +192,13 @@ export function verify(state, item, checkValues = true) {
       throw Error("BLOCKED_READBACK_" + i);
   }
 }
-export async function configure(page, item) {
+export async function configure(page, item, profiler) {
   const state = await snapshot(page);
   verify(state, item, false);
   const values = expected(item);
   for (let i = 1; i < values.length; i++) {
     if (item.effect === "Dither" && i === 3) {
-      await selectDitherPalette(page, item.index);
+      await selectDitherPalette(page, item.index, !!profiler);
       continue;
     }
     if (item.effect === "Dither" && i === 4) continue;
@@ -211,12 +211,28 @@ export async function configure(page, item) {
     await input.fill(String(values[i]));
     await input.press("Enter");
     await input.press("Tab");
-    await page.waitForTimeout(160);
+    if (profiler)
+      await page.waitForFunction(
+        ([index, value]) => {
+          const c = Array.from(
+            document.querySelectorAll(".aside_controls .param-control"),
+          ).filter((x) => x.getClientRects().length)[index];
+          return (
+            c &&
+            Array.from(c.querySelectorAll("input")).every(
+              (x) => +x.value === value,
+            )
+          );
+        },
+        [i, values[i]],
+      );
+    else await page.waitForTimeout(160);
   }
   if (item.edit) {
     const colors = page.locator(panel).nth(4).locator("input[type=color]");
     for (const [i, v] of item.swatches.entries()) await colors.nth(i).fill(v);
   }
+  if (profiler) return profiler(page, (s) => verify(s, item));
   await page.waitForTimeout(800);
   const a = await snapshot(page);
   verify(a, item);
@@ -226,7 +242,7 @@ export async function configure(page, item) {
   if (digest(a) !== digest(b)) throw Error("BLOCKED_UNSTABLE");
   return b;
 }
-export async function openChart(page, bytes, name, beforeUpload) {
+export async function openChart(page, bytes, name, beforeUpload, profiler) {
   page.setDefaultTimeout(6500);
   await page.goto("https://effect.app/", {
     waitUntil: "domcontentloaded",
@@ -259,7 +275,8 @@ export async function openChart(page, bytes, name, beforeUpload) {
   await page
     .locator(".canvas-container canvas:visible")
     .waitFor({ timeout: 18000 });
-  await page.waitForTimeout(1200);
+  if (profiler) await profiler(page, (s) => verify(s, {}));
+  else await page.waitForTimeout(1200);
   const s = await snapshot(page);
   if (s.layerState.length) throw Error("BLOCKED_NONEMPTY_STACK");
 }
@@ -283,20 +300,20 @@ export async function paper(page) {
   await page.waitForTimeout(400);
 }
 
-export async function addDither(page) {
+export async function addDither(page, events = false) {
   await page
     .locator(".card__name:visible")
     .filter({ hasText: /^dither$/i })
     .click();
   await page.locator(panel).nth(9).waitFor();
-  await page.waitForTimeout(800);
+  if (!events) await page.waitForTimeout(800);
 }
-export async function selectDitherPalette(page, index) {
+export async function selectDitherPalette(page, index, events = false) {
   const slider = page.locator(panel).nth(3).locator("input[type=range]");
   const delta = index - Number(await slider.inputValue());
   for (let i = 0; i < Math.abs(delta); i++)
     await slider.press(delta < 0 ? "ArrowLeft" : "ArrowRight");
-  await page.waitForTimeout(300);
+  if (!events) await page.waitForTimeout(300);
   if (Number(await slider.inputValue()) !== index)
     throw Error("BLOCKED_PALETTE");
 }

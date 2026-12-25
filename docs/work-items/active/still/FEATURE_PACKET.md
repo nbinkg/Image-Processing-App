@@ -157,3 +157,7 @@ Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white10
 ### CAP115 · Shared Dither v4
 
 [Đo và giới hạn](../../../../qa/v101/capture115.md). Registry v4 cho Add, Reset và 17 slot mới. Đã xác nhận 26 PNG Free solo, 11 ROI_EXACT, 43 test chọn lọc, 25 lượt PNG offline, 60/60 replay giữ RGBA cũ. Adaptive còn khác màu và pha, full p50 tăng 15,4 ms. Noise v4 giữ nguyên, backlog Size lớn và CPU full.
+
+### CAP116 · Dither và profiler
+
+[Đối chứng, ảnh và cách chạy](../../../../qa/v101/capture116.md). Tái dùng 26 PNG và thu 34 PNG. 23 index có mẫu, 22 có mapping. Dùng mode mới P3 và P21 cho 6 preset mới, giữ mode lịch sử trong graph cũ. 14 ROI_EXACT, 9 giảm MAE. Còn lệch Adaptive, P2, ngưỡng và alpha. Profiler đã thử Dither, 7 tổ hợp pairwise và tái dùng PNG qua manifest khác. 54 test chọn lọc, 18 PNG offline, 60/60 graph cũ trùng baseline. Không đổi Noise hay các look đã khóa.

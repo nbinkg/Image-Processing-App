@@ -51,7 +51,7 @@ export function assertReceipt(row, bytes) {
 export function accept(row, bytes, prior) {
   assertReceipt(row, bytes);
   const { width, height, excludedXYXY } = row.size;
-  const im = png(bytes, width, height),
+  const im = png(bytes, width, height, row.size.allowAlpha === true),
     hash = sha(bytes),
     rgba = sha(im.data);
   const a = row.attempts[0];

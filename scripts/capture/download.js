@@ -7,7 +7,7 @@ export function listing(dir) {
     .sort();
 }
 export function expectedDownload(file) {
-  return /^(?:raster-(?:chart-(?:512|256)|holdout)|astro114)-effectapp(?: \(\d+\))?\.png$/.test(
+  return /^(?:raster-(?:chart-(?:512|256)|holdout|odd116|portrait116|bands116)|astro114)-effectapp(?: \(\d+\))?\.png$/.test(
     file,
   );
 }
@@ -29,7 +29,7 @@ export function fresh(dir, before) {
     throw Error("BLOCKED_DOWNLOAD_FORMAT");
   return file;
 }
-export async function download(page, dir, attempt, timeout = 23000) {
+export async function download(page, dir, attempt, timeout = 23000, eventWait) {
   const end = Date.now() + timeout;
   let prior = null,
     partial = false;
@@ -37,7 +37,8 @@ export async function download(page, dir, attempt, timeout = 23000) {
   if (!Number.isFinite(started) || !Array.isArray(attempt.before))
     throw Error("BLOCKED_ATTEMPT");
   while (Date.now() < end) {
-    await page.waitForTimeout(380);
+    if (eventWait) await eventWait(prior ? 60 : 450);
+    else await page.waitForTimeout(380);
     await dismissPromo(page, attempt);
     const file = fresh(dir, attempt.before);
     if (!file) {
@@ -103,4 +104,42 @@ export async function dismissPromo(page, attempt) {
   await close.click();
   attempt.dismissed = "Export full size → Close modal";
   return true;
+}
+
+// Listen before Export. Events only wake the receipt validator. Never change
+// browser permissions, or accept an event/suggested filename as proof.
+export async function exportPNG(page, dir, attempt) {
+  let wake,
+    dirty = false;
+  const notify = () => {
+    dirty = true;
+    wake?.();
+  };
+  const watcher = fs.watch(dir, notify);
+  const wait = (ms) =>
+    new Promise((resolve) => {
+      if (dirty) {
+        dirty = false;
+        resolve();
+        return;
+      }
+      const timer = setTimeout(done, ms);
+      function done() {
+        clearTimeout(timer);
+        wake = null;
+        dirty = false;
+        resolve();
+      }
+      wake = done;
+    });
+  page.on("download", notify);
+  try {
+    await page
+      .getByRole("button", { name: "Export media", exact: true })
+      .click();
+    return await download(page, dir, attempt, 23000, wait);
+  } finally {
+    page.off("download", notify);
+    watcher.close();
+  }
 }

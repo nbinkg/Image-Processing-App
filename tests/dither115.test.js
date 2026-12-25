@@ -122,11 +122,11 @@ test("CAP115 shared revision / Add / Reset / all actual factory consumers includ
           {
             0: "Random",
             1: "Bayer 16",
-            3: "Oblique",
+            3: "Oblique 256",
             5: "Bayer",
             6: "Bayer 8",
             17: "Checker",
-            21: "Staggered dots",
+            21: "Clustered print",
           }[s.observed.pattern],
         );
       }

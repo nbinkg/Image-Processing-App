@@ -1,3 +1,4 @@
+import { extraScreens } from "./dither.js";
 import names from "./names.json" with { type: "json" };
 export { names };
 export const specs = [];
@@ -1741,6 +1742,7 @@ choices(
   "Imperial|Galaxy|Sepia|Monochrome|Wildberry|Crystals|Faded|Sunny",
 );
 choices(30, "Pattern", "Oblique");
+choices(30, "Pattern", Object.values(extraScreens).join("|"));
 initial(30, { Distance: "OKLab", Pattern: "Random" });
 extend(23, { HighlightBoost: n(0), ColorAmount: n(1) }, 11);
 extend(

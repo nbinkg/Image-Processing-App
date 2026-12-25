@@ -87,7 +87,7 @@ export function resolveCase({ id, params }) {
   };
 }
 export const excluded = [0, 416, 512, 512];
-export function png(bytes, width = 512, height = 512) {
+export function png(bytes, width = 512, height = 512, allowAlpha = false) {
   if (
     bytes.length < 33 ||
     bytes.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a"
@@ -107,7 +107,7 @@ export function png(bytes, width = 512, height = 512) {
     for (let i = 0, j = 0; i < data.length; i += 4, j += 3)
       data.set(im.data.subarray(j, j + 3), i);
   } else data.set(im.data);
-  if (!data.every((v, i) => i % 4 !== 3 || v === 255))
+  if (!allowAlpha && !data.every((v, i) => i % 4 !== 3 || v === 255))
     throw Error("BLOCKED_ALPHA");
   return { width, height, data, channels: 4 };
 }

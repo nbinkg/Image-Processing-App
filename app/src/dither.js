@@ -26,16 +26,122 @@ export const namedInks = {
     "9b656c a201ef a30528 19248d d9eb89 96c6c5 9b1d2f 053646 6f6cf1 ec23ec 1332a2 36104a 3d967f 342b37 f0f2a7 8c2343 eadb77 815799",
 };
 
-// Only indices with isolated PNGs. Raster exposes spacing in pixels.
-const screens = {
+// The Pattern value is persisted. Keep the approximations from CAP115
+// selectable and readable, including their original spatial phase.
+export const extraScreens = {
+  3: "Oblique 256",
+  4: "Bayer 2 unshifted",
+  7: "Vertical bands",
+  8: "Horizontal bands",
+  9: "Rising bands",
+  10: "Falling bands",
+  11: "Vertical weave",
+  12: "Horizontal weave",
+  13: "Interlock",
+  14: "Folded bands",
+  15: "Chevron",
+  16: "Herringbone",
+  18: "Diagonal cross",
+  19: "Square dot",
+  20: "Round dot",
+  21: "Clustered print",
+  22: "Corner dot",
+};
+export const screens = {
   0: "Random",
   1: "Bayer 16",
-  3: "Oblique",
   5: "Bayer",
   6: "Bayer 8",
   17: "Checker",
-  21: "Staggered dots",
+  ...extraScreens,
 };
+// A two-polarity screen. Grow one dot then close the gaps of the next.
+// Equal-radius samples are ranked by angle, not by scan order.
+function clusters() {
+  const score = (i) => {
+    const x = (i % 4) - 1.5,
+      y = ((i >> 3) % 4) - 1.5;
+    const radius = x * x + y * y,
+      white = ((i >> 2) ^ (i >> 5)) & 1;
+    return (white ? 20 - radius : radius) + Math.atan2(y, x) / 10;
+  };
+  const tile = new Float32Array(64);
+  Array.from({ length: 64 }, (_, i) => i)
+    .sort((a, b) => score(a) - score(b))
+    .forEach((i, j) => (tile[i] = j / 63));
+  return tile;
+}
+const printScreen = clusters();
+// Compact periodic masks inferred from contrast ladders, expressed as
+// geometry. Levels between measured crossings remain approximations.
+function band(i) {
+  return (i & 3) === 3 ? 1 : (i & 3) === 1 ? 0 : 0.46;
+}
+function printThreshold(name, x, y) {
+  switch (name) {
+    case "Bayer 2 unshifted":
+      return [0, 2, 3, 1][(x & 1) + 2 * (y & 1)] / 4;
+    case "Vertical bands":
+      return band(x);
+    case "Horizontal bands":
+      return band(y);
+    case "Rising bands":
+      return band(x + y - 1);
+    case "Falling bands":
+      return band(x - y);
+    case "Vertical weave":
+      return Math.min(1, Math.max(0, band(x) + (y & 1 ? -0.15 : 0.1)));
+    case "Horizontal weave":
+      return Math.min(1, Math.max(0, band(y) + (x & 1 ? -0.15 : 0.1)));
+    case "Interlock":
+      return band((y & 2) + ((((x + 1) >> 1) ^ y) & 1));
+    case "Folded bands":
+      return band(x + (y % 4 === 1 || y % 4 === 2 ? -2 : -1));
+    case "Chevron":
+      return band((x & 4 ? -x : x + 1) + y - 2);
+    case "Herringbone":
+      return band(x + (y & 4 ? -1 - y : y) - 1);
+    case "Diagonal cross": {
+      const a = Math.abs((x & 7) - 3.5),
+        b = Math.abs((y & 7) - 3.5);
+      if (a !== b) return 0.2;
+      return a === 0.5 ? 1 : a === 2.5 ? 0.48 : 0.74;
+    }
+    case "Square dot": {
+      const dx = (x & 3) - 1.5,
+        dy = (y & 3) - 1.5;
+      return Math.max(0, 1.1 - 0.38 * (dx * dx + dy * dy));
+    }
+    case "Round dot": {
+      const r = Math.hypot((x & 7) - 3.5, (y & 7) - 3.5);
+      return r < 1 ? 1 : r < 2 ? 0.74 : r < 3 ? 0.48 : r < 4 ? 0.22 : 0;
+    }
+    case "Corner dot":
+      return (x & 3) + (y & 3) === 6
+        ? 0
+        : Math.max(0.2, 1 - 0.27 * ((x & 3) + (y & 3)));
+    default:
+      return undefined;
+  }
+}
+// Resolve once per layer. All remaining masks repeat within an 8x8 tile.
+// Use Float64 to preserve threshold ties from the analytic expression.
+const samplers = new Map(
+  Object.values(extraScreens).map((name) => {
+    if (name === extraScreens[3])
+      return [name, (x, y) => ((119 * x + 43 * y) & 255) / 255];
+    const tile =
+      name === extraScreens[21]
+        ? printScreen
+        : Float64Array.from({ length: 64 }, (_, i) =>
+            printThreshold(name, i & 7, i >> 3),
+          );
+    return [name, (x, y) => tile[(x & 7) + 8 * (y & 7)]];
+  }),
+);
+export function printSampler(name) {
+  return samplers.get(name);
+}
 export function ditherStep(params) {
   return [1, 2, 3, 4].includes(params.Scale)
     ? { ...params, Scale: 2 ** (params.Scale - 1) }
@@ -44,7 +150,8 @@ export function ditherStep(params) {
 export function ditherSettings(params, observed) {
   if (!observed) return params;
   const out = { ...params };
-  if (observed.pattern in screens) out.Pattern = screens[observed.pattern];
+  if (Object.hasOwn(screens, observed.pattern))
+    out.Pattern = screens[observed.pattern];
   const metric = ["RGB", "Perceptual", "OKLab"][observed.distance];
   if (metric) out.Distance = metric;
   return ditherStep(out);

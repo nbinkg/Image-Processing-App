@@ -5,10 +5,10 @@
     "core": "13c2061d8329bc77daa5ab0b55d5cf42bf904708411b3664286f0fadfa46445c",
     "tone": "7206dc009d1b3c6bb63aa52d8f8ff1ec2efba395f691d9dbc8edf5b4b2f95a32",
     "spatial": "652759127ccb6205549d70b39e85886b72dd6c6133aebcef8f3e2809fa0fee56",
-    "draw": "f3b3a059ea14b819a9bc583a2356f606b7cbcb8a401acf4a200eb641a0c161dc",
-    "dither": "ce1df452ccd857cb4c4818b85828f51c03ae084083cc79df279b8dcc72ec68c6",
+    "draw": "7dbbae27f19f58e4abf7b7d0de06516ac10da8f6ee4c30ba5ac07a2f19982faa",
+    "dither": "cfe6c035181778dd3b86ffe54dfacdcf01bd352c9d5e2b404c78f06c0b7dc8b2",
     "blur": "5da5bb5450f1ad0aa7d737a2f3fa89e6b3e4df82fcb713971a785e5f8e41d7f8",
-    "spec": "c1e7a620783e99b30eb2f7f990acf2c19e37f96eb8b4cad9b8f7729819a44f39",
+    "spec": "ab9023b677a298477a983247a060de9720bbb760e4c620670e2feb5621098ff1",
     "graph": "556c6968b97ac9025825c4ed55268383587fc39c549f1279870c89d4e2ca385e",
     "render": "2f7914a87275e4fed42af4b9edbeb54b7ab322116e621b780daab003df9ab3ed",
     "recipes": "3c67731b627ecc2ea69578f7831fbaaa850b925fad9fed8e026ab90efbfbb83a",
@@ -20,8 +20,8 @@
   },
   "observedKnots": "561c09534464409c2c02a6a64e6332d9767e6e59cfb758ebba243e58e20b9c75",
   "originals": "b94ab30e849b02da8df75df9baed6628a65d86857c010cb2af57f2474037b3c4",
-  "recipes": "a5d37bd852ef4ef9cb67c057903e34cb486c4ec414d8f0718b2d271afb58279f",
-  "controls": "2c597da78b068a40ba7031f92f070eadbbd730732904dc21e3338d21d222cf8c",
+  "recipes": "4647aa969035694cbbac420be5ecd9c8878e4db3219d9cb0f459778a6b430970",
+  "controls": "404f7b0b71da180ee6cb0f744608d9aa7cc1f6e5b0f7229f3a749c83fddc915b",
   "measure": "afee671e98691b9c55a64c1a127315d89d21b682d314aed82829205fa645910f",
   "comparator": "227ca80c61acac2f7848f99121e0d84f4f8e378bd86aa5ce282936fc6a68d79d",
   "checks": {
@@ -32,5 +32,5 @@
     "reference": "BLOCKED_REFERENCE",
     "holdout": "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
   },
-  "frozenAt": "2026-12-25T01:53:22.784Z"
+  "frozenAt": "2026-12-25T02:20:41.967Z"
 }

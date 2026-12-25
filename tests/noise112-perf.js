@@ -9,16 +9,19 @@ import { file } from "./echo/fixtures.js";
 import { sha } from "../scripts/capture/paper.js";
 import { noisePlan } from "../scripts/capture/noise.js";
 import { write } from "../scripts/capture/store.js";
-const dither = process.argv.includes("--dither115");
+const cap116 = process.argv.includes("--dither116");
+const dither = cap116 || process.argv.includes("--dither115");
 const cap113 = process.argv.includes("--cap113");
 const cap114 = process.argv.includes("--cap114");
-const dir = dither
-  ? ".private/cap115/"
-  : cap114
-    ? ".private/cap114/"
-    : cap113
-      ? ".private/cap113/"
-      : ".private/cap112/";
+const dir = cap116
+  ? ".private/cap116/"
+  : dither
+    ? ".private/cap115/"
+    : cap114
+      ? ".private/cap114/"
+      : cap113
+        ? ".private/cap113/"
+        : ".private/cap112/";
 fs.mkdirSync(dir, { recursive: true });
 const path = file(0),
   src = fs.readFileSync(path);
@@ -55,17 +58,32 @@ try {
     const { layer } = await import("../app/src/graph.js");
     graph.layers[0] = layer(76);
   }
-  for (const v of dither
-    ? [3, 4]
-    : cap114
-      ? [1, 4]
-      : cap113
-        ? [1, 2, 3, 4]
-        : [1, 2, 3]) {
+  for (const v of cap116
+    ? ["Oblique", "Oblique 256", "Staggered dots", "Clustered print"]
+    : dither
+      ? [3, 4]
+      : cap114
+        ? [1, 4]
+        : cap113
+          ? [1, 2, 3, 4]
+          : [1, 2, 3]) {
     const layer = graph.layers[0];
-    if (dither) layer.params.Pattern = v === 3 ? "Bayer" : "Random";
-    if (v === 1) delete layer.operatorVersion;
-    else layer.operatorVersion = v;
+    if (cap116) {
+      Object.assign(layer.params, {
+        Pattern: v,
+        Palette: "Monochrome",
+        Colors: 2,
+        Scale: 1,
+        Gamma: 1,
+        Distance: "Perceptual",
+        Strength: 2,
+      });
+      assert.equal(layer.operatorVersion, 4);
+    } else {
+      if (dither) layer.params.Pattern = v === 3 ? "Bayer" : "Random";
+      if (v === 1) delete layer.operatorVersion;
+      else layer.operatorVersion = v;
+    }
     const timing = await page.evaluate(
       async ({ graph, source }) => {
         const job = new Worker(window.__RASTER_OFFLINE__.worker);

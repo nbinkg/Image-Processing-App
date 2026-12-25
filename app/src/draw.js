@@ -1,4 +1,4 @@
-import { namedInks } from "./dither.js";
+import { namedInks, printSampler } from "./dither.js";
 function ranked(score) {
   const tile = new Float32Array(64);
   Array.from(tile, (_, i) => i)
@@ -333,6 +333,7 @@ export function bitmap(id, d, w, h, p, onPalette) {
     p.Distance === "OKLab" && palette ? palette.map((c) => oklab(...c)) : null;
   // Luma and Indexed are Raster extensions with their historical transfer.
   const calibrated = p.dither4 && !["Luma", "Indexed"].includes(p.Distance);
+  const screen = id === 30 && printSampler(p.Pattern);
   const centered = calibrated && n > 1;
   const levels = palette?.map((c) => lum(c, 0));
   const gamma =
@@ -495,11 +496,13 @@ export function bitmap(id, d, w, h, p, onPalette) {
         );
       }
       if (id === 30 && palette && p.Distance !== "Indexed") {
-        const f = calibrated
-          ? screenValue(p.Pattern, u, v, q, p.Seed)
-          : p.Pattern === "Random"
-            ? rand(u, v, p.Seed)
-            : threshold(p.Pattern, u, v, q);
+        const f = screen
+          ? screen(u, v)
+          : calibrated
+            ? screenValue(p.Pattern, u, v, q, p.Seed)
+            : p.Pattern === "Random"
+              ? rand(u, v, p.Seed)
+              : threshold(p.Pattern, u, v, q);
         const offset = ((f - 0.5) * p.Strength) / (calibrated ? 10 : p.Colors);
         const luma = p.Distance === "Luma",
           grey = luma
@@ -1006,6 +1009,6 @@ export function threshold(pattern, x, y, q) {
     case "Cluster":
       return (a * a + b * b) / 25;
     default:
-      return ((x + y) % 4) * 0.25 + 0.125;
+      return printSampler(pattern)?.(x, y) ?? ((x + y) % 4) * 0.25 + 0.125;
   }
 }

@@ -92,6 +92,9 @@ for (const tag of [
       },
       t,
     );
+    // Freeze the historical mode names for CAP115 replay.
+    if (t.pattern === 3) after.Pattern = "Oblique";
+    if (t.pattern === 21) after.Pattern = "Staggered dots";
     const variants = {
       before: layer(30, base, { operatorVersion: 3 }),
       after: layer(30, after),

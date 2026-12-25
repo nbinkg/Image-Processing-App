@@ -124,11 +124,11 @@ export function checkCatalog() {
           expected.Pattern = {
             0: "Random",
             1: "Bayer 16",
-            3: "Oblique",
+            3: "Oblique 256",
             5: "Bayer",
             6: "Bayer 8",
             17: "Checker",
-            21: "Staggered dots",
+            21: "Clustered print",
           }[s.observed.pattern];
           expected.Distance = ["RGB", "Perceptual", "OKLab"][
             s.observed.distance

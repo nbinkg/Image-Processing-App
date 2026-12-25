@@ -140,6 +140,33 @@ try {
   await click("#effects");
   await click("[data-key=e30]");
   assert.equal(await check("Add"), add);
+  for (const Pattern of [
+    "Oblique",
+    "Oblique 256",
+    "Staggered dots",
+    "Clustered print",
+  ]) {
+    await open(
+      pack(
+        graph([
+          layer(
+            30,
+            {
+              Pattern,
+              Palette: "Monochrome",
+              Colors: 2,
+              Scale: 1,
+              Gamma: 1,
+              Distance: "Perceptual",
+            },
+            { uid: "cap116" },
+          ),
+        ]),
+        source,
+      ),
+    );
+    await check(Pattern);
+  }
   for (const name of ["gameboy camera", "faded copy", "receipt"]) {
     const group = structuredClone(
       catalog.find((r) => r.ref === "preset:" + name).node,
