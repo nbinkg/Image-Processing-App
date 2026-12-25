@@ -46,11 +46,11 @@ const revisions = {
     feature: (v) => v === 3 && "nonnegativeScreen",
   },
   30: {
-    standard: 4,
-    readable: [2, 3, 4],
+    standard: 5,
+    readable: [2, 3, 4, 5],
     preMarker: true,
     feature: (v, p) =>
-      v === 4
+      v >= 4
         ? "dither4"
         : v === 3 &&
           p.Palette === "Custom" &&
@@ -152,6 +152,8 @@ export function operatorFlags({
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   const feature = policy?.feature?.(operatorVersion, params);
+  if (feature === "dither4" && operatorVersion === 5)
+    return { dither4: true, dither5: true };
   return feature ? { [feature]: true } : null;
 }
 export function resetOperator(node) {

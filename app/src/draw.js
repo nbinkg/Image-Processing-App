@@ -1,4 +1,9 @@
-import { namedInks, printSampler } from "./dither.js";
+import {
+  namedInks,
+  printSampler,
+  calibratedSampler,
+  sampledPalette,
+} from "./dither.js";
 function ranked(score) {
   const tile = new Float32Array(64);
   Array.from(tile, (_, i) => i)
@@ -149,7 +154,7 @@ const byLuma = (a, b) =>
   lum(a, 0) - lum(b, 0) || a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 // Resolve at this layer's input. Keep swatch order separate from the
 // luminance search order and never infer Adaptive from the final canvas.
-export function resolvePalette(p, d) {
+export function resolvePalette(p, d, w, h) {
   let palette, a, b;
   {
     const swatches = {
@@ -196,15 +201,25 @@ export function resolvePalette(p, d) {
       b = rgb(p.Light);
     }
   }
+  // Only counts supported by paired improvements. Eight colors regressed
+  // on a blind photo. Keep v4 for that and unverified counts, sub-grid
+  // artwork and the Raster-only distances.
   if (p.Palette === "Adaptive")
-    palette = adaptivePalette(
-      d,
-      p.Colors,
-      p.legacy10,
-      false,
-      p.legacy11,
-      p.dither4,
-    );
+    palette =
+      p.dither5 &&
+      [2, 4, 18].includes(p.Colors) &&
+      w >= 64 &&
+      h >= 64 &&
+      !["Indexed", "Luma"].includes(p.Distance)
+        ? sampledPalette(d, w, h, p.Colors)
+        : adaptivePalette(
+            d,
+            p.Colors,
+            p.legacy10,
+            false,
+            p.legacy11,
+            p.dither4,
+          );
   if (p.Palette === "Adaptive v7") {
     let samples = [];
     const stride = Math.max(1, Math.ceil(d.length / (4 * 32000)));
@@ -309,7 +324,7 @@ export function bitmap(id, d, w, h, p, onPalette) {
         : null;
   let palette, a, b;
   if (id === 30) {
-    ({ palette, a, b } = resolvePalette(p, d));
+    ({ palette, a, b } = resolvePalette(p, d, w, h));
     // Quantize against the same RGB8 stops the inspector exposes. Otherwise
     // an unexpanded custom ramp silently falls back to encoded projection.
     if ((p.resolveRamp || p.dither4) && !palette)
@@ -333,7 +348,10 @@ export function bitmap(id, d, w, h, p, onPalette) {
     p.Distance === "OKLab" && palette ? palette.map((c) => oklab(...c)) : null;
   // Luma and Indexed are Raster extensions with their historical transfer.
   const calibrated = p.dither4 && !["Luma", "Indexed"].includes(p.Distance);
-  const screen = id === 30 && printSampler(p.Pattern);
+  const revised = calibrated && p.dither5;
+  const centreAlpha = revised && [2, 4, 8].includes(n);
+  const calibratedScreen = revised && calibratedSampler(p.Pattern);
+  const screen = calibratedScreen || (id === 30 && printSampler(p.Pattern));
   const centered = calibrated && n > 1;
   const levels = palette?.map((c) => lum(c, 0));
   const gamma =
@@ -355,12 +373,13 @@ export function bitmap(id, d, w, h, p, onPalette) {
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
       // Dither is constant over the cell, including its threshold and seed.
-      // Reuse the first pixel's quantized RGB but retain each pixel's alpha.
+      // v5 uses cell coverage at native pitches. Saved revisions keep destination alpha.
       if (id === 30 && n > 1 && (x % n || y % n)) {
         const anchor = i - (x % n ? 4 : w * 4);
         o[i] = o[anchor];
         o[i + 1] = o[anchor + 1];
         o[i + 2] = o[anchor + 2];
+        if (centreAlpha) o[i + 3] = o[anchor + 3];
         continue;
       }
       let u = (x / n) | 0,
@@ -527,7 +546,16 @@ export function bitmap(id, d, w, h, p, onPalette) {
             m2 = d[a2 + 3],
             m3 = d[a3 + 3],
             mass = m0 + m1 + m2 + m3;
-          if (mass === 1020 && quarters) {
+          if (centreAlpha) {
+            o[i + 3] = mass / 4;
+            if (!o[i + 3]) {
+              o[i] = o[i + 1] = o[i + 2] = 0;
+              continue;
+            }
+          }
+          // With v5, sample straight RGB and coverage independently. The
+          // renderer already clears hidden colour in zero-alpha taps.
+          if ((centreAlpha || mass === 1020) && quarters) {
             r = quarters[d[a0] + d[a1] + d[a2] + d[a3]];
             g = quarters[d[a0 + 1] + d[a1 + 1] + d[a2 + 1] + d[a3 + 1]];
             b = quarters[d[a0 + 2] + d[a1 + 2] + d[a2 + 2] + d[a3 + 2]];
@@ -584,7 +612,10 @@ export function bitmap(id, d, w, h, p, onPalette) {
                 : p.dither4
                   ? dr * 0.299 + dg * 0.587 + db * 0.114
                   : dr * 0.213 + dg * 0.715 + db * 0.072;
-            if (err < best) {
+            if (
+              err < best ||
+              (calibratedScreen && f === 1 && err === best && p.Strength > 0)
+            ) {
               best = err;
               index = k;
             }

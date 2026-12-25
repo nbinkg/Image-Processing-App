@@ -112,7 +112,7 @@ for (const { root, data } of series) {
     else {
       const params = ditherSettings(options, t);
       if (before) variants.before = { ...params, Pattern: before };
-      if (screens[t.pattern]) variants.after = params;
+      if (t.pattern !== 2 && screens[t.pattern]) variants.after = params;
       if (t.palette === "Adaptive" && !t.edit)
         variants.frozen = {
           ...params,
@@ -137,7 +137,11 @@ for (const { root, data } of series) {
     };
     put(native, "Effect.app", 0);
     for (const [i, [name, params]] of Object.entries(variants).entries()) {
-      const g = graph(params ? [layer(30, params, { uid: "solo" })] : []),
+      const g = graph(
+          params
+            ? [layer(30, params, { uid: "solo", operatorVersion: 4 })]
+            : [],
+        ),
         palettes = {};
       const now = performance.now();
       const frame = render(src, g, null, {}, null, { palettes });

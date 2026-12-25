@@ -97,14 +97,18 @@ for (const tag of [
     if (t.pattern === 21) after.Pattern = "Staggered dots";
     const variants = {
       before: layer(30, base, { operatorVersion: 3 }),
-      after: layer(30, after),
+      after: layer(30, after, { operatorVersion: 4 }),
     };
     if (adaptive)
-      variants.frozen = layer(30, {
-        ...after,
-        Palette: "Custom",
-        Swatches: swatches,
-      });
+      variants.frozen = layer(
+        30,
+        {
+          ...after,
+          Palette: "Custom",
+          Swatches: swatches,
+        },
+        { operatorVersion: 4 },
+      );
     const sheet = createCanvas(3 * w, cut + 32),
       ctx = sheet.getContext("2d");
     function put(title, i, im) {

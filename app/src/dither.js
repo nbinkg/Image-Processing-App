@@ -29,6 +29,7 @@ export const namedInks = {
 // The Pattern value is persisted. Keep the approximations from CAP115
 // selectable and readable, including their original spatial phase.
 export const extraScreens = {
+  2: "XOR 256",
   3: "Oblique 256",
   4: "Bayer 2 unshifted",
   7: "Vertical bands",
@@ -128,6 +129,9 @@ function printThreshold(name, x, y) {
 // Use Float64 to preserve threshold ties from the analytic expression.
 const samplers = new Map(
   Object.values(extraScreens).map((name) => {
+    // 128 cells invert, 256 repeat. XOR phase determined from the flat chart.
+    if (name === extraScreens[2])
+      return [name, (x, y) => (((x ^ (149 * y)) * 105) & 255) / 255];
     if (name === extraScreens[3])
       return [name, (x, y) => ((119 * x + 43 * y) & 255) / 255];
     const tile =
@@ -155,4 +159,142 @@ export function ditherSettings(params, observed) {
   const metric = ["RGB", "Perceptual", "OKLab"][observed.distance];
   if (metric) out.Distance = metric;
   return ditherStep(out);
+}
+
+// CAP117: the active panel responds to spatial rearrangements with identical
+// histograms. Sample at cell centres, interpolate encoded, premultiplied RGB
+// and retain multiplicity (including repeated output swatches).
+export function sampledPalette(data, width, height, count, grid = 64) {
+  const samples = [];
+  for (let y = 0; y < grid; y++)
+    for (let x = 0; x < grid; x++) {
+      const u = Math.max(0, ((x + 0.5) * width) / grid - 0.5),
+        v = Math.max(0, ((y + 0.5) * height) / grid - 0.5);
+      const col = Math.floor(u),
+        row = Math.floor(v),
+        i = 4 * (row * width + col);
+      const dx = col + 1 < width ? 4 : 0,
+        dy = row + 1 < height ? 4 * width : 0;
+      const tx = u - col,
+        ty = v - row;
+      const a = (1 - tx) * (1 - ty) * data[i + 3],
+        b = tx * (1 - ty) * data[i + dx + 3],
+        c = (1 - tx) * ty * data[i + dy + 3],
+        e = tx * ty * data[i + dy + dx + 3],
+        mass = a + b + c + e;
+      if (!mass) continue;
+      const rgb = [];
+      for (let k = i; k < i + 3; k++)
+        rgb.push(
+          Math.round(
+            (data[k] * a +
+              data[k + dx] * b +
+              data[k + dy] * c +
+              data[k + dx + dy] * e) /
+              mass,
+          ),
+        );
+      samples.push(rgb);
+    }
+  if (!samples.length) return [[0, 0, 0]];
+  function box(points) {
+    let axis = 1,
+      span = -1;
+    for (const channel of [1, 0, 2]) {
+      let lo = 255,
+        hi = 0;
+      for (const p of points) {
+        lo = Math.min(lo, p[channel]);
+        hi = Math.max(hi, p[channel]);
+      }
+      if (hi - lo > span) {
+        span = hi - lo;
+        axis = channel;
+      }
+    }
+    return { points, axis, span: points.length > 1 ? span : -1 };
+  }
+  const boxes = [box(samples)];
+  while (boxes.length < count) {
+    let k = 0;
+    for (let j = 1; j < boxes.length; j++)
+      if (boxes[j].span > boxes[k].span) k = j;
+    const { points, axis, span } = boxes[k];
+    if (span < 0) break;
+    points.sort((a, b) => a[axis] - b[axis]);
+    const mid = points.length >> 1;
+    boxes.splice(k, 1, box(points.slice(0, mid)), box(points.slice(mid)));
+  }
+  return boxes.map(({ points }) =>
+    [0, 1, 2].map((channel) =>
+      Math.round(
+        points.reduce((sum, p) => sum + p[channel], 0) / points.length,
+      ),
+    ),
+  );
+}
+
+// Independent screen models. Reverse angular order and alternate the
+// tie-break between neighbouring dark and light clusters.
+function printRank(i) {
+  let x = (i % 4) - 1.5,
+    y = ((i >> 3) % 4) - 1.5;
+  const white = ((i >> 2) ^ (i >> 5)) & 1;
+  if (white) [x, y] = [-y, -x];
+  const angle = Math.atan2(y, x) / (2 * Math.PI) + 0.5;
+  const radius = x * x + y * y;
+  return (
+    (white ? 20 - radius - angle : radius + angle) +
+    (((i >> 5) & 1) ^ white) / 1000
+  );
+}
+const clustered = new Float64Array(64);
+Array.from(clustered.keys())
+  .sort((a, b) => printRank(a) - printRank(b))
+  .forEach((i, j) => (clustered[i] = j / 63));
+
+function calibratedTile(name, x, y) {
+  const a = Math.abs((x & 7) - 3.5),
+    b = Math.abs((y & 7) - 3.5);
+  switch (name) {
+    case "Clustered print":
+      return clustered[(x & 7) + 8 * (y & 7)];
+    case "Chevron":
+    case "Herringbone": {
+      const f = printThreshold(name, x, y);
+      return f === 0.46 ? 0.5 : f;
+    }
+    case "Vertical weave":
+    case "Horizontal weave": {
+      if (name === "Horizontal weave") [x, y] = [y, x];
+      return Math.min(
+        1,
+        Math.max(0, Math.round(band(x) * 15) + (y & 1 ? -2 : 2)) / 15,
+      );
+    }
+    case "Diagonal cross":
+      return a === b ? (a === 0.5 ? 1 : a === 2.5 ? 0.5 : 0.75) : 0.25;
+    case "Round dot":
+      return Math.max(0, 1 - Math.floor(Math.hypot(a, b)) / 4);
+    case "Square dot": {
+      const u = (x & 3) - 1.5,
+        v = (y & 3) - 1.5;
+      if (Math.abs(u) + Math.abs(v) === 3) return 0;
+      if (Math.abs(u) + Math.abs(v) === 2) return u * v > 0 ? 2 / 15 : 0.2;
+      return 1 - (u > 0 ? (v > 0 ? 1 : 3) : v > 0 ? 2 : 0) / 15;
+    }
+    default:
+      return printThreshold(name, x, y);
+  }
+}
+const calibratedScreens = new Map();
+for (const name of Object.values(extraScreens)) {
+  if ([2, 3, 4].some((i) => name === extraScreens[i])) continue;
+  const tile = Float64Array.from({ length: 64 }, (_, i) =>
+    calibratedTile(name, i & 7, i >> 3),
+  );
+  calibratedScreens.set(name, (x, y) => tile[(x & 7) + 8 * (y & 7)]);
+}
+export function calibratedSampler(name) {
+  return calibratedScreens.get(name);
 }

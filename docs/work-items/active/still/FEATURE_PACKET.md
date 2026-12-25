@@ -161,3 +161,7 @@ Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white10
 ### CAP116 · Dither và profiler
 
 [Đối chứng, ảnh và cách chạy](../../../../qa/v101/capture116.md). Tái dùng 26 PNG và thu 34 PNG. 23 index có mẫu, 22 có mapping. Dùng mode mới P3 và P21 cho 6 preset mới, giữ mode lịch sử trong graph cũ. 14 ROI_EXACT, 9 giảm MAE. Còn lệch Adaptive, P2, ngưỡng và alpha. Profiler đã thử Dither, 7 tổ hợp pairwise và tái dùng PNG qua manifest khác. 54 test chọn lọc, 18 PNG offline, 60/60 graph cũ trùng baseline. Không đổi Noise hay các look đã khóa.
+
+### CAP117 · Dither và QA
+
+[Báo cáo](../../../../qa/v101/capture117.md) · [77 ID](../../../../qa/v101/ledger117.md). Dither v5 cho Add/Reset/factory, graph v4 giữ nguyên. 60 PNG cũ và 31 mới, 23 pattern đã map, 18 khớp ROI chart chính. Adaptive 8 màu giữ extractor cũ sau hồi quy trên holdout. 18 màu còn lệch thị giác. 58 test chọn lọc, 33 PNG Chrome offline, 80 lần mở graph cũ và 80 lượt graph mới đều qua. Full Adaptive 18 p50 200,7 → 126,1 ms. Chưa xác nhận parity toàn effect.

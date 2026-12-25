@@ -4,6 +4,7 @@ import { chromium } from "playwright";
 import { layer, graph, pack, unpack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 import { catalog } from "../app/src/recipes.js";
+import { fixture } from "../scripts/capture/fixtures117.js";
 import { chart, sha, png } from "../scripts/capture/paper.js";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
@@ -57,7 +58,7 @@ try {
   };
   const palette = () =>
     p.locator("[data-swatch]").evaluateAll((a) => a.map((e) => e.value));
-  const check = async (name) => {
+  const check = async (name, image = src) => {
     await ready();
     const g = unpack(await save()).g;
     // Canvas Text depends on the browser's font rasterizer. Compare its
@@ -70,7 +71,7 @@ try {
     const expected = sha(png(Buffer.from(canvas.split(",")[1], "base64")).data);
     if (!text)
       assert.equal(
-        sha(render(src, g, null, {}, null, { palettes }).data),
+        sha(render(image, g, null, {}, null, { palettes }).data),
         expected,
         name + " canvas",
       );
@@ -140,7 +141,58 @@ try {
   await click("#effects");
   await click("[data-key=e30]");
   assert.equal(await check("Add"), add);
+  const count = async (n) => {
+    const box = p.locator('input[type=number][data-field="params.Colors"]');
+    await box.fill(String(n));
+    await box.press("Enter");
+    await p.waitForFunction(
+      (k) => document.querySelectorAll("[data-swatch]").length === k,
+      n,
+    );
+    await ready();
+  };
+  for (const n of [2, 8, 18, 4]) {
+    await count(n);
+    await check("Colors " + n);
+  }
+  const first = await palette();
+  const change = async (buffer, name) => {
+    const [file] = await Promise.all([
+      p.waitForEvent("filechooser"),
+      p.click("#replace"),
+    ]);
+    await file.setFiles({ buffer, name, mimeType: "image/png" });
+    await p.waitForFunction(
+      (n) => document.querySelector("#filename").textContent === n,
+      name,
+    );
+    await ready();
+  };
+  const b = fixture("colors", 512);
+  await change(b, "bands117.png");
+  await check("source B", png(b));
+  assert.notDeepEqual(await palette(), first);
+  await change(input, "chart117.png");
+  await check("source A");
+  assert.deepEqual(await palette(), first);
+  const edited = first.slice();
+  for (let i = 0; i < first.length; i++) {
+    edited[i] = "#01234" + i;
+    await p.locator("[data-swatch]").nth(i).fill(edited[i]);
+    await ready();
+    assert.deepEqual(await palette(), edited);
+    await check("swatch " + i);
+  }
+  const document4 = await save();
+  await click("#undo");
+  assert.deepEqual(await palette(), [...edited.slice(0, 3), first[3]]);
+  await click("#redo");
+  assert.deepEqual(await palette(), edited);
+  await open(document4);
+  await check("reopened custom 4");
+  assert.deepEqual(await palette(), edited);
   for (const Pattern of [
+    "XOR 256",
     "Oblique",
     "Oblique 256",
     "Staggered dots",
@@ -175,6 +227,61 @@ try {
     group.layers.forEach((l, i) => (l.uid = "slot" + i));
     await open(pack(graph([group]), source));
     await check(name);
+  }
+  // Canvas may round unpremultiplied RGB. Compare its display on both
+  // mattes separately from the byte-exact worker PNG.
+  const transparent = fixture("alpha", 319, 321);
+  const sourceAlpha = {
+    name: "edge.png",
+    data: "data:image/png;base64," + transparent.toString("base64"),
+  };
+  const edge = png(transparent, 319, 321, true);
+  for (const Scale of [2, 4, 8]) {
+    const g = graph([
+      layer(
+        30,
+        {
+          Palette: "Custom",
+          Colors: 4,
+          Swatches: ["#0f0f0f", "#465d84", "#93ca61", "#f0f0f0"],
+          Strength: 0,
+          Gamma: 0.9,
+          Distance: "Perceptual",
+          Pattern: "Bayer",
+          Scale,
+        },
+        { uid: "edge" },
+      ),
+    ]);
+    await open(pack(g, sourceAlpha));
+    const expected = render(edge, g).data;
+    const url = await p.locator("#result").evaluate((c) => c.toDataURL());
+    const preview = png(
+      Buffer.from(url.split(",")[1], "base64"),
+      319,
+      321,
+      true,
+    ).data;
+    let max = 0;
+    for (let i = 0; i < expected.length; i += 4) {
+      assert.equal(expected[i + 3], preview[i + 3]);
+      for (let k = i; k < i + 3; k++)
+        max = Math.max(
+          max,
+          (Math.abs(preview[k] - expected[k]) * preview[i + 3]) / 255,
+        );
+    }
+    assert(max <= 1);
+    await p.click("#export");
+    const actual = png(await download("#go"), 319, 321, true);
+    assert.equal(sha(actual.data), sha(expected));
+    console.log(
+      "edge",
+      Scale,
+      "max matte error",
+      max,
+      sha(expected).slice(0, 12),
+    );
   }
   assert.deepEqual(errors, []);
   console.log(browser.version(), sha(fs.readFileSync("Raster.html")));

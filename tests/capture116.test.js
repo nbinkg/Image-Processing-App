@@ -136,8 +136,8 @@ test("CAP116 reuse requires verified input, readback, ROI, fresh receipt and una
 test("CAP116 thresholds are bounded and distinct, serialized legacy patterns stay independent", () => {
   const options = specs[30].controls.Pattern.options;
   assert.equal(new Set(options).size, options.length);
-  assert.equal(Object.keys(screens).length, 22);
-  assert.equal(screens[2], undefined);
+  assert.equal(Object.keys(screens).length, 23);
+  assert.equal(screens[2], "XOR 256");
   const tiles = new Set(),
     outputs = new Set();
   const src = {
@@ -178,8 +178,8 @@ test("CAP116 thresholds are bounded and distinct, serialized legacy patterns sta
     assert.deepEqual(render(src, reopen(g)).data, data);
     outputs.add(sha(data));
   }
-  assert.equal(tiles.size, 17);
-  assert.equal(outputs.size, 19);
+  assert.equal(tiles.size, 18);
+  assert.equal(outputs.size, 20);
   const p = printSampler(screens[3]);
   assert.equal(p(1, 0), 119 / 255);
   assert.equal(p(0, 1), 43 / 255);

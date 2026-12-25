@@ -67,7 +67,7 @@ test("CAP115 pixelStep units, centered taps, independent alpha, zero-coverage RG
       v = (y === 1 || y === 2) && (x === 1 || x === 2) ? 255 : 0;
     src.data.set([v, v, v, x === 2 ? 127 : 255], i * 4);
   }
-  const l = layer(30, { ...mono, Scale: 4 }),
+  const l = layer(30, { ...mono, Scale: 4 }, { operatorVersion: 4 }),
     out = read(l);
   for (let i = 0; i < 36; i++) {
     assert.equal(out[i * 4], i % 9 < 4 ? 255 : 0);
@@ -108,7 +108,7 @@ test("CAP115 shared revision / Add / Reset / all actual factory consumers includ
   for (const { node, ref } of consumers)
     for (const l of node.layers.filter((n) => n.id === 30)) {
       total++;
-      assert.equal(l.operatorVersion, 4);
+      assert.equal(l.operatorVersion, 5);
       const s = book.presets[ref].slots[l.slot];
       if (s.observed) {
         mapped++;
@@ -174,7 +174,9 @@ test("CAP115 Adaptive exact and compact keep population ratios and hidden RGB in
     }
     const palette = (x) => {
       const palettes = {};
-      solo(layer(30, { Colors: 4 }, { uid: "d" }), x, { palettes });
+      solo(layer(30, { Colors: 4 }, { uid: "d", operatorVersion: 4 }), x, {
+        palettes,
+      });
       return palettes.d;
     };
     assert.deepEqual(palette(src), palette(double));

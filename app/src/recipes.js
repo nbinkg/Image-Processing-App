@@ -86,7 +86,7 @@ export function resolveFactory(ref, book = contract, action = "add") {
         },
       ]),
     );
-    if (id === 30 && s.observed && node.operatorVersion === 4) {
+    if (id === 30 && s.observed && node.operatorVersion >= 4) {
       for (const k of ["Pattern", "Distance", "Scale"])
         fields[k].source = "CAP115_PANEL_MAPPING_APPROX";
     }
