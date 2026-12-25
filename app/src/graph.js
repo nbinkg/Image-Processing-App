@@ -77,18 +77,20 @@ const revisions = {
   },
   60: { readable: [2], feature: () => "areaScreen" },
   // White and fine grain v2 are scoped approvals, not general defaults.
-  // White v3–v5 are opt-in measurements only.
+  // White v3–v5 and dual-stock v6 are opt-in measurements only.
   61: {
-    readable: [2, 3, 4, 5],
+    readable: [2, 3, 4, 5, 6],
     feature: (v, p) =>
-      p.Mode === "White" &&
-      (v === 5
-        ? "paperOverDisplacement"
-        : v === 4
-          ? "displacedPaper"
-          : v === 3
-            ? "screenPaper"
-            : "whiteRelief"),
+      v === 6
+        ? "stockPaper"
+        : p.Mode === "White" &&
+          (v === 5
+            ? "paperOverDisplacement"
+            : v === 4
+              ? "displacedPaper"
+              : v === 3
+                ? "screenPaper"
+                : "whiteRelief"),
   },
   70: {
     standard: 2,

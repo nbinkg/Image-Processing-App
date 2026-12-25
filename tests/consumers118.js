@@ -11,10 +11,18 @@ import originals from "../app/src/originals.json" with { type: "json" };
 const ids = process.argv.slice(3).map(Number);
 // A target outside this wave may still share a preset with the new operators.
 const printWave = ids.some((id) => id === 58 || id === 60);
-const head = printWave
-    ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
-    : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
-  root = printWave ? ".private/cap120/head/" : ".private/cap119/head/";
+const paperWave = ids.length === 1 && ids[0] === 61;
+if (paperWave) await (await import("../scripts/capture/stock121.js")).stocks();
+const head = paperWave
+    ? "ab8fb4d096372b234dd3a74994e55dceefa74c23"
+    : printWave
+      ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
+      : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
+  root = paperWave
+    ? ".private/cap121/head/"
+    : printWave
+      ? ".private/cap120/head/"
+      : ".private/cap119/head/";
 for (const entry of execFileSync("git", ["ls-tree", "-r", head, "app/src"], {
   encoding: "utf8",
 })
@@ -58,7 +66,7 @@ for (const { node, ref } of [
   const scope = [];
 
   for (const [i, l] of restored.layers[0].layers.entries()) {
-    if (printWave || ![6, 11, 13].includes(l.id)) continue;
+    if (paperWave || printWave || ![6, 11, 13].includes(l.id)) continue;
     const oldNode = node.layers[i];
     assert.equal(l.id, oldNode.id);
     assert.equal(l.slot, oldNode.slot);
@@ -74,17 +82,17 @@ for (const { node, ref } of [
   ).g;
   const row = { ref, scope, old: sha(g), fresh: sha(current), states: [] };
   const candidate = structuredClone(current);
-  if (printWave) {
+  if (printWave || paperWave) {
     row.trial = [];
     for (const op of candidate.layers[0].layers) {
       if (
         !op.enabled ||
         op.archived ||
         !ids.includes(op.id) ||
-        ![58, 60].includes(op.id)
+        !(paperWave ? [61] : [58, 60]).includes(op.id)
       )
         continue;
-      op.operatorVersion = 2;
+      op.operatorVersion = paperWave ? 6 : 2;
       row.trial.push(op.slot);
     }
   }

@@ -49,7 +49,9 @@ export function expected(item) {
     layer.opacity !== 1 ||
     layer.blend !== "Normal" ||
     layer.masks.length ||
-    (noise ? item.mode !== "Still" || item.speed !== 0 : p.Mode !== "White")
+    (noise
+      ? item.mode !== "Still" || item.speed !== 0
+      : !["White", "Black"].includes(p.Mode) || p.Mode !== item.mode)
   )
     throw Error("BLOCKED_TARGET");
   if (noise)
@@ -68,7 +70,7 @@ export function expected(item) {
   return [
     "Normal",
     100,
-    0,
+    p.Mode === "Black" ? 1 : 0,
     p.Amount,
     p.TextureScale,
     p.Brightness,

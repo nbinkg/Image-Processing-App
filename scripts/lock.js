@@ -11,6 +11,7 @@ export const lock = {
       "core",
       "tone",
       "spatial",
+      "paperStock",
       "draw",
       "dither",
       "blur",
@@ -23,7 +24,24 @@ export const lock = {
       "proxy",
       "accelerate",
       "gpu",
-    ].map((k) => [k, sha(fs.readFileSync("app/src/" + k + ".js"))]),
+    ].map((k) => {
+      const source = fs.readFileSync("app/src/" + k + ".js");
+      return [
+        k,
+        sha(
+          k === "paperStock"
+            ? Buffer.concat([
+                source,
+                ...["black", "white"].map((name) =>
+                  fs.readFileSync(
+                    "app/src/paper/" + name + "-paper-texture.jpg",
+                  ),
+                ),
+              ])
+            : source,
+        ),
+      ];
+    }),
   ),
   observedKnots: sha(fs.readFileSync("app/src/observed-knots.json")),
   originals: sha(fs.readFileSync("app/src/originals.json")),

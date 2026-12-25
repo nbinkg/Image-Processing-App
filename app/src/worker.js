@@ -37,6 +37,25 @@ async function bundle({ entry, end, limit = 512 * 1024 * 1024 }) {
   stream.push(new Uint8Array(), true);
   bytes += blob.size;
 }
+import blackPaper from "./paper/black-paper-texture.jpg?inline";
+import whitePaper from "./paper/white-paper-texture.jpg?inline";
+import { preparePaper, paperFiles } from "./paperStock.js";
+async function loadPaper(name) {
+  const url = name === paperFiles.White ? blackPaper : whitePaper;
+  if (url.startsWith("data:")) return pixels({ name, data: url });
+  // Vite development serves the same local JPEG by URL.
+  const bitmap = await createImageBitmap(await (await fetch(url)).blob());
+  try {
+    const { width, height } = bitmap;
+    const ctx = new OffscreenCanvas(width, height).getContext("2d", {
+      willReadFrequently: true,
+    });
+    ctx.drawImage(bitmap, 0, 0);
+    return ctx.getImageData(0, 0, width, height);
+  } finally {
+    bitmap.close();
+  }
+}
 import { pixels, output } from "./io.js";
 import { render, crop, alignDraftPalettes } from "./render.js";
 import { operatorFlags } from "./graph.js";
@@ -146,6 +165,7 @@ const processJob = async ({
       small = null;
     }
     if (!last) throw Error("Missing decoded source");
+    await preparePaper(graph.layers, loadPaper);
     for (let [key, scan] of scans)
       if (assets[key]?.data !== scan.dataURL) scans.delete(key);
     let decoded = {};

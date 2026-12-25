@@ -1,3 +1,4 @@
+import { stockSampler } from "./paperStock.js";
 import { jpeg } from "./jpeg.js";
 import { transfer } from "./core.js";
 import { rand, clamp, lum, rgb, rad } from "./core.js";
@@ -469,11 +470,15 @@ function tape(d, w, h, p) {
 }
 // Independent paper field. Bilinear interpolation of two noise octaves
 // preserves correlated fibres without displacing the source by a whole cell.
-function paperField(x, y, seed) {
+function paperField(x, y, seed, smooth = false) {
   const i = Math.floor(x),
-    j = Math.floor(y),
-    u = x - i,
+    j = Math.floor(y);
+  let u = x - i,
     v = y - j;
+  if (smooth) {
+    u = u * u * (3 - 2 * u);
+    v = v * v * (3 - 2 * v);
+  }
   return (
     mix(
       mix(rand(i, j, seed), rand(i + 1, j, seed), u),
@@ -561,6 +566,36 @@ function paperScreen(d, w, h, p) {
         }
         const screen = sample + (255 - sample) * paper;
         out[i + k] = mix(base, screen, p.Amount);
+      }
+    }
+  return out;
+}
+// CAP121 opt-in. Material is sampled in canvas UV and processed in encoded
+// RGB. Distortion moves the source, not the sheet. Its phase is independent.
+function paperStock(d, w, h, p) {
+  const out = d.slice(),
+    screen = p.Mode === "White",
+    paper = stockSampler(p.Mode, w, h, (p.TextureScale * p.Scale) / 35);
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      if (!d[i + 3]) continue;
+      const u = ((x + 0.5) * p.DistortionScale) / w,
+        v = ((y + 0.5) * p.DistortionScale) / h;
+      const dx =
+        p.Distortion && p.Distortion * paperField(u, v, p.Seed + 5, true);
+      const dy =
+        p.Distortion && p.Distortion * paperField(u, v, p.Seed + 6, true);
+      for (let k = 0; k < 3; k++) {
+        const base = d[i + k],
+          sample = p.Distortion
+            ? channelAt(d, w, h, x + dx, y + dy, k, base)
+            : base;
+        const tone = clamp(
+          0.5 + p.Contrast * (paper(x, y, k) / 255 + p.Brightness - 0.5),
+        );
+        out[i + k] = screen
+          ? sample + (255 - sample) * p.Amount * tone
+          : sample * (1 - p.Amount * (1 - tone));
       }
     }
   return out;
@@ -1098,6 +1133,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
     (p.screenPaper || p.displacedPaper || p.paperOverDisplacement)
   )
     return paperScreen(d, w, h, p);
+  if (id === 61 && p.stockPaper) return paperStock(d, w, h, p);
   if (id === 61 && !p.legacy9) return scanPaper(d, w, h, p);
   const scan = p.Source === "Scan" ? assets?.[p.Scan] : null;
   if (id === 75 && p.Source === "Scan" && !scan)

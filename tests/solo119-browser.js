@@ -7,6 +7,12 @@ import { render } from "../app/src/render.js";
 import { specs } from "../app/src/spec.js";
 import { ramp } from "../scripts/capture/solo119.js";
 import { sha, png } from "../scripts/capture/paper.js";
+const paper = process.argv.slice(2).includes("61");
+if (paper) await (await import("../scripts/capture/stock121.js")).stocks();
+const photo =
+  paper && process.argv.includes("--photo")
+    ? (await import("../scripts/capture/paper121.js")).paper121(true)
+    : null;
 const b = await chromium.launch({ channel: "chrome" });
 try {
   const p = await b.newPage({
@@ -30,9 +36,40 @@ try {
   };
   await p.goto(new URL("../Raster.html", import.meta.url).href);
   await ready();
-  const bytes = ramp(),
-    src = png(bytes);
+  const bytes = photo
+      ? fs.readFileSync(photo.root + "/" + photo.data.input.file)
+      : ramp(),
+    src = photo
+      ? png(bytes, photo.data.input.width, photo.data.input.height)
+      : png(bytes);
+  const decoded = (data) => png(data, src.width, src.height);
   for (const [id, params] of [
+    ...(photo
+      ? photo.data.cases
+          .slice(1)
+          .map((r) => [61, r.target.graph.layers[0].params])
+      : paper
+        ? [
+            [
+              61,
+              {
+                Mode: "White",
+                Brightness: 0.09,
+                TextureScale: 1.62,
+                Contrast: 1.56,
+              },
+            ],
+            [
+              61,
+              {
+                Mode: "Black",
+                Brightness: -0.09,
+                TextureScale: 3,
+                Distortion: 0.5,
+              },
+            ],
+          ]
+        : []),
     [58, { Grain: 0.71 }],
     [60, { Frequency: 121 }],
     [6, { RR: 0.06 }],
@@ -42,9 +79,10 @@ try {
     if (process.argv.length > 2 && !process.argv.slice(2).includes(String(id)))
       continue;
     const op = layer(id, params, { uid: "wave-" + id });
+    if (id === 61) op.operatorVersion = 6;
     if ([58, 60].includes(id)) op.operatorVersion = 2;
     const doc = pack(graph([op]), {
-      name: id + ".png",
+      name: id + (id === 61 ? params.Mode : "") + ".png",
       data: "data:image/png;base64," + bytes.toString("base64"),
     });
     const [picker] = await Promise.all([
@@ -72,10 +110,10 @@ try {
       const canvas = await p
         .locator("#result")
         .evaluate((c) => c.toDataURL().split(",")[1]);
-      assert.equal(sha(png(Buffer.from(canvas, "base64")).data), hash);
+      assert.equal(sha(decoded(Buffer.from(canvas, "base64")).data), hash);
       await p.selectOption("#quickFormat", "png");
       await p.click("#export");
-      assert.equal(sha(png(await download("#go")).data), hash);
+      assert.equal(sha(decoded(await download("#go")).data), hash);
       console.log(id, tag, hash);
     };
     await check("open", op);
