@@ -1,7 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { attach, downloads, checkFolder } from "./session.js";
-import { openChart, paper, snapshot, configure, verify } from "./ui.js";
+import {
+  openChart,
+  paper,
+  addNoise,
+  snapshot,
+  configure,
+  verify,
+} from "./ui.js";
 import { download, ready } from "./download.js";
 import { digest, sha } from "./paper.js";
 export async function capture(root, data, todo, finish, save) {
@@ -26,12 +33,13 @@ export async function capture(root, data, todo, finish, save) {
     for (const row of todo) {
       current = row;
       if (row.target.mode && !added) {
-        await paper(page);
+        await (row.target.effect === "Noise" ? addNoise(page) : paper(page));
         added = true;
       }
       row.readback = await configure(page, row.target);
       if (row.expectedState && digest(row.readback) !== row.expectedState)
         throw Error("BLOCKED_PAIR_STATE");
+      if (data.kind === "noise111") row.expectedState ??= digest(row.readback);
       row.status = "VERIFIED_UI";
       row.reason = null;
       save(root, data);

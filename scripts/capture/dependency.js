@@ -3,10 +3,12 @@
 import { decode } from "fast-png";
 import { chart, sha } from "./paper.js";
 import { attach, exclusive, home } from "./session.js";
-import { openChart, paper, snapshot } from "./ui.js";
+import { openChart, paper, addNoise, snapshot } from "./ui.js";
 import { write } from "./store.js";
 import fs from "node:fs";
-const folder = ".private/cap110";
+const noise = process.argv.includes("--noise");
+const folder = noise ? ".private/cap111" : ".private/cap110";
+const cards = ["noise.jpg", "noise-orig.jpg"];
 fs.mkdirSync(folder, { recursive: true });
 async function trial(browser, blocked) {
   const p = await browser.contexts()[0].newPage(),
@@ -25,12 +27,18 @@ async function trial(browser, blocked) {
     await net.send("Network.enable");
     if (blocked)
       await net.send("Network.setBlockedURLs", {
-        urls: ["*/" + blocked + "-paper-texture.jpg"],
+        urls: noise
+          ? cards.map((name) => "*/" + name)
+          : ["*/" + blocked + "-paper-texture.jpg"],
       });
     const ids = new Map();
     net.on("Network.requestWillBeSent", (e) => {
       const file = new URL(e.request.url).pathname.split("/").pop();
-      if (/^(white|black)-paper-texture\.jpg$/.test(file))
+      if (
+        noise
+          ? cards.includes(file)
+          : /^(white|black)-paper-texture\.jpg$/.test(file)
+      )
         ids.set(e.requestId, file);
     });
     net.on("Network.loadingFailed", (e) => {
@@ -54,8 +62,8 @@ async function trial(browser, blocked) {
       result.preview.push({ width, height, hash: sha(data) });
     };
     await sample();
-    await paper(p);
-    for (const mode of [0, 1, 0]) {
+    await (noise ? addNoise(p) : paper(p));
+    for (const mode of noise ? [1.25, 0, 1.25] : [0, 1, 0]) {
       const input = p
         .locator(".aside_controls .param-control:visible")
         .nth(2)
@@ -85,7 +93,9 @@ await exclusive(home, async () => {
     evidence = [],
     file = folder + "/" + Date.now() + "-preview-dependency.json";
   try {
-    for (const blocked of [null, "white", "black", null]) {
+    for (const blocked of noise
+      ? [null, "cards", null]
+      : [null, "white", "black", null]) {
       const r = await trial(b, blocked);
       console.log(
         r.hits,

@@ -153,6 +153,20 @@ export function series(parent, root, kind) {
       status: "PENDING",
     };
   });
+  return openSeries(root, {
+    kind,
+    input,
+    bytes,
+    cases,
+    prior,
+    chrome: previous.chrome,
+    source: previous.source,
+  });
+}
+export function openSeries(
+  root,
+  { kind, input, bytes, cases, prior = [], chrome, source },
+) {
   const plan = digest(cases);
   const manifest = path.join(root, "manifest.json"),
     src = path.join(root, input.file);
@@ -162,8 +176,8 @@ export function series(parent, root, kind) {
         schema: 3,
         kind,
         input,
-        chrome: previous.chrome,
-        source: previous.source,
+        chrome,
+        source,
         plan,
         cases: structuredClone(cases),
       };
@@ -178,7 +192,8 @@ export function series(parent, root, kind) {
     data.plan !== plan ||
     data.cases.length !== cases.length ||
     data.kind !== kind ||
-    data.chrome !== previous.chrome
+    (chrome && data.chrome !== chrome) ||
+    (data.source !== source && digest(data.source) !== digest(source))
   )
     throw Error("BLOCKED_PLAN");
   const completed = [...prior];

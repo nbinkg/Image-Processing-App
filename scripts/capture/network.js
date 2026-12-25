@@ -2,10 +2,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { attach, exclusive, home } from "./session.js";
-import { openChart, paper, snapshot } from "./ui.js";
+import { openChart, paper, addNoise, snapshot } from "./ui.js";
 import { chart, sha } from "./paper.js";
 import { write } from "./store.js";
-const dir = ".private/cap110";
+const noise = process.argv.includes("--noise");
+const dir = noise ? ".private/cap111" : ".private/cap110";
 fs.mkdirSync(dir, { recursive: true });
 async function observe(browser, disable) {
   const page = await browser.contexts()[0].newPage(),
@@ -62,7 +63,12 @@ async function observe(browser, disable) {
       phase,
       stage.requests,
       stage.images,
-      stage.controls?.filter((c) => ["textureMode", "texScale"].includes(c[0])),
+      stage.controls?.filter((c) =>
+        (noise
+          ? ["amount", "size", "chroma"]
+          : ["textureMode", "texScale"]
+        ).includes(c[0]),
+      ),
     );
   };
   try {
@@ -116,10 +122,10 @@ async function observe(browser, disable) {
       phase = "upload";
     });
     await checkpoint();
-    if (hover) {
+    if (hover || noise) {
       const card = page
         .locator(".card__name:visible")
-        .filter({ hasText: /^paper scan$/i });
+        .filter({ hasText: noise ? /^noise$/i : /^paper scan$/i });
       phase = "scroll";
       await card.scrollIntoViewIfNeeded();
       await checkpoint();
@@ -128,7 +134,10 @@ async function observe(browser, disable) {
       await checkpoint();
     }
     phase = "add";
-    await paper(page);
+    if (noise) {
+      await addNoise(page);
+      data.add = await snapshot(page);
+    } else await paper(page);
     await checkpoint();
     if (hover) {
       await page.waitForTimeout(3500);
@@ -136,14 +145,27 @@ async function observe(browser, disable) {
       return;
     }
 
-    for (const [i, n] of [
-      [2, 0],
-      [4, 2],
-      [2, 1],
-      [4, 3],
-      [4, 1],
-      [2, 0],
-    ]) {
+    const steps = noise
+      ? [
+          ["amount", 1.25],
+          ["size", 0.5],
+          ["chroma", 0.46],
+          ["size", 2],
+          ["size", 1],
+        ].map(([name, value]) => [
+          data.add.controls.findIndex((c) => c.label.toLowerCase() === name),
+          value,
+        ])
+      : [
+          [2, 0],
+          [4, 2],
+          [2, 1],
+          [4, 3],
+          [4, 1],
+          [2, 0],
+        ];
+    for (const [i, n] of steps) {
+      if (i < 0) throw Error("BLOCKED_LAYOUT");
       phase = "step-" + stages.length;
       const box = page
         .locator(".aside_controls .param-control:visible")

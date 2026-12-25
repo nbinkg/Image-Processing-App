@@ -10,20 +10,46 @@ export const fields = [
   "distortion",
   "distorion scale",
 ];
+const noiseFields = [
+  "Blend",
+  "Opacity",
+  "amount",
+  "size",
+  "floor",
+  "chroma",
+  "shadow",
+  "mid-tone",
+  "highlight",
+  "speed",
+];
 export function expected(item) {
   if (!item.mode) return [];
   const p = item.graph.layers[0].params;
   const layer = item.graph.layers[0];
+  const noise = item.effect === "Noise";
   if (
     item.graph.layers.length !== 1 ||
-    layer.id !== 61 ||
+    layer.id !== (noise ? 76 : 61) ||
     !layer.enabled ||
     layer.opacity !== 1 ||
     layer.blend !== "Normal" ||
     layer.masks.length ||
-    p.Mode !== "White"
+    (noise ? item.mode !== "Still" || item.speed !== 0 : p.Mode !== "White")
   )
     throw Error("BLOCKED_TARGET");
+  if (noise)
+    return [
+      "Normal",
+      100,
+      p.Amount,
+      p.Size,
+      p.Floor,
+      p.Chroma,
+      p.Shadows,
+      p.Mids,
+      p.Highlights,
+      item.speed,
+    ];
   return [
     "Normal",
     100,
@@ -92,10 +118,16 @@ export function verify(state, item, checkValues = true) {
     throw Error("BLOCKED_STATE");
   if (!item.mode) return;
   const l = state.layerState[0];
-  if (l.name !== "paper scan" || l.eye !== "Hide layer" || l.group || l.masks)
+  const noise = item.effect === "Noise";
+  if (
+    l.name !== (noise ? "noise" : "paper scan") ||
+    l.eye !== "Hide layer" ||
+    l.group ||
+    l.masks
+  )
     throw Error("BLOCKED_LAYER");
   for (const [i, row] of state.controls.entries()) {
-    if (row.label !== fields[i] || row.order !== i)
+    if (row.label !== (noise ? noiseFields : fields)[i] || row.order !== i)
       throw Error("BLOCKED_LAYOUT");
     if (!i) {
       if (row.text !== "Blend\nNormal" || row.inputs.length)
@@ -175,6 +207,17 @@ export async function openChart(page, bytes, name, beforeUpload) {
   await page.waitForTimeout(1200);
   const s = await snapshot(page);
   if (s.layerState.length) throw Error("BLOCKED_NONEMPTY_STACK");
+}
+export async function addNoise(page) {
+  await page
+    .locator(".card__name:visible")
+    .filter({ hasText: /^noise$/i })
+    .click();
+  await page
+    .locator(panel)
+    .nth(noiseFields.length - 1)
+    .waitFor();
+  await page.waitForTimeout(400);
 }
 export async function paper(page) {
   await page

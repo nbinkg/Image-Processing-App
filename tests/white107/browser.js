@@ -6,6 +6,9 @@ import { encode, decode } from "fast-png";
 import { hash } from "../echo/fixtures.js";
 import { src, scaled, op, run, dir, source, names } from "./fixtures.js";
 import { graph, pack, unpack, resetOperator } from "../../app/src/graph.js";
+const noise = process.argv.includes("--noise111");
+const output = noise ? ".private/cap111/" : dir;
+fs.mkdirSync(output, { recursive: true });
 const b = await chromium.launch({ channel: process.env.CHANNEL || "chrome" });
 const proof = [];
 try {
@@ -32,13 +35,19 @@ try {
   };
   await p.goto(new URL("../../Raster.html", import.meta.url).href);
   await ready();
-  for (const [key, id, v, params] of [
-    ["B", 61, 3, {}],
-    ["C", 61, 3, { Contrast: 0 }],
-    ["D", 76, 2, {}],
-    ["B", 61, 2, {}],
-    ["C", 61, 2, { Contrast: 0 }],
-  ]) {
+  for (const [key, id, v, params] of noise
+    ? [
+        ["D", 76, 2, {}],
+        ["D", 76, 3, {}],
+        ["S", 76, 3, { Size: 2 }],
+      ]
+    : [
+        ["B", 61, 3, {}],
+        ["C", 61, 3, { Contrast: 0 }],
+        ["D", 76, 2, {}],
+        ["B", 61, 2, {}],
+        ["C", 61, 2, { Contrast: 0 }],
+      ]) {
     for (const [mode, input] of [
       ["full", src],
       ["direct", scaled],
@@ -82,7 +91,7 @@ try {
         assert.equal(hash(png.data), preview, tag + suffix);
         assert.equal(hash(run(input, layer).data), preview, tag + suffix);
         assert.deepEqual([png.width, png.height], [input.width, input.height]);
-        if (!suffix) fs.writeFileSync(dir + tag + "-download.png", bytes);
+        if (!suffix) fs.writeFileSync(output + tag + "-download.png", bytes);
         proof.push({
           tag: tag + suffix,
           revision: layer.operatorVersion ?? 1,
@@ -103,7 +112,7 @@ try {
     }
   }
   fs.writeFileSync(
-    "qa/v101/white107/browser.json",
+    noise ? output + "browser.json" : "qa/v101/white107/browser.json",
     JSON.stringify(
       {
         browser: b.version(),

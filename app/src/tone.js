@@ -271,7 +271,86 @@ function fineNoise(d, w, p) {
   }
   return out;
 }
+// CAP111 statistical candidate, not the default. Filter a stationary field
+// in pixel coordinates. L2 normalization separates pitch from grain energy.
+// Only keep enough horizontally filtered rows for the next vertical pass.
+function grainRows(w, sigma, seed) {
+  const radius = Math.ceil(2.5 * sigma);
+  const kernel = Float64Array.from({ length: 2 * radius + 1 }, (_, i) =>
+    Math.exp(-0.5 * ((i - radius) / sigma) ** 2),
+  );
+  const norm = Math.hypot(...kernel);
+  for (let i = 0; i < kernel.length; i++) kernel[i] /= norm;
+  const rows = Array.from(kernel, () => new Float32Array(w));
+  const pad = new Float32Array(w + 2 * radius),
+    result = new Float32Array(w);
+  let next = -radius;
+  return (y) => {
+    while (next <= y + radius) {
+      const row = rows[(next + radius) % rows.length];
+      for (let x = 0; x < pad.length; x++)
+        pad[x] = rand(x - radius, next, seed) - 0.5;
+      for (let x = 0; x < w; x++) {
+        let value = 0;
+        for (let k = 0; k < kernel.length; k++) value += kernel[k] * pad[x + k];
+        row[x] = value;
+      }
+      next++;
+    }
+    result.fill(0);
+    for (let k = 0; k < kernel.length; k++) {
+      const row = rows[(y + k) % rows.length],
+        weight = kernel[k];
+      for (let x = 0; x < w; x++) result[x] += weight * row[x];
+    }
+    return result;
+  };
+}
+
+function correlatedNoise(d, w, p) {
+  if (!p.Amount) return d;
+  const out = d.slice();
+  // Approximate lag-1/2 at sizes 0.5, 1 and 2. Larger sizes are extrapolated.
+  const sigma = 0.36 + 0.66 * (Math.sqrt(2 * p.Size) - 1);
+  const common = grainRows(w, sigma, p.Seed);
+  const colors = p.Chroma
+    ? [1, 2, 3].map((k) => grainRows(w, sigma, p.Seed + k))
+    : [];
+  const mono = (1 - p.Chroma) * (0.6 + 0.4 * Math.exp(-6 * (p.Size - 0.5)));
+  const rgb = 0.67 * p.Chroma;
+  // The shared random field still has per-channel headroom on color patches.
+  const strength = Math.sqrt(12) * 21 * p.Amount ** 1.36;
+  const gain = Float64Array.from({ length: 256 }, (_, v) => {
+    const u = v / 255;
+    return strength * (4 * u * (1 - u)) ** 1.25 * (0.55 + 0.9 * u);
+  });
+  const shoulder = (u) => {
+    const a = clamp(u / 0.42);
+    return 1 - a * a * (3 - 2 * a);
+  };
+  for (let y = 0; y < d.length / (4 * w); y++) {
+    const shared = common(y),
+      channels = colors.map((sample) => sample(y));
+    for (let x = 0; x < w; x++) {
+      const i = 4 * (y * w + x),
+        t = lum(d, i) / 255;
+      if (t < p.Floor || !d[i + 3]) continue;
+      const zone =
+        p.Mids +
+        (p.Shadows - p.Mids) * shoulder(t) +
+        (p.Highlights - p.Mids) * shoulder(1 - t);
+      const base = mono * shared[x];
+      for (let c = 0; c < 3; c++) {
+        const v = d[i + c];
+        out[i + c] =
+          v + gain[v] * zone * (base + (rgb ? rgb * channels[c][x] : 0));
+      }
+    }
+  }
+  return out;
+}
 function composeTone(id, d, w, h, p, base, assets, blend) {
+  if (id === 76 && p.correlatedNoise) return correlatedNoise(d, w, p);
   if (id === 76 && p.fineNoise) return fineNoise(d, w, p);
 
   let o = d.slice(),

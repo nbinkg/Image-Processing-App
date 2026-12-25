@@ -115,7 +115,35 @@ import { render } from "../app/src/render.js";
 import { catalog } from "../app/src/recipes.js";
 import originals from "../app/src/originals.json" with { type: "json" };
 import baseline from "../qa/v101/operators/baseline.json" with { type: "json" };
-test("White graph consumers and original Teal retain both saved RGBA baselines", () => {
+// 9c9d1d9 on Linux and macOS. Keep host glyphs out of the portable
+// pixel contract, including both ASCII passes. Only substitute fillText
+// inside this synchronous probe. Real font round trips run on every host.
+const portable = {
+  "preset:receipt": {
+    graph: "8f2d7a48e050b1faa70d359b4fe2a23796d614b645a31d35a084075b8e9e1af1",
+    rgba: [
+      "762a6762022f487de7652e2a349bffcbd709a157ac0b1a532c7e6f08c2d4a24d",
+      "af454db74a4252e7f24e7bff04ac4bf70eb6834f5d5ae0c7f3e91964dc60439e",
+    ],
+  },
+  "preset:marathon": {
+    graph: "f0c783b2a589e9153a9844be1101103f7c301148234b9735f48284ecc88cd0da",
+    rgba: [
+      "d116d0e366031e2d57c36d929a620fb124cf0be355a4e86ca5bbad0b307a3c58",
+      "7b78351ee9303016ec797110503f73188bc4495ac54dd43bf20611cd83bb0dd0",
+    ],
+  },
+};
+function glyphFixture(width, height) {
+  const canvas = createCanvas(width, height);
+  canvas.getContext("2d").fillText = function (str, x, y) {
+    if (str.trim()) this.fillRect(x, y, 1 + (str.charCodeAt(0) % 3), 2);
+  };
+  return canvas;
+}
+import { createCanvas } from "@napi-rs/canvas";
+const pixels = (g) => inputs.map((src) => hash(render(src, g).data));
+test("White consumers and original Teal retain saved pixels under matching font inputs", () => {
   const consumers = catalog.filter((r) =>
     r.node.layers.some((l) => l.id === 61 && l.params.Mode === "White"),
   );
@@ -127,10 +155,20 @@ test("White graph consumers and original Teal retain both saved RGBA baselines",
     const g = graph([node]),
       saved = reopen(g);
     const expected = baseline.groups.find((x) => x.ref === ref);
-    assert.deepEqual(
-      inputs.map((src) => hash(render(src, saved).data)),
-      expected.rgba,
-      ref,
-    );
+    const actual = pixels(saved);
+    const fixture = portable[ref];
+    if (!fixture || process.platform === "darwin")
+      assert.deepEqual(actual, expected.rgba, ref);
+    if (fixture) {
+      assert.equal(hash(node), fixture.graph, ref);
+      assert.deepEqual(actual, pixels(g), ref);
+      const original = globalThis.OffscreenCanvas;
+      try {
+        globalThis.OffscreenCanvas = glyphFixture;
+        assert.deepEqual(pixels(saved), fixture.rgba, ref);
+      } finally {
+        globalThis.OffscreenCanvas = original;
+      }
+    }
   }
 });

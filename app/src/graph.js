@@ -79,7 +79,10 @@ const revisions = {
       p.Rotation % 90 === 0 &&
       "exactRotation",
   },
-  76: { readable: [2], feature: () => "fineNoise" },
+  76: {
+    readable: [2, 3],
+    feature: (v) => (v === 3 ? "correlatedNoise" : "fineNoise"),
+  },
 };
 export function operatorRevision(id, wrapper = {}) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};

@@ -137,3 +137,7 @@ Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white10
 ### CAP110 · Paper Scan · kiểm chứng chọn lọc
 
 [Network, capture lặp và đối chiếu](../../../../qa/v101/capture110.md). Từ 9c9d1d9. Hai JPEG có tác động riêng tới preview mode 0/1. D1 512 lặp khớp PNG và RGBA. Đo thêm cặp ảnh thật và 256. White v5 thử nghiệm sửa thứ tự ghép, chưa tăng độ chính xác toàn ảnh. Không promote hoặc đổi Echo v2. 23 test, 52 so sánh graph đã lưu, build và E2E offline qua. Không quét catalog.
+
+### CAP111 · Receipt, material và Noise
+
+[Phân tích và cách kiểm](../../../../qa/v101/capture111.md). Linux ARM64 cùng font cho kết quả như nhau giữa 9c9d1d9 và 65f70d7, sai khác với Mac từ Text của Receipt và ASCII của Marathon. Giữ golden, thêm kiểm toàn stack với glyph kiểm soát. Paper Scan nằm trong backlog quyền material. 9 PNG Free mới, đối chiếu Noise với Echo105 và White107. V3 chỉ opt-in, chưa đủ điều kiện đổi mặc định. 188/188 unit ở Linux local và Mac, build, E2E web và offline, 10 PNG trình duyệt, 126 phép so với graph cũ, 663 so preview/PNG và 894 probe control qua. Không chạy CI từ xa.
