@@ -501,6 +501,7 @@ function paperRelief(x, y, tex, seed, t) {
 // Stock estimates are in encoded RGB before brightness and contrast.
 const whiteStock = [0.138, 0.122, 0.111];
 function paperScreen(d, w, h, p) {
+  const signed = p.displacedPaper || p.paperOverDisplacement;
   if (!p.Amount) return d;
   const out = d.slice(),
     unit = Math.min(w, h),
@@ -519,7 +520,7 @@ function paperScreen(d, w, h, p) {
       let dx = 0,
         dy = 0;
       if (p.Distortion) {
-        if (p.displacedPaper) {
+        if (signed) {
           const u = (x + 0.5) * frequency,
             v = (y + 0.5) * frequency;
           dx = 1.5 * p.Distortion * paperField(u, v, p.Seed + 5);
@@ -540,12 +541,24 @@ function paperScreen(d, w, h, p) {
         let sample = base;
         if (p.Distortion) {
           sample = channelAt(d, w, h, x + dx, y + dy, k, base);
-          if (!p.displacedPaper)
+          if (!signed)
             sample = (sample + channelAt(d, w, h, x - dx, y - dy, k, base)) / 2;
         }
         const paper = clamp(
           0.5 + p.Contrast * (whiteStock[k] + field + p.Brightness - 0.5),
         );
+        // v5 preserves v4's effective displacement on bare stock. Screen
+        // the paper over that result. A neutral sheet then attenuates the
+        // measured edge response by 1 - Amount/2 (CAP110, Amount .77).
+        if (p.paperOverDisplacement) {
+          const displaced = mix(base, sample, p.Amount);
+          out[i + k] = mix(
+            displaced,
+            displaced + (255 - displaced) * paper,
+            p.Amount,
+          );
+          continue;
+        }
         const screen = sample + (255 - sample) * paper;
         out[i + k] = mix(base, screen, p.Amount);
       }
@@ -1080,7 +1093,10 @@ export function spatial(id, d, w, h, p, base, assets, blend, progress) {
   return o;
 }
 export function print(id, d, w, h, p, base, assets, blend) {
-  if (id === 61 && (p.screenPaper || p.displacedPaper))
+  if (
+    id === 61 &&
+    (p.screenPaper || p.displacedPaper || p.paperOverDisplacement)
+  )
     return paperScreen(d, w, h, p);
   if (id === 61 && !p.legacy9) return scanPaper(d, w, h, p);
   const scan = p.Source === "Scan" ? assets?.[p.Scan] : null;

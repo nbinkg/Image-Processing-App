@@ -106,6 +106,7 @@ test("No implicit promotion, same resolved revision renders identically via Add,
   const cache = new PrefixCache();
   for (const [id, v] of [
     [61, 4],
+    [61, 5],
     [61, 3],
     [61, 2],
     [76, 2],
@@ -261,4 +262,43 @@ test("White v4 opts into signed subpixel displacement only and preserves v3 tran
   assert(changed / n > 0.35 && changed / n < 0.6);
   assert.deepEqual(out, run(src, params));
   assert.notDeepEqual(out, run(src, { ...params, Seed: 1837 }));
+});
+
+test("White v5 screens neutral paper over the bare displaced result without rewriting v3/v4", () => {
+  const src = fixture(64, 48, 0);
+  const run = (version, p) =>
+    draw(
+      src,
+      layer(
+        61,
+        { Mode: "White", Distortion: 1, DistortionScale: 500, ...p },
+        { operatorVersion: version },
+      ),
+    );
+  assert(
+    !catalog.some((x) =>
+      x.node.layers.some((l) => l.id === 61 && l.operatorVersion === 5),
+    ),
+  );
+  for (const Amount of [0, 0.35, 0.77, 1]) {
+    const bare = run(5, { Contrast: 3, Brightness: -1, Amount });
+    assert.deepEqual(bare, run(4, { Contrast: 3, Brightness: -1, Amount }));
+    const neutral = run(5, { Contrast: 0, Amount });
+    for (let i = 0; i < bare.length; i++)
+      if (i % 4 !== 3)
+        assert(
+          Math.abs(neutral[i] - (bare[i] + ((255 - bare[i]) * Amount) / 2)) <=
+            1,
+        );
+    for (const Contrast of [0, 1, 1.56, 3]) {
+      const p = { Amount, Contrast, Distortion: 0, Brightness: 0.09 };
+      assert.deepEqual(run(5, p), run(3, p));
+    }
+  }
+  const a = structuredClone(inputs[1]),
+    b = structuredClone(a);
+  for (let i = 0; i < b.data.length; i += 4)
+    if (!b.data[i + 3]) b.data.fill(128, i, i + 3);
+  const l = layer(61, { Mode: "White", Distortion: 1 }, { operatorVersion: 5 });
+  assert.deepEqual(draw(a, l), draw(b, l));
 });

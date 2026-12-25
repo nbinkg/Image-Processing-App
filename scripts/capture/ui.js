@@ -139,7 +139,7 @@ export async function configure(page, item) {
   if (digest(a) !== digest(b)) throw Error("BLOCKED_UNSTABLE");
   return b;
 }
-export async function openChart(page, bytes, name) {
+export async function openChart(page, bytes, name, beforeUpload) {
   page.setDefaultTimeout(6500);
   await page.goto("https://effect.app/", {
     waitUntil: "domcontentloaded",
@@ -163,6 +163,7 @@ export async function openChart(page, bytes, name) {
     });
   if (new URL(page.url()).origin !== "https://effect.app")
     throw Error("BLOCKED_ORIGIN");
+  await beforeUpload?.();
   const [input] = await Promise.all([
     page.waitForEvent("filechooser"),
     upload.click(),

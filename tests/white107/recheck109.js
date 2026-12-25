@@ -25,7 +25,11 @@ import {
 import { lock } from "../../scripts/lock.js";
 import { digest } from "../../scripts/capture/paper.js";
 
-const dir = path.join(".private/cap109", digest(lock.engine));
+const cap110 = process.argv.includes("--cap110");
+const dir = path.join(
+  cap110 ? ".private/cap110" : ".private/cap109",
+  digest(lock.engine),
+);
 fs.mkdirSync(dir, { recursive: true });
 const proof = {
   engine: digest(lock.engine),
@@ -53,7 +57,7 @@ for (const [id, params] of [
 ]) {
   const filename =
     source + "holdout-" + id + "-paper-c" + params.Contrast + ".png";
-  if (![B, C, D]["BCD".indexOf(id)] && !fs.existsSync(filename)) continue;
+  if ((id === "E" || id === "F") && !fs.existsSync(filename)) continue;
   const native = { B, C, D }[id] ?? echo.read(filename);
   const uncertain = id === "E" || id === "F";
   if (uncertain)
@@ -63,7 +67,11 @@ for (const [id, params] of [
     });
   assert.deepEqual([native.width, native.height], [576, 720]);
   const rows = [];
-  for (const v of id === "D" ? [1, 2] : [1, 2, 3, 4]) {
+  for (const v of id === "D"
+    ? [1, 2]
+    : cap110
+      ? [1, 2, 3, 4, 5]
+      : [1, 2, 3, 4]) {
     const layer = op(id === "D" ? 76 : 61, v, params);
     for (const mode of ["full", "direct"]) {
       const full = roundtrip(run(mode === "full" ? src : scaled, layer)),
@@ -102,7 +110,9 @@ const factory = catalog.find((x) => x.ref === "preset:echo").node;
 for (const n of echo.states) {
   const group = echo.graphFor(factory, n);
   for (const version of group.layers.some((l) => l.id === 61)
-    ? [2, 3, 4]
+    ? cap110
+      ? [2, 3, 4, 5]
+      : [2, 3, 4]
     : [2]) {
     const g = graph([structuredClone(group)]);
     const paper = g.layers[0].layers.find((l) => l.id === 61);

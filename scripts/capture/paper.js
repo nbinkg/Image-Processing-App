@@ -87,7 +87,7 @@ export function resolveCase({ id, params }) {
   };
 }
 export const excluded = [0, 416, 512, 512];
-export function png(bytes) {
+export function png(bytes, width = 512, height = 512) {
   if (
     bytes.length < 33 ||
     bytes.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a"
@@ -95,21 +95,21 @@ export function png(bytes) {
     throw Error("BLOCKED_PNG");
   if (
     bytes.length > 8 * 1024 * 1024 ||
-    bytes.readUInt32BE(16) !== 512 ||
-    bytes.readUInt32BE(20) !== 512
+    bytes.readUInt32BE(16) !== width ||
+    bytes.readUInt32BE(20) !== height
   )
     throw Error("BLOCKED_DIMENSIONS");
   const im = decode(bytes, { checkCrc: true });
   if (im.depth !== 8 || ![3, 4].includes(im.channels))
     throw Error("BLOCKED_FORMAT");
-  const data = new Uint8ClampedArray(512 * 512 * 4).fill(255);
+  const data = new Uint8ClampedArray(width * height * 4).fill(255);
   if (im.channels === 3) {
     for (let i = 0, j = 0; i < data.length; i += 4, j += 3)
       data.set(im.data.subarray(j, j + 3), i);
   } else data.set(im.data);
   if (!data.every((v, i) => i % 4 !== 3 || v === 255))
     throw Error("BLOCKED_ALPHA");
-  return { width: 512, height: 512, data, channels: 4 };
+  return { width, height, data, channels: 4 };
 }
 export const regions = {
   main: [0, 0, 512, 416],

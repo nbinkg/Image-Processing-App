@@ -7,7 +7,9 @@ export function listing(dir) {
     .sort();
 }
 export function expectedDownload(file) {
-  return /^raster-chart-512-effectapp(?: \(\d+\))?\.png$/.test(file);
+  return /^raster-(?:chart-(?:512|256)|holdout)-effectapp(?: \(\d+\))?\.png$/.test(
+    file,
+  );
 }
 export function ready(dir) {
   const before = listing(dir);
@@ -54,8 +56,24 @@ export async function download(page, dir, attempt, timeout = 23000) {
         (stat.birthtimeMs > 0 && stat.birthtimeMs < started)
       )
         throw Error("BLOCKED_STALE_FILE");
-      const stamp = file + ":" + stat.size + ":" + stat.mtimeMs;
+      const stamp = [
+        file,
+        stat.dev,
+        stat.ino,
+        stat.birthtimeMs,
+        stat.size,
+        stat.mtimeMs,
+      ].join(":");
       if (stamp === prior) {
+        if (attempt.stem && !file.startsWith(attempt.stem + "-effectapp"))
+          throw Error("BLOCKED_SOURCE");
+        attempt.receipt = {
+          created: stat.birthtimeMs,
+          modified: stat.mtimeMs,
+          bytes: stat.size,
+          device: stat.dev,
+          inode: stat.ino,
+        };
         attempt.file = file;
         return fs.readFileSync(path.join(dir, file));
       }
