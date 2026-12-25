@@ -158,6 +158,11 @@ test("White consumers and original Teal retain saved pixels under matching font 
     const prior = structuredClone(node);
     for (const l of prior.layers)
       if (l.id === 76 && l.operatorVersion === 4) delete l.operatorVersion;
+    // Pre-CAP119 White consumers had unmarked gradients and paper Fill.
+    for (const l of prior.layers) {
+      if (l.id === 11 || l.id === 13) delete l.operatorVersion;
+      if (l.id === 13) l.params.Mode = "Fill";
+    }
     // CAP110 graphs used Dither v3 and the stored, unconverted slot params.
     for (const l of prior.layers)
       if (l.id === 30) {

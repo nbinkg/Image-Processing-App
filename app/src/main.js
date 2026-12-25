@@ -1446,7 +1446,11 @@ function gradientStops(p) {
       }));
 }
 function rampCSS(stops) {
-  const sample = gradient(stops, get().params.Interpolation);
+  const sample = gradient(
+    stops,
+    get().params.Interpolation,
+    operatorFlags(get())?.gradientTable,
+  );
   return (
     "linear-gradient(90deg," +
     Array.from(
@@ -2627,6 +2631,18 @@ import { toolTabs, included } from "./inspector.js";
 // Keep the broad storage contract for saved Raster controls. A fresh
 // instrument uses the observed panel travel, including normalized dispersion.
 function panelControl(l, key, c) {
+  if (l.id === 13) {
+    if (operatorFlags(l)?.thresholdInk) {
+      if (key === "Distance") return { ...c, unit: "/255" };
+      if (key === "Offset")
+        return { ...c, min: Math.min(l.params.Offset, 0), unit: "" };
+      if (key === "Outline")
+        return { ...c, max: Math.max(10, l.params.Outline) };
+    } else if (!l.operatorVersion) {
+      if (key === "Mode" || key === "OutlineType")
+        return { ...c, options: c.options.slice(0, 3) };
+    }
+  }
   // Native Noise has hundredths. Retain the extended travel when a
   // saved Raster value exceeds 3, without changing the storage schema.
   if (

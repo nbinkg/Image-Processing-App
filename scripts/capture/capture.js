@@ -55,20 +55,26 @@ export async function capture(root, data, todo, finish, save, options = {}) {
       if (profile) profile.initialCanvas = size;
     }
     if (profile) profile.openMs = Math.round(performance.now() - started);
+    const adapter = options.adapter;
     let added = false;
     for (const row of todo) {
       current = row;
       if (row.target.mode && !added) {
         phase = "add";
         const t = performance.now();
-        await (row.target.effect === "Dither"
-          ? addDither(page, !!profile)
-          : row.target.effect === "Noise"
-            ? addNoise(page)
-            : paper(page));
+        await (adapter
+          ? adapter.add(page, row.target)
+          : row.target.effect === "Dither"
+            ? addDither(page, !!profile)
+            : row.target.effect === "Noise"
+              ? addNoise(page)
+              : paper(page));
         if (profile) {
-          await settle(page, (s) => verify(s, row.target, false));
-          profile.defaults = await schema(page);
+          await settle(
+            page,
+            adapter ? undefined : (s) => verify(s, row.target, false),
+          );
+          profile.defaults = await (adapter?.read ?? schema)(page);
           profile.addMs = Math.round(performance.now() - t);
         }
         added = true;
@@ -76,11 +82,9 @@ export async function capture(root, data, todo, finish, save, options = {}) {
       phase = row.id + "-edit";
       const edit = performance.now();
       if (profile) {
-        const { state, preview, ms, frames } = await configure(
-          page,
-          row.target,
-          settle,
-        );
+        const { state, preview, ms, frames } = await (
+          adapter?.configure ?? configure
+        )(page, row.target, settle);
         row.readback = state;
         row.profile = {
           preview,
@@ -122,8 +126,8 @@ export async function capture(root, data, todo, finish, save, options = {}) {
       const t = performance.now();
       const bytes = await exportPNG(page, downloads, attempt);
       if (profile) row.profile.downloadMs = Math.round(performance.now() - t);
-      const after = await snapshot(page);
-      verify(after, row.target);
+      const after = await (adapter?.read ?? snapshot)(page);
+      (adapter?.verify ?? verify)(after, row.target);
       if (digest(after) !== attempt.state) throw Error("BLOCKED_CHANGED_STATE");
       attempt.afterState = digest(after);
       attempt.fileSHA = sha(bytes);

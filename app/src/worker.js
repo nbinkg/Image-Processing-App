@@ -39,6 +39,7 @@ async function bundle({ entry, end, limit = 512 * 1024 * 1024 }) {
 }
 import { pixels, output } from "./io.js";
 import { render, crop, alignDraftPalettes } from "./render.js";
+import { operatorFlags } from "./graph.js";
 import { specs } from "./spec.js";
 import { shrink } from "./proxy.js";
 let last, small, smallKey;
@@ -83,6 +84,12 @@ function proxy(src, g, assets) {
       else
         for (let [key, c] of Object.entries(specs[l.id].controls)) {
           if (
+            // v2 repeats thresholds in tone space. Only outline width is spatial.
+            !(
+              l.id === 13 &&
+              (key === "Distance" || key === "Offset") &&
+              operatorFlags(l)?.thresholdInk
+            ) &&
             !(l.id === 55 && ["PatternSize", "FiberLength"].includes(key)) &&
             !(key === "Scale" && [44, 65, 75].includes(l.id)) &&
             !(l.id === 20 && l.params.RelativeScale && key === "Size") &&

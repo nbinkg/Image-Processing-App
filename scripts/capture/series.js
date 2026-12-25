@@ -19,7 +19,7 @@ export function halfChart(bytes) {
   return Buffer.from(encode({ width: 256, height: 256, data }));
 }
 
-export function assertReceipt(row, bytes) {
+export function assertReceipt(row, bytes, check = verify) {
   const a = row.attempts[0],
     r = a?.receipt,
     start = Date.parse(a?.started);
@@ -40,7 +40,7 @@ export function assertReceipt(row, bytes) {
     sha(bytes) !== a.fileSHA
   )
     throw Error("BLOCKED_RECEIPT");
-  verify(row.readback, row.target);
+  check(row.readback, row.target);
   if (
     a.state !== row.expectedState ||
     a.afterState !== a.state ||
@@ -48,8 +48,8 @@ export function assertReceipt(row, bytes) {
   )
     throw Error("BLOCKED_STATE");
 }
-export function accept(row, bytes, prior) {
-  assertReceipt(row, bytes);
+export function accept(row, bytes, prior, check) {
+  assertReceipt(row, bytes, check);
   const { width, height, excludedXYXY } = row.size;
   const im = png(bytes, width, height, row.size.allowAlpha === true),
     hash = sha(bytes),
@@ -165,7 +165,7 @@ export function series(parent, root, kind) {
 }
 export function openSeries(
   root,
-  { kind, input, bytes, cases, prior = [], chrome, source },
+  { kind, input, bytes, cases, prior = [], chrome, source, check },
 ) {
   const plan = digest(cases);
   const manifest = path.join(root, "manifest.json"),
@@ -198,7 +198,7 @@ export function openSeries(
     throw Error("BLOCKED_PLAN");
   const completed = [...prior];
   const finish = (dir, d, row, bytes) => {
-    const output = accept(row, bytes, completed),
+    const output = accept(row, bytes, completed, check),
       file = path.join(dir, output.file);
     if (row.status === "COMPLETE") {
       if (digest(row.output) !== digest(output))

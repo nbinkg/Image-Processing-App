@@ -171,3 +171,7 @@ Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white10
 [Báo cáo](../../../../qa/v101/capture118.md) · [Ledger 77 ID](../../../../qa/v101/ledger118.csv). Dùng `npm run qa:wave -- --scope=30,76 --checks` sau build. 75 effect có khảo sát Add và một thay đổi qua UI, 63 ghép được ít nhất một field để sàng lọc. Dither và Noise dùng 125 PNG cũ, thêm 3 PNG Free Dither. Đã xác minh kích thước canvas lúc Add ảnh hưởng palette trên permute512. Draft dùng palette đúng input layer khi đủ checkpoint, 7/7 ca giữ bảng màu, còn fallback khi thiếu prefix. Không đổi thuật toán full. 310/310 buffer local và 54 graph × 4 fixture khớp CAP117. Kiểm build, browser, offline, alpha, project cũ, Echo và ba đường Teal. Kết quả này chưa chứng minh parity native.
 
 QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../../../../.private/cap118/qa.log). 216 unit tại thời điểm chạy suite, file wave 4/4 sau bổ sung test màu ẩn. Chạy lại từ cache 310 ca mất 12,19 s. Không publish.
+
+### CAP119 · Color Matrix, Gradient Map và Threshold
+
+[Report](../../../../qa/v101/capture119.md) · [38 ca](../../../../qa/v101/metrics119.csv). Đổi Add/Reset Matrix, revision 2 Gradient OKLCH và Threshold, mapping Threshold theo instance. 23 ROI exact, 15 ROI tối đa một mức/kênh. 140 lần mở graph cũ giữ RGBA. 222 unit, E2E, offline và 12 PNG UI qua. Chưa xác minh native toàn stack. Không publish.

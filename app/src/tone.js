@@ -132,11 +132,13 @@ function polarColor(hex) {
   const [L, a, b] = lab(...rgb(hex).map((x) => linear[x]));
   return [L, Math.hypot(a, b), Math.atan2(b, a)];
 }
-function perceptual(a, b, t) {
+function perceptual(a, b, t, table) {
   const L = mix(a[0], b[0], t),
     C = mix(a[1], b[1], t);
-  const h0 = a[1] < 1e-5 ? b[2] : a[2],
-    h1 = b[1] < 1e-5 ? h0 : b[2];
+  // Paired ramps through black show a hue sweep instead of inheriting
+  // the adjacent stop hue. Keep the original gamut compression for v1.
+  const h0 = !table && a[1] < 1e-5 ? b[2] : a[2],
+    h1 = !table && b[1] < 1e-5 ? h0 : b[2];
   const h = h0 + t * Math.atan2(Math.sin(h1 - h0), Math.cos(h1 - h0));
   const ab = Math.cos(h),
     bb = Math.sin(h);
@@ -154,7 +156,7 @@ function perceptual(a, b, t) {
   };
   const outside = (x) => x.some((v) => v < -1e-6 || v > 1.000001);
   let out = linearRGB(C);
-  if (outside(out)) {
+  if (!table && outside(out)) {
     let lo = 0,
       hi = C;
     for (let i = 0; i < 14; i++) {
@@ -166,8 +168,38 @@ function perceptual(a, b, t) {
   }
   return out.map((x) => encode(clamp(x)));
 }
-export function gradient(stops, model = "sRGB") {
+export function gradient(stops, model = "sRGB", table = false) {
   if (model === "OKLCH") {
+    function point(u, i, polar, table) {
+      if (i <= 0 || i === stops.length)
+        return rgb(stops[i === 0 ? 0 : stops.length - 1].color);
+      const a = stops[i - 1],
+        b = stops[i],
+        v = (u - a.at) / (b.at - a.at);
+      const f =
+        v < a.mid ? (0.5 * v) / a.mid : 1 - (0.5 * (1 - v)) / (1 - a.mid);
+      return perceptual(
+        polar[i - 1],
+        polar[i],
+        a.mode === "Smooth"
+          ? f * f * (3 - 2 * f)
+          : a.mode === "Constant"
+            ? Math.round(f)
+            : f,
+        table,
+      );
+    }
+    if (table) {
+      const lut = new Uint8ClampedArray(256 * 3);
+      const polar = stops.map((s) => polarColor(s.color));
+      let i = 0;
+      for (let n = 0; n < 256; n++) {
+        const t = n / 255;
+        while (i < stops.length && stops[i].at < t) i++;
+        lut.set(point(t, i, polar, true), 3 * n);
+      }
+      return (t, k) => lut[3 * Math.min(255, Math.floor(clamp(t) * 256)) + k];
+    }
     const polar = stops.map((s) => polarColor(s.color)),
       cache = new Map();
     return (t, k) => {
@@ -175,27 +207,7 @@ export function gradient(stops, model = "sRGB") {
       if (!cache.has(q)) {
         const u = q / 4096,
           i = stops.findIndex((s) => s.at >= u);
-        if (i <= 0)
-          cache.set(q, rgb(stops[i < 0 ? stops.length - 1 : 0].color));
-        else {
-          const a = stops[i - 1],
-            b = stops[i],
-            v = (u - a.at) / (b.at - a.at),
-            f =
-              v < a.mid ? (0.5 * v) / a.mid : 1 - (0.5 * (1 - v)) / (1 - a.mid);
-          cache.set(
-            q,
-            perceptual(
-              polar[i - 1],
-              polar[i],
-              a.mode === "Smooth"
-                ? f * f * (3 - 2 * f)
-                : a.mode === "Constant"
-                  ? Math.round(f)
-                  : f,
-            ),
-          );
-        }
+        cache.set(q, point(u, i, polar, false));
       }
       return cache.get(q)[k];
     };
@@ -544,6 +556,7 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
                 mid: 0.5,
               })),
           p.Interpolation,
+          p.gradientTable,
         )
       : null;
   const heat =
@@ -604,7 +617,14 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
         val *= curves[2][j] / 127.5;
       }
     }
-    if (id === 11)
+    if (id === 11 && p.gradientTable) {
+      const phase = t * p.Repeat + p.Shift;
+      // Four sampled wraps switch at period + .001, without shifting later bins.
+      t =
+        phase > 0.999 && Math.abs(phase - Math.round(phase)) < 0.001
+          ? 1
+          : phase - Math.floor(phase);
+    } else if (id === 11)
       t = p.Shift || p.Repeat !== 1 ? (t * p.Repeat + p.Shift + 1) % 1 : t;
     if (id === 12) {
       if (p.Reverse) t = 1 - t;

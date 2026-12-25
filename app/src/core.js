@@ -80,6 +80,103 @@ export function transfer(points, method) {
   }
   return table;
 }
+// Normalized float32 products and byte thresholds do not round the
+// same way at equality. Keep the dot reduction in one sum.
+const thresholdRGB = [0.299, 0.587, 0.114].map((weight) =>
+  Float32Array.from(
+    { length: 256 },
+    (_, k) => Math.fround(k / 255) * Math.fround(weight),
+  ),
+);
+const thresholdByte = Math.fround(1 / 255);
+// CAP119. Compare encoded luma before rounding. A crossing inks both
+// adjacent pixels. Outline then expands that mask, including in Fill.
+function thresholdInk(src, out, w, h, p) {
+  const paper = rgb(p.Paper),
+    ink = rgb(p.Ink);
+  const edge = p.Mode === "Edge" || p.Mode === "Source Edge";
+  const preserve = p.Mode.startsWith("Source ");
+  const radius = Math.min(8, p.Outline);
+  const n = w * h,
+    mask = new Uint8Array(n);
+  const count = edge ? Math.abs(p.Offset) : 0;
+  const [red, green, blue] = thresholdRGB;
+  const step = Math.max(1, p.Distance);
+  const cuts = Float32Array.from(
+    { length: 2 * count + 1 },
+    (_, i) => (p.Threshold + (i - count) * step) * thresholdByte,
+  );
+  for (let j = 0, i = 0; j < n; j++, i += 4) {
+    const y = Math.fround(red[src[i]] + green[src[i + 1]] + blue[src[i + 2]]);
+    const v = src[i + 3] === 255 ? y : 1 + ((y - 1) * src[i + 3]) / 255;
+    if (!count) mask[j] = +(v < cuts[0]);
+    else {
+      let index = 0;
+      while (index < cuts.length && v >= cuts[index]) index++;
+      mask[j] = index;
+    }
+  }
+  const base = edge ? new Uint8Array(n) : mask;
+  if (edge)
+    for (let j = 0; j < n; j++) {
+      const x = j % w,
+        c = mask[j];
+      base[j] = +(
+        (x > 0 && mask[j - 1] !== c) ||
+        (x < w - 1 && mask[j + 1] !== c) ||
+        (j >= w && mask[j - w] !== c) ||
+        (j < n - w && mask[j + w] !== c)
+      );
+    }
+  // Horizontal distance capped at radius+1, then the appropriate
+  // cross-section of a square, disc or diamond on adjacent rows.
+  let dx, span;
+  if (radius) {
+    dx = new Uint8Array(n);
+    span = Array.from({ length: radius + 1 }, (_, y) =>
+      p.OutlineType === "Round"
+        ? Math.floor(Math.sqrt(radius * radius - y * y))
+        : p.OutlineType === "Diamond"
+          ? radius - y
+          : radius,
+    );
+    for (let start = 0; start < n; start += w) {
+      let d = radius + 1;
+      for (let j = start; j < start + w; j++)
+        dx[j] = d = base[j] ? 0 : Math.min(radius + 1, d + 1);
+      d = radius + 1;
+      for (let j = start + w - 1; j >= start; j--)
+        dx[j] = d = Math.min(dx[j], d + 1);
+    }
+  }
+  const outer = ink.map((c, k) =>
+    Math.round(paper[k] * (1 - p.OutlineStrength) ** 2 + c * p.OutlineStrength),
+  );
+  for (let j = 0, i = 0; j < n; j++, i += 4) {
+    let color = base[j] ? ink : null;
+    if (!color && radius)
+      for (let delta = -radius; delta <= radius; delta++) {
+        const a = j + delta * w;
+        if (a >= 0 && a < n && dx[a] <= span[Math.abs(delta)]) {
+          color = outer;
+          break;
+        }
+      }
+    if (
+      edge &&
+      ((p.OutlineType === "Inside" && !mask[j]) ||
+        (p.OutlineType === "Outside" && mask[j]))
+    )
+      color = null;
+    if (!color && preserve) continue;
+    const c = color || paper;
+    out[i] = c[0];
+    out[i + 1] = c[1];
+    out[i + 2] = c[2];
+  }
+  return out;
+}
+
 export function core(id, src, w, h, p) {
   let out = src.slice(),
     at = (x, y) =>
@@ -102,6 +199,7 @@ export function core(id, src, w, h, p) {
       for (let k = 0; k < 3; k++)
         out[i + k] = channels[k][Math.round(master[src[i + k]])];
   } else if (id === 13) {
+    if (p.thresholdInk) return thresholdInk(src, out, w, h, p);
     const visibleLuma = (i) => 255 + ((lum(src, i) - 255) * src[i + 3]) / 255;
     let dark = rgb(p.Ink),
       paper = rgb(p.Paper),

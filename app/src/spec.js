@@ -782,6 +782,8 @@ extend(75, {
   InternalBlend: opt("Normal|Hard Light|Screen|Multiply|Overlay"),
 });
 export function inactive(id, key, p) {
+  if (id === 13 && key === "Paper" && p.Mode.startsWith("Source "))
+    return "Source modes preserve the input outside the ink. Choose Fill or Edge for a paper background.";
   if (id === 43 && p.SizeMode === "Range" && key === "Pitch")
     return "Range uses density in cells per short side.";
 
@@ -1761,3 +1763,37 @@ specs[42].description =
   "Refract a bounded glass surface with dispersion, reflection and lens sampling.";
 specs[40].description =
   "Radial red and blue offsets around an optical center. Directional controls are Raster extras.";
+
+// CAP119. Explicit Add/Reset state. Serialized parameters remain authoritative.
+for (const [key, value] of Object.entries({
+  RR: -0.5,
+  RG: 1.6,
+  RB: 0.33,
+  GR: -0.75,
+  GG: -1.4,
+  GB: 1.8,
+  BR: 0.8,
+  BG: -1,
+  BB: 1,
+  OffsetR: 1.35,
+  OffsetG: 1.3,
+  OffsetB: -0.2,
+}))
+  specs[6].controls[key].value = value;
+for (const [key, value] of Object.entries({
+  Shadows: "#ff0000",
+  Middle: "#000000",
+  Highlights: "#0080ff",
+}))
+  specs[11].controls[key].value = value;
+const thresholdControls = specs[13].controls;
+choices(13, "Mode", "Source Fill|Source Edge");
+choices(13, "OutlineType", "Round|Diamond");
+thresholdControls.Mode.value = "Source Fill";
+thresholdControls.Ink.value = "#000000";
+thresholdControls.Outline.value = 0;
+thresholdControls.Distance.max = 50;
+for (const k of ["Distance", "Offset"])
+  thresholdControls[k].any = [["Mode", "Edge", "Contour", "Source Edge"]];
+for (const k of ["Outline", "OutlineType", "OutlineStrength"])
+  delete thresholdControls[k].any;

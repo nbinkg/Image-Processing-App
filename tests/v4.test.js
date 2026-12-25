@@ -332,7 +332,7 @@ test("smooth masks restrict edited ROI through subtract, intersect and invert", 
       graph([
         layer(
           13,
-          { Threshold: 100 },
+          { Mode: "Fill", Outline: 0, Threshold: 100 },
           {
             masks: [
               m,

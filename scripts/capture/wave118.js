@@ -4,6 +4,7 @@ import { createCanvas, ImageData } from "@napi-rs/canvas";
 import { execFileSync } from "node:child_process";
 import { chart, sha, digest, png } from "./paper.js";
 import { cachedFrame } from "./evaluate.js";
+import { existing, rasterState, keys, response } from "./solo119.js";
 import { archive, experiment } from "./study117.js";
 import { studySeries } from "./noise.js";
 import { viewportCase } from "./viewport118.js";
@@ -108,7 +109,7 @@ function run(e, key, source, g, ref, hash, cut, role, extra = {}) {
     block: record.metrics.block,
   });
   const file = root + key + ".png";
-  if (!hit || !fs.existsSync(file) || !before || before.hash !== hash) {
+  if (!hit || !fs.existsSync(file) || before?.hash !== hash) {
     const w = out.width,
       c = createCanvas(2 * w, cut),
       ctx = c.getContext("2d");
@@ -120,12 +121,14 @@ function run(e, key, source, g, ref, hash, cut, role, extra = {}) {
       );
     fs.writeFileSync(file, c.toBuffer("image/png"));
   }
-  return record;
+  return { record, out };
 }
 async function native(e) {
   const noise = e.id === 76;
   const all = [];
-  if (noise) {
+  const solo = Object.hasOwn(keys, e.id);
+  if (solo) all.push(...existing(e.id));
+  else if (noise) {
     for (const t of [
       "astro",
       "components",
@@ -157,6 +160,13 @@ async function native(e) {
       if (fs.existsSync(".private/capture/dither118-" + t + "/manifest.json"))
         all.push(viewportCase(t));
   }
+  const bases = new Map();
+  if (solo)
+    all.sort(
+      (a, b) =>
+        Number(b.data.cases[0].id === "add") -
+        Number(a.data.cases[0].id === "add"),
+    );
   for (const { root: folder, data } of all) {
     const { width: w, height: h, file } = data.input;
     const read = (f) => png(fs.readFileSync(folder + "/" + f), w, h, true);
@@ -167,33 +177,41 @@ async function native(e) {
         continue;
       }
       const t = row.target,
-        key = folder.split("/").at(-1) + "-" + row.id;
-      const params = noise
-        ? t.graph.layers[0]?.params
-        : ditherSettings(
-            {
-              Palette: t.edit ? "Custom" : t.palette,
-              Swatches: t.edit ? t.swatches : [],
-              Scale: t.step,
-              Strength: t.strength,
-              Colors: t.colors,
-              Gamma: t.gamma,
-            },
-            t,
-          );
-      const g = graph(t.mode ? [layer(e.id, params, { uid: "solo" })] : []);
+        key = folder.split("/").at(-1) + (solo ? "" : "-" + row.id);
+      const mapped = solo ? rasterState(t) : null;
+      const params = mapped
+        ? mapped.params
+        : noise
+          ? t.graph.layers[0]?.params
+          : ditherSettings(
+              {
+                Palette: t.edit ? "Custom" : t.palette,
+                Swatches: t.edit ? t.swatches : [],
+                Scale: t.step,
+                Strength: t.strength,
+                Colors: t.colors,
+                Gamma: t.gamma,
+              },
+              t,
+            );
+      const g = graph(
+        t.mode
+          ? [layer(e.id, params, { ...mapped?.wrapper, uid: "solo" })]
+          : [],
+      );
       const colors =
         !noise && t.palette === "Adaptive" && !t.edit
           ? row.readback.controls[4].inputs
               .slice(0, t.colors)
               .map((x) => x.value)
           : null;
-      const rec = run(
+      const reference = read(row.output.file);
+      const { record: rec, out } = run(
         e,
         key,
         source,
         g,
-        read(row.output.file),
+        reference,
         row.output.sha256,
         row.size.excludedXYXY[1],
         "NATIVE_ROI",
@@ -205,6 +223,25 @@ async function native(e) {
           receipt: row.key,
         },
       );
+      if (solo) {
+        const cut = row.size.excludedXYXY[1],
+          pair = { native: reference, local: out };
+        const base = bases.get(rec.input);
+        if (row.id === "add") bases.set(rec.input, pair);
+        else if (base) {
+          const delta = response(base, pair, cut);
+          Object.assign(rec, delta);
+          if (row.id === "edit") e.pngEdit = delta;
+        }
+        let peak = 0;
+        for (let i = 0; i < w * cut * 4; i++)
+          peak = Math.max(peak, Math.abs(out.data[i] - reference.data[i]));
+        rec.maxChannel = peak;
+        if (peak > 1) {
+          rec.severity = "REVIEW";
+          rec.priority = Math.max(1, rec.priority);
+        }
+      }
       if (colors)
         rec.paletteMatch = String(colors) === String(rec.palettes.solo);
     }
@@ -290,7 +327,7 @@ for (const id of ids) {
     }
   } else
     e.screen = e.legacy === "Ngoài still" ? "OUTSIDE_STILL" : "MISSING_SCREEN";
-  if (id === 30 || id === 76) await native(e);
+  if (id === 30 || id === 76 || Object.hasOwn(keys, id)) await native(e);
   const rows = report.rows.filter((r) => r.id === id);
   e.native = rows.filter((r) => r.role === "NATIVE_ROI").length;
   e.status =
@@ -408,16 +445,24 @@ const columns = [
   "field",
   "sameNumericBounds",
   "unstable",
-  "response",
+  "previewResponse",
+  "pngNativePixels",
+  "pngRasterPixels",
+  "pngResponseMAE",
+  "pngMaxChannel",
   "verifiedPNG",
   "representative",
+  "role",
   "risk",
   "mechanism",
   "regression",
 ];
 const lines = report.ledger.map((e) => {
   const top = report.rows.find((r) => r.key === e.top);
-  const delta = report.rows.filter((r) => r.id === e.id);
+  const rows = report.rows.filter((r) => r.id === e.id);
+  const delta = rows.filter((r) =>
+    ["UNCHANGED", "CHANGED_REVIEW"].includes(r.regression),
+  );
   return [
     e.id,
     e.ref,
@@ -434,12 +479,17 @@ const lines = report.ledger.map((e) => {
     e.map?.sameBounds,
     e.uncertainPreview,
     e.response,
+    e.pngEdit?.nativePixels,
+    e.pngEdit?.localPixels,
+    e.pngEdit?.responseMAE,
+    e.pngEdit ? Math.max(...rows.map((r) => r.maxChannel ?? 0)) : undefined,
     e.native,
     e.top,
+    top?.role,
     top?.severity,
     top?.mechanism,
     !delta.length
-      ? "NOT_RUN"
+      ? "UNBASELINED"
       : delta.filter((r) => r.regression === "UNCHANGED").length +
         "/" +
         delta.length +
@@ -476,7 +526,14 @@ if (
   process.exitCode = 1;
 if (!report.rows.length) console.warn("BLOCKED_REFERENCE: no paired images");
 if (args.includes("--checks")) {
-  if (chosen.has(30)) {
+  const solos = ids.filter((id) => Object.hasOwn(keys, id));
+  if (report.rows.some((row) => row.maxChannel > 1)) {
+    console.error(
+      "CAP119 paired ROI exceeds the observed one-code envelope. Review native comparisons.",
+    );
+    process.exitCode = 1;
+  }
+  if (chosen.has(30) || solos.length) {
     const built = fs.statSync("Raster.html").mtimeMs;
     if (
       Object.keys(lock.engine).some(
@@ -489,6 +546,11 @@ if (args.includes("--checks")) {
     ["tests/wave118.test.js"],
     ["tests/consumers118.js", root, ...ids.map(String)],
   ];
+  if (solos.length)
+    tasks.push(
+      ["tests/solo119.test.js"],
+      ["tests/solo119-browser.js", ...solos.map(String)],
+    );
   if (chosen.has(30))
     tasks.push(["tests/draft118.js"], ["tests/dither115-browser.js"]);
   const results = [];

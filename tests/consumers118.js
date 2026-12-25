@@ -8,8 +8,10 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import originals from "../app/src/originals.json" with { type: "json" };
-const head = "1b4d5b25ed1e6ded86ed83a7cfe026b9474c88c6",
-  root = ".private/cap118/head/";
+const ids = process.argv.slice(3).map(Number);
+// A target outside this wave may still share a preset with the new operators.
+const head = "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
+  root = ".private/cap119/head/";
 for (const entry of execFileSync("git", ["ls-tree", "-r", head, "app/src"], {
   encoding: "utf8",
 })
@@ -28,8 +30,7 @@ const old = (
     with: { type: "json" },
   })
 ).default;
-const ids = process.argv.slice(3).map(Number),
-  rows = [];
+const rows = [];
 const fixtures = [...inputs, fixture(96, 81, 1), fixture(113, 85, 2)];
 for (const { node, ref } of [
   ...prior,
@@ -48,18 +49,44 @@ for (const { node, ref } of [
     catalog.find((p) => p.ref === ref)?.node ??
       originals.port["preset:teal and peach"],
   ]);
-  const row = { ref, old: sha(g), fresh: sha(current), states: [] };
+  // Allow only CAP119 operator changes on fresh graphs. Restoring their
+  // original nodes must restore every byte in the original render.
+  const restored = structuredClone(current);
+  const scope = [];
+
+  for (const [i, l] of restored.layers[0].layers.entries()) {
+    if (![6, 11, 13].includes(l.id)) continue;
+    const oldNode = node.layers[i];
+    assert.equal(l.id, oldNode.id);
+    assert.equal(l.slot, oldNode.slot);
+    if (l.enabled && l.id !== 6) scope.push(l.slot);
+    if (l.id !== 6) {
+      delete l.operatorVersion;
+      l.params = structuredClone(oldNode.params);
+    }
+  }
+  assert.deepEqual(restored, g, ref);
+  const reopened = unpack(
+    JSON.parse(JSON.stringify(pack(current, { name: "fixture.png" }))),
+  ).g;
+  const row = { ref, scope, old: sha(g), fresh: sha(current), states: [] };
   for (const src of fixtures) {
     const a = sha(before(src, g).data),
       saved = sha(render(src, load).data),
       fresh = sha(render(src, current).data);
+    assert.equal(sha(render(src, reopened).data), fresh, ref);
+    if (scope.length) assert.equal(sha(render(src, restored).data), a, ref);
     row.states.push({ input: sha(src.data), a, saved, fresh });
   }
   rows.push(row);
 }
 write(process.argv[2] + "consumers.json", { head, ids, rows });
 const failures = rows
-  .filter((x) => x.states.some((z) => z.a !== z.saved || z.a !== z.fresh))
+  .filter((x) =>
+    x.states.some(
+      (z) => z.a !== z.saved || (!x.scope.length && z.a !== z.fresh),
+    ),
+  )
   .map((x) => x.ref);
 console.log(
   "Consumer graphs",

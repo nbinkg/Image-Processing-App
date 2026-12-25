@@ -84,7 +84,14 @@ test("all modules visible RGBA invariant under hidden values, exact bypass and z
 test("W3C SetLum clips white, hard mix is binary and used five times", () => {
   const d = src(1, 1, () => [255, 0, 0, 255]);
   assert.deepEqual(
-    [...fx(d, 13, { Threshold: 0, Paper: "#ffffff" }, { blend: "Luminosity" })],
+    [
+      ...fx(
+        d,
+        13,
+        { Mode: "Fill", Outline: 0, Threshold: 0, Paper: "#ffffff" },
+        { blend: "Luminosity" },
+      ),
+    ],
     [255, 255, 255, 255],
   );
   assert.deepEqual(

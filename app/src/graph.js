@@ -37,6 +37,16 @@ const common = (name) => ({
 // shorthand for "latest". A readable revision need not be the Add default.
 // These policies are also used to resolve the actual CPU feature switches.
 const revisions = {
+  11: {
+    standard: 2,
+    readable: [2],
+    feature: (_, p) => p.Interpolation === "OKLCH" && "gradientTable",
+  },
+  13: {
+    standard: 2,
+    readable: [2],
+    feature: (_, p) => p.Mode !== "Contour" && "thresholdInk",
+  },
   19: { standard: 3, readable: [3], feature: () => "nonnegativeScreen" },
   23: { standard: 2, readable: [2], preMarker: true },
   24: {
@@ -452,6 +462,7 @@ export function unpack(data) {
               l.params[k] = structuredClone(
                 {
                   0: { Model: "Classic" },
+                  6: { OffsetR: 0, OffsetG: 0, OffsetB: 0 },
                   2: { Interpolation: "Legacy" },
                   30: { Distance: "Indexed" },
                   11: { Interpolation: "sRGB" },
