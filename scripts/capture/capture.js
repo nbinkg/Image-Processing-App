@@ -5,6 +5,7 @@ import {
   openChart,
   paper,
   addNoise,
+  addDither,
   snapshot,
   configure,
   verify,
@@ -33,13 +34,18 @@ export async function capture(root, data, todo, finish, save) {
     for (const row of todo) {
       current = row;
       if (row.target.mode && !added) {
-        await (row.target.effect === "Noise" ? addNoise(page) : paper(page));
+        await (row.target.effect === "Dither"
+          ? addDither(page)
+          : row.target.effect === "Noise"
+            ? addNoise(page)
+            : paper(page));
         added = true;
       }
       row.readback = await configure(page, row.target);
       if (row.expectedState && digest(row.readback) !== row.expectedState)
         throw Error("BLOCKED_PAIR_STATE");
-      if (data.kind === "noise111") row.expectedState ??= digest(row.readback);
+      if (["noise111", "dither115"].includes(data.kind))
+        row.expectedState ??= digest(row.readback);
       row.status = "VERIFIED_UI";
       row.reason = null;
       save(root, data);

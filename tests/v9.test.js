@@ -25,7 +25,12 @@ test("Dither Indexed respects actual cardinality on empty / uniform / two-bin in
       data: Uint8ClampedArray.of(20, 40, 60, 255, 255, 255, 255, 125),
     },
   ]) {
-    const l = layer(30, { Distance: "Indexed", Colors: 18 }, { uid: "d" }),
+    // Keep the v9 first-cell threshold explicit. Fresh Pattern 0 is seeded now.
+    const l = layer(
+        30,
+        { Distance: "Indexed", Colors: 18, Pattern: "Bayer" },
+        { uid: "d" },
+      ),
       palettes = {};
     const out = render(input, graph([l]), null, {}, null, { palettes }).data;
     assert.equal(palettes.d.length, input.width);
@@ -93,7 +98,9 @@ test("Echo gray 128 uses panel curves, Gameboy keeps four independent inks", () 
     String(out),
   );
   const l = recipe(40).layers[1];
-  assert.equal(l.params.Scale, 3);
+  // Panel step 3 is four rendered pixels. Old saved graphs retain 3 px.
+  assert.equal(l.params.Scale, 4);
+  assert.equal(l.params.Pattern, "Bayer");
   assert.deepEqual(l.params.Swatches, [
     "#0f0f0f",
     "#465d84",

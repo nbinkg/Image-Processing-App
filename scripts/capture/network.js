@@ -2,11 +2,23 @@
 import fs from "node:fs";
 import path from "node:path";
 import { attach, exclusive, home } from "./session.js";
-import { openChart, paper, addNoise, snapshot } from "./ui.js";
+import {
+  openChart,
+  paper,
+  addNoise,
+  snapshot,
+  addDither,
+  selectDitherPalette,
+} from "./ui.js";
 import { chart, sha } from "./paper.js";
 import { write } from "./store.js";
 const noise = process.argv.includes("--noise");
-const dir = noise ? ".private/cap111" : ".private/cap110";
+const dither = process.argv.includes("--dither");
+const dir = dither
+  ? ".private/cap115"
+  : noise
+    ? ".private/cap111"
+    : ".private/cap110";
 fs.mkdirSync(dir, { recursive: true });
 async function observe(browser, disable) {
   const page = await browser.contexts()[0].newPage(),
@@ -122,10 +134,12 @@ async function observe(browser, disable) {
       phase = "upload";
     });
     await checkpoint();
-    if (hover || noise) {
+    if (hover || noise || dither) {
       const card = page
         .locator(".card__name:visible")
-        .filter({ hasText: noise ? /^noise$/i : /^paper scan$/i });
+        .filter({
+          hasText: dither ? /^dither$/i : noise ? /^noise$/i : /^paper scan$/i,
+        });
       phase = "scroll";
       await card.scrollIntoViewIfNeeded();
       await checkpoint();
@@ -134,6 +148,38 @@ async function observe(browser, disable) {
       await checkpoint();
     }
     phase = "add";
+    if (dither) {
+      await addDither(page);
+      data.add = await snapshot(page);
+      await checkpoint();
+      data.palettes = [data.add];
+      phase = "palettes";
+      for (let i = 1; i <= 12; i++) {
+        await selectDitherPalette(page, i);
+        data.palettes.push(await snapshot(page));
+      }
+      await checkpoint();
+      phase = "patterns";
+      const pattern = page
+        .locator(".aside_controls .param-control:visible")
+        .nth(2)
+        .locator("input[type=range]");
+      data.patterns = [];
+      for (let i = 0; i <= 22; i++) {
+        if (i) await pattern.press("ArrowRight");
+        await page.waitForTimeout(95);
+        data.patterns.push(await pattern.inputValue());
+      }
+      await checkpoint();
+      phase = "edit";
+      const controls = page.locator(".aside_controls .param-control:visible");
+      await controls.nth(5).locator("input[type=range]").press("Home");
+      await controls.nth(4).locator("input[type=color]").nth(1).fill("#128d48");
+      await selectDitherPalette(page, 0);
+      data.edited = await snapshot(page);
+      await checkpoint();
+      return;
+    }
     if (noise) {
       await addNoise(page);
       data.add = await snapshot(page);

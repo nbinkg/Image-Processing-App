@@ -1,3 +1,4 @@
+import { ditherSettings } from "./dither.js";
 import contract from "./recipe-settings.json" with { type: "json" };
 import {
   layer,
@@ -62,7 +63,11 @@ export function resolveFactory(ref, book = contract, action = "add") {
       delete state.legacy10;
     }
     const resolved =
-      id === 76 && instance ? { ...priorNoiseDefaults, ...params } : params;
+      id === 30 && instance
+        ? ditherSettings(params, s.observed)
+        : id === 76 && instance
+          ? { ...priorNoiseDefaults, ...params }
+          : params;
     const node = layer(id, resolved, {
       ...state,
       ...(instance ? { slot } : {}),
@@ -81,6 +86,10 @@ export function resolveFactory(ref, book = contract, action = "add") {
         },
       ]),
     );
+    if (id === 30 && s.observed && node.operatorVersion === 4) {
+      for (const k of ["Pattern", "Distance", "Scale"])
+        fields[k].source = "CAP115_PANEL_MAPPING_APPROX";
+    }
     trace.push({
       slot,
       operator,
@@ -94,7 +103,16 @@ export function resolveFactory(ref, book = contract, action = "add") {
       material,
       palette: s.palette,
     });
-    for (let warning of s.warnings ?? []) warnings.push({ slot, warning });
+    for (let warning of s.warnings ?? [])
+      warnings.push({
+        slot,
+        warning:
+          id === 30 &&
+          s.observed &&
+          warning === "Pattern, distance, pixel step unverified"
+            ? "CAP115 solo mapping. Preset state unverified"
+            : warning,
+      });
     return node;
   }
   const index = names[1].findIndex((r) => r[2] === ref);

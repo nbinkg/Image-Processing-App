@@ -112,6 +112,7 @@ test("new download with the same PNG or RGBA only accepted for an explicit state
 import { inputs, sha as hash, reopen } from "./operators/contract.js";
 import { graph } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
+import book from "../app/src/recipe-settings.json" with { type: "json" };
 import { catalog } from "../app/src/recipes.js";
 import originals from "../app/src/originals.json" with { type: "json" };
 import baseline from "../qa/v101/operators/baseline.json" with { type: "json" };
@@ -157,6 +158,13 @@ test("White consumers and original Teal retain saved pixels under matching font 
     const prior = structuredClone(node);
     for (const l of prior.layers)
       if (l.id === 76 && l.operatorVersion === 4) delete l.operatorVersion;
+    // CAP110 graphs used Dither v3 and the stored, unconverted slot params.
+    for (const l of prior.layers)
+      if (l.id === 30) {
+        l.operatorVersion = 3;
+        const s = book.presets[ref].slots[l.slot];
+        Object.assign(l.params, s.params);
+      }
     const g = graph([prior]),
       saved = reopen(g);
     const expected = baseline.groups.find((x) => x.ref === ref);

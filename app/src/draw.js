@@ -1,3 +1,4 @@
+import { namedInks } from "./dither.js";
 function ranked(score) {
   const tile = new Float32Array(64);
   Array.from(tile, (_, i) => i)
@@ -33,6 +34,7 @@ export function adaptivePalette(
   legacy = false,
   compact = false,
   legacy11 = false,
+  rangeAxis = false,
 ) {
   const bins = new Map();
   const stable = !legacy && !legacy11;
@@ -47,7 +49,7 @@ export function adaptivePalette(
     let bin = bins.get(key);
     // Only a new distinct colour can overflow the exact histogram.
     if (!compact && !legacy && bins.size >= 65536 && (!stable || !bin))
-      return adaptivePalette(data, count, false, true, legacy11);
+      return adaptivePalette(data, count, false, true, legacy11, rangeAxis);
     if (!bin) bins.set(key, (bin = [0, 0, 0, 0, key]));
     if (stable) {
       if (a === 255) opaque = true;
@@ -64,8 +66,12 @@ export function adaptivePalette(
       squares = [0, 0, 0];
     for (const v of list) {
       for (let c = 0; c < 3; c++) {
-        lo[c] = Math.min(lo[c], v[c] / v[3]);
-        hi[c] = Math.max(hi[c], v[c] / v[3]);
+        // Measure compact range in bucket coordinates. Sub-bin centroids
+        // still determine the means, but cannot break a range tie.
+        const coord =
+          rangeAxis && compact ? (v[4] >> (10 - 5 * c)) & 31 : v[c] / v[3];
+        lo[c] = Math.min(lo[c], coord);
+        hi[c] = Math.max(hi[c], coord);
         sum[c] += v[c];
         squares[c] += (v[c] * v[c]) / v[3];
       }
@@ -81,7 +87,11 @@ export function adaptivePalette(
       span = Math.max(...spans);
     return {
       list,
-      axis: spans.indexOf(span),
+      // v4 splits the broadest RGB range, prioritizing green on ties.
+      // Keep the variance-weighted box selection, independent of the split axis.
+      axis: rangeAxis
+        ? [1, 0, 2].reduce((a, b) => (hi[b] - lo[b] > hi[a] - lo[a] ? b : a))
+        : spans.indexOf(span),
       weight: sum[3],
       score: span * sum[3],
       mean: sum.slice(0, 3).map((v) => Math.round(v / sum[3])),
@@ -160,6 +170,16 @@ export function resolvePalette(p, d) {
 
       a = palette[0];
       b = palette.at(-1);
+    } else if (
+      (p.dither4 || !swatches[p.Palette]) &&
+      Object.hasOwn(namedInks, p.Palette)
+    ) {
+      palette = namedInks[p.Palette]
+        .split(" ")
+        .slice(0, p.Colors)
+        .map((v) => rgb("#" + v));
+      a = palette[0];
+      b = palette.at(-1);
     } else if (swatches[p.Palette]) {
       const base = swatches[p.Palette].split(" ").map((v) => rgb("#" + v));
       palette = Array.from({ length: p.Colors }, (_, i) => {
@@ -177,7 +197,14 @@ export function resolvePalette(p, d) {
     }
   }
   if (p.Palette === "Adaptive")
-    palette = adaptivePalette(d, p.Colors, p.legacy10, false, p.legacy11);
+    palette = adaptivePalette(
+      d,
+      p.Colors,
+      p.legacy10,
+      false,
+      p.legacy11,
+      p.dither4,
+    );
   if (p.Palette === "Adaptive v7") {
     let samples = [];
     const stride = Math.max(1, Math.ceil(d.length / (4 * 32000)));
@@ -216,6 +243,33 @@ function oklab(r, g, b) {
     return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   };
   return lab(lin(r), lin(g), lin(b));
+}
+// CAP115 • geometry and tonal amplitudes measured on independent ramps.
+// Rank the two lattices analytically. Ties and random phases are approximate.
+const dotScreen = ranked((x, y) => {
+  const a = Math.abs(x - 1.5),
+    b = Math.abs(y - 1.5);
+  const dx = Math.min(a, 8 - a),
+    dy = Math.min(b, 8 - b);
+  return Math.min(dx * dx + dy * dy, (4 - dx) ** 2 + (4 - dy) ** 2);
+});
+function screenValue(pattern, u, v, q, seed) {
+  switch (pattern) {
+    case "Random":
+      return rand(u, v, seed);
+    case "Staggered dots":
+      return dotScreen[(v % 8) * 8 + (u % 8)];
+    case "Checker":
+      return (u + v) % 2 ? 0.7 : 0.3;
+    case "Bayer":
+      return q - 0.5 / 16;
+    case "Bayer 8":
+      return threshold(pattern, u, v, q) - 0.5 / 64;
+    case "Bayer 16":
+      return threshold(pattern, u, v, q) - 0.5 / 256;
+    default:
+      return threshold(pattern, u, v, q);
+  }
 }
 export function bitmap(id, d, w, h, p, onPalette) {
   let o = d.slice(),
@@ -258,7 +312,8 @@ export function bitmap(id, d, w, h, p, onPalette) {
     ({ palette, a, b } = resolvePalette(p, d));
     // Quantize against the same RGB8 stops the inspector exposes. Otherwise
     // an unexpanded custom ramp silently falls back to encoded projection.
-    if (p.resolveRamp && !palette) palette = paletteHex(p, null, a, b).map(rgb);
+    if ((p.resolveRamp || p.dither4) && !palette)
+      palette = paletteHex(p, null, a, b).map(rgb);
     if (
       palette &&
       (p.Palette === "Custom" ||
@@ -276,12 +331,24 @@ export function bitmap(id, d, w, h, p, onPalette) {
   }
   const labs =
     p.Distance === "OKLab" && palette ? palette.map((c) => oklab(...c)) : null;
+  // Luma and Indexed are Raster extensions with their historical transfer.
+  const calibrated = p.dither4 && !["Luma", "Indexed"].includes(p.Distance);
+  const centered = calibrated && n > 1;
   const levels = palette?.map((c) => lum(c, 0));
   const gamma =
     id === 30 && palette && p.Distance !== "Indexed"
       ? Float64Array.from(
           { length: 256 },
           (_, i) => (p.Invert ? 1 - i / 255 : i / 255) ** (1 / p.Gamma),
+        )
+      : null;
+  // Equal coverage gives quarter-byte increments. Keep fractional samples
+  // through gamma. The unequal-alpha case below uses the full ratio.
+  const quarters =
+    centered && n % 2 === 0
+      ? Float64Array.from(
+          { length: 1021 },
+          (_, i) => (p.Invert ? 1 - i / 1020 : i / 1020) ** (1 / p.Gamma),
         )
       : null;
   for (let y = 0, i = 0; y < h; y++)
@@ -428,41 +495,102 @@ export function bitmap(id, d, w, h, p, onPalette) {
         );
       }
       if (id === 30 && palette && p.Distance !== "Indexed") {
-        const f =
-          p.Pattern === "Random"
+        const f = calibrated
+          ? screenValue(p.Pattern, u, v, q, p.Seed)
+          : p.Pattern === "Random"
             ? rand(u, v, p.Seed)
             : threshold(p.Pattern, u, v, q);
-        const offset = ((f - 0.5) * p.Strength) / p.Colors;
+        const offset = ((f - 0.5) * p.Strength) / (calibrated ? 10 : p.Colors);
         const luma = p.Distance === "Luma",
           grey = luma
             ? 255 * ((p.Invert ? 1 - t : t) ** (1 / p.Gamma) + offset)
             : 0;
-        const r = 255 * (gamma[d[j]] + offset),
-          g = 255 * (gamma[d[j + 1]] + offset),
-          b = 255 * (gamma[d[j + 2]] + offset);
-        const pixel = labs ? oklab(r, g, b) : null;
+        let r = gamma[d[j]],
+          g = gamma[d[j + 1]],
+          b = gamma[d[j + 2]];
+        if (centered) {
+          // Pixel centers in a full cell. Clamp only the trailing partial
+          // cell. Transparent taps cannot contribute hidden RGB.
+          const cx = Math.min(w - 1, x + Math.floor((n - 1) / 2)),
+            cy = Math.min(h - 1, y + Math.floor((n - 1) / 2)),
+            dx = n % 2 === 0 && cx + 1 < w ? 4 : 0,
+            dy = n % 2 === 0 && cy + 1 < h ? w * 4 : 0,
+            a0 = (cy * w + cx) * 4;
+          const a1 = a0 + dx,
+            a2 = a0 + dy,
+            a3 = a2 + dx;
+          const m0 = d[a0 + 3],
+            m1 = d[a1 + 3],
+            m2 = d[a2 + 3],
+            m3 = d[a3 + 3],
+            mass = m0 + m1 + m2 + m3;
+          if (mass === 1020 && quarters) {
+            r = quarters[d[a0] + d[a1] + d[a2] + d[a3]];
+            g = quarters[d[a0 + 1] + d[a1 + 1] + d[a2 + 1] + d[a3 + 1]];
+            b = quarters[d[a0 + 2] + d[a1 + 2] + d[a2 + 2] + d[a3 + 2]];
+          } else if (mass) {
+            const gain = 1 / (mass * 255),
+              power = 1 / p.Gamma;
+            const sr =
+                (d[a0] * m0 + d[a1] * m1 + d[a2] * m2 + d[a3] * m3) * gain,
+              sg =
+                (d[a0 + 1] * m0 +
+                  d[a1 + 1] * m1 +
+                  d[a2 + 1] * m2 +
+                  d[a3 + 1] * m3) *
+                gain,
+              sb =
+                (d[a0 + 2] * m0 +
+                  d[a1 + 2] * m1 +
+                  d[a2 + 2] * m2 +
+                  d[a3 + 2] * m3) *
+                gain;
+            r = (p.Invert ? 1 - sr : sr) ** power;
+            g = (p.Invert ? 1 - sg : sg) ** power;
+            b = (p.Invert ? 1 - sb : sb) ** power;
+          }
+        }
+        r = 255 * (r + offset);
+        g = 255 * (g + offset);
+        b = 255 * (b + offset);
         let best = Infinity,
-          color;
-        for (let k = 0; k < palette.length; k++) {
-          const ink = palette[k],
-            dr = (r - ink[0]) ** 2,
-            dg = (g - ink[1]) ** 2,
-            db = (b - ink[2]) ** 2;
-          const err = labs
-            ? (labs[k][0] - pixel[0]) ** 2 +
-              (labs[k][1] - pixel[1]) ** 2 +
-              (labs[k][2] - pixel[2]) ** 2
-            : luma
+          index = 0;
+        if (labs) {
+          const pixel = oklab(r, g, b);
+          for (let k = 0; k < labs.length; k++) {
+            const ink = labs[k];
+            const err =
+              (ink[0] - pixel[0]) ** 2 +
+              (ink[1] - pixel[1]) ** 2 +
+              (ink[2] - pixel[2]) ** 2;
+            if (err < best) {
+              best = err;
+              index = k;
+            }
+          }
+        } else {
+          for (let k = 0; k < palette.length; k++) {
+            const ink = palette[k],
+              dr = (r - ink[0]) ** 2,
+              dg = (g - ink[1]) ** 2,
+              db = (b - ink[2]) ** 2;
+            const err = luma
               ? (grey - levels[k]) ** 2
               : p.Distance === "RGB"
                 ? dr + dg + db
-                : dr * 0.213 + dg * 0.715 + db * 0.072;
-          if (err < best) {
-            best = err;
-            color = ink;
+                : p.dither4
+                  ? dr * 0.299 + dg * 0.587 + db * 0.114
+                  : dr * 0.213 + dg * 0.715 + db * 0.072;
+            if (err < best) {
+              best = err;
+              index = k;
+            }
           }
         }
-        o.set(color, i);
+        const color = palette[index];
+        o[i] = color[0];
+        o[i + 1] = color[1];
+        o[i + 2] = color[2];
         continue;
       }
       if (id === 30) {
@@ -808,6 +936,9 @@ export function threshold(pattern, x, y, q) {
     b = (y % 8) - 3.5,
     frac = (t) => t - Math.floor(t);
   switch (pattern) {
+    case "Oblique":
+      // Dominant frequencies on the two axes of the gray-step chart.
+      return frac(0.469 * x + 0.168 * y);
     case "Staggered dots":
       return staggered[(y % 8) * 8 + (x % 8)];
     case "Cross grid":

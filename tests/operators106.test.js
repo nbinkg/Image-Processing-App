@@ -70,7 +70,7 @@ test("actual CPU dispatch honors scoped modes and mixed legacy wrappers, archive
     [76, { Size: 0.5 }, "fineNoise"],
     [70, { Samples: 3, Box: false }, "centeredZoom"],
     [75, { Source: "Base", Rotation: 90 }, "exactRotation"],
-    [30, { Palette: "Custom", Swatches: [] }, "resolveRamp"],
+    [30, { Palette: "Custom", Swatches: [] }, "dither4"],
     [24, { Composite: "Screen" }, "nonnegativeScreen"],
     [19, { Composite: "Screen" }, "nonnegativeScreen"],
   ]) {
@@ -106,6 +106,11 @@ test("actual CPU dispatch honors scoped modes and mixed legacy wrappers, archive
       probe(layer(id, p, { operatorVersion: undefined })),
     );
   }
+  assert.equal(
+    probe(layer(30, { Palette: "Custom" }, { operatorVersion: 3 })).flags
+      .resolveRamp,
+    true,
+  );
   for (const id of [23, 24, 30]) {
     assert.equal(
       probe(layer(id, {}, { operatorVersion: undefined })).flags.legacy11,

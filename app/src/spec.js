@@ -1735,7 +1735,13 @@ for (const k of ["Red", "Green", "Blue"]) {
   specs[8].controls[k].value = 1;
 }
 choices(30, "Distance", "OKLab");
-initial(30, { Distance: "OKLab" });
+choices(
+  30,
+  "Palette",
+  "Imperial|Galaxy|Sepia|Monochrome|Wildberry|Crystals|Faded|Sunny",
+);
+choices(30, "Pattern", "Oblique");
+initial(30, { Distance: "OKLab", Pattern: "Random" });
 extend(23, { HighlightBoost: n(0), ColorAmount: n(1) }, 11);
 extend(
   20,

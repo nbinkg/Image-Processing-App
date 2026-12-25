@@ -46,11 +46,16 @@ const revisions = {
     feature: (v) => v === 3 && "nonnegativeScreen",
   },
   30: {
-    standard: 3,
-    readable: [2, 3],
+    standard: 4,
+    readable: [2, 3, 4],
     preMarker: true,
     feature: (v, p) =>
-      v === 3 && p.Palette === "Custom" && !p.Swatches.length && "resolveRamp",
+      v === 4
+        ? "dither4"
+        : v === 3 &&
+          p.Palette === "Custom" &&
+          !p.Swatches.length &&
+          "resolveRamp",
   },
   // White and fine grain v2 are scoped approvals, not general defaults.
   // White v3–v5 are opt-in measurements only.

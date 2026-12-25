@@ -138,11 +138,11 @@ try {
   await ready();
   const initial = await project();
   await click('[data-path="0.1"] [data-op=select]');
-  assert.equal(initial.layers[0].layers[1].params.Scale, 3);
+  assert.equal(initial.layers[0].layers[1].params.Scale, 4);
   const applied = await project();
-  assert.equal(applied.layers[0].layers[1].params.Scale, 3);
+  assert.equal(applied.layers[0].layers[1].params.Scale, 4);
   await png(
-    "Gameboy camera observed step",
+    "Gameboy camera pixelStep 3 maps to 4 px",
     hash(render(src, unpack(applied).g).data),
   );
   assert.deepEqual((await project()).layers, initial.layers);

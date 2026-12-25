@@ -150,7 +150,7 @@ test("Dither on neutral colors uses OKLab lightness for implicit and explicit ra
     assert.equal(out.data.filter((v, i) => v !== expected.data[i]).length, 0);
   }
 });
-test("Dither uses top left cell, nearest RGB and encoded luma, gamma and destination coverage", () => {
+test("Dither v3 uses top left cell, nearest RGB and encoded luma, gamma and destination coverage", () => {
   const p = {
     ...custom,
     Colors: 2,
@@ -160,7 +160,10 @@ test("Dither uses top left cell, nearest RGB and encoded luma, gamma and destina
   const cb = image(9, 9, (x, y) =>
     gray(((x + y) % 2) * 255, x === 0 && y === 0 ? 0 : 255),
   );
-  let out = run(cb, 30, { ...p, Scale: 2 });
+  const out = render(
+    cb,
+    graph([layer(30, { ...p, Scale: 2 }, { operatorVersion: 3 })]),
+  );
   assert.equal(pixel(out, 0)[3], 0);
   assert.deepEqual(pixel(out, 1), gray(255));
   assert.deepEqual(pixel(out, 3, 3), gray(0));

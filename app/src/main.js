@@ -50,6 +50,7 @@ import {
   unpack,
   timeline,
   resetOperator,
+  operatorFlags,
   mask,
   modes,
   validate,
@@ -966,6 +967,7 @@ function saveLocal(index = -1) {
   };
 }
 $("bookmark").onclick = () => saveLocal();
+import { ditherStep } from "./dither.js";
 import observedDither from "./observed-dither.json" with { type: "json" };
 import observedKnots from "./observed-knots.json" with { type: "json" };
 import originalBook from "./originals.json" with { type: "json" };
@@ -2387,8 +2389,15 @@ const modeTitle = {
   history: "Simulated history",
   motion: "Motion only",
 };
+function measuredDither(l) {
+  const params = observedDither[l.slot];
+  return operatorFlags(l)?.dither4 ? ditherStep(params) : params;
+}
+function inspectorPalette(p) {
+  return staticPalette({ ...p, ...operatorFlags(get()) });
+}
 function swatches(p) {
-  if (!p.Palette.startsWith("Adaptive")) return staticPalette(p);
+  if (!p.Palette.startsWith("Adaptive")) return inspectorPalette(p);
   const committed = trial?.draft || history.value,
     assets = usedAssets(committed.g);
   return lastFull &&
@@ -2477,10 +2486,11 @@ function sampleOption(key, value, p) {
     const colors =
       value === "Custom" && p.Palette !== "Custom"
         ? swatches(p)
-        : staticPalette({ ...p, Palette: value });
+        : inspectorPalette({ ...p, Palette: value });
     return paletteBar(value === p.Palette ? swatches(p) : colors);
   }
-  const id = key + value;
+  const flags = operatorFlags(get());
+  const id = key + value + (flags?.dither4 ? ":4" : ":old");
   if (!thumbs.has(id)) {
     const c = document.createElement("canvas"),
       w = (c.width = 96),
@@ -2493,6 +2503,7 @@ function sampleOption(key, value, p) {
     }
     const settings = {
       ...defaults(30),
+      ...flags,
       Palette: "Mono",
       Scale: 1,
       Gamma: 1,
@@ -2778,7 +2789,7 @@ function inspectorFields(spec, l, p) {
       "Try observed knots · approx.",
     );
   if (l.id === 30 && Object.hasOwn(observedDither, l.slot)) {
-    const values = observedDither[l.slot];
+    const values = measuredDither(l);
     if (Object.keys(values).some((k) => values[k] !== p[k])) {
       html += btn(
         "observedDither",
@@ -3123,7 +3134,7 @@ $("inspector").onclick = catchIt((e) => {
       a.id === 30 &&
       Object.hasOwn(observedDither, a.slot)
     )
-      Object.assign(a.params, observedDither[a.slot]);
+      Object.assign(a.params, measuredDither(a));
     if (action === "unmask") a.masks.splice(+key, 1);
     if (action === "point" || action === "deletePoint") {
       let arr = a.params[key.split(".")[1]];

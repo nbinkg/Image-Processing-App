@@ -24,6 +24,21 @@ const noiseFields = [
 ];
 export function expected(item) {
   if (!item.mode) return [];
+  if (item.effect === "Dither") {
+    const { pattern, index, colors, distance, strength, gamma, step } = item;
+    return [
+      "Normal",
+      100,
+      pattern,
+      index,
+      null,
+      colors,
+      distance,
+      strength,
+      gamma,
+      step,
+    ];
+  }
   const p = item.graph.layers[0].params;
   const layer = item.graph.layers[0];
   const noise = item.effect === "Noise";
@@ -119,19 +134,50 @@ export function verify(state, item, checkValues = true) {
   if (!item.mode) return;
   const l = state.layerState[0];
   const noise = item.effect === "Noise";
+  const dither = item.effect === "Dither";
   if (
-    l.name !== (noise ? "noise" : "paper scan") ||
+    l.name !== (dither ? "dither" : noise ? "noise" : "paper scan") ||
     l.eye !== "Hide layer" ||
     l.group ||
     l.masks
   )
     throw Error("BLOCKED_LAYER");
   for (const [i, row] of state.controls.entries()) {
-    if (row.label !== (noise ? noiseFields : fields)[i] || row.order !== i)
+    if (
+      row.label !== (dither ? ditherFields : noise ? noiseFields : fields)[i] ||
+      row.order !== i
+    )
       throw Error("BLOCKED_LAYOUT");
     if (!i) {
       if (row.text !== "Blend\nNormal" || row.inputs.length)
         throw Error("BLOCKED_BLEND");
+      continue;
+    }
+    if (dither && i === 3) {
+      if (
+        row.inputs.length !== 1 ||
+        row.inputs[0].type !== "range" ||
+        row.inputs[0].disabled ||
+        (checkValues &&
+          (+row.inputs[0].value !== item.index ||
+            row.text !== "Color Palette\n" + item.palette))
+      )
+        throw Error("BLOCKED_PALETTE");
+      continue;
+    }
+    if (dither && i === 4) {
+      if (
+        row.inputs.length !== 18 ||
+        row.inputs.some(
+          (s, j) =>
+            s.type !== "color" ||
+            !/^#[0-9a-f]{6}$/i.test(s.value) ||
+            (checkValues &&
+              (s.disabled !== j >= item.colors ||
+                (item.swatches?.[j] && s.value !== item.swatches[j]))),
+        )
+      )
+        throw Error("BLOCKED_SWATCHES");
       continue;
     }
     if (
@@ -151,6 +197,11 @@ export async function configure(page, item) {
   verify(state, item, false);
   const values = expected(item);
   for (let i = 1; i < values.length; i++) {
+    if (item.effect === "Dither" && i === 3) {
+      await selectDitherPalette(page, item.index);
+      continue;
+    }
+    if (item.effect === "Dither" && i === 4) continue;
     if (state.controls[i].inputs.every((v) => Number(v.value) === values[i]))
       continue;
     const input = page
@@ -161,6 +212,10 @@ export async function configure(page, item) {
     await input.press("Enter");
     await input.press("Tab");
     await page.waitForTimeout(160);
+  }
+  if (item.edit) {
+    const colors = page.locator(panel).nth(4).locator("input[type=color]");
+    for (const [i, v] of item.swatches.entries()) await colors.nth(i).fill(v);
   }
   await page.waitForTimeout(800);
   const a = await snapshot(page);
@@ -227,3 +282,34 @@ export async function paper(page) {
   await page.locator(panel).nth(8).waitFor();
   await page.waitForTimeout(400);
 }
+
+export async function addDither(page) {
+  await page
+    .locator(".card__name:visible")
+    .filter({ hasText: /^dither$/i })
+    .click();
+  await page.locator(panel).nth(9).waitFor();
+  await page.waitForTimeout(800);
+}
+export async function selectDitherPalette(page, index) {
+  const slider = page.locator(panel).nth(3).locator("input[type=range]");
+  const delta = index - Number(await slider.inputValue());
+  for (let i = 0; i < Math.abs(delta); i++)
+    await slider.press(delta < 0 ? "ArrowLeft" : "ArrowRight");
+  await page.waitForTimeout(300);
+  if (Number(await slider.inputValue()) !== index)
+    throw Error("BLOCKED_PALETTE");
+}
+
+const ditherFields = [
+  "Blend",
+  "Opacity",
+  "pattern type",
+  "Color Palette",
+  "Palette",
+  "color count",
+  "distance mode",
+  "dither strength",
+  "gamma",
+  "pixelStep",
+];

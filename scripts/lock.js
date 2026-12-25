@@ -12,6 +12,7 @@ export const lock = {
       "tone",
       "spatial",
       "draw",
+      "dither",
       "blur",
       "spec",
       "graph",

@@ -119,6 +119,21 @@ export function checkCatalog() {
             s.params,
           );
         }
+        if (id === 30 && s.observed) {
+          expected.Scale = [0, 1, 2, 4, 8][s.params.Scale];
+          expected.Pattern = {
+            0: "Random",
+            1: "Bayer 16",
+            3: "Oblique",
+            5: "Bayer",
+            6: "Bayer 8",
+            17: "Checker",
+            21: "Staggered dots",
+          }[s.observed.pattern];
+          expected.Distance = ["RGB", "Perceptual", "OKLab"][
+            s.observed.distance
+          ];
+        }
         if (s.paletteId) expected.Swatches = book.palettes[s.paletteId];
         assert.deepEqual(p, expected, slot);
         for (const [k, v] of Object.entries(s.wrapper))

@@ -153,3 +153,7 @@ Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white10
 ### CAP114 · Noise v4 mặc định
 
 [Đối chứng và kết quả](../../../../qa/v101/capture114.md). Bật v4 qua registry cho Add, Reset và 41 slot thuộc 38 preset. Echo giữ v2. 9 PNG Free mới gồm 6 ảnh chân dung và 3 chart. Size 3 vẫn hơi nhẹ hơn mẫu. Đã kiểm 45 test, web và offline, PNG tải thật, 126 phép so graph cũ, 112 kết quả replay CAP113. Benchmark một worker 1536×2048, trung vị draft 17,0 ms và full 213,9 ms. Giữ spatial kernel, graph cũ và ba Teal. Không xác nhận parity từng preset.
+
+### CAP115 · Shared Dither v4
+
+[Đo và giới hạn](../../../../qa/v101/capture115.md). Registry v4 cho Add, Reset và 17 slot mới. Đã xác nhận 26 PNG Free solo, 11 ROI_EXACT, 43 test chọn lọc, 25 lượt PNG offline, 60/60 replay giữ RGBA cũ. Adaptive còn khác màu và pha, full p50 tăng 15,4 ms. Noise v4 giữ nguyên, backlog Size lớn và CPU full.

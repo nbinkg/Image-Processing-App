@@ -9,13 +9,16 @@ import { file } from "./echo/fixtures.js";
 import { sha } from "../scripts/capture/paper.js";
 import { noisePlan } from "../scripts/capture/noise.js";
 import { write } from "../scripts/capture/store.js";
+const dither = process.argv.includes("--dither115");
 const cap113 = process.argv.includes("--cap113");
 const cap114 = process.argv.includes("--cap114");
-const dir = cap114
-  ? ".private/cap114/"
-  : cap113
-    ? ".private/cap113/"
-    : ".private/cap112/";
+const dir = dither
+  ? ".private/cap115/"
+  : cap114
+    ? ".private/cap114/"
+    : cap113
+      ? ".private/cap113/"
+      : ".private/cap112/";
 fs.mkdirSync(dir, { recursive: true });
 const path = file(0),
   src = fs.readFileSync(path);
@@ -44,12 +47,23 @@ try {
       document.querySelector("#frame")?.dataset.resolution === "full",
   );
   const graph = noisePlan(512).cases[0].target.graph;
+  if (dither) {
+    const { layer } = await import("../app/src/graph.js");
+    graph.layers[0] = layer(30);
+  }
   if (cap114) {
     const { layer } = await import("../app/src/graph.js");
     graph.layers[0] = layer(76);
   }
-  for (const v of cap114 ? [1, 4] : cap113 ? [1, 2, 3, 4] : [1, 2, 3]) {
+  for (const v of dither
+    ? [3, 4]
+    : cap114
+      ? [1, 4]
+      : cap113
+        ? [1, 2, 3, 4]
+        : [1, 2, 3]) {
     const layer = graph.layers[0];
+    if (dither) layer.params.Pattern = v === 3 ? "Bayer" : "Random";
     if (v === 1) delete layer.operatorVersion;
     else layer.operatorVersion = v;
     const timing = await page.evaluate(
@@ -87,12 +101,13 @@ try {
           await time({ graph, options, full: cold.img });
           await time({ graph, options });
           const edited = structuredClone(graph);
+          const control = graph.layers[0].id === 30 ? "Gamma" : "Amount";
           const amounts = [-3, -2, -1, 1, 2].map((offset) =>
-            Number((graph.layers[0].params.Amount + offset / 100).toFixed(2)),
+            Number((graph.layers[0].params[control] + offset / 100).toFixed(2)),
           );
           let preview, exported, cached, draft;
           for (let i = 0; i < 5; i++) {
-            edited.layers[0].params.Amount = amounts[i];
+            edited.layers[0].params[control] = amounts[i];
             draft = await time({ graph: edited, draft: true });
             samples.draft.push(draft.ms);
             preview = await time({ graph: edited });
@@ -100,7 +115,10 @@ try {
             for (const msg of [draft, preview])
               if (
                 !msg.profile.some(
-                  (r) => r.id === 76 && r.backend === "CPU" && !r.hit,
+                  (r) =>
+                    r.id === graph.layers[0].id &&
+                    r.backend === "CPU" &&
+                    !r.hit,
                 )
               )
                 throw Error("unexpected cache hit");
