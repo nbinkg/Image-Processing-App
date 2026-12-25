@@ -274,7 +274,7 @@ function fineNoise(d, w, p) {
 // CAP111 statistical candidate, not the default. Filter a stationary field
 // in pixel coordinates. L2 normalization separates pitch from grain energy.
 // Only keep enough horizontally filtered rows for the next vertical pass.
-function grainRows(w, sigma, seed) {
+function grainRows(w, sigma, seed, fast = false) {
   const radius = Math.ceil(2.5 * sigma);
   const kernel = Float64Array.from({ length: 2 * radius + 1 }, (_, i) =>
     Math.exp(-0.5 * ((i - radius) / sigma) ** 2),
@@ -285,6 +285,28 @@ function grainRows(w, sigma, seed) {
   const pad = new Float32Array(w + 2 * radius),
     result = new Float32Array(w);
   let next = -radius;
+  // Most Noise layers use Size .5. Fuse the three vertical updates
+  // but preserve the intermediate Float32 stores from the general path.
+  if (fast && radius === 1) {
+    const [a, b, c] = kernel;
+    return (y) => {
+      while (next <= y + 1) {
+        const row = rows[(next + 1) % 3];
+        for (let x = 0; x < pad.length; x++)
+          pad[x] = rand(x - 1, next, seed) - 0.5;
+        for (let x = 0; x < w; x++)
+          row[x] = a * pad[x] + b * pad[x + 1] + c * pad[x + 2];
+        next++;
+      }
+      const top = rows[y % 3],
+        center = rows[(y + 1) % 3],
+        bottom = rows[(y + 2) % 3];
+      for (let x = 0; x < w; x++)
+        result[x] =
+          Math.fround(Math.fround(a * top[x]) + b * center[x]) + c * bottom[x];
+      return result;
+    };
+  }
   return (y) => {
     while (next <= y + radius) {
       const row = rows[(next + radius) % rows.length];
@@ -307,17 +329,106 @@ function grainRows(w, sigma, seed) {
   };
 }
 
+// CAP113, opt-in only. Empirical transfer on the *same* v3 grain field.
+// Power-domain gain is affine in Floor. At .25 the channel envelope
+// is flat. Larger floors are unverified except for the .30 endpoint.
+const noiseLight = Float64Array.from(
+  { length: 256 },
+  (_, v) => (v / 255) ** 2.2,
+);
+const noiseBoundary = Float64Array.from(
+  { length: 256 },
+  (_, v) => ((v + 0.5) / 255) ** 2.2,
+);
+const noiseBins = Uint8Array.from({ length: 8192 }, (_, v) =>
+  Math.round(255 * (v / 8192) ** (1 / 2.2)),
+);
+function noiseByte(x) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 255;
+  // The bin gives a lower bound, then exact half-byte cutoffs restore
+  // precision in deep shadows without per-channel exponentiation.
+  let v = noiseBins[(x * 8192) | 0];
+  while (x >= noiseBoundary[v]) v++;
+  return v;
+}
+// Residual fourth moments on unclipped patches are ~2 (mono) and
+// ~2.6 (independent). Shape marginal tails only, without new field
+// samples. Taper as the v3 filter broadens beyond the calibration size.
+function noiseTransfer(d, w, p, common, colors, mono, rgb) {
+  const taper = (0.5 / p.Size) ** 3;
+  const shape = (a) => {
+    const k = a * taper;
+    // x = uniform, centered with unit variance. E[x^4]=9/5,
+    // E[x^6]=27/7. Orthogonal cubic preserves variance after scaling.
+    const scale = 1 / Math.sqrt(1 + k * k * (27 / 7 - 1.8 ** 2));
+    const b = (1 - k * 1.8) * scale,
+      c = 12 * k * scale;
+    return (x) => x * (b + c * x * x);
+  };
+  const neutral = shape(0.07),
+    independent = shape(0.24);
+  const floor = Math.min(0.25, p.Floor);
+  const strength = Math.sqrt(12) * 0.35 * (2 ** p.Amount - 1);
+  const gain = noiseLight.map(
+    (x) => strength * (floor + (1 - 4 * floor) * x * (1 - x)),
+  );
+  const shoulder = (x) => {
+    const a = Math.min(1, x / 0.4);
+    return 1 - a * a * (3 - 2 * a);
+  };
+  const zones = Float64Array.from({ length: 1025 }, (_, j) => {
+    const t = j / 1024;
+    const z =
+      p.Mids +
+      (p.Shadows - p.Mids) * shoulder(t) +
+      (p.Highlights - p.Mids) * shoulder(1 - t);
+    return Math.max(0, z) ** 0.63;
+  });
+  const out = new Uint8ClampedArray(d.length);
+  for (let y = 0, i = 0; i < d.length; y++) {
+    const shared = common(y),
+      red = colors[0]?.(y),
+      green = colors[1]?.(y),
+      blue = colors[2]?.(y);
+    for (let x = 0; x < w; x++, i += 4) {
+      const r = d[i],
+        g = d[i + 1],
+        b = d[i + 2],
+        alpha = d[i + 3];
+      out[i + 3] = alpha;
+      if (!alpha) continue;
+      const z = zones[Math.round(lum(d, i) * (1024 / 255))];
+      const n = mono * neutral(shared[x]);
+      out[i] = noiseByte(
+        noiseLight[r] +
+          gain[r] * z * (n + (rgb ? rgb * independent(red[x]) : 0)),
+      );
+      out[i + 1] = noiseByte(
+        noiseLight[g] +
+          gain[g] * z * (n + (rgb ? rgb * independent(green[x]) : 0)),
+      );
+      out[i + 2] = noiseByte(
+        noiseLight[b] +
+          gain[b] * z * (n + (rgb ? rgb * independent(blue[x]) : 0)),
+      );
+    }
+  }
+  return out;
+}
+
 function correlatedNoise(d, w, p) {
   if (!p.Amount) return d;
-  const out = d.slice();
   // Approximate lag-1/2 at sizes 0.5, 1 and 2. Larger sizes are extrapolated.
   const sigma = 0.36 + 0.66 * (Math.sqrt(2 * p.Size) - 1);
-  const common = grainRows(w, sigma, p.Seed);
+  const common = grainRows(w, sigma, p.Seed, p.noiseTransfer);
   const colors = p.Chroma
-    ? [1, 2, 3].map((k) => grainRows(w, sigma, p.Seed + k))
+    ? [1, 2, 3].map((k) => grainRows(w, sigma, p.Seed + k, p.noiseTransfer))
     : [];
   const mono = (1 - p.Chroma) * (0.6 + 0.4 * Math.exp(-6 * (p.Size - 0.5)));
   const rgb = 0.67 * p.Chroma;
+  if (p.noiseTransfer) return noiseTransfer(d, w, p, common, colors, mono, rgb);
+  const out = d.slice();
   // The shared random field still has per-channel headroom on color patches.
   const strength = Math.sqrt(12) * 21 * p.Amount ** 1.36;
   const gain = Float64Array.from({ length: 256 }, (_, v) => {
@@ -350,7 +461,8 @@ function correlatedNoise(d, w, p) {
   return out;
 }
 function composeTone(id, d, w, h, p, base, assets, blend) {
-  if (id === 76 && p.correlatedNoise) return correlatedNoise(d, w, p);
+  if (id === 76 && (p.correlatedNoise || p.noiseTransfer))
+    return correlatedNoise(d, w, p);
   if (id === 76 && p.fineNoise) return fineNoise(d, w, p);
 
   let o = d.slice(),

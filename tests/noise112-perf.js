@@ -9,7 +9,8 @@ import { file } from "./echo/fixtures.js";
 import { sha } from "../scripts/capture/paper.js";
 import { noisePlan } from "../scripts/capture/noise.js";
 import { write } from "../scripts/capture/store.js";
-const dir = ".private/cap112/";
+const cap113 = process.argv.includes("--cap113");
+const dir = cap113 ? ".private/cap113/" : ".private/cap112/";
 fs.mkdirSync(dir, { recursive: true });
 const path = file(0),
   src = fs.readFileSync(path);
@@ -38,7 +39,7 @@ try {
       document.querySelector("#frame")?.dataset.resolution === "full",
   );
   const graph = noisePlan(512).cases[0].target.graph;
-  for (const v of [1, 2, 3]) {
+  for (const v of cap113 ? [1, 2, 3, 4] : [1, 2, 3]) {
     const layer = graph.layers[0];
     if (v === 1) delete layer.operatorVersion;
     else layer.operatorVersion = v;

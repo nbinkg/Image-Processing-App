@@ -7,7 +7,8 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 import { sha, chart, png } from "../scripts/capture/paper.js";
 const before = process.argv.includes("--before");
-const dir = ".private/cap112/";
+const v4 = process.argv.includes("--cap113");
+const dir = v4 ? ".private/cap113/" : ".private/cap112/";
 fs.mkdirSync(dir, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 try {
@@ -44,8 +45,12 @@ try {
     browser: browser.version(),
     rows: [],
   };
-  for (const size of [0.68, 1.49, 3, 9.5, 12]) {
+  for (const size of v4 ? [0.5, 0.68, 3] : [0.68, 1.49, 3, 9.5, 12]) {
     const l = { ...layer(76, { Size: size }), uid: "noise-size" };
+    if (v4) {
+      l.operatorVersion = 4;
+      Object.assign(l.params, { Amount: 2.17, Floor: 0.02 });
+    }
     const doc = pack(graph([l]), {
       name: "noise" + size + ".png",
       data: "data:image/png;base64," + bytes.toString("base64"),

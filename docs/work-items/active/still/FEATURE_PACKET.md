@@ -145,3 +145,7 @@ Baseline b5cee1b. [Kết quả và cách tái lập](../../../../qa/v101/white10
 ### CAP112 · Chốt Noise sau CAP111
 
 [Tám PNG mới và quyết định](../../../../qa/v101/capture112.md). Tại cde4ce0, v3 trong ngưỡng xám ở 5/7 ca mới. Chưa promote vì Amount cao và Floor, 36/40 layer Noise bật dùng Floor dương. Hai cỡ nguồn cùng xuất 576×720 cho residual gần trùng trên holdout. Sửa riêng slider Size và giữ miền lưu cũ. Đã kiểm 29 test chọn lọc, 5 project Size, build, web E2E, offline và benchmark một worker. Kết quả đối chứng CAP111 giữ nguyên.
+
+### CAP113 · Noise Floor và Amount cao
+
+[Phép đo, ảnh đối chứng riêng và giới hạn](../../../../qa/v101/capture113.md). Baseline 3ad06c1. Thêm 8 PNG Free, replay 26 reference Noise. V4 thử nghiệm dùng lại trường hạt v3, sửa transfer và clipping theo kênh. 20/21 ca trong ngưỡng xám, còn sai khác R−G ở Floor 0,30, vùng màu tại Amount 3 và ảnh thật Vintage. Chưa đổi mặc định, preset hay graph cũ. 40/40 test chọn lọc, 126/126 so graph cũ và ba look Teal, build, E2E web/offline, ba PNG v4 trong Chrome qua. Tối ưu full 189,2 → 130,3 ms trên một ảnh 1536×2048, giữ RGBA trong các phép thử.

@@ -122,10 +122,68 @@ export function followupPlan(photo) {
     : "CAP112 chart, CAP111 E anchor. Seed 27 local only.";
   return plan;
 }
+// CAP113. Floor runs against high (Amount 3), Amount against E.
+// Holdouts use complete catalog
+// parameters with the same single-layer wrapper. Seed is Raster-only.
+export function transferPlan(photo) {
+  const plan = followupPlan(photo);
+  const anchor = plan.cases[0];
+  if (
+    !photo &&
+    (anchor.id !== "high" || anchor.target.graph.layers[0].params.Amount !== 3)
+  )
+    throw Error("BLOCKED_ANCHOR");
+  const slot = (name) => {
+    const rows = resolveFactory("preset:" + name).node.layers.filter(
+      (l) => l.id === 76 && l.enabled,
+    );
+    if (rows.length !== 1) throw Error("BLOCKED_INSTANCE");
+    return rows[0].params;
+  };
+  const cases = photo
+    ? [
+        ["thermal", slot("thermal camera")],
+        ["vintage", slot("vintage print")],
+      ]
+    : [
+        ["floor02", { Floor: 0.02 }],
+        ["floor07", { Floor: 0.07 }],
+        ["floor30", { Floor: 0.3 }],
+        ["a170", { Amount: 1.7 }],
+        ["a217", { Amount: 2.17 }],
+        [
+          "pair",
+          {
+            Amount: slot("thermal camera").Amount,
+            Floor: slot("thermal camera").Floor,
+          },
+        ],
+      ];
+  plan.source = photo
+    ? "CAP113 held-out White107 at 576x720, isolated catalog Noise. Seed local only."
+    : "CAP113 chart, CAP111 E anchor, Seed local only.";
+  plan.cases = cases.map(([id, p]) => {
+    const { input, size } = anchor;
+    const target = structuredClone(anchor.target);
+    target.id = id;
+    Object.assign(target.graph.layers[0].params, p);
+    return {
+      id,
+      input,
+      size,
+      target,
+      key: digest([id, input, size, target]),
+      attempts: [],
+      status: "PENDING",
+    };
+  });
+  return plan;
+}
 export async function studySeries(root, arg) {
   if (arg === "512" || arg === "256") return noiseSeries(root, Number(arg));
   if (arg === "sweep") return openSeries(root, followupPlan());
-  if (arg !== "photo") throw Error("BLOCKED_PLAN");
+  if (arg === "transfer") return openSeries(root, transferPlan());
+  if (arg !== "photo" && arg !== "validation") throw Error("BLOCKED_PLAN");
   const { scaled, files } = await import("../../tests/white107/fixtures.js");
   const { default: archived } = await import(
     "../../qa/v101/white107/after.json",
@@ -133,5 +191,8 @@ export async function studySeries(root, arg) {
   );
   for (const i of [0, 1, 4])
     if (files[i].sha !== archived.files[i].sha) throw Error("BLOCKED_HOLDOUT");
-  return openSeries(root, followupPlan(scaled));
+  return openSeries(
+    root,
+    arg === "photo" ? followupPlan(scaled) : transferPlan(scaled),
+  );
 }

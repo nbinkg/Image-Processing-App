@@ -80,8 +80,9 @@ const revisions = {
       "exactRotation",
   },
   76: {
-    readable: [2, 3],
-    feature: (v) => (v === 3 ? "correlatedNoise" : "fineNoise"),
+    readable: [2, 3, 4],
+    feature: (v) =>
+      v === 4 ? "noiseTransfer" : v === 3 ? "correlatedNoise" : "fineNoise",
   },
 };
 export function operatorRevision(id, wrapper = {}) {
