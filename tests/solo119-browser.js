@@ -33,13 +33,17 @@ try {
   const bytes = ramp(),
     src = png(bytes);
   for (const [id, params] of [
+    [58, { Grain: 0.71 }],
+    [60, { Frequency: 121 }],
     [6, { RR: 0.06 }],
     [11, { Repeat: 3, Shift: 0.28 }],
     [13, { Mode: "Source Edge", Outline: 3, Offset: 1, Distance: 16 }],
   ]) {
     if (process.argv.length > 2 && !process.argv.slice(2).includes(String(id)))
       continue;
-    const doc = pack(graph([layer(id, params, { uid: "wave-" + id })]), {
+    const op = layer(id, params, { uid: "wave-" + id });
+    if ([58, 60].includes(id)) op.operatorVersion = 2;
+    const doc = pack(graph([op]), {
       name: id + ".png",
       data: "data:image/png;base64," + bytes.toString("base64"),
     });
@@ -74,11 +78,11 @@ try {
       assert.equal(sha(png(await download("#go")).data), hash);
       console.log(id, tag, hash);
     };
-    await check("open", layer(id, params));
+    await check("open", op);
     await p.click("[data-op=reset]");
     await check("reset", layer(id));
     await p.click("#undo");
-    await check("undo", layer(id, params));
+    await check("undo", op);
     await p.click("#clear");
     await ready();
     await p.click("#effects");

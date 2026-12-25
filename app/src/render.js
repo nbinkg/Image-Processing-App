@@ -53,6 +53,17 @@ function run(l, d, w, h, base, assets, onPalette, progress, onOperator) {
     }
     return top;
   }
+  if (id === 60 && flags?.areaScreen) {
+    // The measured line width tapers on both sides of a tone step. Sample
+    // a footprint proportional to screen pitch before separation. The three
+    // sliding boxes approximate sigma = pitch/5, not a blur of printed dots.
+    const radius = Math.max(0, h / (5 * params.Frequency) - 0.5);
+    const tones = gaussian(d, w, h, radius);
+    const top = core(id, tones, w, h, params);
+    if (!params.Opaque)
+      for (let i = 3; i < top.length; i += 4) top[i] = d[i];
+    return top;
+  }
   if ([2, 13, 35, 60].includes(id)) return core(...args);
   if ([19, 23, 24, 64, 65, 66, 67, 68, 69, 70, 71, 72].includes(id))
     return blur(...args);

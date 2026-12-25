@@ -9,6 +9,14 @@ export function cachedFrame(
   { engine, graph, source, assets = {}, backend = "CPU" },
   produce,
 ) {
+  const [x, y, w, h] = graph.crop ?? [0, 0, 1, 1];
+  const extent = (n, start, length) =>
+    Math.min(
+      Math.max(1, n - Math.round(n * start)),
+      Math.max(1, Math.round(n * length)),
+    );
+  const width = extent(source.width, x, w),
+    height = extent(source.height, y, h);
   const identity = {
     engine,
     backend,
@@ -31,7 +39,7 @@ export function cachedFrame(
       bytes = fs.readFileSync(file + ".png");
     if (meta.key !== key || meta.png !== sha(bytes))
       throw Error("BLOCKED_CACHE_HASH");
-    const frame = png(bytes, source.width, source.height, true);
+    const frame = png(bytes, width, height, true);
     if (meta.rgba !== sha(frame.data)) throw Error("BLOCKED_CACHE_RGBA");
     return { frame, meta, hit: true };
   }
@@ -39,7 +47,7 @@ export function cachedFrame(
     { frame, palettes } = produce(),
     stamp = performance.now();
   const bytes = Buffer.from(encode(frame)),
-    decoded = png(bytes, source.width, source.height, true);
+    decoded = png(bytes, width, height, true);
   const rgba = sha(decoded.data);
   if (rgba !== sha(frame.data)) throw Error("BLOCKED_ROUNDTRIP");
   const meta = {
@@ -152,4 +160,19 @@ export function outcome(reference, frame, cut) {
       lagY: power ? (y * 8) / (7 * power) : 0,
     })),
   };
+}
+
+// Cached frames and paired visual evidence have different lifetimes.
+export function writePair(file, state, encodePair) {
+  const receipt = file + ".pair.json",
+    key = digest(state);
+  if (fs.existsSync(file) && fs.existsSync(receipt)) {
+    const prev = JSON.parse(fs.readFileSync(receipt));
+    if (prev.key === key && prev.hash === sha(fs.readFileSync(file)))
+      return false;
+  }
+  const bytes = encodePair();
+  fs.writeFileSync(file, bytes);
+  write(receipt, { key, hash: sha(bytes), state });
+  return true;
 }

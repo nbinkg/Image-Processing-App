@@ -67,6 +67,15 @@ const revisions = {
           !p.Swatches.length &&
           "resolveRamp",
   },
+  // CAP120 print experiments. No automatic upgrade of existing documents.
+  58: {
+    readable: [2],
+    feature: (_, p) =>
+      p.Separation === "Hue lightness" &&
+      p.NormalizedRegistration &&
+      "spotTransfer",
+  },
+  60: { readable: [2], feature: () => "areaScreen" },
   // White and fine grain v2 are scoped approvals, not general defaults.
   // White v3–v5 are opt-in measurements only.
   61: {
@@ -151,6 +160,7 @@ export function checkFactoryRevision({
 }
 export function operatorFlags({
   id,
+  archived,
   params,
   operatorVersion,
   legacy9,
@@ -159,6 +169,7 @@ export function operatorFlags({
   // Older saved graphs may carry BOTH a wrapper and a newer marker.
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
+  if (archived && (id === 58 || id === 60)) return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   const feature = policy?.feature?.(operatorVersion, params);

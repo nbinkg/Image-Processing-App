@@ -41,7 +41,7 @@ import { pixels, output } from "./io.js";
 import { render, crop, alignDraftPalettes } from "./render.js";
 import { operatorFlags } from "./graph.js";
 import { specs } from "./spec.js";
-import { shrink } from "./proxy.js";
+import { shrink, scaleDraftLength } from "./proxy.js";
 let last, small, smallKey;
 const star = (list) =>
   list.some(
@@ -91,7 +91,12 @@ function proxy(src, g, assets) {
               operatorFlags(l)?.thresholdInk
             ) &&
             !(l.id === 55 && ["PatternSize", "FiberLength"].includes(key)) &&
-            !(key === "Scale" && [44, 65, 75].includes(l.id)) &&
+            !(
+              l.id === 58 &&
+              key === "GrainSize" &&
+              operatorFlags(l)?.spotTransfer
+            ) &&
+            scaleDraftLength(l, key) &&
             !(l.id === 20 && l.params.RelativeScale && key === "Size") &&
             c.unit === "px" &&
             c.type === "number"

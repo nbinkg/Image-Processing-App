@@ -177,6 +177,120 @@ function thresholdInk(src, out, w, h, p) {
   return out;
 }
 
+// CAP120 experimental screen. Rank a continuous dot function by the area
+// it covers within one cell, independent of image resolution or hue.
+const thresholds = new Map();
+function screenRank(shape) {
+  if (thresholds.has(shape)) return thresholds.get(shape);
+  const field = (x, y) => {
+    switch (shape) {
+      case "Line":
+        return y;
+      case "Hatch":
+        return Math.min(x, y);
+      case "Square":
+        return Math.max(x, y);
+      case "Diamond":
+        return (x + y) / 2;
+      case "Euclidean":
+        return 0.5 - 0.25 * (Math.cos(Math.PI * x) + Math.cos(Math.PI * y));
+      case "Elliptical":
+        return (2 * x * x + y * y) / 3;
+      default:
+        return 0.5 * (x * x + y * y);
+    }
+  };
+  const cdf = new Float32Array(4097);
+  for (let j = 0; j < 256; j++)
+    for (let i = 0; i < 256; i++)
+      cdf[Math.round(4096 * field((i + 0.5) / 256, (j + 0.5) / 256))] +=
+        1 / 65536;
+  for (let i = 1; i < cdf.length; i++) cdf[i] += cdf[i - 1];
+  const rank = (u, v) =>
+    cdf[
+      Math.round(
+        4096 *
+          field(
+            Math.abs(2 * (u - Math.floor(u)) - 1),
+            Math.abs(2 * (v - Math.floor(v)) - 1),
+          ),
+      )
+    ];
+  thresholds.set(shape, rank);
+  return rank;
+}
+function areaScreen(src, out, w, h, p, plates, paper, pitch) {
+  const rank = screenRank(p.Shape),
+    exp = 1.3 - 0.7 * p.Black;
+  // On a neutral wedge isolated C/M/Y do not carry equal undercolor.
+  // Empirical separation for the measured four process inks only.
+  const balance = [1, 0.28, 0.67];
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const mix = p.InkMix * p.InkMix;
+  for (const plate of plates)
+    plate.density = Math.max(...plate.color) > 0 ? 0.98 : 0.925;
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      const alpha = src[i + 3] / 255;
+      const gray = 1 - Math.max(src[i], src[i + 1], src[i + 2]) / 255;
+      const k = smooth(Math.pow(gray, exp));
+      const neutral =
+        gray === 1
+          ? 0.64
+          : Math.sqrt(clamp((gray - gray ** 1.5) / (1 - gray ** 1.5)));
+      const shadow = clamp((gray - 0.94) / 0.06);
+      const total =
+        k +
+        (1.95 + 1.05 * shadow) * neutral +
+        (3 * (1 - gray) - (src[i] + src[i + 1] + src[i + 2]) / 255);
+      const limit = Math.min(1, p.InkLimit / Math.max(0.001, total));
+      let r = paper[0],
+        g = paper[1],
+        b = paper[2];
+      const tooth = (rand(x, y, p.Seed) + rand(y, x, p.Seed + 21) - 1) * 0.085;
+      for (const plate of plates) {
+        const weight = balance[plate.k] ?? 1;
+        let tone =
+          plate.k === 3
+            ? k
+            : clamp(
+                neutral * (weight + (1 - weight) * shadow) +
+                  1 -
+                  gray -
+                  src[i + plate.k] / 255,
+              );
+        const coverage = clamp(
+          (tone + p.Gain * 4 * tone * (1 - tone)) *
+            plate.coverage *
+            alpha *
+            limit,
+        );
+        if (!coverage) continue;
+        const X = x + 0.5 - plate.ox,
+          Y = y + 0.5 + plate.oy;
+        let threshold = rank(
+          (X * plate.c + Y * plate.s) / pitch,
+          (Y * plate.c - X * plate.s) / pitch,
+        );
+        if (p.Ragged)
+          threshold += (rand(x, y, p.Seed + plate.k) - 0.5) * p.Ragged * 0.22;
+        const amount =
+          mix *
+          (coverage >= 1
+            ? 1
+            : clamp(0.5 + (coverage - threshold) * pitch * 0.55));
+        const opacity = amount * clamp(plate.density + tooth);
+        r *= 1 - opacity * (1 - plate.color[0] / 255);
+        g *= 1 - opacity * (1 - plate.color[1] / 255);
+        b *= 1 - opacity * (1 - plate.color[2] / 255);
+      }
+      out[i] = r;
+      out[i + 1] = g;
+      out[i + 2] = b;
+      if (p.Opaque) out[i + 3] = 255;
+    }
+  return out;
+}
 export function core(id, src, w, h, p) {
   let out = src.slice(),
     at = (x, y) =>
@@ -477,6 +591,8 @@ export function core(id, src, w, h, p) {
         coverage: p[key + "Coverage"],
       }))
       .filter((q) => q.on);
+    if (p.areaScreen)
+      return areaScreen(src, out, w, h, p, plates, paper, h / p.Frequency);
     // Integrate plate separation over each rotated screen cell before drawing.
     // A transparent pixel contributes no ink and no residual RGB.
     const stride = 2 * Math.ceil((w + h) / size) + 5;

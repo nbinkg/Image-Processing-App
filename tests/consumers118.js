@@ -10,8 +10,11 @@ import assert from "node:assert/strict";
 import originals from "../app/src/originals.json" with { type: "json" };
 const ids = process.argv.slice(3).map(Number);
 // A target outside this wave may still share a preset with the new operators.
-const head = "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
-  root = ".private/cap119/head/";
+const printWave = ids.some((id) => id === 58 || id === 60);
+const head = printWave
+    ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
+    : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
+  root = printWave ? ".private/cap120/head/" : ".private/cap119/head/";
 for (const entry of execFileSync("git", ["ls-tree", "-r", head, "app/src"], {
   encoding: "utf8",
 })
@@ -55,7 +58,7 @@ for (const { node, ref } of [
   const scope = [];
 
   for (const [i, l] of restored.layers[0].layers.entries()) {
-    if (![6, 11, 13].includes(l.id)) continue;
+    if (printWave || ![6, 11, 13].includes(l.id)) continue;
     const oldNode = node.layers[i];
     assert.equal(l.id, oldNode.id);
     assert.equal(l.slot, oldNode.slot);
@@ -70,13 +73,36 @@ for (const { node, ref } of [
     JSON.parse(JSON.stringify(pack(current, { name: "fixture.png" }))),
   ).g;
   const row = { ref, scope, old: sha(g), fresh: sha(current), states: [] };
+  const candidate = structuredClone(current);
+  if (printWave) {
+    row.trial = [];
+    for (const op of candidate.layers[0].layers) {
+      if (
+        !op.enabled ||
+        op.archived ||
+        !ids.includes(op.id) ||
+        ![58, 60].includes(op.id)
+      )
+        continue;
+      op.operatorVersion = 2;
+      row.trial.push(op.slot);
+    }
+  }
+  const trialOpen = unpack(
+    JSON.parse(JSON.stringify(pack(candidate, { name: "fixture.png" }))),
+  ).g;
   for (const src of fixtures) {
     const a = sha(before(src, g).data),
       saved = sha(render(src, load).data),
       fresh = sha(render(src, current).data);
     assert.equal(sha(render(src, reopened).data), fresh, ref);
     if (scope.length) assert.equal(sha(render(src, restored).data), a, ref);
-    row.states.push({ input: sha(src.data), a, saved, fresh });
+    let trial;
+    if (row.trial?.length) {
+      trial = sha(render(src, candidate).data);
+      assert.equal(trial, sha(render(src, trialOpen).data), ref);
+    }
+    row.states.push({ input: sha(src.data), a, saved, fresh, trial });
   }
   rows.push(row);
 }

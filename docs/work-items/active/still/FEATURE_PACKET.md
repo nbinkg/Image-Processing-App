@@ -175,3 +175,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP119 · Color Matrix, Gradient Map và Threshold
 
 [Report](../../../../qa/v101/capture119.md) · [38 ca](../../../../qa/v101/metrics119.csv). Đổi Add/Reset Matrix, revision 2 Gradient OKLCH và Threshold, mapping Threshold theo instance. 23 ROI exact, 15 ROI tối đa một mức/kênh. 140 lần mở graph cũ giữ RGBA. 222 unit, E2E, offline và 12 PNG UI qua. Chưa xác minh native toàn stack. Không publish.
+
+### CAP120 · Risograph và Halftone Screen
+
+[Report và backlog](../../../../qa/v101/capture120.md) · [đối chứng](../../../../qa/v101/metrics120.csv). 70 PNG native, 5 base exact trong ROI. V2 thử nghiệm, 13/13 ca Riso khô lệch tối đa 1 mức/kênh, chưa duyệt grain lớn, CMYK hoặc Archived. 20 preset bật, Print Stamp tắt và 4 look khóa × 4 fixture giữ RGBA baseline. Crop cold/hit, cache ảnh cặp, Ink Bleed Scan+Tile và Paper Scan draft đã sửa. 228 unit qua, build, offline, E2E và 8 PNG từ UI qua. Baseline CAP119 giữ 44/44 hash. Không publish.

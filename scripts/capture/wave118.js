@@ -3,7 +3,9 @@ import fs from "node:fs";
 import { createCanvas, ImageData } from "@napi-rs/canvas";
 import { execFileSync } from "node:child_process";
 import { chart, sha, digest, png } from "./paper.js";
-import { cachedFrame } from "./evaluate.js";
+import { cachedFrame, writePair } from "./evaluate.js";
+import * as print from "./print120.js";
+import { catalog } from "../../app/src/recipes.js";
 import { existing, rasterState, keys, response } from "./solo119.js";
 import { archive, experiment } from "./study117.js";
 import { studySeries } from "./noise.js";
@@ -109,25 +111,37 @@ function run(e, key, source, g, ref, hash, cut, role, extra = {}) {
     block: record.metrics.block,
   });
   const file = root + key + ".png";
-  if (!hit || !fs.existsSync(file) || before?.hash !== hash) {
-    const w = out.width,
-      c = createCanvas(2 * w, cut),
-      ctx = c.getContext("2d");
-    for (const [i, img] of [ref, out].entries())
-      ctx.putImageData(
-        new ImageData(img.data, img.width, img.height),
-        i * w,
-        0,
-      );
-    fs.writeFileSync(file, c.toBuffer("image/png"));
-  }
+  writePair(
+    file,
+    {
+      native: hash,
+      referenceRGBA: sha(ref.data),
+      raster: meta.rgba,
+      roi: [0, 0, out.width, cut],
+      view: sha(out.data),
+    },
+    () => {
+      const w = out.width,
+        c = createCanvas(2 * w, cut),
+        ctx = c.getContext("2d");
+      for (const [i, img] of [ref, out].entries())
+        ctx.putImageData(
+          new ImageData(img.data, img.width, img.height),
+          i * w,
+          0,
+        );
+      return c.toBuffer("image/png");
+    },
+  );
   return { record, out };
 }
 async function native(e) {
   const noise = e.id === 76;
   const all = [];
   const solo = Object.hasOwn(keys, e.id);
-  if (solo) all.push(...existing(e.id));
+  const printing = Object.hasOwn(print.fields, e.id);
+  if (printing) all.push(...print.existing(e.id));
+  else if (solo) all.push(...existing(e.id));
   else if (noise) {
     for (const t of [
       "astro",
@@ -177,7 +191,106 @@ async function native(e) {
         continue;
       }
       const t = row.target,
-        key = folder.split("/").at(-1) + (solo ? "" : "-" + row.id);
+        key = folder.split("/").at(-1) + (solo || printing ? "" : "-" + row.id);
+      if (printing) {
+        const reference = read(row.output.file),
+          cut = row.size.excludedXYXY[1];
+        function compare(
+          layers,
+          role,
+          suffix = "",
+          src = source,
+          height = cut,
+        ) {
+          const { record, out } = run(
+            e,
+            key + suffix,
+            src,
+            graph(layers),
+            reference,
+            row.output.sha256,
+            height,
+            role,
+            {
+              state: identity(row),
+              input: data.input.sha256,
+              manifest: folder,
+              receipt: row.key,
+              sourceRGBA: sha(src.data),
+            },
+          );
+          let peak = 0;
+          for (let i = 0; i < w * height * 4; i++)
+            peak = Math.max(peak, Math.abs(out.data[i] - reference.data[i]));
+          record.peak = peak;
+          if (role === "BASE" && peak) throw Error("BLOCKED_BASE " + key);
+        }
+        if (!t.mode) compare([], "BASE");
+        else if (t.prefix) {
+          const group = structuredClone(
+            catalog.find((p) => p.ref === "preset:" + t.effect).node,
+          );
+          group.layers[1].enabled = t.prefix === 2;
+          compare([group], "PREFIX_DIAGNOSTIC");
+          if (t.prefix === 2) {
+            const prior = all.find((a) => a.data.cases[0].target.prefix === 1);
+            if (
+              prior?.data.input.sha256 === data.input.sha256 &&
+              prior.data.cases[0].status === "COMPLETE"
+            ) {
+              const bottom = png(
+                fs.readFileSync(
+                  prior.root + "/" + prior.data.cases[0].output.file,
+                ),
+                w,
+                h,
+                true,
+              );
+              compare(
+                [group.layers[1]],
+                "FACTORY_ON_PREFIX",
+                "-isolated",
+                bottom,
+                cut - 16,
+              );
+              // Cross Hatch uses an archived model with a different control schema.
+              if (e.id === 58) {
+                const params = print.printParams({
+                  ...t,
+                  prefix: null,
+                  values: print.values(row.readback.stack[2]),
+                });
+                for (const version of [1, 2]) {
+                  const op = layer(e.id, params, { uid: "solo" });
+                  if (version === 2) op.operatorVersion = version;
+                  compare(
+                    [op],
+                    "MAPPED_ON_PREFIX",
+                    "-isolated-v" + version,
+                    bottom,
+                    cut - 16,
+                  );
+                }
+              }
+            }
+          }
+        } else {
+          const params = print.printParams(t);
+          const op = layer(e.id, params, { uid: "solo" });
+          for (const k of Object.keys(params))
+            if (params[k] !== op.params[k])
+              throw Error("BLOCKED_MAPPING " + key + " " + k);
+          if (row.id === "add")
+            compare(
+              [layer(e.id, {}, { uid: "solo" })],
+              "ADD_DEFAULT",
+              "-local",
+            );
+          compare([op], "NATIVE_ROI");
+          compare([{ ...op, operatorVersion: 2 }], "CANDIDATE", "-v2");
+        }
+        continue;
+      }
       const mapped = solo ? rasterState(t) : null;
       const params = mapped
         ? mapped.params
@@ -327,7 +440,13 @@ for (const id of ids) {
     }
   } else
     e.screen = e.legacy === "Ngoài still" ? "OUTSIDE_STILL" : "MISSING_SCREEN";
-  if (id === 30 || id === 76 || Object.hasOwn(keys, id)) await native(e);
+  if (
+    id === 30 ||
+    id === 76 ||
+    Object.hasOwn(keys, id) ||
+    Object.hasOwn(print.fields, id)
+  )
+    await native(e);
   const rows = report.rows.filter((r) => r.id === id);
   e.native = rows.filter((r) => r.role === "NATIVE_ROI").length;
   e.status =
@@ -533,7 +652,8 @@ if (args.includes("--checks")) {
     );
     process.exitCode = 1;
   }
-  if (chosen.has(30) || solos.length) {
+  const prints = ids.filter((id) => Object.hasOwn(print.fields, id));
+  if (chosen.has(30) || solos.length || prints.length) {
     const built = fs.statSync("Raster.html").mtimeMs;
     if (
       Object.keys(lock.engine).some(
@@ -546,11 +666,14 @@ if (args.includes("--checks")) {
     ["tests/wave118.test.js"],
     ["tests/consumers118.js", root, ...ids.map(String)],
   ];
-  if (solos.length)
-    tasks.push(
-      ["tests/solo119.test.js"],
-      ["tests/solo119-browser.js", ...solos.map(String)],
-    );
+  if (prints.length) tasks.push(["tests/print120.test.js"]);
+  if (solos.length) tasks.push(["tests/solo119.test.js"]);
+  if (prints.length || solos.length)
+    tasks.push([
+      "tests/solo119-browser.js",
+      ...solos.map(String),
+      ...prints.map(String),
+    ]);
   if (chosen.has(30))
     tasks.push(["tests/draft118.js"], ["tests/dither115-browser.js"]);
   const results = [];

@@ -34,8 +34,18 @@ export function shrink({ width: w, height: h, data: d }, step) {
 // mapped against the draft dimensions. Tile instead uses source pixels.
 // Material pitch is evaluated as a float even if its UI step is whole px.
 export function draftParams(id, p, ratio) {
-  if (ratio === 1 || ![44, 65, 75].includes(id)) return p;
+  if (id === 58 && ratio !== 1) return { ...p, proxyRatio: ratio };
+  if (ratio === 1 || ![44, 59, 65, 75].includes(id)) return p;
   if (p.Map === "Scan" || p.Source === "Scan")
     return p.Fit === "Tile" ? { ...p, Zoom: p.Zoom * ratio } : p;
+  if (id === 59) return p;
   return { ...p, Scale: p.Scale * ratio };
+}
+
+// Paper Scan already derives its texture pitch from the short side.
+export function scaleDraftLength(l, key) {
+  return !(
+    key === "Scale" &&
+    ([44, 65, 75].includes(l.id) || (l.id === 61 && !l.legacy9))
+  );
 }

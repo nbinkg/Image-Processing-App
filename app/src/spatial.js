@@ -1207,6 +1207,78 @@ export function print(id, d, w, h, p, base, assets, blend) {
         },
       ];
     });
+    // CAP120. Registration moves the input sample before hue separation.
+    // The grain-free ramp spans both ends of the ink scatter interval.
+    // Lag on the same flat patch is invariant to the canvas dimensions.
+    const scale = p.GrainSize * p.GrainScale;
+    const grainPitch = Math.max(1.45, scale * 2.55) * (p.proxyRatio ?? 1);
+    const grainAmplitude = Math.min(0.48, 0.04 + 1.07 * scale);
+    function noiseField(x, y, seed) {
+      const ix = Math.floor(x),
+        iy = Math.floor(y);
+      return (
+        mix(
+          mix(rand(ix, iy, seed), rand(ix + 1, iy, seed), x - ix),
+          mix(rand(ix, iy + 1, seed), rand(ix + 1, iy + 1, seed), x - ix),
+          y - iy,
+        ) - 0.5
+      );
+    }
+    function spot(x, y, plate) {
+      const { weights: q, dx, dy } = plate,
+        seed = plate.q === "B" ? plate.seed + 41 : plate.seed;
+      const X = x + dx,
+        Y = y - dy,
+        u = Math.floor(X),
+        v = Math.floor(Y),
+        a = at(u, v),
+        b = at(u + 1, v),
+        c = at(u, v + 1),
+        e = at(u + 1, v + 1);
+      const fx = X - u,
+        fy = Y - v;
+      const wa = (1 - fx) * (1 - fy) * d[a + 3],
+        wb = fx * (1 - fy) * d[b + 3],
+        wc = (1 - fx) * fy * d[c + 3],
+        we = fx * fy * d[e + 3];
+      const mass = wa + wb + wc + we,
+        alpha = mass / 255;
+      const sample = (k) =>
+        (wa * d[a + k] + wb * d[b + k] + wc * d[c + k] + we * d[e + k]) /
+        (mass * 255);
+      if (!alpha) return 0;
+      const r = sample(0),
+        g = sample(1),
+        blue = sample(2);
+      const m = Math.min(r, g, blue);
+      const tone =
+        1 -
+        m -
+        Math.max(0, r - Math.max(g, blue)) * q.Red -
+        Math.max(0, g - Math.max(r, blue)) * q.Green -
+        Math.max(0, blue - Math.max(r, g)) * q.Blue -
+        (Math.min(r, g) - m) * q.Yellow -
+        (Math.min(g, blue) - m) * q.Cyan -
+        (Math.min(blue, r) - m) * q.Magenta;
+      const amount = mix(
+        p.InkScatter,
+        1 - p.InkScatter,
+        clamp(0.5 + (tone - 0.5) * p.Contrast),
+      );
+      if (!p.Grain) return amount * alpha;
+      // Independent procedural stock. Match patch contrast and lag, not phase.
+      const U = (0.8 * x + 0.6 * y) / grainPitch,
+        V = (0.8 * y - 0.6 * x) / grainPitch;
+      const grain =
+        noiseField(U, V, seed) * 0.92 +
+        noiseField(V * 0.4, -U * 0.4, seed + 91) * 0.4;
+      const field = grain * grainAmplitude - 0.022;
+      const edge = amount + field * p.GrainContrast - 0.5;
+      const v0 = p.GrainSoftness
+        ? clamp(0.5 + edge / (2 * p.GrainSoftness))
+        : Number(edge > 0);
+      return alpha * mix(amount, v0 * v0 * (3 - 2 * v0), p.Grain);
+    }
     for (let y = 0, i = 0; y < h; y++)
       for (let x = 0; x < w; x++, i += 4) {
         const X = (x / pitch) | 0,
@@ -1214,7 +1286,15 @@ export function print(id, d, w, h, p, base, assets, blend) {
         let r = paper[0],
           g = paper[1],
           b = paper[2];
-        for (const { q, weights, dx, dy, ink, seed } of plates) {
+        for (const plate of plates) {
+          const { q, weights, dx, dy, ink, seed } = plate;
+          if (p.spotTransfer) {
+            const coverage = spot(x, y, plate);
+            r *= mix(1, ink[0] / 255, coverage);
+            g *= mix(1, ink[1] / 255, coverage);
+            b *= mix(1, ink[2] / 255, coverage);
+            continue;
+          }
           const texture = p.Grain
             ? q === "B"
               ? grain(Y, X, seed)
