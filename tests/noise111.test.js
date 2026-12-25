@@ -10,7 +10,7 @@ import { catalog } from "../app/src/recipes.js";
 import { render } from "../app/src/render.js";
 import { PrefixCache } from "../app/src/accelerate.js";
 import { inputs, reopen } from "./operators/contract.js";
-import { noisePlan } from "../scripts/capture/noise.js";
+import { noisePlan, followupPlan } from "../scripts/capture/noise.js";
 import { verify, expected } from "../scripts/capture/ui.js";
 import { png } from "../scripts/capture/paper.js";
 import { encode, decode } from "fast-png";
@@ -200,4 +200,53 @@ test("CAP111 neutral endpoints, plateaus, color headroom, alpha and deterministi
   assert.deepEqual(draw({ Amount: 0 }), src.data);
   assert.deepEqual(draw({ Chroma: 0 }), b);
   assert.notDeepEqual(draw({ Chroma: 0, Seed: 7 }), b);
+});
+
+test("CAP112 has seven isolated live catalog values and one paired photo at the Echo setting", () => {
+  const active = catalog.flatMap((x) =>
+    x.node.layers.filter((l) => l.id === 76 && l.enabled && x.node.enabled),
+  );
+  assert.equal(active.length, 40);
+  const sweep = followupPlan();
+  assert.equal(sweep.input.sha256, plan.input.sha256);
+  assert.equal(new Set(sweep.cases.map((r) => r.key)).size, 7);
+  for (const { target } of sweep.cases) {
+    const p = target.graph.layers[0].params;
+    const changes = Object.keys(p).filter((k) => p[k] !== E.params[k]);
+    assert.equal(changes.length, 1);
+    const [k] = changes;
+    assert.ok(active.some((l) => l.params[k] === p[k]));
+    assert.equal(
+      expected(target).filter((v, j) => v !== expected(plan.cases[0].target)[j])
+        .length,
+      1,
+    );
+  }
+  const photo = followupPlan({
+    width: 576,
+    height: 720,
+    data: new Uint8ClampedArray(576 * 720 * 4).fill(255),
+  });
+  assert.equal(photo.cases.length + sweep.cases.length, 8);
+  assert.deepEqual(photo.cases[0].target.graph, plan.cases[0].target.graph);
+  assert.deepEqual(photo.cases[0].size.excludedXYXY, [0, 572, 576, 720]);
+  assert.throws(
+    () => followupPlan({ width: 736, height: 920 }),
+    /BLOCKED_SIZE/,
+  );
+});
+test("CAP112 stored Noise size remains continuous for old, approved and candidate projects", () => {
+  for (const size of [0.5, 0.68, 1.49, 3, 3.01, 9.5, 12]) {
+    for (const wrapper of [
+      {},
+      { operatorVersion: 2 },
+      { operatorVersion: 3 },
+      { legacy10: true },
+    ]) {
+      const l = layer(76, { ...E.params, Size: size }, wrapper);
+      const saved = reopen(graph([l]));
+      assert.equal(saved.layers[0].params.Size, size);
+      assert.deepEqual(render(inputs[1], saved).data, apply(inputs[1], l).data);
+    }
+  }
 });

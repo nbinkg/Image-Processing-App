@@ -2616,6 +2616,10 @@ import { toolTabs, included } from "./inspector.js";
 // Keep the broad storage contract for saved Raster controls. A fresh
 // instrument uses the observed panel travel, including normalized dispersion.
 function panelControl(l, key, c) {
+  // Native Noise has hundredths. Retain the extended travel when a
+  // saved Raster value exceeds 3, without changing the storage schema.
+  if (l.id === 76 && key === "Size")
+    return { ...c, max: l.params.Size > 3 ? c.max : 3, step: 0.01 };
   if (l.legacy10) {
     if (l.id === 28 && key === "Wobble") return { ...c, max: 100 };
     return c;
