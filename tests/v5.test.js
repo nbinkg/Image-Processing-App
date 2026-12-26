@@ -1,3 +1,4 @@
+import "../scripts/capture/preload.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createCanvas } from "@napi-rs/canvas";

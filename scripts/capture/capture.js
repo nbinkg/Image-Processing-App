@@ -24,6 +24,7 @@ export async function capture(root, data, todo, finish, save, options = {}) {
     ready(downloads);
     browser = await attach();
     const page = await browser.contexts()[0].newPage();
+    await options.preparePage?.(page);
     if (options.viewport) await page.setViewportSize(options.viewport);
     if (data.chrome && data.chrome !== browser.version())
       throw Error("BLOCKED_CHROME_VERSION");

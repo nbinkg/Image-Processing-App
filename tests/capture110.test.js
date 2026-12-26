@@ -156,8 +156,10 @@ test("White consumers and original Teal retain saved pixels under matching font 
     // Replay CAP110 saved graphs against the original golden. Their
     // standard Noise slots were unmarked. Keep Echo's approved marker.
     const prior = structuredClone(node);
-    for (const l of prior.layers)
+    for (const l of prior.layers) {
+      if (l.id === 61 && l.operatorVersion === 6) delete l.operatorVersion;
       if (l.id === 76 && l.operatorVersion === 4) delete l.operatorVersion;
+    }
     // Pre-CAP119 White consumers had unmarked gradients and paper Fill.
     for (const l of prior.layers) {
       if (l.id === 11 || l.id === 13) delete l.operatorVersion;

@@ -33,6 +33,12 @@ for (const term of scope.toLowerCase().split(",")) {
   if (!matches.length) throw Error("Unknown scope " + term);
   for (const e of matches) chosen.add(e.id);
 }
+if (chosen.has(58)) {
+  const { prepareRiso } = await import("../../app/src/risoStock.js");
+  const { decodeStock } = await import("./stock121.js");
+  await prepareRiso([layer(58, {}, { operatorVersion: 3 })], decodeStock);
+}
+if (chosen.has(61)) await (await import("./stock121.js")).stocks();
 const ids = [...chosen].sort((a, b) => a - b),
   name = ids.length === 77 ? "all" : ids.join("-");
 const dir = ".private/cap118/",
@@ -260,9 +266,9 @@ async function native(e) {
                   prefix: null,
                   values: print.values(row.readback.stack[2]),
                 });
-                for (const version of [1, 2]) {
+                for (const version of [1, 2, 3]) {
                   const op = layer(e.id, params, { uid: "solo" });
-                  if (version === 2) op.operatorVersion = version;
+                  if (version > 1) op.operatorVersion = version;
                   compare(
                     [op],
                     "MAPPED_ON_PREFIX",
@@ -288,6 +294,8 @@ async function native(e) {
             );
           compare([op], "NATIVE_ROI");
           compare([{ ...op, operatorVersion: 2 }], "CANDIDATE", "-v2");
+          if (e.id === 58)
+            compare([{ ...op, operatorVersion: 3 }], "CANDIDATE", "-v3");
         }
         continue;
       }

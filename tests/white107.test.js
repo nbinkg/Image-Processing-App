@@ -116,7 +116,7 @@ test("No implicit promotion, same resolved revision renders identically via Add,
     const add = resolveFactory("effect:" + factory.name.toLowerCase()).node,
       reset = resetOperator(structuredClone(factory));
     for (const l of [add, reset])
-      assert.equal(l.operatorVersion, id === 76 ? 4 : undefined);
+      assert.equal(l.operatorVersion, id === 76 ? 4 : 6);
     for (const l of [factory, add, reset]) {
       Object.assign(l, {
         operatorVersion: v,
@@ -142,6 +142,7 @@ test("No implicit promotion, same resolved revision renders identically via Add,
     }
   }
   const old = layer(61, { Mode: "Black" });
+  delete old.operatorVersion;
   assert.deepEqual(
     draw(inputs[0], old),
     draw(inputs[0], { ...old, operatorVersion: 3 }),

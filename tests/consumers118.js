@@ -11,15 +11,23 @@ import originals from "../app/src/originals.json" with { type: "json" };
 const ids = process.argv.slice(3).map(Number);
 // A target outside this wave may still share a preset with the new operators.
 const printWave = ids.some((id) => id === 58 || id === 60);
-const paperWave = ids.length === 1 && ids[0] === 61;
+const paperWave = ids.includes(61) || ids.includes(58);
+if (ids.includes(58)) {
+  const { prepareRiso } = await import("../app/src/risoStock.js");
+  const { layer } = await import("../app/src/graph.js");
+  await prepareRiso(
+    [layer(58, {}, { operatorVersion: 3 })],
+    (await import("../scripts/capture/stock121.js")).decodeStock,
+  );
+}
 if (paperWave) await (await import("../scripts/capture/stock121.js")).stocks();
 const head = paperWave
-    ? "ab8fb4d096372b234dd3a74994e55dceefa74c23"
+    ? "c2bc5a586e3d91465cff3f9368f7178c32f0b8ac"
     : printWave
       ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
       : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
   root = paperWave
-    ? ".private/cap121/head/"
+    ? ".private/cap122/head/"
     : printWave
       ? ".private/cap120/head/"
       : ".private/cap119/head/";
@@ -66,6 +74,11 @@ for (const { node, ref } of [
   const scope = [];
 
   for (const [i, l] of restored.layers[0].layers.entries()) {
+    if (paperWave && l.id === 61 && !/bridgland|teal|echo/.test(ref)) {
+      assert.equal(l.operatorVersion, 6, ref);
+      delete l.operatorVersion;
+      if (l.enabled) scope.push(l.slot);
+    }
     if (paperWave || printWave || ![6, 11, 13].includes(l.id)) continue;
     const oldNode = node.layers[i];
     assert.equal(l.id, oldNode.id);
@@ -82,17 +95,17 @@ for (const { node, ref } of [
   ).g;
   const row = { ref, scope, old: sha(g), fresh: sha(current), states: [] };
   const candidate = structuredClone(current);
-  if (printWave || paperWave) {
+  if (printWave) {
     row.trial = [];
     for (const op of candidate.layers[0].layers) {
       if (
         !op.enabled ||
         op.archived ||
         !ids.includes(op.id) ||
-        !(paperWave ? [61] : [58, 60]).includes(op.id)
+        ![58, 60].includes(op.id)
       )
         continue;
-      op.operatorVersion = paperWave ? 6 : 2;
+      op.operatorVersion = op.id === 58 ? 3 : 2;
       row.trial.push(op.slot);
     }
   }

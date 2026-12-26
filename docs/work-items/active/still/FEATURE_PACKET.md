@@ -183,3 +183,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP121 · Paper Scan
 
 [Report, ảnh nghiệm thu và cách tái lập](../../../../qa/v101/capture121.md). V6 opt-in dùng hai JPEG có quyền, gồm lọc đa mức và hai phép ghép riêng. 17 receipt cũ, 8 PNG mới. Tĩnh White/Black đạt trên ca đo, HOLD distortion và rollout. 31 graph × 4 fixture giữ baseline ab8fb4d. 230 unit, build, offline, E2E, 16 PNG UI và hai ca đối chiếu worker web qua. Không phát hành.
+
+### CAP122 · Paper Scan mặc định và hạt mực Risograph
+
+[Report và ảnh 1:1](../../../../qa/v101/capture122.md). Paper v6 cho Add, Reset và 27 factory mới. Giữ Echo, Teal Match, Original và BridglandDamnman. Riso v3 chỉ opt-in. Kiểm 32 receipt cũ, 6 PNG mới, 13 ca khô giữ RGBA, 42 graph × 4, 62 test mục tiêu và Chrome offline. Còn khác pha nhiều bản in.

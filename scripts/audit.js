@@ -1,3 +1,4 @@
+import "./capture/preload.js";
 import {
   root as resultsRoot,
   scratch,

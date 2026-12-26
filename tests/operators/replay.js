@@ -1,3 +1,4 @@
+import "../../scripts/capture/preload.js";
 // Optional local audit: git archive 8cd6e1b app/src | tar -xf - -C .private/op106/base
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

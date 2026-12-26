@@ -1,3 +1,4 @@
+import "../scripts/capture/preload.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { checkCatalog, inputs, sha, reopen } from "./operators/contract.js";
@@ -13,6 +14,7 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   const exceptions = new Set([
     "sac1687e6d7c4",
     "s44774d1ca4ec",
+    "sb10486ce7f4a", // pre-marker Teal Match
     "sf093818192a0",
     "s85490c7f2701",
     "sc9ddd3d989c0",

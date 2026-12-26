@@ -1,3 +1,4 @@
+import "../../scripts/capture/preload.js";
 // Run against the unmodified audit revision, never regenerate expectations from the candidate.
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";

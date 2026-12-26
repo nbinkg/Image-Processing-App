@@ -26,10 +26,12 @@ test("Paper Scan readback binds textureMode and guards legacy projects", () => {
     assert.equal(operatorFlags(node).stockPaper, true);
     assert.ok(!operatorFlags({ ...node, legacy10: true })?.stockPaper);
     assert.equal(unpack(pack(target.graph)).g.layers[0].operatorVersion, 6);
+    checkFactoryRevision({ id: 61, wrapper: node });
+    node.operatorVersion = 5;
     assert.throws(() => checkFactoryRevision({ id: 61, wrapper: node }));
     resetOperator(node);
     assert.deepEqual(node.params, layer(61).params);
-    assert.equal(node.operatorVersion, undefined);
+    assert.equal(node.operatorVersion, 6);
   }
 });
 test("Two licensed stocks, no silent fallback, centered UV, opacity, pivot, displacement and saved state", async () => {
@@ -40,7 +42,13 @@ test("Two licensed stocks, no silent fallback, centered UV, opacity, pivot, disp
     calls.push(name);
     return decodeStock(name);
   };
-  await preparePaper([layer(61), { ...nodes[0], enabled: false }], load);
+  await preparePaper(
+    [
+      { ...layer(61), operatorVersion: undefined },
+      { ...nodes[0], enabled: false },
+    ],
+    load,
+  );
   assert.deepEqual(calls, []);
   assert.throws(() => render(src, graph(nodes)), /Missing Paper Scan/);
   await preparePaper([{ layers: nodes, enabled: true, opacity: 1 }], load);

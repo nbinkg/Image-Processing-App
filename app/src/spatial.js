@@ -1,3 +1,4 @@
+import { grainSampler } from "./risoStock.js";
 import { stockSampler } from "./paperStock.js";
 import { jpeg } from "./jpeg.js";
 import { transfer } from "./core.js";
@@ -1247,6 +1248,17 @@ export function print(id, d, w, h, p, base, assets, blend) {
     // The grain-free ramp spans both ends of the ink scatter interval.
     // Lag on the same flat patch is invariant to the canvas dimensions.
     const scale = p.GrainSize * p.GrainScale;
+    if (p.stockGrain && p.Grain)
+      for (const plate of plates)
+        plate.stock = grainSampler(
+          w,
+          h,
+          scale * (p.proxyRatio ?? 1),
+          plate.dx,
+          plate.dy,
+          p.Seed - 27,
+          "ABCD".indexOf(plate.q),
+        );
     const grainPitch = Math.max(1.45, scale * 2.55) * (p.proxyRatio ?? 1);
     const grainAmplitude = Math.min(0.48, 0.04 + 1.07 * scale);
     function noiseField(x, y, seed) {
@@ -1302,18 +1314,21 @@ export function print(id, d, w, h, p, base, assets, blend) {
         clamp(0.5 + (tone - 0.5) * p.Contrast),
       );
       if (!p.Grain) return amount * alpha;
+      const field = plate.stock ? plate.stock(x, y) : procedural(x, y, seed);
+      const edge = amount + field * p.GrainContrast - 0.5;
+      const v0 = p.GrainSoftness
+        ? clamp(0.5 + edge / (2 * p.GrainSoftness))
+        : Number(edge > 0);
+      return alpha * mix(amount, v0 * v0 * (3 - 2 * v0), p.Grain);
+    }
+    function procedural(x, y, seed) {
       // Independent procedural stock. Match patch contrast and lag, not phase.
       const U = (0.8 * x + 0.6 * y) / grainPitch,
         V = (0.8 * y - 0.6 * x) / grainPitch;
       const grain =
         noiseField(U, V, seed) * 0.92 +
         noiseField(V * 0.4, -U * 0.4, seed + 91) * 0.4;
-      const field = grain * grainAmplitude - 0.022;
-      const edge = amount + field * p.GrainContrast - 0.5;
-      const v0 = p.GrainSoftness
-        ? clamp(0.5 + edge / (2 * p.GrainSoftness))
-        : Number(edge > 0);
-      return alpha * mix(amount, v0 * v0 * (3 - 2 * v0), p.Grain);
+      return grain * grainAmplitude - 0.022;
     }
     for (let y = 0, i = 0; y < h; y++)
       for (let x = 0; x < w; x++, i += 4) {

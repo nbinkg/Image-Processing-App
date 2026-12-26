@@ -74,7 +74,11 @@ test("CAP120 Ink bleed scan Tile and Paper Scan use a single draft scale", () =>
     height: w,
     data: new Uint8ClampedArray(w * w * 4).fill(128),
   });
-  const l = layer(61, { Scale: 70, TextureScale: 2, Distortion: 0 }),
+  const l = layer(
+      61,
+      { Scale: 70, TextureScale: 2, Distortion: 0 },
+      { operatorVersion: undefined },
+    ),
     d = structuredClone(l);
   if (scaleDraftLength(l, "Scale")) d.params.Scale *= 0.5;
   const a = render(flat(128), graph([l])),

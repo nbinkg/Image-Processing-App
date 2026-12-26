@@ -1,3 +1,4 @@
+import "../../scripts/capture/preload.js";
 import fs from "node:fs";
 import { parse } from "csv-parse/sync";
 import { sha, inputs, checkCatalog } from "./contract.js";

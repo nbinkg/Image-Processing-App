@@ -4,6 +4,8 @@ import { sha } from "./paper.js";
 import { preparePaper } from "../../app/src/paperStock.js";
 import { layer } from "../../app/src/graph.js";
 export const hashes = {
+  "riso-pattern.webp":
+    "5a5d2b611d5771de267e9491e6359d4032ffb59641bc8d19b98ce59114c869b3",
   "black-paper-texture.jpg":
     "3734d902c7f310a159992a98c241184b0ccd8fc2b263c56c3adb879c9bec4601",
   "white-paper-texture.jpg":

@@ -303,7 +303,7 @@ const stackAdapter = {
     return { ...meta, state };
   },
 };
-const adapter = {
+export const adapter = {
   read,
   verify: check,
   async add(page, t) {

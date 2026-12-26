@@ -69,7 +69,7 @@ const revisions = {
   },
   // CAP120 print experiments. No automatic upgrade of existing documents.
   58: {
-    readable: [2],
+    readable: [2, 3],
     feature: (_, p) =>
       p.Separation === "Hue lightness" &&
       p.NormalizedRegistration &&
@@ -77,8 +77,9 @@ const revisions = {
   },
   60: { readable: [2], feature: () => "areaScreen" },
   // White and fine grain v2 are scoped approvals, not general defaults.
-  // White v3–v5 and dual-stock v6 are opt-in measurements only.
+  // White v3–v5 stay experimental. CAP122 approves both stocks for new layers.
   61: {
+    standard: 6,
     readable: [2, 3, 4, 5, 6],
     feature: (v, p) =>
       v === 6
@@ -146,6 +147,8 @@ export function checkFactoryRevision({
       marker === undefined
     )
       return;
+  } else if (revisionPolicy === "retain-approved") {
+    if (id === 61 && marker === undefined) return;
   } else if (revisionPolicy === "calibrated") {
     if (
       marker === 2 &&
@@ -175,6 +178,8 @@ export function operatorFlags({
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   const feature = policy?.feature?.(operatorVersion, params);
+  if (feature === "spotTransfer" && operatorVersion === 3)
+    return { spotTransfer: true, stockGrain: true };
   if (feature === "dither4" && operatorVersion === 5)
     return { dither4: true, dither5: true };
   return feature ? { [feature]: true } : null;

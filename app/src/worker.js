@@ -40,10 +40,17 @@ async function bundle({ entry, end, limit = 512 * 1024 * 1024 }) {
 import blackPaper from "./paper/black-paper-texture.jpg?inline";
 import whitePaper from "./paper/white-paper-texture.jpg?inline";
 import { preparePaper, paperFiles } from "./paperStock.js";
-async function loadPaper(name) {
-  const url = name === paperFiles.White ? blackPaper : whitePaper;
-  if (url.startsWith("data:")) return pixels({ name, data: url });
-  // Vite development serves the same local JPEG by URL.
+import risoPattern from "./paper/riso-pattern.webp?inline";
+import { prepareRiso, risoFile } from "./risoStock.js";
+async function loadStock(name) {
+  const url =
+    name === risoFile
+      ? risoPattern
+      : name === paperFiles.White
+        ? blackPaper
+        : whitePaper;
+  if (name !== risoFile && url.startsWith("data:")) return pixels({ name, data: url });
+  // The WebP is a built-in stock only. Keep PNG/JPEG validation on user inputs.
   const bitmap = await createImageBitmap(await (await fetch(url)).blob());
   try {
     const { width, height } = bitmap;
@@ -165,7 +172,8 @@ const processJob = async ({
       small = null;
     }
     if (!last) throw Error("Missing decoded source");
-    await preparePaper(graph.layers, loadPaper);
+    await preparePaper(graph.layers, loadStock);
+    await prepareRiso(graph.layers, loadStock);
     for (let [key, scan] of scans)
       if (assets[key]?.data !== scan.dataURL) scans.delete(key);
     let decoded = {};

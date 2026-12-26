@@ -12,6 +12,7 @@ export const lock = {
       "tone",
       "spatial",
       "paperStock",
+      "risoStock",
       "draw",
       "dither",
       "blur",
@@ -29,16 +30,21 @@ export const lock = {
       return [
         k,
         sha(
-          k === "paperStock"
+          k === "risoStock"
             ? Buffer.concat([
                 source,
-                ...["black", "white"].map((name) =>
-                  fs.readFileSync(
-                    "app/src/paper/" + name + "-paper-texture.jpg",
-                  ),
-                ),
+                fs.readFileSync("app/src/paper/riso-pattern.webp"),
               ])
-            : source,
+            : k === "paperStock"
+              ? Buffer.concat([
+                  source,
+                  ...["black", "white"].map((name) =>
+                    fs.readFileSync(
+                      "app/src/paper/" + name + "-paper-texture.jpg",
+                    ),
+                  ),
+                ])
+              : source,
         ),
       ];
     }),

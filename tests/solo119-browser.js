@@ -9,6 +9,14 @@ import { ramp } from "../scripts/capture/solo119.js";
 import { sha, png } from "../scripts/capture/paper.js";
 const paper = process.argv.slice(2).includes("61");
 if (paper) await (await import("../scripts/capture/stock121.js")).stocks();
+const grain = process.argv.includes("--grain");
+if (grain) {
+  const { prepareRiso } = await import("../app/src/risoStock.js");
+  await prepareRiso(
+    [layer(58, {}, { operatorVersion: 3 })],
+    (await import("../scripts/capture/stock121.js")).decodeStock,
+  );
+}
 const photo =
   paper && process.argv.includes("--photo")
     ? (await import("../scripts/capture/paper121.js")).paper121(true)
@@ -79,8 +87,8 @@ try {
     if (process.argv.length > 2 && !process.argv.slice(2).includes(String(id)))
       continue;
     const op = layer(id, params, { uid: "wave-" + id });
-    if (id === 61) op.operatorVersion = 6;
-    if ([58, 60].includes(id)) op.operatorVersion = 2;
+    if (id === 61) assert.equal(op.operatorVersion, 6);
+    if ([58, 60].includes(id)) op.operatorVersion = id === 58 && grain ? 3 : 2;
     const doc = pack(graph([op]), {
       name: id + (id === 61 ? params.Mode : "") + ".png",
       data: "data:image/png;base64," + bytes.toString("base64"),
@@ -127,6 +135,41 @@ try {
     await p.fill("#query", specs[id].name);
     await p.click("[data-key=e" + id + "]");
     await check("add", layer(id));
+    if (paper && id === 61) {
+      const field = p.locator(
+        'input[type=number][data-field="params.Distortion"]',
+      );
+      if (!(await field.isVisible()))
+        await p
+          .locator("details:not([open])")
+          .filter({ has: field })
+          .first()
+          .locator("summary")
+          .first()
+          .click();
+      await field.fill("12");
+      await field.press("Enter");
+      await check("edit", layer(id, { Distortion: 12 }));
+      await p.click("[data-op=reset]");
+      await check("explicit reset", layer(id));
+      const buffer = await download("#save");
+      await p.reload();
+      await ready();
+      const [open] = await Promise.all([
+        p.waitForEvent("filechooser"),
+        p.click("#open"),
+      ]);
+      await open.setFiles({
+        name: "reload.project.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(buffer),
+      });
+      await p.waitForFunction(
+        (s) => document.querySelector("#filename").textContent === s,
+        doc.source.name,
+      );
+      await check("fresh worker reopen", layer(id));
+    }
   }
 } finally {
   await b.close();

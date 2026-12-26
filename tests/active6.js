@@ -1,3 +1,4 @@
+import "../scripts/capture/preload.js";
 // Exercise controls of the active, enabled layer. Observe real Worker responses
 // before display premultiplication. Supplemented by catalog downloads.
 import fs from "node:fs";

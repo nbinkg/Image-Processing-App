@@ -2,6 +2,7 @@ import { createCanvas } from "@napi-rs/canvas";
 globalThis.OffscreenCanvas = createCanvas;
 import fs from "node:fs";
 import { decode, encode } from "fast-png";
+import "./capture/preload.js";
 import { render } from "../app/src/render.js";
 import { recipes } from "../app/src/recipes.js";
 import { specs } from "../app/src/spec.js";
