@@ -58,6 +58,7 @@ import {
   full,
 } from "./graph.js";
 import { catalog as recipes, resolveFactory } from "./recipes.js";
+import { isStock, scanKeys, resolveStock } from "./mixStock.js";
 import { sourceFile, pixels } from "./io.js";
 import {
   contracts,
@@ -654,7 +655,7 @@ function refresh() {
   inspect();
   preview();
 }
-function change(fn, sel = selected) {
+function change(fn, sel = selected, additions) {
   const prev = state(),
     before = get()?.uid;
   rememberMask();
@@ -670,7 +671,12 @@ function change(fn, sel = selected) {
     return;
   }
   if (JSON.stringify(g) === JSON.stringify(prev.g)) return;
-  history.commit({ ...state(), g, selection: get(sel, g)?.uid });
+  history.commit({
+    ...state(),
+    ...(additions ? { assets: { ...prev.assets, ...additions } } : {}),
+    g,
+    selection: get(sel, g)?.uid,
+  });
   selected = sel;
   refresh();
 }
@@ -1140,7 +1146,7 @@ function library(t) {
 $("presets").onclick = () => library(1);
 $("effects").onclick = () => library(0);
 $("query").oninput = $("category").onchange = tiles;
-function append(node, key) {
+function append(node, key, additions) {
   const copy = structuredClone(node);
   identify([copy], true);
   if (key) copy.look = key;
@@ -1159,12 +1165,21 @@ function append(node, key) {
     g.layers.push(copy);
     validate(g);
     selected = String(g.layers.length - 1);
-    trial.draft = { ...trial.base, g, selection: copy.uid };
+    trial.draft = {
+      ...trial.base,
+      assets: { ...trial.base.assets, ...additions },
+      g,
+      selection: copy.uid,
+    };
     trial.key = key;
     $("commit").disabled = false;
     refresh();
   } else {
-    change((g) => g.layers.push(copy), String(state().g.layers.length));
+    change(
+      (g) => g.layers.push(copy),
+      String(state().g.layers.length),
+      additions,
+    );
   }
   $("layers").scrollTop = 0;
 }
@@ -1217,14 +1232,20 @@ $("tiles").onclick = catchIt(async (e) => {
     if (r.data.version < g.version && !legacyCopy(r.data)) return;
     return attachPreset(r.name, g, k, r.wrapper);
   }
-  append(
+  const node =
     k[0] === "o"
       ? originalBook.port[recipes[+k.slice(1) - 1].ref]
       : k[0] === "p"
         ? recipes[+k.slice(1) - 1].node
-        : resolveFactory(specs[+k.slice(1)].ref).node,
-    k,
-  );
+        : resolveFactory(specs[+k.slice(1)].ref).node;
+  if (!node.layers || !scanKeys(graph([node]), true).length)
+    return append(node, k);
+  const before = state(),
+    pending = trial,
+    token = ++assetRequest;
+  const additions = await resolveAssets(graph([node]), before.assets || {});
+  if (before === state() && pending === trial && token === assetRequest)
+    append(node, k, additions);
 });
 function panel(id) {
   if (!mobile()) return;
@@ -1325,31 +1346,31 @@ function tree() {
     });
   icons();
 }
-function scanKeys(g, all = false) {
-  let keys = new Set();
-  function visit(list) {
-    for (let l of list)
-      if (!all && (!l.enabled || l.opacity === 0)) continue;
-      else if (l.layers) visit(l.layers);
-      else if (
-        (all && l.params.Scan) ||
-        l.params.Source === "Scan" ||
-        l.params.Map === "Scan" ||
-        l.params.Shape === "Sprite"
-      )
-        keys.add(l.params.Scan);
-  }
-  visit(g.layers);
-  return [...keys];
-}
-function usedAssets(g, all = false) {
+let assetRequest = 0;
+function usedAssets(g, all = false, project = false) {
   return Object.fromEntries(
-    scanKeys(g, all).map((k) => [k, state().assets?.[k]]),
+    scanKeys(g, all)
+      .filter((k) => {
+        // Local-only factory files travel by ID. Preserve user-supplied embeds.
+        if (!project || !isStock(k)) return true;
+        const local =
+          globalThis.__RASTER_OFFLINE__?.mixFiles?.[k.split(":")[2]];
+        return !local || local !== state().assets?.[k];
+      })
+      .map((k) => [k, state().assets?.[k]]),
   );
 }
 async function resolveAssets(g, existing) {
   let assets = {};
   for (let key of scanKeys(g, true)) {
+    if (isStock(key)) {
+      assets[key] = await resolveStock(
+        key,
+        existing[key],
+        globalThis.__RASTER_OFFLINE__?.mixFiles,
+      );
+      continue;
+    }
     try {
       await pixels(existing[key]);
       assets[key] = existing[key];
@@ -1382,14 +1403,16 @@ async function resolveAssets(g, existing) {
   return assets;
 }
 async function attachPreset(name, g, key, wrapper = {}) {
-  const start = generation;
+  const before = state(),
+    pending = trial,
+    token = ++assetRequest;
   const assets = await resolveAssets(g, state().assets || {});
-  if (generation !== start) return;
+  if (before !== state() || trial !== pending || token !== assetRequest) return;
   const wrapped = { ...group(name, g.layers), ...wrapper };
   const candidate = graph([...state().g.layers, wrapped]);
   try {
     validate(candidate);
-    append(wrapped, key);
+    append(wrapped, key, assets);
   } catch (e) {
     if (
       wrapper.masks?.length ||
@@ -1413,7 +1436,11 @@ async function attachPreset(name, g, key, wrapper = {}) {
       const next = structuredClone(trial.base.g);
       next.layers.push(...copy);
       validate(next);
-      trial.draft = { ...trial.base, g: next };
+      trial.draft = {
+        ...trial.base,
+        assets: { ...trial.base.assets, ...assets },
+        g: next,
+      };
       trial.key = key;
       selected = String(next.layers.length - 1);
       $("commit").disabled = false;
@@ -1422,11 +1449,10 @@ async function attachPreset(name, g, key, wrapper = {}) {
       change(
         (n) => n.layers.push(...copy),
         String(state().g.layers.length + copy.length - 1),
+        assets,
       );
     toast("Applied at top level to preserve the layer or nesting limit.");
   }
-  state().assets = { ...state().assets, ...assets };
-  preview();
 }
 function gradientStops(p) {
   if (p.SampleDensity && !p.Stops.length)
@@ -3715,7 +3741,7 @@ function save(project) {
         project
           ? {
               ...pack(g, source),
-              assets: usedAssets(g, true),
+              assets: usedAssets(g, true, true),
               selection: selected,
               maskIndex,
             }
@@ -3727,7 +3753,9 @@ function save(project) {
   checkBudget(blob);
   if (project)
     toast(
-      "Project includes current image, crop and scans only. Other Media items stay in this session.",
+      scanKeys(g, true).some(isStock)
+        ? "Project saved. Local stock textures require this Raster build."
+        : "Project includes current image, crop and scans only. Other Media items stay in this session.",
     );
   download(blob, project ? stem() + ".project.json" : "Raster.preset.json");
 }

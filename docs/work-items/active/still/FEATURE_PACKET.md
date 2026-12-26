@@ -207,3 +207,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP127 · Gaussian Blur v2
 
 [Đối chứng và giới hạn](../../../../qa/v101/capture127.md). Đã dùng Gaussian v2 cho Add, Reset chủ động và 65 slot mới của 48 preset. Tám PNG solo có MAE giảm, hai ca trên cùng một ảnh thật giữ sai số tối đa một mức màu. 204 lượt mở snapshot giữ RGBA. Đã kiểm 80 test, bảy PNG offline và E2E. Sáu control 6/13 có phản ứng trên fixture đã sửa. Đã tái lập bốn preview CHANGED_REVIEW, giữ nguyên golden. GitHub #33 chưa xác minh. GPU v2 chỉ thử nghiệm, giữ Noise v4 và tách vấn đề resize của Echo.
+
+### CAP128 · Layer Mix 75
+
+[Đối chứng và giới hạn](../../../../qa/v101/capture128.md). Đã xác định 58/66 slot và 34 SHA. Bản QA local dùng v3 cho 6 slot thuộc 5 preset. 21 PNG native kiểm sampler và Blend If, còn sai khác ở Contour Lines và Receipt. Bản thường giữ v2 và không thêm file texture. 180 snapshot giữ RGBA, 20 PNG Chrome offline khớp canvas. Gaussian 4K 14/0 chạy được trên CPU, 50/2 chỉ tính workload và kiểm ở 128². Không mở rộng GPU.

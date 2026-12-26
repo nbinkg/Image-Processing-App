@@ -29,6 +29,7 @@ export function cachedFrame(
       v.width,
       v.height,
       sha(v.data),
+      ...(v.fileSHA ? [v.fileSHA] : []),
     ]),
   };
   const key = digest(identity),

@@ -1,3 +1,4 @@
+import { factoryScan } from "./mixStock.js";
 import { ditherSettings } from "./dither.js";
 import contract from "./recipe-settings.json" with { type: "json" };
 import {
@@ -107,11 +108,15 @@ export function resolveFactory(ref, book = contract, action = "add") {
         : id === 76 && instance
           ? { ...priorNoiseDefaults, ...params }
           : params;
-    const node = layer(id, resolved, {
-      ...state,
-      ...(instance ? { slot } : {}),
-      ...(material ? { material } : {}),
-    });
+    const node = factoryScan(
+      layer(id, resolved, {
+        ...state,
+        ...(instance ? { slot } : {}),
+        ...(material ? { material } : {}),
+      }),
+      globalThis.__RASTER_OFFLINE__?.mixFiles,
+    );
+    const stock = node.id === 75 && node.operatorVersion === 3;
     const fields = Object.fromEntries(
       Object.entries(node.params).map(([k, value]) => [
         k,
@@ -119,6 +124,9 @@ export function resolveFactory(ref, book = contract, action = "add") {
           semantic: operator + "/" + k,
           value,
           source:
+            (stock && ["Source", "Scan", "Low", "Shoulder"].includes(k)
+              ? "CAP128_LOCAL_SCAN"
+              : undefined) ??
             (orderedLevels && k === "Invert"
               ? "CAP126_ORDERED_ENDPOINTS"
               : undefined) ??
@@ -154,9 +162,10 @@ export function resolveFactory(ref, book = contract, action = "add") {
       revision: s.wrapper?.archived ? "archived" : "current",
       observed: s.observed,
       fields,
-      material,
+      material: node.material,
       palette: s.palette,
     });
+    if (stock) return node;
     for (let warning of s.warnings ?? [])
       warnings.push({
         slot,

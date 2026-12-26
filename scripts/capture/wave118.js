@@ -72,13 +72,13 @@ const prev = fs.existsSync(pinned)
       ...(fs.existsSync(prior) ? JSON.parse(fs.readFileSync(prior)) : {}),
     }
   : null;
-function run(e, key, source, g, ref, hash, cut, role, extra = {}) {
+function run(e, key, source, g, ref, hash, cut, role, extra = {}, assets = {}) {
   const palettes = {};
   const { frame, hit, meta } = cachedFrame(
     ".private/cap117/cache",
-    { engine, graph: g, source },
+    { engine, graph: g, source, assets },
     () => ({
-      frame: render(source, g, null, {}, null, { palettes }),
+      frame: render(source, g, null, assets, null, { palettes }),
       palettes,
     }),
   );
@@ -353,9 +353,7 @@ async function native(e) {
           ...(batch
             ? {
                 mapping:
-                  e.id === 72
-                    ? "GAUSSIAN_SIGMA_PX_V2"
-                    : "ORDERED_ENDPOINTS",
+                  e.id === 72 ? "GAUSSIAN_SIGMA_PX_V2" : "ORDERED_ENDPOINTS",
               }
             : {}),
           input: data.input.sha256,
@@ -468,6 +466,7 @@ for (const id of ids) {
     }
   } else
     e.screen = e.legacy === "Ngoài still" ? "OUTSIDE_STILL" : "MISSING_SCREEN";
+  if (id === 75) await (await import("./replay128.js")).replayMix(e, run);
   if (
     id === 7 ||
     id === 72 ||

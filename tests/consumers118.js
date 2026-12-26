@@ -1,6 +1,6 @@
 // Differential only. Compare the same font backend on this machine.
 import { inputs, fixture, sha } from "./operators/contract.js";
-import { catalog } from "../app/src/recipes.js";
+import { catalog, resolveFactory } from "../app/src/recipes.js";
 import { graph, unpack, pack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 import { write } from "../scripts/capture/store.js";
@@ -10,11 +10,21 @@ import assert from "node:assert/strict";
 import originals from "../app/src/originals.json" with { type: "json" };
 const ids = process.argv.slice(3).map(Number);
 // A target outside this wave may still share a preset with the new operators.
+const mixWave = ids.includes(75),
+  assets = {};
+if (mixWave) {
+  const { mixFiles } = await import("../app/src/mixStock.js");
+  const { decode128 } = await import("../scripts/capture/replay128.js");
+  for (const sha of Object.keys(mixFiles))
+    assets["stock:sha256:" + sha] = await decode128(sha);
+  globalThis.__RASTER_OFFLINE__ = { mixFiles };
+}
 const printWave = ids.some((id) => id === 58 || id === 60);
 const filmWave = ids.includes(20);
 const gaussianWave = ids.includes(72);
 const levelsWave = ids.includes(7);
 const paperWave =
+  mixWave ||
   gaussianWave ||
   levelsWave ||
   filmWave ||
@@ -28,28 +38,32 @@ if (paperWave) {
   );
 }
 if (paperWave) await (await import("../scripts/capture/stock121.js")).stocks();
-const head = gaussianWave
-    ? "dd00afcbfdb1fad5e477800bf74b9496b97f7f9e"
-    : levelsWave
-      ? "b61fe4e947e557e6fcb7f8eebc49f74fbce337e9"
-      : filmWave
-        ? "5841034abb605820892329cdbfeca7f6415e1a01"
-        : paperWave
-          ? "386387a5b31f499819da0f950dd1c78759b80a05"
-          : printWave
-            ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
-            : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
-  root = gaussianWave
-    ? ".private/cap127/head/"
-    : levelsWave
-      ? ".private/cap126/head/"
-      : filmWave
-        ? ".private/cap125/head/"
-        : paperWave
-          ? ".private/cap124/head/"
-          : printWave
-            ? ".private/cap120/head/"
-            : ".private/cap119/head/";
+const head = mixWave
+    ? "deea3b41ef822dc0fd5f8c10e1adcd574b55646d"
+    : gaussianWave
+      ? "dd00afcbfdb1fad5e477800bf74b9496b97f7f9e"
+      : levelsWave
+        ? "b61fe4e947e557e6fcb7f8eebc49f74fbce337e9"
+        : filmWave
+          ? "5841034abb605820892329cdbfeca7f6415e1a01"
+          : paperWave
+            ? "386387a5b31f499819da0f950dd1c78759b80a05"
+            : printWave
+              ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
+              : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
+  root = mixWave
+    ? ".private/cap128/head/"
+    : gaussianWave
+      ? ".private/cap127/head/"
+      : levelsWave
+        ? ".private/cap126/head/"
+        : filmWave
+          ? ".private/cap125/head/"
+          : paperWave
+            ? ".private/cap124/head/"
+            : printWave
+              ? ".private/cap120/head/"
+              : ".private/cap119/head/";
 for (const entry of execFileSync("git", ["ls-tree", "-r", head, "app/src"], {
   encoding: "utf8",
 })
@@ -117,12 +131,27 @@ for (const { node, ref } of [
     catalog.find((p) => p.ref === ref)?.node ??
       originals.port["preset:teal and peach"],
   ]);
+  if (mixWave) {
+    assert.deepEqual(current, g, ref);
+    if (node.layers.some((l) => l.id === 75))
+      current.layers[0] = resolveFactory(ref).node;
+  }
   // Allow only expected operator changes on fresh graphs. Restoring their
   // original nodes must restore every byte in the original render.
   const restored = structuredClone(current);
   const scope = [];
 
   for (const [i, l] of restored.layers[0].layers.entries()) {
+    if (mixWave) {
+      if (l.id === 75 && l.operatorVersion === 3) {
+        const oldNode = node.layers[i];
+        assert.equal(oldNode.slot, l.slot);
+        assert.ok(assets[l.params.Scan]);
+        scope.push(l.slot);
+        restored.layers[0].layers[i] = oldNode;
+      }
+      continue;
+    }
     if (gaussianWave) {
       if (l.id === 72 && l.slot && !l.archived) {
         assert.equal(l.operatorVersion, 2);
@@ -209,8 +238,8 @@ for (const { node, ref } of [
   for (const src of fixtures) {
     const a = sha(before(src, g).data),
       saved = sha(render(src, load).data),
-      fresh = sha(render(src, current).data);
-    assert.equal(sha(render(src, reopened).data), fresh, ref);
+      fresh = sha(render(src, current, null, assets).data);
+    assert.equal(sha(render(src, reopened, null, assets).data), fresh, ref);
     if (scope.length) assert.equal(sha(render(src, restored).data), a, ref);
     let trial;
     if (row.trial?.length) {
@@ -220,6 +249,10 @@ for (const { node, ref } of [
     row.states.push({ input: sha(src.data), a, saved, fresh, trial });
   }
   rows.push(row);
+}
+if (mixWave) {
+  assert.equal(rows.flatMap((r) => r.scope).length, 6);
+  assert.equal(rows.filter((r) => r.scope.length).length, 5);
 }
 write(process.argv[2] + "consumers.json", { head, ids, rows });
 const failures = rows

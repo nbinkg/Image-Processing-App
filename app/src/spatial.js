@@ -341,6 +341,87 @@ function perspective(p) {
       : [((U - x) * q - (V - y) * n) / k, (m * (V - y) - o * (U - x)) / k];
   };
 }
+// Scan-only v3. Keep the legacy lookup for saved layers and other effects.
+// Tile uses a repeat count, Fill and Stretch zoom around the image centre.
+function mixSampler(scan, w, h, p) {
+  const sx = scan.width / w,
+    sy = scan.height / h,
+    tile = p.Fit === "Tile";
+  const scale = tile ? Math.max(sx, sy) * p.Zoom : Math.min(sx, sy) / p.Zoom;
+  const dx = p.Fit === "Stretch" ? sx / p.Zoom : scale;
+  const dy = p.Fit === "Stretch" ? sy / p.Zoom : scale;
+  const lod = tile ? 0 : Math.max(0, Math.log2(Math.max(dx, dy)));
+  let low = scan,
+    high = scan,
+    f = 0;
+  // Keep only the two required levels, not a persistent pyramid per scan.
+  for (let i = 0; i < lod && (high.width > 1 || high.height > 1); i++) {
+    low = high;
+    const width = Math.max(1, low.width >> 1),
+      height = Math.max(1, low.height >> 1);
+    const data = new Uint8ClampedArray(width * height * 4);
+    // Sample normalized centres even when a mip has an odd dimension.
+    for (let y = 0, z = 0; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        const u = ((x + 0.5) * low.width) / width - 0.5,
+          v = ((y + 0.5) * low.height) / height - 0.5;
+        const ix = Math.floor(u),
+          iy = Math.floor(v),
+          a = u - ix,
+          b = v - iy;
+        const i = (iy * low.width + ix) * 4,
+          j = i + (low.width > 1 ? 4 : 0),
+          s = low.height > 1 ? low.width * 4 : 0,
+          d = low.data;
+        for (let c = 0; c < 4; c++)
+          data[z++] = mix(
+            mix(d[i + c], d[j + c], a),
+            mix(d[i + s + c], d[j + s + c], a),
+            b,
+          );
+      }
+    high = { width, height, data };
+    f = Math.min(1, lod - i);
+  }
+  const out = new Float64Array(4);
+  function sample(im, u, v, weight) {
+    const x = u * im.width - 0.5,
+      y = v * im.height - 0.5,
+      x0 = Math.floor(x),
+      y0 = Math.floor(y),
+      a = x - x0,
+      b = y - y0;
+    const ix = tile ? (x0 + im.width) % im.width : clamp(x0, im.width - 1),
+      iy = tile ? (y0 + im.height) % im.height : clamp(y0, im.height - 1);
+    const jx = tile ? (ix + 1) % im.width : clamp(x0 + 1, im.width - 1),
+      jy = tile ? (iy + 1) % im.height : clamp(y0 + 1, im.height - 1);
+    const i = (iy * im.width + ix) * 4,
+      j = (iy * im.width + jx) * 4,
+      s = (jy - iy) * im.width * 4,
+      d = im.data;
+    for (let c = 0; c < 4; c++)
+      out[c] +=
+        weight *
+        mix(mix(d[i + c], d[j + c], a), mix(d[i + s + c], d[j + s + c], a), b);
+  }
+  return (x, y) => {
+    let u = tile
+      ? (x * dx) / scan.width
+      : ((x - w / 2) * dx) / scan.width + 0.5;
+    let v = tile
+      ? (y * dy) / scan.height
+      : ((y - h / 2) * dy) / scan.height + 0.5;
+    if (tile) {
+      u -= Math.floor(u);
+      v -= Math.floor(v);
+    } else if (u < 0 || u >= 1 || v < 0 || v >= 1) return null;
+    out.fill(0);
+    if (f < 1) sample(low, u, v, 1 - f);
+    if (f) sample(high, u, v, f);
+    return out;
+  };
+}
+
 function scanIndex(w, h, p, scan) {
   return lookup;
   function lookup(x, y) {
@@ -1143,6 +1224,25 @@ export function print(id, d, w, h, p, base, assets, blend) {
   function range(d, i, lo, hi) {
     let k = blendChannel,
       v = (k < 0 ? lum(d, i) : d[i + k]) / 255;
+    if (p.stockScan && k < 0) {
+      // The source wedge spans one encoded gray interval at a hard cutoff.
+      const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      // Both handles end at zero coverage at pure white, even at High=1.
+      // The measured upper ramp spans 254..255 on the encoded RGB wedge.
+      const top = clamp(Math.ceil(hi * 255) - gray);
+      if (!p.Shoulder)
+        return Math.min(lo === 0 ? 1 : clamp(gray - Math.floor(lo * 255)), top);
+      // A soft low cutoff must not introduce an upper cutoff (or vice versa).
+      const t = clamp(
+        Math.min(
+          lo === 0 ? 1 : gray / 255 - lo,
+          hi === 1 ? 1 : hi - gray / 255,
+        ) /
+          p.Shoulder +
+          0.5,
+      );
+      return Math.min(top, t * t * (3 - 2 * t));
+    }
     return p.Shoulder
       ? clamp(Math.min(v - lo, hi - v) / p.Shoulder + 0.5)
       : Number(v >= lo && v <= hi);
@@ -1391,6 +1491,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
     return o;
   }
   if (id === 75) {
+    const sample = p.stockScan && scan ? mixSampler(scan, w, h, p) : null;
     // Quarter-turn pixel centers can land exactly on a texel boundary.
     // A residual sin(pi) or cos(pi/2) changes the side chosen by floor.
     const angle = p.Rotation * rad,
@@ -1426,7 +1527,13 @@ export function print(id, d, w, h, p, base, assets, blend) {
             yy = ((yy % h) + h) % h;
           } else if (xx < 0 || xx >= sx || yy < 0 || yy >= sy) continue;
         }
-        let z = bitmap || p.Source === "Scan" ? lookup(xx, yy) : at(xx, yy);
+        const texel = sample?.(xx, yy);
+        if (sample && !texel) continue;
+        let z = texel
+          ? 0
+          : bitmap || p.Source === "Scan"
+            ? lookup(xx, yy)
+            : at(xx, yy);
         if (z < 0) continue;
         if (
           p.Source === "Frame" &&
@@ -1454,7 +1561,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
                     t,
                     p.legacy9 ? 0 : 512 / (Math.min(w, h) * p.Zoom),
                   );
-        let under = p.Source === "Scan" ? scan.data : base;
+        let under = texel ?? (p.Source === "Scan" ? scan.data : base);
         if (p.Source !== "Scan" && p.Source !== "Base") {
           if (
             p.Source === "Relief" &&

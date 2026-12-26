@@ -116,7 +116,7 @@ const revisions = {
   72: { standard: 2, readable: [2], feature: () => "gaussianSigma" },
   75: {
     standard: 2,
-    readable: [2],
+    readable: [2, 3],
     feature: (_, p) =>
       ["Scan", "Base"].includes(p.Source) &&
       p.Rotation % 90 === 0 &&
@@ -191,6 +191,8 @@ export function operatorFlags({
     return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
+  if (id === 75 && operatorVersion === 3 && params.Source === "Scan")
+    return { stockScan: true, exactRotation: true };
   const feature = policy?.feature?.(operatorVersion, params);
   if (feature === "spotTransfer" && operatorVersion === 4)
     return { spotTransfer: true, stockGrain: true, registeredGrain: true };
@@ -203,6 +205,11 @@ export function operatorFlags({
 export function resetOperator(node) {
   // An explicit reset on a reviewed archive keeps its stock identity.
   // Never infer a stock from a name or a slot in an unmarked saved graph.
+  const scan =
+    node.id === 75 &&
+    node.operatorVersion === 3 &&
+    node.params.Source === "Scan" &&
+    node.params.Scan;
   const portra = node.id === 20 && node.archived && node.operatorVersion === 2;
   delete node.legacy9;
   delete node.legacy10;
@@ -215,6 +222,10 @@ export function resetOperator(node) {
   if (portra)
     Object.assign(node.params, { GrainStock: portra800, RelativeScale: false });
   Object.assign(node, operatorRevision(node.id, node));
+  if (scan) {
+    node.operatorVersion = 3;
+    Object.assign(node.params, { Source: "Scan", Scan: scan });
+  }
   return node;
 }
 export const layer = (id, params = {}, wrapper = {}) => ({

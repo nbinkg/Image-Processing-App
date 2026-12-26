@@ -60,8 +60,7 @@ function run(l, d, w, h, base, assets, onPalette, progress, onOperator) {
     const radius = Math.max(0, h / (5 * params.Frequency) - 0.5);
     const tones = gaussian(d, w, h, radius);
     const top = core(id, tones, w, h, params);
-    if (!params.Opaque)
-      for (let i = 3; i < top.length; i += 4) top[i] = d[i];
+    if (!params.Opaque) for (let i = 3; i < top.length; i += 4) top[i] = d[i];
     return top;
   }
   if ([2, 13, 35, 60].includes(id)) return core(...args);
@@ -509,7 +508,10 @@ export function render(
       if (!l.layers && ctx.ratio && ctx.ratio !== 1)
         active = {
           ...active,
-          params: draftParams(active.id, active.params, ctx.ratio),
+          params:
+            active.id === 75 && operatorFlags(active)?.stockScan
+              ? active.params
+              : draftParams(active.id, active.params, ctx.ratio),
         };
       const key = cache ? keys.get(l) : "";
       const start = ctx.profile && performance.now();

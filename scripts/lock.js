@@ -21,6 +21,7 @@ export const lock = {
       "graph",
       "render",
       "recipes",
+      "mixStock",
       "io",
       "worker",
       "proxy",
