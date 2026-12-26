@@ -55,6 +55,8 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
       if (ref === "preset:teal and peach")
         delete priorPortra(saved).layers.find((l) => l.id === 61)
           .operatorVersion;
+      if (ref === "preset:teal and peach")
+        delete saved.layers.find((l) => l.id === 72).operatorVersion;
       const g = reopen(graph([saved]));
       historical = {
         ...current,

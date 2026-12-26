@@ -129,7 +129,7 @@ test("Alpha glyphs roundtrip and premultiplied blur on black and white", () => {
         height: 1,
         data: new Uint8ClampedArray([0, 0, 0, 0, 255, 98, 2, 255, 0, 0, 0, 0]),
       },
-      layer(72, { Radius: 1 }),
+      layer(72, { Radius: 1 }, { operatorVersion: undefined }),
     );
     assert.deepEqual([...result.slice(0, 3)], [255, 98, 2]);
   }

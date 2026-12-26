@@ -44,6 +44,9 @@ try {
       }
       const gpu = curveBlurPilot(gl),
         rows = [];
+      if (g.layers[1].operatorVersion !== 2 || gpu.accepts(g.layers))
+        throw Error("v2 must use CPU");
+      delete g.layers[1].operatorVersion; // Explicit CAP126 saved segment.
       const check = (a, b) => {
         let count = 0,
           alpha = 0,
@@ -212,9 +215,9 @@ try {
     data.rows[0].gpu.diff.count,
   );
   data.browser = browser.version();
-  fs.mkdirSync(".private/cap126", { recursive: true });
+  fs.mkdirSync(".private/cap127", { recursive: true });
   const stem =
-    ".private/cap126/" + (process.argv.includes("--quick") ? "quick" : "gpu");
+    ".private/cap127/legacy-" + (process.argv.includes("--quick") ? "quick" : "gpu");
   fs.writeFileSync(stem + ".json", JSON.stringify(data, null, 2));
   files.forEach((f, i) => fs.writeFileSync(stem + i + ".png", f));
   console.log(JSON.stringify(data));

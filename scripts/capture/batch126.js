@@ -8,6 +8,19 @@ import { capture } from "./capture.js";
 import { digest, sha } from "./paper.js";
 import { prepare, home, exclusive, runPath } from "./session.js";
 const groups = {
+  positive127: [
+    72,
+    "Gaussian Blur",
+    { positive: [4.31, 1.16, 1, "Blend mode\nNormal"] },
+  ],
+  photo127: [
+    72,
+    "Gaussian Blur",
+    {
+      normal: [14, 0, 1, "Blend mode\nNormal"],
+      screen: [4.31, -1.16, 0.59, "Blend mode\nScreen"],
+    },
+  ],
   blur: [
     72,
     "Gaussian Blur",
@@ -53,6 +66,22 @@ export function diagnosticChart() {
     }
   return Buffer.from(encode({ width, height, data }));
 }
+// Retain the upper half of diagnosticChart for the opposite-aspect test.
+// Lower patches distinguish straight-alpha filtering from premultiplied.
+function alphaChart() {
+  const { data, width, height } = decode(diagnosticChart());
+  for (let y = 224; y < 320; y++)
+    for (let x = 0; x < width; x++) {
+      const color = [
+        [230, 30, 10, 255],
+        [0, 255, 255, 0],
+        [40, 120, 240, 128],
+        [20, 220, 60, 255],
+      ][x >> 7];
+      data.set(color, (y * width + x) * 4);
+    }
+  return Buffer.from(encode({ width, height, data }));
+}
 const controls = (s) =>
   s.controls.slice(2).map((c) => {
     const [f, g] = c.inputs;
@@ -69,18 +98,21 @@ export function existing126(id) {
     .filter(
       (k) =>
         groups[k][0] === id &&
-        fs.existsSync(runPath("batch126-" + k) + "/manifest.json"),
+        fs.existsSync(
+          runPath((k.endsWith("127") ? "batch127-" : "batch126-") + k) +
+            "/manifest.json",
+        ),
     )
     .map(series126);
 }
-// Explicit comparison hypothesis for Blur, not a factory conversion.
+// Gaussian v2 stores Strength in pixels under the existing Radius key.
 export function params126({ id, values: v }) {
   if (id === 72)
     return {
       Radius: v[0],
       Aspect: v[1],
       BlurOpacity: v[2],
-      InternalBlend: "Normal",
+      InternalBlend: v[3].split("\n")[1],
     };
   if (id !== 7) throw Error("BLOCKED_MAPPING");
   const ends = (a) => a.map((x) => Math.round(Math.abs(x) * 255));
@@ -119,7 +151,11 @@ async function configure(p, t, settle) {
   for (const [i, value] of t.values.entries()) {
     if (digest(value) === digest(before[i])) continue;
     const el = p.locator(".aside_controls .param-control:visible").nth(i + 2);
-    if (typeof value === "boolean") await el.locator("label.switch").click();
+    if (typeof value === "string") {
+      await el.getByText(before[i].split("\n")[1], { exact: true }).click();
+      await p.getByText(value.split("\n")[1], { exact: true }).last().click();
+    } else if (typeof value === "boolean")
+      await el.locator("label.switch").click();
     else
       for (const [n, v] of [value].flat().entries()) {
         const f = el.locator("input[type=number]").nth(n);
@@ -137,16 +173,19 @@ async function configure(p, t, settle) {
 export function series126(group) {
   const [id, effect, tests] = groups[group],
     half = group === "half",
-    photo = group === "photo",
+    photo = group === "photo" || group === "photo127",
+    alpha = group === "positive127",
     width = photo ? 480 : half ? 256 : 512,
     height = photo ? 640 : width,
     bytes = photo
       ? fs.readFileSync(home + "/paper121-photo/raster-holdout.png")
-      : id === 72
-        ? half
-          ? halfChart(diagnosticChart())
-          : diagnosticChart()
-        : printChart(),
+      : alpha
+        ? alphaChart()
+        : id === 72
+          ? half
+            ? halfChart(diagnosticChart())
+            : diagnosticChart()
+          : printChart(),
     input = {
       file: photo
         ? "raster-holdout.png"
@@ -159,6 +198,7 @@ export function series126(group) {
       crop: "full",
     },
     size = {
+      ...(alpha ? { allowAlpha: true } : {}),
       width,
       height,
       excludedXYXY: [0, photo ? 500 : half ? 176 : 416, width, height],
@@ -181,16 +221,17 @@ export function series126(group) {
         attempts: [],
       };
     }),
-    root = runPath("batch126-" + group);
+    kind = group.endsWith("127") ? "batch127" : "batch126",
+    root = runPath(kind + "-" + group);
   return {
     root,
     ...openSeries(root, {
-      kind: "batch126",
+      kind,
       input,
       bytes,
       cases,
       check: verify,
-      source: "Solo CAP126",
+      source: kind === "batch127" ? "Solo CAP127" : "Solo CAP126",
     }),
   };
 }

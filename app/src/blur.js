@@ -157,7 +157,88 @@ function softGlow(background, composite) {
   const room = 255 - knee;
   return knee - room * Math.expm1((knee - composite) / room);
 }
+// ID 72 v2 only. Pixel sigma and reciprocal aspect from the two line profiles.
+// A smooth finite tail approximates their rolloff. This is not a native formula.
+export function gaussianWeights(sigma) {
+  if (!sigma) return Float64Array.of(1);
+  const k = new Float64Array(Math.ceil(2.75 * sigma));
+  let sum = 0;
+  for (let i = 0; i < k.length; ++i) {
+    const t = i / sigma,
+      u = Math.min(1, 2.75 - t);
+    k[i] = Math.exp(-0.5 * t * t) * u * u * (3 - 2 * u);
+    sum += (i === 0 ? 1 : 2) * k[i];
+  }
+  for (let i = 0; i < k.length; ++i) k[i] /= sum;
+  return k;
+}
+
+function sigmaBlur(d, w, h, p, blend, progress) {
+  if (!p.BlurOpacity) return d;
+  const axis = Math.exp(p.Aspect),
+    out = d.slice(),
+    tmp = new Float32Array(3 * w * h);
+  // Pad once per line. Transpose on write so both passes read contiguous taps.
+  // Input RGB is already cleared at zero alpha by render(). Convolve straight
+  // color and leave coverage unchanged, including at semi-transparent edges.
+  for (const vertical of [false, true]) {
+    const src = vertical ? tmp : d,
+      channels = vertical ? 3 : 4,
+      len = vertical ? h : w,
+      count = vertical ? w : h,
+      weights = gaussianWeights(vertical ? p.Radius / axis : p.Radius * axis),
+      n = weights.length - 1,
+      row = new Float32Array(3 * (len + 2 * n));
+    for (let y = 0; y < count; y++) {
+      if (!(y % 32)) progress?.((vertical ? h : 0) + y, h + w, 72);
+      for (let x = -n, i = 0; x < len + n; x++, i += 3) {
+        const j = (y * len + clamp(x, len - 1)) * channels;
+        row[i] = src[j];
+        row[i + 1] = src[j + 1];
+        row[i + 2] = src[j + 2];
+      }
+      for (let x = 0, i = n * 3; x < len; x++, i += 3) {
+        let r = row[i] * weights[0],
+          g = row[i + 1] * weights[0],
+          b = row[i + 2] * weights[0];
+        for (let j = 1, a = i - 3, z = i + 3; j <= n; j++, a -= 3, z += 3) {
+          const f = weights[j];
+          r += (row[a] + row[z]) * f;
+          g += (row[a + 1] + row[z + 1]) * f;
+          b += (row[a + 2] + row[z + 2]) * f;
+        }
+        const pos = x * count + y;
+        if (!vertical) {
+          const k = 3 * pos;
+          tmp[k] = r;
+          tmp[k + 1] = g;
+          tmp[k + 2] = b;
+        } else {
+          const k = 4 * pos;
+          if (!d[k + 3]) continue;
+          if (p.InternalBlend === "Normal" && p.BlurOpacity === 1) {
+            out[k] = r;
+            out[k + 1] = g;
+            out[k + 2] = b;
+          } else
+            for (let c = 0; c < 3; c++) {
+              const v = c === 0 ? r : c === 1 ? g : b;
+              out[k + c] = mix(
+                d[k + c],
+                blend(d[k + c], v, p.InternalBlend),
+                p.BlurOpacity,
+              );
+            }
+        }
+      }
+    }
+  }
+  return out;
+}
+
 export function blur(id, d, w, h, p, base, assets, blend, progress) {
+  if (id === 72 && p.gaussianSigma)
+    return sigmaBlur(d, w, h, p, blend, progress);
   if (id === 70 && p.centeredZoom && p.Samples === 3 && !p.Box)
     return zoomTriplet(d, w, h, p);
   if (id === 24 && !p.legacy10 && p.Intensity === 0 && p.BackgroundGain === 1)

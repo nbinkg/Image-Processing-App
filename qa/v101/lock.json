@@ -10,9 +10,9 @@
     "risoStock": "41a95e6480cfce7cf4bac161b1d8d55bf44a9e6349cf31b9d415464563deb5d7",
     "draw": "c28333308a7719bbbd2787d7e245db8dbbf9f509c59cf55943e6b76305434b01",
     "dither": "52c2529ba179efe0159fb991ee267890fc996db1e6a1adc79eb877e9201e2e75",
-    "blur": "5da5bb5450f1ad0aa7d737a2f3fa89e6b3e4df82fcb713971a785e5f8e41d7f8",
-    "spec": "011c734814b43f7ec7fa7aac57cba4796f9197d86d817343fb8c95bbca473dc2",
-    "graph": "4fc65762c7587bdc991738d39b2a1f6c7521ba3aa5dcbfa128f6c533d4681761",
+    "blur": "5872df419cfa0fdc384efa17a1ba94dc8cf4eb40af217c1a44ff749362dd1555",
+    "spec": "ae493df827744795e1f4903796dfe74ec04a025540e370cabc622140eab7ccfc",
+    "graph": "1cc2cd23970b4a67469a5c2f64e88b177132eeb23d8d762e6dd9de1fb69e1eeb",
     "render": "0cc12fe2fc36d0d4c958c8d8a397e02b2dc6e01bb46eda8a2db215863aec7a8d",
     "recipes": "ca14fbad23db223da2883a76b62703ebae906c2d2eef382766476d62c6fad6cd",
     "io": "0158719d837f1259cea1e7168c04074d47d13c3a8fc1b286947e3021159da5bf",
@@ -23,8 +23,8 @@
   },
   "observedKnots": "561c09534464409c2c02a6a64e6332d9767e6e59cfb758ebba243e58e20b9c75",
   "originals": "b94ab30e849b02da8df75df9baed6628a65d86857c010cb2af57f2474037b3c4",
-  "recipes": "bb53e17b90e2419eea7573a7977ea6cdf809d50ea30e1ded82d3c9bbd14b0bcd",
-  "controls": "aa2f64245b81fb9367c04e0245b6fe3a5dbdd400970fb9bc7b04ba117c36417d",
+  "recipes": "68ed6e25dc3213ff72feb4b7ff8504a658c9e2eeaa8eb454df6420d459706229",
+  "controls": "fef3762fcf9a45d98b066e6896a90ae4ae1e269111c5e3480ab35225e343c02b",
   "measure": "afee671e98691b9c55a64c1a127315d89d21b682d314aed82829205fa645910f",
   "comparator": "142efe75524b28dcfe6c0733897afe60a4afbe1ddfc2dfb7a390e4ffd2f977ac",
   "checks": {
@@ -35,5 +35,5 @@
     "reference": "BLOCKED_REFERENCE",
     "holdout": "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
   },
-  "frozenAt": "2026-12-26T09:06:35.098Z"
+  "frozenAt": "2026-12-26T09:29:28.851Z"
 }

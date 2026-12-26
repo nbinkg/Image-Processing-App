@@ -113,6 +113,7 @@ const revisions = {
     readable: [2],
     feature: (_, p) => p.Samples === 3 && !p.Box && "centeredZoom",
   },
+  72: { standard: 2, readable: [2], feature: () => "gaussianSigma" },
   75: {
     standard: 2,
     readable: [2],
@@ -132,7 +133,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
-  if ((id === 7 || id === 25) && wrapper.archived) return {};
+  if ((id === 7 || id === 25 || id === 72) && wrapper.archived) return {};
   const version = revisions[id]?.standard;
   // A pinned revision different from the standard is supplied by the
   // wrapper. Inserting a default first changes its serialized key order
@@ -186,7 +187,8 @@ export function operatorFlags({
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
   if (id === 20 && !archived) return null;
-  if (archived && (id === 25 || id === 58 || id === 60)) return null;
+  if (archived && (id === 25 || id === 58 || id === 60 || id === 72))
+    return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   const feature = policy?.feature?.(operatorVersion, params);
@@ -209,6 +211,7 @@ export function resetOperator(node) {
     node.id === 25 && node.archived
       ? { ...priorVignetteDefaults }
       : defaults(node.id);
+  if (node.id === 72 && node.archived) node.params.Radius = 2;
   if (portra)
     Object.assign(node.params, { GrainStock: portra800, RelativeScale: false });
   Object.assign(node, operatorRevision(node.id, node));
@@ -232,6 +235,9 @@ export const layer = (id, params = {}, wrapper = {}) => ({
               wrapper.operatorVersion !== 4))
         ? priorNoiseDefaults
         : defaults(id)),
+    ...(id === 72 && !operatorRevision(id, wrapper).operatorVersion
+      ? { Radius: 2 }
+      : {}),
     ...params,
   },
   ...wrapper,

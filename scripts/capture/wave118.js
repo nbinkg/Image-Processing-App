@@ -354,7 +354,7 @@ async function native(e) {
             ? {
                 mapping:
                   e.id === 72
-                    ? "HYPOTHESIS_STRENGTH_AS_RADIUS"
+                    ? "GAUSSIAN_SIGMA_PX_V2"
                     : "ORDERED_ENDPOINTS",
               }
             : {}),

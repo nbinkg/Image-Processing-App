@@ -203,3 +203,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP126 · Levels và thử nghiệm GPU
 
 [Đối chứng và kiểm hồi quy](../../../../qa/v101/capture126.md). Levels v2 dùng endpoint có thứ tự và luma 1:2:1. Kiểm 26 slot, 6 PNG solo và 140 lượt mở snapshot. Sửa trace mực Riso. CPU vẫn là mặc định, pilot Teal lệch 2 giá trị trên KITE. Gaussian, Halftone, Bloom và Halation giữ nguyên. GitHub #32 chưa đọc được.
+
+### CAP127 · Gaussian Blur v2
+
+[Đối chứng và giới hạn](../../../../qa/v101/capture127.md). Đã dùng Gaussian v2 cho Add, Reset chủ động và 65 slot mới của 48 preset. Tám PNG solo có MAE giảm, hai ca trên cùng một ảnh thật giữ sai số tối đa một mức màu. 204 lượt mở snapshot giữ RGBA. Đã kiểm 80 test, bảy PNG offline và E2E. Sáu control 6/13 có phản ứng trên fixture đã sửa. Đã tái lập bốn preview CHANGED_REVIEW, giữ nguyên golden. GitHub #33 chưa xác minh. GPU v2 chỉ thử nghiệm, giữ Noise v4 và tách vấn đề resize của Echo.

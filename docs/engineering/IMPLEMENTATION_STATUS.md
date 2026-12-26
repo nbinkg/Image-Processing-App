@@ -77,3 +77,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP126 · verification
 
 [Đo và quyết định](../../qa/v101/capture126.md). Levels v2 và trace mực Riso đã kiểm local, 54 test mục tiêu và 7 PNG offline qua. Snapshot CAP125 giữ RGBA trên 35 graph × 4 fixture. Pilot GPU chưa bật trong editor. Trạng thái cuối Actions #32 chưa xác minh.
+
+### CAP127 · verification
+
+[Gaussian 72 và kiểm hồi quy](../../qa/v101/capture127.md). Đã bật v2 cho layer mới. 51 graph × 4 fixture giữ RGBA khi mở snapshot dd00afc. Đã kiểm 8 PNG Gaussian, 7 PNG offline, 80 test mục tiêu và E2E trên Mac. CPU vẫn xử lý Gaussian trong editor và export. Bốn thay đổi preview có đối chiếu hash riêng. GitHub #33 chưa xác minh.

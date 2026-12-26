@@ -39,8 +39,15 @@ for (let y = 0; y < 128; y++)
     let q = x % 24 < 10 && y % 24 < 10 ? 255 : (x * 71 + y * 59) % 190;
     blocks.data.set([q, q, q, 255], j);
   }
+// Small independent channel ramps. Even the largest tested row sum
+// stays below 255, so a saturated Add cannot hide a working coefficient.
+const colors = { ...small, data: small.data.slice() };
+for (let j = 0; j < colors.data.length / 4; j++)
+  colors.data.set([j % 128, (j >> 7) % 128, (j * 43) % 128, 255], j * 4);
 const diff = (a, b) => a.reduce((n, x, j) => n + (x !== b[j]), 0);
 for (let s of specs) {
+  if (process.argv.includes("--matrix-threshold") && ![6, 13].includes(s.id))
+    continue;
   let l = layer(s.id),
     run = (node, fixture = s.id === 74 ? blocks : small) =>
       render(
@@ -83,6 +90,14 @@ for (let s of specs) {
     if (c.options && new Set(c.options).size !== c.options.length)
       throw Error(s.name + " duplicate " + key);
     let a = structuredClone(l);
+    const redRow = s.id === 6 && ["RR", "RG", "RB"].includes(key);
+    if (redRow)
+      Object.assign(a.params, { RR: 0.2, RG: 0.2, RB: 0.2, OffsetR: 0.1 });
+    const outline =
+      s.id === 13 && ["OutlineType", "OutlineStrength"].includes(key);
+    const distance = s.id === 13 && key === "Distance";
+    if (distance) Object.assign(a.params, { Mode: "Source Edge", Offset: 2 });
+    if (outline) Object.assign(a.params, { Mode: "Edge", Outline: 3 });
     // Both luma and per-channel transfer are identity at neutral Levels.
     if (s.id === 7 && key === "LumaOnly") a.params.Gamma = 1.34;
     if (s.id === 8 && key.endsWith("Midpoint"))
@@ -367,12 +382,18 @@ for (let s of specs) {
       throw Error("Multiple fields changed: " + key);
     // The generated ramp lacks contrast across adjacent samples for
     // MacPaint's edge threshold. Keep A, B, options and repeats on one input.
-    const edgeProbe = s.id === 27 && ["Edges", "EdgeThreshold"].includes(key);
-    const sample = (node) => run(node, edgeProbe ? blocks : undefined);
+    const edgeProbe =
+      outline ||
+      distance ||
+      (s.id === 27 && ["Edges", "EdgeThreshold"].includes(key));
+    const sample = (node) =>
+      run(node, redRow ? colors : edgeProbe ? blocks : undefined);
     let x = sample(a),
       y = sample(b),
       changed = diff(x, y),
       noise = diff(y, sample(b)) + diff(x, sample(a));
+    if ((redRow || outline || distance) && (!changed || noise))
+      throw Error("Unresponsive or unstable probe: " + s.name + " / " + key);
     let options;
     if (c.options)
       options = Object.fromEntries(
@@ -391,7 +412,11 @@ for (let s of specs) {
         }),
       );
     row.controls[key] = {
-      fixture: edgeProbe ? "synthetic blocks" : row.fixture,
+      fixture: redRow
+        ? "RGB ramps 0-127"
+        : edgeProbe
+          ? "synthetic blocks"
+          : row.fixture,
       options,
       A: a.params[key],
       B: b.params[key],
@@ -407,7 +432,10 @@ for (let s of specs) {
   }
   rows.push(row);
 }
-fs.writeFileSync(resultsRoot + "controls.json", JSON.stringify(rows, null, 2));
+const filename = process.argv.includes("--matrix-threshold")
+  ? "matrix-threshold.json"
+  : "controls.json";
+fs.writeFileSync(resultsRoot + filename, JSON.stringify(rows, null, 2));
 console.log(
   rows.length,
   rows.filter((x) => !x.defaultChange || x.noise).map((x) => x.name),

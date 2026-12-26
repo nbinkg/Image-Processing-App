@@ -93,6 +93,7 @@ try {
       ? [[7, { Black: 255, White: 0, LumaOnly: true }]]
       : []),
     ...(process.argv.includes("25") ? [[25, { Radius: 0.45 }]] : []),
+    [72, { Radius: 2.97 }],
     [58, { Grain: 0.71 }],
     [60, { Frequency: 121 }],
     [6, { RR: 0.06 }],
@@ -105,9 +106,9 @@ try {
       ? { ...portra, uid: "archived-20" }
       : layer(id, params, {
           uid: "wave-" + id,
-          ...(id === 25 ? { operatorVersion: undefined } : {}),
+          ...([25, 72].includes(id) ? { operatorVersion: undefined } : {}),
         });
-    if (id === 25) delete op.operatorVersion;
+    if ([25, 72].includes(id)) delete op.operatorVersion;
     if (id === 61) assert.equal(op.operatorVersion, 6);
     if ([58, 60].includes(id)) op.operatorVersion = id === 58 && grain ? 3 : 2;
     const doc = pack(graph([op]), {
@@ -209,19 +210,21 @@ try {
     await p.fill("#query", specs[id].name);
     await p.click("[data-key=e" + id + "]");
     await check("add", layer(id));
-    if ([7, 20, 25, 61, 58, 76].includes(id)) {
+    if ([7, 20, 25, 61, 58, 72, 76].includes(id)) {
       const [key, value] =
-        id === 7
-          ? ["Gamma", 4]
-          : id === 20
-            ? ["Amount", 0.6]
-            : id === 25
-              ? ["Transparency", 0.3]
-              : id === 61
-                ? ["Distortion", 12]
-                : id === 58
-                  ? ["GrainScale", 1.09]
-                  : ["Amount", 1.7];
+        id === 72
+          ? ["Radius", 4.31]
+          : id === 7
+            ? ["Gamma", 4]
+            : id === 20
+              ? ["Amount", 0.6]
+              : id === 25
+                ? ["Transparency", 0.3]
+                : id === 61
+                  ? ["Distortion", 12]
+                  : id === 58
+                    ? ["GrainScale", 1.09]
+                    : ["Amount", 1.7];
       const field = p.locator(`input[type=number][data-field="params.${key}"]`);
       if (!(await field.isVisible()))
         await p
@@ -236,7 +239,7 @@ try {
       await check("edit", layer(id, { [key]: value }));
       await p.click("[data-op=reset]");
       await check("explicit reset", layer(id));
-      if (id === 7) await p.click("#undo");
+      if ([7, 72].includes(id)) await p.click("#undo");
       await ready();
       const buffer = await download("#save");
       await p.reload();
@@ -256,7 +259,7 @@ try {
       );
       await check(
         "fresh worker reopen",
-        id === 7 ? layer(id, { [key]: value }) : layer(id),
+        [7, 72].includes(id) ? layer(id, { [key]: value }) : layer(id),
       );
     }
   }

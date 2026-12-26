@@ -83,6 +83,7 @@ test("CAP123 standard is per instance, independent of archived neighbors and acc
 });
 test("CAP123 approved documents retain the original pixel locks, separate from new factory instances", () => {
   const teal = priorPortra(group("teal and peach"));
+  delete teal.layers.find((l) => l.id === 72).operatorVersion;
   delete teal.layers.at(-1).operatorVersion;
   for (const [ref, node] of [
     ["preset:echo", historicalEcho(group("echo"))],

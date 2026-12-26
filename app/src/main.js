@@ -2654,6 +2654,12 @@ function panelControl(l, key, c) {
     l.params[key] <= 1
   )
     return { ...c, max: 1 };
+  if (l.id === 72 && l.operatorVersion === 2 && key === "Radius")
+    return {
+      ...c,
+      min: l.params.Radius < 0.3 ? c.min : 0.3,
+      max: l.params.Radius > 50 ? c.max : 50,
+    };
   if (l.id === 7 && key === "Gamma" && !l.operatorVersion)
     return { ...c, min: 0.1, max: 3 };
   if (l.id === 76 && key === "Size")

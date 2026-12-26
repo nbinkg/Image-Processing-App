@@ -79,7 +79,7 @@ export function curveBlurPilot(gl) {
           l.legacy9 ||
           l.legacy10 ||
           l.archived ||
-          l.operatorVersion,
+          l.operatorVersion !== undefined, // CAP126 boxes only, never Gaussian v2.
       )
     )
       return false;

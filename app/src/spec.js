@@ -607,8 +607,8 @@ add(71, "Soften or accentuate local contrast.", {
   Radius: px(2, 18),
   Strength: n(1, -1, 4),
 });
-add(72, "Blur premultiplied RGBA with a separable Gaussian approximation.", {
-  Radius: n(2, 0, 60, 0.01, "px"),
+add(72, "Blur RGB with a separable Gaussian and preserve coverage.", {
+  Radius: n(14, 0, 60, 0.01, "px"),
 });
 add(73, "Typeset a caption with system fonts.", {
   Text: "STILL",
