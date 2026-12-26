@@ -78,6 +78,48 @@ try {
   });
   await p.goto(new URL("../Raster.html", import.meta.url).href);
   await p.waitForFunction(() => window.response?.img);
+  // Verify the deliberately inactive path independently of the edit probe.
+  // A legacy document may also have values beyond the fresh Noise panel.
+  for (const [id, params] of [
+    [13, { Mode: "Source Fill" }],
+    [13, { Mode: "Source Edge" }],
+    [76, { Shadows: 2.34, Mids: 1.7, Highlights: 2, Size: 9.47 }],
+  ]) {
+    const op = layer(id, params, id === 76 ? { operatorVersion: 2 } : {});
+    const [picker] = await Promise.all([
+      p.waitForEvent("filechooser"),
+      p.click("#open"),
+    ]);
+    const token = await p.evaluate(() => window.lastRequest.token);
+    await picker.setFiles({
+      name: "range.project.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(pack(graph([op]), source))),
+    });
+    await p.waitForFunction(
+      (old) =>
+        window.response?.img &&
+        window.lastRequest.token !== old &&
+        window.response.token === window.lastRequest.token &&
+        document.querySelector("#activity").hidden,
+      token,
+    );
+    if (id === 13) {
+      const paper = p.locator('input[type=color][data-field="params.Paper"]');
+      assert.equal(await paper.count(), 1);
+      assert.ok(await paper.isDisabled(), params.Mode);
+    } else {
+      const saved = await p.evaluate(() => window.lastRequest.graph.layers[0]);
+      assert.equal(saved.operatorVersion, 2);
+      for (const [key, value] of Object.entries(params)) {
+        assert.equal(saved.params[key], value);
+        const slider = p.locator(
+          'input[type=range][data-field="params.' + key + '"]',
+        );
+        assert.equal(+(await slider.inputValue()), value);
+      }
+    }
+  }
   for (const { id, controls } of cases) {
     const checks = [];
     const probes = Object.entries(controls);
@@ -414,9 +456,13 @@ try {
             maximum: Math.max(...diff),
             mean: diff.reduce((a, b) => a + b, 0) / diff.length,
             alpha: diff.filter((v, i) => i % 4 === 3 && v).length,
-            category: [29, 43, 73, 74].includes(id)
-              ? "Canvas/font"
-              : "Numeric kernel",
+            category:
+              {
+                29: "ASCII glyph rasterization",
+                43: "Scatter canvas",
+                73: "Text glyph rasterization",
+                74: "Blob canvas / labels",
+              }[id] ?? "Numeric kernel",
           };
         }
         delete row.params;

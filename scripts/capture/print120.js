@@ -74,6 +74,19 @@ export const fields = {
   ],
 };
 const labels = {
+  25: [
+    "Border Shape",
+    "size",
+    "anamorphism",
+    "rotation",
+    "center X",
+    "softness",
+    "transparency",
+    "color",
+    "Composite Type",
+    "blend",
+    "dithering",
+  ],
   58: [
     "Paper color",
     "Grain scale",
@@ -219,7 +232,9 @@ function check(s, t) {
       "BLOCKED_VALUES " +
         v
           .map((x, i) =>
-            String(x) === String(t.values[i]) ? "" : fields[t.id][i] + ":" + x,
+            String(x) === String(t.values[i])
+              ? ""
+              : (fields[t.id]?.[i] ?? labels[t.id][i]) + ":" + x,
           )
           .filter(Boolean),
     );

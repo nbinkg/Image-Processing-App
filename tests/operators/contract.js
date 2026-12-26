@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createCanvas } from "@napi-rs/canvas";
 import { PrefixCache } from "../../app/src/accelerate.js";
-import { specs, defaults } from "../../app/src/spec.js";
+import {
+  specs,
+  defaults,
+  priorVignetteDefaults,
+  spotInks,
+} from "../../app/src/spec.js";
 import * as graphAPI from "../../app/src/graph.js";
 import { catalog, resolveFactory } from "../../app/src/recipes.js";
 import { render } from "../../app/src/render.js";
@@ -110,7 +115,13 @@ export function checkCatalog() {
       if (entry) {
         assert.equal(s.id, id);
         assert.equal(specs[id].ref, s.operator);
-        const expected = { ...defaults(id), ...s.params };
+        const expected = {
+          ...(id === 25 && l.archived ? priorVignetteDefaults : defaults(id)),
+          ...s.params,
+        };
+        if (id === 58)
+          for (const [i, k] of (s.observed?.inkIds ?? []).entries())
+            if (spotInks[k]) expected["Ink" + "ABCD"[i]] = spotInks[k];
         if (id === 76) {
           // Explicit v11 recipe defaults, independent of fresh Noise Add.
           Object.assign(
@@ -155,13 +166,15 @@ export function checkCatalog() {
         delete matched[k];
         if (Object.hasOwn(l, k)) matched[k] = l[k];
       }
+      const retained = id === 25 && l.archived;
+      if (retained) matched.archived = true;
       const runtime = [];
       const pairs = inputs.map((src, j) => {
         const solo = (n, ctx = {}) =>
           render(src, graph([n]), null, {}, null, ctx).data;
         const a = solo(factory, { onOperator: (d) => runtime.push(d) }),
           b = solo(add);
-        assert.ok(!diff(b, solo(r)), slot + " Reset divergence");
+        assert.ok(!diff(retained ? a : b, solo(r)), slot + " Reset divergence");
         assert.ok(
           !diff(a, solo(matched)),
           slot + " same revision engine divergence",

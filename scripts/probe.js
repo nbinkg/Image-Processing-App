@@ -106,6 +106,8 @@ for (let s of specs) {
     )
       a.params.MergeCutoff = 0.58;
     if (c.when) a.params[c.when[0]] = c.when[1];
+    if (s.id === 13 && key === "Paper") a.params.Mode = "Fill";
+    if (s.id === 25 && key === "Composite") a.params.Color = "#804020";
     if (s.id === 13 && key === "Outline") a.params.Mode = "Edge";
     if (s.id === 34 && key === "Key") a.params.MaskBy = "Key";
     if (s.id === 73 && key === "Outline") a.params.Stroke = 3;
@@ -327,6 +329,7 @@ for (let s of specs) {
     // current Inspector within the observed travel of the new controls.
     const panelValues = {
       40: { Stretch: -1 },
+      76: { Size: 2.35, Shadows: 0.37, Mids: 0.78, Highlights: 0.42 },
       42: {
         Facets: 13,
         Scale: 2.38,

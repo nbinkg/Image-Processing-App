@@ -1,4 +1,9 @@
-import { defaults, specs, priorNoiseDefaults } from "./spec.js";
+import {
+  defaults,
+  specs,
+  priorNoiseDefaults,
+  priorVignetteDefaults,
+} from "./spec.js";
 export const modes = [
   "Normal",
   "Luminosity",
@@ -55,6 +60,7 @@ const revisions = {
     preMarker: true,
     feature: (v) => v === 3 && "nonnegativeScreen",
   },
+  25: { standard: 2, readable: [2], feature: () => "linearVignette" },
   30: {
     standard: 5,
     readable: [2, 3, 4, 5],
@@ -116,6 +122,7 @@ const revisions = {
 };
 export function operatorRevision(id, wrapper = {}) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
+  if (id === 25 && wrapper.archived) return {};
   const version = revisions[id]?.standard;
   // A pinned revision different from the standard is supplied by the
   // wrapper. Inserting a default first changes its serialized key order
@@ -168,7 +175,7 @@ export function operatorFlags({
   // Older saved graphs may carry BOTH a wrapper and a newer marker.
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
-  if (archived && (id === 58 || id === 60)) return null;
+  if (archived && (id === 25 || id === 58 || id === 60)) return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   const feature = policy?.feature?.(operatorVersion, params);
@@ -184,8 +191,11 @@ export function resetOperator(node) {
   delete node.legacy9;
   delete node.legacy10;
   delete node.operatorVersion;
-  Object.assign(node, operatorRevision(node.id));
-  node.params = defaults(node.id);
+  Object.assign(node, operatorRevision(node.id, node));
+  node.params =
+    node.id === 25 && node.archived
+      ? { ...priorVignetteDefaults }
+      : defaults(node.id);
   return node;
 }
 export const layer = (id, params = {}, wrapper = {}) => ({
@@ -193,13 +203,19 @@ export const layer = (id, params = {}, wrapper = {}) => ({
   ...operatorRevision(id, wrapper),
   id,
   params: {
-    ...(id === 76 &&
-    (wrapper.legacy9 ||
+    ...(id === 25 &&
+    (wrapper.archived ||
+      wrapper.legacy9 ||
       wrapper.legacy10 ||
-      (Object.hasOwn(wrapper, "operatorVersion") &&
-        wrapper.operatorVersion !== 4))
-      ? priorNoiseDefaults
-      : defaults(id)),
+      (Object.hasOwn(wrapper, "operatorVersion") && !wrapper.operatorVersion))
+      ? priorVignetteDefaults
+      : id === 76 &&
+          (wrapper.legacy9 ||
+            wrapper.legacy10 ||
+            (Object.hasOwn(wrapper, "operatorVersion") &&
+              wrapper.operatorVersion !== 4))
+        ? priorNoiseDefaults
+        : defaults(id)),
     ...params,
   },
   ...wrapper,
@@ -489,6 +505,7 @@ export function unpack(data) {
                   4: { PreserveLightness: false },
                   10: { Gamma: 1, OutputMapping: 0 },
                   70: { Samples: 17, Box: true },
+                  25: priorVignetteDefaults,
                   76: priorNoiseDefaults,
                 }[l.id]?.[k] ?? v.value,
               );

@@ -4230,7 +4230,13 @@
       "grainOpacity": 1,
       "grainSoftness": 0.33,
       "grainContrast": 1.84,
-      "grainScale": 0.2
+      "grainScale": 0.2,
+      "inkIds": [
+       10,
+       32,
+       0,
+       0
+      ]
      }
     },
     "sc69b80c4f877": {
@@ -4678,7 +4684,10 @@
       "Color": "#ffffff",
       "Strength": 0.7,
       "CenterX": 0.5,
-      "CenterY": 0.5625
+      "CenterY": 0.5625,
+      "Transparency": 0.85,
+      "Dither": 1,
+      "Composite": "Normal"
      },
      "origin": {
       "Radius": "PANEL_VALUE",
@@ -4688,7 +4697,10 @@
       "Color": "PANEL_VALUE",
       "Strength": "PANEL_VALUE",
       "CenterX": "POSITION_APPROX",
-      "CenterY": "POSITION_APPROX"
+      "CenterY": "POSITION_APPROX",
+      "Transparency": "PANEL_VALUE",
+      "Dither": "PANEL_VALUE",
+      "Composite": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -4824,7 +4836,13 @@
       "grainOpacity": 1,
       "grainSoftness": 0.37,
       "grainContrast": 1.15,
-      "grainScale": 1.09
+      "grainScale": 1.09,
+      "inkIds": [
+       30,
+       4,
+       13,
+       0
+      ]
      }
     }
    }
@@ -7097,7 +7115,13 @@
       "grainOpacity": 1,
       "grainSoftness": 0.38,
       "grainContrast": 3,
-      "grainScale": 0.26
+      "grainScale": 0.26,
+      "inkIds": [
+       29,
+       1,
+       34,
+       0
+      ]
      }
     }
    }
@@ -8884,7 +8908,10 @@
       "Softness": 1,
       "Strength": 0.6,
       "CenterX": 0.5,
-      "CenterY": 0.5
+      "CenterY": 0.5,
+      "Transparency": 1,
+      "Dither": 1,
+      "Composite": "Overlay"
      },
      "origin": {
       "Radius": "PANEL_VALUE",
@@ -8894,7 +8921,10 @@
       "Color": "PANEL_VALUE",
       "Strength": "PANEL_VALUE",
       "CenterX": "POSITION_APPROX",
-      "CenterY": "POSITION_APPROX"
+      "CenterY": "POSITION_APPROX",
+      "Transparency": "PANEL_VALUE",
+      "Dither": "PANEL_VALUE",
+      "Composite": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -9463,7 +9493,10 @@
       "Softness": 1,
       "Strength": 0.45,
       "CenterX": 0.55,
-      "CenterY": 0.04999999999999999
+      "CenterY": 0.04999999999999999,
+      "Transparency": 1,
+      "Dither": 1,
+      "Composite": "Normal"
      },
      "origin": {
       "Radius": "PANEL_VALUE",
@@ -9473,7 +9506,10 @@
       "Color": "PANEL_VALUE",
       "Strength": "PANEL_VALUE",
       "CenterX": "POSITION_APPROX",
-      "CenterY": "POSITION_APPROX"
+      "CenterY": "POSITION_APPROX",
+      "Transparency": "PANEL_VALUE",
+      "Dither": "PANEL_VALUE",
+      "Composite": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -10595,7 +10631,13 @@
       "grainOpacity": 0.85,
       "grainSoftness": 0.5,
       "grainContrast": 1,
-      "grainScale": 0.1
+      "grainScale": 0.1,
+      "inkIds": [
+       20,
+       4,
+       15,
+       0
+      ]
      }
     }
    }
@@ -14269,7 +14311,13 @@
       "grainOpacity": 0.96,
       "grainSoftness": 0.11,
       "grainContrast": 0.77,
-      "grainScale": 0.51
+      "grainScale": 0.51,
+      "inkIds": [
+       0,
+       31,
+       14,
+       31
+      ]
      }
     },
     "s7cc7ddbf1448": {
@@ -16112,7 +16160,13 @@
       "grainOpacity": 0.85,
       "grainSoftness": 0.5,
       "grainContrast": 1,
-      "grainScale": 0.18
+      "grainScale": 0.18,
+      "inkIds": [
+       20,
+       4,
+       13,
+       0
+      ]
      }
     },
     "s432b9a1096f0": {
@@ -17445,7 +17499,13 @@
       "grainOpacity": 0.6,
       "grainSoftness": 0.5,
       "grainContrast": 0.5,
-      "grainScale": 0.1
+      "grainScale": 0.1,
+      "inkIds": [
+       5,
+       26,
+       13,
+       0
+      ]
      }
     },
     "s027d3332743d": {
@@ -17883,7 +17943,13 @@
       "grainOpacity": 0.82,
       "grainSoftness": 0.5,
       "grainContrast": 0.5,
-      "grainScale": 0.1
+      "grainScale": 0.1,
+      "inkIds": [
+       31,
+       26,
+       13,
+       0
+      ]
      }
     },
     "scb87eee2eb32": {
@@ -18940,7 +19006,13 @@
       "grainOpacity": 0.68,
       "grainSoftness": 0.35,
       "grainContrast": 1.34,
-      "grainScale": 0.18
+      "grainScale": 0.18,
+      "inkIds": [
+       22,
+       13,
+       15,
+       31
+      ]
      }
     },
     "s67cebb00cad4": {
@@ -19723,7 +19795,13 @@
       "grainOpacity": 1,
       "grainSoftness": 0.38,
       "grainContrast": 3,
-      "grainScale": 0.1
+      "grainScale": 0.1,
+      "inkIds": [
+       30,
+       1,
+       34,
+       0
+      ]
      }
     },
     "s46220716b0b9": {
@@ -19865,7 +19943,10 @@
       "Color": "#000000",
       "Strength": 1,
       "CenterX": 0.5,
-      "CenterY": 0.5
+      "CenterY": 0.5,
+      "Transparency": 1,
+      "Dither": 0,
+      "Composite": "Normal"
      },
      "origin": {
       "Radius": "PANEL_VALUE",
@@ -19875,7 +19956,10 @@
       "Color": "PANEL_VALUE",
       "Strength": "PANEL_VALUE",
       "CenterX": "POSITION_APPROX",
-      "CenterY": "POSITION_APPROX"
+      "CenterY": "POSITION_APPROX",
+      "Transparency": "PANEL_VALUE",
+      "Dither": "PANEL_VALUE",
+      "Composite": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -24030,7 +24114,13 @@
       "grainOpacity": 1,
       "grainSoftness": 0.5,
       "grainContrast": 1.15,
-      "grainScale": 1.49
+      "grainScale": 1.49,
+      "inkIds": [
+       30,
+       4,
+       13,
+       0
+      ]
      }
     },
     "sd0fd03e6dc7a": {
@@ -26517,7 +26607,13 @@
       "grainOpacity": 0.82,
       "grainSoftness": 0.34,
       "grainContrast": 1.83,
-      "grainScale": 0.18
+      "grainScale": 0.18,
+      "inkIds": [
+       26,
+       3,
+       7,
+       23
+      ]
      }
     }
    }
@@ -28319,7 +28415,10 @@
       "Softness": 0.44,
       "Strength": 0.57,
       "CenterX": 0.5,
-      "CenterY": 0.5
+      "CenterY": 0.5,
+      "Transparency": 1,
+      "Dither": 1,
+      "Composite": "Normal"
      },
      "origin": {
       "Radius": "PANEL_VALUE",
@@ -28329,7 +28428,10 @@
       "Color": "PANEL_VALUE",
       "Strength": "PANEL_VALUE",
       "CenterX": "POSITION_APPROX",
-      "CenterY": "POSITION_APPROX"
+      "CenterY": "POSITION_APPROX",
+      "Transparency": "PANEL_VALUE",
+      "Dither": "PANEL_VALUE",
+      "Composite": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -28843,7 +28945,10 @@
       "Color": "#000000",
       "Strength": 1,
       "CenterX": 0.5,
-      "CenterY": 0.5
+      "CenterY": 0.5,
+      "Transparency": 0.3,
+      "Dither": 1,
+      "Composite": "Normal"
      },
      "origin": {
       "Radius": "PANEL_VALUE",
@@ -28853,7 +28958,10 @@
       "Color": "PANEL_VALUE",
       "Strength": "PANEL_VALUE",
       "CenterX": "POSITION_APPROX",
-      "CenterY": "POSITION_APPROX"
+      "CenterY": "POSITION_APPROX",
+      "Transparency": "PANEL_VALUE",
+      "Dither": "PANEL_VALUE",
+      "Composite": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,

@@ -477,7 +477,70 @@ function correlatedNoise(d, w, p) {
   }
   return out;
 }
+// CAP124. The source alpha is independent of native Transparency. The
+// explicit Raster Transparent switch remains a separate alpha fade.
+function vignette(d, w, h, p, blend) {
+  const out = d.slice();
+  const opacity = p.Strength * (p.Transparent ? 1 : p.Transparency);
+  if (!opacity) return out;
+  const colour = rgb(p.Color).map((v) => linear[v]);
+  const cx = w * p.CenterX - 0.5,
+    cy = h * p.CenterY - 0.5;
+  const cos = Math.cos(p.Angle * rad),
+    sin = Math.sin(p.Angle * rad);
+  const root = Math.sqrt(p.Aspect),
+    rx = root / h,
+    ry = 1 / (root * h);
+  const inner = p.Radius * (1 - p.Softness),
+    span = p.Radius * p.Softness;
+  const amplitude = (p.Dither * opacity) / 255;
+  for (let y = 0, i = 0; y < h; y++) {
+    const dy = y - cy;
+    for (let x = 0; x < w; x++, i += 4) {
+      if (!d[i + 3]) continue;
+      const dx = x - cx,
+        u = Math.abs(dx * cos + dy * sin) * rx,
+        v = Math.abs(dy * cos - dx * sin) * ry;
+      const dist =
+        p.Shape === "Ellipse"
+          ? Math.sqrt(u * u + v * v)
+          : p.Shape === "Rectangle"
+            ? Math.max(u, v)
+            : p.Shape === "Diamond"
+              ? u + v
+              : p.Shape === "Horizontal"
+                ? u
+                : p.Shape === "Vertical"
+                  ? v
+                  : (u ** 4 + v ** 4) ** 0.25;
+      const t = span ? clamp((dist - inner) / span) : +(dist >= inner);
+      const a = t * t * (3 - 2 * t) * opacity;
+      if (p.Transparent) {
+        out[i + 3] = d[i + 3] * (1 - a);
+        continue;
+      }
+      // Native dither is present in the flat center too. Use one small,
+      // zero-mean perturbation in light space so neutrals remain neutral.
+      const noise = amplitude ? (rand(x, y) - 0.5) * amplitude : 0;
+      for (let k = 0; k < 3; k++) {
+        const src = linear[d[i + k]],
+          ink = colour[k];
+        const target =
+          p.Composite === "Normal"
+            ? ink
+            : p.Composite === "Overlay"
+              ? src < 0.5
+                ? 2 * src * ink
+                : 1 - 2 * (1 - src) * (1 - ink)
+              : blend(src * 255, ink * 255, p.Composite) / 255;
+        out[i + k] = encode(mix(src, target, a) + noise);
+      }
+    }
+  }
+  return out;
+}
 function composeTone(id, d, w, h, p, base, assets, blend) {
+  if (id === 25 && p.linearVignette) return vignette(d, w, h, p, blend);
   if (id === 76 && (p.correlatedNoise || p.noiseTransfer))
     return correlatedNoise(d, w, p);
   if (id === 76 && p.fineNoise) return fineNoise(d, w, p);

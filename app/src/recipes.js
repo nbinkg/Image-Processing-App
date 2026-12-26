@@ -8,7 +8,13 @@ import {
   resetOperator,
   checkFactoryRevision,
 } from "./graph.js";
-import { names, specs, defaults, priorNoiseDefaults } from "./spec.js";
+import {
+  names,
+  specs,
+  defaults,
+  priorNoiseDefaults,
+  spotInks,
+} from "./spec.js";
 export const factoryVersion = 11;
 export const resetDefaults = (id) => defaults(id);
 export function resolveFactory(ref, book = contract, action = "add") {
@@ -37,6 +43,17 @@ export function resolveFactory(ref, book = contract, action = "add") {
     // without changing a published look. Never consulted by unpack().
     const candidate = action === "candidate" ? s.candidate : null;
     const params = structuredClone({ ...s.params, ...candidate?.params });
+    // Resolve only the recorded ink IDs of a fresh factory node. A saved
+    // hex value (including a user edit) never passes through this mapping.
+    if (id === 58 && !wrapper.archived && s.observed?.inkIds)
+      for (const [i, index] of s.observed.inkIds.entries()) {
+        const key = "Ink" + "ABCD"[i];
+        if (
+          Object.hasOwn(spotInks, index) &&
+          !Object.hasOwn(candidate?.params ?? {}, key)
+        )
+          params[key] = spotInks[index];
+      }
     if (s.paletteId && !candidate?.params?.Swatches)
       params.Swatches = structuredClone(book.palettes[s.paletteId]);
     if (
@@ -81,6 +98,14 @@ export function resolveFactory(ref, book = contract, action = "add") {
           value,
           source:
             candidate?.origin?.[k] ??
+            (id === 58 &&
+            /^Ink[A-D]$/.test(k) &&
+            Object.hasOwn(
+              spotInks,
+              s.observed?.inkIds?.["ABCD".indexOf(k.at(-1))],
+            )
+              ? "CAP120_DRY_SPOT"
+              : undefined) ??
             origin[k] ??
             (Object.hasOwn(params, k) ? "APPROXIMATION" : "INHERITED_DEFAULT"),
         },

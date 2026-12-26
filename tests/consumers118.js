@@ -11,7 +11,7 @@ import originals from "../app/src/originals.json" with { type: "json" };
 const ids = process.argv.slice(3).map(Number);
 // A target outside this wave may still share a preset with the new operators.
 const printWave = ids.some((id) => id === 58 || id === 60);
-const paperWave = ids.some((id) => [58, 61, 76].includes(id));
+const paperWave = ids.some((id) => [25, 58, 61, 76].includes(id));
 if (paperWave) {
   const { prepareRiso } = await import("../app/src/risoStock.js");
   const { layer } = await import("../app/src/graph.js");
@@ -22,12 +22,12 @@ if (paperWave) {
 }
 if (paperWave) await (await import("../scripts/capture/stock121.js")).stocks();
 const head = paperWave
-    ? "d1af3a47a5ce505d11018ee4f0fa1a9013566aaf"
+    ? "386387a5b31f499819da0f950dd1c78759b80a05"
     : printWave
       ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
       : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
   root = paperWave
-    ? ".private/cap123/head/"
+    ? ".private/cap124/head/"
     : printWave
       ? ".private/cap120/head/"
       : ".private/cap119/head/";
@@ -52,6 +52,11 @@ const old = (
 if (paperWave) {
   const { preparePaper } = await import("../" + root + "app/src/paperStock.js");
   const { decodeStock } = await import("../scripts/capture/stock121.js");
+  const { prepareRiso } = await import("../" + root + "app/src/risoStock.js");
+  await prepareRiso(
+    prior.map((p) => p.node),
+    decodeStock,
+  );
   await preparePaper(
     ["White", "Black"].map((Mode) => ({
       id: 61,
@@ -89,19 +94,25 @@ for (const { node, ref } of [
   const scope = [];
 
   for (const [i, l] of restored.layers[0].layers.entries()) {
-    if (
-      paperWave &&
-      (l.id === 58 ||
-        (l.id === 61 &&
-          ["preset:echo", "preset:teal and peach"].includes(ref)) ||
-        (l.id === 76 && ref === "preset:echo"))
-    ) {
-      const previous = node.layers[i].operatorVersion;
-      assert.equal(l.operatorVersion, l.id === 61 ? 6 : 4, ref);
-      assert.equal(previous, ref === "preset:echo" ? 2 : undefined, ref);
-      if (previous === undefined) delete l.operatorVersion;
-      else l.operatorVersion = previous;
-      if (l.enabled) scope.push(l.slot);
+    if (paperWave && !l.archived && [25, 58].includes(l.id)) {
+      const oldNode = node.layers[i];
+      assert.equal(l.slot, oldNode.slot);
+      if (l.id === 25) {
+        assert.equal(l.operatorVersion, 2);
+        assert.equal(oldNode.operatorVersion, undefined);
+        delete l.operatorVersion;
+      }
+      const keys =
+        l.id === 25
+          ? ["Transparency", "Dither", "Composite"]
+          : ["InkA", "InkB", "InkC", "InkD"];
+      const changed = keys.filter((k) => l.params[k] !== oldNode.params[k]);
+      if (
+        l.enabled &&
+        (l.id === 25 || changed.some((k) => l.params["Enable" + k.at(-1)]))
+      )
+        scope.push(l.slot);
+      for (const k of keys) l.params[k] = oldNode.params[k];
     }
     if (paperWave || printWave || ![6, 11, 13].includes(l.id)) continue;
     const oldNode = node.layers[i];

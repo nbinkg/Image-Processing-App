@@ -191,3 +191,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP123 · Revision theo instance và Risograph nhiều mực
 
 [Báo cáo và bảng 1:1](../../../../qa/v101/capture123.md). Fresh Echo dùng Paper 6 và Noise 4, Teal Match dùng Paper 6, Film Grain Archived giữ nguyên. Risograph v4 cho Add, Reset và 12 preset. Holdout RGB MAE 27,077 → 0,077, Grainy Riso đúng prefix và mực 24,335 → 0,160. Full Grainy vẫn lệch từ Vignette và mapping mực. D có grain chưa kiểm. 69 graph × 4 giữ RGBA khi mở lại. Chrome boundaries qua 1.825 ca sau khi dùng decoder stock chung, 91 test mục tiêu, 28 PNG, offline và E2E qua. Không chạy CI từ xa.
+
+### CAP124 · Vignette hiện hành và mapping mực
+
+[Báo cáo, panel và ảnh 1:1](../../../../qa/v101/capture124.md). Vignette v2 cho Add, Reset và 6 instance hiện hành, giữ 3 Archived. Đọc 12 panel Risograph, áp 5 ID đã đo cho factory mới, giữ kernel v4. Grainy chart 25,765 → 0,296, ảnh thật không Vignette 8,875 → 0,077. 13 dry và 96 lượt mở lại giữ RGBA. Chrome 14 PNG, offline, dev và probe/active6 local qua kiểm tra. Chưa có dữ liệu từng dòng của 26 NODE_DIFFERENCE GitHub #30. Chưa thay Film Grain Archived hoặc Echo.

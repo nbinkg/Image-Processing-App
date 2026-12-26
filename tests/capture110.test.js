@@ -159,7 +159,13 @@ test("White consumers and original Teal retain saved pixels under matching font 
     const prior =
       ref === "preset:echo" ? historicalEcho(node) : structuredClone(node);
     for (const l of prior.layers) {
-      if (l.id === 58 && l.operatorVersion === 4) delete l.operatorVersion;
+      if (l.id === 58 && l.operatorVersion === 4) {
+        delete l.operatorVersion;
+        // Restore historical literal inks rather than the new native ID mapping.
+        const old = book.presets[ref].slots[l.slot].params;
+        for (const k of ["InkA", "InkB", "InkC", "InkD"])
+          if (old[k]) l.params[k] = old[k];
+      }
       if (l.id === 61 && l.operatorVersion === 6) delete l.operatorVersion;
       if (l.id === 76 && l.operatorVersion === 4) delete l.operatorVersion;
     }

@@ -1551,6 +1551,16 @@ function initial(id, values) {
   for (const [key, value] of Object.entries(values))
     specs[id].controls[key].value = value;
 }
+// CAP124. Omitted fields in a pre-v5 document still use the historical defaults.
+export const priorVignetteDefaults = Object.freeze(defaults(25));
+initial(25, {
+  Radius: 0.65,
+  Softness: 1,
+  Strength: 1,
+  Transparency: 1,
+  Dither: 1,
+  Color: "#000000",
+});
 initial(0, { Strength: 1, Falloff: 1 });
 initial(1, { Shift: 0, Light: 0, HueSoftness: 0.025, LumaSoftness: 0.08 });
 specs[1].controls.HueSoftness.step = 0.001;
@@ -1599,6 +1609,15 @@ extend(
   },
   10,
 );
+// Native spot indices with a dry plate measurement, CAP120/124.
+// Keep the recorded approximation for pigments without a measured ramp.
+export const spotInks = Object.freeze({
+  0: "#000000",
+  4: "#0078bf",
+  13: "#ffe800",
+  20: "#f15060",
+  30: "#ff48b0",
+});
 initial(58, {
   Paper: "#f5f1e8",
   EnableC: true,
@@ -1610,9 +1629,9 @@ initial(58, {
   ShiftCX: 0.003,
   ShiftCY: 0.001,
   ShiftDX: 0,
-  InkA: "#f15060",
-  InkB: "#0078bf",
-  InkC: "#ffe800",
+  InkA: spotInks[20],
+  InkB: spotInks[4],
+  InkC: spotInks[13],
   InkD: "#202020",
 });
 for (const [i, plate] of [..."ABCD"].entries()) {

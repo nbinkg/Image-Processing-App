@@ -79,6 +79,7 @@ try {
           ]
         : []),
     ...(process.argv.includes("76") ? [[76, { Amount: 0.6 }]] : []),
+    ...(process.argv.includes("25") ? [[25, { Radius: 0.45 }]] : []),
     [58, { Grain: 0.71 }],
     [60, { Frequency: 121 }],
     [6, { RR: 0.06 }],
@@ -87,7 +88,11 @@ try {
   ]) {
     if (process.argv.length > 2 && !process.argv.slice(2).includes(String(id)))
       continue;
-    const op = layer(id, params, { uid: "wave-" + id });
+    const op = layer(id, params, {
+      uid: "wave-" + id,
+      ...(id === 25 ? { operatorVersion: undefined } : {}),
+    });
+    if (id === 25) delete op.operatorVersion;
     if (id === 61) assert.equal(op.operatorVersion, 6);
     if ([58, 60].includes(id)) op.operatorVersion = id === 58 && grain ? 3 : 2;
     const doc = pack(graph([op]), {
@@ -136,13 +141,15 @@ try {
     await p.fill("#query", specs[id].name);
     await p.click("[data-key=e" + id + "]");
     await check("add", layer(id));
-    if ([61, 58, 76].includes(id)) {
+    if ([25, 61, 58, 76].includes(id)) {
       const [key, value] =
-        id === 61
-          ? ["Distortion", 12]
-          : id === 58
-            ? ["GrainScale", 1.09]
-            : ["Amount", 1.7];
+        id === 25
+          ? ["Transparency", 0.3]
+          : id === 61
+            ? ["Distortion", 12]
+            : id === 58
+              ? ["GrainScale", 1.09]
+              : ["Amount", 1.7];
       const field = p.locator(`input[type=number][data-field="params.${key}"]`);
       if (!(await field.isVisible()))
         await p

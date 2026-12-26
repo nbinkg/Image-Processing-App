@@ -28,7 +28,11 @@ test("CAP123 standard is per instance, independent of archived neighbors and acc
         holds.push(op.slot);
         continue;
       }
-      assert.equal(op.operatorVersion, layer(op.id).operatorVersion, op.slot);
+      assert.equal(
+        op.operatorVersion,
+        layer(op.id, {}, { archived: op.archived }).operatorVersion,
+        op.slot,
+      );
       if (op.id === 58) assert.ok(operatorFlags(op).registeredGrain);
     }
   }
