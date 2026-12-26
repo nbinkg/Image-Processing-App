@@ -8,7 +8,7 @@ import {
   resetOperator,
   operatorFlags,
 } from "../app/src/graph.js";
-import { catalog } from "../app/src/recipes.js";
+import { catalog, resolveFactory } from "../app/src/recipes.js";
 import { spotInks, priorVignetteDefaults, inactive } from "../app/src/spec.js";
 import { render } from "../app/src/render.js";
 import { fixture } from "./operators/contract.js";
@@ -166,13 +166,23 @@ test("CAP124 ink mapping is indexed by measured native IDs, never inferred from 
     30: "Fluorescent Pink",
   };
   let seen = 0;
+  const fields = new Map(
+    catalog
+      .filter((p) => p.node.layers.some((l) => l.id === 58))
+      .flatMap((p) =>
+        resolveFactory(p.ref).trace.map((t) => [t.slot, t.fields]),
+      ),
+  );
   for (const l of all.filter((l) => l.id === 58)) {
     const { values: v } = panel[l.slot];
     for (let i = 0; i < 4; i++) {
       const ink = spotInks[v[6 + i * 9]];
       if (ink) {
         assert.equal(panel[l.slot].inkNames[i], names[v[6 + i * 9]]);
-        assert.equal(l.params["Ink" + "ABCD"[i]], ink);
+        const key = "Ink" + "ABCD"[i];
+        assert.equal(l.params[key], ink);
+        assert.equal(fields.get(l.slot)[key].value, ink);
+        assert.equal(fields.get(l.slot)[key].source, "CAP120_DRY_SPOT");
       }
     }
     assert.equal(l.operatorVersion, 4);

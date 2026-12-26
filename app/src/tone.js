@@ -865,7 +865,13 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
         }
         case 7:
           {
-            let val = p.LumaOnly ? y : v;
+            // Levels uses an encoded 1:2:1 projection. Keep the historical
+            // Rec.709 weights for unmarked projects and other operators.
+            const val = p.LumaOnly
+              ? p.levelsLuma
+                ? (r + 2 * g + b) / 4
+                : y
+              : v;
             let a =
               clamp((val - p.Black) / (p.White - p.Black || 1)) **
               (1 / p.Gamma);

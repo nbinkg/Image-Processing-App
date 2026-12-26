@@ -83,6 +83,8 @@ for (let s of specs) {
     if (c.options && new Set(c.options).size !== c.options.length)
       throw Error(s.name + " duplicate " + key);
     let a = structuredClone(l);
+    // Both luma and per-channel transfer are identity at neutral Levels.
+    if (s.id === 7 && key === "LumaOnly") a.params.Gamma = 1.34;
     if (s.id === 8 && key.endsWith("Midpoint"))
       a.params[key.slice(0, -8)] = 1.5;
     if (s.id === 40 && key === "Angle") a.params.Distance = 6;

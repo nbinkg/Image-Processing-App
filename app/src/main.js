@@ -2654,6 +2654,8 @@ function panelControl(l, key, c) {
     l.params[key] <= 1
   )
     return { ...c, max: 1 };
+  if (l.id === 7 && key === "Gamma" && !l.operatorVersion)
+    return { ...c, min: 0.1, max: 3 };
   if (l.id === 76 && key === "Size")
     return { ...c, max: l.params.Size > 3 ? c.max : 3, step: 0.01 };
   if (l.legacy10) {

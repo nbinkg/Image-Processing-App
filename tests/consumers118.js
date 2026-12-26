@@ -12,7 +12,9 @@ const ids = process.argv.slice(3).map(Number);
 // A target outside this wave may still share a preset with the new operators.
 const printWave = ids.some((id) => id === 58 || id === 60);
 const filmWave = ids.includes(20);
-const paperWave = filmWave || ids.some((id) => [25, 58, 61, 76].includes(id));
+const levelsWave = ids.includes(7);
+const paperWave =
+  levelsWave || filmWave || ids.some((id) => [25, 58, 61, 76].includes(id));
 if (paperWave) {
   const { prepareRiso } = await import("../app/src/risoStock.js");
   const { layer } = await import("../app/src/graph.js");
@@ -22,20 +24,24 @@ if (paperWave) {
   );
 }
 if (paperWave) await (await import("../scripts/capture/stock121.js")).stocks();
-const head = filmWave
-    ? "5841034abb605820892329cdbfeca7f6415e1a01"
-    : paperWave
-      ? "386387a5b31f499819da0f950dd1c78759b80a05"
-      : printWave
-        ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
-        : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
-  root = filmWave
-    ? ".private/cap125/head/"
-    : paperWave
-      ? ".private/cap124/head/"
-      : printWave
-        ? ".private/cap120/head/"
-        : ".private/cap119/head/";
+const head = levelsWave
+    ? "b61fe4e947e557e6fcb7f8eebc49f74fbce337e9"
+    : filmWave
+      ? "5841034abb605820892329cdbfeca7f6415e1a01"
+      : paperWave
+        ? "386387a5b31f499819da0f950dd1c78759b80a05"
+        : printWave
+          ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
+          : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
+  root = levelsWave
+    ? ".private/cap126/head/"
+    : filmWave
+      ? ".private/cap125/head/"
+      : paperWave
+        ? ".private/cap124/head/"
+        : printWave
+          ? ".private/cap120/head/"
+          : ".private/cap119/head/";
 for (const entry of execFileSync("git", ["ls-tree", "-r", head, "app/src"], {
   encoding: "utf8",
 })
@@ -81,6 +87,16 @@ for (const { node, ref } of [
 ]) {
   if (
     !node.layers.some((l) => ids.includes(l.id)) &&
+    !(
+      levelsWave &&
+      node.layers.some(
+        (l) =>
+          l.id === 58 ||
+          (l.id === 20 &&
+            l.archived &&
+            l.params.GrainStock === "Kodak Portra 800"),
+      )
+    ) &&
     !/bridgland|teal|echo/.test(ref)
   )
     continue;
@@ -99,6 +115,19 @@ for (const { node, ref } of [
   const scope = [];
 
   for (const [i, l] of restored.layers[0].layers.entries()) {
+    if (levelsWave) {
+      if (l.id === 7) {
+        const oldNode = node.layers[i];
+        assert.equal(l.slot, oldNode.slot);
+        assert.equal(l.operatorVersion, 2);
+        assert.equal(l.params.Invert, false);
+        if (l.enabled && (l.params.LumaOnly || oldNode.params.Invert))
+          scope.push(l.slot);
+        delete l.operatorVersion;
+        l.params.Invert = oldNode.params.Invert;
+      }
+      continue;
+    }
     if (filmWave && l.id === 20 && l.params.GrainStock === "Kodak Portra 800") {
       assert.ok(l.archived);
       assert.equal(l.operatorVersion, 2);

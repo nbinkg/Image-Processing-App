@@ -144,6 +144,8 @@ export function checkCatalog() {
             GrainStock: "Kodak Portra 800",
             RelativeScale: false,
           });
+        // The current 26 native Levels instances express inversion via their endpoints only.
+        if (id === 7) expected.Invert = false;
         if (id === 58)
           for (const [i, k] of (s.observed?.inkIds ?? []).entries())
             if (spotInks[k]) expected["Ink" + "ABCD"[i]] = spotInks[k];

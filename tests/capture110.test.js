@@ -161,6 +161,11 @@ test("White consumers and original Teal retain saved pixels under matching font 
       ref === "preset:echo" ? historicalEcho(node) : structuredClone(node);
     priorPortra(prior);
     for (const l of prior.layers) {
+      if (l.id === 7) {
+        // Replay the stored inversion flag and the pre-CAP126 luma weights.
+        delete l.operatorVersion;
+        l.params.Invert = book.presets[ref].slots[l.slot].params.Invert ?? false;
+      }
       if (l.id === 58 && l.operatorVersion === 4) {
         delete l.operatorVersion;
         // Restore historical literal inks rather than the new native ID mapping.

@@ -414,6 +414,15 @@ export function render(
   // early layer can evict the only useful checkpoint later in the group.
   const keys = new WeakMap();
   const needsPalette = new WeakSet();
+  // QA opt-in only. Never share an experimental checkpoint with CPU/export.
+  const pilot =
+    !debug &&
+    !show &&
+    !ctx.onOperator &&
+    (!ctx.ratio || ctx.ratio === 1) &&
+    ctx.curveBlurPilot?.accepts(g.layers)
+      ? ctx.curveBlurPilot
+      : null;
   let missingPalette = false;
   if (cache) {
     cache.pin = null;
@@ -433,7 +442,7 @@ export function render(
         if (missingPalette) needsPalette.add(l);
       }
     }
-    plan(g.layers);
+    plan(g.layers, pilot ? "curve-blur-pilot:" : "");
   }
   function compose(list, d, path = "", prefix = "") {
     let first = 0;
@@ -450,6 +459,19 @@ export function render(
           break;
         }
       }
+    if (pilot && list === g.layers && first === 0) {
+      const start = ctx.profile && performance.now();
+      const result = pilot.run(safeBase, w, h, list);
+      if (result) {
+        ctx.profile?.push({
+          id: "2/72/2",
+          backend: "WebGL2",
+          ms: performance.now() - start,
+        });
+        if (cache) cache.set(keys.get(list[2]), result);
+        return result;
+      }
+    }
     for (let j = first; j < list.length; j++) {
       const l = list[j];
       let ref = path + j;

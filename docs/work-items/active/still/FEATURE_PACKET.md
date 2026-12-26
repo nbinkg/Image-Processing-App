@@ -199,3 +199,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP125 · Film Grain Archived Portra 800 và stock trong Node
 
 [Báo cáo và ảnh so 1:1](../../../../qa/v101/capture125.md). Kiểm Type 14 trên bốn panel. Áp id20 v2 cho factory mới của Teal and Peach, Thermal Scan, Handheld Portra và Glass Panes. Teal toàn chart MAE 9,070 → 3,757. RMS hạt trên ảnh thật độc lập native / trước / sau 4,38 / 19,25 / 4,46 khi cố định Interval 0. Giữ 96/96 lượt mở lại theo HEAD 5841034, Teal Original và BridglandDamnman, id20 hiện hành và các stock khác. Preload stock trong bốn tiến trình Node, sửa cách đo vùng Range v2 trong QA. factory7, outcome4, night7, mechanisms, Chrome offline và 31 test mục tiêu đã qua trên Mac. Chưa kiểm GitHub Actions.
+
+### CAP126 · Levels và thử nghiệm GPU
+
+[Đối chứng và kiểm hồi quy](../../../../qa/v101/capture126.md). Levels v2 dùng endpoint có thứ tự và luma 1:2:1. Kiểm 26 slot, 6 PNG solo và 140 lượt mở snapshot. Sửa trace mực Riso. CPU vẫn là mặc định, pilot Teal lệch 2 giá trị trên KITE. Gaussian, Halftone, Bloom và Halation giữ nguyên. GitHub #32 chưa đọc được.

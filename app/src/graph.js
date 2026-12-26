@@ -44,6 +44,7 @@ const common = (name) => ({
 // shorthand for "latest". A readable revision need not be the Add default.
 // These policies are also used to resolve the actual CPU feature switches.
 const revisions = {
+  7: { standard: 2, readable: [2], feature: () => "levelsLuma" },
   11: {
     standard: 2,
     readable: [2],
@@ -131,7 +132,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
-  if (id === 25 && wrapper.archived) return {};
+  if ((id === 7 || id === 25) && wrapper.archived) return {};
   const version = revisions[id]?.standard;
   // A pinned revision different from the standard is supplied by the
   // wrapper. Inserting a default first changes its serialized key order
@@ -456,11 +457,13 @@ export function validate(g) {
       for (let [k, v] of Object.entries(c))
         check(
           valid(
-            l.id === 20 && k === "GrainStock"
-              ? grainControl(l, v)
-              : l.legacy10 && l.id === 28 && k === "Wobble"
-                ? { ...v, max: 100 }
-                : v,
+            l.id === 7 && k === "Gamma" && !l.operatorVersion
+              ? { ...v, min: 0.1, max: 3 }
+              : l.id === 20 && k === "GrainStock"
+                ? grainControl(l, v)
+                : l.legacy10 && l.id === 28 && k === "Wobble"
+                  ? { ...v, max: 100 }
+                  : v,
             l.params[k],
           ),
           l.name + " / " + k,

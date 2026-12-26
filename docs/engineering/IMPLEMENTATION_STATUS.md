@@ -73,3 +73,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### Bảo trì sau 59e7dab · 23/12/2026 · verification
 
 [Ca hồi quy và số đo](../../qa/v101/fidelity.md). Sửa Adaptive Dither, Star Glow, Bloom Soft shoulder bằng phiên bản theo layer và cấp tiến độ Crystal Prism. Bản offline chạy bốn Ball 4096² trong 42,56 giây, nhận 512 cập nhật, tải PNG trùng RGBA đầu vào xám. Qua npm test 143/143, build, e2e, offline, qa. 663 cặp worker/PNG và 666 lượt mở graph cũ trùng RGBA. Cả ba đường Teal giữ kết quả. Dither và Blue Steel trên ORBITAL có thay đổi khi Add. Dither so PNG PRISM giữ MAE 19,8471. Các ca mới chưa có đối chứng native cùng state. Không deploy.
+
+### CAP126 · verification
+
+[Đo và quyết định](../../qa/v101/capture126.md). Levels v2 và trace mực Riso đã kiểm local, 54 test mục tiêu và 7 PNG offline qua. Snapshot CAP125 giữ RGBA trên 35 graph × 4 fixture. Pilot GPU chưa bật trong editor. Trạng thái cuối Actions #32 chưa xác minh.

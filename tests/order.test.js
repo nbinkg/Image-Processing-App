@@ -138,10 +138,21 @@ test("Observed sequences of 16 Explore recipes and the footer", () => {
     light.slice(3, 5).map((l) => l.params.InternalBlend),
     ["Normal", "Lighten"],
   );
-  assert.ok(
+  // Soft Editorial inverts at opposite ends of the two Levels nodes.
+  assert.deepEqual(
     recipes[42].node.layers
       .filter((l) => l.id === 7)
-      .every((l) => l.params.Invert),
+      .map(({ params: p }) => [
+        p.Black,
+        p.White,
+        p.OutputBlack,
+        p.OutputWhite,
+        p.Invert,
+      ]),
+    [
+      [255, 0, 0, 255, false],
+      [0, 255, 255, 0, false],
+    ],
   );
 });
 test("43 documented partial sequences and selected masks, modes, counts", () => {

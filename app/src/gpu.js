@@ -1,7 +1,7 @@
 // Draft-only pass over straight RGBA8. CPU remains authoritative for lossless output.
 import { mappedGrid } from "./accelerate.js";
 import { pupil } from "./blur.js";
-const vertex = `#version 300 es
+export const vertex = `#version 300 es
 void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}`;
 const source = `#version 300 es
 precision highp float;

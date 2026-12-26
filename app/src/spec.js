@@ -195,9 +195,9 @@ add(
   ),
 );
 add(7, "Stretch input range with midpoint gamma and optional inversion.", {
-  Black: int(24, 0, 254),
-  White: int(235, 1, 255),
-  Gamma: gamma,
+  Black: int(0, 0, 255),
+  White: int(255, 0, 255),
+  Gamma: n(1, 0.2, 5),
   Invert: false,
 });
 add(8, "Adjust per-channel gain and common gamma.", {
@@ -1693,9 +1693,6 @@ extend(
   },
   10,
 );
-
-specs[7].controls.Black.max = 255;
-specs[7].controls.White.min = 0;
 
 // Raster 1.01. Screen space on new layers is independent of the original
 // fold/warp model. Older saved settings are read by the migration path.

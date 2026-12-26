@@ -4,6 +4,7 @@ import { createCanvas, ImageData } from "@napi-rs/canvas";
 import { execFileSync } from "node:child_process";
 import { chart, sha, digest, png } from "./paper.js";
 import { cachedFrame, writePair } from "./evaluate.js";
+import { existing126, params126 } from "./batch126.js";
 import * as print from "./print120.js";
 import { catalog } from "../../app/src/recipes.js";
 import { existing, rasterState, keys, response } from "./solo119.js";
@@ -146,7 +147,9 @@ async function native(e) {
   const all = [];
   const solo = Object.hasOwn(keys, e.id);
   const printing = Object.hasOwn(print.fields, e.id);
-  if (printing) all.push(...print.existing(e.id));
+  const batch = e.id === 7 || e.id === 72;
+  if (batch) all.push(...existing126(e.id));
+  else if (printing) all.push(...print.existing(e.id));
   else if (solo) all.push(...existing(e.id));
   else if (noise) {
     for (const t of [
@@ -304,7 +307,11 @@ async function native(e) {
         }
         continue;
       }
-      const mapped = solo ? rasterState(t) : null;
+      const mapped = batch
+        ? { params: params126(t) }
+        : solo
+          ? rasterState(t)
+          : null;
       const params = mapped
         ? mapped.params
         : noise
@@ -343,13 +350,21 @@ async function native(e) {
         "NATIVE_ROI",
         {
           state: identity(row),
+          ...(batch
+            ? {
+                mapping:
+                  e.id === 72
+                    ? "HYPOTHESIS_STRENGTH_AS_RADIUS"
+                    : "ORDERED_ENDPOINTS",
+              }
+            : {}),
           input: data.input.sha256,
           colors,
           manifest: folder,
           receipt: row.key,
         },
       );
-      if (solo) {
+      if (solo || e.id === 7) {
         const cut = row.size.excludedXYXY[1],
           pair = { native: reference, local: out };
         const base = bases.get(rec.input);
@@ -454,6 +469,8 @@ for (const id of ids) {
   } else
     e.screen = e.legacy === "Ngoài still" ? "OUTSIDE_STILL" : "MISSING_SCREEN";
   if (
+    id === 7 ||
+    id === 72 ||
     id === 30 ||
     id === 76 ||
     Object.hasOwn(keys, id) ||

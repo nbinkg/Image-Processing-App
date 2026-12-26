@@ -44,6 +44,18 @@ export function resolveFactory(ref, book = contract, action = "add") {
     // without changing a published look. Never consulted by unpack().
     const candidate = action === "candidate" ? s.candidate : null;
     const params = structuredClone({ ...s.params, ...candidate?.params });
+    // Signed native endpoints already encode direction. Earlier imports
+    // retained a second Raster-only inversion from the provisional recipe.
+    const orderedLevels =
+      id === 7 &&
+      !wrapper.archived &&
+      !origin.Invert &&
+      !Object.hasOwn(candidate?.params ?? {}, "Invert") &&
+      ["Black", "White", "OutputBlack", "OutputWhite"].every(
+        (k) => origin[k] === "LIVE_UI_APPROX",
+      ) &&
+      (params.Black > params.White || params.OutputBlack > params.OutputWhite);
+    if (orderedLevels) params.Invert = false;
     // One measured archive stock only. Other films keep their saved transfer.
     const portra =
       id === 20 &&
@@ -107,6 +119,9 @@ export function resolveFactory(ref, book = contract, action = "add") {
           semantic: operator + "/" + k,
           value,
           source:
+            (orderedLevels && k === "Invert"
+              ? "CAP126_ORDERED_ENDPOINTS"
+              : undefined) ??
             (portra && k === "GrainStock" ? "CAP125_TYPE_14" : undefined) ??
             (portra && k === "RelativeScale"
               ? "CAP125_FIXED_PITCH"
@@ -116,7 +131,6 @@ export function resolveFactory(ref, book = contract, action = "add") {
             /^Ink[A-D]$/.test(k) &&
             Object.hasOwn(
               spotInks,
-              portra800,
               s.observed?.inkIds?.["ABCD".indexOf(k.at(-1))],
             )
               ? "CAP120_DRY_SPOT"
