@@ -65,20 +65,14 @@ test("CAP114 fresh state, manifests, and sparse v11 slots remain distinct", () =
   assert.equal(expectedDownload("astro114-effectapp-old.png"), false);
   assert.throws(() => visualPlan(Buffer.alloc(2)), /BLOCKED_PHOTO/);
 });
-test("CAP114 affected slots use Add/Reset semantics except the approved Echo instance", () => {
+test("CAP114 affected slots use Add/Reset semantics including Echo", () => {
   let total = 0,
-    pinned = 0,
     enabled = 0;
   for (const { ref, node } of catalog) {
     const slots = node.layers.filter((l) => l.id === 76);
     if (!slots.length) continue;
     for (const n of slots) {
       total++;
-      if (ref === "preset:echo") {
-        assert.equal(n.operatorVersion, 2);
-        pinned++;
-        continue;
-      }
       assert.equal(n.operatorVersion, 4);
       if (node.enabled && n.enabled) enabled++;
       const a = add(),
@@ -92,7 +86,7 @@ test("CAP114 affected slots use Add/Reset semantics except the approved Echo ins
       }
     }
   }
-  assert.deepEqual([total, pinned, enabled], [42, 1, 39]);
+  assert.deepEqual([total, enabled], [42, 40]);
 });
 test("CAP114 every native slider tick renders with stable alpha, and floor plateau is deliberate", () => {
   const src = fixture(48, 48, 1);

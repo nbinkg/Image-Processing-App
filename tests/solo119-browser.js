@@ -10,7 +10,7 @@ import { sha, png } from "../scripts/capture/paper.js";
 const paper = process.argv.slice(2).includes("61");
 if (paper) await (await import("../scripts/capture/stock121.js")).stocks();
 const grain = process.argv.includes("--grain");
-if (grain) {
+if (grain || process.argv.includes("58") || process.argv.length === 2) {
   const { prepareRiso } = await import("../app/src/risoStock.js");
   await prepareRiso(
     [layer(58, {}, { operatorVersion: 3 })],
@@ -78,6 +78,7 @@ try {
             ],
           ]
         : []),
+    ...(process.argv.includes("76") ? [[76, { Amount: 0.6 }]] : []),
     [58, { Grain: 0.71 }],
     [60, { Frequency: 121 }],
     [6, { RR: 0.06 }],
@@ -135,10 +136,14 @@ try {
     await p.fill("#query", specs[id].name);
     await p.click("[data-key=e" + id + "]");
     await check("add", layer(id));
-    if (paper && id === 61) {
-      const field = p.locator(
-        'input[type=number][data-field="params.Distortion"]',
-      );
+    if ([61, 58, 76].includes(id)) {
+      const [key, value] =
+        id === 61
+          ? ["Distortion", 12]
+          : id === 58
+            ? ["GrainScale", 1.09]
+            : ["Amount", 1.7];
+      const field = p.locator(`input[type=number][data-field="params.${key}"]`);
       if (!(await field.isVisible()))
         await p
           .locator("details:not([open])")
@@ -147,9 +152,9 @@ try {
           .locator("summary")
           .first()
           .click();
-      await field.fill("12");
+      await field.fill(String(value));
       await field.press("Enter");
-      await check("edit", layer(id, { Distortion: 12 }));
+      await check("edit", layer(id, { [key]: value }));
       await p.click("[data-op=reset]");
       await check("explicit reset", layer(id));
       const buffer = await download("#save");

@@ -187,3 +187,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP122 · Paper Scan mặc định và hạt mực Risograph
 
 [Report và ảnh 1:1](../../../../qa/v101/capture122.md). Paper v6 cho Add, Reset và 27 factory mới. Giữ Echo, Teal Match, Original và BridglandDamnman. Riso v3 chỉ opt-in. Kiểm 32 receipt cũ, 6 PNG mới, 13 ca khô giữ RGBA, 42 graph × 4, 62 test mục tiêu và Chrome offline. Còn khác pha nhiều bản in.
+
+### CAP123 · Revision theo instance và Risograph nhiều mực
+
+[Báo cáo và bảng 1:1](../../../../qa/v101/capture123.md). Fresh Echo dùng Paper 6 và Noise 4, Teal Match dùng Paper 6, Film Grain Archived giữ nguyên. Risograph v4 cho Add, Reset và 12 preset. Holdout RGB MAE 27,077 → 0,077, Grainy Riso đúng prefix và mực 24,335 → 0,160. Full Grainy vẫn lệch từ Vignette và mapping mực. D có grain chưa kiểm. 69 graph × 4 giữ RGBA khi mở lại. Chrome boundaries qua 1.825 ca sau khi dùng decoder stock chung, 91 test mục tiêu, 28 PNG, offline và E2E qua. Không chạy CI từ xa.

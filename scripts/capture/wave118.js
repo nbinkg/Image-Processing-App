@@ -266,9 +266,10 @@ async function native(e) {
                   prefix: null,
                   values: print.values(row.readback.stack[2]),
                 });
-                for (const version of [1, 2, 3]) {
+                for (const version of [1, 2, 3, 4]) {
                   const op = layer(e.id, params, { uid: "solo" });
                   if (version > 1) op.operatorVersion = version;
+                  else delete op.operatorVersion;
                   compare(
                     [op],
                     "MAPPED_ON_PREFIX",
@@ -294,8 +295,12 @@ async function native(e) {
             );
           compare([op], "NATIVE_ROI");
           compare([{ ...op, operatorVersion: 2 }], "CANDIDATE", "-v2");
-          if (e.id === 58)
-            compare([{ ...op, operatorVersion: 3 }], "CANDIDATE", "-v3");
+          if (e.id === 58) {
+            const original = { ...op };
+            delete original.operatorVersion;
+            compare([original], "HISTORICAL", "-v1");
+            compare([{ ...op, operatorVersion: 3 }], "HISTORICAL", "-v3");
+          }
         }
         continue;
       }

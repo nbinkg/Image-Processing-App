@@ -1,3 +1,4 @@
+import "../scripts/capture/preload.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -20,14 +21,13 @@ const fx = (l, input = ramp, assets = {}) =>
 const hash = (d) => createHash("sha256").update(d).digest("hex");
 const recipe = (n) => recipes.find((r) => r.ref === "preset:" + n).node;
 test("Saved Teal and Peach retains the 0.6 approved baseline after migration", () => {
-  const saved = unpack(JSON.parse(fs.readFileSync("samples/Teal-and-Peach-v7.preset.json"))).g.layers[0];
+  const saved = unpack(
+    JSON.parse(fs.readFileSync("samples/Teal-and-Peach-v7.preset.json")),
+  ).g.layers[0];
   for (const [f, h] of Object.entries(
     JSON.parse(fs.readFileSync("qa/v7/teal.json")),
   ))
-    assert.equal(
-      hash(fx(saved, decode(fs.readFileSync(f)))),
-      h,
-    );
+    assert.equal(hash(fx(saved, decode(fs.readFileSync(f)))), h);
 });
 test("factory separates repeat slots, three riso inks and shared paper roles", () => {
   const a = recipe("riso print").layers;

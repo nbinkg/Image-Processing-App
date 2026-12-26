@@ -134,37 +134,41 @@ test("Risograph black plates: signed coefficients with cross-hue isolation and n
     ][x],
     255,
   ]);
-  for (const c of "ABCD")
-    for (const [i, h] of hues.entries()) {
-      const p = {
-        Grain: 0,
-        Paper: "#ffffff",
-        Solo: c,
-        ShiftAX: 0,
-        ShiftAY: 0,
-        ShiftX: 0,
-        ShiftY: 0,
-        ShiftCX: 0,
-        ShiftCY: 0,
-        ShiftDX: 0,
-        ShiftDY: 0, // Isolate the mixer from fractional registration.
-        EnableD: true,
-        ["Ink" + c]: "#000000",
-      };
-      const seq = [-2, 0, 0.5, 1, 3].map((v) =>
-        apply(src, 58, { ...p, [c + h]: v }),
-      );
-      assert.deepEqual(
-        seq.map((a) => a[i * 4]),
-        [0, 0, 128, 255, 255],
-      );
-      for (let j = 0; j < 7; j++)
-        if (j !== i) assert.ok(seq.every((a) => a[j * 4] === seq[0][j * 4]));
-      assert.deepEqual(
-        apply(src, 58, { ...p, GrainContrast: 0.5 }),
-        apply(src, 58, { ...p, GrainContrast: 3 }),
-      );
-    }
+  for (const operatorVersion of [undefined, 4])
+    for (const c of "ABCD")
+      for (const [i, h] of hues.entries()) {
+        const p = {
+          Grain: 0,
+          Paper: "#ffffff",
+          Solo: c,
+          ShiftAX: 0,
+          ShiftAY: 0,
+          ShiftX: 0,
+          ShiftY: 0,
+          ShiftCX: 0,
+          ShiftCY: 0,
+          ShiftDX: 0,
+          ShiftDY: 0, // Isolate the mixer from fractional registration.
+          EnableD: true,
+          ["Ink" + c]: "#000000",
+        };
+        const seq = [-2, 0, 0.5, 1, 3].map((v) =>
+          apply(src, 58, { ...p, [c + h]: v }, { operatorVersion }),
+        );
+        assert.deepEqual(
+          seq.map((a) => a[i * 4]),
+          // Unlike the unmarked mixer, stock transfer retains 1/8 ink at both extremes.
+          operatorVersion === 4
+            ? [32, 32, 128, 223, 223]
+            : [0, 0, 128, 255, 255],
+        );
+        for (let j = 0; j < 7; j++)
+          if (j !== i) assert.ok(seq.every((a) => a[j * 4] === seq[0][j * 4]));
+        assert.deepEqual(
+          apply(src, 58, { ...p, GrainContrast: 0.5 }, { operatorVersion }),
+          apply(src, 58, { ...p, GrainContrast: 3 }, { operatorVersion }),
+        );
+      }
 });
 test("VHS saturation zero is achromatic, all sixteen tape controls have a measured response", () => {
   const src = make(64, 64, (x, y) => [
@@ -226,24 +230,31 @@ test("instance and revision contracts for the panel canaries", () => {
     assert.deepEqual(unpack(pack(graph([r.node]))).g, graph([r.node]));
 });
 test("normalized registration scales with width, pixel registration remains absolute", () => {
-  for (const w of [200, 400])
-    for (const normalized of [true, false]) {
-      const data = make(w, 1, (x) =>
-        x === 70 ? [0, 0, 0, 255] : [255, 255, 255, 255],
-      );
-      const a = apply(data, 58, {
-        Solo: "A",
-        Grain: 0,
-        ShiftAX: normalized ? 0.01 : 2,
-        NormalizedRegistration: normalized,
-        Paper: "#ffffff",
-        InkA: "#000000",
-      });
-      assert.equal(
-        a.findIndex((x) => x === 0) / 4,
-        70 - (normalized ? 0.01 * w : 2),
-      );
-    }
+  for (const operatorVersion of [undefined, 4])
+    for (const w of [200, 400])
+      for (const normalized of [true, false]) {
+        const data = make(w, 1, (x) =>
+          x === 70 ? [0, 0, 0, 255] : [255, 255, 255, 255],
+        );
+        const a = apply(
+          data,
+          58,
+          {
+            Solo: "A",
+            Grain: 0,
+            ShiftAX: normalized ? 0.01 : 2,
+            NormalizedRegistration: normalized,
+            Paper: "#ffffff",
+            InkA: "#000000",
+          },
+          { operatorVersion },
+        );
+        const minimum = normalized && operatorVersion === 4 ? 32 : 0;
+        assert.equal(
+          a.findIndex((x) => x === minimum) / 4,
+          70 - (normalized ? 0.01 * w : 2),
+        );
+      }
 });
 test("fractional motion is continuous across whole-pixel lengths", () => {
   const a = make(32, 32, (x) =>

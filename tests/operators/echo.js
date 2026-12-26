@@ -1,3 +1,4 @@
+import { historicalEcho } from "../../scripts/capture/historicalEcho.js";
 // Private optional gate. Inputs are read only, never copied to the report.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -14,7 +15,9 @@ for (const [j, n] of [0, 5].entries())
   assert.equal(hash(fs.readFileSync(file(n))), expected[j]);
 const src = read(file(0)),
   native = read(file(5));
-const g = unpack(pack(graph([resolveFactory("preset:echo").node]))).g;
+const g = unpack(
+  pack(graph([historicalEcho(resolveFactory("preset:echo").node)])),
+).g;
 const full = render(src, g),
   png = decode(encode(full)),
   out = resize(png, false);

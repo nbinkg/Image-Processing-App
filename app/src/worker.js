@@ -37,32 +37,9 @@ async function bundle({ entry, end, limit = 512 * 1024 * 1024 }) {
   stream.push(new Uint8Array(), true);
   bytes += blob.size;
 }
-import blackPaper from "./paper/black-paper-texture.jpg?inline";
-import whitePaper from "./paper/white-paper-texture.jpg?inline";
-import { preparePaper, paperFiles } from "./paperStock.js";
-import risoPattern from "./paper/riso-pattern.webp?inline";
-import { prepareRiso, risoFile } from "./risoStock.js";
-async function loadStock(name) {
-  const url =
-    name === risoFile
-      ? risoPattern
-      : name === paperFiles.White
-        ? blackPaper
-        : whitePaper;
-  if (name !== risoFile && url.startsWith("data:")) return pixels({ name, data: url });
-  // The WebP is a built-in stock only. Keep PNG/JPEG validation on user inputs.
-  const bitmap = await createImageBitmap(await (await fetch(url)).blob());
-  try {
-    const { width, height } = bitmap;
-    const ctx = new OffscreenCanvas(width, height).getContext("2d", {
-      willReadFrequently: true,
-    });
-    ctx.drawImage(bitmap, 0, 0);
-    return ctx.getImageData(0, 0, width, height);
-  } finally {
-    bitmap.close();
-  }
-}
+import { preparePaper } from "./paperStock.js";
+import { prepareRiso } from "./risoStock.js";
+import { loadStock } from "./loadStock.js";
 import { pixels, output } from "./io.js";
 import { render, crop, alignDraftPalettes } from "./render.js";
 import { operatorFlags } from "./graph.js";

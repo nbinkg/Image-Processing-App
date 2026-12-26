@@ -26,7 +26,8 @@ test("Paper Scan readback binds textureMode and guards legacy projects", () => {
     assert.equal(operatorFlags(node).stockPaper, true);
     assert.ok(!operatorFlags({ ...node, legacy10: true })?.stockPaper);
     assert.equal(unpack(pack(target.graph)).g.layers[0].operatorVersion, 6);
-    checkFactoryRevision({ id: 61, wrapper: node });
+    checkFactoryRevision({ id: 61 });
+    assert.throws(() => checkFactoryRevision({ id: 61, wrapper: node }));
     node.operatorVersion = 5;
     assert.throws(() => checkFactoryRevision({ id: 61, wrapper: node }));
     resetOperator(node);

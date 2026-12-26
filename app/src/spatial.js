@@ -1258,6 +1258,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
           plate.dy,
           p.Seed - 27,
           "ABCD".indexOf(plate.q),
+          p.registeredGrain,
         );
     const grainPitch = Math.max(1.45, scale * 2.55) * (p.proxyRatio ?? 1);
     const grainAmplitude = Math.min(0.48, 0.04 + 1.07 * scale);

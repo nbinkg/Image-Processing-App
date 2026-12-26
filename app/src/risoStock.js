@@ -55,15 +55,54 @@ function axis(count, shift, step, n) {
   }
   return { a, b, f };
 }
-export function grainSampler(w, h, scale, dx, dy, seed, plate) {
+export function grainSampler(
+  w,
+  h,
+  scale,
+  dx,
+  dy,
+  seed,
+  plate,
+  registered = false,
+) {
   const lod = Math.max(0, Math.min(7, -Math.log2(scale)));
   const lo = Math.floor(lod),
     frac = lod - lo;
   function plane(k) {
     const { n, ink } = level(k),
       step = 1 / (scale * 2 ** k);
-    // Add chart: A, B and C are decorrelated. Use distinct origins on
-    // the same tile. Only A's absolute phase is verified.
+    // CAP123. Measured from the plate lattice and two rectangular controls.
+    // Register in source pixels, then rotate. Both offsets scale with height.
+    // Keep A and the unmeasured optional D on the v3 sampler.
+    if (registered && (plate === 1 || plate === 2)) {
+      const c = plate === 1 ? 0.5 : -0.5,
+        s = Math.sqrt(0.75);
+      const offsetX = (plate === 1 ? 0.37 : 0.71) * h + seed * scale;
+      const offsetY = (plate === 1 ? 0.62 : 0.19) * h;
+      const u0 = ((dx + 0.5) * c + (0.5 - dy) * s + offsetX) * step - 0.5;
+      const v0 = ((0.5 - dy) * c - (dx + 0.5) * s + offsetY) * step - 0.5;
+      const a = c * step,
+        b = s * step;
+      return (x, y) => {
+        const u = u0 + a * x + b * y,
+          v = v0 - b * x + a * y;
+        const ix = Math.floor(u),
+          iy = Math.floor(v);
+        const left = ((ix % n) + n) % n,
+          top = ((iy % n) + n) % n;
+        const right = left + 1 === n ? 0 : left + 1,
+          bottom = top + 1 === n ? 0 : top + 1;
+        const fx = u - ix,
+          fy = v - iy;
+        return (
+          (1 - fy) *
+            ((1 - fx) * ink[top * n + left] + fx * ink[top * n + right]) +
+          fy *
+            ((1 - fx) * ink[bottom * n + left] + fx * ink[bottom * n + right])
+        );
+      };
+    }
+    // Axis-aligned v3 path, still used by A and the unmeasured D.
     const halfTile = levels[0].n * 0.5;
     const X = axis(w, dx + (seed + halfTile * (plate & 1)) * scale, step, n);
     const Y = axis(h, -dy + halfTile * (plate >> 1) * scale, step, n);

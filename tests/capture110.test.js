@@ -1,3 +1,4 @@
+import { historicalEcho } from "../scripts/capture/historicalEcho.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { encode } from "fast-png";
@@ -155,8 +156,10 @@ test("White consumers and original Teal retain saved pixels under matching font 
   ]) {
     // Replay CAP110 saved graphs against the original golden. Their
     // standard Noise slots were unmarked. Keep Echo's approved marker.
-    const prior = structuredClone(node);
+    const prior =
+      ref === "preset:echo" ? historicalEcho(node) : structuredClone(node);
     for (const l of prior.layers) {
+      if (l.id === 58 && l.operatorVersion === 4) delete l.operatorVersion;
       if (l.id === 61 && l.operatorVersion === 6) delete l.operatorVersion;
       if (l.id === 76 && l.operatorVersion === 4) delete l.operatorVersion;
     }

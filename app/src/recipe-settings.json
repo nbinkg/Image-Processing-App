@@ -1259,7 +1259,6 @@
      },
      "origin": {},
      "wrapper": {
-      "operatorVersion": 2,
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
@@ -1334,13 +1333,11 @@
       "Floor": "LIVE_UI_APPROX"
      },
      "wrapper": {
-      "operatorVersion": 2,
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "revisionPolicy": "calibrated"
+     }
     },
     "s504fb6002a36": {
      "slot": "s504fb6002a36",
@@ -1463,13 +1460,11 @@
       "DistortionScale": "LIVE_UI_APPROX"
      },
      "wrapper": {
-      "operatorVersion": 2,
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "revisionPolicy": "calibrated"
+     }
     }
    }
   },
@@ -15758,7 +15753,6 @@
     },
     "sb10486ce7f4a": {
      "slot": "sb10486ce7f4a",
-     "revisionPolicy": "retain-approved",
      "id": 61,
      "operator": "effect:paper scan",
      "instance": "65-ui1",

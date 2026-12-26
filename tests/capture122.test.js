@@ -19,12 +19,7 @@ test("CAP122 only fresh standard paper changes, approved graphs retain their own
   );
   assert.equal(list.length, 32);
   for (const [ref, l] of list) {
-    const expected =
-      ref === "preset:echo"
-        ? 2
-        : ["preset:teal and peach", "raster:bridglanddamnman"].includes(ref)
-          ? undefined
-          : 6;
+    const expected = ref === "raster:bridglanddamnman" ? undefined : 6;
     assert.equal(l.operatorVersion, expected, ref);
     assert.equal(
       unpack(pack(graph([l]))).g.layers[0].operatorVersion,
@@ -51,7 +46,7 @@ test("CAP122 trial is scoped, dry stock bypass, repeat, fractional shift and gra
   await prepareRiso(
     [
       a,
-      layer(58),
+      layer(58, {}, { operatorVersion: undefined }),
       { ...testLayer(), enabled: false },
       { ...testLayer(), archived: true },
       testLayer({ NormalizedRegistration: false }),
@@ -67,7 +62,7 @@ test("CAP122 trial is scoped, dry stock bypass, repeat, fractional shift and gra
   await prepareRiso([{ enabled: true, opacity: 1, layers: [b] }], load);
   await prepareRiso([b], load);
   assert.equal(count, 1);
-  assert.equal(layer(58).operatorVersion, undefined);
+  assert.equal(layer(58).operatorVersion, 4);
   assert.equal(operatorFlags({ ...b, legacy10: true })?.stockGrain, undefined);
   assert.deepEqual(pixels(b), pixels(unpack(pack(graph([b]))).g.layers[0]));
   assert.deepEqual(resetOperator(structuredClone(b)), layer(58));

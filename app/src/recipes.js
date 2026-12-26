@@ -73,8 +73,6 @@ export function resolveFactory(ref, book = contract, action = "add") {
       ...(instance ? { slot } : {}),
       ...(material ? { material } : {}),
     });
-    // Approved pre-marker stock must serialize exactly like the saved graph.
-    if (s.revisionPolicy === "retain-approved") delete node.operatorVersion;
     const fields = Object.fromEntries(
       Object.entries(node.params).map(([k, value]) => [
         k,

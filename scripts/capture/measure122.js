@@ -113,9 +113,7 @@ for (let { root: d, data } of receipts) {
     wave.rows.find(
       (a) =>
         a.key ===
-        "print120-58-" +
-          tag +
-          (r.target.prefix ? "-isolated-v" + v : v === 1 ? "" : "-v" + v),
+        "print120-58-" + tag + (r.target.prefix ? "-isolated-v" + v : "-v" + v),
     ),
   );
   const old = prior.find(
@@ -203,6 +201,7 @@ for (const name of ["normal", "blocked", "shift", "photo", "bubble"]) {
         palette: op.params.InkA,
         full: [1, 2, 3].map((v) => {
           if (v > 1) op.operatorVersion = v;
+          else delete op.operatorVersion;
           return outcome(ref, render(source, g), 400);
         }),
       };
@@ -221,7 +220,7 @@ for (const name of ["normal", "blocked", "shift", "photo", "bubble"]) {
       const g = graph([
         layer(58, params, {
           uid: "solo",
-          ...(v === 1 ? {} : { operatorVersion: v }),
+          operatorVersion: v === 1 ? undefined : v,
         }),
       ]);
       const { frame, meta } = cachedFrame(

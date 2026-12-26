@@ -1,3 +1,4 @@
+import { historicalEcho } from "../../scripts/capture/historicalEcho.js";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { decode, encode } from "fast-png";
@@ -24,7 +25,7 @@ export const [src, A, B, C, D] = names.map((name, j) => {
   assert.ok(im.data.every((x, i) => i % 4 !== 3 || x === 255));
   return im;
 });
-export const echo = resolveFactory("preset:echo").node;
+export const echo = historicalEcho(resolveFactory("preset:echo").node);
 export function op(id, revision, params = {}) {
   const l = structuredClone(echo.layers.find((l) => l.id === id));
   if (revision === 1) delete l.operatorVersion;

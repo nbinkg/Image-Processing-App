@@ -1,3 +1,4 @@
+import { historicalEcho } from "../scripts/capture/historicalEcho.js";
 import "../scripts/capture/preload.js";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -12,9 +13,6 @@ import baseline from "../qa/v101/operators/baseline.json" with { type: "json" };
 test("77 Add + Reset and 837 isolated slots, including disabled instances and all three originals", () => {
   const { slots, groups } = checkCatalog();
   const exceptions = new Set([
-    "sac1687e6d7c4",
-    "s44774d1ca4ec",
-    "sb10486ce7f4a", // pre-marker Teal Match
     "sf093818192a0",
     "s85490c7f2701",
     "sc9ddd3d989c0",
@@ -43,8 +41,23 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   ]) {
     const current = groups.find((g) => g.ref === ref);
     assert.ok(current, ref);
+    let historical = current;
+    // Preserve the original golden for saved graphs. Fresh Echo and
+    // Teal have separate revision checks above.
+    if (["preset:echo", "preset:teal and peach"].includes(ref)) {
+      const n = resolveFactory(ref).node;
+      const saved =
+        ref === "preset:echo" ? historicalEcho(n) : structuredClone(n);
+      if (ref === "preset:teal and peach")
+        delete saved.layers.find((l) => l.id === 61).operatorVersion;
+      const g = reopen(graph([saved]));
+      historical = {
+        ...current,
+        rgba: inputs.map((src) => sha(render(src, g).data)),
+      };
+    }
     assert.deepEqual(
-      current,
+      historical,
       baseline.groups.find((g) => g.ref === ref),
     );
   }

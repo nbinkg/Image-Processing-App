@@ -67,9 +67,10 @@ const revisions = {
           !p.Swatches.length &&
           "resolveRamp",
   },
-  // CAP120 print experiments. No automatic upgrade of existing documents.
+  // CAP123 registered grain for fresh layers. Saved documents retain their markers.
   58: {
-    readable: [2, 3],
+    standard: 4,
+    readable: [2, 3, 4],
     feature: (_, p) =>
       p.Separation === "Hue lightness" &&
       p.NormalizedRegistration &&
@@ -126,6 +127,12 @@ export function operatorRevision(id, wrapper = {}) {
     return {};
   return version ? { operatorVersion: version } : {};
 }
+// Pending licensed material replay. A new slot cannot inherit this hold.
+const pendingMaterials = new Map([
+  ["sf093818192a0", "m83c8d0230212"],
+  ["s85490c7f2701", "mbb8db95e449f"],
+  ["sc9ddd3d989c0", "m1a7e414490e8"],
+]);
 // Check factory metadata before instantiation, not during project load.
 // Archived describes the source panel, and is NOT an algorithm selector.
 export function checkFactoryRevision({
@@ -134,7 +141,6 @@ export function checkFactoryRevision({
   wrapper = {},
   material,
   revisionPolicy,
-  params,
 }) {
   const marker = wrapper.operatorVersion;
   if (wrapper.legacy9 || wrapper.legacy10) {
@@ -142,25 +148,13 @@ export function checkFactoryRevision({
       revisionPolicy === "retain-material" &&
       id === 75 &&
       material &&
+      pendingMaterials.get(slot) === material &&
       wrapper.legacy9 &&
       wrapper.legacy10 &&
       marker === undefined
     )
       return;
-  } else if (revisionPolicy === "retain-approved") {
-    if (id === 61 && marker === undefined) return;
-  } else if (revisionPolicy === "calibrated") {
-    if (
-      marker === 2 &&
-      (id === 76 ||
-        (id === 61 && (params.Mode ?? defaults(id).Mode) === "White"))
-    )
-      return;
-  } else if (
-    revisionPolicy === undefined &&
-    (marker === undefined || marker === operatorRevision(id).operatorVersion)
-  )
-    return;
+  } else if (revisionPolicy === undefined && marker === undefined) return;
   throw Error("Unreviewed factory revision " + slot);
 }
 export function operatorFlags({
@@ -178,6 +172,8 @@ export function operatorFlags({
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   const feature = policy?.feature?.(operatorVersion, params);
+  if (feature === "spotTransfer" && operatorVersion === 4)
+    return { spotTransfer: true, stockGrain: true, registeredGrain: true };
   if (feature === "spotTransfer" && operatorVersion === 3)
     return { spotTransfer: true, stockGrain: true };
   if (feature === "dither4" && operatorVersion === 5)

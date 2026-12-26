@@ -115,7 +115,8 @@ test("CAP120 experimental plates stay out of default, legacy and archived paths"
     assert.equal(operatorFlags({ ...l, legacy9: true }).legacy9, true);
     resetOperator(l);
     assert.equal(l.operatorVersion, layer(id).operatorVersion);
-    assert.equal(operatorFlags(l), null);
+    if (id === 58) assert.ok(operatorFlags(l).registeredGrain);
+    else assert.equal(operatorFlags(l), null);
   }
 });
 test("CAP120 dry plate transfer, subpixel registration and overprint", () => {

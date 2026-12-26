@@ -1,3 +1,4 @@
+import { historicalEcho } from "./historicalEcho.js";
 import { encode } from "fast-png";
 import { graph } from "../../app/src/graph.js";
 import { resolveFactory } from "../../app/src/recipes.js";
@@ -8,7 +9,9 @@ import { openSeries, halfChart } from "./series.js";
 export function noisePlan(width) {
   if (![512, 256].includes(width)) throw Error("BLOCKED_SIZE");
   const solo = structuredClone(
-    resolveFactory("preset:echo").node.layers.find((l) => l.id === 76),
+    historicalEcho(resolveFactory("preset:echo").node).layers.find(
+      (l) => l.id === 76,
+    ),
   );
   delete solo.slot;
   const bytes = width === 512 ? chart() : halfChart(chart());

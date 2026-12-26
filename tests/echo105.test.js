@@ -149,7 +149,8 @@ test("Old and revised Echo operators coexist after serialization and cache swaps
       resolveFactory("effect:" + fresh.name.toLowerCase()).node.operatorVersion,
       id === 70 ? 2 : id === 76 ? 4 : 6,
     );
-    assert.equal(fresh.operatorVersion, 2);
+    assert.equal(fresh.operatorVersion, layer(id).operatorVersion);
+    fresh.operatorVersion = 2; // replay saved CAP105 before testing pre-marker graphs
     const old = structuredClone(fresh);
     delete old.operatorVersion;
     for (const m of old.masks) {

@@ -1,3 +1,4 @@
+import { historicalEcho } from "./historicalEcho.js";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -72,7 +73,7 @@ export const plan = [
 ];
 
 export function resolveCase({ id, params }) {
-  const echo = resolveFactory("preset:echo").node.layers.find(
+  const echo = historicalEcho(resolveFactory("preset:echo").node).layers.find(
     (l) => l.id === 61,
   );
   const layers = params

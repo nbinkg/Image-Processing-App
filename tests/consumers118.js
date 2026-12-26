@@ -11,8 +11,8 @@ import originals from "../app/src/originals.json" with { type: "json" };
 const ids = process.argv.slice(3).map(Number);
 // A target outside this wave may still share a preset with the new operators.
 const printWave = ids.some((id) => id === 58 || id === 60);
-const paperWave = ids.includes(61) || ids.includes(58);
-if (ids.includes(58)) {
+const paperWave = ids.some((id) => [58, 61, 76].includes(id));
+if (paperWave) {
   const { prepareRiso } = await import("../app/src/risoStock.js");
   const { layer } = await import("../app/src/graph.js");
   await prepareRiso(
@@ -22,12 +22,12 @@ if (ids.includes(58)) {
 }
 if (paperWave) await (await import("../scripts/capture/stock121.js")).stocks();
 const head = paperWave
-    ? "c2bc5a586e3d91465cff3f9368f7178c32f0b8ac"
+    ? "d1af3a47a5ce505d11018ee4f0fa1a9013566aaf"
     : printWave
       ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
       : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
   root = paperWave
-    ? ".private/cap122/head/"
+    ? ".private/cap123/head/"
     : printWave
       ? ".private/cap120/head/"
       : ".private/cap119/head/";
@@ -49,6 +49,20 @@ const old = (
     with: { type: "json" },
   })
 ).default;
+if (paperWave) {
+  const { preparePaper } = await import("../" + root + "app/src/paperStock.js");
+  const { decodeStock } = await import("../scripts/capture/stock121.js");
+  await preparePaper(
+    ["White", "Black"].map((Mode) => ({
+      id: 61,
+      params: { Mode },
+      operatorVersion: 6,
+      enabled: true,
+      opacity: 1,
+    })),
+    decodeStock,
+  );
+}
 const rows = [];
 const fixtures = [...inputs, fixture(96, 81, 1), fixture(113, 85, 2)];
 for (const { node, ref } of [
@@ -64,19 +78,29 @@ for (const { node, ref } of [
   const load = unpack(
     JSON.parse(JSON.stringify(pack(g, { name: "fixture.png" }))),
   ).g;
+  assert.deepEqual(unpack(JSON.parse(JSON.stringify(pack(g)))).g, load, ref);
   const current = graph([
     catalog.find((p) => p.ref === ref)?.node ??
       originals.port["preset:teal and peach"],
   ]);
-  // Allow only CAP119 operator changes on fresh graphs. Restoring their
+  // Allow only expected operator changes on fresh graphs. Restoring their
   // original nodes must restore every byte in the original render.
   const restored = structuredClone(current);
   const scope = [];
 
   for (const [i, l] of restored.layers[0].layers.entries()) {
-    if (paperWave && l.id === 61 && !/bridgland|teal|echo/.test(ref)) {
-      assert.equal(l.operatorVersion, 6, ref);
-      delete l.operatorVersion;
+    if (
+      paperWave &&
+      (l.id === 58 ||
+        (l.id === 61 &&
+          ["preset:echo", "preset:teal and peach"].includes(ref)) ||
+        (l.id === 76 && ref === "preset:echo"))
+    ) {
+      const previous = node.layers[i].operatorVersion;
+      assert.equal(l.operatorVersion, l.id === 61 ? 6 : 4, ref);
+      assert.equal(previous, ref === "preset:echo" ? 2 : undefined, ref);
+      if (previous === undefined) delete l.operatorVersion;
+      else l.operatorVersion = previous;
       if (l.enabled) scope.push(l.slot);
     }
     if (paperWave || printWave || ![6, 11, 13].includes(l.id)) continue;

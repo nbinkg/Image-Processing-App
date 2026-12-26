@@ -146,25 +146,40 @@ test("Signed ink isolations match the direction of the two UI patch sweeps", () 
   const p = recipe(15).layers[1].params;
   assert.equal(p.Separation, "Hue lightness");
   assert.deepEqual([p.ShiftX, p.ShiftY], [0, 0]);
-  for (const [Solo, k, y] of [
-    ["A", "ARed", 0],
-    ["B", "BGreen", 16],
-  ]) {
-    const plate = (n) =>
-      render(src, graph([layer(58, { ...p, Solo, Grain: 0, [k]: n })])).data;
-    const low = plate(-2),
-      high = plate(3),
-      pos = y * src.width * 4;
-    assert.ok(high[pos + 2] > low[pos + 2] + 100);
-    assert.deepEqual(
-      high.slice(pos, pos + 3),
-      Uint8ClampedArray.of(240, 237, 230),
-    );
-    assert.deepEqual(
-      high.slice(32 * 128 * 4, 48 * 128 * 4),
-      low.slice(32 * 128 * 4, 48 * 128 * 4),
-    );
-  }
+  for (const operatorVersion of [undefined, 4])
+    for (const [Solo, k, y] of [
+      ["A", "ARed", 0],
+      ["B", "BGreen", 16],
+    ]) {
+      const plate = (n) =>
+        render(
+          src,
+          graph([
+            layer(58, { ...p, Solo, Grain: 0, [k]: n }, { operatorVersion }),
+          ]),
+        ).data;
+      const low = plate(-2),
+        high = plate(3),
+        pos = y * src.width * 4;
+      assert.ok(high[pos + 2] > low[pos + 2] + 100);
+      assert.deepEqual(
+        high.slice(pos, pos + 3),
+        // At zero tone v4 still lays InkScatter of this ink over the paper.
+        operatorVersion === 4
+          ? Uint8ClampedArray.from([240, 237, 230], (paper, i) => {
+              const ink = parseInt(
+                p["Ink" + Solo].slice(1 + i * 2, 3 + i * 2),
+                16,
+              );
+              return paper * (1 - p.InkScatter * (1 - ink / 255));
+            })
+          : Uint8ClampedArray.of(240, 237, 230),
+      );
+      assert.deepEqual(
+        high.slice(32 * 128 * 4, 48 * 128 * 4),
+        low.slice(32 * 128 * 4, 48 * 128 * 4),
+      );
+    }
 });
 test("Paper coordinates at common grid points retain pattern and fiber phase", () => {
   const node = layer(55, {

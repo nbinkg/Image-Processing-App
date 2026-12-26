@@ -18,6 +18,15 @@ try {
     const { graph, layer } = await import("/src/graph.js");
     const { render } = await import("/src/render.js");
     const { pixels, output } = await import("/src/io.js");
+    // This page has its own module cache, independent of the production worker.
+    const { preparePaper, paperFiles } = await import("/src/paperStock.js");
+    const { loadStock } = await import("/src/loadStock.js");
+    await preparePaper(
+      Object.keys(paperFiles).map((Mode) => layer(61, { Mode })),
+      loadStock,
+    );
+    const { prepareRiso } = await import("/src/risoStock.js");
+    await prepareRiso([layer(58)], loadStock);
     const { contracts } = await import("/src/inspector.js");
     const make = (c) => ({
       width: 41,

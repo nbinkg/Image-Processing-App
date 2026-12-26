@@ -12,6 +12,7 @@ export const lock = {
       "tone",
       "spatial",
       "paperStock",
+      "loadStock",
       "risoStock",
       "draw",
       "dither",

@@ -112,7 +112,7 @@ test("No implicit promotion, same resolved revision renders identically via Add,
     [76, 2],
   ]) {
     const factory = structuredClone(echo.layers.find((l) => l.id === id));
-    assert.equal(factory.operatorVersion, 2);
+    assert.equal(factory.operatorVersion, layer(id).operatorVersion);
     const add = resolveFactory("effect:" + factory.name.toLowerCase()).node,
       reset = resetOperator(structuredClone(factory));
     for (const l of [add, reset])
