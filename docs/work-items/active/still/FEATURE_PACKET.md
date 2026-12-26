@@ -195,3 +195,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP124 · Vignette hiện hành và mapping mực
 
 [Báo cáo, panel và ảnh 1:1](../../../../qa/v101/capture124.md). Vignette v2 cho Add, Reset và 6 instance hiện hành, giữ 3 Archived. Đọc 12 panel Risograph, áp 5 ID đã đo cho factory mới, giữ kernel v4. Grainy chart 25,765 → 0,296, ảnh thật không Vignette 8,875 → 0,077. 13 dry và 96 lượt mở lại giữ RGBA. Chrome 14 PNG, offline, dev và probe/active6 local qua kiểm tra. Chưa có dữ liệu từng dòng của 26 NODE_DIFFERENCE GitHub #30. Chưa thay Film Grain Archived hoặc Echo.
+
+### CAP125 · Film Grain Archived Portra 800 và stock trong Node
+
+[Báo cáo và ảnh so 1:1](../../../../qa/v101/capture125.md). Kiểm Type 14 trên bốn panel. Áp id20 v2 cho factory mới của Teal and Peach, Thermal Scan, Handheld Portra và Glass Panes. Teal toàn chart MAE 9,070 → 3,757. RMS hạt trên ảnh thật độc lập native / trước / sau 4,38 / 19,25 / 4,46 khi cố định Interval 0. Giữ 96/96 lượt mở lại theo HEAD 5841034, Teal Original và BridglandDamnman, id20 hiện hành và các stock khác. Preload stock trong bốn tiến trình Node, sửa cách đo vùng Range v2 trong QA. factory7, outcome4, night7, mechanisms, Chrome offline và 31 test mục tiêu đã qua trên Mac. Chưa kiểm GitHub Actions.

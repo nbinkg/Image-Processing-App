@@ -1,3 +1,4 @@
+import "../scripts/capture/preload.js";
 // Original post-lock print target. No third-party imagery.
 import { createCanvas } from "@napi-rs/canvas";
 import { chromium } from "playwright";

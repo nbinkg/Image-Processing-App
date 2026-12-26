@@ -1,3 +1,4 @@
+import "./capture/preload.js";
 // Reproducible local checks. No reads of private native images.
 import fs from "node:fs";
 import { createCanvas } from "@napi-rs/canvas";
@@ -11,6 +12,7 @@ import { render } from "../app/src/render.js";
 import { stocks } from "../app/src/film.js";
 import book from "../app/src/recipe-settings.json" with { type: "json" };
 globalThis.OffscreenCanvas = createCanvas;
+fs.mkdirSync(root, { recursive: true });
 const base = "../.private/v101/old/app/src/";
 const before = fs.existsSync(new URL(base, import.meta.url))
   ? Object.assign(

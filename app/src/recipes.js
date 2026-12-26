@@ -14,6 +14,7 @@ import {
   defaults,
   priorNoiseDefaults,
   spotInks,
+  portra800,
 } from "./spec.js";
 export const factoryVersion = 11;
 export const resetDefaults = (id) => defaults(id);
@@ -43,6 +44,15 @@ export function resolveFactory(ref, book = contract, action = "add") {
     // without changing a published look. Never consulted by unpack().
     const candidate = action === "candidate" ? s.candidate : null;
     const params = structuredClone({ ...s.params, ...candidate?.params });
+    // One measured archive stock only. Other films keep their saved transfer.
+    const portra =
+      id === 20 &&
+      wrapper.archived &&
+      s.observed?.stock === "Type / " + portra800;
+    if (portra) {
+      params.GrainStock = portra800;
+      params.RelativeScale = false;
+    }
     // Resolve only the recorded ink IDs of a fresh factory node. A saved
     // hex value (including a user edit) never passes through this mapping.
     if (id === 58 && !wrapper.archived && s.observed?.inkIds)
@@ -97,11 +107,16 @@ export function resolveFactory(ref, book = contract, action = "add") {
           semantic: operator + "/" + k,
           value,
           source:
+            (portra && k === "GrainStock" ? "CAP125_TYPE_14" : undefined) ??
+            (portra && k === "RelativeScale"
+              ? "CAP125_FIXED_PITCH"
+              : undefined) ??
             candidate?.origin?.[k] ??
             (id === 58 &&
             /^Ink[A-D]$/.test(k) &&
             Object.hasOwn(
               spotInks,
+              portra800,
               s.observed?.inkIds?.["ABCD".indexOf(k.at(-1))],
             )
               ? "CAP120_DRY_SPOT"

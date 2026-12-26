@@ -41,6 +41,22 @@ export function fixture(width, height, pattern) {
 export const inputs = [fixture(32, 24, 0), fixture(37, 31, 1)];
 export const reopen = (g) =>
   unpack(JSON.parse(JSON.stringify(pack(g, { name: "fixture.png" })))).g;
+// Reconstruct the actual pre-CAP125 snapshot for historical goldens.
+export function priorPortra(node) {
+  for (const l of node.layers) {
+    if (
+      l.id === 20 &&
+      l.archived &&
+      l.operatorVersion === 2 &&
+      l.params.GrainStock === "Kodak Portra 800"
+    ) {
+      delete l.operatorVersion;
+      l.params.GrainStock = "Raster";
+      l.params.RelativeScale = true;
+    }
+  }
+  return node;
+}
 const key = (l) =>
   [
     l.operatorVersion || "-",
@@ -119,6 +135,15 @@ export function checkCatalog() {
           ...(id === 25 && l.archived ? priorVignetteDefaults : defaults(id)),
           ...s.params,
         };
+        if (
+          id === 20 &&
+          s.wrapper?.archived &&
+          s.observed?.stock === "Type / Kodak Portra 800"
+        )
+          Object.assign(expected, {
+            GrainStock: "Kodak Portra 800",
+            RelativeScale: false,
+          });
         if (id === 58)
           for (const [i, k] of (s.observed?.inkIds ?? []).entries())
             if (spotInks[k]) expected["Ink" + "ABCD"[i]] = spotInks[k];
@@ -158,8 +183,14 @@ export function checkCatalog() {
           p.Scale !== material.scale)
           ? "MATERIAL_ID_CONFLICT"
           : "OK";
+      // Only an archive can add this stock. Current Add has no Portra enum.
+      const archivedStock =
+        id === 20 && l.archived && p.GrainStock === "Kodak Portra 800";
       const factory = isolation(l, l),
-        add = isolation(fresh(id), l),
+        add = isolation(
+          archivedStock ? graphAPI.layer(id, p, { archived: true }) : fresh(id),
+          l,
+        ),
         r = isolation(reset(l), l);
       const matched = { ...add };
       for (const k of ["operatorVersion", "legacy9", "legacy10"]) {

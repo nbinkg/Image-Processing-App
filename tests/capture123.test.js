@@ -1,3 +1,4 @@
+import { priorPortra } from "./operators/contract.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { catalog, resolveFactory } from "../app/src/recipes.js";
@@ -30,7 +31,7 @@ test("CAP123 standard is per instance, independent of archived neighbors and acc
       }
       assert.equal(
         op.operatorVersion,
-        layer(op.id, {}, { archived: op.archived }).operatorVersion,
+        layer(op.id, op.params, { archived: op.archived }).operatorVersion,
         op.slot,
       );
       if (op.id === 58) assert.ok(operatorFlags(op).registeredGrain);
@@ -48,7 +49,7 @@ test("CAP123 standard is per instance, independent of archived neighbors and acc
     [60, true, undefined],
   ]);
   assert.deepEqual(brief("teal and peach").slice(-2), [
-    [20, true, undefined],
+    [20, true, 2],
     [61, false, 6],
   ]);
   assert.deepEqual(
@@ -81,7 +82,7 @@ test("CAP123 standard is per instance, independent of archived neighbors and acc
   );
 });
 test("CAP123 approved documents retain the original pixel locks, separate from new factory instances", () => {
-  const teal = group("teal and peach");
+  const teal = priorPortra(group("teal and peach"));
   delete teal.layers.at(-1).operatorVersion;
   for (const [ref, node] of [
     ["preset:echo", historicalEcho(group("echo"))],

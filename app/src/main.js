@@ -41,7 +41,7 @@ import {
 } from "lucide";
 import { commands, shortcut, binding } from "./commands.js";
 
-import { specs, defaults, visible, inactive } from "./spec.js";
+import { specs, defaults, visible, inactive, grainControl } from "./spec.js";
 import {
   graph,
   layer,
@@ -2562,7 +2562,7 @@ function tools(l, f) {
     );
   if (f.widget === "segment" || f.widget === "gallery") {
     const gallery = f.widget === "gallery";
-    const options = c.options
+    const options = (k === "GrainStock" ? grainControl(l, c) : c).options
       .map(
         (o, i) =>
           '<button data-choice="' +
@@ -3384,8 +3384,12 @@ $("inspector").addEventListener("focusout", (e) => {
     preview();
   }
 });
-const optionValue = (b) =>
-  specs[get().id].controls[b.dataset.choice].options[+b.dataset.opt];
+const optionValue = (b) => {
+  const l = get(),
+    k = b.dataset.choice,
+    c = specs[l.id].controls[k];
+  return (k === "GrainStock" ? grainControl(l, c) : c).options[+b.dataset.opt];
+};
 function tryOption(k, v) {
   clearTimeout(hoverTimer);
   if (["Scan", "Sprite"].includes(v) && !state().assets?.[get().params.Scan])

@@ -1,3 +1,4 @@
+import { priorPortra } from "./operators/contract.js";
 import { historicalEcho } from "../scripts/capture/historicalEcho.js";
 import "../scripts/capture/preload.js";
 import test from "node:test";
@@ -52,7 +53,8 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
       const saved =
         ref === "preset:echo" ? historicalEcho(n) : structuredClone(n);
       if (ref === "preset:teal and peach")
-        delete saved.layers.find((l) => l.id === 61).operatorVersion;
+        delete priorPortra(saved).layers.find((l) => l.id === 61)
+          .operatorVersion;
       const g = reopen(graph([saved]));
       historical = {
         ...current,

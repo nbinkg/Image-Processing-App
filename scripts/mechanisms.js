@@ -1,3 +1,4 @@
+import "./capture/preload.js";
 import {
   root as resultsRoot,
   scratch,
@@ -8,6 +9,7 @@ import {
 fs.mkdirSync(resultsRoot, { recursive: true });
 import fs from "node:fs";
 import { decode } from "fast-png";
+import { gaussian } from "../app/src/blur.js";
 import { render, coverage } from "../app/src/render.js";
 import { graph } from "../app/src/graph.js";
 import { recipes } from "../app/src/recipes.js";
@@ -87,19 +89,41 @@ for (let file of [privateChart, "samples/atlas3.png", "samples/orbital.png"]) {
         r.metrics = measure(step, preset.ref, [0, 0, 0, 0], chart);
       }
       if (l.id === 70) {
+        // Echo's v2 Range uses the smoothed input to decide membership.
+        // Build the expected selection independently of the composited pixels.
+        const masks = l.masks.map((m) =>
+          m.enabled &&
+          m.maskVersion === 2 &&
+          m.type === "Range" &&
+          m.channel === "Luminance" &&
+          m.feather
+            ? {
+                ...m,
+                filtered: gaussian(
+                  prior.data,
+                  w,
+                  h,
+                  (m.feather * Math.min(w, h)) / 90,
+                ),
+              }
+            : m,
+        );
+        let rawOnlyChanges = 0;
         let bands = [0, 0, 0],
           outsideChanges = 0;
         for (let i = 0; i < src.data.length; i += 4) {
-          let m = coverage(l.masks, src.data, i, w, h);
+          const m = coverage(masks, prior.data, i, w, h);
           bands[m === 0 ? 0 : m === 1 ? 2 : 1]++;
           if (
-            !m &&
-            step.data.subarray(i, i + 4).some((v, k) => v !== src.data[i + k])
-          )
-            outsideChanges++;
+            step.data.subarray(i, i + 4).some((v, k) => v !== prior.data[i + k])
+          ) {
+            if (!m) outsideChanges++;
+            else if (!coverage(l.masks, prior.data, i, w, h)) rawOnlyChanges++;
+          }
         }
         assert.equal(outsideChanges, 0);
-        r.mask = { bands, outsideChanges };
+        assert.ok(bands[0] > 0 && bands[1] + bands[2] > 0);
+        r.mask = { bands, outsideChanges, rawOnlyChanges };
       }
       r.prefix.push(entry);
       prior = step;

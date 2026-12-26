@@ -2,6 +2,8 @@ import {
   defaults,
   specs,
   priorNoiseDefaults,
+  grainControl,
+  portra800,
   priorVignetteDefaults,
 } from "./spec.js";
 export const modes = [
@@ -53,6 +55,11 @@ const revisions = {
     feature: (_, p) => p.Mode !== "Contour" && "thresholdInk",
   },
   19: { standard: 3, readable: [3], feature: () => "nonnegativeScreen" },
+  20: {
+    standard: 2,
+    readable: [2],
+    feature: (_, p) => p.GrainStock === portra800 && "portraGrain",
+  },
   23: { standard: 2, readable: [2], preMarker: true },
   24: {
     standard: 3,
@@ -120,8 +127,10 @@ const revisions = {
       v === 4 ? "noiseTransfer" : v === 3 ? "correlatedNoise" : "fineNoise",
   },
 };
-export function operatorRevision(id, wrapper = {}) {
+export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
+  if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
+    return {};
   if (id === 25 && wrapper.archived) return {};
   const version = revisions[id]?.standard;
   // A pinned revision different from the standard is supplied by the
@@ -175,6 +184,7 @@ export function operatorFlags({
   // Older saved graphs may carry BOTH a wrapper and a newer marker.
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
+  if (id === 20 && !archived) return null;
   if (archived && (id === 25 || id === 58 || id === 60)) return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
@@ -188,19 +198,24 @@ export function operatorFlags({
   return feature ? { [feature]: true } : null;
 }
 export function resetOperator(node) {
+  // An explicit reset on a reviewed archive keeps its stock identity.
+  // Never infer a stock from a name or a slot in an unmarked saved graph.
+  const portra = node.id === 20 && node.archived && node.operatorVersion === 2;
   delete node.legacy9;
   delete node.legacy10;
   delete node.operatorVersion;
-  Object.assign(node, operatorRevision(node.id, node));
   node.params =
     node.id === 25 && node.archived
       ? { ...priorVignetteDefaults }
       : defaults(node.id);
+  if (portra)
+    Object.assign(node.params, { GrainStock: portra800, RelativeScale: false });
+  Object.assign(node, operatorRevision(node.id, node));
   return node;
 }
 export const layer = (id, params = {}, wrapper = {}) => ({
   ...common(specs[id].name),
-  ...operatorRevision(id, wrapper),
+  ...operatorRevision(id, wrapper, params),
   id,
   params: {
     ...(id === 25 &&
@@ -441,9 +456,11 @@ export function validate(g) {
       for (let [k, v] of Object.entries(c))
         check(
           valid(
-            l.legacy10 && l.id === 28 && k === "Wobble"
-              ? { ...v, max: 100 }
-              : v,
+            l.id === 20 && k === "GrainStock"
+              ? grainControl(l, v)
+              : l.legacy10 && l.id === 28 && k === "Wobble"
+                ? { ...v, max: 100 }
+                : v,
             l.params[k],
           ),
           l.name + " / " + k,

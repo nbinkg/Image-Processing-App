@@ -2,7 +2,8 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { graph, layer, pack, unpack } from "../app/src/graph.js";
+import { resolveFactory } from "../app/src/recipes.js";
+import { graph, layer, pack, unpack, resetOperator } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 import { specs } from "../app/src/spec.js";
 import { ramp } from "../scripts/capture/solo119.js";
@@ -51,7 +52,16 @@ try {
       ? png(bytes, photo.data.input.width, photo.data.input.height)
       : png(bytes);
   const decoded = (data) => png(data, src.width, src.height);
-  for (const [id, params] of [
+  const portra = resolveFactory("preset:teal and peach").node.layers.find(
+    (l) => l.id === 20,
+  );
+  for (const [id, params, archive] of [
+    ...(process.argv.includes("20")
+      ? [
+          [20, { Amount: 0.64 }],
+          [20, portra.params, true],
+        ]
+      : []),
     ...(photo
       ? photo.data.cases
           .slice(1)
@@ -88,15 +98,17 @@ try {
   ]) {
     if (process.argv.length > 2 && !process.argv.slice(2).includes(String(id)))
       continue;
-    const op = layer(id, params, {
-      uid: "wave-" + id,
-      ...(id === 25 ? { operatorVersion: undefined } : {}),
-    });
+    const op = archive
+      ? { ...portra, uid: "archived-20" }
+      : layer(id, params, {
+          uid: "wave-" + id,
+          ...(id === 25 ? { operatorVersion: undefined } : {}),
+        });
     if (id === 25) delete op.operatorVersion;
     if (id === 61) assert.equal(op.operatorVersion, 6);
     if ([58, 60].includes(id)) op.operatorVersion = id === 58 && grain ? 3 : 2;
     const doc = pack(graph([op]), {
-      name: id + (id === 61 ? params.Mode : "") + ".png",
+      name: id + (id === 61 ? params.Mode : archive ? "portra" : "") + ".png",
       data: "data:image/png;base64," + bytes.toString("base64"),
     });
     const [picker] = await Promise.all([
@@ -118,6 +130,7 @@ try {
       assert.equal(saved.layers.length, 1);
       const l = saved.layers[0];
       assert.equal(l.id, id);
+      assert.equal(l.archived, expected.archived);
       assert.equal(l.operatorVersion, expected.operatorVersion);
       assert.deepEqual(l.params, expected.params);
       const hash = sha(render(src, saved).data);
@@ -131,6 +144,58 @@ try {
       console.log(id, tag, hash);
     };
     await check("open", op);
+    if (archive) {
+      const options = p.locator('[data-choice="GrainStock"]');
+      const stock = options.filter({ hasText: "Kodak Portra 800" });
+      if (!(await stock.isVisible()))
+        await p
+          .locator("details:not([open])")
+          .filter({ has: stock })
+          .first()
+          .locator("summary")
+          .first()
+          .click();
+      assert.equal(await stock.getAttribute("aria-pressed"), "true");
+      await options.first().click();
+      await p.mouse.move(2, 2);
+      await check("other stock", {
+        ...op,
+        params: { ...params, GrainStock: "Raster" },
+      });
+      await p.click("#undo");
+      await check("undo stock", op);
+      const amount = p.locator(
+        'input[type=number][data-field="params.Amount"]',
+      );
+      await amount.fill("0.71");
+      await amount.press("Enter");
+      const edit = { ...op, params: { ...params, Amount: 0.71 } };
+      await check("archived edit", edit);
+      const buffer = await download("#save");
+      await p.click("[data-op=reset]");
+      await check("archived reset", resetOperator(structuredClone(op)));
+      await p.click("#undo");
+      await check("undo reset", edit);
+      await p.reload();
+      await ready();
+      const [open] = await Promise.all([
+        p.waitForEvent("filechooser"),
+        p.click("#open"),
+      ]);
+      await open.setFiles({
+        name: "portra.project.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(buffer),
+      });
+      await p.waitForFunction(
+        (s) => document.querySelector("#filename").textContent === s,
+        doc.source.name,
+      );
+      await check("Portra fresh worker reopen", edit);
+      continue;
+    }
+    if (id === 20)
+      assert.equal(await p.locator('[data-choice="GrainStock"]').count(), 4);
     await p.click("[data-op=reset]");
     await check("reset", layer(id));
     await p.click("#undo");
@@ -141,15 +206,17 @@ try {
     await p.fill("#query", specs[id].name);
     await p.click("[data-key=e" + id + "]");
     await check("add", layer(id));
-    if ([25, 61, 58, 76].includes(id)) {
+    if ([20, 25, 61, 58, 76].includes(id)) {
       const [key, value] =
-        id === 25
-          ? ["Transparency", 0.3]
-          : id === 61
-            ? ["Distortion", 12]
-            : id === 58
-              ? ["GrainScale", 1.09]
-              : ["Amount", 1.7];
+        id === 20
+          ? ["Amount", 0.6]
+          : id === 25
+            ? ["Transparency", 0.3]
+            : id === 61
+              ? ["Distortion", 12]
+              : id === 58
+                ? ["GrainScale", 1.09]
+                : ["Amount", 1.7];
       const field = p.locator(`input[type=number][data-field="params.${key}"]`);
       if (!(await field.isVisible()))
         await p

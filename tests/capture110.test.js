@@ -1,3 +1,4 @@
+import { priorPortra } from "./operators/contract.js";
 import { historicalEcho } from "../scripts/capture/historicalEcho.js";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -158,6 +159,7 @@ test("White consumers and original Teal retain saved pixels under matching font 
     // standard Noise slots were unmarked. Keep Echo's approved marker.
     const prior =
       ref === "preset:echo" ? historicalEcho(node) : structuredClone(node);
+    priorPortra(prior);
     for (const l of prior.layers) {
       if (l.id === 58 && l.operatorVersion === 4) {
         delete l.operatorVersion;

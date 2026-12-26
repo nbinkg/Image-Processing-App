@@ -1,3 +1,4 @@
+import "./capture/preload.js";
 import { PrefixCache } from "../app/src/accelerate.js";
 import fs from "node:fs";
 import assert from "node:assert/strict";

@@ -1771,6 +1771,13 @@ extend(
   { GrainStock: opt("Raster|Fuji Pro 160S|Agfa APX 400|Agfa HDC 100") },
   11,
 );
+export const portra800 = "Kodak Portra 800";
+// Neither Add nor an old snapshot should offer a stock it cannot render.
+export function grainControl(l, c) {
+  if (l.archived && l.operatorVersion === 2 && !l.legacy9 && !l.legacy10)
+    return { ...c, options: [...c.options, portra800] };
+  return c;
+}
 extend(58, { InkScatter: n(0.125, 0, 0.4, 0.005) }, 11);
 specs[25].controls.Radius.max = 2;
 Object.assign(specs[28].controls.Wobble, { max: 2 });

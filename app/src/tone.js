@@ -477,6 +477,67 @@ function correlatedNoise(d, w, p) {
   }
   return out;
 }
+// CAP125. Independent statistical approximation of the archived stock.
+// Adjacent luma correlation ~.66 at both 256 and 512. Use the existing
+// variance-normalized row filter with three correlated dye channels.
+function portraGrain(d, w, h, p) {
+  const out = d.slice();
+  if (!p.Amount) return out;
+  const format =
+    { "8 mm": 2.4, "16 mm": 1.6, "35 mm": 0.75, 120: 0.45 }[p.Format] ?? 1;
+  const size = p.Size * format * (p.RelativeScale ? Math.min(w, h) / 512 : 1);
+  const sigma = Math.max(0.3, 0.8 * size);
+  const green = grainRows(w, sigma, p.Seed);
+  const red = p.Chroma ? grainRows(w, sigma, p.Seed + 1) : null;
+  const blue = p.Chroma ? grainRows(w, sigma, p.Seed + 2) : null;
+  // At Chroma .2 the normalized RG, GB and RB correlations on
+  // non-clipping color patches were .67, .70 and .56 respectively.
+  const rg = 0.67 ** (p.Chroma / 0.2),
+    gb = 0.7 ** (p.Chroma / 0.2);
+  const rMix = Math.sqrt(1 - rg * rg),
+    bMix = Math.sqrt(1 - gb * gb);
+  const curve = (t) => {
+    const u = clamp(t);
+    return u * u * (3 - 2 * u);
+  };
+  const gain = Float32Array.from({ length: 256 }, (_, v) => {
+    const t = v / 255;
+    const zone =
+      p.Mids +
+      (p.Shadows - p.Mids) * curve(1 - t / 0.25) +
+      (p.Highlights - p.Mids) * curve((t - 0.45) / 0.5);
+    // Raster shaping controls are neutral at the archived factory settings.
+    const shape = 1 - clamp(((t - p.Peak) / p.Width) ** 2);
+    const mid =
+      (1 - p.Midtones + p.Midtones * shape) / (0.3 + 0.7 * 4 * t * (1 - t));
+    return p.Amount * zone * mid;
+  });
+  // The residual is proportional to distance from the nearest clipping
+  // endpoint per channel (an Overlay-like transfer in encoded values).
+  const dye = (v, n, s) =>
+    v + Math.min(v, 255 - v) * s * (0.004 + 0.072 * crystal(n, p.Crystals));
+  for (let y = 0, i = 0; y < h; y++) {
+    const a = green(y),
+      b = red?.(y),
+      c = blue?.(y);
+    for (let x = 0; x < w; x++, i += 4) {
+      if (!d[i + 3]) continue;
+      const z = gain[Math.round(lum(d, i))];
+      const g = a[x] * Math.sqrt(12),
+        r = (b?.[x] ?? 0) * Math.sqrt(12),
+        ind = (c?.[x] ?? 0) * Math.sqrt(12);
+      out[i] = dye(d[i], g * rg + r * rMix, z * p.Red);
+      out[i + 1] = dye(d[i + 1], g, z * p.Green);
+      out[i + 2] = dye(
+        d[i + 2],
+        g * gb + bMix * (0.17 * r + Math.sqrt(1 - 0.17 ** 2) * ind),
+        z * p.Blue * (1 + Math.min(1, p.Chroma / 0.2) * 0.25),
+      );
+    }
+  }
+  return out;
+}
+
 // CAP124. The source alpha is independent of native Transparency. The
 // explicit Raster Transparent switch remains a separate alpha fade.
 function vignette(d, w, h, p, blend) {
@@ -540,6 +601,7 @@ function vignette(d, w, h, p, blend) {
   return out;
 }
 function composeTone(id, d, w, h, p, base, assets, blend) {
+  if (id === 20 && p.portraGrain) return portraGrain(d, w, h, p);
   if (id === 25 && p.linearVignette) return vignette(d, w, h, p, blend);
   if (id === 76 && (p.correlatedNoise || p.noiseTransfer))
     return correlatedNoise(d, w, p);

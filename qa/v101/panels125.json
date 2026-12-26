@@ -1,0 +1,350 @@
+{
+  "teal and peach": {
+    "order": [
+      {
+        "name": "teal and peach",
+        "eye": "Hide group",
+        "group": true,
+        "masks": 0
+      },
+      {
+        "name": "paper scan",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "film grain (archived)",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "separation curves",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "haze",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "contrast curve",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      }
+    ],
+    "controls": [
+      "Blend\nNormal",
+      "Opacity",
+      "Type\nKodak Portra 800",
+      "Amount",
+      "Highlights",
+      "Midtones",
+      "Shadows",
+      "Frame Interval"
+    ],
+    "values": [
+      14,
+      0.48,
+      0.3,
+      0.85,
+      0.6,
+      0
+    ],
+    "opacity": 100,
+    "masks": 0,
+    "dimensions": [
+      512,
+      512
+    ],
+    "frame": "UNKNOWN",
+    "seed": "UNKNOWN",
+    "stock": [
+      {
+        "phase": "preset",
+        "type": "Image",
+        "scheme": "https:",
+        "initiator": "other",
+        "firstParty": true,
+        "asset": "Kodak-Portra-800.webp",
+        "mime": "image/webp",
+        "status": 200,
+        "cache": true,
+        "sw": false,
+        "bytes": 0
+      }
+    ]
+  },
+  "thermal scan": {
+    "order": [
+      {
+        "name": "thermal scan",
+        "eye": "Hide group",
+        "group": true,
+        "masks": 0
+      },
+      {
+        "name": "vhs",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "motion trails",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "grid split",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "thermal",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "film grain (archived)",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      }
+    ],
+    "controls": [
+      "Blend\nNormal",
+      "Opacity",
+      "Type\nKodak Portra 800",
+      "Amount",
+      "Highlights",
+      "Midtones",
+      "Shadows",
+      "Frame Interval"
+    ],
+    "values": [
+      14,
+      1,
+      0.5,
+      1,
+      0.5,
+      1
+    ],
+    "opacity": 100,
+    "masks": 0,
+    "dimensions": [
+      512,
+      512
+    ],
+    "frame": "0:00.3",
+    "seed": "UNKNOWN",
+    "stock": [
+      {
+        "phase": "preset",
+        "type": "Image",
+        "scheme": "https:",
+        "initiator": "other",
+        "firstParty": true,
+        "asset": "Kodak-Portra-800.webp",
+        "mime": "image/webp",
+        "status": 200,
+        "cache": true,
+        "sw": false,
+        "bytes": 0
+      }
+    ]
+  },
+  "handheld portra": {
+    "order": [
+      {
+        "name": "handheld portra",
+        "eye": "Hide group",
+        "group": true,
+        "masks": 0
+      },
+      {
+        "name": "hue curves",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "color grading",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "classic film",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "vignette",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "bloom",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "halation",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "film grain (archived)",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "camera shake",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      }
+    ],
+    "controls": [
+      "Blend\nNormal",
+      "Opacity",
+      "Type\nKodak Portra 800",
+      "Amount",
+      "Highlights",
+      "Midtones",
+      "Shadows",
+      "Frame Interval"
+    ],
+    "values": [
+      14,
+      1,
+      0.5,
+      1,
+      0.5,
+      1
+    ],
+    "opacity": 100,
+    "masks": 0,
+    "dimensions": [
+      512,
+      512
+    ],
+    "frame": "0:00.3",
+    "seed": "UNKNOWN",
+    "stock": [
+      {
+        "phase": "preset",
+        "type": "Image",
+        "scheme": "https:",
+        "initiator": "other",
+        "firstParty": true,
+        "asset": "Kodak-Portra-800.webp",
+        "mime": "image/webp",
+        "status": 200,
+        "cache": true,
+        "sw": false,
+        "bytes": 0
+      }
+    ]
+  },
+  "glass panes": {
+    "order": [
+      {
+        "name": "glass panes",
+        "eye": "Hide group",
+        "group": true,
+        "masks": 0
+      },
+      {
+        "name": "blur/sharp",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "film grain (archived)",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "gaussian blur",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "reeded glass",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "reeded glass",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      {
+        "name": "gaussian blur",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      }
+    ],
+    "controls": [
+      "Blend\nNormal",
+      "Opacity",
+      "Type\nKodak Portra 800",
+      "Amount",
+      "Highlights",
+      "Midtones",
+      "Shadows",
+      "Frame Interval"
+    ],
+    "values": [
+      14,
+      0.6,
+      0.73,
+      0.59,
+      0.74,
+      4
+    ],
+    "opacity": 100,
+    "masks": 0,
+    "dimensions": [
+      512,
+      512
+    ],
+    "frame": "0:00.4",
+    "seed": "UNKNOWN",
+    "stock": [
+      {
+        "phase": "preset",
+        "type": "Image",
+        "scheme": "https:",
+        "initiator": "other",
+        "firstParty": true,
+        "asset": "Kodak-Portra-800.webp",
+        "mime": "image/webp",
+        "status": 200,
+        "cache": true,
+        "sw": false,
+        "bytes": 0
+      }
+    ]
+  }
+}
