@@ -1,5 +1,4 @@
-// Identity only. No remote fetch and no image bytes in the distributable app.
-// Opt-in local builds supply just the files validated against this list.
+// Identity and revision are independent of the host and asset availability.
 const paper =
     "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
   dust = "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
@@ -23,22 +22,25 @@ export const mixSlots = Object.freeze({
   s6f967e8e472f: Object.freeze({ sha: dust }),
   s809230a0457d: Object.freeze({ sha: dust }),
 });
-export function factoryScan(node, files) {
+export const stockRevision = 4;
+export const knownMix = (key) =>
+  typeof key === "string" &&
+  key.startsWith(prefix) &&
+  Object.hasOwn(mixFiles, key.slice(prefix.length));
+export function factoryScan(node) {
   const entry = mixSlots[node.slot];
   if (
     !entry ||
     node.id !== 75 ||
     node.legacy10 ||
     node.legacy9 ||
-    node.archived ||
-    !files ||
-    !Object.hasOwn(files, entry.sha)
+    node.archived
   )
     return node;
   const { sha, ...gate } = entry;
   const copy = {
     ...node,
-    operatorVersion: 3,
+    operatorVersion: stockRevision,
     params: { ...node.params, Source: "Scan", Scan: prefix + sha, ...gate },
   };
   delete copy.material;
@@ -64,19 +66,43 @@ export function scanKeys(g, all = false) {
 }
 export async function resolveStock(key, embedded, files) {
   const sha = key.slice(prefix.length);
-  if (!key.startsWith(prefix) || !Object.hasOwn(mixFiles, sha))
-    throw Error("Unknown stock texture · " + key);
+  if (!knownMix(key)) throw Error("Unknown stock texture · " + key);
   const asset = embedded ?? files?.[sha];
-  if (!asset) throw Error("Missing local stock texture · " + key);
+  if (!asset) throw Error("Missing stock texture · " + key);
   if (!/^data:image\/jpeg;base64,/.test(asset.data))
     throw Error("Invalid stock texture · " + key);
-  const raw = Uint8Array.from(atob(asset.data.split(",")[1]), (x) =>
-    x.charCodeAt(0),
-  );
+  const encoded = asset.data.split(",")[1];
+  const raw = Uint8Array.fromBase64
+    ? Uint8Array.fromBase64(encoded)
+    : Uint8Array.from(atob(encoded), (x) => x.charCodeAt(0));
   const actual = Array.from(
     new Uint8Array(await crypto.subtle.digest("SHA-256", raw)),
     (v) => v.toString(16).padStart(2, "0"),
   ).join("");
   if (actual !== sha) throw Error("Stock texture SHA mismatch · " + key);
   return asset;
+}
+
+// Synchronous CPU callers can preload decoded stock once. In the app the
+// browser worker continues to own decoding, lifetime and prefix invalidation.
+const prepared = new Map();
+export async function prepareMix(decode) {
+  for (const [sha, { width, height }] of Object.entries(mixFiles)) {
+    const key = prefix + sha;
+    if (prepared.has(key)) continue;
+    const img = await decode(sha);
+    if (img.fileSHA !== sha || img.width !== width || img.height !== height)
+      throw Error("Invalid stock texture · " + key);
+    prepared.set(key, img);
+  }
+}
+export function withMixStock(g, assets) {
+  if (!prepared.size) return assets;
+  let out = assets;
+  for (const key of scanKeys(g)) {
+    if (!prepared.has(key) || Object.hasOwn(assets, key)) continue;
+    if (out === assets) out = { ...assets };
+    out[key] = prepared.get(key);
+  }
+  return out;
 }

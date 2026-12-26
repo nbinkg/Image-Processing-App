@@ -1,3 +1,4 @@
+import { mixSlots } from "../../app/src/mixStock.js";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createCanvas } from "@napi-rs/canvas";
@@ -86,11 +87,12 @@ const isolation = (node, source) => ({
   masks: source.masks,
   params: structuredClone(source.params),
 });
-export function checkCatalog() {
+export function checkCatalog(onlyId) {
   const slots = [],
     effects = [],
     groups = [];
   for (const [id, s] of specs.entries()) {
+    if (onlyId !== undefined && onlyId !== id) continue;
     const add = fresh(id),
       r = resolveFactory(s.ref, undefined, "reset").node;
     assert.deepEqual(add, r);
@@ -107,6 +109,8 @@ export function checkCatalog() {
     ...catalog,
     { ref: "teal:original", node: originals.port["preset:teal and peach"] },
   ]) {
+    if (onlyId !== undefined && !node.layers.some((l) => l.id === onlyId))
+      continue;
     const g = graph([node]),
       opened = reopen(g);
     const rgba = inputs.map((src) => {
@@ -124,6 +128,7 @@ export function checkCatalog() {
       );
     const caches = inputs.map(() => new PrefixCache());
     for (const [index, l] of node.layers.entries()) {
+      if (onlyId !== undefined && l.id !== onlyId) continue;
       const { id, params: p } = l,
         slot = l.slot ?? "original-" + (index + 1),
         s = entry?.slots[slot],
@@ -172,6 +177,14 @@ export function checkCatalog() {
             s.observed.distance
           ];
         }
+        if (id === 75 && mixSlots[slot]) {
+          const { sha, ...gate } = mixSlots[slot];
+          Object.assign(expected, {
+            Source: "Scan",
+            Scan: "stock:sha256:" + sha,
+            ...gate,
+          });
+        }
         if (s.paletteId) expected.Swatches = book.palettes[s.paletteId];
         assert.deepEqual(p, expected, slot);
         for (const [k, v] of Object.entries(s.wrapper))
@@ -190,7 +203,11 @@ export function checkCatalog() {
         id === 20 && l.archived && p.GrainStock === "Kodak Portra 800";
       const factory = isolation(l, l),
         add = isolation(
-          archivedStock ? graphAPI.layer(id, p, { archived: true }) : fresh(id),
+          archivedStock
+            ? graphAPI.layer(id, p, { archived: true })
+            : id === 75
+              ? graphAPI.layer(id, p)
+              : fresh(id),
           l,
         ),
         r = isolation(reset(l), l);
@@ -268,6 +285,10 @@ export function checkCatalog() {
         runtime: runtime[0],
       });
     }
+  }
+  if (onlyId !== undefined) {
+    assert.equal(effects.length, 1);
+    return { effects, slots, groups };
   }
   assert.equal(effects.length, 77);
   assert.equal(slots.length, 837);

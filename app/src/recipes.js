@@ -1,4 +1,4 @@
-import { factoryScan } from "./mixStock.js";
+import { factoryScan, stockRevision } from "./mixStock.js";
 import { ditherSettings } from "./dither.js";
 import contract from "./recipe-settings.json" with { type: "json" };
 import {
@@ -114,9 +114,8 @@ export function resolveFactory(ref, book = contract, action = "add") {
         ...(instance ? { slot } : {}),
         ...(material ? { material } : {}),
       }),
-      globalThis.__RASTER_OFFLINE__?.mixFiles,
     );
-    const stock = node.id === 75 && node.operatorVersion === 3;
+    const stock = node.id === 75 && node.operatorVersion === stockRevision;
     const fields = Object.fromEntries(
       Object.entries(node.params).map(([k, value]) => [
         k,
@@ -125,7 +124,7 @@ export function resolveFactory(ref, book = contract, action = "add") {
           value,
           source:
             (stock && ["Source", "Scan", "Low", "Shoulder"].includes(k)
-              ? "CAP128_LOCAL_SCAN"
+              ? "CAP129_STOCK_SCAN"
               : undefined) ??
             (orderedLevels && k === "Invert"
               ? "CAP126_ORDERED_ENDPOINTS"

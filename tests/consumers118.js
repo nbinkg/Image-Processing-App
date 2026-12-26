@@ -17,7 +17,6 @@ if (mixWave) {
   const { decode128 } = await import("../scripts/capture/replay128.js");
   for (const sha of Object.keys(mixFiles))
     assets["stock:sha256:" + sha] = await decode128(sha);
-  globalThis.__RASTER_OFFLINE__ = { mixFiles };
 }
 const printWave = ids.some((id) => id === 58 || id === 60);
 const filmWave = ids.includes(20);
@@ -39,7 +38,7 @@ if (paperWave) {
 }
 if (paperWave) await (await import("../scripts/capture/stock121.js")).stocks();
 const head = mixWave
-    ? "deea3b41ef822dc0fd5f8c10e1adcd574b55646d"
+    ? "9209452a3eba88a5dbb46df99aa1aa8c565b96ee"
     : gaussianWave
       ? "dd00afcbfdb1fad5e477800bf74b9496b97f7f9e"
       : levelsWave
@@ -52,7 +51,7 @@ const head = mixWave
               ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
               : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
   root = mixWave
-    ? ".private/cap128/head/"
+    ? ".private/cap129/head/"
     : gaussianWave
       ? ".private/cap127/head/"
       : levelsWave
@@ -132,7 +131,6 @@ for (const { node, ref } of [
       originals.port["preset:teal and peach"],
   ]);
   if (mixWave) {
-    assert.deepEqual(current, g, ref);
     if (node.layers.some((l) => l.id === 75))
       current.layers[0] = resolveFactory(ref).node;
   }
@@ -143,7 +141,7 @@ for (const { node, ref } of [
 
   for (const [i, l] of restored.layers[0].layers.entries()) {
     if (mixWave) {
-      if (l.id === 75 && l.operatorVersion === 3) {
+      if (l.id === 75 && l.operatorVersion === 4) {
         const oldNode = node.layers[i];
         assert.equal(oldNode.slot, l.slot);
         assert.ok(assets[l.params.Scan]);
@@ -241,6 +239,18 @@ for (const { node, ref } of [
       fresh = sha(render(src, current, null, assets).data);
     assert.equal(sha(render(src, reopened, null, assets).data), fresh, ref);
     if (scope.length) assert.equal(sha(render(src, restored).data), a, ref);
+    if (mixWave && scope.length) {
+      const previous = structuredClone(current);
+      for (const op of previous.layers[0].layers)
+        if (scope.includes(op.slot)) op.operatorVersion = 3;
+      const oldHash = sha(before(src, previous, null, assets).data);
+      assert.equal(
+        sha(render(src, unpack(pack(previous)).g, null, assets).data),
+        oldHash,
+        ref + " saved v3",
+      );
+      (row.v3 ??= []).push(oldHash);
+    }
     let trial;
     if (row.trial?.length) {
       trial = sha(render(src, candidate).data);

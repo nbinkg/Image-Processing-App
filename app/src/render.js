@@ -1,3 +1,4 @@
+import { withMixStock } from "./mixStock.js";
 import { draftParams } from "./proxy.js";
 import { mappedGrid, fastGrid } from "./accelerate.js";
 import { core, rgb, lum, clamp, rad } from "./core.js";
@@ -383,6 +384,7 @@ export function render(
   debug = null,
   ctx = {},
 ) {
+  assets = withMixStock(g, assets);
   const cache = !debug && !show && ctx.cache;
   if (cache) cache.begin(src, g, assets, ctx.ratio);
 

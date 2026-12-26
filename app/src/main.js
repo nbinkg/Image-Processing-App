@@ -58,6 +58,7 @@ import {
   full,
 } from "./graph.js";
 import { catalog as recipes, resolveFactory } from "./recipes.js";
+import { bundledMix } from "./loadMix.js";
 import { isStock, scanKeys, resolveStock } from "./mixStock.js";
 import { sourceFile, pixels } from "./io.js";
 import {
@@ -1351,10 +1352,9 @@ function usedAssets(g, all = false, project = false) {
   return Object.fromEntries(
     scanKeys(g, all)
       .filter((k) => {
-        // Local-only factory files travel by ID. Preserve user-supplied embeds.
+        // Bundled factory files travel by ID. Preserve user-supplied embeds.
         if (!project || !isStock(k)) return true;
-        const local =
-          globalThis.__RASTER_OFFLINE__?.mixFiles?.[k.split(":")[2]];
+        const local = bundledMix[k.split(":")[2]];
         return !local || local !== state().assets?.[k];
       })
       .map((k) => [k, state().assets?.[k]]),
@@ -1364,11 +1364,7 @@ async function resolveAssets(g, existing) {
   let assets = {};
   for (let key of scanKeys(g, true)) {
     if (isStock(key)) {
-      assets[key] = await resolveStock(
-        key,
-        existing[key],
-        globalThis.__RASTER_OFFLINE__?.mixFiles,
-      );
+      assets[key] = await resolveStock(key, existing[key], bundledMix);
       continue;
     }
     try {
@@ -3754,7 +3750,7 @@ function save(project) {
   if (project)
     toast(
       scanKeys(g, true).some(isStock)
-        ? "Project saved. Local stock textures require this Raster build."
+        ? "Project saved. Stock textures are referenced by SHA."
         : "Project includes current image, crop and scans only. Other Media items stay in this session.",
     );
   download(blob, project ? stem() + ".project.json" : "Raster.preset.json");

@@ -63,14 +63,14 @@ test("75 local scan pixel centres, alpha, 1px line, zoom and repeat", () => {
   assert.deepEqual(pixel(run("Stretch", 2), 4, 2), [80, 100, 0, 255]);
   assert.deepEqual(pixel(run("Fill", 2), 2, 2), [60, 100, 255, 255]);
 });
-test("75 explicit local bindings, project roundtrip, reset and nested visibility", async () => {
+test("75 verified stock bindings, project roundtrip, reset and nested visibility", async () => {
   const nodes = catalog
     .flatMap((x) => x.node.layers)
     .filter((x) => x.id === 75);
   assert.equal(nodes.length, 66);
   const local = nodes
     .map((n) => factoryScan(n, mixFiles))
-    .filter((n) => n.operatorVersion === 3);
+    .filter((n) => n.operatorVersion === 4);
   assert.equal(local.length, 6);
   for (const n of local) {
     const k = "stock:sha256:" + mixSlots[n.slot].sha;
@@ -80,8 +80,8 @@ test("75 explicit local bindings, project roundtrip, reset and nested visibility
     assert.deepEqual(scanKeys(unpack(pack(g)).g, true), [k]);
     const copy = resetOperator(structuredClone(n));
     assert.equal(copy.params.Scan, k);
-    assert.equal(copy.operatorVersion, 3);
-    await assert.rejects(resolveStock(k, null, {}), /Missing local/);
+    assert.equal(copy.operatorVersion, 4);
+    await assert.rejects(resolveStock(k, null, {}), /Missing stock/);
     await assert.rejects(
       resolveStock(k, { data: "data:image/jpeg;base64,AAAA" }, {}),
       /SHA mismatch/,

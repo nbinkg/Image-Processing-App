@@ -4,7 +4,7 @@
     "jpeg": "a3c8fe30e915231c638ff2e1fbc6da07b2f6e741a1aa307774f412d837fa3d7f",
     "core": "58cedc38099a42b252c57cd5dbac6b5548f2c532d37c9b6cf05ab27e44724396",
     "tone": "475b7ac52cdadf056904e9485a5f3be4f1bc9913a344e945c6dbbf8da2eea7e8",
-    "spatial": "9d9984a156759b87b043a23de62a26889d4a7122c32ca369dd25610f56413cc1",
+    "spatial": "fa7b6a48348266b90696e8bc035759352ba58bf7ab095ff219bd134dd6214820",
     "paperStock": "84f78b55ba8aa24fac8f6056de96f1c9de9be904754a7a4739808c33917d90e5",
     "loadStock": "1d550ae0b51d244e082fe3e18c2b27e31ec8b1afa8bbf2d53d1019df75c6e10a",
     "risoStock": "41a95e6480cfce7cf4bac161b1d8d55bf44a9e6349cf31b9d415464563deb5d7",
@@ -12,10 +12,11 @@
     "dither": "52c2529ba179efe0159fb991ee267890fc996db1e6a1adc79eb877e9201e2e75",
     "blur": "5872df419cfa0fdc384efa17a1ba94dc8cf4eb40af217c1a44ff749362dd1555",
     "spec": "ae493df827744795e1f4903796dfe74ec04a025540e370cabc622140eab7ccfc",
-    "graph": "bf4ca4b25b14028a47561d866148300aca6aa73fa28d4fbe8e39d257bc1c18b7",
-    "render": "761ac5e78d32e4c65772a594b61eaecb653b983d5d3df6b4f7c0c3d00f3ea38b",
-    "recipes": "ee209ba7aa34d9953b3319b37e0d5b9312aedd6fe3f70474233ca79d61c50806",
-    "mixStock": "6590a16c2b2d2b3d61244cb01e6d4c0d1da111a9b97cac78e44541fb54a34c62",
+    "graph": "471d06fd150a46258d7cf51390094b48746ff1d4c8c480b6015818b54cc30208",
+    "render": "b67b40c74c444c3e3a27844ebf1bae98b168d7cc97e2cdb8ea676ba7d02d3b27",
+    "recipes": "bf4435762fd7d7aaf2a63dbe0816ae1354b205ee330b4dac6bd5374e5e1f3133",
+    "mixStock": "76dd8b92f94b1e48aeab00577cc7b18524c55bb4ffec43e82e255a584be7d326",
+    "loadMix": "77b608badf9eb54d1d43b8aac5a6ea78a7bacbdec83d78fa06fea0cb019c4cf4",
     "io": "0158719d837f1259cea1e7168c04074d47d13c3a8fc1b286947e3021159da5bf",
     "worker": "9f5f69e72b1ae4b4e518bca623f5fd8dcdbd51822569c889b5f4a84f527058ee",
     "proxy": "d0bef8d1ce50d2b7461b1e0c8b67a06c604a9cfc52c152426430ae80c5d7c19e",
@@ -24,7 +25,7 @@
   },
   "observedKnots": "561c09534464409c2c02a6a64e6332d9767e6e59cfb758ebba243e58e20b9c75",
   "originals": "b94ab30e849b02da8df75df9baed6628a65d86857c010cb2af57f2474037b3c4",
-  "recipes": "68ed6e25dc3213ff72feb4b7ff8504a658c9e2eeaa8eb454df6420d459706229",
+  "recipes": "35c0b73e1e72c97058a5da36fe008d1a23a51e940f0a0c663a138a40c83bba95",
   "controls": "fef3762fcf9a45d98b066e6896a90ae4ae1e269111c5e3480ab35225e343c02b",
   "measure": "afee671e98691b9c55a64c1a127315d89d21b682d314aed82829205fa645910f",
   "comparator": "142efe75524b28dcfe6c0733897afe60a4afbe1ddfc2dfb7a390e4ffd2f977ac",
@@ -36,5 +37,5 @@
     "reference": "BLOCKED_REFERENCE",
     "holdout": "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
   },
-  "frozenAt": "2026-12-26T10:16:23.795Z"
+  "frozenAt": "2026-12-26T12:44:29.742Z"
 }

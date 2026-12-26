@@ -112,7 +112,7 @@ test("new download with the same PNG or RGBA only accepted for an explicit state
 });
 
 import { inputs, sha as hash, reopen } from "./operators/contract.js";
-import { graph } from "../app/src/graph.js";
+import { graph, layer } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 import book from "../app/src/recipe-settings.json" with { type: "json" };
 import { catalog } from "../app/src/recipes.js";
@@ -160,11 +160,22 @@ test("White consumers and original Teal retain saved pixels under matching font 
     const prior =
       ref === "preset:echo" ? historicalEcho(node) : structuredClone(node);
     priorPortra(prior);
+    // Rebuild the saved procedural snapshot; stock bindings are fresh only.
+    prior.layers = prior.layers.map((l) => {
+      if (l.id !== 75 || l.operatorVersion !== 4) return l;
+      const s = book.presets[ref].slots[l.slot];
+      return layer(75, s.params, {
+        ...s.wrapper,
+        slot: l.slot,
+        material: s.material,
+      });
+    });
     for (const l of prior.layers) {
       if (l.id === 7) {
         // Replay the stored inversion flag and the pre-CAP126 luma weights.
         delete l.operatorVersion;
-        l.params.Invert = book.presets[ref].slots[l.slot].params.Invert ?? false;
+        l.params.Invert =
+          book.presets[ref].slots[l.slot].params.Invert ?? false;
       }
       if (l.id === 58 && l.operatorVersion === 4) {
         delete l.operatorVersion;

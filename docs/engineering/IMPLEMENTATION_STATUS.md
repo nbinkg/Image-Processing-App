@@ -85,3 +85,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP128 · verification
 
 [Layer Mix và benchmark](../../qa/v101/capture128.md). Đã kiểm 21 PNG native, 6 slot dùng stock trong bản local, 60 slot còn giữ nguyên. 45 graph × 4 fixture mở lại khớp HEAD. 41 test mục tiêu và Chrome offline qua. Đã xác nhận CI #34 của deea3b4 thành công. Bản local chưa chạy CI. Gaussian v2 4K 14/0 full cold 2.323 ms, PNG cold 2.799 ms trên máy thử. Không đo cực đại ở 4K.
+
+### CAP129 · verification
+
+[Layer Mix 75](../../qa/v101/capture129.md). Đã kiểm web và HTML chính, build không cần dữ liệu private. 180 snapshot HEAD và 20 graph v3 giữ RGBA. 16 test mục tiêu qua, kiểm 66 slot. Contour Lines còn sai khác ở ngưỡng trắng và 48 slot có file nhưng chưa đủ đối chứng.

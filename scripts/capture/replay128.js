@@ -1,31 +1,29 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { createCanvas, loadImage } from "@napi-rs/canvas";
+import { decodeMix as decode128 } from "./mixStock.js";
+export { decode128 };
 import { sha, png } from "./paper.js";
 import { plan128 } from "./mix128.js";
-import { factoryScan, mixFiles } from "../../app/src/mixStock.js";
-import { graph } from "../../app/src/graph.js";
-import { catalog } from "../../app/src/recipes.js";
+import { factoryScan } from "../../app/src/mixStock.js";
+import { graph, layer } from "../../app/src/graph.js";
+import book from "../../app/src/recipe-settings.json" with { type: "json" };
 import { outcome } from "./evaluate.js";
-const dir = ".private/cap128/";
-export async function decode128(hash) {
-  const raw = fs.readFileSync(dir + "assets/" + hash);
-  assert.equal(sha(raw), hash);
-  const im = await loadImage(raw),
-    { width, height } = mixFiles[hash];
-  assert.equal(im.width, width);
-  assert.equal(im.height, height);
-  const ctx = createCanvas(width, height).getContext("2d");
-  ctx.drawImage(im, 0, 0);
-  return {
-    width,
-    height,
-    data: ctx.getImageData(0, 0, width, height).data,
-    fileSHA: hash,
-  };
+const dir = ".private/cap129/";
+function original(slot) {
+  for (const { slots } of Object.values(book.presets)) {
+    const s = slots[slot];
+    if (s)
+      return layer(s.id, s.params, {
+        ...s.wrapper,
+        slot,
+        material: s.material,
+      });
+  }
+  throw Error("Missing slot " + slot);
 }
 export async function replayMix(e, run) {
-  if (!fs.existsSync(dir + "survey.json")) {
+  fs.mkdirSync(dir, { recursive: true });
+  if (!fs.existsSync(".private/cap128/survey.json")) {
     e.missing.push("CAP128 local receipts");
     return;
   }
@@ -84,11 +82,7 @@ export async function replayMix(e, run) {
       const id = "stock:sha256:" + t.sha,
         assets = { [id]: asset };
       const slots = name === "pair" ? ["s35143f7801d4", t.slot] : [t.slot];
-      const base = slots.map((slot) =>
-        structuredClone(
-          catalog.flatMap((r) => r.node.layers).find((l) => l.slot === slot),
-        ),
-      );
+      const base = slots.map(original);
       const p = base.at(-1).params;
       if (name === "sample")
         Object.assign(p, {
@@ -101,16 +95,17 @@ export async function replayMix(e, run) {
         [p.Mix, p.Zoom, p.Rotation, p.InternalBlend, p.Fit],
         [...t.numbers.slice(1, 4), t.blend, ["Fill", "Stretch", "Tile"][t.fit]],
       );
-      const fresh = base.map((l) => factoryScan(l, mixFiles));
+      const fresh = base.map((l) => factoryScan(l));
       for (const l of fresh) assert.equal(l.params.Scan, id);
-      const nearest = base.map((l) => ({
+      const previous = fresh.map((l) => ({
         ...l,
+        operatorVersion: 3,
         params: { ...l.params, Source: "Scan", Scan: id },
       }));
-      const frames = [base, nearest, fresh].map((layers, i) => {
+      const frames = [base, previous, fresh].map((layers, i) => {
         const { out } = run(
           e,
-          key + ["-procedural", "-file", ""][i],
+          key + ["-procedural", "-v3", ""][i],
           src,
           graph(layers),
           native,
@@ -157,6 +152,7 @@ export async function replayMix(e, run) {
       if (
         (name === "sample" && row.id === "fraction") ||
         ([
+          "receipt",
           "contour",
           "overlay",
           "pair",
@@ -166,10 +162,10 @@ export async function replayMix(e, run) {
         ].includes(name) &&
           row.id === "solo")
       ) {
-        const x = name === "contour" ? 280 : 120,
-          y = h === 320 ? 0 : 220;
+        const x = name === "contour" ? 280 : name === "receiptPhoto" ? 0 : 120,
+          y = h === 320 || name === "receiptPhoto" ? 0 : 220;
         const buf = new Uint8Array(width * height * 4);
-        for (const [i, im] of [native, frames[0], frames[2]].entries())
+        for (const [i, im] of [native, frames[1], frames[2]].entries())
           for (let j = 0; j < height; j++) {
             const start = 4 * ((y + j) * w + x);
             buf.set(

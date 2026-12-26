@@ -1,3 +1,4 @@
+import { knownMix, stockRevision } from "./mixStock.js";
 import {
   defaults,
   specs,
@@ -116,7 +117,7 @@ const revisions = {
   72: { standard: 2, readable: [2], feature: () => "gaussianSigma" },
   75: {
     standard: 2,
-    readable: [2, 3],
+    readable: [2, 3, stockRevision],
     feature: (_, p) =>
       ["Scan", "Base"].includes(p.Source) &&
       p.Rotation % 90 === 0 &&
@@ -134,7 +135,10 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
   if ((id === 7 || id === 25 || id === 72) && wrapper.archived) return {};
-  const version = revisions[id]?.standard;
+  const version =
+    id === 75 && params?.Source === "Scan" && knownMix(params.Scan)
+      ? stockRevision
+      : revisions[id]?.standard;
   // A pinned revision different from the standard is supplied by the
   // wrapper. Inserting a default first changes its serialized key order
   // and invalidates existing capture manifests even after the override.
@@ -191,6 +195,12 @@ export function operatorFlags({
     return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
+  if (
+    id === 75 &&
+    operatorVersion === stockRevision &&
+    params.Source === "Scan"
+  )
+    return { stockScan: true, exactRotation: true, mipUnorm: true };
   if (id === 75 && operatorVersion === 3 && params.Source === "Scan")
     return { stockScan: true, exactRotation: true };
   const feature = policy?.feature?.(operatorVersion, params);
@@ -205,9 +215,10 @@ export function operatorFlags({
 export function resetOperator(node) {
   // An explicit reset on a reviewed archive keeps its stock identity.
   // Never infer a stock from a name or a slot in an unmarked saved graph.
+  const prior = node.operatorVersion;
   const scan =
     node.id === 75 &&
-    node.operatorVersion === 3 &&
+    (prior === 3 || prior === stockRevision) &&
     node.params.Source === "Scan" &&
     node.params.Scan;
   const portra = node.id === 20 && node.archived && node.operatorVersion === 2;
@@ -223,7 +234,7 @@ export function resetOperator(node) {
     Object.assign(node.params, { GrainStock: portra800, RelativeScale: false });
   Object.assign(node, operatorRevision(node.id, node));
   if (scan) {
-    node.operatorVersion = 3;
+    node.operatorVersion = prior;
     Object.assign(node.params, { Source: "Scan", Scan: scan });
   }
   return node;

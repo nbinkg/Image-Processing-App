@@ -211,3 +211,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP128 · Layer Mix 75
 
 [Đối chứng và giới hạn](../../../../qa/v101/capture128.md). Đã xác định 58/66 slot và 34 SHA. Bản QA local dùng v3 cho 6 slot thuộc 5 preset. 21 PNG native kiểm sampler và Blend If, còn sai khác ở Contour Lines và Receipt. Bản thường giữ v2 và không thêm file texture. 180 snapshot giữ RGBA, 20 PNG Chrome offline khớp canvas. Gaussian 4K 14/0 chạy được trên CPU, 50/2 chỉ tính workload và kiểm ở 128². Không mở rộng GPU.
+
+### CAP129 · Layer Mix 75
+
+[Đối chứng và hồi quy](../../../../qa/v101/capture129.md). Web và HTML dùng chung ba stock được phép phân phối, v4 cho sáu slot mới. 22 cặp PNG khớp RGBA. 21 PNG cũ và 4 prefix/full mới xác định Receipt 13-ui6 cải thiện, Paper Towel Print còn lệch từ Displacement. Không thay operator khác.

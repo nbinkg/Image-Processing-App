@@ -1,6 +1,17 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import { mixFiles } from "../app/src/mixStock.js";
 import { sha } from "./lock.js";
+// Only the three approved Layer Mix files belong in the inline bundle.
+assert.deepEqual(
+  fs
+    .readdirSync("app/src/mix")
+    .filter((f) => f.endsWith(".jpg"))
+    .sort(),
+  Object.keys(mixFiles)
+    .map((h) => h + ".jpg")
+    .sort(),
+);
 const read = (p) => fs.readFileSync("dist/" + p, "utf8");
 let html = read("index.html");
 const names = fs.readdirSync("dist/assets");
@@ -71,6 +82,13 @@ for (let f of fs.readdirSync("dist", { recursive: true })) {
   assert.ok(!hashes.includes(sha(fs.readFileSync("dist/" + f))));
 }
 assert.doesNotMatch(html, /private-qa|holdout-v1|chart\.png|reference-native/);
+for (const hash of Object.keys(mixFiles)) {
+  const raw = fs.readFileSync("app/src/mix/" + hash + ".jpg");
+  assert.equal(sha(raw), hash);
+  const bytes = raw.toString("base64");
+  assert.equal(code("index").split(bytes).length, 2, hash);
+  assert.equal(html.split(bytes).length, 2, hash);
+}
 fs.writeFileSync("Raster.html", html);
 console.log(
   "Offline HTML built. Distribution excludes both native references.",

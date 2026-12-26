@@ -5,15 +5,22 @@ import assert from "node:assert/strict";
 import { sha } from "../scripts/capture/paper.js";
 import { scanKeys } from "../app/src/mixStock.js";
 import { graph, layer, pack, unpack } from "../app/src/graph.js";
-const dir = ".private/cap128/",
+const dir = ".private/cap129/",
   bytes = fs.readFileSync(".private/capture/mix128-overlay/raster-holdout.png");
+fs.mkdirSync(dir, { recursive: true });
+const web = process.argv.includes("--web");
+const server = web
+  ? await (
+      await import("vite")
+    ).preview({ preview: { host: "127.0.0.1", port: 5358 } })
+  : null;
 const browser = await chromium.launch({ channel: "chrome" });
 const p = await browser.newPage({ viewport: { width: 1440, height: 920 } }),
   errors = [],
   rows = {};
 p.on("pageerror", (e) => errors.push(e.message));
 p.on("dialog", (d) => d.accept());
-await p.context().setOffline(true);
+await p.context().setOffline(!web);
 p.setDefaultTimeout(8500);
 const ready = () =>
   p.waitForFunction(
@@ -78,13 +85,19 @@ const check = async (tag, expected) => {
       "multiply",
       "dot",
       "receipt",
+      "receiptPhoto",
       "contour",
       "bvel",
     ].includes(tag)
   ) {
     const root = ".private/capture/mix128-" + tag + "/";
     const m = JSON.parse(fs.readFileSync(root + "manifest.json"));
-    assert.equal(sha(bytes), m.input.sha256);
+    assert.equal(
+      sha(
+        tag === "receiptPhoto" ? fs.readFileSync(root + m.input.file) : bytes,
+      ),
+      m.input.sha256,
+    );
     const target = m.cases.find((x) => x.id === "solo").output,
       buf = fs.readFileSync(root + target.file);
     assert.equal(sha(buf), target.sha256);
@@ -121,7 +134,9 @@ const open = async (doc) => {
 };
 try {
   await p.goto(
-    new URL("../" + dir + "Raster.local.html", import.meta.url).href,
+    web
+      ? server.resolvedUrls.local[0]
+      : new URL("../Raster.html", import.meta.url).href,
   );
   await ready();
   const source = {
@@ -140,12 +155,14 @@ try {
     g = unpack(doc).g;
   assert.equal(
     g.layers[0].layers.filter(
-      (n) => n.params?.Source === "Scan" && n.operatorVersion === 3,
+      (n) => n.params?.Source === "Scan" && n.operatorVersion === 4,
     ).length,
     2,
   );
   assert.equal(scanKeys(g, true).length, 1);
   assert.deepEqual(doc.assets, {});
+  const previous = JSON.parse(fs.readFileSync(".private/cap128/offline.json"));
+  assert.equal(result, previous.factory);
   const preset = JSON.parse(await download("#savepreset"));
   assert.ok(!preset.assets);
   await p.click("#undo");
@@ -169,10 +186,10 @@ try {
   ]) {
     await open(pack(graph(layers), { ...source, name: tag + ".png" }));
     await check(tag);
+    if (tag === "overlay") assert.equal(rows[tag], previous.overlay);
   }
   const { resolveFactory } = await import("../app/src/recipes.js");
-  const { mixFiles } = await import("../app/src/mixStock.js");
-  globalThis.__RASTER_OFFLINE__ = { mixFiles };
+
   for (const [tag, ref] of [
     ["dot", "dot matrix"],
     ["receipt", "receipt"],
@@ -180,13 +197,33 @@ try {
     ["bvel", "bvel wave"],
   ]) {
     const stock = resolveFactory("preset:" + ref).node.layers.find(
-      (l) => l.id === 75 && l.operatorVersion === 3,
+      (l) => l.id === 75 && l.operatorVersion === 4,
     );
     assert.ok(stock);
     await open(pack(graph([stock]), { ...source, name: tag + ".png" }));
     await check(tag);
   }
 
+  const receipt = resolveFactory("preset:receipt").node.layers.find(
+    (l) => l.operatorVersion === 4 && l.id === 75,
+  );
+  await open(
+    pack(graph([{ ...receipt, operatorVersion: 3 }]), {
+      ...source,
+      name: "savedV3.png",
+    }),
+  );
+  await check("legacyV3", previous.receipt);
+  const photo = fs.readFileSync(
+    ".private/capture/mix128-receiptPhoto/raster-holdout.png",
+  );
+  await open(
+    pack(graph([receipt]), {
+      name: "receiptPhoto.png",
+      data: "data:image/png;base64," + photo.toString("base64"),
+    }),
+  );
+  await check("receiptPhoto");
   await open(pack(graph([op]), { ...source, name: "single.png" }));
   const solo = await check("solo");
   await p.click("#layers [data-op=select]");
@@ -194,7 +231,7 @@ try {
   await ready();
   const reset = unpack(await save()).g.layers[0];
   assert.equal(reset.params.Scan, op.params.Scan);
-  assert.equal(reset.operatorVersion, 3);
+  assert.equal(reset.operatorVersion, 4);
   await check("reset");
   await p.click("#undo");
   await check("restore", solo);
@@ -233,7 +270,15 @@ try {
   await open(embedded);
   await check("embedded", customHash);
   assert.deepEqual(errors, []);
-  fs.writeFileSync(dir + "offline.json", JSON.stringify(rows, null, 2));
+  if (web) {
+    const other = JSON.parse(fs.readFileSync(dir + "offline.json"));
+    for (const tag of Object.keys(rows.memory))
+      assert.equal(rows[tag], other[tag], tag);
+  }
+  fs.writeFileSync(
+    dir + (web ? "web.json" : "offline.json"),
+    JSON.stringify(rows, null, 2),
+  );
 } catch (e) {
   console.log(
     errors,
@@ -245,4 +290,5 @@ try {
   throw e;
 } finally {
   await browser.close();
+  await server?.close();
 }

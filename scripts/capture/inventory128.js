@@ -1,3 +1,4 @@
+import { layer } from "../../app/src/graph.js";
 import fs from "node:fs";
 import { loadImage, createCanvas } from "@napi-rs/canvas";
 import { sha } from "../../scripts/capture/paper.js";
@@ -10,9 +11,15 @@ const dir = ".private/cap128/",
   rows = [],
   files = {};
 for (const { node, ref } of catalog)
-  for (const l of node.layers.filter((x) => x.id === 75)) {
-    const slot = l.slot,
+  for (const item of node.layers.filter((x) => x.id === 75)) {
+    // This archived inventory describes the original procedural source.
+    const slot = item.slot,
       def = book.presets[ref].slots[slot],
+      l = layer(75, def.params, {
+        ...def.wrapper,
+        slot,
+        material: def.material,
+      }),
       r = ui.find((x) => x.slot === slot),
       s = live[slot] || {},
       p = l.params;

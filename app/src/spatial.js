@@ -373,12 +373,21 @@ function mixSampler(scan, w, h, p) {
           j = i + (low.width > 1 ? 4 : 0),
           s = low.height > 1 ? low.width * 4 : 0,
           d = low.data;
-        for (let c = 0; c < 4; c++)
-          data[z++] = mix(
+        for (let c = 0; c < 4; c++) {
+          const value = mix(
             mix(d[i + c], d[j + c], a),
             mix(d[i + s + c], d[j + s + c], a),
             b,
           );
+          // Measured 8-bit mip ties go towards mid-gray. Uint8ClampedArray
+          // rounds ties to even instead. A one-code shift near white can
+          // switch the coverage gate. Keep v3 unchanged for saved projects.
+          data[z++] = !p.mipUnorm
+            ? value
+            : value <= 127.5
+              ? Math.round(value)
+              : 255 - Math.round(255 - value);
+        }
       }
     high = { width, height, data };
     f = Math.min(1, lod - i);

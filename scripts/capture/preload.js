@@ -5,3 +5,6 @@ import { prepareRiso } from "../../app/src/risoStock.js";
 import { layer } from "../../app/src/graph.js";
 await stocks();
 await prepareRiso([layer(58)], decodeStock);
+import { prepareMix } from "../../app/src/mixStock.js";
+import { decodeMix } from "./mixStock.js";
+await prepareMix(decodeMix);

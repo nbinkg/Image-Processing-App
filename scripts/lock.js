@@ -1,3 +1,4 @@
+import { mixFiles } from "../app/src/mixStock.js";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { catalog as recipes } from "../app/src/recipes.js";
@@ -22,6 +23,7 @@ export const lock = {
       "render",
       "recipes",
       "mixStock",
+      "loadMix",
       "io",
       "worker",
       "proxy",
@@ -32,21 +34,31 @@ export const lock = {
       return [
         k,
         sha(
-          k === "risoStock"
+          k === "mixStock"
             ? Buffer.concat([
                 source,
-                fs.readFileSync("app/src/paper/riso-pattern.webp"),
+                ...Object.keys(mixFiles).map((hash) => {
+                  const bytes = fs.readFileSync("app/src/mix/" + hash + ".jpg");
+                  if (sha(bytes) !== hash)
+                    throw Error("Stock texture SHA mismatch " + hash);
+                  return bytes;
+                }),
               ])
-            : k === "paperStock"
+            : k === "risoStock"
               ? Buffer.concat([
                   source,
-                  ...["black", "white"].map((name) =>
-                    fs.readFileSync(
-                      "app/src/paper/" + name + "-paper-texture.jpg",
-                    ),
-                  ),
+                  fs.readFileSync("app/src/paper/riso-pattern.webp"),
                 ])
-              : source,
+              : k === "paperStock"
+                ? Buffer.concat([
+                    source,
+                    ...["black", "white"].map((name) =>
+                      fs.readFileSync(
+                        "app/src/paper/" + name + "-paper-texture.jpg",
+                      ),
+                    ),
+                  ])
+                : source,
         ),
       ];
     }),
