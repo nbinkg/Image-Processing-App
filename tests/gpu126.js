@@ -46,7 +46,8 @@ try {
         rows = [];
       if (g.layers[1].operatorVersion !== 2 || gpu.accepts(g.layers))
         throw Error("v2 must use CPU");
-      delete g.layers[1].operatorVersion; // Explicit CAP126 saved segment.
+      // CAP126 stored both Normal curves and the box blur without markers.
+      for (const node of g.layers) delete node.operatorVersion;
       const check = (a, b) => {
         let count = 0,
           alpha = 0,

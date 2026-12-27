@@ -239,3 +239,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP135 · Layer Mix
 
 [Đối chứng 1:1](../../../../qa/v101/capture135.md). Hai slot Overlay Stretch v6 và bốn slot Screen Fill v4 PASS trên chart và ảnh thật. 123/123 lượt mở graph cũ giữ nguyên RGBA. 34 PNG Chrome khớp preview và Node. Phạm vi nghiệm thu native chỉ gồm từng slot.
+
+### CAP136 · Curves và Dither
+
+[Đối chứng 1:1](../../../../qa/v101/capture136.md). Curves v2 chỉ đổi luma nội bộ Natural Color/Luminosity. Kiểm 5 PNG native, 5 palette có tên, 53 test, 246 lượt mở graph cũ và 30 PNG Chrome. Còn sai số cục bộ ở dải vàng. Phạm vi Dither là mapping, chưa đánh giá native toàn preset.

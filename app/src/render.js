@@ -40,8 +40,8 @@ function run(l, d, w, h, base, assets, onPalette, progress, onOperator) {
     if (config) return fastGrid(d, w, h, l.params, config);
   }
   if (id === 2 && ["Color", "Luminosity"].includes(l.params.ApplyMode)) {
-    // A local approximation of C/L inside Curves. Preserve the layer's
-    // separate outer blend, alpha, mask and opacity.
+    // CAP136 isolates encoded RGB luma inside Curves. The outer blend and
+    // unmarked documents retain their original component weights.
     const top = core(...args);
     for (let i = 0; i < top.length; i += 4) {
       const components = componentBlend(
@@ -50,6 +50,7 @@ function run(l, d, w, h, base, assets, onPalette, progress, onOperator) {
         i,
         l.params.ApplyMode,
         l.legacy9,
+        flags?.curve709,
       );
       for (let k = 0; k < 3; k++) top[i + k] = components[k];
     }
@@ -282,13 +283,14 @@ export function crop(src, rect) {
   return { width, height, data };
 }
 // W3C non-separable blends use the backdrop lightness except for Luminosity.
-function componentBlend(d, t, i, mode, legacy) {
-  const lum = (v) => 0.3 * v[i] + 0.59 * v[i + 1] + 0.11 * v[i + 2],
+function componentBlend(d, t, i, mode, legacy, curve709 = false) {
+  const light = (v) =>
+      curve709 ? lum(v, i) : 0.3 * v[i] + 0.59 * v[i + 1] + 0.11 * v[i + 2],
     span = (v) =>
       Math.max(v[i], v[i + 1], v[i + 2]) - Math.min(v[i], v[i + 1], v[i + 2]);
   const base = mode === "Saturation" || mode === "Luminosity" ? d : t;
-  const L = lum(base),
-    target = lum(mode === "Luminosity" ? t : d);
+  const L = light(base),
+    target = light(mode === "Luminosity" ? t : d);
   // Identical integer channels can acquire a negative span through FP luma.
   if (!legacy && !span(base)) return [target, target, target];
   let scale =

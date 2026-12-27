@@ -113,3 +113,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP135 · Layer Mix
 
 [Kiểm chứng local](../../qa/v101/capture135.md) trên e09a7d7. Đã sửa UV Stretch và dốc Blend If, nối đúng stock ở sáu slot. Hai scan đang dùng giải mã 2 lần thay cho 18 lần trong chín lượt render cùng kích thước. 11/11 hash buffer trước và sau sửa cache khớp. Web và Raster.html khớp 17 cặp PNG.
+
+### CAP136 · Curves và Dither
+
+[Kiểm chứng local](../../qa/v101/capture136.md) trên 6f38285. Curves v2 dùng Rec.709 cho Natural C/L. Đã xác minh và nối lại tên palette ở năm slot Dither, giữ RGBA. 82 graph × 3 fixture mở lại khớp. Web và Raster.html khớp 15 cặp PNG tải thật.

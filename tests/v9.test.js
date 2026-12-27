@@ -210,7 +210,7 @@ test("Curves uses its own component mode before outer layer opacity and blend", 
   assert.equal(others.at(-1).params.ApplyMode, "Normal");
   assert.equal(first.blend, "Normal");
   const src = pixel(72, 99, 114, 123);
-  const run = (mode, opacity = 1) =>
+  const run = (mode, opacity = 1, operatorVersion) =>
     render(
       src,
       graph([
@@ -224,7 +224,7 @@ test("Curves uses its own component mode before outer layer opacity and blend", 
             ],
             ApplyMode: mode,
           },
-          { opacity },
+          { opacity, operatorVersion },
         ),
       ]),
     ).data;
@@ -238,7 +238,10 @@ test("Curves uses its own component mode before outer layer opacity and blend", 
   assert.equal(c[3], 123);
   assert.notDeepEqual(a, c);
   assert.deepEqual(run("Color", 0), src.data);
-  const archived = pack(graph([layer(2)]));
+  const y709 = (d) => 0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2];
+  assert.ok(Math.abs(y709(run("Color", 1, 2)) - y709(src.data)) < 1);
+  assert.ok(Math.abs(y709(run("Luminosity", 1, 2)) - y709(a)) < 1);
+  const archived = pack(graph([layer(2, {}, { operatorVersion: undefined })]));
   archived.version = 8;
   archived.renderer = "raster-8";
   delete archived.layers[0].params.ApplyMode;

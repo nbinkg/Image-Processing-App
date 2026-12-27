@@ -204,7 +204,7 @@ test("White consumers and original Teal retain saved pixels under matching font 
     }
     // Pre-CAP119 White consumers had unmarked gradients and paper Fill.
     for (const l of prior.layers) {
-      if (l.id === 72) delete l.operatorVersion;
+      if (l.id === 2 || l.id === 72) delete l.operatorVersion;
       if (l.id === 11 || l.id === 13) delete l.operatorVersion;
       if (l.id === 13) l.params.Mode = "Fill";
     }
@@ -214,6 +214,8 @@ test("White consumers and original Teal retain saved pixels under matching font 
         l.operatorVersion = 3;
         const s = book.presets[ref].slots[l.slot];
         Object.assign(l.params, s.params);
+        // A v3 snapshot saved the measured prefix as Custom, even for Ocean.
+        if (s.origin?.Palette === "CAP136_PANEL") l.params.Palette = "Custom";
       }
     const g = graph([prior]),
       saved = reopen(g);

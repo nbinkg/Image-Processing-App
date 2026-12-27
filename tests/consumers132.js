@@ -13,20 +13,25 @@ import "../scripts/capture/preload.js";
 const bloomOnly = process.argv.includes("--bloom133");
 const scans = process.argv.includes("--scans134");
 const pairs = process.argv.includes("--pairs135");
-const dir = pairs
-    ? ".private/cap135/"
-    : scans
-      ? ".private/cap134/"
-      : bloomOnly
-        ? ".private/cap133/"
-        : ".private/cap132/",
-  head = pairs
-    ? "e09a7d7fed469978f3037ea4e357d19353bbdac5"
-    : scans
-      ? "53c1ccf811c7fddd45ef75ec126d20eba55c59ff"
-      : bloomOnly
-        ? "7a4eb08c03fd4de0f67949d0e2a0a463c2d6cf98"
-        : "23e4a28d2d6bff6f516708526b2caae9c35a26ea",
+const apply = process.argv.includes("--apply136");
+const dir = apply
+    ? ".private/cap136/"
+    : pairs
+      ? ".private/cap135/"
+      : scans
+        ? ".private/cap134/"
+        : bloomOnly
+          ? ".private/cap133/"
+          : ".private/cap132/",
+  head = apply
+    ? "6f382851f765095385922984407bd5741bddd257"
+    : pairs
+      ? "e09a7d7fed469978f3037ea4e357d19353bbdac5"
+      : scans
+        ? "53c1ccf811c7fddd45ef75ec126d20eba55c59ff"
+        : bloomOnly
+          ? "7a4eb08c03fd4de0f67949d0e2a0a463c2d6cf98"
+          : "23e4a28d2d6bff6f516708526b2caae9c35a26ea",
   root = dir + "head/";
 for (const entry of execFileSync("git", ["ls-tree", "-r", head, "app/src"], {
   encoding: "utf8",
@@ -58,24 +63,37 @@ assert.deepEqual(
 );
 const usesScanOperator = (r) =>
   r.node.layers.some((l) => l.id === 44 || l.id === 75);
-const rows = pairs
-  ? prior.filter((r) => r.node.layers.some((l) => l.id === 75))
-  : scans
-    ? prior.filter(usesScanOperator)
-    : bloomOnly
-      ? prior.filter((r) => active(r, 24))
-      : [
-          ...prior.filter(
-            (r) =>
-              wave.some((s) => s.ref === r.ref) ||
-              r.node.layers.some((l) => [44, 65, 75].includes(l.id)) ||
-              /teal|echo|bridgland/.test(r.ref),
-          ),
-          {
-            ref: "teal:original",
-            node: original.port["preset:teal and peach"],
-          },
-        ];
+const rows = apply
+  ? [
+      ...prior.filter(
+        (r) =>
+          r.node.layers.some((l) => l.id === 2 || l.id === 30) ||
+          [
+            "preset:pink paint brush",
+            "preset:crumpled paper",
+            "preset:paper towel print",
+          ].includes(r.ref),
+      ),
+      { ref: "teal:original", node: original.port["preset:teal and peach"] },
+    ]
+  : pairs
+    ? prior.filter((r) => r.node.layers.some((l) => l.id === 75))
+    : scans
+      ? prior.filter(usesScanOperator)
+      : bloomOnly
+        ? prior.filter((r) => active(r, 24))
+        : [
+            ...prior.filter(
+              (r) =>
+                wave.some((s) => s.ref === r.ref) ||
+                r.node.layers.some((l) => [44, 65, 75].includes(l.id)) ||
+                /teal|echo|bridgland/.test(r.ref),
+            ),
+            {
+              ref: "teal:original",
+              node: original.port["preset:teal and peach"],
+            },
+          ];
 if (pairs) {
   assert.equal(rows.length, 41);
   assert.equal(rows.filter((r) => active(r, 75)).length, 39);
@@ -100,7 +118,22 @@ for (const { ref, node } of rows) {
   const changed = current.layers
     .filter((l, i) => sha(l) !== sha(node.layers[i]))
     .map((l) => l.slot);
-  if (pairs) {
+  if (apply) {
+    const names = {
+      se32d58c67d11: "Crystals",
+      s24df4fb0804b: "Crystals",
+      s00f5905b1b04: "Sunny",
+      s55a670293884: "Primaries",
+      s5ca5995b0b8c: "Ocean",
+    };
+    const expected = structuredClone(node);
+    for (const n of expected.layers) {
+      if (n.id === 2 && ref.startsWith("preset:") && !n.archived)
+        n.operatorVersion = 2;
+      if (names[n.slot]) n.params.Palette = names[n.slot];
+    }
+    assert.deepEqual(current, expected, ref);
+  } else if (pairs) {
     const slots = {
       "preset:receipt": ["s3a9ff7c68b9e"],
       "preset:receipt scans": ["s189308326316"],
@@ -132,7 +165,12 @@ for (const { ref, node } of rows) {
     assert.equal(sha(render(img, loaded).data), b, ref);
     if (
       !changed.length ||
-      (ref === "preset:msx ascii" &&
+      (apply &&
+        !current.layers.some(
+          (l) => l.enabled && l.id === 2 && l.params.ApplyMode !== "Normal",
+        )) ||
+      (!apply &&
+        ref === "preset:msx ascii" &&
         !current.layers.some((l) => l.params?.ToneIndex === 7))
     )
       assert.equal(a, b, ref);
@@ -146,7 +184,14 @@ for (const { ref, node } of rows) {
       .filter(
         (l) =>
           l.enabled &&
-          (pairs ? [75] : scans ? [44, 75] : [11, 24]).includes(l.id),
+          (apply
+            ? [2, 30]
+            : pairs
+              ? [75]
+              : scans
+                ? [44, 75]
+                : [11, 24]
+          ).includes(l.id),
       )
       .map((l) => ({
         id: l.id,

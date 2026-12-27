@@ -45,7 +45,7 @@ test("CAP123 standard is per instance, independent of archived neighbors and acc
   const brief = (name) =>
     group(name).layers.map((l) => [l.id, !!l.archived, l.operatorVersion]);
   assert.deepEqual(brief("cross hatch"), [
-    [2, false, undefined],
+    [2, false, 2],
     [60, true, undefined],
   ]);
   assert.deepEqual(brief("teal and peach").slice(-2), [
@@ -54,7 +54,7 @@ test("CAP123 standard is per instance, independent of archived neighbors and acc
   ]);
   assert.deepEqual(
     brief("echo").map((l) => l[2]),
-    [2, 4, undefined, 6],
+    [2, 4, 2, 6],
   );
   for (const id of [61, 76, 70]) {
     const node = group("echo").layers.find((l) => l.id === id);

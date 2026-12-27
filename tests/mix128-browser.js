@@ -8,17 +8,22 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
 const crumpled = process.argv.includes("--crumpled134");
 const pairs = process.argv.includes("--pairs135");
-const dir = pairs
-    ? ".private/cap135/"
-    : crumpled
-      ? ".private/cap134/"
-      : ".private/cap130/",
-  bytes = fs.readFileSync(
-    pairs
-      ? ".private/capture/pair135-13/raster-holdout.png"
+const apply = process.argv.includes("--apply136");
+const dir = apply
+    ? ".private/cap136/"
+    : pairs
+      ? ".private/cap135/"
       : crumpled
-        ? ".private/capture/crumpled134/raster-holdout.png"
-        : ".private/capture/mix128-overlay/raster-holdout.png",
+        ? ".private/cap134/"
+        : ".private/cap130/",
+  bytes = fs.readFileSync(
+    apply
+      ? ".private/capture/slot136-15/raster-holdout.png"
+      : pairs
+        ? ".private/capture/pair135-13/raster-holdout.png"
+        : crumpled
+          ? ".private/capture/crumpled134/raster-holdout.png"
+          : ".private/capture/mix128-overlay/raster-holdout.png",
   );
 fs.mkdirSync(dir, { recursive: true });
 const web = process.argv.includes("--web");
@@ -334,6 +339,58 @@ async function verifyPrior() {
     await check("embedded", customHash);
   }
 }
+async function verifyApply() {
+  const { catalog } = await import("../app/src/recipes.js");
+  const { render } = await import("../app/src/render.js");
+  const cases = JSON.parse(fs.readFileSync(dir + "results.json"));
+  const loadCase = async (tag, n, file = bytes) => {
+    const data = "data:image/png;base64," + file.toString("base64");
+    await open(pack(graph([n]), { name: tag + ".png", data }));
+  };
+  for (const x of cases) {
+    await loadCase(x.key, x.fresh, fs.readFileSync(x.src));
+    await check(x.key, x.after.rgba);
+    if (x.key === "15") {
+      const doc = await save();
+      assert.equal(doc.layers[0].operatorVersion, 2);
+      await loadCase("previous", x.old);
+      await check("previous", x.before.rgba);
+      await open(doc);
+      await check("reopen", x.after.rgba);
+    }
+  }
+  const panels = JSON.parse(fs.readFileSync("qa/v101/palettes136.json"));
+  const palette = () =>
+    p.locator("[data-swatch]").evaluateAll((a) => a.map((x) => x.value));
+  for (const r of panels) {
+    const n = catalog
+      .flatMap((r) => r.node.layers)
+      .find((l) => l.slot === r.slot);
+    const hash = sha(render(decode(bytes), graph([n])).data);
+    await loadCase(r.instance, n);
+    await check(r.instance, hash);
+    assert.deepEqual(await palette(), r.colors.slice(0, r.count));
+    assert.equal((await save()).layers[0].params.Palette, r.palette);
+    if (r.palette === "Sunny") {
+      await p.locator("[data-swatch]").nth(1).fill("#128d48");
+      await ready();
+      const updated = await save();
+      const expected = r.colors.slice(0, r.count);
+      expected[1] = "#128d48";
+      assert.equal(updated.layers[0].params.Palette, "Custom");
+      assert.deepEqual(updated.layers[0].params.Swatches, expected);
+      const edited = await check("edit");
+      assert.notEqual(edited, hash);
+      await p.click("#undo");
+      await check("undo", hash);
+      assert.equal((await save()).layers[0].params.Palette, "Sunny");
+      updated.source.name = "custom.png";
+      await open(updated);
+      assert.deepEqual(await palette(), expected);
+      await check("customReopened", edited);
+    }
+  }
+}
 async function verifyPairs() {
   const items = JSON.parse(fs.readFileSync(dir + "results.json"));
   assert.equal(items.length, 12);
@@ -427,7 +484,8 @@ try {
       : new URL("../Raster.html", import.meta.url).href,
   );
   await ready();
-  if (pairs) await verifyPairs();
+  if (apply) await verifyApply();
+  else if (pairs) await verifyPairs();
   else if (crumpled) await verifyCrumpled();
   else await verifyPrior();
   assert.deepEqual(errors, []);
@@ -435,7 +493,7 @@ try {
     const other = JSON.parse(
       fs.readFileSync(
         dir +
-          (pairs || displacement || crumpled
+          (apply || pairs || displacement || crumpled
             ? "offline.json"
             : "mix-offline.json"),
       ),
@@ -445,7 +503,7 @@ try {
   }
   fs.writeFileSync(
     dir +
-      (pairs || displacement || crumpled ? "" : "mix-") +
+      (apply || pairs || displacement || crumpled ? "" : "mix-") +
       (web ? "web.json" : "offline.json"),
     JSON.stringify(rows, null, 2),
   );

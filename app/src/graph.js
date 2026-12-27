@@ -52,6 +52,12 @@ const common = (name) => ({
 // shorthand for "latest". A readable revision need not be the Add default.
 // These policies are also used to resolve the actual CPU feature switches.
 const revisions = {
+  2: {
+    standard: 2,
+    readable: [2],
+    feature: (_, p) =>
+      p.Interpolation === "Natural" && p.ApplyMode !== "Normal" && "curve709",
+  },
   7: { standard: 2, readable: [2], feature: () => "levelsLuma" },
   11: {
     standard: 2,
@@ -146,7 +152,8 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
-  if ((id === 7 || id === 25 || id === 72) && wrapper.archived) return {};
+  if ((id === 2 || id === 7 || id === 25 || id === 72) && wrapper.archived)
+    return {};
   const brush = params?.Scan === brushScan;
   const version =
     (brush || params?.Scan === crumpledScan) &&
