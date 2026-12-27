@@ -311,3 +311,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP153 · Color Balance
 
 [Đối chứng](../../../../qa/v101/capture153.md). Ba ca solo khớp RGBA trong ROI. V2 áp dụng cho All khi tắt Keep Luma và Gamma ≥ 0,2. Hai factory #5 mới dùng thông số đã đo. Project cũ giữ transfer cũ. Kiểm 315 unit test, 12 PNG tải thật web/offline và 25 lệnh tích hợp local. #9 giữ HOLD.
+
+## CAP154 · Color Temperature #9
+
+[Đối chứng](../../../../qa/v101/capture154.md). 8156/8156 K ở Gamma 1 giữ nguyên ROI. Gamma 2,20 còn lệch trên màu bão hòa. HOLD, không đổi production. 16 test scoped đạt, 12 PNG web/offline khớp engine.

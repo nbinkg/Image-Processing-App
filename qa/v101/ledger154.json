@@ -1,0 +1,910 @@
+{
+  "id": "CAP154",
+  "head": "2ea617f789a141bce4e936da67dfb004dadfd166",
+  "decision": "HOLD #9. No production changes. No extrapolation to unequal temperatures.",
+  "html": "2858ac99d86df5077c045e579ec3dd2f2bd83a24be1a2091673216b4104bd32a",
+  "sourceLock": "8915354290c34e359f3196c24aa21e6cda80c6163d77cf503b64b4cce4157447",
+  "scope": "Opaque 480x320, full crop, Normal 100%, solo, no mask. ROI x[0,480) y[0,216). Gamma-only A/B/A/B, three stable frames each. RGB MAE/max, alpha equality checked. Bias native minus prediction. Samples input / native / current mapped.",
+  "native": {
+    "new": 2,
+    "reused": 1,
+    "holdout": 0
+  },
+  "profilePath": ".private/cap154/profiles.json",
+  "image": ".private/cap154/compare.png",
+  "freeze": {
+    "head": "2ea617f789a141bce4e936da67dfb004dadfd166",
+    "time": "2026-12-27T17:54:59.784Z",
+    "source": "3e8874755a8bdfde9a360b83c911a384ee66f0c08095442022cda4197cba0c4b",
+    "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+    "fitNative": "c40d4058c0b0dce020a487c53748ed185b6d26703e755a979720f91d8a3cba3b",
+    "slopes": [
+      [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    ],
+    "M": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "encoded": "55fdfc495f3bfc4a935d9d731c477a93b9cf008c52ac385c073b518f1b6b5ecd",
+    "power": "55fdfc495f3bfc4a935d9d731c477a93b9cf008c52ac385c073b518f1b6b5ecd",
+    "B": [
+      8156,
+      8156,
+      2.2
+    ],
+    "sha": "8bb89e6be597b4799943f0204f993f5b1f40279525bc3c2c35aabea0a6cb5e6c",
+    "fit": "A only. 4 backgrounds per channel. Endpoints x=0/479 at y=2+5i, i=0..11. Unclipped 8 to 247.",
+    "reserved": "A rows 60..215 and all B, no refit."
+  },
+  "states": [
+    {
+      "batch": "temperature154-a",
+      "receipt": "9f06f55df2376dabaa5f38e86d824e1479bb97a0fe395430853d7ccf6f66fe31",
+      "state": "58c3bf5a288f5ccf530857fc5ac9f7c51299f014fbbfcf18b382b6f3810d4134",
+      "started": "2026-12-27T17:54:32.399Z",
+      "source": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+      "output": "c40d4058c0b0dce020a487c53748ed185b6d26703e755a979720f91d8a3cba3b",
+      "preview": "9988a0c1c553ea63b2921a1d41959f400a19f9917e4483bf3fa30bf1d46a1451",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "params": {
+        "DarkKelvin": 8156,
+        "HighlightKelvin": 8156,
+        "Gamma": 1,
+        "Warmth": 0,
+        "Tint": 0
+      },
+      "current": {
+        "n": 103680,
+        "mae": 21.41141975308642,
+        "max": 36,
+        "changed": 101760,
+        "bias": [
+          -34.31358024691358,
+          0,
+          29.92067901234568
+        ]
+      },
+      "currentRGBA": "1a61a132d01c899bdb9551c5a1aef16e61b85f2dcef8730c82069629374a5263",
+      "nativeROI": "55fdfc495f3bfc4a935d9d731c477a93b9cf008c52ac385c073b518f1b6b5ecd",
+      "encoded": {
+        "n": 103680,
+        "mae": 0,
+        "max": 0,
+        "changed": 0,
+        "bias": [
+          0,
+          0,
+          0
+        ]
+      },
+      "power": {
+        "n": 103680,
+        "mae": 0,
+        "max": 0,
+        "changed": 0,
+        "bias": [
+          0,
+          0,
+          0
+        ]
+      },
+      "groups": {
+        "fit": {
+          "n": 28800,
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "bias": [
+            0,
+            0,
+            0
+          ]
+        },
+        "primary": {
+          "n": 11520,
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "bias": [
+            0,
+            0,
+            0
+          ]
+        },
+        "pair": {
+          "n": 11520,
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "bias": [
+            0,
+            0,
+            0
+          ]
+        },
+        "mixed": {
+          "n": 24960,
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "bias": [
+            0,
+            0,
+            0
+          ]
+        },
+        "gray": {
+          "n": 13440,
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "bias": [
+            0,
+            0,
+            0
+          ]
+        },
+        "near": {
+          "n": 13440,
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "bias": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "verdict": "ROI_EXACT_FIT_AND_RESERVED",
+      "gray128": [
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          164,
+          128,
+          92
+        ]
+      ]
+    },
+    {
+      "batch": "temperature154-b",
+      "receipt": "e60bf37d1084691bab7120e6958d87d30e41967298720fd417c52745b327ffd5",
+      "state": "6011ba056d44a6fd8d706f74ae8d725312a8953b1d7d03f8bfcfab38a81b5511",
+      "started": "2026-12-27T17:55:17.956Z",
+      "source": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+      "output": "1afa3731fd75d6be2639f10ab204c913dc9fc329a5b870f95ac4115c68f96376",
+      "preview": "c3bed99d663402a55f1fdbf0efdd9577f255efaf99bb3d66196de04b6f7719e8",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "params": {
+        "DarkKelvin": 8156,
+        "HighlightKelvin": 8156,
+        "Gamma": 2.2,
+        "Warmth": 0,
+        "Tint": 0
+      },
+      "current": {
+        "n": 103680,
+        "mae": 47.5022762345679,
+        "max": 108,
+        "changed": 102720,
+        "bias": [
+          -76.81739969135802,
+          -45.85736882716049,
+          -12.757908950617283
+        ]
+      },
+      "currentRGBA": "bbcc6e453f73a17dc7eba88dc29fdb562a3a3a0cb66cc32c63dcd502d949fa9d",
+      "nativeROI": "f1f3e21eabefe7995547579187c82e1715ecd77c3bce1d9fd017846f1486fb56",
+      "encoded": {
+        "n": 103680,
+        "mae": 0.10747170781893003,
+        "max": 5,
+        "changed": 13258,
+        "bias": [
+          0.07573302469135802,
+          0.19444444444444445,
+          0.018518518518518517
+        ]
+      },
+      "power": {
+        "n": 103680,
+        "mae": 0.10747170781893003,
+        "max": 5,
+        "changed": 13258,
+        "bias": [
+          0.07573302469135802,
+          0.19444444444444445,
+          0.018518518518518517
+        ]
+      },
+      "groups": {
+        "fit": {
+          "n": 28800,
+          "mae": 0.005787037037037037,
+          "max": 2,
+          "changed": 490,
+          "bias": [
+            -0.017361111111111112,
+            0,
+            0
+          ]
+        },
+        "primary": {
+          "n": 11520,
+          "mae": 0.6388888888888888,
+          "max": 5,
+          "changed": 7680,
+          "bias": [
+            0.8333333333333334,
+            0.9166666666666666,
+            0.16666666666666666
+          ]
+        },
+        "pair": {
+          "n": 11520,
+          "mae": 0.2777777777777778,
+          "max": 4,
+          "changed": 3840,
+          "bias": [
+            0,
+            0.8333333333333334,
+            0
+          ]
+        },
+        "mixed": {
+          "n": 24960,
+          "mae": 0.016666666666666666,
+          "max": 1,
+          "changed": 1248,
+          "bias": [
+            -0.05,
+            0,
+            0
+          ]
+        },
+        "gray": {
+          "n": 13440,
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "bias": [
+            0,
+            0,
+            0
+          ]
+        },
+        "near": {
+          "n": 13440,
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "bias": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "verdict": "NEAR_VISUAL_UNRESOLVED_TRANSFER",
+      "gray128": [
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          222,
+          186,
+          150
+        ]
+      ]
+    },
+    {
+      "batch": "tone152-street",
+      "receipt": "bf506e9a05d1dd0d1549051d6065ec8785d7e80dc7e1032e65ebdeeddc855e61",
+      "state": "6016c29b3946392a83be7eb8de5dd9f29c5c7e75377bd70e5c6653d80af26fa5",
+      "started": "2026-12-27T14:32:34.893Z",
+      "source": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+      "output": "6a707afbdd148f473a2a7613e299ffa5d7e67f92e15e9ea1516fba0f62e30c65",
+      "preview": "842e0b235bb01c03e4383ef6f4f66337dc6b985f5ca806d3e474f4b7cd0bb4db",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "params": {
+        "DarkKelvin": 6153,
+        "HighlightKelvin": 6878,
+        "Gamma": 2.35,
+        "Warmth": 0,
+        "Tint": 0
+      },
+      "current": {
+        "n": 103680,
+        "mae": 50.10230195473251,
+        "max": 94,
+        "changed": 101760,
+        "bias": [
+          -51.3292438271605,
+          -49.26759259259259,
+          -45.1673225308642
+        ]
+      },
+      "currentRGBA": "1ff559316045e9ac106b95fdbd205f4767b68fb431b84221d0a885bdb49a10f3",
+      "nativeROI": "1dd1234f12c05e818a3ead4b3cba474cf7ecd132641da84599fc5d667e34b51e",
+      "redGreenYellow": [
+        [
+          249,
+          16,
+          21
+        ],
+        [
+          0,
+          252,
+          35
+        ],
+        [
+          245,
+          252,
+          39
+        ]
+      ],
+      "verdict": "FAIL_CURRENT_NO_UNEQUAL_K_MODEL",
+      "gray128": [
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          123,
+          127,
+          132
+        ],
+        [
+          191,
+          190,
+          190
+        ]
+      ]
+    }
+  ],
+  "diagnostics": {
+    "primaryAndPairsB": [
+      [
+        [
+          64,
+          0,
+          0
+        ],
+        [
+          64,
+          1,
+          0
+        ],
+        [
+          172,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          64,
+          0
+        ],
+        [
+          0,
+          64,
+          0
+        ],
+        [
+          36,
+          136,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          64
+        ],
+        [
+          1,
+          0,
+          64
+        ],
+        [
+          36,
+          0,
+          100
+        ]
+      ],
+      [
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          2,
+          0
+        ],
+        [
+          222,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          128,
+          0
+        ],
+        [
+          0,
+          128,
+          0
+        ],
+        [
+          36,
+          186,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          128
+        ],
+        [
+          2,
+          0,
+          128
+        ],
+        [
+          36,
+          0,
+          150
+        ]
+      ],
+      [
+        [
+          192,
+          0,
+          0
+        ],
+        [
+          192,
+          3,
+          1
+        ],
+        [
+          255,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          192,
+          0
+        ],
+        [
+          0,
+          192,
+          0
+        ],
+        [
+          36,
+          224,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          192
+        ],
+        [
+          3,
+          0,
+          192
+        ],
+        [
+          36,
+          0,
+          188
+        ]
+      ],
+      [
+        [
+          255,
+          0,
+          0
+        ],
+        [
+          255,
+          5,
+          1
+        ],
+        [
+          255,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          255,
+          0
+        ],
+        [
+          0,
+          255,
+          0
+        ],
+        [
+          36,
+          255,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          255
+        ],
+        [
+          4,
+          0,
+          255
+        ],
+        [
+          36,
+          0,
+          219
+        ]
+      ],
+      [
+        [
+          64,
+          64,
+          0
+        ],
+        [
+          64,
+          64,
+          0
+        ],
+        [
+          172,
+          136,
+          0
+        ]
+      ],
+      [
+        [
+          64,
+          0,
+          64
+        ],
+        [
+          64,
+          1,
+          64
+        ],
+        [
+          172,
+          0,
+          100
+        ]
+      ],
+      [
+        [
+          0,
+          64,
+          64
+        ],
+        [
+          0,
+          64,
+          64
+        ],
+        [
+          36,
+          136,
+          100
+        ]
+      ],
+      [
+        [
+          128,
+          128,
+          0
+        ],
+        [
+          128,
+          128,
+          0
+        ],
+        [
+          222,
+          186,
+          0
+        ]
+      ],
+      [
+        [
+          128,
+          0,
+          128
+        ],
+        [
+          128,
+          2,
+          128
+        ],
+        [
+          222,
+          0,
+          150
+        ]
+      ],
+      [
+        [
+          0,
+          128,
+          128
+        ],
+        [
+          0,
+          128,
+          128
+        ],
+        [
+          36,
+          186,
+          150
+        ]
+      ],
+      [
+        [
+          192,
+          192,
+          0
+        ],
+        [
+          192,
+          192,
+          0
+        ],
+        [
+          255,
+          224,
+          0
+        ]
+      ],
+      [
+        [
+          192,
+          0,
+          192
+        ],
+        [
+          192,
+          3,
+          192
+        ],
+        [
+          255,
+          0,
+          188
+        ]
+      ],
+      [
+        [
+          0,
+          192,
+          192
+        ],
+        [
+          0,
+          192,
+          192
+        ],
+        [
+          36,
+          224,
+          188
+        ]
+      ],
+      [
+        [
+          255,
+          255,
+          0
+        ],
+        [
+          255,
+          255,
+          0
+        ],
+        [
+          255,
+          255,
+          0
+        ]
+      ],
+      [
+        [
+          255,
+          0,
+          255
+        ],
+        [
+          255,
+          4,
+          255
+        ],
+        [
+          255,
+          0,
+          219
+        ]
+      ],
+      [
+        [
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          255,
+          255
+        ],
+        [
+          36,
+          255,
+          219
+        ]
+      ]
+    ],
+    "redGreenYellowY2K": [
+      [
+        249,
+        16,
+        21
+      ],
+      [
+        0,
+        252,
+        35
+      ],
+      [
+        245,
+        252,
+        39
+      ]
+    ],
+    "predictedBlue": [
+      56,
+      39.14762670378146
+    ],
+    "limitation": "Equal-K matrix identity at 8 bits does not identify small off-axis terms or their signs. Neither frozen path predicts gamma-dependent leakage. No Kelvin interpolation evidence."
+  },
+  "qa": {
+    "scoped": 16,
+    "consumerSlots": 4,
+    "locked": 30,
+    "contour": 2,
+    "webOffline": 12,
+    "fullWorkflow": "not run, research only"
+  },
+  "timingMs": {
+    "successfulChromeOpen": 3342,
+    "verifyExportA": 7651,
+    "downloadA": 1381,
+    "verifyExportB": 10544,
+    "downloadB": 1136,
+    "replay": 1679,
+    "tests": 1563,
+    "regression": 4618,
+    "webOffline": 11343
+  }
+}

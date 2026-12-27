@@ -185,3 +185,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP153 · Color Balance #5 v2
 
 [Báo cáo](../../qa/v101/capture153.md) · [Ledger](../../qa/v101/ledger153.json). Heatwave, Washed Green và Add/Reset solo khớp RGBA ngoài watermark. Đã áp dụng cho All, Keep Luma tắt và Gamma ≥ 0,2. Graph lịch sử và 30 mốc giữ nguyên. 25/25 bước local đạt. Chưa kết luận preset đầy đủ, #9 giữ HOLD.
+
+## CAP154 · #9 giữ HOLD
+
+[Báo cáo](../../qa/v101/capture154.md) · [Ledger](../../qa/v101/ledger154.json). Hai Gamma ở 8156/8156 K cho thấy đường hiện hành làm lệch xám. Ma trận từ Gamma 1 chưa giải thích được thay đổi ở màu bão hòa. Giữ nguyên mapping và HTML. Ba ca #5 giữ đúng hash.
