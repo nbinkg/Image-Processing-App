@@ -177,3 +177,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP151 · Hue Curves #1
 
 [Đối chứng](../../qa/v101/capture151.md) và [ledger](../../qa/v101/ledger151.json). Xác nhận sai số tọa độ hue trên xám giữa Node và Chrome. Patch thử nghiệm riêng khớp hai chart Light, FAIL trên Torn Photo. Chưa bật v2 trong app. Không thay factory, graph cũ hay golden.
+
+## CAP152 · Hai mapping tone giữ HOLD
+
+[Báo cáo](../../qa/v101/capture152.md) · [Ledger](../../qa/v101/ledger152.json). Heatwave khớp một công thức gain chẩn đoán trong ROI. Kernel hiện hành vẫn lệch khi cấp đúng tham số. Y2K Street nâng sai vùng tối và có đáp ứng liên kênh chưa cô lập. Không thay source production, giới hạn hay lock.

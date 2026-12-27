@@ -1,0 +1,1294 @@
+{
+  "id": "CAP152",
+  "head": "8dc44a0288bc692ed26607b568eba87812fc07db",
+  "decision": "HOLD both. No production changes.",
+  "html": "9fa65a64a3c922dbbc89853fe67d6fe23f76fe1f7627b28c4c72e5826506c326",
+  "sourceLock": "7042a37ff042520ad709e7deec93839ebc49adb2c5ab0293bebdfc724feacb3d",
+  "frozenAt": "2026-12-27T14:31:01.398Z",
+  "freezeSHA": "0c5444592d00bf7bd32860928bd2405897d165edb63ae7633674223c7f62718c",
+  "tone": "d91c17bc2f6993cb6f14b809e4e8d98b5879cb9bc3ee9bc4128818a211093434",
+  "graph": "7bb199754c9e5b96e58f6b552e7ca5a2fa8736284f401b9b452a5fe262b50abc",
+  "chart": {
+    "sha": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+    "dimensions": [
+      480,
+      320
+    ],
+    "layout": "chart147 with 10 patches of width 48 at 188 <= y < 216",
+    "extra": [
+      [
+        224,
+        224,
+        224
+      ],
+      [
+        128,
+        124,
+        132
+      ],
+      [
+        124,
+        128,
+        129
+      ],
+      [
+        160,
+        150,
+        105
+      ],
+      [
+        90,
+        130,
+        160
+      ],
+      [
+        130,
+        138,
+        150
+      ],
+      [
+        140,
+        104,
+        130
+      ],
+      [
+        128,
+        129,
+        128
+      ],
+      [
+        110,
+        110,
+        125
+      ],
+      [
+        195,
+        160,
+        180
+      ]
+    ],
+    "crop": "full",
+    "roiXYXY": [
+      0,
+      0,
+      480,
+      216
+    ]
+  },
+  "native": {
+    "new": 2,
+    "reused": 0,
+    "holdout": 0,
+    "preview": "solo enabled, bypass, restored. Three stabilized samples per state.",
+    "bypassPreview": "546d6c86f7040c5e52f2e703726b5f4f7e9da60d7e41386e05c14a4c2ad99b1d"
+  },
+  "columns": {
+    "gray": [
+      "input",
+      "native",
+      "factory solo",
+      "mapped solo"
+    ],
+    "patches": [
+      "input",
+      "native",
+      "factory solo",
+      "mapped solo"
+    ],
+    "bands": "mapped minus native, gray ramp 64 levels each, signed RGB"
+  },
+  "slots": {
+    "scb02d8fd7037": {
+      "name": "heatwave",
+      "id": 5,
+      "ui": 6,
+      "receiptDir": ".private/capture/tone152-heat/",
+      "browser": "159.0.8154.113",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "solo": {
+        "name": "color balance",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      "blend": "Blend\nNormal",
+      "opacity": 100,
+      "native": [
+        {
+          "label": "red",
+          "type": "number",
+          "value": "-0.54",
+          "min": "-1",
+          "max": "1",
+          "step": "0.01",
+          "disabled": false
+        },
+        {
+          "label": "green",
+          "type": "number",
+          "value": "-0.79",
+          "min": "-1",
+          "max": "1",
+          "step": "0.01",
+          "disabled": false
+        },
+        {
+          "label": "blue",
+          "type": "number",
+          "value": "-0.72",
+          "min": "-1",
+          "max": "1",
+          "step": "0.01",
+          "disabled": false
+        },
+        {
+          "label": "keep luma",
+          "checked": false
+        },
+        {
+          "label": "gamma",
+          "type": "number",
+          "value": "2.51",
+          "min": "0.2",
+          "max": "5",
+          "step": "0.01",
+          "disabled": false
+        }
+      ],
+      "model": "NO MODEL CONTROL",
+      "preview": [
+        "4c4a5a8826a63746d4336d09cbb935cb8c0eb3132bd7160ef0d0dbecd36f61aa",
+        "546d6c86f7040c5e52f2e703726b5f4f7e9da60d7e41386e05c14a4c2ad99b1d",
+        "4c4a5a8826a63746d4336d09cbb935cb8c0eb3132bd7160ef0d0dbecd36f61aa"
+      ],
+      "savedFactoryParams": {},
+      "resolved": {
+        "Zone": "All",
+        "Red": 0.18,
+        "Green": 0,
+        "Blue": -0.12,
+        "KeepLuma": false,
+        "Gamma": 1
+      },
+      "proposed": {
+        "Zone": "All",
+        "Red": -0.54,
+        "Green": -0.79,
+        "Blue": -0.72,
+        "KeepLuma": false,
+        "Gamma": 2.51
+      },
+      "decision": "FAIL_MAPPED_SOLO",
+      "metrics": {
+        "output": "8c33d21b2d7553864834614ef6f7005958e49c359684e9e3af49194dacfa22b8",
+        "state": "a348d34c3589972ba5fc4b591318fe875f7069f5780ec7d6e9730e23bcb0eac4",
+        "base": {
+          "mae": 42.6230195473251,
+          "max": 118,
+          "changed": 103680,
+          "roiSHA": "7d163202032e3134a506bf6ef9b36e79e8b62cc23f28980a563d0f7c5660bb12"
+        },
+        "mapped": {
+          "mae": 15.862345679012346,
+          "max": 34,
+          "changed": 101704,
+          "roiSHA": "5804c5908d93d77bc4c3ecdc5090b8171e2530c18a45e3ea6f9e70faacb388b9"
+        },
+        "gray": [
+          [
+            0,
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              23,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            16,
+            [
+              12,
+              9,
+              10
+            ],
+            [
+              39,
+              16,
+              1
+            ],
+            [
+              16,
+              0,
+              0
+            ]
+          ],
+          [
+            32,
+            [
+              23,
+              17,
+              19
+            ],
+            [
+              55,
+              32,
+              17
+            ],
+            [
+              42,
+              10,
+              19
+            ]
+          ],
+          [
+            64,
+            [
+              47,
+              34,
+              39
+            ],
+            [
+              87,
+              64,
+              49
+            ],
+            [
+              78,
+              46,
+              55
+            ]
+          ],
+          [
+            96,
+            [
+              70,
+              52,
+              58
+            ],
+            [
+              119,
+              96,
+              81
+            ],
+            [
+              104,
+              72,
+              81
+            ]
+          ],
+          [
+            128,
+            [
+              94,
+              69,
+              77
+            ],
+            [
+              151,
+              128,
+              113
+            ],
+            [
+              125,
+              93,
+              102
+            ]
+          ],
+          [
+            160,
+            [
+              117,
+              86,
+              96
+            ],
+            [
+              183,
+              160,
+              145
+            ],
+            [
+              143,
+              111,
+              120
+            ]
+          ],
+          [
+            192,
+            [
+              141,
+              103,
+              116
+            ],
+            [
+              215,
+              192,
+              177
+            ],
+            [
+              159,
+              127,
+              136
+            ]
+          ],
+          [
+            224,
+            [
+              164,
+              120,
+              135
+            ],
+            [
+              247,
+              224,
+              209
+            ],
+            [
+              173,
+              141,
+              150
+            ]
+          ],
+          [
+            255,
+            [
+              187,
+              137,
+              154
+            ],
+            [
+              255,
+              255,
+              240
+            ],
+            [
+              186,
+              154,
+              163
+            ]
+          ]
+        ],
+        "bands": [
+          {
+            "lo": 0,
+            "hi": 63,
+            "meanSignedRGB": [
+              15.234375,
+              -2.03125,
+              1.703125
+            ]
+          },
+          {
+            "lo": 64,
+            "hi": 127,
+            "meanSignedRGB": [
+              32.40625,
+              19.21875,
+              21.984375
+            ]
+          },
+          {
+            "lo": 128,
+            "hi": 191,
+            "meanSignedRGB": [
+              25,
+              24.40625,
+              22.9375
+            ]
+          },
+          {
+            "lo": 192,
+            "hi": 255,
+            "meanSignedRGB": [
+              8.578125,
+              20.59375,
+              15.015625
+            ]
+          }
+        ],
+        "graySeparable": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "roiSHA": "447524d416be643f126ac27c826ee40ff320a4db4876cbd379c37e9fbd056e5b"
+        },
+        "gainProbe": {
+          "gains": [
+            0.7339062232858514,
+            0.5369920380741097,
+            0.6022048315714005
+          ],
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "roiSHA": "447524d416be643f126ac27c826ee40ff320a4db4876cbd379c37e9fbd056e5b"
+        },
+        "patches": [
+          [
+            [
+              255,
+              0,
+              0
+            ],
+            [
+              187,
+              0,
+              0
+            ],
+            [
+              255,
+              0,
+              0
+            ],
+            [
+              186,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              255,
+              0
+            ],
+            [
+              0,
+              137,
+              0
+            ],
+            [
+              23,
+              255,
+              0
+            ],
+            [
+              0,
+              154,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              255
+            ],
+            [
+              0,
+              0,
+              154
+            ],
+            [
+              23,
+              0,
+              240
+            ],
+            [
+              0,
+              0,
+              163
+            ]
+          ],
+          [
+            [
+              255,
+              255,
+              0
+            ],
+            [
+              187,
+              137,
+              0
+            ],
+            [
+              255,
+              255,
+              0
+            ],
+            [
+              186,
+              154,
+              0
+            ]
+          ],
+          [
+            [
+              40,
+              150,
+              60
+            ],
+            [
+              29,
+              81,
+              36
+            ],
+            [
+              63,
+              150,
+              45
+            ],
+            [
+              53,
+              105,
+              51
+            ]
+          ],
+          [
+            [
+              160,
+              150,
+              105
+            ],
+            [
+              117,
+              81,
+              63
+            ],
+            [
+              183,
+              150,
+              90
+            ],
+            [
+              143,
+              105,
+              87
+            ]
+          ],
+          [
+            [
+              128,
+              124,
+              132
+            ],
+            [
+              94,
+              67,
+              79
+            ],
+            [
+              151,
+              124,
+              117
+            ],
+            [
+              125,
+              90,
+              104
+            ]
+          ]
+        ]
+      },
+      "prediction": {
+        "sha": "e9be3500c0359771e9e5c38fa2d26603bad649889e65162a7761bfd8112c0167",
+        "gray": [
+          [
+            42,
+            10,
+            19
+          ],
+          [
+            125,
+            93,
+            102
+          ],
+          [
+            173,
+            141,
+            150
+          ]
+        ]
+      },
+      "receiptSHA": "0a5833958fc01fb301c7f5f948969e162d350241c5d7340801a52e64e4501baa",
+      "pngSHA": {
+        "base-web": "a8ec8f465a90143e2e450843d10db7611494d5f9800dce1452179f77cf1cd4cd",
+        "base-offline": "a8ec8f465a90143e2e450843d10db7611494d5f9800dce1452179f77cf1cd4cd",
+        "trial-web": "ccfe5e6eac2283b91d224701b10065cc3c80ab388cf883c5179106795212b6ab",
+        "trial-offline": "ccfe5e6eac2283b91d224701b10065cc3c80ab388cf883c5179106795212b6ab"
+      }
+    },
+    "sbfc2305d4481": {
+      "name": "washed green",
+      "id": 5,
+      "ui": 5,
+      "receiptDir": ".private/capture/tone152-green/",
+      "browser": "159.0.8154.113",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "solo": {
+        "name": "color balance",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      "blend": "Blend\nNormal",
+      "opacity": 100,
+      "native": [
+        {
+          "label": "red",
+          "type": "number",
+          "value": "-0.14",
+          "min": "-1",
+          "max": "1",
+          "step": "0.01",
+          "disabled": false
+        },
+        {
+          "label": "green",
+          "type": "number",
+          "value": "-0.87",
+          "min": "-1",
+          "max": "1",
+          "step": "0.01",
+          "disabled": false
+        },
+        {
+          "label": "blue",
+          "type": "number",
+          "value": "-0.69",
+          "min": "-1",
+          "max": "1",
+          "step": "0.01",
+          "disabled": false
+        },
+        {
+          "label": "keep luma",
+          "checked": false
+        },
+        {
+          "label": "gamma",
+          "type": "number",
+          "value": "3.06",
+          "min": "0.2",
+          "max": "5",
+          "step": "0.01",
+          "disabled": false
+        }
+      ],
+      "model": "NO MODEL CONTROL",
+      "preview": [
+        "f3be92eecc234d70a1eb0f7e91ef23355880539aed41a127ca96dd5e1a9beecf",
+        "546d6c86f7040c5e52f2e703726b5f4f7e9da60d7e41386e05c14a4c2ad99b1d",
+        "f3be92eecc234d70a1eb0f7e91ef23355880539aed41a127ca96dd5e1a9beecf"
+      ],
+      "savedFactoryParams": {
+        "Zone": "Shadows",
+        "Blue": 0.44
+      },
+      "resolved": {
+        "Zone": "Shadows",
+        "Red": 0.18,
+        "Green": 0,
+        "Blue": 0.44,
+        "KeepLuma": false,
+        "Gamma": 1
+      },
+      "proposed": {
+        "Zone": "All",
+        "Red": -0.14,
+        "Green": -0.87,
+        "Blue": -0.69,
+        "KeepLuma": false,
+        "Gamma": 3.06
+      },
+      "decision": "HOLD_READBACK_ONLY"
+    },
+    "s7818d05a082f": {
+      "name": "y2k street",
+      "id": 9,
+      "ui": 5,
+      "receiptDir": ".private/capture/tone152-street/",
+      "browser": "159.0.8154.113",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "solo": {
+        "name": "color temperature",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      "blend": "Blend\nNormal",
+      "opacity": 100,
+      "native": [
+        {
+          "label": "shadow temperature",
+          "type": "number",
+          "value": "6153",
+          "min": "2000",
+          "max": "10000",
+          "step": "1",
+          "disabled": false
+        },
+        {
+          "label": "highlight temperature",
+          "type": "number",
+          "value": "6878",
+          "min": "2000",
+          "max": "10000",
+          "step": "1",
+          "disabled": false
+        },
+        {
+          "label": "gamma",
+          "type": "number",
+          "value": "2.35",
+          "min": "0.5",
+          "max": "10",
+          "step": "0.01",
+          "disabled": false
+        }
+      ],
+      "model": "NO MODEL CONTROL",
+      "preview": [
+        "842e0b235bb01c03e4383ef6f4f66337dc6b985f5ca806d3e474f4b7cd0bb4db",
+        "546d6c86f7040c5e52f2e703726b5f4f7e9da60d7e41386e05c14a4c2ad99b1d",
+        "842e0b235bb01c03e4383ef6f4f66337dc6b985f5ca806d3e474f4b7cd0bb4db"
+      ],
+      "savedFactoryParams": {
+        "Warmth": -0.52
+      },
+      "resolved": {
+        "Warmth": -0.52,
+        "Tint": 0,
+        "DarkKelvin": 6500,
+        "HighlightKelvin": 6500,
+        "Gamma": 1
+      },
+      "proposed": {
+        "Warmth": 0,
+        "Tint": 0,
+        "DarkKelvin": 6153,
+        "HighlightKelvin": 6878,
+        "Gamma": 2.35
+      },
+      "decision": "FAIL_MAPPED_SOLO",
+      "metrics": {
+        "output": "6a707afbdd148f473a2a7613e299ffa5d7e67f92e15e9ea1516fba0f62e30c65",
+        "state": "6016c29b3946392a83be7eb8de5dd9f29c5c7e75377bd70e5c6653d80af26fa5",
+        "base": {
+          "mae": 17.864956275720164,
+          "max": 36,
+          "changed": 101760,
+          "roiSHA": "324e8629c08933de0841b4432709126a86132f273c4a278b77a64326b193825a"
+        },
+        "mapped": {
+          "mae": 50.10230195473251,
+          "max": 94,
+          "changed": 101760,
+          "roiSHA": "82607508537bd0f5ea7674c811f442c791949c7ed2242b74ffb23a0f6231207a"
+        },
+        "gray": [
+          [
+            0,
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              36
+            ],
+            [
+              0,
+              0,
+              9
+            ]
+          ],
+          [
+            16,
+            [
+              15,
+              16,
+              17
+            ],
+            [
+              0,
+              16,
+              52
+            ],
+            [
+              71,
+              79,
+              86
+            ]
+          ],
+          [
+            32,
+            [
+              31,
+              32,
+              33
+            ],
+            [
+              0,
+              32,
+              68
+            ],
+            [
+              99,
+              105,
+              112
+            ]
+          ],
+          [
+            64,
+            [
+              61,
+              63,
+              66
+            ],
+            [
+              28,
+              64,
+              100
+            ],
+            [
+              138,
+              142,
+              146
+            ]
+          ],
+          [
+            96,
+            [
+              92,
+              95,
+              99
+            ],
+            [
+              60,
+              96,
+              132
+            ],
+            [
+              166,
+              168,
+              170
+            ]
+          ],
+          [
+            128,
+            [
+              123,
+              127,
+              132
+            ],
+            [
+              92,
+              128,
+              164
+            ],
+            [
+              191,
+              190,
+              190
+            ]
+          ],
+          [
+            160,
+            [
+              154,
+              158,
+              165
+            ],
+            [
+              124,
+              160,
+              196
+            ],
+            [
+              212,
+              209,
+              207
+            ]
+          ],
+          [
+            192,
+            [
+              184,
+              190,
+              198
+            ],
+            [
+              156,
+              192,
+              228
+            ],
+            [
+              231,
+              226,
+              221
+            ]
+          ],
+          [
+            224,
+            [
+              215,
+              221,
+              231
+            ],
+            [
+              188,
+              224,
+              255
+            ],
+            [
+              248,
+              241,
+              234
+            ]
+          ],
+          [
+            255,
+            [
+              245,
+              252,
+              255
+            ],
+            [
+              219,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              246
+            ]
+          ]
+        ],
+        "bands": [
+          {
+            "lo": 0,
+            "hi": 63,
+            "meanSignedRGB": [
+              61.53125,
+              67.015625,
+              71.828125
+            ]
+          },
+          {
+            "lo": 64,
+            "hi": 127,
+            "meanSignedRGB": [
+              73.5625,
+              72.609375,
+              70.078125
+            ]
+          },
+          {
+            "lo": 128,
+            "hi": 191,
+            "meanSignedRGB": [
+              57.8125,
+              50.9375,
+              41.28125
+            ]
+          },
+          {
+            "lo": 192,
+            "hi": 255,
+            "meanSignedRGB": [
+              31.78125,
+              19.9375,
+              4.28125
+            ]
+          }
+        ],
+        "graySeparable": {
+          "mae": 1.2808641975308641,
+          "max": 39,
+          "changed": 47616,
+          "roiSHA": "22ff22fec6dd61318a9537a89d2d0ad5f61a8519899d2878ea7d6d9e07c37628"
+        },
+        "patches": [
+          [
+            [
+              255,
+              0,
+              0
+            ],
+            [
+              249,
+              16,
+              21
+            ],
+            [
+              219,
+              0,
+              36
+            ],
+            [
+              250,
+              0,
+              5
+            ]
+          ],
+          [
+            [
+              0,
+              255,
+              0
+            ],
+            [
+              0,
+              252,
+              35
+            ],
+            [
+              0,
+              255,
+              36
+            ],
+            [
+              4,
+              255,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              255
+            ],
+            [
+              0,
+              0,
+              255
+            ],
+            [
+              0,
+              0,
+              255
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ],
+          [
+            [
+              255,
+              255,
+              0
+            ],
+            [
+              245,
+              252,
+              39
+            ],
+            [
+              219,
+              255,
+              36
+            ],
+            [
+              255,
+              255,
+              0
+            ]
+          ],
+          [
+            [
+              40,
+              150,
+              60
+            ],
+            [
+              22,
+              148,
+              64
+            ],
+            [
+              4,
+              150,
+              96
+            ],
+            [
+              116,
+              203,
+              138
+            ]
+          ],
+          [
+            [
+              160,
+              150,
+              105
+            ],
+            [
+              154,
+              148,
+              109
+            ],
+            [
+              124,
+              150,
+              141
+            ],
+            [
+              211,
+              203,
+              173
+            ]
+          ],
+          [
+            [
+              128,
+              124,
+              132
+            ],
+            [
+              123,
+              123,
+              136
+            ],
+            [
+              92,
+              124,
+              168
+            ],
+            [
+              190,
+              188,
+              192
+            ]
+          ]
+        ]
+      },
+      "prediction": {
+        "sha": "1ff559316045e9ac106b95fdbd205f4767b68fb431b84221d0a885bdb49a10f3",
+        "gray": [
+          [
+            99,
+            105,
+            112
+          ],
+          [
+            191,
+            190,
+            190
+          ],
+          [
+            248,
+            241,
+            234
+          ]
+        ]
+      },
+      "receiptSHA": "bf506e9a05d1dd0d1549051d6065ec8785d7e80dc7e1032e65ebdeeddc855e61",
+      "pngSHA": {
+        "base-web": "cea86d10e864c8f94dff70a7e01fd372077d6cfc2d4e2ef30fcbaac94bdf2248",
+        "base-offline": "cea86d10e864c8f94dff70a7e01fd372077d6cfc2d4e2ef30fcbaac94bdf2248",
+        "trial-web": "9ed9517c8410a0ca16689f27d773fd577f157acf5a65c65c27f05f3e73447c52",
+        "trial-offline": "9ed9517c8410a0ca16689f27d773fd577f157acf5a65c65c27f05f3e73447c52"
+      }
+    },
+    "s52975e0179d0": {
+      "name": "kitsch",
+      "id": 9,
+      "ui": 16,
+      "receiptDir": ".private/capture/tone152-kitsch/",
+      "browser": "159.0.8154.113",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "solo": {
+        "name": "color temperature",
+        "eye": "Hide layer",
+        "group": false,
+        "masks": 0
+      },
+      "blend": "Blend\nNormal",
+      "opacity": 100,
+      "native": [
+        {
+          "label": "shadow temperature",
+          "type": "number",
+          "value": "8632",
+          "min": "2000",
+          "max": "10000",
+          "step": "1",
+          "disabled": false
+        },
+        {
+          "label": "highlight temperature",
+          "type": "number",
+          "value": "8156",
+          "min": "2000",
+          "max": "10000",
+          "step": "1",
+          "disabled": false
+        },
+        {
+          "label": "gamma",
+          "type": "number",
+          "value": "2.20",
+          "min": "0.5",
+          "max": "10",
+          "step": "0.01",
+          "disabled": false
+        }
+      ],
+      "model": "NO MODEL CONTROL",
+      "preview": [
+        "5831593e5721db3ba01d2594c745976cabe3c70e7745110e507c231dc1b21ada",
+        "546d6c86f7040c5e52f2e703726b5f4f7e9da60d7e41386e05c14a4c2ad99b1d",
+        "5831593e5721db3ba01d2594c745976cabe3c70e7745110e507c231dc1b21ada"
+      ],
+      "savedFactoryParams": {},
+      "resolved": {
+        "Warmth": 0.4,
+        "Tint": 0,
+        "DarkKelvin": 6500,
+        "HighlightKelvin": 6500,
+        "Gamma": 1
+      },
+      "proposed": {
+        "Warmth": 0,
+        "Tint": 0,
+        "DarkKelvin": 8632,
+        "HighlightKelvin": 8156,
+        "Gamma": 2.2
+      },
+      "decision": "HOLD_READBACK_ONLY"
+    }
+  },
+  "elapsedMs": {
+    "readback": {
+      "heat": 9380,
+      "green": 9611,
+      "street": 9609,
+      "kitsch": 10566
+    },
+    "nativeExport": {
+      "heat": 2070,
+      "street": 2807
+    },
+    "actualDownloads": 8849,
+    "measure": 1767,
+    "regression": 4517,
+    "tests": 1680
+  },
+  "tests": {
+    "scoped": 20,
+    "slots": 4,
+    "inputs": 3,
+    "locked": 30,
+    "contour": 2,
+    "downloaded": 8
+  }
+}

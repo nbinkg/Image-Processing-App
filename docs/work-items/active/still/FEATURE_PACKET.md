@@ -303,3 +303,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP151 · Hue Curves #1
 
 [Đối chứng](../../../../qa/v101/capture151.md). Bản thử tách riêng giữ ramp xám và khớp thị giác hai ca Light. Torn Photo còn lệch trên cùng input native. HOLD, không đổi app. 25 test scoped đạt, 12 PNG web/offline đã giải mã.
+
+## CAP152 · #5 và #9
+
+[Đối chứng](../../../../qa/v101/capture152.md). Xác nhận bốn panel. Cả hai mapping thử đều FAIL thị giác trên chart. Giữ nguyên app, hai holdout chưa sử dụng. 20 test scoped đạt, kiểm 8 PNG web/offline và hồi quy 4 consumer.
