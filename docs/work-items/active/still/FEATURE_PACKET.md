@@ -259,3 +259,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP140 · Global color wheel
 
 [Đối chứng](../../../../qa/v101/capture140.md). Hai PNG mới, bốn tái dùng. Cặp raw hue 175° cải thiện ramp nhưng sai RGB/CMY và Fight Club. HOLD, chỉ thử trong QA. 31 test, 129 lượt hồi quy và 17 cặp PNG web/offline đạt kiểm tra nội bộ. #71 chỉ đọc preview.
+
+### CAP141 · Renderer và Blur/Sharp
+
+[Đối chứng](../../../../qa/v101/capture141.md). A và A+B khớp RGBA ngoài watermark. #71 v2 cho layer mới, nhánh âm Threshold 1. Chart khớp ROI, ảnh thật sai lệch tối đa 1. 120/120 lần mở graph cũ giữ ảnh, 34 test và 13 cặp PNG Chrome đạt. Chỉ Kitsch mới đổi hình trong tập kiểm.

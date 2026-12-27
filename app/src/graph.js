@@ -149,6 +149,11 @@ const revisions = {
     readable: [2, 3],
     feature: (v, p) => v === 2 && p.Map === "Scan" && "scanXY",
   },
+  71: {
+    standard: 2,
+    readable: [2],
+    feature: (_, p) => p.Strength < 0 && p.Threshold === 1 && "signedSoften",
+  },
   72: { standard: 2, readable: [2], feature: () => "gaussianSigma" },
   75: {
     standard: 2,
@@ -169,7 +174,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
-  if ((id === 2 || id === 7 || id === 25 || id === 72) && wrapper.archived)
+  if (wrapper.archived && [2, 7, 25, 71, 72].includes(id))
     return {};
   const brush = params?.Scan === brushScan;
   const version =
@@ -240,7 +245,7 @@ export function operatorFlags({
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
   if (id === 20 && !archived) return null;
-  if (archived && (id === 0 || id === 25 || id === 58 || id === 60 || id === 72))
+  if (archived && [0, 25, 58, 60, 71, 72].includes(id))
     return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;

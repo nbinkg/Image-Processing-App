@@ -8,12 +8,13 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
 const crumpled = process.argv.includes("--crumpled134");
 const pairs = process.argv.includes("--pairs135");
+const signed = process.argv.includes("--signed141");
 const wheel = process.argv.includes("--grade140");
 const grading = wheel || process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
 const apply = screen || process.argv.includes("--apply136");
-const dir = wheel ? ".private/cap140/" : grading
+const dir = signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading
     ? ".private/cap139/"
     : fineScreen
       ? ".private/cap138/"
@@ -27,7 +28,7 @@ const dir = wheel ? ".private/cap140/" : grading
             ? ".private/cap134/"
             : ".private/cap130/",
   bytes = fs.readFileSync(
-    grading
+    signed ? ".private/capture/gate141-edge/raster-holdout.png" : grading
       ? ".private/capture/grade139-fight/raster-holdout.png"
       : apply
         ? ".private/capture/slot136-15/raster-holdout.png"
@@ -351,6 +352,56 @@ async function verifyPrior() {
     await check("embedded", customHash);
   }
 }
+async function verifySigned() {
+  const source = (buf, name) => ({
+    name: name + ".png",
+    data: "data:image/png;base64," + buf.toString("base64"),
+  });
+  const cases = JSON.parse(fs.readFileSync(dir + "results.json"));
+  for (const {tag, path, input, graphs, metrics} of cases) {
+    const file = fs.readFileSync(path);
+    assert.equal(sha(file), input);
+    for (const [i,g] of graphs.entries()) {
+      const key = tag + i;
+      await open(pack(g, source(file, key)));
+      await check(key, metrics[i].rgba);
+      const saved = unpack(await save()).g;
+      assert.deepEqual(saved.layers.map(l=>l.operatorVersion), g.layers.map(l=>l.operatorVersion));
+    }
+  }
+  await open(pack(graph([]), source(bytes, "sign")));
+  await p.click("#effects");
+  await p.click("[data-key=e71]");
+  const added = await check("added");
+  assert.equal((await save()).layers[0].operatorVersion, 2);
+  const edit = async (k,v) => {
+    const field = p.locator('input[type=number][data-field="params.' + k + '"]');
+    if (!(await field.isVisible()))
+      await p.locator("details.toolGroup").filter({has: field}).locator("summary").first().click();
+    await field.fill(String(v));
+    await field.press("Enter");
+    await ready();
+  };
+  const target = cases.find(r=>r.tag==="edge").metrics[1].rgba;
+  await edit("Strength",-1);
+  await check("negative",target);
+  await edit("Ringing",1);
+  await check("ring1",target);
+  await edit("Ringing",0);
+  await check("ring0",target);
+  const saved = await save();
+  assert.equal(saved.layers[0].params.Ringing,0);
+  await p.click("#undo");
+  await check("undo",target);
+  assert.equal((await save()).layers[0].params.Ringing,1);
+  await p.click("#layers [data-op=select]");
+  await p.click("[data-op=reset]");
+  await check("reset",added);
+  assert.equal((await save()).layers[0].operatorVersion,2);
+  saved.source.name="load71.png";
+  await open(saved);
+  await check("reopen",target);
+}
 async function verifyGrade() {
   const data = (buf, name) => ({
     name: name + ".png",
@@ -595,7 +646,8 @@ try {
       : new URL("../Raster.html", import.meta.url).href,
   );
   await ready();
-  if (grading) await verifyGrade();
+  if (signed) await verifySigned();
+  else if (grading) await verifyGrade();
   else if (apply) await verifyApply();
   else if (pairs) await verifyPairs();
   else if (crumpled) await verifyCrumpled();
@@ -605,7 +657,7 @@ try {
     const other = JSON.parse(
       fs.readFileSync(
         dir +
-          (grading || apply || pairs || displacement || crumpled
+          (signed || grading || apply || pairs || displacement || crumpled
             ? "offline.json"
             : "mix-offline.json"),
       ),
@@ -615,7 +667,7 @@ try {
   }
   fs.writeFileSync(
     dir +
-      (grading || apply || pairs || displacement || crumpled ? "" : "mix-") +
+      (signed || grading || apply || pairs || displacement || crumpled ? "" : "mix-") +
       (web ? "web.json" : "offline.json"),
     JSON.stringify(rows, null, 2),
   );

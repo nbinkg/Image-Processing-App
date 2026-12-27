@@ -133,3 +133,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP140 · Global color wheel
 
 [Ledger](../../qa/v101/ledger140.json) · [Báo cáo](../../qa/v101/capture140.md). Mapping HEX lệch hướng và chroma so với hai mốc hue 175°. Candidate QA vẫn lệch màu ở biên và thiếu ảnh thật có tint. Giữ v2 experimental. 25 consumer không đổi, 17 cặp PNG web/offline khớp, Raster.html giữ SHA.
+
+### CAP141 · Renderer và Blur/Sharp
+
+[Báo cáo](../../qa/v101/capture141.md) · [Ledger](../../qa/v101/ledger141.json). Normal 50% và phép thử matrix kế tiếp đạt trên chart đục. Đã bật #71 v2 qua registry cho Add/Reset/factory. Đã đối chứng riêng Kitsch 79-ui12 Strength −1, Threshold 1, Ringing 1 và 0. Chưa nghiệm thu nguyên preset. Graph cũ giữ RGBA, web và offline khớp.

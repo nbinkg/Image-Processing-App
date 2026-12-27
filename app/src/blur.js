@@ -526,7 +526,55 @@ function bloomField(d, w, h, p, progress) {
   return out;
 }
 
+// Negative Blur/Sharp at full threshold. The stock footprint measured on
+// both axes is [1,2,1]/4. Accumulate premultiplied color without rounding
+// between axes, preserving the original alpha as in the signed operator.
+function soften(d, w, h, p) {
+  if (!p.Radius) return d;
+  // Radius is a Raster extension. Fade to identity below the stock radius.
+  const amount = -p.Strength * Math.min(1, p.Radius / 2);
+  const out = d.slice(),
+    stride = w * 4;
+  const rows = Array.from({ length: 3 }, () => new Uint32Array(stride));
+  function horizontal(y) {
+    const row = rows[y % 3];
+    for (let x = 0, j = 0; x < w; x++, j += 4) {
+      const i = y * stride + j;
+      const left = x ? i - 4 : i,
+        right = x + 1 < w ? i + 4 : i;
+      const a = d[left + 3],
+        b = 2 * d[i + 3],
+        c = d[right + 3];
+      row[j + 3] = a + b + c;
+      for (let k = 0; k < 3; k++)
+        row[j + k] = a * d[left + k] + b * d[i + k] + c * d[right + k];
+    }
+  }
+  horizontal(0);
+  for (let y = 0; y < h; y++) {
+    if (y + 1 < h) horizontal(y + 1);
+    const mid = rows[y % 3],
+      top = y ? rows[(y - 1) % 3] : mid;
+    const bot = y + 1 < h ? rows[(y + 1) % 3] : mid;
+    for (let j = 0; j < stride; j += 4) {
+      const i = y * stride + j;
+      if (!d[i + 3]) continue;
+      const alpha = top[j + 3] + 2 * mid[j + 3] + bot[j + 3];
+      for (let t = j; t < j + 3; t++) {
+        const v = (top[t] + 2 * mid[t] + bot[t]) / alpha;
+        out[i + t - j] = mix(d[i + t - j], v, amount);
+      }
+    }
+  }
+  return out;
+}
+
 export function blur(id, d, w, h, p, base, assets, blend, progress) {
+  if (id === 71 && p.signedSoften) {
+    if (p.Radius <= 2) return soften(d, w, h, p);
+    // Keep the wider Raster-only Gaussian control, without the sharpen term.
+    p = { ...p, Ringing: 0 };
+  }
   if (id === 24 && p.linearBloom) return bloomField(d, w, h, p, progress);
   if (id === 65 && p.discScan) return textureDisc(d, w, h, p, assets, progress);
   if (id === 72 && p.gaussianSigma)

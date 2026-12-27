@@ -14,11 +14,12 @@ const bloomOnly = process.argv.includes("--bloom133");
 const scans = process.argv.includes("--scans134");
 const pairs = process.argv.includes("--pairs135");
 const apply = process.argv.includes("--apply136");
+const signed = process.argv.includes("--signed141");
 const wheel = process.argv.includes("--grade140");
 const grading = wheel || process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
-const dir = wheel ? ".private/cap140/" : grading ? ".private/cap139/" : fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
+const dir = signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading ? ".private/cap139/" : fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
     ? ".private/cap136/"
     : pairs
       ? ".private/cap135/"
@@ -27,7 +28,7 @@ const dir = wheel ? ".private/cap140/" : grading ? ".private/cap139/" : fineScre
         : bloomOnly
           ? ".private/cap133/"
           : ".private/cap132/",
-  head = wheel ? "f5ec09cc47e8ade76d1c93ab1227ed1e6ac0da9c" : grading ? "6068b5c01de42777414d6b8fe0d138a118dbadf0" : fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
+  head = signed ? "9f423a06fd0e45d88f62226b544eaf3006c0a5e6" : wheel ? "f5ec09cc47e8ade76d1c93ab1227ed1e6ac0da9c" : grading ? "6068b5c01de42777414d6b8fe0d138a118dbadf0" : fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
     ? "6f382851f765095385922984407bd5741bddd257"
     : pairs
       ? "e09a7d7fed469978f3037ea4e357d19353bbdac5"
@@ -67,8 +68,8 @@ assert.deepEqual(
 );
 const usesScanOperator = (r) =>
   r.node.layers.some((l) => l.id === 44 || l.id === 75);
-const rows = screen || grading ? [
-  ...prior.filter((r) => r.node.layers.some(l=>l.id===(grading ? 0 : 60)) ||
+const rows = screen || grading || signed ? [
+  ...prior.filter((r) => r.node.layers.some(l=>l.id===(signed ? 71 : grading ? 0 : 60)) ||
   /^(teal and peach|echo|bridglanddamnman|pink paint brush|crumpled paper|paper towel print|gameboy camera|riso print|tracing paper|bronze vessel|receipt|receipt scans|faded copy|bvel wave|scribble|scribble frames|grunge dither)$/i.test(r.ref.split(":").at(-1))),
   {ref:"teal:original",node:original.port["preset:teal and peach"]},
 ] : apply
@@ -102,6 +103,14 @@ const rows = screen || grading ? [
               node: original.port["preset:teal and peach"],
             },
           ];
+if (signed) {
+  const slots = rows.flatMap(r=>r.node.layers.filter(l=>l.id===71 && l.enabled));
+  assert.equal(slots.length, 29);
+  const signatures = slots.map(l=>JSON.stringify(l.params));
+  assert.equal(new Set(signatures).size, 20);
+  assert.equal(new Set(signatures.filter((s,i)=>signatures.indexOf(s)!==i)).size, 5);
+  assert.ok(rows.some(r=>r.ref==="raster:bridglanddamnman"));
+}
 if (grading) {
   assert.equal(rows.filter(r=>active(r,0)).length,25);
   assert.ok(rows.some(r=>r.ref==="raster:bridglanddamnman"));
@@ -135,7 +144,13 @@ for (const { ref, node } of rows) {
   const changed = current.layers
     .filter((l, i) => sha(l) !== sha(node.layers[i]))
     .map((l) => l.slot);
-  if (screen || grading) assert.deepEqual(current,node,ref);
+  if (signed) {
+    const expected = structuredClone(node);
+    for (const l of expected.layers)
+      if (l.id === 71 && !l.archived && !l.legacy9 && !l.legacy10)
+        l.operatorVersion = 2;
+    assert.deepEqual(current, expected, ref);
+  } else if (screen || grading) assert.deepEqual(current,node,ref);
   else if (apply) {
     const names = {
       se32d58c67d11: "Crystals",
@@ -183,6 +198,7 @@ for (const { ref, node } of rows) {
     assert.equal(sha(render(img, loaded).data), b, ref);
     if (
       !changed.length ||
+      (signed && !current.layers.some(l=>l.enabled && l.id===71 && operatorFlags(l)?.signedSoften)) ||
       (apply &&
         !current.layers.some(
           (l) => l.enabled && l.id === 2 && l.params.ApplyMode !== "Normal",
@@ -210,7 +226,7 @@ for (const { ref, node } of rows) {
       .filter(
         (l) =>
           l.enabled &&
-          (grading ? [0] : screen ? [60,2,30] : apply
+          (signed ? [71] : grading ? [0] : screen ? [60,2,30] : apply
             ? [2, 30]
             : pairs
               ? [75]

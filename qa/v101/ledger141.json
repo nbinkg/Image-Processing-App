@@ -1,0 +1,677 @@
+{
+  "head": "9f423a06fd0e45d88f62226b544eaf3006c0a5e6",
+  "freeze": {
+    "at": "2026-12-27T08:04:49.684Z",
+    "files": {
+      "app/src/blur.js": "d2f8ab94acbfb7b0b5eeab4fb56a190c7b343aa964fdbe2a878f5e69f02c3aeb",
+      "scripts/capture/contract141.js": "0358b91724ca9a065abeb2258613a9a295927bca5a70b690941c82e61023b11c"
+    },
+    "flags": {
+      "signedSoften": true
+    },
+    "edge": "0c59bd4279db319c5258ff8ef763af81e17f76eafcad09fd189af6a76d8ebae0",
+    "target": "1e81a6bf3d3d5e3d0de2914293eb51a1208281ec4f1ad06c8ec350e2b9d026f5",
+    "trialGraphSHA": "7142fceec4e46b69ed478c312d6d2b66012e70d60dfa358568cb79ece26b8b68"
+  },
+  "native": {
+    "A": "0345d9c1e95c81a6071bf7aa608323be7b278c899e7f251c81c568662ede0b2c",
+    "AB": "123550f0ab1e46b62a146ce3542910e4a6568e41aa639939b4777d2abecdc060",
+    "edge": "1e81a6bf3d3d5e3d0de2914293eb51a1208281ec4f1ad06c8ec350e2b9d026f5",
+    "photo": "74daad1def9f5a403144c282811e7ec4ce8b9a02f3e2e5774a95a307a5ee856c"
+  },
+  "readback": {
+    "edgeA": {
+      "v": [
+        100,
+        1,
+        1,
+        1
+      ],
+      "preview": "c12257ce2cc41b1ba49f46d3d7b79cd684653761f1dc71ba2ebeba072fd48af7"
+    },
+    "edgeB": {
+      "v": [
+        100,
+        1,
+        1,
+        0
+      ],
+      "preview": "c12257ce2cc41b1ba49f46d3d7b79cd684653761f1dc71ba2ebeba072fd48af7"
+    },
+    "edgeBack": {
+      "v": [
+        100,
+        1,
+        1,
+        1
+      ],
+      "preview": "c12257ce2cc41b1ba49f46d3d7b79cd684653761f1dc71ba2ebeba072fd48af7"
+    },
+    "photoA": {
+      "v": [
+        100,
+        1,
+        1,
+        1
+      ],
+      "preview": "5ac0a8d39ddae8cdb0763e64570d66267201f9f293cc3b04af86d31fb8b414f3"
+    },
+    "photoB": {
+      "v": [
+        100,
+        1,
+        1,
+        0
+      ],
+      "preview": "5ac0a8d39ddae8cdb0763e64570d66267201f9f293cc3b04af86d31fb8b414f3"
+    }
+  },
+  "cases": [
+    {
+      "tag": "A",
+      "input": "cd0249c4f9576b3069ddb1b41dc96930b316f693e718db03333c09397ff7a28c",
+      "roi": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "nativeRGBA": "6ba17021d565c8ae81bf7cf314feba8cb10f98c2080ff1f6b1489805fab81d65",
+      "state": "7416a7e5d8d1df0f8dae9c24d9a65f04953abb1840a3c32e5fa0cc9f752feedf",
+      "seed": "UNKNOWN",
+      "frame": "UNKNOWN",
+      "settings": [
+        [
+          "Blend\nNormal",
+          "50",
+          "-1.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "-1.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "-1.00",
+          "1.00",
+          "1.00",
+          "1.00"
+        ]
+      ],
+      "metrics": [
+        {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "rgba": "864927b9b1fa36eb695f38f09dcfe048d690ea7ac713ed7b46092f2b0feb2d54",
+          "roi": "8534ae7becfa88717347ec1bd9ffa5751937756d370111c19729ee90283c0c0e"
+        }
+      ],
+      "status": "ROI_EXACT"
+    },
+    {
+      "tag": "AB",
+      "input": "cd0249c4f9576b3069ddb1b41dc96930b316f693e718db03333c09397ff7a28c",
+      "roi": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "nativeRGBA": "d6530f77de081d03dd86fbee8e586b320606c5503a85aac6b356b1d0aa6bcbcf",
+      "state": "de9c9a5bef00266b1a52298a5c1f7bdb682a13e8a1610d016c14e5ae2e990952",
+      "seed": "UNKNOWN",
+      "frame": "UNKNOWN",
+      "settings": [
+        [
+          "Blend\nNormal",
+          "50",
+          "-1.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "-1.00",
+          "0.00",
+          "0.00",
+          "0.00",
+          "-1.00",
+          "1.00",
+          "1.00",
+          "1.00"
+        ],
+        [
+          "Blend\nNormal",
+          "100",
+          "2.00",
+          "2.00",
+          "1.50",
+          "2.00",
+          "2.00",
+          "1.50",
+          "2.00",
+          "2.00",
+          "1.50",
+          "-2.00",
+          "-2.00",
+          "-2.00"
+        ]
+      ],
+      "metrics": [
+        {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "rgba": "97a074b6f824310c9d108ed9bfccc5fc94b5633feacddd51b2d0da3709d79fb9",
+          "roi": "c607cbafef1819f46f1ab75a03edc791bc99afe1b89cf7e9dc59ca259dd35822"
+        }
+      ],
+      "status": "ROI_EXACT"
+    },
+    {
+      "tag": "edge",
+      "input": "8742dacff0cad0f4c7b36f54ea451048d9a24247a09606e06cf6a9cc8bb3b95a",
+      "roi": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "nativeRGBA": "a4b4069d3bdc6e88c00a6ba0bc9a3cf949ac9c584c069d14cb978f559b1e8557",
+      "state": "530fa01893afdbf1e2b4b5650ad9364700e5bf4bdd94fd56f425c3049eb385db",
+      "seed": "UNKNOWN",
+      "frame": "UNKNOWN",
+      "settings": [
+        [],
+        [
+          "Blend\nNormal",
+          "100",
+          "1.00",
+          "1.000",
+          "1.00"
+        ]
+      ],
+      "metrics": [
+        {
+          "mae": 9.398061342592593,
+          "max": 90,
+          "changed": 105792,
+          "rgba": "e1526ef23d78954613c1c9783003290682e536f8aad3128205aa7b04be61737b",
+          "roi": "a03c4b08fd7f712022bc3ef5ee5bbd4e9be3b0e4f17c780e96cb5ada5e3e0f30"
+        },
+        {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "rgba": "0c59bd4279db319c5258ff8ef763af81e17f76eafcad09fd189af6a76d8ebae0",
+          "roi": "3f83a39da99b177ed031e7fc7232d29b59fcfe1a07f6d053d072907de1932785"
+        }
+      ],
+      "status": "ROI_EXACT"
+    },
+    {
+      "tag": "photo",
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "roi": [
+        0,
+        0,
+        480,
+        500
+      ],
+      "nativeRGBA": "5de178ac93b00d0cbbf1a12a1f09a4ee9e0bd69106d3121b03769c943f491e07",
+      "state": "052d5550e270ebc045a1a220645b77266bac1fba2630ee4c1e4f03a6a2be6cd0",
+      "seed": "UNKNOWN",
+      "frame": "UNKNOWN",
+      "settings": [
+        [],
+        [
+          "Blend\nNormal",
+          "100",
+          "1.00",
+          "1.000",
+          "0.00"
+        ]
+      ],
+      "metrics": [
+        {
+          "mae": 3.7792125,
+          "max": 83,
+          "changed": 554689,
+          "rgba": "0664d61c61171617515e0c83d3cf18a0c0e501b65711966de31c66f199f1c059",
+          "roi": "60f7fe38023eb3be67ceca1d8e5f4f24b584ceb15627a2fed64d4589ff78906c"
+        },
+        {
+          "mae": 0.04238611111111111,
+          "max": 1,
+          "changed": 30518,
+          "rgba": "c79a7276a9a303b2a759e7a297b2d8b3a8683e1b7bf35f3944f766d015f5d30d",
+          "roi": "c4db3c603ef6f745cf2655cc54d69f36dcad8278e78b3939e4341b1fcad54f80"
+        }
+      ],
+      "status": "PASS_VISUAL"
+    }
+  ],
+  "decision": "Promote v2 for current #71. New path only for Strength < 0 and Threshold = 1. No migration.",
+  "signatures": [
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 0.3,
+        "Threshold": 1,
+        "Ringing": 0.25
+      },
+      "slots": [
+        {
+          "ref": "preset:solarized print",
+          "slot": "s70af522be962"
+        },
+        {
+          "ref": "preset:richter glitch",
+          "slot": "s78b18af72d94"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 5,
+        "Threshold": 1,
+        "Ringing": 0.54
+      },
+      "slots": [
+        {
+          "ref": "preset:receipt scans",
+          "slot": "se370b7f90510"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 5,
+        "Threshold": 1,
+        "Ringing": 0.28
+      },
+      "slots": [
+        {
+          "ref": "preset:receipt",
+          "slot": "s03be19dc7326"
+        },
+        {
+          "ref": "preset:bad signal",
+          "slot": "s8d6778b52c7b"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 3.68,
+        "Threshold": 0.324,
+        "Ringing": 0.54
+      },
+      "slots": [
+        {
+          "ref": "preset:vintage print",
+          "slot": "sca77221d1fce"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 5,
+        "Threshold": 0.667,
+        "Ringing": 0.53
+      },
+      "slots": [
+        {
+          "ref": "preset:print stamp",
+          "slot": "se5dd23ccc38c"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 3.92,
+        "Threshold": 0.556,
+        "Ringing": 0.28
+      },
+      "slots": [
+        {
+          "ref": "preset:pointillism",
+          "slot": "s1b47f1291430"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 5,
+        "Threshold": 0.785,
+        "Ringing": 0.65
+      },
+      "slots": [
+        {
+          "ref": "preset:stippling",
+          "slot": "scef1941c155e"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 3.17,
+        "Threshold": 0.112,
+        "Ringing": 0.06
+      },
+      "slots": [
+        {
+          "ref": "preset:pastel",
+          "slot": "s34db33659385"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 1.24,
+        "Threshold": 1,
+        "Ringing": 0.2
+      },
+      "slots": [
+        {
+          "ref": "preset:euphoria",
+          "slot": "sdcd1cc65a521"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 5,
+        "Threshold": 1,
+        "Ringing": 0.2
+      },
+      "slots": [
+        {
+          "ref": "preset:acid gradient",
+          "slot": "sc5676e26dd6e"
+        },
+        {
+          "ref": "preset:contour lines",
+          "slot": "s5173620dee4e"
+        },
+        {
+          "ref": "preset:slow shutter",
+          "slot": "saf30f92879e2"
+        },
+        {
+          "ref": "preset:static grain",
+          "slot": "sff5d10b06fae"
+        },
+        {
+          "ref": "preset:static grain",
+          "slot": "s7e32a2fe82ea"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 5,
+        "Threshold": 1,
+        "Ringing": 0.59
+      },
+      "slots": [
+        {
+          "ref": "preset:cyberpunk",
+          "slot": "s0e18d039d74e"
+        },
+        {
+          "ref": "preset:wet paper",
+          "slot": "s98f9421e4301"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": -0.18,
+        "Threshold": 0.556,
+        "Ringing": 0.28
+      },
+      "slots": [
+        {
+          "ref": "preset:kitsch",
+          "slot": "s609cd1bcb968"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": -1,
+        "Threshold": 1,
+        "Ringing": 1
+      },
+      "slots": [
+        {
+          "ref": "preset:kitsch",
+          "slot": "sba9c626bdf65"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 1.77,
+        "Threshold": 1,
+        "Ringing": 1
+      },
+      "slots": [
+        {
+          "ref": "preset:damaged jpeg",
+          "slot": "s69d22e50e815"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 5,
+        "Threshold": 0.448,
+        "Ringing": 0.48
+      },
+      "slots": [
+        {
+          "ref": "preset:glass panes",
+          "slot": "sfe0e18f2e168"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 4.49,
+        "Threshold": 0.977,
+        "Ringing": 0.09
+      },
+      "slots": [
+        {
+          "ref": "preset:interlacing",
+          "slot": "s5e019dedd1a8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 5,
+        "Threshold": 1,
+        "Ringing": 1
+      },
+      "slots": [
+        {
+          "ref": "preset:tv",
+          "slot": "s34c60ab6e557"
+        },
+        {
+          "ref": "preset:rgb hatch",
+          "slot": "s8e7ad18173c9"
+        },
+        {
+          "ref": "preset:static grain",
+          "slot": "s02c242f81d9e"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 0.99,
+        "Threshold": 0.413,
+        "Ringing": 0.1
+      },
+      "slots": [
+        {
+          "ref": "preset:emboss dirt",
+          "slot": "s9d8adee740f1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 5,
+        "Threshold": 1,
+        "Ringing": 0.09
+      },
+      "slots": [
+        {
+          "ref": "preset:static grain",
+          "slot": "s0518ff84e094"
+        }
+      ]
+    },
+    {
+      "params": {
+        "Radius": 2,
+        "Strength": 0.39,
+        "Threshold": 0.713,
+        "Ringing": 0.95
+      },
+      "slots": [
+        {
+          "ref": "preset:static grain",
+          "slot": "s81ae161c5ade"
+        }
+      ]
+    }
+  ],
+  "regression": {
+    "graphs": [
+      "preset:echo",
+      "preset:solarized print",
+      "preset:paper towel print",
+      "preset:faded copy",
+      "preset:receipt scans",
+      "preset:receipt",
+      "preset:riso print",
+      "preset:vintage print",
+      "preset:print stamp",
+      "preset:richter glitch",
+      "preset:pink paint brush",
+      "preset:pointillism",
+      "preset:stippling",
+      "preset:scribble",
+      "preset:pastel",
+      "preset:gameboy camera",
+      "preset:euphoria",
+      "preset:acid gradient",
+      "preset:teal and peach",
+      "preset:cyberpunk",
+      "preset:kitsch",
+      "preset:damaged jpeg",
+      "preset:contour lines",
+      "preset:scribble frames",
+      "preset:bvel wave",
+      "preset:bad signal",
+      "preset:glass panes",
+      "preset:slow shutter",
+      "preset:wet paper",
+      "preset:grunge dither",
+      "preset:bronze vessel",
+      "preset:interlacing",
+      "preset:crumpled paper",
+      "preset:tracing paper",
+      "preset:tv",
+      "preset:emboss dirt",
+      "preset:rgb hatch",
+      "preset:static grain",
+      "raster:bridglanddamnman",
+      "teal:original"
+    ],
+    "fixtures": [
+      "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+      "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+      "be80a98c0a51ba00ff5950d64d4131ef4dd22202b72e7563396e9cbdd9ea1df9"
+    ],
+    "changed": [
+      "preset:kitsch"
+    ],
+    "tests": 34,
+    "paired": [
+      "A0",
+      "AB0",
+      "edge0",
+      "edge1",
+      "photo0",
+      "photo1",
+      "added",
+      "negative",
+      "ring1",
+      "ring0",
+      "undo",
+      "reset",
+      "reopen"
+    ]
+  },
+  "build": {
+    "bytes": 34126557,
+    "sha256": "a70d53edf06f9c84bc98e33a1c9f823db581ad540ff799f4820540a8907af028"
+  },
+  "timingsSeconds": {
+    "captureMatrix": 8.403,
+    "edge": 9.373,
+    "photo": 9.484,
+    "replay": 0.752,
+    "union": 23.646,
+    "tests": 2.345,
+    "build": 1.438,
+    "offlineToResult": 5.502,
+    "webToResult": 5.979
+  },
+  "cpu": {
+    "warmup": 3,
+    "n": 15,
+    "order": "legacy, v2",
+    "node": "v24.22.1",
+    "bench": [
+      {
+        "tag": "edge",
+        "medianMs": [
+          19.914582999999993,
+          3.419999999999959
+        ]
+      },
+      {
+        "tag": "photo",
+        "medianMs": [
+          22.903124999999932,
+          6.586000000000013
+        ]
+      }
+    ]
+  }
+}
