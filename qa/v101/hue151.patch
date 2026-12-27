@@ -1,0 +1,89 @@
+--- a/app/src/graph.js
++++ b/app/src/graph.js
+@@ -56,6 +56,11 @@
+   0: {
+     readable: [2],
+     feature: (_, p) => p.Model === "Oklab" && "saturateGrade",
++  },
++  // CAP151: explicit QA trial only. No Add, Reset or factory opt-in.
++  1: {
++    readable: [2],
++    feature: (_, p) => p.Model === "OKLab" && !p.Light && "hueLightGain",
+   },
+   2: {
+     standard: 2,
+@@ -255,7 +260,7 @@
+   // Preserve historical precedence even for such mixed nodes.
+   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
+   if (id === 20 && !archived) return null;
+-  if (archived && [0, 4, 14, 25, 58, 60, 71, 72].includes(id))
++  if (archived && [0, 1, 4, 14, 25, 58, 60, 71, 72].includes(id))
+     return null;
+   const policy = revisions[id];
+   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
+--- a/app/src/tone.js
++++ b/app/src/tone.js
+@@ -19,7 +19,26 @@
+ );
+ const encode = (v) =>
+   255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
++// Trial: align Hue vs Light to the OKLab angle of sRGB red. Equal
++// endpoints share the wrap tangent. Other curve controls stay unchanged.
++const redAxis = (() => {
++  const [, a, b] = lab(1, 0, 0);
++  return Math.atan2(b, a) / (2 * Math.PI);
++})();
++function lightGain(points) {
++  const n = points.length;
++  if (n < 2) return transfer(points);
++  const shift = ([x, y], dx) => [x + dx, y];
++  return transfer([
++    shift(points[n - 2], -100),
++    ...points,
++    shift(points[1], 100),
++  ]);
++}
+ function labEdit(d, i, p, curves) {
++  // An achromatic pixel has no hue. Never index a hue by floating
++  // residue. Raster's additional Light control keeps its old path.
++  if (p.hueLightGain && d[i] === d[i + 1] && d[i] === d[i + 2]) return;
+   let r = linear[d[i]],
+     g = linear[d[i + 1]],
+     b = linear[d[i + 2]];
+@@ -36,10 +55,21 @@
+     );
+   let angle =
+     (h + (p.Shift * f) / 360 + curves[0][j] / 255 - 0.5) * Math.PI * 2;
+-  let C = (Math.hypot(A, B) * mix(1, p.Saturation, f) * curves[1][j]) / 127.5;
++  const chroma = Math.hypot(A, B);
++  let C = (chroma * mix(1, p.Saturation, f) * curves[1][j]) / 127.5;
+   A = C * Math.cos(angle);
+   B = C * Math.sin(angle);
+-  L *= p.Light * f + curves[2][j] / 127.5;
++  if (p.hueLightGain) {
++    // Empirical envelope from the CAP151 A near-neutral patches.
++    const t = clamp((chroma - 0.004) / 0.031);
++    const k = Math.round(((h - redAxis + 1) % 1) * 255);
++    const gain = mix(1, curves[2][k] / 127.5, t * t * (3 - 2 * t));
++    // Scaling all three cube roots gives a common linear RGB gain.
++    const scale = Math.cbrt(gain);
++    L *= scale;
++    A *= scale;
++    B *= scale;
++  } else L *= p.Light * f + curves[2][j] / 127.5;
+   l = (L + 0.39633778 * A + 0.21580376 * B) ** 3;
+   m = (L - 0.10556135 * A - 0.06385417 * B) ** 3;
+   s = (L - 0.08948418 * A - 1.29148555 * B) ** 3;
+@@ -709,7 +739,11 @@
+   }
+   const curves =
+     id === 1
+-      ? [p.HueVsHue, p.HueVsSaturation, p.HueVsLight].map(transfer)
++      ? [
++          transfer(p.HueVsHue),
++          transfer(p.HueVsSaturation),
++          p.hueLightGain ? lightGain(p.HueVsLight) : transfer(p.HueVsLight),
++        ]
+       : null;
+   const lut =
+     id === 11
