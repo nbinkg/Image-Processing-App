@@ -4,6 +4,7 @@ const paper =
   dust = "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
   lines = "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c";
 const prefix = "stock:sha256:";
+export const displacementPaper = prefix + paper;
 export const isStock = (key) =>
   typeof key === "string" && key.startsWith("stock:");
 export const mixFiles = Object.freeze({

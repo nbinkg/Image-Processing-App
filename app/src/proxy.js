@@ -44,6 +44,13 @@ export function draftParams(id, p, ratio) {
 
 // Paper Scan already derives its texture pitch from the short side.
 export function scaleDraftLength(l, key) {
+  if (
+    l.id === 44 &&
+    l.operatorVersion === 2 &&
+    l.params.Map === "Scan" &&
+    key === "Amount"
+  )
+    return false;
   return !(
     key === "Scale" &&
     ([44, 65, 75].includes(l.id) || (l.id === 61 && !l.legacy9))

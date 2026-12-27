@@ -38,8 +38,17 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   const stock = slots.filter((s) => s.id === 75 && s.role === "Scan");
   assert.equal(stock.length, 6);
   assert.ok(stock.every((s) => s.marker === "4" && !s.material));
-  assert.equal(materials.length + stock.length, 95);
-  assert.equal(new Set(materials.map((s) => s.ref)).size, 50);
+  const maps = slots.filter((s) => s.id === 44 && s.role === "Scan");
+  assert.deepEqual(
+    maps.map((s) => [s.slot, s.marker]),
+    [["se085599ffd45", "2"]],
+  );
+  assert.equal(materials.length + stock.length + maps.length, 95);
+  assert.equal(new Set(materials.map((s) => s.ref)).size, 49);
+  assert.equal(
+    new Set([...materials, ...stock, ...maps].map((s) => s.ref)).size,
+    50,
+  );
   for (const ref of [
     "preset:echo",
     "preset:teal and peach",

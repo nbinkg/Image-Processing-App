@@ -743,7 +743,64 @@ function scanPaper(d, w, h, p) {
   return o;
 }
 
+// XY displacement reads one quantized, curved luminance field. Both
+// components are proportions of the canvas, not lengths in source pixels.
+// Angle is Raster's optional rotation of the normalized (1,1) vector.
+function scanXY(d, w, h, p, scan) {
+  if (!scan) throw Error("Relink scan");
+  const sample = mixSampler(scan, w, h, { ...p, mipUnorm: true }),
+    table = Uint8Array.from(transfer(p.MapCurve), Math.round),
+    cos = Math.cos(p.Angle * rad),
+    sin = Math.sin(p.Angle * rad),
+    dx = (cos - sin) * w * 0.1 * p.Amount,
+    dy = (cos + sin) * h * 0.1 * p.Amount,
+    out = d.slice();
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      const t = sample(x + 0.5, y + 0.5);
+      if (!t || !t[3]) continue;
+      const l = 0.299 * t[0] + 0.587 * t[1] + 0.114 * t[2],
+        z =
+          ((table[Math.min(255, Math.floor((l * 256) / 255))] / 255 - 0.5) *
+            t[3]) /
+          255,
+        u = clamp(x + dx * z, w - 1),
+        v = clamp(y + dy * z, h - 1);
+      // The zero-amount grid still softens in the outer 8px on the short side. Clamp
+      // the centre first, then combine the axial neighbours in linear light.
+      const edge = clamp(
+          1 -
+            (Math.min(w, h) / 8) *
+              Math.min(u / w, (w - 1 - u) / w, v / h, (h - 1 - v) / h),
+        ),
+        a = (edge * edge * (3 - 2 * edge)) / 5;
+      for (let k = 0; k < 3; k++) {
+        const center = channelAt(d, w, h, u, v, k, d[i + k]);
+        if (!a) {
+          out[i + k] = center;
+          continue;
+        }
+        const sum =
+          decodeLight(channelAt(d, w, h, u - 1, v, k, d[i + k])) +
+          decodeLight(channelAt(d, w, h, u + 1, v, k, d[i + k])) +
+          decodeLight(channelAt(d, w, h, u, v - 1, k, d[i + k])) +
+          decodeLight(channelAt(d, w, h, u, v + 1, k, d[i + k]));
+        const light = (1 - 4 * a) * decodeLight(center) + a * sum;
+        out[i + k] =
+          255 *
+          (light <= 0.0031308
+            ? 12.92 * light
+            : 1.055 * light ** (1 / 2.4) - 0.055);
+      }
+    }
+  return out;
+}
+function decodeLight(c) {
+  return c <= 10.31475 ? c / 3294.6 : ((c + 14.025) / 269.025) ** 2.4;
+}
+
 export function spatial(id, d, w, h, p, base, assets, blend, progress) {
+  if (id === 44 && p.scanXY) return scanXY(d, w, h, p, assets?.[p.Scan]);
   if (id === 28 && !p.legacy9) return tape(d, w, h, p);
   if (id === 42 && !p.legacy10) return glass(d, w, h, p, progress);
   if (id === 40 && !p.legacy10) {

@@ -51,6 +51,7 @@ import {
   timeline,
   resetOperator,
   operatorFlags,
+  scanTravel,
   mask,
   modes,
   validate,
@@ -2653,6 +2654,8 @@ import { toolTabs, included } from "./inspector.js";
 // Keep the broad storage contract for saved Raster controls. A fresh
 // instrument uses the observed panel travel, including normalized dispersion.
 function panelControl(l, key, c) {
+  if (l.id === 44 && key === "Amount" && operatorFlags(l)?.scanXY)
+    return scanTravel;
   if (l.id === 13) {
     if (operatorFlags(l)?.thresholdInk) {
       if (key === "Distance") return { ...c, unit: "/255" };

@@ -215,3 +215,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP129 · Layer Mix 75
 
 [Đối chứng và hồi quy](../../../../qa/v101/capture129.md). Web và HTML dùng chung ba stock được phép phân phối, v4 cho sáu slot mới. 22 cặp PNG khớp RGBA. 21 PNG cũ và 4 prefix/full mới xác định Receipt 13-ui6 cải thiện, Paper Towel Print còn lệch từ Displacement. Không thay operator khác.
+
+### CAP130 · Displacement 44
+
+[Đối chứng và giới hạn](../../../../qa/v101/capture130.md). V2 cho một slot 9-ui4, dùng lại JPEG có SHA 519c6051. Kiểm 15 slot, 72 lượt mở project cũ và 12 cặp PNG Chrome. Chart full và ảnh thật solo đạt thị giác tại 0.36. Nét 1 px ở 1.08 còn chênh sáng cục bộ. Các slot khác giữ nguyên.

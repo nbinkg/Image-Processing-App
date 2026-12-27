@@ -1,4 +1,4 @@
-import { knownMix, stockRevision } from "./mixStock.js";
+import { displacementPaper, knownMix, stockRevision } from "./mixStock.js";
 import {
   defaults,
   specs,
@@ -114,6 +114,10 @@ const revisions = {
     readable: [2],
     feature: (_, p) => p.Samples === 3 && !p.Box && "centeredZoom",
   },
+  44: {
+    readable: [2],
+    feature: (v, p) => v === 2 && p.Map === "Scan" && "scanXY",
+  },
   72: { standard: 2, readable: [2], feature: () => "gaussianSigma" },
   75: {
     standard: 2,
@@ -136,9 +140,11 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
     return {};
   if ((id === 7 || id === 25 || id === 72) && wrapper.archived) return {};
   const version =
-    id === 75 && params?.Source === "Scan" && knownMix(params.Scan)
-      ? stockRevision
-      : revisions[id]?.standard;
+    id === 44 && params?.Map === "Scan" && params.Scan === displacementPaper
+      ? 2
+      : id === 75 && params?.Source === "Scan" && knownMix(params.Scan)
+        ? stockRevision
+        : revisions[id]?.standard;
   // A pinned revision different from the standard is supplied by the
   // wrapper. Inserting a default first changes its serialized key order
   // and invalidates existing capture manifests even after the override.
@@ -212,10 +218,21 @@ export function operatorFlags({
     return { dither4: true, dither5: true };
   return feature ? { [feature]: true } : null;
 }
+// The scanned XY revision uses dimensionless travel. Old nodes keep px.
+export const scanTravel = {
+  type: "number",
+  min: 0,
+  max: 10,
+  step: 0.01,
+  unit: "",
+  value: 1,
+};
+const scanDefaults = { Amount: scanTravel.value, Angle: 0 };
 export function resetOperator(node) {
   // An explicit reset on a reviewed archive keeps its stock identity.
   // Never infer a stock from a name or a slot in an unmarked saved graph.
   const prior = node.operatorVersion;
+  const xy = node.id === 44 && operatorFlags(node)?.scanXY && node.params.Scan;
   const scan =
     node.id === 75 &&
     (prior === 3 || prior === stockRevision) &&
@@ -233,6 +250,10 @@ export function resetOperator(node) {
   if (portra)
     Object.assign(node.params, { GrainStock: portra800, RelativeScale: false });
   Object.assign(node, operatorRevision(node.id, node));
+  if (xy) {
+    node.operatorVersion = prior;
+    Object.assign(node.params, scanDefaults, { Map: "Scan", Scan: xy });
+  }
   if (scan) {
     node.operatorVersion = prior;
     Object.assign(node.params, { Source: "Scan", Scan: scan });
@@ -259,6 +280,9 @@ export const layer = (id, params = {}, wrapper = {}) => ({
         : defaults(id)),
     ...(id === 72 && !operatorRevision(id, wrapper).operatorVersion
       ? { Radius: 2 }
+      : {}),
+    ...(id === 44 && operatorRevision(id, wrapper, params).operatorVersion === 2
+      ? scanDefaults
       : {}),
     ...params,
   },
@@ -485,13 +509,17 @@ export function validate(g) {
       for (let [k, v] of Object.entries(c))
         check(
           valid(
-            l.id === 7 && k === "Gamma" && !l.operatorVersion
-              ? { ...v, min: 0.1, max: 3 }
-              : l.id === 20 && k === "GrainStock"
-                ? grainControl(l, v)
-                : l.legacy10 && l.id === 28 && k === "Wobble"
-                  ? { ...v, max: 100 }
-                  : v,
+            l.id === 44 && k === "Amount" && l.operatorVersion === 2
+              ? operatorFlags(l)?.scanXY
+                ? scanTravel
+                : { ...v, step: 0.01 }
+              : l.id === 7 && k === "Gamma" && !l.operatorVersion
+                ? { ...v, min: 0.1, max: 3 }
+                : l.id === 20 && k === "GrainStock"
+                  ? grainControl(l, v)
+                  : l.legacy10 && l.id === 28 && k === "Wobble"
+                    ? { ...v, max: 100 }
+                    : v,
             l.params[k],
           ),
           l.name + " / " + k,

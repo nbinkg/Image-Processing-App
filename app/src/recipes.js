@@ -1,4 +1,4 @@
-import { factoryScan, stockRevision } from "./mixStock.js";
+import { displacementPaper, factoryScan, stockRevision } from "./mixStock.js";
 import { ditherSettings } from "./dither.js";
 import contract from "./recipe-settings.json" with { type: "json" };
 import {
@@ -108,11 +108,28 @@ export function resolveFactory(ref, book = contract, action = "add") {
         : id === 76 && instance
           ? { ...priorNoiseDefaults, ...params }
           : params;
+    // CAP130: verified instance and map endpoints. Keep the historical
+    // procedural definition in the book for snapshots and older projects.
+    const displacement =
+      id === 44 && slot === "se085599ffd45" && instance === "9-ui4"
+        ? {
+            Map: "Scan",
+            Scan: displacementPaper,
+            Fit: "Fill",
+            Zoom: 1,
+            Amount: 0.36,
+            Angle: 0,
+            MapCurve: [
+              [0, 44.64],
+              [100, 58.04],
+            ],
+          }
+        : null;
     const node = factoryScan(
-      layer(id, resolved, {
+      layer(id, displacement ? { ...resolved, ...displacement } : resolved, {
         ...state,
         ...(instance ? { slot } : {}),
-        ...(material ? { material } : {}),
+        ...(material && !displacement ? { material } : {}),
       }),
     );
     const stock = node.id === 75 && node.operatorVersion === stockRevision;
@@ -123,6 +140,9 @@ export function resolveFactory(ref, book = contract, action = "add") {
           semantic: operator + "/" + k,
           value,
           source:
+            (displacement && Object.hasOwn(displacement, k)
+              ? "CAP130_SCAN_XY"
+              : undefined) ??
             (stock && ["Source", "Scan", "Low", "Shoulder"].includes(k)
               ? "CAP129_STOCK_SCAN"
               : undefined) ??
@@ -164,7 +184,7 @@ export function resolveFactory(ref, book = contract, action = "add") {
       material: node.material,
       palette: s.palette,
     });
-    if (stock) return node;
+    if (stock || displacement) return node;
     for (let warning of s.warnings ?? [])
       warnings.push({
         slot,

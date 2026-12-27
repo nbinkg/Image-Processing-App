@@ -89,3 +89,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP129 · verification
 
 [Layer Mix 75](../../qa/v101/capture129.md). Đã kiểm web và HTML chính, build không cần dữ liệu private. 180 snapshot HEAD và 20 graph v3 giữ RGBA. 16 test mục tiêu qua, kiểm 66 slot. Contour Lines còn sai khác ở ngưỡng trắng và 48 slot có file nhưng chưa đủ đối chứng.
+
+### CAP130 · verification
+
+[Displacement #44](../../qa/v101/capture130.md). JPEG cũ, v2 cho 9-ui4 mới. 4 PNG dùng lại và 8 PNG mới. MAE khi dùng cùng prefix 2.106 → 0.034, full chart 2.244 → 0.161. 5 test scoped, 72/72 snapshot giữ RGBA, 12 cặp web/offline khớp. Chưa xác minh native 14 slot khác. Grid 1.08 NEAR.

@@ -177,6 +177,19 @@ export function checkCatalog(onlyId) {
             s.observed.distance
           ];
         }
+        if (id === 44 && slot === "se085599ffd45")
+          Object.assign(expected, {
+            Map: "Scan",
+            Scan: "stock:sha256:" + mixSlots.s35143f7801d4.sha,
+            Fit: "Fill",
+            Zoom: 1,
+            Amount: 0.36,
+            Angle: 0,
+            MapCurve: [
+              [0, 44.64],
+              [100, 58.04],
+            ],
+          });
         if (id === 75 && mixSlots[slot]) {
           const { sha, ...gate } = mixSlots[slot];
           Object.assign(expected, {
@@ -205,7 +218,7 @@ export function checkCatalog(onlyId) {
         add = isolation(
           archivedStock
             ? graphAPI.layer(id, p, { archived: true })
-            : id === 75
+            : id === 75 || id === 44
               ? graphAPI.layer(id, p)
               : fresh(id),
           l,

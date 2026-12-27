@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { sha } from "../scripts/capture/paper.js";
 import { scanKeys } from "../app/src/mixStock.js";
 import { graph, layer, pack, unpack } from "../app/src/graph.js";
-const dir = ".private/cap129/",
+const displacement = process.argv.includes("--displacement");
+const dir = ".private/cap130/",
   bytes = fs.readFileSync(".private/capture/mix128-overlay/raster-holdout.png");
 fs.mkdirSync(dir, { recursive: true });
 const web = process.argv.includes("--web");
@@ -162,7 +163,12 @@ try {
   assert.equal(scanKeys(g, true).length, 1);
   assert.deepEqual(doc.assets, {});
   const previous = JSON.parse(fs.readFileSync(".private/cap128/offline.json"));
-  assert.equal(result, previous.factory);
+  const xy = g.layers[0].layers[1];
+  assert.equal(xy.id, 44);
+  assert.equal(xy.operatorVersion, 2);
+  assert.equal(xy.params.Amount, 0.36);
+  assert.equal(xy.params.Scan, scanKeys(g, true)[0]);
+  assert.notEqual(result, previous.factory);
   const preset = JSON.parse(await download("#savepreset"));
   assert.ok(!preset.assets);
   await p.click("#undo");
@@ -177,106 +183,162 @@ try {
   await load("#loadpreset", preset);
   await p.waitForSelector("#layers [data-op=fold]");
   await check("preset", result);
-  const ops = g.layers[0].layers.filter((l) => l.id === 75);
-  const op = ops[0];
-  for (const [tag, layers] of [
-    ["pair", ops],
-    ["overlay", [op]],
-    ["multiply", [ops[1]]],
-  ]) {
-    await open(pack(graph(layers), { ...source, name: tag + ".png" }));
-    await check(tag);
-    if (tag === "overlay") assert.equal(rows[tag], previous.overlay);
-  }
-  const { resolveFactory } = await import("../app/src/recipes.js");
+  // Restore the pre-CAP130 layer. Keep the original factory golden.
+  const legacy = structuredClone(g);
+  const book = JSON.parse(fs.readFileSync("app/src/recipe-settings.json"));
+  const old = book.presets["preset:paper towel print"].slots[xy.slot];
+  legacy.layers[0].layers[1] = layer(44, old.params, {
+    ...old.wrapper,
+    slot: old.slot,
+    material: old.material,
+  });
+  await open(pack(legacy, { ...source, name: "legacy44.png" }));
+  await check("legacy44", previous.factory);
+  if (displacement) {
+    const metrics = JSON.parse(fs.readFileSync(dir + "results.json"));
+    assert.equal(result, metrics.find((r) => r.tag === "full").after.rgba);
+    for (const tag of ["grid", "photo"]) {
+      const b = fs.readFileSync(
+        ".private/capture/disp130-" + tag + "/raster-holdout.png",
+      );
+      await open(
+        pack(graph([xy]), {
+          name: tag + ".png",
+          data: "data:image/png;base64," + b.toString("base64"),
+        }),
+      );
+      const rgba = await check(
+        tag,
+        metrics.find((r) => r.tag === tag + "-a36").after.rgba,
+      );
+      if (tag === "photo") continue;
+      await p.click("#layers [data-op=select]");
+      const amount = p.locator(
+        'input[type=number][data-field="params.Amount"]',
+      );
+      assert.equal(+(await amount.inputValue()), 0.36);
+      await amount.fill("1.08");
+      await amount.press("Enter");
+      await check(
+        "edit44",
+        metrics.find((r) => r.tag === "grid-a108").after.rgba,
+      );
+      await p.click("#undo");
+      await check("restore44", rgba);
+      await p.click("#layers [data-op=select]");
+      await p.click("[data-op=reset]");
+      await ready();
+      const reset = unpack(await save()).g.layers[0];
+      assert.equal(reset.params.Scan, xy.params.Scan);
+      assert.equal(reset.operatorVersion, 2);
+      await check("reset44");
+    }
+  } else {
+    const ops = g.layers[0].layers.filter((l) => l.id === 75);
+    const op = ops[0];
+    for (const [tag, layers] of [
+      ["pair", ops],
+      ["overlay", [op]],
+      ["multiply", [ops[1]]],
+    ]) {
+      await open(pack(graph(layers), { ...source, name: tag + ".png" }));
+      await check(tag);
+      if (tag === "overlay") assert.equal(rows[tag], previous.overlay);
+    }
+    const { resolveFactory } = await import("../app/src/recipes.js");
 
-  for (const [tag, ref] of [
-    ["dot", "dot matrix"],
-    ["receipt", "receipt"],
-    ["contour", "contour lines"],
-    ["bvel", "bvel wave"],
-  ]) {
-    const stock = resolveFactory("preset:" + ref).node.layers.find(
-      (l) => l.id === 75 && l.operatorVersion === 4,
+    for (const [tag, ref] of [
+      ["dot", "dot matrix"],
+      ["receipt", "receipt"],
+      ["contour", "contour lines"],
+      ["bvel", "bvel wave"],
+    ]) {
+      const stock = resolveFactory("preset:" + ref).node.layers.find(
+        (l) => l.id === 75 && l.operatorVersion === 4,
+      );
+      assert.ok(stock);
+      await open(pack(graph([stock]), { ...source, name: tag + ".png" }));
+      await check(tag);
+    }
+
+    const receipt = resolveFactory("preset:receipt").node.layers.find(
+      (l) => l.operatorVersion === 4 && l.id === 75,
     );
-    assert.ok(stock);
-    await open(pack(graph([stock]), { ...source, name: tag + ".png" }));
-    await check(tag);
+    await open(
+      pack(graph([{ ...receipt, operatorVersion: 3 }]), {
+        ...source,
+        name: "savedV3.png",
+      }),
+    );
+    await check("legacyV3", previous.receipt);
+    const photo = fs.readFileSync(
+      ".private/capture/mix128-receiptPhoto/raster-holdout.png",
+    );
+    await open(
+      pack(graph([receipt]), {
+        name: "receiptPhoto.png",
+        data: "data:image/png;base64," + photo.toString("base64"),
+      }),
+    );
+    await check("receiptPhoto");
+    await open(pack(graph([op]), { ...source, name: "single.png" }));
+    const solo = await check("solo");
+    await p.click("#layers [data-op=select]");
+    await p.click("[data-op=reset]");
+    await ready();
+    const reset = unpack(await save()).g.layers[0];
+    assert.equal(reset.params.Scan, op.params.Scan);
+    assert.equal(reset.operatorVersion, 4);
+    await check("reset");
+    await p.click("#undo");
+    await check("restore", solo);
+    await p.click("#layers [data-op=select]");
+    await p.keyboard.press("Delete");
+    await check("delete", base);
+    await p.click("#undo");
+    await check("undelete", solo);
+    const custom = pack(
+      graph([layer(75, { Source: "Scan", Scan: "uuid-custom", Mix: 1 })]),
+      { ...source, name: "custom.png" },
+    );
+    await load("#open", custom);
+    const tile = Buffer.from(
+      encode({
+        width: 3,
+        height: 1,
+        data: new Uint8Array([
+          30, 25, 250, 255, 180, 201, 13, 128, 252, 80, 10, 255,
+        ]),
+      }),
+    );
+    await load("#chooseScan", tile, "mine.png");
+    await p.waitForFunction(
+      () => document.querySelector("#filename").textContent === "custom.png",
+    );
+    await ready();
+    const embedded = await save();
+    assert.equal(
+      embedded.assets["uuid-custom"].data,
+      "data:image/png;base64," + tile.toString("base64"),
+    );
+    const customHash = await check("custom");
+    assert.notEqual(customHash, base);
+    embedded.source.name = "reopened.png";
+    await open(embedded);
+    await check("embedded", customHash);
   }
-
-  const receipt = resolveFactory("preset:receipt").node.layers.find(
-    (l) => l.operatorVersion === 4 && l.id === 75,
-  );
-  await open(
-    pack(graph([{ ...receipt, operatorVersion: 3 }]), {
-      ...source,
-      name: "savedV3.png",
-    }),
-  );
-  await check("legacyV3", previous.receipt);
-  const photo = fs.readFileSync(
-    ".private/capture/mix128-receiptPhoto/raster-holdout.png",
-  );
-  await open(
-    pack(graph([receipt]), {
-      name: "receiptPhoto.png",
-      data: "data:image/png;base64," + photo.toString("base64"),
-    }),
-  );
-  await check("receiptPhoto");
-  await open(pack(graph([op]), { ...source, name: "single.png" }));
-  const solo = await check("solo");
-  await p.click("#layers [data-op=select]");
-  await p.click("[data-op=reset]");
-  await ready();
-  const reset = unpack(await save()).g.layers[0];
-  assert.equal(reset.params.Scan, op.params.Scan);
-  assert.equal(reset.operatorVersion, 4);
-  await check("reset");
-  await p.click("#undo");
-  await check("restore", solo);
-  await p.click("#layers [data-op=select]");
-  await p.keyboard.press("Delete");
-  await check("delete", base);
-  await p.click("#undo");
-  await check("undelete", solo);
-  const custom = pack(
-    graph([layer(75, { Source: "Scan", Scan: "uuid-custom", Mix: 1 })]),
-    { ...source, name: "custom.png" },
-  );
-  await load("#open", custom);
-  const tile = Buffer.from(
-    encode({
-      width: 3,
-      height: 1,
-      data: new Uint8Array([
-        30, 25, 250, 255, 180, 201, 13, 128, 252, 80, 10, 255,
-      ]),
-    }),
-  );
-  await load("#chooseScan", tile, "mine.png");
-  await p.waitForFunction(
-    () => document.querySelector("#filename").textContent === "custom.png",
-  );
-  await ready();
-  const embedded = await save();
-  assert.equal(
-    embedded.assets["uuid-custom"].data,
-    "data:image/png;base64," + tile.toString("base64"),
-  );
-  const customHash = await check("custom");
-  assert.notEqual(customHash, base);
-  embedded.source.name = "reopened.png";
-  await open(embedded);
-  await check("embedded", customHash);
   assert.deepEqual(errors, []);
   if (web) {
-    const other = JSON.parse(fs.readFileSync(dir + "offline.json"));
+    const other = JSON.parse(
+      fs.readFileSync(
+        dir + (displacement ? "offline.json" : "mix-offline.json"),
+      ),
+    );
     for (const tag of Object.keys(rows.memory))
       assert.equal(rows[tag], other[tag], tag);
   }
   fs.writeFileSync(
-    dir + (web ? "web.json" : "offline.json"),
+    dir + (displacement ? "" : "mix-") + (web ? "web.json" : "offline.json"),
     JSON.stringify(rows, null, 2),
   );
 } catch (e) {

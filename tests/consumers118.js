@@ -10,7 +10,8 @@ import assert from "node:assert/strict";
 import originals from "../app/src/originals.json" with { type: "json" };
 const ids = process.argv.slice(3).map(Number);
 // A target outside this wave may still share a preset with the new operators.
-const mixWave = ids.includes(75),
+const displacementWave = ids.includes(44),
+  mixWave = ids.includes(75),
   assets = {};
 if (mixWave) {
   const { mixFiles } = await import("../app/src/mixStock.js");
@@ -23,6 +24,7 @@ const filmWave = ids.includes(20);
 const gaussianWave = ids.includes(72);
 const levelsWave = ids.includes(7);
 const paperWave =
+  displacementWave ||
   mixWave ||
   gaussianWave ||
   levelsWave ||
@@ -37,32 +39,36 @@ if (paperWave) {
   );
 }
 if (paperWave) await (await import("../scripts/capture/stock121.js")).stocks();
-const head = mixWave
-    ? "9209452a3eba88a5dbb46df99aa1aa8c565b96ee"
-    : gaussianWave
-      ? "dd00afcbfdb1fad5e477800bf74b9496b97f7f9e"
-      : levelsWave
-        ? "b61fe4e947e557e6fcb7f8eebc49f74fbce337e9"
-        : filmWave
-          ? "5841034abb605820892329cdbfeca7f6415e1a01"
-          : paperWave
-            ? "386387a5b31f499819da0f950dd1c78759b80a05"
-            : printWave
-              ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
-              : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
-  root = mixWave
-    ? ".private/cap129/head/"
-    : gaussianWave
-      ? ".private/cap127/head/"
-      : levelsWave
-        ? ".private/cap126/head/"
-        : filmWave
-          ? ".private/cap125/head/"
-          : paperWave
-            ? ".private/cap124/head/"
-            : printWave
-              ? ".private/cap120/head/"
-              : ".private/cap119/head/";
+const head = displacementWave
+    ? "c3ff49443dfc77004674ad53e7574e5c343d3bb4"
+    : mixWave
+      ? "9209452a3eba88a5dbb46df99aa1aa8c565b96ee"
+      : gaussianWave
+        ? "dd00afcbfdb1fad5e477800bf74b9496b97f7f9e"
+        : levelsWave
+          ? "b61fe4e947e557e6fcb7f8eebc49f74fbce337e9"
+          : filmWave
+            ? "5841034abb605820892329cdbfeca7f6415e1a01"
+            : paperWave
+              ? "386387a5b31f499819da0f950dd1c78759b80a05"
+              : printWave
+                ? "8baada8997c288f8ecfbed2b42cd8cbe7eae0be4"
+                : "b8cc5c2905ef8c6e798b6b46630290d58442ce9d",
+  root = displacementWave
+    ? ".private/cap130/head/"
+    : mixWave
+      ? ".private/cap129/head/"
+      : gaussianWave
+        ? ".private/cap127/head/"
+        : levelsWave
+          ? ".private/cap126/head/"
+          : filmWave
+            ? ".private/cap125/head/"
+            : paperWave
+              ? ".private/cap124/head/"
+              : printWave
+                ? ".private/cap120/head/"
+                : ".private/cap119/head/";
 for (const entry of execFileSync("git", ["ls-tree", "-r", head, "app/src"], {
   encoding: "utf8",
 })
@@ -99,6 +105,11 @@ if (paperWave) {
     })),
     decodeStock,
   );
+}
+if (displacementWave) {
+  const { decodeMix } = await import("../scripts/capture/mixStock.js");
+  for (const dir of ["../", "../" + root])
+    await (await import(dir + "app/src/mixStock.js")).prepareMix(decodeMix);
 }
 const rows = [];
 const fixtures = [...inputs, fixture(96, 81, 1), fixture(113, 85, 2)];
@@ -140,6 +151,20 @@ for (const { node, ref } of [
   const scope = [];
 
   for (const [i, l] of restored.layers[0].layers.entries()) {
+    if (
+      (displacementWave || mixWave) &&
+      l.id === 44 &&
+      l.slot === "se085599ffd45"
+    ) {
+      const oldNode = node.layers[i];
+      assert.equal(l.operatorVersion, 2);
+      assert.equal(l.slot, oldNode.slot);
+      if (displacementWave) scope.push(l.slot);
+      else current.layers[0].layers[i] = oldNode; // isolate the older 75 wave
+      restored.layers[0].layers[i] = oldNode;
+      continue;
+    }
+    if (displacementWave) continue;
     if (mixWave) {
       if (l.id === 75 && l.operatorVersion === 4) {
         const oldNode = node.layers[i];
@@ -260,6 +285,11 @@ for (const { node, ref } of [
   }
   rows.push(row);
 }
+if (displacementWave)
+  assert.deepEqual(
+    rows.flatMap((r) => r.scope),
+    ["se085599ffd45"],
+  );
 if (mixWave) {
   assert.equal(rows.flatMap((r) => r.scope).length, 6);
   assert.equal(rows.filter((r) => r.scope.length).length, 5);
