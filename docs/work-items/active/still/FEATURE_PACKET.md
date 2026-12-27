@@ -295,3 +295,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP149 · Hue Curves và Contour Lines
 
 [Đối chứng](../../../../qa/v101/capture149.md). #1 HOLD vì chọn đúng Model vẫn sai màu. #75 xác minh hai độ mềm nguồn và holdout. Chỉ fresh 83-ui3 dùng stock có sẵn cùng SourceLowSoftness. Đã kiểm 26 test, graph cũ và 17 cặp PNG tải thật.
+
+## CAP150 · QA lịch sử và release
+
+[Đối chứng](../../../../qa/v101/capture150.md). Đã khôi phục fixture CAP110 và Bloom, kiểm 17 slot stock theo SHA, phân loại tham số không có widget và khóa lại nguồn CAP149. 311/311 test, 25 lệnh workflow thành công tại local sau sửa. Còn theo dõi một phép lặp tùy chọn Luma trên Node. Chưa chạy lại GitHub.

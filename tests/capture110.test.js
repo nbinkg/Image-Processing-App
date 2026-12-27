@@ -168,6 +168,11 @@ test("White consumers and original Teal retain saved pixels under matching font 
         l.params.Boost = 1;
       }
       if (l.id === 11 && l.params.Stops.length > 1) {
+        // CAP110 stored these defaults even for slots driven by Stops.
+        const old = book.presets[ref].slots[l.slot].params;
+        l.params.Shadows = old.Shadows ?? "#15214a";
+        l.params.Middle = old.Middle ?? "#ff4669";
+        l.params.Highlights = old.Highlights ?? "#ffb760";
         l.params.Stops.forEach((s, i, a) => {
           s.at = i / (a.length - 1);
           s.mode = "Linear";
@@ -204,7 +209,8 @@ test("White consumers and original Teal retain saved pixels under matching font 
     }
     // Pre-CAP119 White consumers had unmarked gradients and paper Fill.
     for (const l of prior.layers) {
-      if (l.id === 2 || l.id === 72) delete l.operatorVersion;
+      // 9c9d1d9 predates the #71, #14 and #4 v2 markers too.
+      if ([2, 4, 14, 71, 72].includes(l.id)) delete l.operatorVersion;
       if (l.id === 11 || l.id === 13) delete l.operatorVersion;
       if (l.id === 13) l.params.Mode = "Fill";
     }

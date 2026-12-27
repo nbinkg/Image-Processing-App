@@ -125,9 +125,36 @@ try {
     };
     const doc = pack(graph([layer(id, params)]), src);
     const current = Buffer.from(JSON.stringify(doc));
+    // 73269d2 saved the complete parameter block. Removing today's marker
+    // alone would mix v4 Bloom defaults into the unmarked Screen path.
+    if (id === 24) {
+      doc.layers[0].params = {
+        Threshold: 160,
+        Radius: 12,
+        Intensity: 1,
+        Knee: 0,
+        Boost: 1,
+        BackgroundGain: 1,
+        Spread: 0,
+        Composite: "Screen",
+        Tonemapper: "Clip",
+        ...params,
+      };
+      // The original revised fixture was v3. Exercise it separately from
+      // the current Add defaults used by the fresh project below.
+      doc.layers[0].operatorVersion = 3;
+      await open(Buffer.from(JSON.stringify(doc)));
+      await check(now, width, height);
+    }
+    if (id === 30) doc.layers[0].params.Pattern = "Bayer";
     doc.layers[0].operatorVersion = priorVersion;
     await open(Buffer.from(JSON.stringify(doc)));
     const oldPixels = await check(prior, width, height);
+    if (id === 24)
+      assert.deepEqual(
+        oldPixels,
+        Array.from(data, (_, i) => (i % 4 === 3 ? 255 : prior)),
+      );
     assert.equal(
       JSON.parse(await download("#save")).layers[0].operatorVersion,
       priorVersion,

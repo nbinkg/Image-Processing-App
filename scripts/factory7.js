@@ -126,9 +126,23 @@ for (const { ref, id } of [...specs, ...recipes]) {
     const changed = [];
     for (const [k, f] of Object.entries(t.fields)) {
       const control = specs[l.id].controls[k];
-      f.gate = !visible(control, l.params)
-        ? "HIDDEN"
-        : (inactive(l.id, k, l.params) ?? "ACTIVE");
+      if (control) {
+        f.gate = !visible(control, l.params)
+          ? "HIDDEN"
+          : (inactive(l.id, k, l.params) ?? "ACTIVE");
+      } else {
+        // resolveFactory already validated the revision and bounds. These
+        // serialized parameters have no inspector visibility predicate.
+        const internal = {
+          24: ["ToneIndex", "UnresolvedTone"],
+          44: ["MapBlur"],
+          65: ["TextureInfluence"],
+          75: ["UnderShoulder", "SourceLowSoftness"],
+        };
+        assert.ok(internal[l.id]?.includes(k), `${ref} / ${l.slot} / ${k}`);
+        assert.deepEqual(f.value, l.params[k]);
+        f.gate = "ENGINE_ONLY";
+      }
       if (
         old &&
         JSON.stringify(legacy[j]?.params[k]) !== JSON.stringify(l.params[k])

@@ -169,3 +169,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP149 · Layer Mix và Hue Curves
 
 [Báo cáo](../../qa/v101/capture149.md) · [Ledger](../../qa/v101/ledger149.json). Đã bật ngưỡng nguồn dưới độc lập tại x=0 cho Contour 83-ui3, v4. Chart A/B và holdout đạt thị giác solo. HSV vẫn là mặc định #1. Bốn slot thiếu OKLab giữ HOLD sau đối chứng Torn. Chrome và Node lệch tại 21 mức xám khi đổi Model sang OKLab.
+
+## CAP150 · QA trên e0d1f46 và patch local
+
+[Bằng chứng và thời gian](../../qa/v101/capture150.md). Không thay app hoặc golden. 25 graph White trùng baseline, Bloom cũ giữ RGBA, 17 slot #75 dùng 8 stock. Build sạch trùng HTML, 311 test đạt, 6 cặp PNG web/offline khớp RGBA, qa:full và release qua profile6. Ghi riêng lệch Node/Chrome, tùy chọn Luma có một lần không ổn định và thiếu reference riêng. GitHub #56 chưa được chạy lại.

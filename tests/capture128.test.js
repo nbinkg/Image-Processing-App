@@ -15,6 +15,7 @@ import {
   factoryScan,
   mixSlots,
   mixFiles,
+  mixMime,
   resolveStock,
   scanKeys,
 } from "../app/src/mixStock.js";
@@ -68,22 +69,88 @@ test("75 verified stock bindings, project roundtrip, reset and nested visibility
     .flatMap((x) => x.node.layers)
     .filter((x) => x.id === 75);
   assert.equal(nodes.length, 66);
-  const local = nodes
-    .map((n) => factoryScan(n, mixFiles))
-    .filter((n) => n.operatorVersion === 4);
-  assert.equal(local.length, 11);
+  // Independent of factoryScan: CAP129/132/134/135/142/149 approvals.
+  // Pink's v5 key lives directly in the recipe, not in mixSlots.
+  const lines =
+    "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c";
+  const approved = [
+    [
+      4,
+      "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+      ["s35143f7801d4", "sea0e8c1c3f46"],
+    ],
+    [4, lines, ["s772d96f3fae6", "se429cbfc28c0", "sc9ddd3d989c0"]],
+    [6, lines, ["s189308326316", "s3a9ff7c68b9e"]],
+    [
+      4,
+      "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
+      ["s809230a0457d", "s6f967e8e472f", "s97b0f3ed0421"],
+    ],
+    [
+      5,
+      "2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b",
+      ["s300d48466bd9"],
+    ],
+    [
+      4,
+      "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+      ["sd21234c4be32"],
+    ],
+    [
+      4,
+      "af41349de4b49a36d0eb35dc45e65ba52c647e90ace155f769a11caa9f1025d5",
+      ["s2501b1f700aa", "s7c7e6b51c85d"],
+    ],
+    [
+      4,
+      "70b4ef779ecd26794e00b8c6efc2df2b136749cb8f73034cec5ae9fbf309f976",
+      ["s6d2b20465e78", "s3bdfc5d0d269"],
+    ],
+    [
+      4,
+      "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+      ["s85490c7f2701"],
+    ],
+  ];
+  const expected = new Map(
+    approved.flatMap(([rev, sha, slots]) =>
+      slots.map((slot) => [slot, { rev, sha }]),
+    ),
+  );
+  const hashes = [...new Set(approved.map(([, sha]) => sha))].sort();
+  assert.deepEqual(Object.keys(mixFiles).sort(), hashes);
+  assert.deepEqual(
+    Object.keys(mixSlots).sort(),
+    [...expected.keys()].filter((slot) => slot !== "s300d48466bd9").sort(),
+  );
+  const local = nodes.filter(
+    (n) => n.params.Source === "Scan" || n.operatorVersion >= 4,
+  );
+  assert.deepEqual(
+    local.map((n) => n.slot).sort(),
+    [...expected.keys()].sort(),
+  );
+  assert.deepEqual(
+    scanKeys(graph(local), true).sort(),
+    hashes.map((sha) => "stock:sha256:" + sha),
+  );
   for (const n of local) {
-    const k = "stock:sha256:" + mixSlots[n.slot].sha;
+    const { rev, sha } = expected.get(n.slot);
+    const k = "stock:sha256:" + sha;
+    if (rev !== 5) assert.equal(mixSlots[n.slot].sha, sha);
+    assert.equal(n.operatorVersion, rev, n.slot);
+    assert.equal(n.params.Source, "Scan");
+    assert.deepEqual(factoryScan(n), n);
     assert.equal(n.params.Scan, k);
     const g = graph([group("off", [{ ...n, enabled: false }])]);
     assert.deepEqual(scanKeys(g), []);
     assert.deepEqual(scanKeys(unpack(pack(g)).g, true), [k]);
     const copy = resetOperator(structuredClone(n));
     assert.equal(copy.params.Scan, k);
-    assert.equal(copy.operatorVersion, 4);
+    assert.equal(copy.operatorVersion, rev, n.slot);
     await assert.rejects(resolveStock(k, null, {}), /Missing stock/);
     await assert.rejects(
-      resolveStock(k, { data: "data:image/jpeg;base64,AAAA" }, {}),
+      resolveStock(k, { data: "data:" + mixMime(sha) + ";base64,AAAA" }, {}),
       /SHA mismatch/,
     );
   }
