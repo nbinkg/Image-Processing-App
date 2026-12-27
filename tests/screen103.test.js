@@ -29,12 +29,18 @@ for (const [id, options] of [
           run = (l) => render(src, graph([l])).data;
         const sequence = [];
         for (const Intensity of [1, 2, 3, 4]) {
-          const l = layer(id, {
-            ...options,
-            Intensity,
-            BackgroundGain: 1.5,
-            Composite: "Screen",
-          });
+          // Keep the historical v3/v2 comparison at its original settings.
+          const l = layer(
+            id,
+            {
+              ...(id === 24 ? { Knee: 0, Threshold: 160, Boost: 1 } : {}),
+              ...options,
+              Intensity,
+              BackgroundGain: 1.5,
+              Composite: "Screen",
+            },
+            { operatorVersion: 3 },
+          );
           assert.equal(l.operatorVersion, 3);
           const out = run(l);
           assert.ok(out.every((x) => x === 255));

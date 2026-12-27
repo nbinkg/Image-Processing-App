@@ -223,3 +223,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP131 · Pink Paint Brush
 
 [Đối chứng](../../../../qa/v101/capture131.md). Thử nghiệm riêng #44 v3, #65 v2, #75 v5. Không đổi mặc định. Cùng PNG theo SHA, lưu riêng cho QA. Đã kiểm 17 PNG native, 11 test, 162 snapshot và 7 cặp PNG Chrome web/offline. Pink HOLD ở cạnh sáng và màu, Paper Towel Print PASS trên ảnh thật. Fixture worker đã cấp stock cho preview và export.
+
+### CAP132 · Bloom và Gradient Map
+
+[Đối chứng và phạm vi nghiệm thu](../../../../qa/v101/capture132.md) · [28 consumer](../../../../qa/v101/consumers132.csv). Đã tích hợp PNG được cấp phép theo SHA cho #44/#65/#75, Bloom v4 và 12 mapping Gradient v2. Pink Paint Brush NEAR, LED hai tầng NEAR, LED full HOLD do trạng thái không ổn định. 269/269 unit, 213/213 graph cũ × fixture, 8/8 cặp PNG Chrome, build lại giống từng byte. MSX tone 7 và ba Shift theo frame chưa nghiệm thu.

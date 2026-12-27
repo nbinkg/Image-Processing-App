@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { sha } from "./paper.js";
-import { mixFiles } from "../../app/src/mixStock.js";
+import { mixFiles, mixFile } from "../../app/src/mixStock.js";
 export async function decodeMix(hash) {
   if (!Object.hasOwn(mixFiles, hash))
     throw Error("Unknown stock texture " + hash);
   const raw = fs.readFileSync(
-    new URL("../../app/src/mix/" + hash + ".jpg", import.meta.url),
+    new URL("../../app/src/mix/" + mixFile(hash), import.meta.url),
   );
   if (sha(raw) !== hash) throw Error("Stock texture SHA mismatch " + hash);
   const im = await loadImage(raw),

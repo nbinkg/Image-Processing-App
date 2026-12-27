@@ -97,3 +97,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP131 · verification
 
 [Pink Paint Brush](../../qa/v101/capture131.md). #44 PASS chart và ảnh thật, #65 NEAR, #75 PASS chart. Toàn stack HOLD. 162/162 RGBA legacy giữ nguyên, 7/7 cặp PNG web/offline khớp. Worker local 663/663 sau sửa fixture. CI #37 failure, chưa có log chi tiết để xác định nguyên nhân hosted.
+
+### CAP132 · verification
+
+[CAP132 local](../../qa/v101/capture132.md) trên 23e4a28. Pink Paint Brush full MAE chart 5.8219 → 0.913 và ảnh thật 12.952 → 0.9616. Pink LED chỉ xác minh hai operator trên chart, thiếu state full ổn định. QA local 269 unit, 894 field, 663 so worker, 8 cặp PNG web/offline, 71 graph cũ × 3 fixture đều qua. CI #38 thành công trên baseline. Chưa phát hành.

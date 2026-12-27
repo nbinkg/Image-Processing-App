@@ -1,15 +1,15 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { mixFiles } from "../app/src/mixStock.js";
+import { mixFiles, mixFile } from "../app/src/mixStock.js";
 import { sha } from "./lock.js";
-// Only the three approved Layer Mix files belong in the inline bundle.
+// Only the approved stock files belong in the inline bundle.
 assert.deepEqual(
   fs
     .readdirSync("app/src/mix")
-    .filter((f) => f.endsWith(".jpg"))
+    .filter((f) => /\.(jpg|png)$/.test(f))
     .sort(),
   Object.keys(mixFiles)
-    .map((h) => h + ".jpg")
+    .map((h) => mixFile(h))
     .sort(),
 );
 const read = (p) => fs.readFileSync("dist/" + p, "utf8");
@@ -83,7 +83,7 @@ for (let f of fs.readdirSync("dist", { recursive: true })) {
 }
 assert.doesNotMatch(html, /private-qa|holdout-v1|chart\.png|reference-native/);
 for (const hash of Object.keys(mixFiles)) {
-  const raw = fs.readFileSync("app/src/mix/" + hash + ".jpg");
+  const raw = fs.readFileSync("app/src/mix/" + mixFile(hash));
   assert.equal(sha(raw), hash);
   const bytes = raw.toString("base64");
   assert.equal(code("index").split(bytes).length, 2, hash);

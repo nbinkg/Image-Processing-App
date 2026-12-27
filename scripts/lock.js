@@ -1,4 +1,4 @@
-import { mixFiles } from "../app/src/mixStock.js";
+import { mixFiles, mixFile } from "../app/src/mixStock.js";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { catalog as recipes } from "../app/src/recipes.js";
@@ -38,7 +38,7 @@ export const lock = {
             ? Buffer.concat([
                 source,
                 ...Object.keys(mixFiles).map((hash) => {
-                  const bytes = fs.readFileSync("app/src/mix/" + hash + ".jpg");
+                  const bytes = fs.readFileSync("app/src/mix/" + mixFile(hash));
                   if (sha(bytes) !== hash)
                     throw Error("Stock texture SHA mismatch " + hash);
                   return bytes;

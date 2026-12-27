@@ -3,7 +3,10 @@ const paper =
     "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
   dust = "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
   lines = "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c";
+const brush =
+  "2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b";
 const prefix = "stock:sha256:";
+export const brushScan = prefix + brush;
 export const displacementPaper = prefix + paper;
 export const isStock = (key) =>
   typeof key === "string" && key.startsWith("stock:");
@@ -11,7 +14,11 @@ export const mixFiles = Object.freeze({
   [paper]: Object.freeze({ width: 2048, height: 2048 }),
   [dust]: Object.freeze({ width: 1920, height: 1254 }),
   [lines]: Object.freeze({ width: 1920, height: 1304 }),
+  [brush]: Object.freeze({ width: 1254, height: 1254, ext: "png" }),
 });
+export const mixFile = (sha) => sha + "." + (mixFiles[sha].ext ?? "jpg");
+export const mixMime = (sha) =>
+  mixFiles[sha].ext === "png" ? "image/png" : "image/jpeg";
 // Bind observed instances, never a material family or a filename.
 // Low is the image gate, not the texture gate. Shoulder is an approximation
 // of the softened lower handle, tested separately on the RGB wedge.
@@ -70,7 +77,7 @@ export async function resolveStock(key, embedded, files) {
   if (!knownMix(key)) throw Error("Unknown stock texture · " + key);
   const asset = embedded ?? files?.[sha];
   if (!asset) throw Error("Missing stock texture · " + key);
-  if (!/^data:image\/jpeg;base64,/.test(asset.data))
+  if (!asset.data?.startsWith("data:" + mixMime(sha) + ";base64,"))
     throw Error("Invalid stock texture · " + key);
   const encoded = asset.data.split(",")[1];
   const raw = Uint8Array.fromBase64

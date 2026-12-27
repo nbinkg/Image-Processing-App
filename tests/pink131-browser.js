@@ -1,4 +1,4 @@
-// Local QA only. The stock PNG lives in the private project, not the bundle.
+// Compare CAP131 embedded QA projects and the CAP132 bundled stock path.
 import { chromium } from "playwright";
 import { preview } from "vite";
 import fs from "node:fs";
@@ -6,20 +6,31 @@ import assert from "node:assert/strict";
 import { decode } from "fast-png";
 import { sha } from "../scripts/capture/paper.js";
 import { pack, unpack } from "../app/src/graph.js";
-const dir = ".private/cap131/",
+const integrated = process.argv.includes("--integrated");
+const dir = integrated ? ".private/cap132/" : ".private/cap131/",
   root = ".private/capture/pink131/";
-const { summary, key } = JSON.parse(fs.readFileSync(dir + "results.json"));
-const tex = fs.readFileSync(".private/cap128/assets/" + key);
+const { summary, key: embeddedKey } = JSON.parse(
+  fs.readFileSync(dir + "results.json"),
+);
+const key = integrated
+  ? summary
+      .find((r) => r.tag === "Photo-Pink")
+      .after.g.layers[0].layers[0].params.Scan.split(":")[2]
+  : embeddedKey;
+const tex = fs.readFileSync(
+  integrated ? "app/src/mix/" + key + ".png" : ".private/cap128/assets/" + key,
+);
 assert.equal(sha(tex), key);
 const url = (b) => "data:image/png;base64," + b.toString("base64");
 const embedded = { name: "Brush " + key.slice(0, 12) + ".png", data: url(tex) };
 const tests = [
-  ["Chart", "Pink-full", "after"],
+  ["Chart", integrated ? "Pink" : "Pink-full", "after"],
   ["Photo", "Photo-Pink", "after"],
   ["Legacy", "Photo-Pink", "before"],
-  ["Towel", "Photo-Paper-Towel", "after"],
+  ["Towel", integrated ? "Towel" : "Photo-Paper-Towel", "after"],
   ["Warp", "Photo-D", "after"],
   ["Blur", "Photo-DT", "after"],
+  ...(integrated ? [["LED", "LED-BG", "after"]] : []),
 ];
 async function verify(web) {
   const server = web
@@ -101,33 +112,78 @@ async function verify(web) {
       const r = summary.find((e) => e.tag === name),
         { g, rgba } = r[state];
       const b = fs.readFileSync(
-        root + (tag === "Chart" ? "raster-holdout.png" : "raster-photo118.png"),
+        root +
+          (["Chart", "LED"].includes(tag)
+            ? "raster-holdout.png"
+            : "raster-photo118.png"),
       );
       assert.equal(sha(decode(b).data), r.input);
       const doc = pack(g, { name: tag + ".png", data: url(b) });
-      if (JSON.stringify(g).includes(key)) doc.assets = { [key]: embedded };
+      if (JSON.stringify(g).includes('"' + key + '"'))
+        doc.assets = { [key]: embedded };
       await load(doc);
       await check(tag, rgba);
       if (tag === "Photo") {
         const bytes = await download("#save");
         const reopened = JSON.parse(bytes);
-        assert.deepEqual(Object.keys(reopened.assets), [key]);
-        assert.equal(
-          sha(Buffer.from(reopened.assets[key].data.split(",")[1], "base64")),
-          key,
-        );
+        if (integrated) {
+          assert.deepEqual(Object.keys(reopened.assets ?? {}), []);
+          assert.equal(
+            JSON.stringify(unpack(reopened).g).split("stock:sha256:" + key)
+              .length - 1,
+            3,
+          );
+        } else {
+          assert.deepEqual(Object.keys(reopened.assets), [key]);
+          assert.equal(
+            sha(Buffer.from(reopened.assets[key].data.split(",")[1], "base64")),
+            key,
+          );
+        }
         assert.deepEqual(
           unpack(reopened).g.layers[0].layers.map((l) => l.operatorVersion),
           g.layers[0].layers.map((l) => l.operatorVersion),
         );
         if (!web)
-          fs.writeFileSync(dir + "Pink-CAP131.project.json", bytes, {
-            mode: 0o600,
-          });
+          fs.writeFileSync(
+            dir +
+              (integrated
+                ? "Pink-CAP132.project.json"
+                : "Pink-CAP131.project.json"),
+            bytes,
+            {
+              mode: 0o600,
+            },
+          );
         reopened.source.name = "Reopened.png";
         await load(reopened);
         await check("Reopened", rgba);
       }
+    }
+    if (integrated) {
+      await page.click("#clear");
+      await ready();
+      await page.click("[data-tool=explore]");
+      await page.click("#effects");
+      await page.locator("[data-key=e24]").first().click();
+      await ready();
+      const saveGraph = async () =>
+        unpack(JSON.parse(await download("#save"))).g;
+      const added = await saveGraph();
+      assert.equal(added.layers[0].operatorVersion, 4);
+      const amount = page
+        .locator('input[type=number][data-field="params.Intensity"]')
+        .first();
+      await amount.fill("0");
+      await amount.press("Enter");
+      await ready();
+      assert.equal((await saveGraph()).layers[0].params.Intensity, 0);
+      await page.click("[data-op=reset]");
+      await ready();
+      assert.deepEqual(
+        (await saveGraph()).layers[0].params,
+        added.layers[0].params,
+      );
     }
     assert.deepEqual(errors, []);
     fs.writeFileSync(

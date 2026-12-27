@@ -315,6 +315,17 @@ function textureDisc(d, w, h, p, assets, progress) {
     taps = [disk(48), disk(96), disk(256)];
   // Radius 0 selects normalized travel. A positive explicit radius
   // remains an image-space length in pixels.
+  // Weight bright components independently. A shared luma weight lifts
+  // unrelated channels at saturated edges. Keep the old sum for v2 projects.
+  const channel = p.channelHighlights && p.HighlightBoost > 0;
+  const strength = 30 * p.HighlightBoost;
+  const gain = channel
+    ? Float64Array.from(light, (x) => {
+        const x2 = x * x,
+          x4 = x2 * x2;
+        return 1 + strength * x4 * x4 * x;
+      })
+    : null;
   const cap = (p.Radius || Math.hypot(w, h) * 0.1) * p.Strength;
   for (let y = 0, i = 0; y < h; y++) {
     if (!(y % 16)) progress?.(y, h, 65);
@@ -324,7 +335,9 @@ function textureDisc(d, w, h, p, assets, progress) {
       if (!r || !d[i + 3]) continue;
       const t = taps[r < 1.5 ? 0 : r < 5 ? 1 : 2];
       rgb.fill(0);
-      let norm = 0;
+      let norm = 0,
+        normG = 0,
+        normB = 0;
       for (let j = 0; j < t.length; j += 2) {
         const u = clamp(x + t[j] * r, w - 1),
           v = clamp(y + t[j + 1] * r, h - 1),
@@ -342,36 +355,42 @@ function textureDisc(d, w, h, p, assets, progress) {
           alpha = wa + wb + wc + wd;
         if (!alpha) continue;
         const k = 16 / alpha;
-        const red =
-            light[
-              Math.round(
-                (wa * d[ix] +
-                  wb * d[ix + dx] +
-                  wc * d[ix + dy] +
-                  wd * d[ix + dx + dy]) *
-                  k,
-              )
-            ],
-          green =
-            light[
-              Math.round(
-                (wa * d[ix + 1] +
-                  wb * d[ix + dx + 1] +
-                  wc * d[ix + dy + 1] +
-                  wd * d[ix + dx + dy + 1]) *
-                  k,
-              )
-            ],
-          blue =
-            light[
-              Math.round(
-                (wa * d[ix + 2] +
-                  wb * d[ix + dx + 2] +
-                  wc * d[ix + dy + 2] +
-                  wd * d[ix + dx + dy + 2]) *
-                  k,
-              )
-            ];
+        const redIndex = Math.round(
+            (wa * d[ix] +
+              wb * d[ix + dx] +
+              wc * d[ix + dy] +
+              wd * d[ix + dx + dy]) *
+              k,
+          ),
+          red = light[redIndex],
+          greenIndex = Math.round(
+            (wa * d[ix + 1] +
+              wb * d[ix + dx + 1] +
+              wc * d[ix + dy + 1] +
+              wd * d[ix + dx + dy + 1]) *
+              k,
+          ),
+          green = light[greenIndex],
+          blueIndex = Math.round(
+            (wa * d[ix + 2] +
+              wb * d[ix + dx + 2] +
+              wc * d[ix + dy + 2] +
+              wd * d[ix + dx + dy + 2]) *
+              k,
+          ),
+          blue = light[blueIndex];
+        if (channel) {
+          const a = alpha * gain[redIndex],
+            b = alpha * gain[greenIndex],
+            c = alpha * gain[blueIndex];
+          norm += a;
+          normG += b;
+          normB += c;
+          rgb[0] += red * a;
+          rgb[1] += green * b;
+          rgb[2] += blue * c;
+          continue;
+        }
         const weight =
           alpha *
           (1 + p.HighlightBoost * (0.299 * red + 0.587 * green + 0.114 * blue));
@@ -380,13 +399,126 @@ function textureDisc(d, w, h, p, assets, progress) {
         rgb[2] += weight * blue;
         norm += weight;
       }
-      if (norm) for (let k = 0; k < 3; k++) out[i + k] = encoded(rgb[k] / norm);
+      if (norm)
+        for (let k = 0; k < 3; k++)
+          out[i + k] = encoded(
+            rgb[k] / (!channel || k === 0 ? norm : k === 1 ? normG : normB),
+          );
     }
   }
   return out;
 }
 
+// CAP132. An independent, six-scale approximation calibrated with the
+// linear-light ramp and the red step / one-pixel green line. Each level
+// samples the original highlight field directly. Cascading the reductions
+// erases narrow lines and changes the relative strength of the wider glow.
+function bloomLevel(src, w, h, kernel) {
+  const radius = kernel.length - 1;
+  for (let axis = 0; axis < 2; axis++) {
+    const dst = new Float32Array(src.length);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const u = axis ? y : x,
+          stride = axis ? w * 3 : 3,
+          b = (y * w + x) * 3;
+        let r = 0,
+          g = 0,
+          blue = 0;
+        const end = Math.min(radius, (axis ? h : w) - 1 - u);
+        for (let m = Math.max(-u, -radius); m <= end; m++) {
+          const a = kernel[Math.abs(m)],
+            j = b + m * stride;
+          r += src[j] * a;
+          g += src[j + 1] * a;
+          blue += src[j + 2] * a;
+        }
+        dst[b] = r;
+        dst[b + 1] = g;
+        dst[b + 2] = blue;
+      }
+    src = dst;
+  }
+  return src;
+}
+function resampleLight(src, W, H, w, h, dst, weight) {
+  const cols = new Int32Array(w),
+    frac = new Float64Array(w);
+  for (let x = 0; x < w; x++) {
+    const u = clamp(((x + 0.5) * W) / w - 0.5, W - 1);
+    cols[x] = Math.floor(u) * 3;
+    frac[x] = u - Math.floor(u);
+  }
+  for (let y = 0, j = 0; y < h; y++) {
+    const v = clamp(((y + 0.5) * H) / h - 0.5, H - 1),
+      a = Math.floor(v) * W * 3,
+      b = Math.min(a + W * 3, (H - 1) * W * 3),
+      fy = v - Math.floor(v);
+    for (let x = 0; x < w; x++) {
+      const l = cols[x],
+        r = Math.min(l + 3, W * 3 - 3),
+        fx = frac[x];
+      for (let k = 0; k < 3; k++, j++)
+        dst[j] +=
+          weight *
+          mix(
+            mix(src[a + l + k], src[a + r + k], fx),
+            mix(src[b + l + k], src[b + r + k], fx),
+            fy,
+          );
+    }
+  }
+}
+function bloomField(d, w, h, p, progress) {
+  const levels = 6,
+    n = w * h;
+  if ((!p.Intensity || !p.Boost) && p.BackgroundGain === 1) return d;
+  const field = new Float32Array(n * 3);
+  const t = p.Threshold / 255,
+    kg = p.Knee;
+  for (let i = 0, j = 0; i < d.length; i += 4, j += 3) {
+    const r = light[16 * d[i]],
+      g = light[16 * d[i + 1]],
+      b = light[16 * d[i + 2]],
+      l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const gate = kg ? clamp((l - t + kg) / (4 * kg)) : +(l > t);
+    const f = (gate * p.Intensity * d[i + 3]) / 255;
+    field[j] = clamp(f * r);
+    field[j + 1] = clamp(f * g);
+    field[j + 2] = clamp(f * b);
+  }
+  // Radius and Spread are additional Raster controls. At Radius 12 the
+  // response has one narrow lobe and five increasingly broad ones.
+  const kernel = gaussianWeights((2.05 * p.Radius) / 12);
+  const maps = [];
+  for (let l = 1; l <= levels; l++) {
+    const x = Math.max(1, Math.floor(w / 2 ** l)),
+      y = Math.max(1, Math.floor(h / 2 ** l));
+    const z = new Float32Array(x * y * 3);
+    resampleLight(field, w, h, x, y, z, 1);
+    maps.push([l === 1 || !p.Radius ? z : bloomLevel(z, x, y, kernel), x, y]);
+    progress?.(l, levels * 2, 24);
+  }
+  field.fill(0);
+  for (const [i, [map, x, y]] of maps.entries()) {
+    resampleLight(map, x, y, w, h, field, 1 / levels);
+    progress?.(levels + i + 1, levels * 2, 24);
+  }
+  const out = d.slice();
+  for (let i = 0, j = 0; i < d.length; i += 4, j += 3)
+    for (let k = 0; k < 3; k++) {
+      const a = light[d[i + k] * 16] * p.BackgroundGain;
+      const level = field[j + k];
+      const b = level * p.Boost * (1 + p.Spread * (1 - level));
+      out[i + k] = encoded(
+        a + b * (p.Composite === "Add" ? 1 : Math.max(0, 1 - a)),
+      );
+    }
+  return out;
+}
+
 export function blur(id, d, w, h, p, base, assets, blend, progress) {
+  if (id === 24 && p.linearBloom) return bloomField(d, w, h, p, progress);
   if (id === 65 && p.discScan) return textureDisc(d, w, h, p, assets, progress);
   if (id === 72 && p.gaussianSigma)
     return sigmaBlur(d, w, h, p, blend, progress);

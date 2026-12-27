@@ -218,7 +218,7 @@ export function checkCatalog(onlyId) {
         add = isolation(
           archivedStock
             ? graphAPI.layer(id, p, { archived: true })
-            : id === 75 || id === 44
+            : id === 75 || id === 44 || id === 65
               ? graphAPI.layer(id, p)
               : fresh(id),
           l,

@@ -22,7 +22,13 @@ const adaptive = {
   Distance: "RGB",
 };
 const star = { Rays: 6, SampleDensity: 2, HighlightBoost: 1, Colorize: false };
-const soft = { Tonemapper: "Soft shoulder", BackgroundGain: 1 };
+const soft = {
+  Knee: 0,
+  Threshold: 160,
+  Boost: 1,
+  Tonemapper: "Soft shoulder",
+  BackgroundGain: 1,
+};
 
 test("Adaptive uses population ratios, including alpha, repeated rows and traversal order", () => {
   const triplet = (x) => gray([0, 128, 255][x]);

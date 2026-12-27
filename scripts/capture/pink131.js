@@ -19,7 +19,9 @@ import {
 } from "./session.js";
 import { grid } from "./displace130.js";
 import { pathToFileURL } from "node:url";
-export const dir = runPath("pink131");
+// Scope a replay to its own receipts. The default keeps CAP131 readbacks intact.
+const batch = new URL(import.meta.url).searchParams.get("batch") || "pink131";
+export const dir = runPath(batch);
 const save = (file, data) =>
   fs.writeFileSync(dir + "/" + file, JSON.stringify(data, null, 2));
 const json = (file) => JSON.parse(fs.readFileSync(dir + "/" + file));
@@ -67,6 +69,18 @@ export async function panel(p, i) {
       ),
     };
   });
+  if (
+    batch !== "pink131" &&
+    extra.numbers.length &&
+    s.controls.some((c) => c.label === "Gradient map")
+  )
+    extra.handles = await p
+      .locator(
+        ".aside_controls .gradient-control__stop, .aside_controls .gradient-control__pivot",
+      )
+      .evaluateAll((es) =>
+        es.map((e) => [e.className, parseFloat(e.style.left)]),
+      );
   const {
     layerState,
     dimensions,
@@ -231,7 +245,7 @@ export async function captureCase(
   const target = { input, ids, selected, edits, towel };
   const data = fs.existsSync(dir + "/manifest.json")
     ? json("manifest.json")
-    : { schema: 3, kind: "pink131", chrome: m.chrome, cases: [] };
+    : { schema: 3, kind: batch, chrome: m.chrome, cases: [] };
   const prior = data.cases.find((r) => r.id === id);
   if (prior) {
     assert.equal(prior.status, "COMPLETE");
@@ -276,7 +290,7 @@ export async function captureCase(
       preview: time.preview,
     };
   };
-  if (selected) {
+  if (selected != null) {
     await rows.nth(selected).locator(".layers__name").click();
     const controls = p.locator(".aside_controls input[type=number]:visible");
     for (const [j, v] of Object.entries(edits)) {

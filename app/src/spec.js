@@ -1528,6 +1528,12 @@ specs[51].controls.Radius.max = 2;
 specs[61].controls.Contrast.max = 3;
 specs[76].controls.Amount.max = 3;
 specs[31].controls.Brightness.max = 10;
+// Native Add and Reset. The byte threshold and existing Boost control
+// represent the normalized threshold and the post-diffusion bloom factor.
+specs[24].controls.Threshold.value = 204;
+specs[24].controls.Intensity.value = 1.5;
+specs[24].controls.Knee.value = 0.4;
+specs[24].controls.Boost.value = 0.6;
 specs[24].controls.Intensity.max = 5;
 specs[24].controls.Knee.max = 2;
 specs[20].controls.Size.max = 25;

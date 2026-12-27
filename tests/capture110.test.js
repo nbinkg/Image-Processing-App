@@ -160,6 +160,21 @@ test("White consumers and original Teal retain saved pixels under matching font 
     const prior =
       ref === "preset:echo" ? historicalEcho(node) : structuredClone(node);
     priorPortra(prior);
+    // CAP110 saved White projects used evenly spaced linear stops and
+    // the v3 bloom transfer with unit boost, before live panel remapping.
+    for (const l of prior.layers) {
+      if (l.id === 24) {
+        l.operatorVersion = 3;
+        l.params.Boost = 1;
+      }
+      if (l.id === 11 && l.params.Stops.length > 1) {
+        l.params.Stops.forEach((s, i, a) => {
+          s.at = i / (a.length - 1);
+          s.mode = "Linear";
+          s.mid = 0.5;
+        });
+      }
+    }
     // Rebuild the saved procedural snapshot; stock bindings are fresh only.
     prior.layers = prior.layers.map((l) => {
       if (l.id !== 75 || l.operatorVersion !== 4) return l;

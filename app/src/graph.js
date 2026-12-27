@@ -1,4 +1,9 @@
-import { displacementPaper, knownMix, stockRevision } from "./mixStock.js";
+import {
+  brushScan,
+  displacementPaper,
+  knownMix,
+  stockRevision,
+} from "./mixStock.js";
 import {
   defaults,
   specs,
@@ -64,8 +69,8 @@ const revisions = {
   },
   23: { standard: 2, readable: [2], preMarker: true },
   24: {
-    standard: 3,
-    readable: [2, 3],
+    standard: 4,
+    readable: [2, 3, 4],
     preMarker: true,
     feature: (v) => v === 3 && "nonnegativeScreen",
   },
@@ -114,7 +119,7 @@ const revisions = {
     readable: [2],
     feature: (_, p) => p.Samples === 3 && !p.Box && "centeredZoom",
   },
-  65: { readable: [2] },
+  65: { readable: [2, 3] },
   44: {
     readable: [2, 3],
     feature: (v, p) => v === 2 && p.Map === "Scan" && "scanXY",
@@ -140,12 +145,21 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
   if ((id === 7 || id === 25 || id === 72) && wrapper.archived) return {};
+  const brush = params?.Scan === brushScan;
   const version =
-    id === 44 && params?.Map === "Scan" && params.Scan === displacementPaper
-      ? 2
-      : id === 75 && params?.Source === "Scan" && knownMix(params.Scan)
-        ? stockRevision
-        : revisions[id]?.standard;
+    brush && id === 44 && params.Map === "Scan"
+      ? 3
+      : brush && id === 65 && params.Map === "Scan"
+        ? 3
+        : brush && id === 75 && params.Source === "Scan"
+          ? 5
+          : id === 44 &&
+              params?.Map === "Scan" &&
+              params.Scan === displacementPaper
+            ? 2
+            : id === 75 && params?.Source === "Scan" && knownMix(params.Scan)
+              ? stockRevision
+              : revisions[id]?.standard;
   // A pinned revision different from the standard is supplied by the
   // wrapper. Inserting a default first changes its serialized key order
   // and invalidates existing capture manifests even after the override.
@@ -202,10 +216,24 @@ export function operatorFlags({
     return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
+  if (id === 24 && operatorVersion === 4)
+    return {
+      nonnegativeScreen: true,
+      linearBloom:
+        params.UnresolvedTone !== 7 &&
+        params.Tonemapper === "Clip" &&
+        params.Composite !== "Lighten",
+    };
   // Explicit opt-in for scanned maps only. Never infer a revision from a
   // file's name or from a procedural material with a similar name.
   if (id === 44 && operatorVersion === 3 && params.Map === "Scan")
     return { scanXY: true, filteredScan: true, mapBlur: params.MapBlur ?? 0 };
+  if (id === 65 && operatorVersion === 3 && params.Map === "Scan")
+    return {
+      discScan: true,
+      channelHighlights: true,
+      textureInfluence: params.TextureInfluence ?? 1,
+    };
   if (id === 65 && operatorVersion === 2 && params.Map === "Scan")
     return { discScan: true, textureInfluence: params.TextureInfluence ?? 1 };
   if (id === 75 && operatorVersion === 5 && params.Source === "Scan")
@@ -303,7 +331,9 @@ export const layer = (id, params = {}, wrapper = {}) => ({
       : {}),
     ...(id === 44 &&
     (operatorRevision(id, wrapper, params).operatorVersion === 2 ||
-      (wrapper.operatorVersion === 3 && params.Map === "Scan"))
+      ((wrapper.operatorVersion === 3 ||
+        operatorRevision(id, wrapper, params).operatorVersion === 3) &&
+        params.Map === "Scan"))
       ? scanDefaults
       : {}),
     ...params,
@@ -549,12 +579,16 @@ export function validate(g) {
       for (let k of Object.keys(l.params))
         check(
           Object.hasOwn(c, k) ||
+            (l.id === 24 &&
+              l.operatorVersion === 4 &&
+              k === "UnresolvedTone" &&
+              l.params[k] === 7) ||
             (l.id === 44 &&
               l.operatorVersion === 3 &&
               k === "MapBlur" &&
               num(l.params[k], 0, 50)) ||
             (l.id === 65 &&
-              l.operatorVersion === 2 &&
+              [2, 3].includes(l.operatorVersion) &&
               k === "TextureInfluence" &&
               num(l.params[k])),
           "control " + k,

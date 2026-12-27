@@ -36,15 +36,31 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   }
   const materials = slots.filter((s) => s.material);
   const stock = slots.filter((s) => s.id === 75 && s.role === "Scan");
-  assert.equal(stock.length, 6);
-  assert.ok(stock.every((s) => s.marker === "4" && !s.material));
+  assert.equal(stock.length, 7);
+  assert.ok(
+    stock.every(
+      (s) =>
+        s.marker === (s.slot === "s300d48466bd9" ? "5" : "4") && !s.material,
+    ),
+  );
   const maps = slots.filter((s) => s.id === 44 && s.role === "Scan");
   assert.deepEqual(
     maps.map((s) => [s.slot, s.marker]),
-    [["se085599ffd45", "2"]],
+    [
+      ["se085599ffd45", "2"],
+      ["s3207fa3e0702", "3"],
+    ],
   );
-  assert.equal(materials.length + stock.length + maps.length, 95);
-  assert.equal(new Set(materials.map((s) => s.ref)).size, 49);
+  const textures = slots.filter((s) => s.id === 65 && s.role === "Scan");
+  assert.deepEqual(
+    textures.map((s) => [s.slot, s.marker]),
+    [["s96e88dbc3534", "3"]],
+  );
+  assert.equal(
+    materials.length + stock.length + maps.length + textures.length,
+    95,
+  );
+  assert.equal(new Set(materials.map((s) => s.ref)).size, 48);
   assert.equal(
     new Set([...materials, ...stock, ...maps].map((s) => s.ref)).size,
     50,
