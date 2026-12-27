@@ -51,6 +51,8 @@ export const pairedScans = Object.freeze({
 export const mixSlots = Object.freeze({
   s97b0f3ed0421: Object.freeze({ sha: dust }),
   s85490c7f2701: Object.freeze({ sha: flecks }),
+  sf3ae420ea708: Object.freeze({ sha: flecks }),
+  s073191f6c9ff: Object.freeze({ sha: flecks }),
   sc9ddd3d989c0: Object.freeze({ sha: lines }),
   s772d96f3fae6: Object.freeze({ sha: lines, Low: 0.8964 }),
   se429cbfc28c0: Object.freeze({ sha: lines }),

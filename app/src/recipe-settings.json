@@ -14145,47 +14145,68 @@
      "instance": "57-ui5",
      "frame": "UNKNOWN",
      "params": {
-      "InternalBlend": "Hard Mix",
-      "Source": "Dust",
-      "Scale": 36,
-      "Seed": 7422,
+      "Source": "Scan",
       "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Scan": "stock:sha256:1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
       "Fit": "Tile",
       "Zoom": 1,
+      "BlendIf": "Luminance",
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "Shoulder": 0,
+      "InternalBlend": "Hard Mix",
+      "MixCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
       "Rotation": 0,
+      "Channel": "RGB",
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "InvertMatte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP155_STOCK_SCAN",
+      "Mix": "CAP155_STOCK_SCAN",
+      "Low": "CAP155_STOCK_SCAN",
+      "High": "CAP155_STOCK_SCAN",
+      "Scan": "CAP155_STOCK_SCAN",
+      "Fit": "CAP155_STOCK_SCAN",
+      "Zoom": "CAP155_STOCK_SCAN",
+      "BlendIf": "CAP155_STOCK_SCAN",
+      "UnderLow": "CAP155_STOCK_SCAN",
+      "UnderHigh": "CAP155_STOCK_SCAN",
+      "Shoulder": "CAP155_STOCK_SCAN",
+      "InternalBlend": "CAP155_STOCK_SCAN",
+      "MixCurve": "CAP155_STOCK_SCAN",
+      "Rotation": "CAP155_STOCK_SCAN",
+      "Channel": "CAP155_STOCK_SCAN",
+      "KeyEnabled": "CAP155_STOCK_SCAN",
+      "Key": "CAP155_STOCK_SCAN",
+      "Tolerance": "CAP155_STOCK_SCAN",
+      "Softness": "CAP155_STOCK_SCAN",
+      "Despill": "CAP155_STOCK_SCAN",
+      "Matte": "CAP155_STOCK_SCAN",
+      "InvertMatte": "CAP155_STOCK_SCAN"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "mbb8db95e449f",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sf94cabe9282c": {
      "slot": "sf94cabe9282c",
@@ -24741,47 +24762,68 @@
      "instance": "91-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Dust",
-      "Scale": 36,
+      "Source": "Scan",
       "Mix": 1,
-      "InternalBlend": "Hard Mix",
-      "Seed": 7422,
+      "Low": 0,
+      "High": 1,
+      "Scan": "stock:sha256:1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
       "Fit": "Fill",
       "Zoom": 5,
+      "BlendIf": "Luminance",
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "Shoulder": 0,
+      "InternalBlend": "Hard Mix",
+      "MixCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ],
       "Rotation": 0,
+      "Channel": "RGB",
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "InvertMatte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP155_STOCK_SCAN",
+      "Mix": "CAP155_STOCK_SCAN",
+      "Low": "CAP155_STOCK_SCAN",
+      "High": "CAP155_STOCK_SCAN",
+      "Scan": "CAP155_STOCK_SCAN",
+      "Fit": "CAP155_STOCK_SCAN",
+      "Zoom": "CAP155_STOCK_SCAN",
+      "BlendIf": "CAP155_STOCK_SCAN",
+      "UnderLow": "CAP155_STOCK_SCAN",
+      "UnderHigh": "CAP155_STOCK_SCAN",
+      "Shoulder": "CAP155_STOCK_SCAN",
+      "InternalBlend": "CAP155_STOCK_SCAN",
+      "MixCurve": "CAP155_STOCK_SCAN",
+      "Rotation": "CAP155_STOCK_SCAN",
+      "Channel": "CAP155_STOCK_SCAN",
+      "KeyEnabled": "CAP155_STOCK_SCAN",
+      "Key": "CAP155_STOCK_SCAN",
+      "Tolerance": "CAP155_STOCK_SCAN",
+      "Softness": "CAP155_STOCK_SCAN",
+      "Despill": "CAP155_STOCK_SCAN",
+      "Matte": "CAP155_STOCK_SCAN",
+      "InvertMatte": "CAP155_STOCK_SCAN"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "mbb8db95e449f",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s7c7ac78d2add": {
      "slot": "s7c7ac78d2add",

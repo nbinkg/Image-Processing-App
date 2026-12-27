@@ -189,3 +189,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP154 · #9 giữ HOLD
 
 [Báo cáo](../../qa/v101/capture154.md) · [Ledger](../../qa/v101/ledger154.json). Hai Gamma ở 8156/8156 K cho thấy đường hiện hành làm lệch xám. Ma trận từ Gamma 1 chưa giải thích được thay đổi ở màu bão hòa. Giữ nguyên mapping và HTML. Ba ca #5 giữ đúng hash.
+
+## CAP155 · Layer Mix #75
+
+[Báo cáo](../../qa/v101/capture155.md) · [Ledger](../../qa/v101/ledger155.json). Gritty Risograph 57-ui5 và Dot Matrix 91-ui2 chuyển từ Dust sang stock v4 cho lần áp mới. Bốn PNG solo đạt thị giác trong ROI. Stock không tăng, dự án cũ giữ RGBA. 319/319 test và 25/25 bước tích hợp local đạt. Chưa kết luận toàn preset.

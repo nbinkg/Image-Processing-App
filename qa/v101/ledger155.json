@@ -1,0 +1,405 @@
+{
+  "wave": "CAP155",
+  "base": "b5b1a8065e0b0e2f54f8a6ae1e3c8ad12487eb36",
+  "scope": "Layer Mix #75 solo, fresh factory only",
+  "operatorVersion": 4,
+  "prior": "Dust v2",
+  "kernelChanged": false,
+  "stock": {
+    "jpeg": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+    "rgba": "a2706b4963feb56d5c490ce8a17ee9bd94f587bb8248386205b6bcc89dbbfb17",
+    "width": 1920,
+    "height": 1282,
+    "bytes": 2960777,
+    "addedBytes": 0,
+    "sharedWith": "11-ui3"
+  },
+  "freezeSHA256": "744c95a772775a442d492da9b2ce2e55d6088e4f7a9f73c8f65873f3fa3c6deb",
+  "native": {
+    "newPNG": 4,
+    "reusedPNG": 0,
+    "frame": "UNKNOWN",
+    "seed": "UNKNOWN",
+    "stability": "solo on / off / on, three stable previews per leg, matching A state and hash"
+  },
+  "common": {
+    "internalBlend": "Hard Mix",
+    "mix": 1,
+    "rotationDegrees": 0,
+    "curve": "RGB identity, no individual channel controls observed",
+    "blendIf": "Gray",
+    "source": [
+      0,
+      1
+    ],
+    "texture": [
+      0,
+      1
+    ],
+    "softness": 0,
+    "key": {
+      "enabled": false,
+      "color": "#00c745",
+      "tolerance": 0.05,
+      "softness": 0.1,
+      "despill": 1
+    },
+    "matte": "None",
+    "invert": false,
+    "wrapper": "Normal 100%",
+    "masks": 0,
+    "archivedLabel": false
+  },
+  "metrics": "Opaque full-width ROI above watermark. RGB MAE in bytes. Flip counts pixels with at least one 0 to 255 or 255 to 0 difference. Connected components use 8 neighbors. Neighbor offsets count RGB mismatches on the interior only.",
+  "cases": [
+    {
+      "id": "57-ui5-chart",
+      "slot": "sf3ae420ea708",
+      "fit": "Tile",
+      "zoom": 1,
+      "verdict": "PASS_VISUAL",
+      "manifest": ".private/capture/hard155-57/manifest.json",
+      "sourceSHA256": "e230ec0e8809f42358a2213f964526ee0484322188f7da854b5c5b257d34beaf",
+      "size": [
+        480,
+        320
+      ],
+      "crop": "full",
+      "excludedXYXY": [
+        0,
+        216,
+        480,
+        320
+      ],
+      "stateSHA256": "ef96462260bce8289c3f28c7c19f99b2c7767614a801b828d2058005b1918afc",
+      "previewSHA256": "7b86279fabda742f2f2d4857ae56f6c9e63b92d91ff9846a12a454c5c4fd229f",
+      "nativePNG": "f4e04b95a7480cbf64551c67a9acc08a80f408626098f1d4d21ef2cea018e894",
+      "nativeRGBA": "b7628c84de9e89afb5c8ab1f4fa97d5e350a65f304c8f6c0e1462204ce52464d",
+      "oldRGBA": "5f83ff28ec6cd6ba71045936eb2dea605c29a50f835674fe20d6ad4c426d67d2",
+      "stockRGBA": "ab3523a95125febdee8a7c506b3c1c4317bf9cde6a76d6f3dd3b35021bf4d6ea",
+      "old": {
+        "MAE": 51.206867283950615,
+        "changed": 24218,
+        "flips": 24208,
+        "largestCluster": 4303
+      },
+      "stock": {
+        "MAE": 0.003288966049382716,
+        "changed": 5,
+        "flips": 4,
+        "clusters": {
+          "count": 4,
+          "max": 1,
+          "isolated": 4
+        },
+        "flipsOutsideOneCode": 0,
+        "nonbinaryNative": 10,
+        "nonbinaryStock": 10,
+        "aligned": 5,
+        "bestOnePixelShift": 27466,
+        "changedLandmarks": 0,
+        "fields": {
+          "0": {
+            "n": 2806,
+            "changed": 0,
+            "flips": 0
+          },
+          "126": {
+            "n": 9526,
+            "changed": 0,
+            "flips": 0
+          },
+          "127": {
+            "n": 20638,
+            "changed": 0,
+            "flips": 0
+          },
+          "128": {
+            "n": 14417,
+            "changed": 1,
+            "flips": 1
+          },
+          "129": {
+            "n": 16509,
+            "changed": 3,
+            "flips": 2
+          },
+          "255": {
+            "n": 4138,
+            "changed": 0,
+            "flips": 0
+          },
+          "color/ramp": {
+            "n": 35646,
+            "changed": 1,
+            "flips": 1
+          }
+        }
+      },
+      "contact": ".private/cap155/57-ui5-chart.png",
+      "exportMs": 2540,
+      "captureMs": 10335
+    },
+    {
+      "id": "57-ui5-photo",
+      "slot": "sf3ae420ea708",
+      "fit": "Tile",
+      "zoom": 1,
+      "verdict": "PASS_VISUAL",
+      "manifest": ".private/capture/hard155-57/manifest.json",
+      "sourceSHA256": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "size": [
+        480,
+        640
+      ],
+      "crop": "full",
+      "excludedXYXY": [
+        0,
+        500,
+        480,
+        640
+      ],
+      "stateSHA256": "e28bd86aa684ff99e4bd042c769f80ad06917b94aa15bd3082a63c02bbc5ae9c",
+      "previewSHA256": "65a4cc06443c668183113cf3a5b0cdd24c8b85e9d5b4b4a5468c8e68331d587f",
+      "nativePNG": "d8fa7fe08aa4296d5121ce2dd73c8f78122ad3d82b5046d765fa6a24161990fa",
+      "nativeRGBA": "5ba0931d70a7020ba7387af928caf33d39518553609d5433f5467873e1aab9d6",
+      "oldRGBA": "c54c351a87beb03749b3f661066263d320a92211e7e2a05cb380b396a8df4870",
+      "stockRGBA": "27aa4e9220c9fd22505f26bc8ecf9710b92cc0c4b2e9c6d8f3af7831b4df0d9f",
+      "old": {
+        "MAE": 87.80004166666667,
+        "changed": 101666,
+        "flips": 101666,
+        "largestCluster": 69474
+      },
+      "stock": {
+        "MAE": 0.12289583333333333,
+        "changed": 340,
+        "flips": 340,
+        "clusters": {
+          "count": 334,
+          "max": 2,
+          "isolated": 328
+        },
+        "flipsOutsideOneCode": 0,
+        "nonbinaryNative": 0,
+        "nonbinaryStock": 0,
+        "aligned": 338,
+        "bestOnePixelShift": 62339
+      },
+      "contact": ".private/cap155/57-ui5-photo.png",
+      "exportMs": 2100,
+      "captureMs": 10136
+    },
+    {
+      "id": "91-ui2-chart",
+      "slot": "s073191f6c9ff",
+      "fit": "Fill",
+      "zoom": 5,
+      "verdict": "PASS_VISUAL",
+      "manifest": ".private/capture/hard155-91/manifest.json",
+      "sourceSHA256": "e230ec0e8809f42358a2213f964526ee0484322188f7da854b5c5b257d34beaf",
+      "size": [
+        480,
+        320
+      ],
+      "crop": "full",
+      "excludedXYXY": [
+        0,
+        216,
+        480,
+        320
+      ],
+      "stateSHA256": "b27c062f06973a6033dc78614ca8142e0514530a68344aefb8fb58a298d24f39",
+      "previewSHA256": "90081b6539740351eb55c354357f3063e9d744c17759c3a13c21cc797c10d0df",
+      "nativePNG": "18928dc2f7750ba8a55e8d3f7aabfbf18c1b01ccb011dd1d874972cde580c336",
+      "nativeRGBA": "ec34927429bd1c19fe946703e6acf3afb205c2468350bb07de22ca32d04a4a11",
+      "oldRGBA": "30b4623ec860f2a1b3d75221214ca29a1e00e206b31df4c058d60a6125ec956c",
+      "stockRGBA": "b93135e99f41cb89dc283f00b8581860d491a35e75537e45e5d928015329e48d",
+      "old": {
+        "MAE": 61.26153549382716,
+        "changed": 28424,
+        "flips": 28421,
+        "largestCluster": 3861
+      },
+      "stock": {
+        "MAE": 0.07794817386831275,
+        "changed": 93,
+        "flips": 90,
+        "clusters": {
+          "count": 90,
+          "max": 1,
+          "isolated": 90
+        },
+        "flipsOutsideOneCode": 0,
+        "nonbinaryNative": 3,
+        "nonbinaryStock": 3,
+        "aligned": 92,
+        "bestOnePixelShift": 18502,
+        "changedLandmarks": 0,
+        "fields": {
+          "0": {
+            "n": 2806,
+            "changed": 0,
+            "flips": 0
+          },
+          "126": {
+            "n": 9526,
+            "changed": 13,
+            "flips": 13
+          },
+          "127": {
+            "n": 20638,
+            "changed": 21,
+            "flips": 19
+          },
+          "128": {
+            "n": 14417,
+            "changed": 19,
+            "flips": 19
+          },
+          "129": {
+            "n": 16509,
+            "changed": 21,
+            "flips": 21
+          },
+          "255": {
+            "n": 4138,
+            "changed": 0,
+            "flips": 0
+          },
+          "color/ramp": {
+            "n": 35646,
+            "changed": 19,
+            "flips": 18
+          }
+        }
+      },
+      "contact": ".private/cap155/91-ui2-chart.png",
+      "exportMs": 1731,
+      "captureMs": 9421
+    },
+    {
+      "id": "91-ui2-photo",
+      "slot": "s073191f6c9ff",
+      "fit": "Fill",
+      "zoom": 5,
+      "verdict": "PASS_VISUAL",
+      "manifest": ".private/capture/hard155-91/manifest.json",
+      "sourceSHA256": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "size": [
+        480,
+        640
+      ],
+      "crop": "full",
+      "excludedXYXY": [
+        0,
+        500,
+        480,
+        640
+      ],
+      "stateSHA256": "6ee9f4d8c2e42231505ca867830cf26fa44f7adaaf793b81e1e1003cda360cc2",
+      "previewSHA256": "986f3d6fdcec2feb17983e16d8fc1f15db9bdfd70c0e3001051ca2805ca59764",
+      "nativePNG": "8f552cf57ecc00c97d6c5f01863206af8ac808133e9465125a4c12e580818116",
+      "nativeRGBA": "05b05bd978f96ca09672ab3d29a0e6ca236a005f24fa4761cad8e9122c9a4387",
+      "oldRGBA": "7375f8fb08a49bf7e1d65d34f0432a700f54900015cd02ba66fb9f3d0a79195d",
+      "stockRGBA": "1b1953af4dd5ec558524618c499b74676dfa0d8edd9603e0dac8fef1e17450e0",
+      "old": {
+        "MAE": 100.11440416666667,
+        "changed": 112309,
+        "flips": 112272,
+        "largestCluster": 72690
+      },
+      "stock": {
+        "MAE": 0.07622083333333333,
+        "changed": 244,
+        "flips": 211,
+        "clusters": {
+          "count": 206,
+          "max": 2,
+          "isolated": 201
+        },
+        "flipsOutsideOneCode": 0,
+        "nonbinaryNative": 37,
+        "nonbinaryStock": 35,
+        "aligned": 244,
+        "bestOnePixelShift": 33253
+      },
+      "contact": ".private/cap155/91-ui2-photo.png",
+      "exportMs": 1749,
+      "captureMs": 9909
+    }
+  ],
+  "regression": {
+    "layerMixSlots": 66,
+    "graphsReopened": 41,
+    "fullStockGraphs": 12,
+    "fixtures": 2,
+    "changedFreshOnly": [
+      "57-ui5",
+      "91-ui2"
+    ],
+    "legacyChanges": 0,
+    "webOfflineMatchedDownloads": 16,
+    "customScanDownloads": 4,
+    "stockScans": 19,
+    "stockRegistryEntries": 18,
+    "protectedBvelWave": "89-ui4 disabled Dust v2",
+    "priorReplays": [
+      {
+        "name": "mix142-11",
+        "id": "11-ui3-chart",
+        "slot": "s85490c7f2701",
+        "ref": "preset:faded copy",
+        "asset": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+        "native": "e5245a5b8893e8e41ba413c863d0040235647b8614d1d7ee14e9df3a02c7760d",
+        "N": 103680,
+        "mae": 0.023791152263374485,
+        "oldAndNewRGBA": "b55918e860106cf1af086a5418c19f1afa2e1b8cdcae53f56023dbbd92afb73d"
+      },
+      {
+        "name": "mix142-11",
+        "id": "11-ui3-photo",
+        "slot": "s85490c7f2701",
+        "ref": "preset:faded copy",
+        "asset": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+        "native": "1e78961a80ddf2ea1477537df00117e327a202984132e770728ddbf207adf12e",
+        "N": 240000,
+        "mae": 0.025270833333333333,
+        "oldAndNewRGBA": "98ea21a7aef7d7d31da586ca0e3b1fad79d2608dda27d669f980080ebc73f44c"
+      },
+      {
+        "name": "mix128-dot",
+        "id": "solo",
+        "slot": "s6f967e8e472f",
+        "ref": "preset:dot matrix",
+        "asset": "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
+        "native": "98365b3ffb68dfe6a96c24322e6f97ebd82bba82389b947cd210cc5eb798130c",
+        "N": 103680,
+        "mae": 0.00046939300411522636,
+        "oldAndNewRGBA": "d2a081cbe2ac9c6188449707e6d475f4c03a02ca2bfd0b23a37e6c5b9594fe6f"
+      },
+      {
+        "name": "mix128-dotPhoto",
+        "id": "solo",
+        "slot": "s6f967e8e472f",
+        "ref": "preset:dot matrix",
+        "asset": "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
+        "native": "a6013035c8a20d014b4463fa66c08664f017a4a396071953898dd63561ad8e15",
+        "N": 240000,
+        "mae": 0.0005027777777777778,
+        "oldAndNewRGBA": "26db1868858d57c863ecc285885e488313687cb85180999abcdae2396635524f"
+      }
+    ]
+  },
+  "fullPresetNative": "NOT_TESTED",
+  "integration": {
+    "local": true,
+    "stepsPassed": 25,
+    "passingSeconds": 1269.01,
+    "initialFailedUnitSeconds": 86.48,
+    "testsPassed": 319,
+    "skipped": 0,
+    "htmlSHA256": "6bef895fd4159d60a09b19bd6ac6b316bf6f98b7d1219441754a7960c1912f1a",
+    "cleanPrivateReference": "BLOCKED_REFERENCE"
+  }
+}

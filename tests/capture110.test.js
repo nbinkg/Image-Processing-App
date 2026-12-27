@@ -184,6 +184,31 @@ test("White consumers and original Teal retain saved pixels under matching font 
     prior.layers = prior.layers.map((l) => {
       if (l.id !== 75 || ![4, 6].includes(l.operatorVersion)) return l;
       const s = book.presets[ref].slots[l.slot];
+      // CAP110 (9c9d1d9) predates the two CAP155 flecks bindings.
+      // Reconstruct the stored procedural inputs independently of fresh stock.
+      if (["sf3ae420ea708", "s073191f6c9ff"].includes(l.slot)) {
+        const tile = l.slot === "sf3ae420ea708";
+        return layer(
+          75,
+          {
+            Source: "Dust",
+            Scale: 36,
+            Seed: 7422,
+            InternalBlend: "Hard Mix",
+            Mix: 1,
+            Fit: tile ? "Tile" : "Fill",
+            Zoom: tile ? 1 : 5,
+            Rotation: 0,
+            KeyEnabled: false,
+            Key: "#00c745",
+            Tolerance: 0.05,
+            Softness: 0.1,
+            Despill: 1,
+            Matte: false,
+          },
+          { ...s.wrapper, slot: l.slot, material: "mbb8db95e449f" },
+        );
+      }
       return layer(75, s.params, {
         ...s.wrapper,
         slot: l.slot,

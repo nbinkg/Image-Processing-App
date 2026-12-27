@@ -315,3 +315,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP154 · Color Temperature #9
 
 [Đối chứng](../../../../qa/v101/capture154.md). 8156/8156 K ở Gamma 1 giữ nguyên ROI. Gamma 2,20 còn lệch trên màu bão hòa. HOLD, không đổi production. 16 test scoped đạt, 12 PNG web/offline khớp engine.
+
+## CAP155 · Hard Mix #75
+
+[Đối chứng và hồi quy](../../../../qa/v101/capture155.md). Hai slot mới 57-ui5 Tile ×1 và 91-ui2 Fill ×5 dùng chung flecks v4 với 11-ui3. Cả hai đạt thị giác solo trên chart và ảnh thật. Kiểm 66 slot, 41 graph, 20 PNG web/offline và 25 bước tích hợp local. Không đổi kernel hay graph cũ. Chưa chấm native toàn preset.
