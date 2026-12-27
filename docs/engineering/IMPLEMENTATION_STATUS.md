@@ -129,3 +129,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP139 · Color Grading
 
 [Ledger](../../qa/v101/ledger139.json) · [Đối chứng](../../qa/v101/capture139.md). Xác minh wheel raw hai slot, sửa thứ tự áp Global Saturation trong v2 chỉ nhận marker tường minh. Giữ mặc định và cả 25 consumer vì Heatwave 1,1 còn regression. 43 graph × 3 fixture mặc định giữ RGBA, 13 cặp PNG web/offline khớp.
+
+### CAP140 · Global color wheel
+
+[Ledger](../../qa/v101/ledger140.json) · [Báo cáo](../../qa/v101/capture140.md). Mapping HEX lệch hướng và chroma so với hai mốc hue 175°. Candidate QA vẫn lệch màu ở biên và thiếu ảnh thật có tint. Giữ v2 experimental. 25 consumer không đổi, 17 cặp PNG web/offline khớp, Raster.html giữ SHA.

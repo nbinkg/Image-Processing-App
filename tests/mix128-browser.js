@@ -8,11 +8,12 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
 const crumpled = process.argv.includes("--crumpled134");
 const pairs = process.argv.includes("--pairs135");
-const grading = process.argv.includes("--grade139");
+const wheel = process.argv.includes("--grade140");
+const grading = wheel || process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
 const apply = screen || process.argv.includes("--apply136");
-const dir = grading
+const dir = wheel ? ".private/cap140/" : grading
     ? ".private/cap139/"
     : fineScreen
       ? ".private/cap138/"

@@ -72,3 +72,18 @@ test("CAP139 Chrome timestamp suffix stays restricted to QA stems and complete P
   ])
     assert.ok(!expectedDownload(s));
 });
+
+test("CAP140 raw Global wheel stays out of saved graphs and Archived grading", () => {
+  const params = { Tint: "#01ffea", Saturation: 0 };
+  const normal = layer(0, params);
+  const archived = { ...trial(params), archived: true };
+  const pixels = (node) => render(src, reopen(graph([node]))).data;
+  assert.deepEqual(pixels(archived), pixels(normal));
+  assert.notDeepEqual(pixels(archived), pixels(trial(params)));
+  assert.throws(() =>
+    render(
+      src,
+      graph([{ ...normal, params: { ...normal.params, globalAB: [0, 0] } }]),
+    ),
+  );
+});

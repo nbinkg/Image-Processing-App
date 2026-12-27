@@ -14,10 +14,11 @@ const bloomOnly = process.argv.includes("--bloom133");
 const scans = process.argv.includes("--scans134");
 const pairs = process.argv.includes("--pairs135");
 const apply = process.argv.includes("--apply136");
-const grading = process.argv.includes("--grade139");
+const wheel = process.argv.includes("--grade140");
+const grading = wheel || process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
-const dir = grading ? ".private/cap139/" : fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
+const dir = wheel ? ".private/cap140/" : grading ? ".private/cap139/" : fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
     ? ".private/cap136/"
     : pairs
       ? ".private/cap135/"
@@ -26,7 +27,7 @@ const dir = grading ? ".private/cap139/" : fineScreen ? ".private/cap138/" : scr
         : bloomOnly
           ? ".private/cap133/"
           : ".private/cap132/",
-  head = grading ? "6068b5c01de42777414d6b8fe0d138a118dbadf0" : fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
+  head = wheel ? "f5ec09cc47e8ade76d1c93ab1227ed1e6ac0da9c" : grading ? "6068b5c01de42777414d6b8fe0d138a118dbadf0" : fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
     ? "6f382851f765095385922984407bd5741bddd257"
     : pairs
       ? "e09a7d7fed469978f3037ea4e357d19353bbdac5"

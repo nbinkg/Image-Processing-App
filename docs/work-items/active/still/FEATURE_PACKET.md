@@ -255,3 +255,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP139 · Color Grading
 
 [Đối chứng](../../../../qa/v101/capture139.md). Bốn PNG mới. V2 Oklab thử nghiệm đưa tint về trung tính ở Global Saturation 0, nhưng Heatwave 1,1 lệch thêm. HOLD. Pivot A/B/A thay đổi preview native. Không đổi factory. Kiểm 37 test, 129 lượt hồi quy graph cũ và 13 cặp PNG web/offline.
+
+### CAP140 · Global color wheel
+
+[Đối chứng](../../../../qa/v101/capture140.md). Hai PNG mới, bốn tái dùng. Cặp raw hue 175° cải thiện ramp nhưng sai RGB/CMY và Fight Club. HOLD, chỉ thử trong QA. 31 test, 129 lượt hồi quy và 17 cặp PNG web/offline đạt kiểm tra nội bộ. #71 chỉ đọc preview.
