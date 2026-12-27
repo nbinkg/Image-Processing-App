@@ -1,0 +1,1321 @@
+{
+  "id": "CAP149",
+  "head": "b326f611ff863dab8a736343cdaf24dd71f3ec39",
+  "htmlSHA": "9fa65a64a3c922dbbc89853fe67d6fe23f76fe1f7627b28c4c72e5826506c326",
+  "bytes": 38076811,
+  "native": {
+    "newPNG": 3,
+    "reusedPNG": 1,
+    "version": "159.0.8154.113",
+    "scope": "opaque solo Normal 100% full crop masks none, seed unknown",
+    "roi": "480x320 y<216, 480x640 y<500"
+  },
+  "gateA": {
+    "status": "HOLD",
+    "modelMapping": "OKLab radio 1 confirmed, not promoted",
+    "readback": [
+      {
+        "tag": "torn",
+        "name": "torn photo",
+        "index": 6,
+        "slot": "s84c0522bba0e",
+        "frame": "0:00.3",
+        "preview": "7194e96ef41aa49fe1ab681cb520ddc942a81281eb501e1241de54de64ddaaf6",
+        "native": "OKLAB",
+        "Model": "HSV",
+        "HueSoftness": 0.025,
+        "LumaSoftness": 0.13,
+        "Amount": 1,
+        "knots": [
+          [
+            0,
+            49.11
+          ],
+          [
+            7.14,
+            46.43
+          ],
+          [
+            12.95,
+            42.86
+          ],
+          [
+            28.13,
+            50
+          ],
+          [
+            86.61,
+            50
+          ],
+          [
+            93.75,
+            50.89
+          ],
+          [
+            100,
+            49.11
+          ],
+          [
+            0,
+            50
+          ],
+          [
+            16.52,
+            47.32
+          ],
+          [
+            33.93,
+            32.14
+          ],
+          [
+            100,
+            50
+          ],
+          [
+            0,
+            42.86
+          ],
+          [
+            17.41,
+            39.29
+          ],
+          [
+            29.46,
+            50
+          ],
+          [
+            100,
+            42.86
+          ]
+        ],
+        "delta": 0.01
+      },
+      {
+        "tag": "old",
+        "name": "old editorial",
+        "index": 1,
+        "slot": "s7b6f77b99370",
+        "frame": "UNKNOWN",
+        "preview": "7194e96ef41aa49fe1ab681cb520ddc942a81281eb501e1241de54de64ddaaf6",
+        "native": "OKLAB",
+        "Model": "HSV",
+        "HueSoftness": 0.025,
+        "LumaSoftness": 0.13,
+        "Amount": 1,
+        "knots": [
+          [
+            0,
+            49.11
+          ],
+          [
+            7.14,
+            46.43
+          ],
+          [
+            12.95,
+            42.86
+          ],
+          [
+            28.13,
+            50
+          ],
+          [
+            86.61,
+            50
+          ],
+          [
+            93.75,
+            50.89
+          ],
+          [
+            100,
+            49.11
+          ],
+          [
+            0,
+            50
+          ],
+          [
+            16.52,
+            47.32
+          ],
+          [
+            33.93,
+            32.14
+          ],
+          [
+            100,
+            50
+          ],
+          [
+            0,
+            42.86
+          ],
+          [
+            17.41,
+            39.29
+          ],
+          [
+            29.46,
+            50
+          ],
+          [
+            100,
+            42.86
+          ]
+        ],
+        "delta": 0.01
+      },
+      {
+        "tag": "y2k",
+        "name": "y2k flash",
+        "index": 3,
+        "slot": "s38502995c197",
+        "frame": "UNKNOWN",
+        "preview": "33c1b1a20fca46726eb59943411db27f3b64c7a6df8cef4d5984b25ee44f9099",
+        "native": "OKLAB",
+        "Model": "HSV",
+        "HueSoftness": 0.215,
+        "LumaSoftness": 0.35,
+        "Amount": 0.55,
+        "knots": [
+          [
+            0,
+            50
+          ],
+          [
+            100,
+            50
+          ],
+          [
+            0,
+            50
+          ],
+          [
+            31.22,
+            73.2
+          ],
+          [
+            59.6,
+            78.71
+          ],
+          [
+            100,
+            50
+          ],
+          [
+            0,
+            50
+          ],
+          [
+            69.53,
+            63.16
+          ],
+          [
+            79.18,
+            56.04
+          ],
+          [
+            100,
+            50
+          ]
+        ],
+        "delta": 0.01
+      },
+      {
+        "tag": "portra",
+        "name": "handheld portra",
+        "index": 1,
+        "slot": "s5df1bd3c7181",
+        "frame": "UNKNOWN",
+        "preview": "7aecf60a0c98679514110197df8950ab7d084deff2b8150c7fc38cf65649128c",
+        "native": "OKLAB",
+        "Model": "HSV",
+        "HueSoftness": 0.055,
+        "LumaSoftness": 0.235,
+        "Amount": 0.46,
+        "knots": [
+          [
+            0,
+            50
+          ],
+          [
+            100,
+            50
+          ],
+          [
+            0,
+            81.25
+          ],
+          [
+            8.04,
+            70.54
+          ],
+          [
+            15.18,
+            58.04
+          ],
+          [
+            26.34,
+            48.21
+          ],
+          [
+            67.41,
+            47.32
+          ],
+          [
+            83.48,
+            52.68
+          ],
+          [
+            100,
+            81.25
+          ],
+          [
+            0,
+            74.11
+          ],
+          [
+            9.38,
+            67.86
+          ],
+          [
+            23.66,
+            49.11
+          ],
+          [
+            84.82,
+            49.93
+          ],
+          [
+            100,
+            74.11
+          ]
+        ],
+        "delta": 0.01
+      }
+    ],
+    "slots": [
+      {
+        "ref": "preset:torn photo",
+        "slot": "s84c0522bba0e",
+        "checked": "1",
+        "radio": 1,
+        "origin": "HSV"
+      },
+      {
+        "ref": "preset:riso print",
+        "slot": "s13b3b7ff5bcb",
+        "checked": "0",
+        "radio": 0,
+        "origin": "HSV"
+      },
+      {
+        "ref": "preset:y2k flash",
+        "slot": "s38502995c197",
+        "checked": "1",
+        "radio": 1,
+        "origin": "HSV"
+      },
+      {
+        "ref": "preset:y2k summer",
+        "slot": "s8a91ed9449cb",
+        "checked": "0",
+        "radio": 0,
+        "origin": "HSV"
+      },
+      {
+        "ref": "preset:handheld portra",
+        "slot": "s5df1bd3c7181",
+        "checked": "1",
+        "radio": 1,
+        "origin": "HSV"
+      },
+      {
+        "ref": "preset:kitsch",
+        "slot": "sa38b4a7136a0",
+        "checked": "0",
+        "radio": 0,
+        "origin": "HSV"
+      },
+      {
+        "ref": "preset:kitsch",
+        "slot": "s779086dc46e9",
+        "checked": "0",
+        "radio": 0,
+        "origin": "HSV"
+      },
+      {
+        "ref": "preset:old editorial",
+        "slot": "s7b6f77b99370",
+        "checked": "1",
+        "radio": 1,
+        "origin": "HSV"
+      }
+    ],
+    "chart": {
+      "input": "713106b086675c15a4a5d229d63ff396b52e87348167945ab2e619867f169e4f",
+      "png": "26261f2c33369a60821255f17b35702c44bb3b53fa56f80d37b1ea32675b0949",
+      "state": "f26d14a7df9b9a3a7fabdce5c7a1cccf8954da68ab497b19cc3035fdb8ae4e1a",
+      "legacyAndManualNode": {
+        "native": "defb0367062b697f0e5047e1917690087a86a7ff1772a2c9132ff7ba48c64a05",
+        "res": [
+          {
+            "mae": 12.540464248971194,
+            "max": 85,
+            "pixels": 98692,
+            "gt5": 70500,
+            "roiSHA": "424a84297f2ec8972241cc89840728d170369d1e01f710f8d42dcfa733510f89",
+            "fullSHA": "d93010625823204f5d47aafcb6ae0e4e99ecaa4b24cdf5ba7a9065959e32bf18"
+          },
+          {
+            "mae": 8.844135802469136,
+            "max": 57,
+            "pixels": 89826,
+            "gt5": 58117,
+            "roiSHA": "e6ab7cf04614a2e3c8aee1e6ef612b3c74bf31a1cd51bfc6ff8f314e95dc08dd",
+            "fullSHA": "39d5289876f2fb9ebed5b4837bf25e9fe7bf4d67048c952d76acd15eb03638f9"
+          }
+        ]
+      },
+      "manualNodeUIKnots": {
+        "mae": 8.845955504115226,
+        "max": 57,
+        "pixels": 89826,
+        "gt5": 58117,
+        "roiSHA": "76607c075129a76c113d0d9bdb32dbf98b54f522962b97e15b47a765a548d0e5",
+        "fullSHA": "8fd60426d6f18a8da770a8cec6544ccbec723672aa350c4535cd05464fa88be3"
+      },
+      "browser": {
+        "native": "defb0367062b697f0e5047e1917690087a86a7ff1772a2c9132ff7ba48c64a05",
+        "res": [
+          {
+            "mae": 12.540464248971194,
+            "max": 85,
+            "pixels": 98692,
+            "gt5": 70500,
+            "roiSHA": "424a84297f2ec8972241cc89840728d170369d1e01f710f8d42dcfa733510f89",
+            "fullSHA": "d93010625823204f5d47aafcb6ae0e4e99ecaa4b24cdf5ba7a9065959e32bf18"
+          },
+          {
+            "mae": 8.825733024691358,
+            "max": 57,
+            "pixels": 89938,
+            "gt5": 58229,
+            "roiSHA": "25cd1c2fe86bf55e1b6abdc6afd6f951b79d8fc521efa7c7c1d5822e30af1a61",
+            "fullSHA": "22be1dcf74a051bbba0f5152be81c13ffe4f2472de76ae8be871d7789894b043"
+          }
+        ]
+      },
+      "patch200_180_50": [
+        [
+          200,
+          180,
+          50
+        ],
+        [
+          203,
+          162,
+          64
+        ],
+        [
+          159,
+          101,
+          44
+        ],
+        [
+          192,
+          178,
+          95
+        ],
+        [
+          192,
+          178,
+          95
+        ]
+      ]
+    },
+    "neutralDeviation": {
+      "status": "OPEN",
+      "deltaBins": 29,
+      "codes": 21,
+      "pixels": 3012,
+      "example": {
+        "node": {
+          "i": 222,
+          "r": 0.7304607400903537,
+          "l": 0.900600726550666,
+          "m": 0.900600726550666,
+          "s": 0.9006007265506661,
+          "A": 0,
+          "B": 0,
+          "bin": 0
+        },
+        "chrome": {
+          "i": 222,
+          "r": 0.7304607400903537,
+          "l": 0.9006007265506661,
+          "m": 0.9006007265506661,
+          "s": 0.9006007265506661,
+          "A": -2.220446049250313e-16,
+          "B": 1.1102230246251565e-16,
+          "bin": 109
+        }
+      }
+    }
+  },
+  "gateB": {
+    "status": "PASS_VISUAL_SOLO",
+    "slot": "s97b0f3ed0421",
+    "revision": 4,
+    "stockBytes": 1994255,
+    "addedBytes": 0,
+    "holdoutFreeze": "2026-12-27T10:11:15.689Z",
+    "predicted": "3d67b1163734b901c7f2b7da475f4f7e50708f3e53d6e241529faf9dd4d2805b",
+    "spatialSHA": "9839d8b3c9100e1a31a652078313c9d15e1e38253ee3f046aa50d0df99c06ac0",
+    "sourceWidthModel": "w=(1-y)/2 at x=0. Separate optional handle.",
+    "previewHistory": "CAP142 and CAP149 restore independently. Screenshot hashes differ between sessions. PNG A receipt, input SHA, controls, frame, stock, ROI verified separately.",
+    "screening": {
+      "bins": [
+        {
+          "gray": "0",
+          "n": 606,
+          "base": 2,
+          "previewA": 6.787128712871287,
+          "previewB": 7.0016501650165015,
+          "oldA": 6.771452145214521,
+          "delta": 0.26567656765676567
+        },
+        {
+          "gray": "8",
+          "n": 1414,
+          "base": 8.285714285714286,
+          "previewA": 8.48868458274399,
+          "previewB": 9.751768033946252,
+          "oldA": 8.527227722772277,
+          "delta": 0.24717114568599718
+        },
+        {
+          "gray": "16",
+          "n": 1515,
+          "base": 16,
+          "previewA": 9.735313531353135,
+          "previewB": 11.856105610561055,
+          "oldA": 9.748844884488449,
+          "delta": 0.25313531353135316
+        },
+        {
+          "gray": "24",
+          "n": 1515,
+          "base": 23.933333333333334,
+          "previewA": 8.740594059405941,
+          "previewB": 10.777557755775577,
+          "oldA": 8.759405940594059,
+          "delta": 0.24785478547854786
+        },
+        {
+          "gray": "32",
+          "n": 1515,
+          "base": 31.933333333333334,
+          "previewA": 9.149174917491749,
+          "previewB": 10.696369636963697,
+          "oldA": 9.16105610561056,
+          "delta": 0.25478547854785477
+        },
+        {
+          "gray": "40",
+          "n": 1515,
+          "base": 39.93333333333333,
+          "previewA": 11.022442244224422,
+          "previewB": 12.054125412541254,
+          "oldA": 11.045874587458746,
+          "delta": 0.24323432343234325
+        },
+        {
+          "gray": "48",
+          "n": 1515,
+          "base": 47.93333333333333,
+          "previewA": 13.382178217821782,
+          "previewB": 13.864026402640263,
+          "oldA": 13.408250825082508,
+          "delta": 0.24059405940594059
+        },
+        {
+          "gray": "56",
+          "n": 1515,
+          "base": 55.86666666666667,
+          "previewA": 17.27656765676568,
+          "previewB": 17.401980198019803,
+          "oldA": 17.29009900990099,
+          "delta": 0.25313531353135316
+        },
+        {
+          "gray": "64",
+          "n": 1515,
+          "base": 63.86666666666667,
+          "previewA": 18.695049504950497,
+          "previewB": 18.695049504950497,
+          "oldA": 18.714521452145213,
+          "delta": 0.24719471947194718
+        },
+        {
+          "gray": "72",
+          "n": 1515,
+          "base": 71.86666666666666,
+          "previewA": 19.366336633663366,
+          "previewB": 19.366336633663366,
+          "oldA": 19.385478547854785,
+          "delta": 0.24752475247524752
+        },
+        {
+          "gray": "80",
+          "n": 1515,
+          "base": 79.86666666666666,
+          "previewA": 20.374257425742574,
+          "previewB": 20.374257425742574,
+          "oldA": 20.3986798679868,
+          "delta": 0.24224422442244226
+        },
+        {
+          "gray": "88",
+          "n": 303,
+          "base": 84.66666666666667,
+          "previewA": 19.13201320132013,
+          "previewB": 19.13201320132013,
+          "oldA": 19.04785478547855,
+          "delta": 0.2508250825082508
+        }
+      ],
+      "historical": "84cc433d030ebe81a7193d6284f67b27edb5be76a0070af3895ade4cd0745877",
+      "live": "2bf4dad416183189e625e8ca852e50896d6da7cae33c602881d0f5040a0a429f"
+    },
+    "prediction": [
+      {
+        "batch": "mix142-83",
+        "w": 0.4815,
+        "max": 1,
+        "gt1": 0,
+        "mae": 0.02517039609053498,
+        "points": [
+          [
+            0,
+            84,
+            0.5,
+            0.5035652341491617
+          ],
+          [
+            8,
+            171,
+            0.5971805869077589,
+            0.5950700934579439
+          ],
+          [
+            16,
+            180,
+            0.6910419098488398,
+            0.6912129260734838
+          ],
+          [
+            24,
+            258,
+            0.7782647048565653,
+            0.7767633985363006
+          ],
+          [
+            32,
+            228,
+            0.8555297079642573,
+            0.8540408163265306
+          ],
+          [
+            48,
+            414,
+            0.96690928261283,
+            0.9669334858014104
+          ],
+          [
+            64,
+            576,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "batch": "gate149-b",
+        "w": 0.25,
+        "max": 1,
+        "gt1": 0,
+        "mae": 0.013789223251028807,
+        "points": [
+          [
+            0,
+            84,
+            0.5,
+            0.5035652341491617
+          ],
+          [
+            8,
+            171,
+            0.684282907780567,
+            0.6848130841121496
+          ],
+          [
+            16,
+            180,
+            0.8448514975386541,
+            0.8444887118193891
+          ],
+          [
+            24,
+            258,
+            0.9579914512517811,
+            0.9571366568388284
+          ],
+          [
+            32,
+            228,
+            1,
+            1
+          ],
+          [
+            48,
+            414,
+            1,
+            1
+          ],
+          [
+            64,
+            576,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "tag": "A",
+        "batch": "mix142-83",
+        "state": "5a26d19321126f3a708d72be39669aca5a6a1db05bbe2ce12416f95eeedddf38",
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "output": "0690265ed5d3fda155c31add75b1c97616c044a5f95a0c81aaa1dd2d5b8c7cc5",
+        "frame": "0:00.2",
+        "stock": "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "w": 0.4815,
+        "previous": "5bd460d3d92247864a49cfb135921ed280649c1485a4f0f3887513c62c24ae21",
+        "native": "dd9555fff2fee9b770075adfc561999811123318632b832a60fafb68749166c0",
+        "res": [
+          {
+            "mae": 0.2917020318930041,
+            "max": 39,
+            "pixels": 8710,
+            "gt5": 1602,
+            "roiSHA": "f4b9a6c97b917a3e1d92ee2cc04d91e1afd41fc92dabe070b6cfed0efb3b5b42",
+            "fullSHA": "a9b6af8b786a70ccc8a5a994b1c463037bb786abcf75563bb756bc3384febc15"
+          },
+          {
+            "mae": 0.0047228652263374485,
+            "max": 1,
+            "pixels": 837,
+            "gt5": 0,
+            "roiSHA": "3c654581b04161b9186a1a06e4da658dec3434cda1daf89470632c537f2ad65e",
+            "fullSHA": "b16e52a258fe976609530e46ffa6fb5b975935c688bd02f303a0925b1978636d"
+          }
+        ]
+      },
+      {
+        "tag": "B",
+        "batch": "gate149-b",
+        "state": "54de384f488657847f0e5e36c766bca11a32d4e5c63b1c21e620de2c8f1cf6cb",
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "output": "eb7bc41d4c138f63df9ab02ac9b9b94a8741bb549a49976674112eab3f599d77",
+        "frame": "0:00.2",
+        "stock": "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "w": 0.25,
+        "previous": "5bd460d3d92247864a49cfb135921ed280649c1485a4f0f3887513c62c24ae21",
+        "native": "f942ee44505aba2e45471a0f82f2a08fb267a15b11bfa02d08e5ed5daa4e2832",
+        "res": [
+          {
+            "mae": 0.1578960905349794,
+            "max": 39,
+            "pixels": 4807,
+            "gt5": 819,
+            "roiSHA": "f4b9a6c97b917a3e1d92ee2cc04d91e1afd41fc92dabe070b6cfed0efb3b5b42",
+            "fullSHA": "a9b6af8b786a70ccc8a5a994b1c463037bb786abcf75563bb756bc3384febc15"
+          },
+          {
+            "mae": 0.004202031893004115,
+            "max": 1,
+            "pixels": 783,
+            "gt5": 0,
+            "roiSHA": "488718cf728e26ca6df8900f0fda80452aa4344726d0dc2fb27e8cdf5617e98b",
+            "fullSHA": "8f4800aa8000f8d870aa255174de57df4cacfc118907bef11d8f9c55b06c0b0b"
+          }
+        ]
+      },
+      {
+        "tag": "photo",
+        "batch": "gate149-photo",
+        "state": "7c973b573e807d72fad0feedd7e8d1e959011efc1cca4d165298b7cee0a8154d",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "4ad075f70844b0f9e9256767afcd6cb175d22ab193bd6429e89d50c7c1aff4f1",
+        "frame": "0:00.2",
+        "stock": "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
+        "roi": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "w": 0.4815,
+        "previous": "0b6948ceb58624547218844c275308d89d748a4cf578c7ca7c0b0844bce17ef8",
+        "native": "41fa7feb24b0c9f9ba4ea3eacda883203afdc271712a49a955f6769ae2860328",
+        "res": [
+          {
+            "mae": 0.9098625,
+            "max": 32,
+            "pixels": 56396,
+            "gt5": 15661,
+            "roiSHA": "0af16b641b55919097fd701f060e8cd939048e5dc511163f92967d44ca893c87",
+            "fullSHA": "037dfa63afe1ea9a5b22e44bc016ee0028712de4e7f9a337d0e33cfd1df8501b"
+          },
+          {
+            "mae": 0.005956944444444444,
+            "max": 2,
+            "pixels": 4146,
+            "gt5": 0,
+            "roiSHA": "aa25505213b6961c053b7d99a3fcb75576c2ab5061fe068d9b9c83d9e473635d",
+            "fullSHA": "3d67b1163734b901c7f2b7da475f4f7e50708f3e53d6e241529faf9dd4d2805b"
+          }
+        ]
+      }
+    ]
+  },
+  "regression": {
+    "scopedTests": 26,
+    "pairs": [
+      "HSV",
+      "OKLab",
+      "undoModel",
+      "savedModel",
+      "resetModel",
+      "addHue",
+      "A",
+      "editMix",
+      "undoMix",
+      "reopenMix",
+      "resetStock",
+      "legacy",
+      "addMix",
+      "resetMix",
+      "legacyReopen",
+      "B",
+      "photo"
+    ],
+    "oldSlots": 75,
+    "graphsWithFullBeforeAfter": 18,
+    "fullChanged": [
+      "preset:contour lines"
+    ],
+    "protected": [
+      "preset:echo",
+      "preset:pink paint brush",
+      "preset:crumpled paper",
+      "preset:paper towel print",
+      "preset:teal and peach",
+      "teal:original",
+      "raster:bridglanddamnman",
+      "preset:kitsch",
+      "preset:static grain",
+      "preset:faded copy"
+    ],
+    "consumerSlots": [
+      {
+        "ref": "preset:polaroid transfer",
+        "id": 75,
+        "slot": "s2befc29a151f",
+        "enabled": true
+      },
+      {
+        "ref": "preset:polaroid transfer",
+        "id": 75,
+        "slot": "s8d25244b4bae",
+        "enabled": true
+      },
+      {
+        "ref": "preset:abstract comics",
+        "id": 75,
+        "slot": "sf093818192a0",
+        "enabled": false
+      },
+      {
+        "ref": "preset:paper towel print",
+        "id": 75,
+        "slot": "s35143f7801d4",
+        "enabled": true
+      },
+      {
+        "ref": "preset:paper towel print",
+        "id": 75,
+        "slot": "sea0e8c1c3f46",
+        "enabled": true
+      },
+      {
+        "ref": "preset:torn photo",
+        "id": 1,
+        "slot": "s84c0522bba0e",
+        "enabled": true
+      },
+      {
+        "ref": "preset:faded copy",
+        "id": 75,
+        "slot": "s85490c7f2701",
+        "enabled": true
+      },
+      {
+        "ref": "preset:faded copy",
+        "id": 75,
+        "slot": "sc9ddd3d989c0",
+        "enabled": true
+      },
+      {
+        "ref": "preset:receipt scans",
+        "id": 75,
+        "slot": "s189308326316",
+        "enabled": true
+      },
+      {
+        "ref": "preset:receipt scans",
+        "id": 75,
+        "slot": "s4f5c52f94d06",
+        "enabled": true
+      },
+      {
+        "ref": "preset:receipt",
+        "id": 75,
+        "slot": "s3a9ff7c68b9e",
+        "enabled": true
+      },
+      {
+        "ref": "preset:receipt",
+        "id": 75,
+        "slot": "s809230a0457d",
+        "enabled": true
+      },
+      {
+        "ref": "preset:thin paper print",
+        "id": 75,
+        "slot": "se8a5d6a0c0b5",
+        "enabled": true
+      },
+      {
+        "ref": "preset:thin paper print",
+        "id": 75,
+        "slot": "sc12ed8dd4336",
+        "enabled": true
+      },
+      {
+        "ref": "preset:riso print",
+        "id": 75,
+        "slot": "sc69b80c4f877",
+        "enabled": true
+      },
+      {
+        "ref": "preset:riso print",
+        "id": 75,
+        "slot": "sf390e396e38a",
+        "enabled": true
+      },
+      {
+        "ref": "preset:riso print",
+        "id": 75,
+        "slot": "s43243017c5b4",
+        "enabled": true
+      },
+      {
+        "ref": "preset:riso print",
+        "id": 1,
+        "slot": "s13b3b7ff5bcb",
+        "enabled": true
+      },
+      {
+        "ref": "preset:riso print",
+        "id": 75,
+        "slot": "sfe8edd610211",
+        "enabled": true
+      },
+      {
+        "ref": "preset:cyanotype",
+        "id": 75,
+        "slot": "s3e3b3838ce54",
+        "enabled": true
+      },
+      {
+        "ref": "preset:vintage poster",
+        "id": 75,
+        "slot": "sc111ae7fb1cb",
+        "enabled": true
+      },
+      {
+        "ref": "preset:pink paint brush",
+        "id": 75,
+        "slot": "s300d48466bd9",
+        "enabled": true
+      },
+      {
+        "ref": "preset:pencil drawing",
+        "id": 75,
+        "slot": "s8355f3b1b2fd",
+        "enabled": true
+      },
+      {
+        "ref": "preset:pencil drawing",
+        "id": 75,
+        "slot": "s6850e65466bc",
+        "enabled": true
+      },
+      {
+        "ref": "preset:scribble",
+        "id": 75,
+        "slot": "sda3843f191c6",
+        "enabled": true
+      },
+      {
+        "ref": "preset:pastel",
+        "id": 75,
+        "slot": "s7f326426295c",
+        "enabled": true
+      },
+      {
+        "ref": "preset:pastel",
+        "id": 75,
+        "slot": "s03bc3ff741c0",
+        "enabled": true
+      },
+      {
+        "ref": "preset:spray paint",
+        "id": 75,
+        "slot": "s72d9574dd10e",
+        "enabled": true
+      },
+      {
+        "ref": "preset:old painting",
+        "id": 75,
+        "slot": "s840c02ca8d26",
+        "enabled": true
+      },
+      {
+        "ref": "preset:y2k flash",
+        "id": 1,
+        "slot": "s38502995c197",
+        "enabled": true
+      },
+      {
+        "ref": "preset:y2k summer",
+        "id": 1,
+        "slot": "s8a91ed9449cb",
+        "enabled": true
+      },
+      {
+        "ref": "preset:emulsion lift",
+        "id": 75,
+        "slot": "s00a15e5f7258",
+        "enabled": true
+      },
+      {
+        "ref": "preset:emulsion lift",
+        "id": 75,
+        "slot": "sd27c55d9453c",
+        "enabled": true
+      },
+      {
+        "ref": "preset:gritty risograph",
+        "id": 75,
+        "slot": "sf3ae420ea708",
+        "enabled": true
+      },
+      {
+        "ref": "preset:smudged scan",
+        "id": 75,
+        "slot": "s9a1bf33b0ea6",
+        "enabled": true
+      },
+      {
+        "ref": "preset:neon split",
+        "id": 75,
+        "slot": "s810f8370a42d",
+        "enabled": true
+      },
+      {
+        "ref": "preset:neon split",
+        "id": 75,
+        "slot": "s1e4c90fa61a6",
+        "enabled": true
+      },
+      {
+        "ref": "preset:polaroid 600",
+        "id": 75,
+        "slot": "seb5bbc590072",
+        "enabled": true
+      },
+      {
+        "ref": "preset:bubble type",
+        "id": 75,
+        "slot": "scfaf1030da55",
+        "enabled": true
+      },
+      {
+        "ref": "preset:bubble type",
+        "id": 75,
+        "slot": "s1fbb66507630",
+        "enabled": true
+      },
+      {
+        "ref": "preset:handheld portra",
+        "id": 1,
+        "slot": "s5df1bd3c7181",
+        "enabled": true
+      },
+      {
+        "ref": "preset:kitsch",
+        "id": 1,
+        "slot": "sa38b4a7136a0",
+        "enabled": true
+      },
+      {
+        "ref": "preset:kitsch",
+        "id": 1,
+        "slot": "s779086dc46e9",
+        "enabled": true
+      },
+      {
+        "ref": "preset:liquid lines",
+        "id": 75,
+        "slot": "s0b5a56615c10",
+        "enabled": true
+      },
+      {
+        "ref": "preset:contour lines",
+        "id": 75,
+        "slot": "s772d96f3fae6",
+        "enabled": true
+      },
+      {
+        "ref": "preset:contour lines",
+        "id": 75,
+        "slot": "s97b0f3ed0421",
+        "enabled": true
+      },
+      {
+        "ref": "preset:old editorial",
+        "id": 1,
+        "slot": "s7b6f77b99370",
+        "enabled": true
+      },
+      {
+        "ref": "preset:hrungy light glow",
+        "id": 75,
+        "slot": "s426381075428",
+        "enabled": false
+      },
+      {
+        "ref": "preset:scribble frames",
+        "id": 75,
+        "slot": "s7cabb76e4517",
+        "enabled": true
+      },
+      {
+        "ref": "preset:bvel wave",
+        "id": 75,
+        "slot": "s4fe4428ccb2e",
+        "enabled": false
+      },
+      {
+        "ref": "preset:bvel wave",
+        "id": 75,
+        "slot": "se429cbfc28c0",
+        "enabled": true
+      },
+      {
+        "ref": "preset:dot matrix",
+        "id": 75,
+        "slot": "s6f967e8e472f",
+        "enabled": true
+      },
+      {
+        "ref": "preset:dot matrix",
+        "id": 75,
+        "slot": "s073191f6c9ff",
+        "enabled": true
+      },
+      {
+        "ref": "preset:tranquil",
+        "id": 75,
+        "slot": "sbf3979b914cb",
+        "enabled": true
+      },
+      {
+        "ref": "preset:wet paper",
+        "id": 75,
+        "slot": "s03386dcde637",
+        "enabled": true
+      },
+      {
+        "ref": "preset:grunge dither",
+        "id": 75,
+        "slot": "sece3e156b5af",
+        "enabled": true
+      },
+      {
+        "ref": "preset:light streaks",
+        "id": 1,
+        "slot": "sed29fcbc4ebc",
+        "enabled": false
+      },
+      {
+        "ref": "preset:broken glass",
+        "id": 75,
+        "slot": "sc4e19cc39b5d",
+        "enabled": true
+      },
+      {
+        "ref": "preset:ghosts",
+        "id": 75,
+        "slot": "sdf4d545b3e7f",
+        "enabled": true
+      },
+      {
+        "ref": "preset:ghosts",
+        "id": 75,
+        "slot": "s765921fef228",
+        "enabled": true
+      },
+      {
+        "ref": "preset:ghosts",
+        "id": 75,
+        "slot": "s06d6717048f7",
+        "enabled": true
+      },
+      {
+        "ref": "preset:ghosts",
+        "id": 75,
+        "slot": "sa419afba99a0",
+        "enabled": true
+      },
+      {
+        "ref": "preset:ghosts",
+        "id": 75,
+        "slot": "s208db1fdd9e0",
+        "enabled": true
+      },
+      {
+        "ref": "preset:kodak gold 200",
+        "id": 75,
+        "slot": "sb8f87cffed7f",
+        "enabled": true
+      },
+      {
+        "ref": "preset:bronze vessel",
+        "id": 75,
+        "slot": "s2501b1f700aa",
+        "enabled": true
+      },
+      {
+        "ref": "preset:bronze vessel",
+        "id": 75,
+        "slot": "s6d2b20465e78",
+        "enabled": true
+      },
+      {
+        "ref": "preset:bronze vessel",
+        "id": 75,
+        "slot": "s2a033a8a88a6",
+        "enabled": true
+      },
+      {
+        "ref": "preset:crumpled paper",
+        "id": 75,
+        "slot": "sd21234c4be32",
+        "enabled": true
+      },
+      {
+        "ref": "preset:folded paper",
+        "id": 75,
+        "slot": "sfe64fc39cff8",
+        "enabled": true
+      },
+      {
+        "ref": "preset:tracing paper",
+        "id": 75,
+        "slot": "s7c7e6b51c85d",
+        "enabled": true
+      },
+      {
+        "ref": "preset:tracing paper",
+        "id": 75,
+        "slot": "s3bdfc5d0d269",
+        "enabled": true
+      },
+      {
+        "ref": "preset:type distreess ii",
+        "id": 75,
+        "slot": "s660e20775ffe",
+        "enabled": true
+      },
+      {
+        "ref": "preset:type distreess ii",
+        "id": 75,
+        "slot": "sc364eeba742e",
+        "enabled": true
+      },
+      {
+        "ref": "preset:type distress i",
+        "id": 75,
+        "slot": "sed4a37ffd52e",
+        "enabled": true
+      },
+      {
+        "ref": "preset:dry brush",
+        "id": 75,
+        "slot": "s010527e83523",
+        "enabled": true
+      }
+    ]
+  },
+  "timingsSeconds": {
+    "tornExport": 2.295,
+    "contourBWithChecks": 5.481,
+    "photoWithReadback": 8.605,
+    "baseline": 8.751,
+    "replay": 1.339,
+    "tests": 29.476,
+    "union": 17.077,
+    "protected": 2.169,
+    "build": 1.729,
+    "offline": 8.06,
+    "web": 8.732
+  },
+  "localSheetHashes": {
+    "torn": "f2a34f97709ff3ec5614ed4b59094ee01b4866877569815ec90e165b32ed585f",
+    "chrome": "f5732b67523ed4afcb8668947e9466ebbe57e5aa3ad89c245df9352d333ea6a0",
+    "geometry": "e5d3a4787e3f69d0917478ac1bfe065b9c48004c9a2301e16066b0520779e553",
+    "A": "9269029b6b09416093e1671524498aad6cb2eb62e7a04671b16820acd26ec167",
+    "B": "25ea7cc554a47db198c140ff51a3132474dfc57bfa746a3f928564dd815a5a14",
+    "factory-A": "f1b5f3f241816f8c1b2191661ebe1c1661b56e709867efce0e23fdc16aa4ee0d",
+    "photo": "e191dc6b0dffb7499d66824f7d3e07eb0906b07ff369c1b3f4477ff36217b433",
+    "factory-photo": "9f5dc03df03a1563ea4806312414e7ff15ff8c69fd28f4f6d4ccabd23d27beba"
+  }
+}

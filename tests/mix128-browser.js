@@ -8,6 +8,7 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
 const crumpled = process.argv.includes("--crumpled134");
 const pairs = process.argv.includes("--pairs135");
+const cap149 = process.argv.includes("--cap149");
 const hue148 = process.argv.includes("--hue148");
 const tone147 = process.argv.includes("--tone147");
 const mono146 = process.argv.includes("--mono146");
@@ -21,7 +22,7 @@ const grading = wheel || process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
 const apply = screen || process.argv.includes("--apply136");
-const dir = hue148 ? ".private/cap148/" : tone147 ? ".private/cap147/" : mono146 ? ".private/cap146/" : vhs145 ? ".private/cap145/" : vhs144 ? ".private/cap144/" : faded143 ? ".private/cap143/" : faded ? ".private/cap142/" : signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading
+const dir = cap149 ? ".private/cap149/" : hue148 ? ".private/cap148/" : tone147 ? ".private/cap147/" : mono146 ? ".private/cap146/" : vhs145 ? ".private/cap145/" : vhs144 ? ".private/cap144/" : faded143 ? ".private/cap143/" : faded ? ".private/cap142/" : signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading
     ? ".private/cap139/"
     : fineScreen
       ? ".private/cap138/"
@@ -35,7 +36,7 @@ const dir = hue148 ? ".private/cap148/" : tone147 ? ".private/cap147/" : mono146
             ? ".private/cap134/"
             : ".private/cap130/",
   bytes = fs.readFileSync(
-    hue148 ? ".private/capture/tone147-bronze/raster-holdout.png" : tone147 ? ".private/capture/tone147-old/raster-holdout.png" : mono146 ? ".private/capture/tone146-grunge/raster-holdout.png" : vhs145 ? ".private/capture/vhs145/raster-holdout.png" : vhs144 ? ".private/capture/vhs144/raster-holdout.png" : faded143 ? ".private/capture/faded143/raster-photo118.png" : faded ? ".private/capture/mix142-11/raster-holdout.png" : signed ? ".private/capture/gate141-edge/raster-holdout.png" : grading
+    cap149 ? ".private/capture/gate149-torn/raster-holdout.png" : hue148 ? ".private/capture/tone147-bronze/raster-holdout.png" : tone147 ? ".private/capture/tone147-old/raster-holdout.png" : mono146 ? ".private/capture/tone146-grunge/raster-holdout.png" : vhs145 ? ".private/capture/vhs145/raster-holdout.png" : vhs144 ? ".private/capture/vhs144/raster-holdout.png" : faded143 ? ".private/capture/faded143/raster-photo118.png" : faded ? ".private/capture/mix142-11/raster-holdout.png" : signed ? ".private/capture/gate141-edge/raster-holdout.png" : grading
       ? ".private/capture/grade139-fight/raster-holdout.png"
       : apply
         ? ".private/capture/slot136-15/raster-holdout.png"
@@ -113,8 +114,12 @@ const check = async (tag, expected) => {
   await p.click("#export");
   const png = await download("#go");
   assert.equal(sha(decode(png).data), hash, tag);
+  if (cap149 && expected && hash!==expected) {
+    fs.writeFileSync(dir+tag+"-mismatch.png",png);
+    fs.writeFileSync(dir+tag+"-state.json",JSON.stringify((await save()).layers));
+  }
   if (expected) assert.equal(hash, expected, tag);
-  if (hue148 || tone147 || mono146 || (vhs144 && ["A","B","A2","fadedFull","grayPhoto"].includes(tag)))
+  if (cap149 || hue148 || tone147 || mono146 || (vhs144 && ["A","B","A2","fadedFull","grayPhoto"].includes(tag)))
     fs.writeFileSync(dir + (web ? "web-" : "offline-") + tag + ".png", png);
   if (faded143 && ["pre","post","exactInput","full"].includes(tag))
     fs.writeFileSync(dir + (web ? "web-" : "offline-") + tag + ".png", png);
@@ -511,6 +516,107 @@ async function verifyGrade() {
     }
   }
 }
+async function verify149() {
+  const {resolveFactory} = await import("../app/src/recipes.js");
+  const read = name => JSON.parse(fs.readFileSync(dir + name + ".json"));
+  const load = async (tag, layers, raw=bytes) =>
+    open(pack(graph(layers), {name:tag+".png",data:"data:image/png;base64,"+raw.toString("base64")}));
+  const bySlot = (name,slot) => resolveFactory("preset:"+name).node.layers.find(l=>l.slot===slot);
+  const torn = bySlot("torn photo","s84c0522bba0e");
+  const [hsv,lab] = read("chart").m.res;
+  await load("torn",[torn]);
+  await check("HSV",hsv.fullSHA);
+  await p.click("#layers [data-op=select]");
+  const model = p.locator('select[data-field="params.Model"]');
+  if (!await model.isVisible())
+    await p.locator("details.toolGroup").filter({has:model}).locator("summary").first().click();
+  await model.selectOption("OKLab");
+  // Compare browser output across edits, save/open and builds. CAP149
+  // records Node vs Chrome separately because neutral hue is ill-defined.
+  const labHash = await check("OKLab");
+  assert.notEqual(labHash,hsv.fullSHA);
+  const {render} = await import("../app/src/render.js");
+  const {png} = await import("../scripts/capture/paper.js");
+  const input = png(bytes,480,320);
+  const trial=structuredClone(torn);
+  trial.params.Model="OKLab";
+  const node = render(input,graph([trial])).data;
+  assert.equal(sha(node),lab.fullSHA);
+  const target=web ? "web" : "offline";
+  const actual = decode(fs.readFileSync(dir+target+"-OKLab.png")).data;
+  const differences=new Map();
+  for(let j=0;j<node.length;j+=4){
+    assert.equal(node[j+3],actual[j+3]);
+    if(node[j]===actual[j] && node[j+1]===actual[j+1] && node[j+2]===actual[j+2]) continue;
+    const v=input.data[j];
+    assert.equal(v,input.data[j+1]);
+    assert.equal(v,input.data[j+2]);
+    differences.set(v,{v,node:node[j],chrome:actual[j],count:(differences.get(v)?.count||0)+1});
+  }
+  fs.writeFileSync(dir+target+"-neutral.json",JSON.stringify([...differences.values()]));
+  const custom = await save();
+  assert.equal(custom.layers[0].params.Model,"OKLab");
+  await p.click("#undo");
+  await check("undoModel",hsv.fullSHA);
+  custom.source.name="model.png";
+  await open(custom);
+  await check("savedModel",labHash);
+  await p.click("#layers [data-op=select]");
+  await p.click("[data-op=reset]");
+  const neutral = await check("resetModel");
+  assert.equal((await save()).layers[0].params.Model,"HSV");
+  await load("blank",[]);
+  await p.click("#effects");
+  await p.click("[data-key=e1]");
+  await check("addHue",neutral);
+  const op=bySlot("contour lines","s97b0f3ed0421"), legacy=read("freeze").prev;
+  for(const m of read("results")){
+    const raw=fs.readFileSync(".private/capture/"+m.batch+"/raster-holdout.png");
+    assert.equal(sha(raw),m.input);
+    const current=structuredClone(op);
+    if (m.tag==="B") current.params.SourceLowSoftness=.25;
+    await load(m.tag,[current],raw);
+    await check(m.tag,m.res[1].fullSHA);
+    if (m.tag!=="A")continue;
+    await p.click("#layers [data-op=select]");
+    const mix=p.locator('input[type=number][data-field="params.Mix"]');
+    if(!await mix.isVisible())
+      await p.locator("details.toolGroup").filter({has:mix}).locator("summary").first().click();
+    assert.equal(+await mix.inputValue(),.32);
+    await mix.fill("0.5");
+    await mix.press("Enter");
+    const edited=await check("editMix");
+    assert.notEqual(edited,m.res[1].fullSHA);
+    const doc=await save();
+    assert.deepEqual(doc.layers[0].params,{...current.params,Mix:.5});
+    await p.click("#undo");
+    await check("undoMix",m.res[1].fullSHA);
+    doc.source.name="edited.png";
+    await open(doc);
+    await check("reopenMix",edited);
+    await p.click("#layers [data-op=select]");
+    await p.click("[data-op=reset]");
+    await check("resetStock");
+    const reset=(await save()).layers[0];
+    assert.equal(reset.params.SourceLowSoftness,undefined);
+    assert.equal(reset.params.Scan,op.params.Scan);
+    await load("oldGate",[legacy],raw);
+    await check("legacy",m.previous);
+    const old=await save();
+    assert.deepEqual(old.layers[0].params,legacy.params);
+    await load("resetEmpty",[],raw);
+    await p.click("#effects");
+    await p.click("[data-key=e75]");
+    const add=await check("addMix");
+    await p.click("#layers [data-op=select]");
+    await p.click("[data-op=reset]");
+    await check("resetMix",add);
+    old.source.name="reloaded.png";
+    await open(old);
+    await check("legacyReopen",m.previous);
+  }
+}
+
 async function verifyTone() {
   const { resolveFactory } = await import("../app/src/recipes.js");
   const { input, cases, measurements } = JSON.parse(fs.readFileSync(dir + "results.json"));
@@ -999,7 +1105,8 @@ try {
       : new URL("../Raster.html", import.meta.url).href,
   );
   await ready();
-  if (tone147 || hue148) await verifyTone();
+  if (cap149) await verify149();
+  else if (tone147 || hue148) await verifyTone();
   else if (mono146) await verifyMono();
   else if (vhs144) await verifyVhs();
   else if (faded143) await verifyPrefixes();
@@ -1015,7 +1122,7 @@ try {
     const other = JSON.parse(
       fs.readFileSync(
         dir +
-          (hue148 || tone147 || mono146 || vhs144 || faded143 || faded || signed || grading || apply || pairs || displacement || crumpled
+          (cap149 || hue148 || tone147 || mono146 || vhs144 || faded143 || faded || signed || grading || apply || pairs || displacement || crumpled
             ? "offline.json"
             : "mix-offline.json"),
       ),
@@ -1025,7 +1132,7 @@ try {
   }
   fs.writeFileSync(
     dir +
-      (hue148 || tone147 || mono146 || vhs144 || faded143 || faded || signed || grading || apply || pairs || displacement || crumpled ? "" : "mix-") +
+      (cap149 || hue148 || tone147 || mono146 || vhs144 || faded143 || faded || signed || grading || apply || pairs || displacement || crumpled ? "" : "mix-") +
       (web ? "web.json" : "offline.json"),
     JSON.stringify(rows, null, 2),
   );

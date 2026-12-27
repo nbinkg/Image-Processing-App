@@ -1294,7 +1294,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
   if (id === 75 && p.Source === "Scan" && !scan)
     throw Error("Relink scan: " + (p.Scan || "choose a file"));
   const blendChannel = ["Red", "Green", "Blue", "Alpha"].indexOf(p.BlendIf);
-  function range(d, i, lo, hi, shoulder = p.Shoulder) {
+  function range(d, i, lo, hi, shoulder = p.Shoulder, sourceLowSoftness) {
     let k = blendChannel,
       v = (k < 0 ? lum(d, i) : d[i + k]) / 255;
     if (p.stockScan && k < 0) {
@@ -1303,8 +1303,15 @@ export function print(id, d, w, h, p, base, assets, blend) {
       // Both handles end at zero coverage at pure white, even at High=1.
       // The measured upper ramp spans 254..255 on the encoded RGB wedge.
       const top = clamp(Math.ceil(hi * 255) - gray);
+      // A source handle at x=0 can still have a soft transition. Only
+      // explicitly measured handles opt in. The texture gate stays separate.
+      let lower = 1;
+      if (lo === 0 && sourceLowSoftness > 0) {
+        const u = clamp(0.5 + gray / 255 / sourceLowSoftness);
+        lower = u * u * (3 - 2 * u);
+      }
       if (!shoulder)
-        return Math.min(lo === 0 ? 1 : clamp(gray - Math.floor(lo * 255)), top);
+        return Math.min(lo === 0 ? lower : clamp(gray - Math.floor(lo * 255)), top);
       // A soft low cutoff must not introduce an upper cutoff (or vice versa).
       const t = clamp(
         Math.min(
@@ -1316,8 +1323,9 @@ export function print(id, d, w, h, p, base, assets, blend) {
       );
       // A softened high handle still contributes above its midpoint.
       // Preserve the historical hard cutoff for the earlier scan revisions.
-      if ((p.textureCurve || p.stretchUV) && hi < 1) return t * t * (3 - 2 * t);
-      return Math.min(top, t * t * (3 - 2 * t));
+      const coverage = Math.min(lower, t * t * (3 - 2 * t));
+      if ((p.textureCurve || p.stretchUV) && hi < 1) return coverage;
+      return Math.min(top, coverage);
     }
     return shoulder
       ? clamp(Math.min(v - lo, hi - v) / shoulder + 0.5)
@@ -1686,7 +1694,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
           z = 0;
         }
         let factor =
-          range(d, i, p.Low, p.High) *
+          range(d, i, p.Low, p.High, p.Shoulder, p.SourceLowSoftness) *
           // Native Gray handles have independent transition widths. Older
           // graphs carry only Shoulder and keep the linked response.
           range(under, z, p.UnderLow, p.UnderHigh, p.stockScan ? p.UnderShoulder : undefined);

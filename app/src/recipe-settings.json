@@ -21883,13 +21883,12 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "83-ui3",
-     "frame": "0:03.9",
+     "frame": "0:00.2",
      "params": {
-      "Source": "Dust",
-      "Scale": 36,
+      "Source": "Scan",
+      "Scan": "stock:sha256:8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
       "Mix": 0.32,
       "InternalBlend": "Screen",
-      "Seed": 9794,
       "Fit": "Tile",
       "Zoom": 1,
       "Rotation": 0,
@@ -21898,23 +21897,38 @@
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "InvertMatte": false,
+      "Low": 0,
+      "High": 0.9595,
+      "UnderLow": 0.0405,
+      "UnderHigh": 1,
+      "Shoulder": 0.5,
+      "UnderShoulder": 0.42595,
+      "SourceLowSoftness": 0.4815
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP149_STOCK_SCAN",
+      "Scan": "CAP149_STOCK_SCAN",
+      "Mix": "CAP149_STOCK_SCAN",
+      "InternalBlend": "CAP149_STOCK_SCAN",
+      "Fit": "CAP149_STOCK_SCAN",
+      "Zoom": "CAP149_STOCK_SCAN",
+      "Rotation": "CAP149_STOCK_SCAN",
+      "KeyEnabled": "CAP149_STOCK_SCAN",
+      "Key": "CAP149_STOCK_SCAN",
+      "Tolerance": "CAP149_STOCK_SCAN",
+      "Softness": "CAP149_STOCK_SCAN",
+      "Despill": "CAP149_STOCK_SCAN",
+      "Matte": "CAP149_STOCK_SCAN",
+      "InvertMatte": "CAP149_STOCK_SCAN",
+      "Low": "CAP149_GATE",
+      "High": "CAP149_GATE",
+      "UnderLow": "CAP149_GATE",
+      "UnderHigh": "CAP149_GATE",
+      "Shoulder": "CAP149_GATE",
+      "UnderShoulder": "CAP149_GATE",
+      "SourceLowSoftness": "CAP149_GATE"
      },
      "wrapper": {
       "enabled": true,
@@ -21922,10 +21936,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "material": "mdc68b5c20b98",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     "warnings": []
     },
     "sed5e7eeca9fb": {
      "slot": "sed5e7eeca9fb",

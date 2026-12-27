@@ -636,6 +636,10 @@ export function validate(g) {
               [stockRevision, 6].includes(l.operatorVersion) &&
               k === "UnderShoulder" &&
               num(l.params[k])) ||
+            (l.id === 75 &&
+              [stockRevision, 6].includes(l.operatorVersion) &&
+              k === "SourceLowSoftness" &&
+              num(l.params[k], 0, 0.5)) ||
             (l.id === 24 &&
               l.operatorVersion === 4 &&
               (k === "UnresolvedTone" || k === "ToneIndex") &&

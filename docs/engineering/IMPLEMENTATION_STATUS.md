@@ -165,3 +165,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP148 · Hue/Saturation
 
 [Báo cáo](../../qa/v101/capture148.md) · [Ledger](../../qa/v101/ledger148.json). V2 dùng phép quay RGB và Y từ nguồn ở ba tổ hợp đã đo. Old Painting solo khớp dự báo khóa trước trên 240000 pixel. Hai trạng thái Bronze ROI_EXACT, hai trạng thái Blue đạt thị giác. Bản lưu cũ giữ RGBA. Chưa xác minh tổ hợp tắt Preserve đồng thời bật Invert hay preset nguyên stack.
+
+## CAP149 · Layer Mix và Hue Curves
+
+[Báo cáo](../../qa/v101/capture149.md) · [Ledger](../../qa/v101/ledger149.json). Đã bật ngưỡng nguồn dưới độc lập tại x=0 cho Contour 83-ui3, v4. Chart A/B và holdout đạt thị giác solo. HSV vẫn là mặc định #1. Bốn slot thiếu OKLab giữ HOLD sau đối chứng Torn. Chrome và Node lệch tại 21 mức xám khi đổi Model sang OKLab.

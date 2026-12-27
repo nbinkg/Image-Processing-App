@@ -291,3 +291,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP148 · Hue/Saturation #4
 
 [Đối chứng](../../../../qa/v101/capture148.md). Đã bật revision 2 cho ba tổ hợp Preserve/Invert có bằng chứng. Ba ROI khớp từng byte, hai ROI lệch tối đa một mức màu. Đã kiểm 8 slot, 7 graph cũ, 16 test và 12 cặp PNG web/offline. Giữ HSV cho Preserve OFF cùng Invert ON và graph lịch sử.
+
+## CAP149 · Hue Curves và Contour Lines
+
+[Đối chứng](../../../../qa/v101/capture149.md). #1 HOLD vì chọn đúng Model vẫn sai màu. #75 xác minh hai độ mềm nguồn và holdout. Chỉ fresh 83-ui3 dùng stock có sẵn cùng SourceLowSoftness. Đã kiểm 26 test, graph cũ và 17 cặp PNG tải thật.
