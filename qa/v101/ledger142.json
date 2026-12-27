@@ -1,0 +1,775 @@
+{
+  "task": "CAP142",
+  "head": "30a633f03427deefcac03949f32ad21c96de54f5",
+  "sourceLock": "2801db37a2b3b2b043055fefe1de2431525f2e36bb1e50d8709edf2e62c4cf37",
+  "build": {
+    "file": "Raster.html",
+    "beforeBytes": 34126557,
+    "bytes": 38074977,
+    "sha": "44f44b6604454ad4936b4022e0657d8a22a2cfefe170ffa677ababa5ff0e1279",
+    "stockOncePerBundle": true
+  },
+  "png": {
+    "new": 6,
+    "reusedExact": 0
+  },
+  "capture": [
+    {
+      "case": "11-ui3-chart",
+      "slot": "s85490c7f2701",
+      "status": "PASS",
+      "manifest": "/Users/phamnam/Developer/GitHub/Image-Processing-App/.private/capture/mix142-11/manifest.json",
+      "input": {
+        "file": "raster-holdout.png",
+        "sha256": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "width": 480,
+        "height": 320,
+        "crop": "full"
+      },
+      "nativePNG": "e5245a5b8893e8e41ba413c863d0040235647b8614d1d7ee14e9df3a02c7760d",
+      "nativeRGBA": "6d9703840ff1f767c14c249199752f0861044145c5d8ef5c74dbbbde107b4e9a",
+      "excluded": [
+        0,
+        216,
+        480,
+        320
+      ],
+      "stateDigest": "4443391e807746f706342af81c861bfd69e9a2f1f7b617a99420962d76aca0d6",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "asset": {
+        "sha": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+        "bytes": 2960777,
+        "url": "https://cdn.effect.app/textures/f48547a0-b004-4dfe-83a8-f346e833905a.jpg",
+        "image": [
+          1920,
+          1282
+        ]
+      },
+      "fit": "Tile",
+      "mix": 1,
+      "zoom": 1,
+      "rotation": 0,
+      "points": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ],
+        [
+          "29.46%",
+          "83.93%"
+        ],
+        [
+          "100%",
+          "100%"
+        ],
+        [
+          "25.89%",
+          "8.93%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "blend": "Screen",
+      "wrapper": "Normal 100%, active, no mask",
+      "key": false,
+      "matte": false,
+      "before": {
+        "rgba": "a61220691dcf63ad072b5830e91156ca97e8ce8a3154447a06088fd2b001b9f1",
+        "mae": 27.53703,
+        "max": 238,
+        "over5": 221959
+      },
+      "linkedWidth": {
+        "rgba": "38be06df3837cbcd5891cc3ff463123f80b758384b506cce5bbca837c0a39680",
+        "mae": 4.02714,
+        "max": 33,
+        "over5": 90332
+      },
+      "v4": {
+        "rgba": "b55918e860106cf1af086a5418c19f1afa2e1b8cdcae53f56023dbbd92afb73d",
+        "mae": 0.02379,
+        "max": 1,
+        "over5": 0
+      }
+    },
+    {
+      "case": "11-ui1-chart",
+      "slot": "sc9ddd3d989c0",
+      "status": "PASS",
+      "manifest": "/Users/phamnam/Developer/GitHub/Image-Processing-App/.private/capture/mix142-11/manifest.json",
+      "input": {
+        "file": "raster-holdout.png",
+        "sha256": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "width": 480,
+        "height": 320,
+        "crop": "full"
+      },
+      "nativePNG": "bf9129273db8a0ff6459f7aaf59c0b4a402a2942fce3541ddcad7822318fcbea",
+      "nativeRGBA": "b9aa048200b721d10d4056b4514deffa80b1dea3959fa9f97eeeab6f9d1cacee",
+      "excluded": [
+        0,
+        216,
+        480,
+        320
+      ],
+      "stateDigest": "81496138c1740ac41ed33af4a8fe778622024956c54d0f6973f2f1922ce9d801",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "asset": {
+        "sha": "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c",
+        "bytes": 1157237,
+        "url": "https://cdn.effect.app/textures/d8b5fa81-d687-4ecb-b164-d89bc5843461.jpg",
+        "image": [
+          1920,
+          1304
+        ]
+      },
+      "fit": "Fill",
+      "mix": 1,
+      "zoom": 1.4,
+      "rotation": 0,
+      "points": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ],
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "100%"
+        ],
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "blend": "Screen",
+      "wrapper": "Normal 100%, active, no mask",
+      "key": false,
+      "matte": false,
+      "before": {
+        "rgba": "158a049e282520cf214660da8b1c087634e666e22991f6c92728fd8444e7a901",
+        "mae": 4.47927,
+        "max": 45,
+        "over5": 106318
+      },
+      "v4": {
+        "rgba": "4b201587ad7317ffee1eed7756f9021f591605a2f4f04c78bce472d449d63baf",
+        "mae": 0.00802,
+        "max": 1,
+        "over5": 0
+      }
+    },
+    {
+      "case": "11-ui3-photo",
+      "slot": "s85490c7f2701",
+      "status": "PASS",
+      "manifest": "/Users/phamnam/Developer/GitHub/Image-Processing-App/.private/capture/mix142-11/manifest.json",
+      "input": {
+        "file": "raster-photo118.png",
+        "sha256": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "crop": "full",
+        "width": 480,
+        "height": 640
+      },
+      "nativePNG": "1e78961a80ddf2ea1477537df00117e327a202984132e770728ddbf207adf12e",
+      "nativeRGBA": "3adfe7b60f48642c321c9a66b6b3dd3475280f4cf3ca9d19f768d9a98e2bdc59",
+      "excluded": [
+        0,
+        500,
+        480,
+        640
+      ],
+      "stateDigest": "25cec5a539d39c2da08acfff78e01348ba52872f1a3d94e75ee8a22ab31d0e02",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "asset": {
+        "sha": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+        "bytes": 2960777,
+        "url": "https://cdn.effect.app/textures/f48547a0-b004-4dfe-83a8-f346e833905a.jpg",
+        "image": [
+          1920,
+          1282
+        ]
+      },
+      "fit": "Tile",
+      "mix": 1,
+      "zoom": 1,
+      "rotation": 0,
+      "points": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ],
+        [
+          "29.46%",
+          "83.93%"
+        ],
+        [
+          "100%",
+          "100%"
+        ],
+        [
+          "25.89%",
+          "8.93%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "blend": "Screen",
+      "wrapper": "Normal 100%, active, no mask",
+      "key": false,
+      "matte": false,
+      "before": {
+        "rgba": "5ea5878476cb5ee6d8b64af8dcb04012f31c5b72069a35b53919d4e03bbcc6e5",
+        "mae": 19.28375,
+        "max": 216,
+        "over5": 494053
+      },
+      "linkedWidth": {
+        "rgba": "c06b262168ad117a7d9368189300af29b29f083cf2e04ce23f249c46688b965d",
+        "mae": 3.08886,
+        "max": 25,
+        "over5": 156297
+      },
+      "v4": {
+        "rgba": "98ea21a7aef7d7d31da586ca0e3b1fad79d2608dda27d669f980080ebc73f44c",
+        "mae": 0.02527,
+        "max": 1,
+        "over5": 0
+      }
+    },
+    {
+      "case": "11-ui1-photo",
+      "slot": "sc9ddd3d989c0",
+      "status": "PASS",
+      "manifest": "/Users/phamnam/Developer/GitHub/Image-Processing-App/.private/capture/mix142-11/manifest.json",
+      "input": {
+        "file": "raster-photo118.png",
+        "sha256": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "crop": "full",
+        "width": 480,
+        "height": 640
+      },
+      "nativePNG": "d90ebff04551ee10235e5db5a6ff41fb145a12592c9b9503992ee3ac6a9a6254",
+      "nativeRGBA": "863e94cd7218ba31b3bafc92c6019467818e748829e56e940e8aae0d264a9cf3",
+      "excluded": [
+        0,
+        500,
+        480,
+        640
+      ],
+      "stateDigest": "17dfc3d36e19f6568ac05e0f1b4cdaf7ff011d9099541ca8cde1c7b85909fa0e",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "asset": {
+        "sha": "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c",
+        "bytes": 1157237,
+        "url": "https://cdn.effect.app/textures/d8b5fa81-d687-4ecb-b164-d89bc5843461.jpg",
+        "image": [
+          1920,
+          1304
+        ]
+      },
+      "fit": "Fill",
+      "mix": 1,
+      "zoom": 1.4,
+      "rotation": 0,
+      "points": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ],
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "100%"
+        ],
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "blend": "Screen",
+      "wrapper": "Normal 100%, active, no mask",
+      "key": false,
+      "matte": false,
+      "before": {
+        "rgba": "5c3e079fd3ae1fa41d23bfa6af039844494fd946d5882f4d8ffe376e716d0be8",
+        "mae": 4.5418,
+        "max": 105,
+        "over5": 246011
+      },
+      "v4": {
+        "rgba": "fd1ce03d942e282dcc141ed259d29e9178776f836a9ad19139cc3a8709ba7545",
+        "mae": 0.00781,
+        "max": 1,
+        "over5": 0
+      }
+    },
+    {
+      "case": "12-ui10-chart",
+      "slot": "s4f5c52f94d06",
+      "status": "PASS_CHART_ONLY_HOLD_FACTORY",
+      "manifest": "/Users/phamnam/Developer/GitHub/Image-Processing-App/.private/capture/mix142-12/manifest.json",
+      "input": {
+        "file": "raster-holdout.png",
+        "sha256": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "width": 480,
+        "height": 320,
+        "crop": "full"
+      },
+      "nativePNG": "60755aa6af4e919d6c2a503ade4555e4334b796a2242138b4ac8ac08385ce42d",
+      "nativeRGBA": "f9d4666868894e1ed0f1be7dda4410ebb0daa0f9c5b3df2c1d87ee7ebf00b228",
+      "excluded": [
+        0,
+        216,
+        480,
+        320
+      ],
+      "stateDigest": "473f69e724e6d6eacdd1b910467b4b73044021d312e74fbcbe6798eb0763c116",
+      "frame": "0:00.2",
+      "seed": "UNKNOWN",
+      "asset": {
+        "sha": "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
+        "bytes": 1994255,
+        "url": "https://cdn.effect.app/textures/806e23c3-3149-4eb8-ae28-64640540f9f2.jpg",
+        "image": [
+          1920,
+          1254
+        ]
+      },
+      "fit": "Tile",
+      "mix": 0.52,
+      "zoom": 1.92,
+      "rotation": 0,
+      "points": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ],
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "100%"
+        ],
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "70.09%",
+          "14.29%"
+        ]
+      ],
+      "blend": "Screen",
+      "wrapper": "Normal 100%, active, no mask",
+      "key": false,
+      "matte": false,
+      "previewMix": [
+        [
+          0.52,
+          "387228b204bef8468ddf7cb64325cc3ddf354dc6cab68e5a13374b132bcde859"
+        ],
+        [
+          0.32,
+          "ee8ec60f5fc708e6290dc1b9c2d9b737a49cddd5c5b8eb6a1eb4afe9a6735267"
+        ],
+        [
+          0.52,
+          "387228b204bef8468ddf7cb64325cc3ddf354dc6cab68e5a13374b132bcde859"
+        ]
+      ],
+      "before": {
+        "rgba": "d1f2cdf0a9261bed8f7c469326772e64e2975286c4027413d20b760e58acf8bf",
+        "mae": 9.42344,
+        "max": 127,
+        "over5": 144674
+      },
+      "v4": {
+        "rgba": "70eaeffa75df5b70d024e403f9cee47c953143c12e8c384e02d4ecda71ec38cc",
+        "mae": 0.17131,
+        "max": 18,
+        "over5": 2050
+      },
+      "v6Probe": {
+        "rgba": "aab563e5b8e4bbf161a3aece68cd78c72857221d6ea23eb9495e8c1c802ce176",
+        "mae": 0.00437,
+        "max": 1,
+        "over5": 0
+      }
+    },
+    {
+      "case": "83-ui3-chart",
+      "slot": "s97b0f3ed0421",
+      "status": "NEAR_CHART_HOLD_FACTORY",
+      "manifest": "/Users/phamnam/Developer/GitHub/Image-Processing-App/.private/capture/mix142-83/manifest.json",
+      "input": {
+        "file": "raster-holdout.png",
+        "sha256": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "width": 480,
+        "height": 320,
+        "crop": "full"
+      },
+      "nativePNG": "0690265ed5d3fda155c31add75b1c97616c044a5f95a0c81aaa1dd2d5b8c7cc5",
+      "nativeRGBA": "3991dffc68e8f0f635207d34368a38da7722a57f1e4a8d0f800da1bbc467b4b6",
+      "excluded": [
+        0,
+        216,
+        480,
+        320
+      ],
+      "stateDigest": "5a26d19321126f3a708d72be39669aca5a6a1db05bbe2ce12416f95eeedddf38",
+      "frame": "0:00.2",
+      "seed": "UNKNOWN",
+      "asset": {
+        "sha": "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
+        "bytes": 1994255,
+        "url": "https://cdn.effect.app/textures/806e23c3-3149-4eb8-ae28-64640540f9f2.jpg",
+        "image": [
+          1920,
+          1254
+        ]
+      },
+      "fit": "Tile",
+      "mix": 0.32,
+      "zoom": 1,
+      "rotation": 0,
+      "points": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ],
+        [
+          "4.05%",
+          "14.81%"
+        ],
+        [
+          "100%",
+          "100%"
+        ],
+        [
+          "0%",
+          "3.7%"
+        ],
+        [
+          "95.95%",
+          "0%"
+        ]
+      ],
+      "blend": "Screen",
+      "wrapper": "Normal 100%, active, no mask",
+      "key": false,
+      "matte": false,
+      "previewMix": [
+        [
+          0.32,
+          "84cc433d030ebe81a7193d6284f67b27edb5be76a0070af3895ade4cd0745877"
+        ],
+        [
+          0.52,
+          "47eaf37db504a2ef996121b2bb9b0ed6e4205880205f092c180bf69b65763d89"
+        ],
+        [
+          0.32,
+          "84cc433d030ebe81a7193d6284f67b27edb5be76a0070af3895ade4cd0745877"
+        ]
+      ],
+      "before": {
+        "rgba": "5bd460d3d92247864a49cfb135921ed280649c1485a4f0f3887513c62c24ae21",
+        "mae": 6.83548,
+        "max": 73,
+        "over5": 136028
+      },
+      "v4": {
+        "rgba": "a9b6af8b786a70ccc8a5a994b1c463037bb786abcf75563bb756bc3384febc15",
+        "mae": 0.2917,
+        "max": 39,
+        "over5": 4806
+      },
+      "v6Probe": {
+        "rgba": "5ed31fdb5e23e25dd6cd54cd28333d48cd5f10777f494249f61b17125d0d8cc2",
+        "mae": 0.29113,
+        "max": 39,
+        "over5": 4806
+      }
+    }
+  ],
+  "full": [
+    {
+      "tag": "chart",
+      "before": "a2613f149c1ef3311e4417c9e92fee0544a2508295c259626d4304f3811a881d",
+      "after": "aeb4630904fefab2545fe9e074dcdceef8d1ad0e502fde64ebc02eb9de9972a7",
+      "preview": "87815c61e82f67dc321d8a4ffbfc687528ab795dc78c904d2e22a3c326c6161f",
+      "status": "NEAR_PREVIEW_ONLY",
+      "nativePNG": "HOLD"
+    },
+    {
+      "tag": "photo",
+      "before": "b41ec22c90ceb792dfed20e1e82efcf6345a9d300fd01a90192f638936a9d76f",
+      "after": "5f0a42adf5c716c0fff4372e2a3fbd8a17438e95afa3a66fd9fb13213ea15484",
+      "preview": "ca8af241c7bc8b52ebeda0d876e7e855996c94dc43eeb0a91859f3ccdd58345d",
+      "status": "NEAR_PREVIEW_ONLY",
+      "nativePNG": "HOLD"
+    }
+  ],
+  "diagnosticOnly": {
+    "model": "half pixel horizontal + sRGB to Display P3 on local output only. Not PNG fidelity metrics.",
+    "prefix": [
+      {
+        "tag": "chart",
+        "n": 0,
+        "rgba": "de832e2f310274b8b64eb8c91928ddd62ffead520a7ad7b62798e8f9ae737502",
+        "mae": 0.65057,
+        "max": 8,
+        "over5": 2714
+      },
+      {
+        "tag": "chart",
+        "n": 1,
+        "rgba": "9d57a8f8da2d8fb8d331df3ed54f46979372ae8cab2e443a3d6065762c719a8a",
+        "mae": 0.60191,
+        "max": 9,
+        "over5": 3731
+      },
+      {
+        "tag": "chart",
+        "n": 2,
+        "rgba": "ee9bf62136c6d80548d5d0ad49bd2196d9e5aa18f2ff70bfd1d35d111ef14360",
+        "mae": 0.46265,
+        "max": 9,
+        "over5": 1229
+      },
+      {
+        "tag": "chart",
+        "n": 3,
+        "rgba": "7b59e0a554724d9f3033f076f411ddb81919ea2d9e7f108f179942c8b9accc47",
+        "mae": 0.82548,
+        "max": 93,
+        "over5": 4653
+      },
+      {
+        "tag": "chart",
+        "n": 4,
+        "rgba": "78883ffabd5270895365ca446302bf0fcf320a3e5f2e46752d3c6d113cff690b",
+        "mae": 0.72955,
+        "max": 86,
+        "over5": 4616
+      },
+      {
+        "tag": "photo",
+        "n": 0,
+        "rgba": "65a954d4b0937d21c9d331696a6e9adc244baa7cdceee907754acb8d95867514",
+        "mae": 0.20996,
+        "max": 2,
+        "over5": 0
+      },
+      {
+        "tag": "photo",
+        "n": 1,
+        "rgba": "c2328d5f3ff22669ddf74c79b7957a1cfeae5c7fac2d31eda9e6f071afe77022",
+        "mae": 0.29235,
+        "max": 3,
+        "over5": 0
+      },
+      {
+        "tag": "photo",
+        "n": 2,
+        "rgba": "6ba72c7d9d753b0fd0cba999e4f8e346b299fd06c117e1a66c439c19328af61c",
+        "mae": 0.26218,
+        "max": 3,
+        "over5": 0
+      },
+      {
+        "tag": "photo",
+        "n": 3,
+        "rgba": "38fb00665a1e4df8c070d6611e7489de57bc6af20369a6440c39f1b4303b335d",
+        "mae": 0.62429,
+        "max": 92,
+        "over5": 6135
+      },
+      {
+        "tag": "photo",
+        "n": 4,
+        "rgba": "f0a8f2c73a781c23153730273870fa67ca996ff3a123e2d23d3f29a2185fb830",
+        "mae": 0.47837,
+        "max": 87,
+        "over5": 5963
+      }
+    ]
+  },
+  "regression": {
+    "sources": [
+      "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+      "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+      "be80a98c0a51ba00ff5950d64d4131ef4dd22202b72e7563396e9cbdd9ea1df9"
+    ],
+    "refs": [
+      "preset:polaroid transfer",
+      "preset:abstract comics",
+      "preset:echo",
+      "preset:solarized print",
+      "preset:paper towel print",
+      "preset:faded copy",
+      "preset:receipt scans",
+      "preset:receipt",
+      "preset:thin paper print",
+      "preset:riso print",
+      "preset:cyanotype",
+      "preset:vintage poster",
+      "preset:vintage print",
+      "preset:print stamp",
+      "preset:richter glitch",
+      "preset:pink paint brush",
+      "preset:pencil drawing",
+      "preset:pointillism",
+      "preset:stippling",
+      "preset:scribble",
+      "preset:pastel",
+      "preset:spray paint",
+      "preset:old painting",
+      "preset:gameboy camera",
+      "preset:euphoria",
+      "preset:emulsion lift",
+      "preset:gritty risograph",
+      "preset:smudged scan",
+      "preset:acid gradient",
+      "preset:neon split",
+      "preset:teal and peach",
+      "preset:cyberpunk",
+      "preset:polaroid 600",
+      "preset:bubble type",
+      "preset:kitsch",
+      "preset:liquid lines",
+      "preset:damaged jpeg",
+      "preset:contour lines",
+      "preset:hrungy light glow",
+      "preset:scribble frames",
+      "preset:bvel wave",
+      "preset:dot matrix",
+      "preset:tranquil",
+      "preset:bad signal",
+      "preset:glass panes",
+      "preset:slow shutter",
+      "preset:wet paper",
+      "preset:grunge dither",
+      "preset:broken glass",
+      "preset:ghosts",
+      "preset:kodak gold 200",
+      "preset:bronze vessel",
+      "preset:interlacing",
+      "preset:crumpled paper",
+      "preset:folded paper",
+      "preset:tracing paper",
+      "preset:tv",
+      "preset:type distreess ii",
+      "preset:type distress i",
+      "preset:emboss dirt",
+      "preset:rgb hatch",
+      "preset:static grain",
+      "preset:dry brush",
+      "raster:bridglanddamnman",
+      "teal:original"
+    ],
+    "changed": [
+      [
+        "preset:faded copy",
+        [
+          "s85490c7f2701",
+          "sc9ddd3d989c0"
+        ]
+      ]
+    ],
+    "historicExact": 195,
+    "freshReopenedExact": 195,
+    "tests": {
+      "passInitial": 18,
+      "fixedFixtureRetry": 1
+    },
+    "webOffline": [
+      "base",
+      "factory",
+      "undo",
+      "redo",
+      "reopen",
+      "chart-old",
+      "legacyReopened",
+      "chart-fresh",
+      "photo-old",
+      "photo-fresh",
+      "11-ui3-chart-old",
+      "11-ui3-chart-fresh",
+      "resetScan",
+      "restoreScan",
+      "11-ui1-chart-old",
+      "11-ui1-chart-fresh",
+      "11-ui3-photo-old",
+      "11-ui3-photo-fresh",
+      "11-ui1-photo-old",
+      "11-ui1-photo-fresh",
+      "add",
+      "reset"
+    ]
+  },
+  "seconds": {
+    "captureThroughLastDownload": [
+      8.181,
+      12.022,
+      3.343,
+      3.183
+    ],
+    "lastReplay": 7.174,
+    "scoped": 21.472,
+    "fixtureRetry": 3.549,
+    "union": 24.05,
+    "build": 1.541,
+    "offline": 12.437,
+    "web": 13.277
+  }
+}

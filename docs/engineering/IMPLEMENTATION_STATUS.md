@@ -137,3 +137,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP141 · Renderer và Blur/Sharp
 
 [Báo cáo](../../qa/v101/capture141.md) · [Ledger](../../qa/v101/ledger141.json). Normal 50% và phép thử matrix kế tiếp đạt trên chart đục. Đã bật #71 v2 qua registry cho Add/Reset/factory. Đã đối chứng riêng Kitsch 79-ui12 Strength −1, Threshold 1, Ringing 1 và 0. Chưa nghiệm thu nguyên preset. Graph cũ giữ RGBA, web và offline khớp.
+
+### CAP142 · Layer Mix và Faded Copy
+
+[Báo cáo](../../qa/v101/capture142.md) · [Ledger](../../qa/v101/ledger142.json). Chuyển 11-ui3 và 11-ui1 mới sang stock v4. Max 1 mức/kênh trên bốn PNG solo ngoài watermark. Giữ hành vi graph cũ. Chưa xác minh PNG full hoặc holdout Receipt Scans và Contour Lines.

@@ -206,8 +206,6 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
 // Pending licensed material replay. A new slot cannot inherit this hold.
 const pendingMaterials = new Map([
   ["sf093818192a0", "m83c8d0230212"],
-  ["s85490c7f2701", "mbb8db95e449f"],
-  ["sc9ddd3d989c0", "m1a7e414490e8"],
 ]);
 // Check factory metadata before instantiation, not during project load.
 // Archived describes the source panel, and is NOT an algorithm selector.
@@ -622,6 +620,10 @@ export function validate(g) {
       for (let k of Object.keys(l.params))
         check(
           Object.hasOwn(c, k) ||
+            (l.id === 75 &&
+              [stockRevision, 6].includes(l.operatorVersion) &&
+              k === "UnderShoulder" &&
+              num(l.params[k])) ||
             (l.id === 24 &&
               l.operatorVersion === 4 &&
               (k === "UnresolvedTone" || k === "ToneIndex") &&

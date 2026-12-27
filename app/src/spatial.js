@@ -1294,7 +1294,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
   if (id === 75 && p.Source === "Scan" && !scan)
     throw Error("Relink scan: " + (p.Scan || "choose a file"));
   const blendChannel = ["Red", "Green", "Blue", "Alpha"].indexOf(p.BlendIf);
-  function range(d, i, lo, hi) {
+  function range(d, i, lo, hi, shoulder = p.Shoulder) {
     let k = blendChannel,
       v = (k < 0 ? lum(d, i) : d[i + k]) / 255;
     if (p.stockScan && k < 0) {
@@ -1303,7 +1303,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
       // Both handles end at zero coverage at pure white, even at High=1.
       // The measured upper ramp spans 254..255 on the encoded RGB wedge.
       const top = clamp(Math.ceil(hi * 255) - gray);
-      if (!p.Shoulder)
+      if (!shoulder)
         return Math.min(lo === 0 ? 1 : clamp(gray - Math.floor(lo * 255)), top);
       // A soft low cutoff must not introduce an upper cutoff (or vice versa).
       const t = clamp(
@@ -1311,7 +1311,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
           lo === 0 ? 1 : gray / 255 - lo,
           hi === 1 ? 1 : hi - gray / 255,
         ) /
-          p.Shoulder +
+          shoulder +
           0.5,
       );
       // A softened high handle still contributes above its midpoint.
@@ -1319,8 +1319,8 @@ export function print(id, d, w, h, p, base, assets, blend) {
       if ((p.textureCurve || p.stretchUV) && hi < 1) return t * t * (3 - 2 * t);
       return Math.min(top, t * t * (3 - 2 * t));
     }
-    return p.Shoulder
-      ? clamp(Math.min(v - lo, hi - v) / p.Shoulder + 0.5)
+    return shoulder
+      ? clamp(Math.min(v - lo, hi - v) / shoulder + 0.5)
       : Number(v >= lo && v <= hi);
   }
   const bitmap =
@@ -1686,7 +1686,10 @@ export function print(id, d, w, h, p, base, assets, blend) {
           z = 0;
         }
         let factor =
-          range(d, i, p.Low, p.High) * range(under, z, p.UnderLow, p.UnderHigh);
+          range(d, i, p.Low, p.High) *
+          // Native Gray handles have independent transition widths. Older
+          // graphs carry only Shoulder and keep the linked response.
+          range(under, z, p.UnderLow, p.UnderHigh, p.stockScan ? p.UnderShoulder : undefined);
 
         let gate = 1;
         if (c) {

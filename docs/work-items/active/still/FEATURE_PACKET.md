@@ -263,3 +263,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP141 · Renderer và Blur/Sharp
 
 [Đối chứng](../../../../qa/v101/capture141.md). A và A+B khớp RGBA ngoài watermark. #71 v2 cho layer mới, nhánh âm Threshold 1. Chart khớp ROI, ảnh thật sai lệch tối đa 1. 120/120 lần mở graph cũ giữ ảnh, 34 test và 13 cặp PNG Chrome đạt. Chỉ Kitsch mới đổi hình trong tập kiểm.
+
+### CAP142 · Layer Mix và Faded Copy
+
+[Đối chứng](../../../../qa/v101/capture142.md). Hai slot Faded Copy v4 đạt trên chart và ảnh thật. Độ mềm của hai gate được lưu riêng khi có dữ liệu. Full chỉ NEAR trên preview. Hai slot phụ giữ HOLD. 195 lượt mở graph cũ và 22 cặp PNG web/offline khớp RGBA.

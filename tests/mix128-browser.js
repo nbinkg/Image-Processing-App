@@ -8,13 +8,14 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
 const crumpled = process.argv.includes("--crumpled134");
 const pairs = process.argv.includes("--pairs135");
+const faded = process.argv.includes("--mix142");
 const signed = process.argv.includes("--signed141");
 const wheel = process.argv.includes("--grade140");
 const grading = wheel || process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
 const apply = screen || process.argv.includes("--apply136");
-const dir = signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading
+const dir = faded ? ".private/cap142/" : signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading
     ? ".private/cap139/"
     : fineScreen
       ? ".private/cap138/"
@@ -28,7 +29,7 @@ const dir = signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading
             ? ".private/cap134/"
             : ".private/cap130/",
   bytes = fs.readFileSync(
-    signed ? ".private/capture/gate141-edge/raster-holdout.png" : grading
+    faded ? ".private/capture/mix142-11/raster-holdout.png" : signed ? ".private/capture/gate141-edge/raster-holdout.png" : grading
       ? ".private/capture/grade139-fight/raster-holdout.png"
       : apply
         ? ".private/capture/slot136-15/raster-holdout.png"
@@ -352,6 +353,69 @@ async function verifyPrior() {
     await check("embedded", customHash);
   }
 }
+async function verifyFaded() {
+  const {result, full} = JSON.parse(fs.readFileSync(dir + "results.json"));
+  const source = (name, b = bytes) => ({
+    name: name + ".png",
+    data: "data:image/png;base64," + b.toString("base64"),
+  });
+  const chart = full.find(r=>r.tag==="chart");
+  await open(pack(graph([]), source("chart")));
+  const base = await check("base");
+  await p.click("#presets");
+  await p.fill("#query", "Faded Copy");
+  await p.click('[data-key="p11"]');
+  await p.waitForSelector("#layers [data-op=fold]");
+  await check("factory", chart.after);
+  const doc = await save();
+  assert.deepEqual(doc.assets, {});
+  const group = unpack(doc).g.layers[0];
+  assert.deepEqual(group.layers.map(l=>l.params), chart.fresh.layers.map(l=>l.params));
+  assert.deepEqual(group.layers.filter(l=>l.id===75).map(l=>l.operatorVersion),[4,4]);
+  await p.click("#undo");
+  await check("undo", base);
+  await p.click("#redo");
+  await check("redo", chart.after);
+  await p.reload();
+  await ready();
+  await open(doc);
+  await check("reopen", chart.after);
+  for (const item of [...full, ...result.filter(r=>r.factory)]) {
+    const b=fs.readFileSync(item.src);
+    assert.equal(sha(b),item.input);
+    for(const [key,metric] of [["old","before"],["fresh","after"]]){
+      const tag = item.tag+"-"+key;
+      await open(pack(graph([item[key]]),source(tag,b)));
+      const hash = await check(tag,item[metric].rgba ?? item[metric]);
+      if(tag==="chart-old"){
+        const old = await save();
+        assert.ok(old.layers[0].layers[1].legacy10);
+        old.source.name = "legacy.png";
+        await open(old);
+        await check("legacyReopened",hash);
+      }
+      if(tag==="11-ui3-chart-fresh"){
+        await p.click("#layers [data-op=select]");
+        await p.click("[data-op=reset]");
+        await check("resetScan");
+        const reset=(await save()).layers[0];
+        assert.equal(reset.params.Scan,item.fresh.params.Scan);
+        assert.equal(reset.operatorVersion,4);
+        assert.equal(reset.params.UnderShoulder,undefined);
+        await p.click("#undo");
+        await check("restoreScan",hash);
+      }
+    }
+  }
+  await open(pack(graph([]),source("add")));
+  await p.click("#effects");
+  await p.click("[data-key=e75]");
+  const add = await check("add");
+  assert.equal((await save()).layers[0].operatorVersion,layer(75).operatorVersion);
+  await p.click("#layers [data-op=select]");
+  await p.click("[data-op=reset]");
+  await check("reset",add);
+}
 async function verifySigned() {
   const source = (buf, name) => ({
     name: name + ".png",
@@ -646,7 +710,8 @@ try {
       : new URL("../Raster.html", import.meta.url).href,
   );
   await ready();
-  if (signed) await verifySigned();
+  if (faded) await verifyFaded();
+  else if (signed) await verifySigned();
   else if (grading) await verifyGrade();
   else if (apply) await verifyApply();
   else if (pairs) await verifyPairs();
@@ -657,7 +722,7 @@ try {
     const other = JSON.parse(
       fs.readFileSync(
         dir +
-          (signed || grading || apply || pairs || displacement || crumpled
+          (faded || signed || grading || apply || pairs || displacement || crumpled
             ? "offline.json"
             : "mix-offline.json"),
       ),
@@ -667,7 +732,7 @@ try {
   }
   fs.writeFileSync(
     dir +
-      (signed || grading || apply || pairs || displacement || crumpled ? "" : "mix-") +
+      (faded || signed || grading || apply || pairs || displacement || crumpled ? "" : "mix-") +
       (web ? "web.json" : "offline.json"),
     JSON.stringify(rows, null, 2),
   );

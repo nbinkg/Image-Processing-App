@@ -38,8 +38,6 @@ test("CAP123 standard is per instance, independent of archived neighbors and acc
     }
   }
   assert.deepEqual(holds.sort(), [
-    "s85490c7f2701",
-    "sc9ddd3d989c0",
     "sf093818192a0",
   ]);
   const brief = (name) =>

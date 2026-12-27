@@ -15,8 +15,6 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   const { slots, groups } = checkCatalog();
   const exceptions = new Set([
     "sf093818192a0",
-    "s85490c7f2701",
-    "sc9ddd3d989c0",
   ]);
   assert.equal(new Set(slots.map((s) => s.slot)).size, 837);
   for (const s of slots) {
@@ -36,7 +34,7 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   }
   const materials = slots.filter((s) => s.material);
   const stock = slots.filter((s) => s.id === 75 && s.role === "Scan");
-  assert.equal(stock.length, 14);
+  assert.equal(stock.length, 16);
   assert.ok(
     stock.every(
       (s) =>
@@ -66,7 +64,7 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
     materials.length + stock.length + maps.length + textures.length,
     95,
   );
-  assert.equal(new Set(materials.map((s) => s.ref)).size, 46);
+  assert.equal(new Set(materials.map((s) => s.ref)).size, 45);
   assert.equal(
     new Set([...materials, ...stock, ...maps].map((s) => s.ref)).size,
     50,

@@ -3,6 +3,8 @@ const paper =
     "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
   dust = "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
   lines = "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c";
+const flecks =
+  "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175";
 const brush =
   "2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b";
 const crumpled =
@@ -18,6 +20,7 @@ export const isStock = (key) =>
   typeof key === "string" && key.startsWith("stock:");
 export const mixFiles = Object.freeze({
   [paper]: Object.freeze({ width: 2048, height: 2048 }),
+  [flecks]: Object.freeze({ width: 1920, height: 1282 }),
   [dust]: Object.freeze({ width: 1920, height: 1254 }),
   [lines]: Object.freeze({ width: 1920, height: 1304 }),
   [creases]: Object.freeze({ width: 4240, height: 3083 }),
@@ -46,6 +49,8 @@ export const pairedScans = Object.freeze({
   s3bdfc5d0d269: Object.freeze({ sha: grain }),
 });
 export const mixSlots = Object.freeze({
+  s85490c7f2701: Object.freeze({ sha: flecks }),
+  sc9ddd3d989c0: Object.freeze({ sha: lines }),
   s772d96f3fae6: Object.freeze({ sha: lines, Low: 0.8964 }),
   se429cbfc28c0: Object.freeze({ sha: lines }),
   s35143f7801d4: Object.freeze({ sha: paper }),
