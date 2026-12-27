@@ -141,3 +141,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP142 · Layer Mix và Faded Copy
 
 [Báo cáo](../../qa/v101/capture142.md) · [Ledger](../../qa/v101/ledger142.json). Chuyển 11-ui3 và 11-ui1 mới sang stock v4. Max 1 mức/kênh trên bốn PNG solo ngoài watermark. Giữ hành vi graph cũ. Chưa xác minh PNG full hoặc holdout Receipt Scans và Contour Lines.
+
+### CAP143 · Faded Copy
+
+[Báo cáo](../../qa/v101/capture143.md) · [Ledger](../../qa/v101/ledger143.json). Đã kiểm PNG full và từng prefix trên ảnh thật 480×640. Sai số đầu vào nhỏ làm đổi lựa chọn swatch ở 965 điểm. Vẫn có khác biệt cục bộ khi trùng đầu vào. Giữ #30 v5 và hai stock CAP142, chưa suy rộng kết quả cho chart màu.

@@ -1,0 +1,485 @@
+{
+  "wave": "CAP143",
+  "head": "6ae4db71bf4384d6229ad0e77f45d541b6a62222",
+  "appChanged": false,
+  "decision": "KEEP_V5",
+  "htmlSHA": "44f44b6604454ad4936b4022e0657d8a22a2cfefe170ffa677ababa5ff0e1279",
+  "input": {
+    "file": "raster-photo118.png",
+    "sha256": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+    "width": 480,
+    "height": 640,
+    "crop": "full"
+  },
+  "excludedXYXY": [
+    0,
+    500,
+    480,
+    640
+  ],
+  "graph": {
+    "name": "Faded copy",
+    "enabled": true,
+    "opacity": 1,
+    "blend": "Normal",
+    "masks": [],
+    "layers": [
+      {
+        "name": "Gaussian blur",
+        "enabled": true,
+        "opacity": 1,
+        "blend": "Normal",
+        "masks": [],
+        "operatorVersion": 2,
+        "id": 72,
+        "params": {
+          "Radius": 4.31,
+          "BlurOpacity": 1,
+          "Aspect": -1.16,
+          "InternalBlend": "Screen"
+        },
+        "slot": "sd117d81f6ced"
+      },
+      {
+        "name": "Layer Mix",
+        "enabled": true,
+        "opacity": 1,
+        "blend": "Normal",
+        "masks": [],
+        "operatorVersion": 4,
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scale": 35,
+          "Mix": 1,
+          "Low": 0.2589,
+          "High": 1,
+          "Seed": 27,
+          "Scan": "stock:sha256:1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+          "Fit": "Tile",
+          "Zoom": 1,
+          "BlendIf": "Luminance",
+          "UnderLow": 0.2946,
+          "UnderHigh": 1,
+          "Shoulder": 0.45535,
+          "InternalBlend": "Screen",
+          "MixCurve": [
+            [
+              0,
+              0
+            ],
+            [
+              100,
+              100
+            ]
+          ],
+          "Rotation": 0,
+          "Channel": "RGB",
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false,
+          "InvertMatte": false,
+          "UnderShoulder": 0.08035
+        },
+        "slot": "s85490c7f2701"
+      },
+      {
+        "name": "Dither",
+        "enabled": true,
+        "opacity": 1,
+        "blend": "Normal",
+        "masks": [],
+        "operatorVersion": 5,
+        "id": 30,
+        "params": {
+          "Colors": 18,
+          "Palette": "Crystals",
+          "Dark": "#152348",
+          "Light": "#faf6a2",
+          "Strength": 2,
+          "Gamma": 0.6,
+          "Scale": 1,
+          "Pattern": "Clustered print",
+          "Seed": 27,
+          "Distance": "Perceptual",
+          "Invert": false,
+          "Swatches": [
+            "#a0d5c2",
+            "#054b9c",
+            "#013faf",
+            "#bff698",
+            "#52a297",
+            "#d12b4c",
+            "#4319aa",
+            "#ea11a7",
+            "#cb9045",
+            "#fb7198",
+            "#370107",
+            "#107679",
+            "#24243d",
+            "#eaeacf",
+            "#492a4d",
+            "#555173",
+            "#ab449e",
+            "#d3d673"
+          ]
+        },
+        "slot": "se32d58c67d11"
+      },
+      {
+        "name": "Layer Mix",
+        "enabled": true,
+        "opacity": 1,
+        "blend": "Normal",
+        "masks": [],
+        "operatorVersion": 4,
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scale": 35,
+          "Mix": 1,
+          "Low": 0,
+          "High": 1,
+          "Seed": 27,
+          "Scan": "stock:sha256:45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c",
+          "Fit": "Fill",
+          "Zoom": 1.4,
+          "BlendIf": "Luminance",
+          "UnderLow": 0,
+          "UnderHigh": 1,
+          "Shoulder": 0,
+          "InternalBlend": "Screen",
+          "MixCurve": [
+            [
+              0,
+              0
+            ],
+            [
+              100,
+              100
+            ]
+          ],
+          "Rotation": 0,
+          "Channel": "RGB",
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false,
+          "InvertMatte": false
+        },
+        "slot": "sc9ddd3d989c0"
+      }
+    ]
+  },
+  "rawDither": [
+    100,
+    21,
+    18,
+    1,
+    2,
+    0.6,
+    1
+  ],
+  "native": {
+    "new": 3,
+    "reusedControlPNG": 4,
+    "prefixReused": 0,
+    "manifest": ".private/capture/faded143/manifest.json",
+    "records": [
+      {
+        "id": "pre",
+        "panelIds": [
+          4,
+          3
+        ],
+        "state": "f58c38d84dc45cf6d854d800fd159cd0d2497badb1ba5494b3cdd883efa4e71d",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "preview": "377db5ff24696ad9d37811ab320b431518a86304d89525b66883a06858f7844a",
+        "file": "pre-4c1c261b8e93.png",
+        "sha": "4c1c261b8e93e432ea9309e1fd49b527dbdf753c62554056eb0dd0b7f9ddaeba",
+        "rgba": "3ad48df11bb2596d342be3c68a6b6ba4026e5b2db176479866dd0bd5bf6125c3"
+      },
+      {
+        "id": "post",
+        "panelIds": [
+          4,
+          3,
+          2
+        ],
+        "state": "8992df5559d3e66063efbe045f3d3e53e2eaff0be6fbbd97c837eb57e56d0c46",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "preview": "6b7075a6ea6d92f9d31d2c0a159efcb25b700ceb786f0bacedc01f64e658dbab",
+        "file": "post-3d900aa56238.png",
+        "sha": "3d900aa56238ad92e0c5fd51fdc8e10e5f2ae1639719e8193f45071f74c8b217",
+        "rgba": "e63dff7a0402af79d1e89fb4d7c4e36ac386ee60b22bdafea6a070bd030f3f8d"
+      },
+      {
+        "id": "full",
+        "panelIds": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "state": "e139d88145d0d157b57f1064f5f9a969038c61952ab4c3924ad4a5912077e870",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "preview": "ca8af241c7bc8b52ebeda0d876e7e855996c94dc43eeb0a91859f3ccdd58345d",
+        "file": "full-035d0ead49cd.png",
+        "sha": "035d0ead49cd81eeabaae70aae6bd77eeca9aa4050a754a1a4046a5647136078",
+        "rgba": "86fd33fd3a387f16dd509acdedfb541ad15ff2a7490146c0e87314b26365701a"
+      }
+    ]
+  },
+  "compared": [
+    {
+      "tag": "pre",
+      "rgba": "37f2aa3373e35924f2f56f472fc3b1267684b9140ddbc107992f05bc75d1d865",
+      "nativeRGBA": "3ad48df11bb2596d342be3c68a6b6ba4026e5b2db176479866dd0bd5bf6125c3",
+      "pixels": 240000,
+      "flipped": 75922,
+      "max": 4,
+      "over1": 5962,
+      "mae": 0.157085,
+      "status": "PASS_VISUAL_SINGLE_PHOTO",
+      "webPNG": "ec83540116499ce8e029da91b6b94eb5be1130d1056d6965e1b76942d1bc5bd0",
+      "offlinePNG": "ec83540116499ce8e029da91b6b94eb5be1130d1056d6965e1b76942d1bc5bd0"
+    },
+    {
+      "tag": "post",
+      "rgba": "3f961613ef85971beb6539f85ceb6b05b1b30f542005668577674ac34dd04db2",
+      "nativeRGBA": "e63dff7a0402af79d1e89fb4d7c4e36ac386ee60b22bdafea6a070bd030f3f8d",
+      "pixels": 240000,
+      "flipped": 1112,
+      "max": 136,
+      "over1": 1112,
+      "mae": 0.196075,
+      "status": "PASS_VISUAL_SINGLE_PHOTO",
+      "webPNG": "b9886569699286e0c06409375d98d70850a9272758dfa56e3b320e414cc9dbd9",
+      "offlinePNG": "b9886569699286e0c06409375d98d70850a9272758dfa56e3b320e414cc9dbd9"
+    },
+    {
+      "tag": "exactInput",
+      "rgba": "14f4402a9318d4eb21821f5bbdae78ff2f14c4ffd0ef280f3612f1b650b48cfa",
+      "nativeRGBA": "e63dff7a0402af79d1e89fb4d7c4e36ac386ee60b22bdafea6a070bd030f3f8d",
+      "pixels": 240000,
+      "flipped": 192,
+      "max": 125,
+      "over1": 192,
+      "mae": 0.03196,
+      "status": "PASS_VISUAL_SINGLE_PHOTO",
+      "webPNG": "45c16aecff288b97d89cbcceb53f94c3a8a95042154c1af213d411f0d7a44ce6",
+      "offlinePNG": "45c16aecff288b97d89cbcceb53f94c3a8a95042154c1af213d411f0d7a44ce6"
+    },
+    {
+      "tag": "full",
+      "rgba": "5f0a42adf5c716c0fff4372e2a3fbd8a17438e95afa3a66fd9fb13213ea15484",
+      "nativeRGBA": "86fd33fd3a387f16dd509acdedfb541ad15ff2a7490146c0e87314b26365701a",
+      "pixels": 240000,
+      "flipped": 5067,
+      "max": 129,
+      "over1": 1112,
+      "mae": 0.190207,
+      "status": "PASS_VISUAL_SINGLE_PHOTO",
+      "webPNG": "26a9566723566dc32d0aa3ba1e47f64f6c32b9e3023acd87bf997c0cde5fcde4",
+      "offlinePNG": "26a9566723566dc32d0aa3ba1e47f64f6c32b9e3023acd87bf997c0cde5fcde4"
+    }
+  ],
+  "split": {
+    "fixedByInput": 965,
+    "fixedByMaxRGBDelta": {
+      "1": 779,
+      "2": 178,
+      "3": 8
+    },
+    "fullOverOneXorPostMismatch": 0,
+    "stillDifferentAtSameRGB": 99,
+    "stillDifferentAtChangedRGB": 48,
+    "introduced": 45
+  },
+  "example": {
+    "x": 264,
+    "y": 102,
+    "RGB": [
+      [
+        172,
+        152,
+        140
+      ],
+      [
+        173,
+        152,
+        140
+      ],
+      [
+        85,
+        81,
+        115
+      ],
+      [
+        203,
+        144,
+        69
+      ],
+      [
+        203,
+        144,
+        69
+      ]
+    ]
+  },
+  "exampleOrder": [
+    "localPre",
+    "nativePre",
+    "localPost",
+    "nativePost",
+    "localOnNativePre"
+  ],
+  "boundary": {
+    "n": 192,
+    "second": 192,
+    "max": 0.38389676149981167,
+    "median": 0.019944947733549725,
+    "p95": 0.08174904202194384,
+    "withinHalf": 192
+  },
+  "controls": [
+    {
+      "key": "115-field-dots",
+      "input": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "native": "b92ed4105e248293c681505eebd081bc453ad0c06af927ea061c7235a2e8cee5",
+      "cut": 416,
+      "pixels": 212992,
+      "flipped": 533,
+      "max": 154,
+      "over1": 533,
+      "mae": 0.118516,
+      "boundary": {
+        "n": 533,
+        "second": 531,
+        "max": 10.077301623200455,
+        "median": 0.0450007367742459,
+        "p95": 4.145407253745378,
+        "withinHalf": 397
+      }
+    },
+    {
+      "key": "117-quant-dots0",
+      "input": "fcab13cff9be76b69bc12e94f8b518a453194afef8541a2a3195990744b3a01e",
+      "native": "2e9872e01dc05c578737b67908f6ff1513b4a9ee80305b3038fef147e5c428aa",
+      "cut": 224,
+      "pixels": 57344,
+      "flipped": 119,
+      "max": 154,
+      "over1": 119,
+      "mae": 0.082775,
+      "boundary": {
+        "n": 119,
+        "second": 119,
+        "max": 0.13820953900433594,
+        "median": 0.0340653597896146,
+        "p95": 0.10006157952440212,
+        "withinHalf": 119
+      }
+    },
+    {
+      "key": "117-quant-dots",
+      "input": "fcab13cff9be76b69bc12e94f8b518a453194afef8541a2a3195990744b3a01e",
+      "native": "6a0408679fdd33f8119a296411c56e621397ffd7466c94c7729634825f16db4d",
+      "cut": 224,
+      "pixels": 57344,
+      "flipped": 943,
+      "max": 167,
+      "over1": 943,
+      "mae": 0.739095,
+      "boundary": {
+        "n": 943,
+        "second": 856,
+        "max": 14.997766880307195,
+        "median": 1.8675175441393554,
+        "p95": 8.597035652515025,
+        "withinHalf": 204
+      }
+    },
+    {
+      "key": "117-blind-dots",
+      "input": "77de51aa9d475eceb90d23d71e6eb6fcf197f83a40cdb45dfd2f60e58017378a",
+      "native": "7bfa327568930fda9a609fd47502f180b360e62d2057ace09deaec5c737dd3e0",
+      "cut": 448,
+      "pixels": 193536,
+      "flipped": 266,
+      "max": 125,
+      "over1": 266,
+      "mae": 0.048163,
+      "boundary": {
+        "n": 266,
+        "second": 266,
+        "max": 0.16008769919393148,
+        "median": 0.02342504153159002,
+        "p95": 0.08843404172048597,
+        "withinHalf": 266
+      }
+    }
+  ],
+  "broaderParity": "HOLD",
+  "regression": {
+    "refs": [
+      "preset:echo",
+      "preset:pink paint brush",
+      "preset:crumpled paper",
+      "preset:paper towel print",
+      "preset:teal and peach",
+      "teal:original",
+      "raster:bridglanddamnman",
+      "preset:kitsch",
+      "preset:static grain",
+      "preset:faded copy"
+    ],
+    "inputs": [
+      "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+      "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+      "be80a98c0a51ba00ff5950d64d4131ef4dd22202b72e7563396e9cbdd9ea1df9"
+    ],
+    "legacyAndScopedTests": 18,
+    "chromePairs": [
+      "full",
+      "pre",
+      "post",
+      "exactInput",
+      "reset",
+      "restore",
+      "reopen",
+      "added",
+      "11-ui2",
+      "29-ui4",
+      "sunny7",
+      "sunnyReopen7",
+      "sunny8",
+      "sunnyReopen8",
+      "edit",
+      "undo",
+      "customReopened",
+      "87-ui2",
+      "89-ui3",
+      "101-ui2"
+    ]
+  },
+  "seconds": {
+    "capturePrePost": 8.536,
+    "captureFull": 6.915,
+    "finalReplay": 1.997,
+    "build": 1.561,
+    "scopedTests": 1.343,
+    "lockedGraphs": 1.928,
+    "initialSunnyFixture": 8.478,
+    "offline": 9.414,
+    "web": 9.902
+  }
+}

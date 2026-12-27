@@ -267,3 +267,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP142 · Layer Mix và Faded Copy
 
 [Đối chứng](../../../../qa/v101/capture142.md). Hai slot Faded Copy v4 đạt trên chart và ảnh thật. Độ mềm của hai gate được lưu riêng khi có dữ liệu. Full chỉ NEAR trên preview. Hai slot phụ giữ HOLD. 195 lượt mở graph cũ và 22 cặp PNG web/offline khớp RGBA.
+
+### CAP143 · Faded Copy
+
+[Đối chứng](../../../../qa/v101/capture143.md). Ba PNG mới trước/sau #30 và toàn preset. PASS thị giác trên ảnh thật CAP142. Cấp đúng prefix native giảm số điểm lệch từ 1.112 còn 192. Giữ v5. 18 test, 30 lượt mở lại và 20 cặp PNG Chrome đạt kiểm tra nội bộ.

@@ -8,6 +8,7 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
 const crumpled = process.argv.includes("--crumpled134");
 const pairs = process.argv.includes("--pairs135");
+const faded143 = process.argv.includes("--faded143");
 const faded = process.argv.includes("--mix142");
 const signed = process.argv.includes("--signed141");
 const wheel = process.argv.includes("--grade140");
@@ -15,7 +16,7 @@ const grading = wheel || process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
 const apply = screen || process.argv.includes("--apply136");
-const dir = faded ? ".private/cap142/" : signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading
+const dir = faded143 ? ".private/cap143/" : faded ? ".private/cap142/" : signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading
     ? ".private/cap139/"
     : fineScreen
       ? ".private/cap138/"
@@ -29,7 +30,7 @@ const dir = faded ? ".private/cap142/" : signed ? ".private/cap141/" : wheel ? "
             ? ".private/cap134/"
             : ".private/cap130/",
   bytes = fs.readFileSync(
-    faded ? ".private/capture/mix142-11/raster-holdout.png" : signed ? ".private/capture/gate141-edge/raster-holdout.png" : grading
+    faded143 ? ".private/capture/faded143/raster-photo118.png" : faded ? ".private/capture/mix142-11/raster-holdout.png" : signed ? ".private/capture/gate141-edge/raster-holdout.png" : grading
       ? ".private/capture/grade139-fight/raster-holdout.png"
       : apply
         ? ".private/capture/slot136-15/raster-holdout.png"
@@ -108,6 +109,8 @@ const check = async (tag, expected) => {
   const png = await download("#go");
   assert.equal(sha(decode(png).data), hash, tag);
   if (expected) assert.equal(hash, expected, tag);
+  if (faded143 && ["pre","post","exactInput","full"].includes(tag))
+    fs.writeFileSync(dir + (web ? "web-" : "offline-") + tag + ".png", png);
   rows.memory[tag] = await memory();
   rows[tag] = hash;
   if (
@@ -501,6 +504,58 @@ async function verifyGrade() {
     }
   }
 }
+async function verifyPrefixes() {
+  const {catalog} = await import("../app/src/recipes.js");
+  const {render} = await import("../app/src/render.js");
+  const folder = ".private/capture/faded143/";
+  const {input,summary,graph: group} = JSON.parse(fs.readFileSync(dir + "results.json"));
+  const expected = tag => summary.find(x=>x.tag===tag).rgba;
+  const loadGraph = async (tag,g,file=bytes) => {
+    const data = "data:image/png;base64," + file.toString("base64");
+    await open(pack(g,{name:tag+".png",data}));
+  };
+  assert.equal(sha(bytes), input.sha256);
+  await loadGraph("source",graph([]));
+  await p.click("#presets");
+  await p.fill("#query","Faded Copy");
+  await p.click('[data-key="p11"]');
+  await p.waitForSelector("#layers [data-op=fold]");
+  await check("full",expected("full"));
+  const doc=await save();
+  const op=doc.layers[0].layers[2];
+  assert.equal(op.operatorVersion,5);
+  assert.deepEqual(op.params,group.layers[2].params);
+  for(const [i,tag] of ["pre","post"].entries()){
+    const layers=group.layers.slice(0,i+2);
+    await loadGraph(tag,graph([{...group,layers}]));
+    await check(tag,expected(tag));
+  }
+  const pre=JSON.parse(fs.readFileSync(folder+"manifest.json")).cases.find(x=>x.id==="pre");
+  const bmp=fs.readFileSync(folder+pre.output.file);
+  assert.equal(sha(bmp),pre.output.sha256);
+  await loadGraph("exactInput",graph([group.layers[2]]),bmp);
+  await check("exactInput",expected("exactInput"));
+  await p.click("#layers [data-op=select]");
+  await p.click("[data-op=reset]");
+  await check("reset");
+  const reset=(await save()).layers[0];
+  assert.equal(reset.operatorVersion,5);
+  assert.deepEqual(reset.params,layer(30).params);
+  await p.click("#undo");
+  await check("restore",expected("exactInput"));
+  await open(doc);
+  await check("reopen",expected("full"));
+  await loadGraph("clear",graph([]));
+  await p.click("#effects");
+  await p.click("[data-key=e30]");
+  await check("added");
+  assert.deepEqual((await save()).layers[0].params,reset.params);
+  // The photo doesn't exercise Sunny swatch 2. Keep the CAP136 color chart
+  // for the named-palette regression, separately from the Faded PNGs.
+  const chart = fs.readFileSync(".private/capture/slot136-15/raster-holdout.png");
+  await verifyNamed(catalog, render, (tag,n)=>loadGraph(tag,graph([n]),chart), chart);
+}
+
 async function verifyApply() {
   const { catalog } = await import("../app/src/recipes.js");
   const { render } = await import("../app/src/render.js");
@@ -558,6 +613,10 @@ async function verifyApply() {
       }
     }
   }
+  await verifyNamed(catalog,render,loadCase);
+}
+
+async function verifyNamed(catalog, render, loadCase, fixture = bytes) {
   const panels = JSON.parse(fs.readFileSync("qa/v101/palettes136.json"));
   const palette = () =>
     p.locator("[data-swatch]").evaluateAll((a) => a.map((x) => x.value));
@@ -565,13 +624,13 @@ async function verifyApply() {
     const n = catalog
       .flatMap((r) => r.node.layers)
       .find((l) => l.slot === r.slot);
-    const hash = sha(render(decode(bytes), graph([n])).data);
+    const hash = sha(render(decode(fixture), graph([n])).data);
     await loadCase(r.instance, n);
     await check(r.instance, hash);
     assert.deepEqual(await palette(), r.colors.slice(0, r.count));
     assert.equal((await save()).layers[0].params.Palette, r.palette);
     if (r.palette === "Sunny") {
-      if (fineScreen) {
+      if (fineScreen || faded143) {
         for (const count of [7, 8]) {
           const field = p.locator(
             'input[type=number][data-field="params.Colors"]',
@@ -589,7 +648,7 @@ async function verifyApply() {
           assert.deepEqual(await palette(), r.colors.slice(0, count));
           const changed = structuredClone(n);
           changed.params.Colors = count;
-          const expected = sha(render(decode(bytes), graph([changed])).data);
+          const expected = sha(render(decode(fixture), graph([changed])).data);
           const result = await check("sunny" + count, expected);
           if (count === 7) assert.notEqual(result, hash);
           else assert.equal(result, hash);
@@ -710,7 +769,8 @@ try {
       : new URL("../Raster.html", import.meta.url).href,
   );
   await ready();
-  if (faded) await verifyFaded();
+  if (faded143) await verifyPrefixes();
+  else if (faded) await verifyFaded();
   else if (signed) await verifySigned();
   else if (grading) await verifyGrade();
   else if (apply) await verifyApply();
@@ -722,7 +782,7 @@ try {
     const other = JSON.parse(
       fs.readFileSync(
         dir +
-          (faded || signed || grading || apply || pairs || displacement || crumpled
+          (faded143 || faded || signed || grading || apply || pairs || displacement || crumpled
             ? "offline.json"
             : "mix-offline.json"),
       ),
@@ -732,7 +792,7 @@ try {
   }
   fs.writeFileSync(
     dir +
-      (faded || signed || grading || apply || pairs || displacement || crumpled ? "" : "mix-") +
+      (faded143 || faded || signed || grading || apply || pairs || displacement || crumpled ? "" : "mix-") +
       (web ? "web.json" : "offline.json"),
     JSON.stringify(rows, null, 2),
   );
