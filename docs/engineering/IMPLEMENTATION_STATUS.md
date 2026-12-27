@@ -149,3 +149,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP144 · VHS #28
 
 [Báo cáo](../../qa/v101/capture144.md) · [Ledger](../../qa/v101/ledger144.json). Preview không ổn định ở vùng màu, dù Color Delay và toàn bộ state trở lại giá trị gốc. Sai pha vạch xám đã xuất hiện trước khi đổi Delay. Chưa có PNG matched-state, không thay operator. Web và offline cùng RGBA trên 7 ca local.
+
+### CAP145 · VHS xám
+
+[Báo cáo](../../qa/v101/capture145.md) · [Ledger](../../qa/v101/ledger145.json). Cùng graph solo, 2 PNG chart và 1 ảnh thật. Sửa cách lấy mẫu trong phép thử QA chưa giải thích được cả hai profile cạnh. Không promote hoặc thay bản dựng. Đã kiểm 8 cặp PNG Chrome và 30 phép so graph cũ. Nhánh màu và preset đầy đủ chưa nghiệm thu.

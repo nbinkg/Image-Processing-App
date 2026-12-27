@@ -1,0 +1,440 @@
+{
+  "id": "CAP145",
+  "head": "97fcf414756f42faa6b0a790a95024f56319d878",
+  "operator": 28,
+  "slot": "s8c3c22f9e947",
+  "instance": "90-ui1",
+  "status": "HOLD",
+  "engineChanged": false,
+  "htmlSHA": "44f44b6604454ad4936b4022e0657d8a22a2cfefe170ffa677ababa5ff0e1279",
+  "gateB": "NOT_RUN_A_EXPORTED",
+  "frame": "0:00.2",
+  "seed": "UNKNOWN",
+  "chrome": "159.0.8154.113",
+  "dimensions": [
+    480,
+    320
+  ],
+  "roiXYXY": [
+    0,
+    0,
+    480,
+    216
+  ],
+  "state": [
+    [
+      "Blend",
+      "Blend\nNormal"
+    ],
+    [
+      "Opacity",
+      "100"
+    ],
+    [
+      "resolution",
+      "320"
+    ],
+    [
+      "distortion",
+      "0.00"
+    ],
+    [
+      "color fringing",
+      "0.00"
+    ],
+    [
+      "wobble",
+      "0.00"
+    ],
+    [
+      "tape crease",
+      "0.00"
+    ],
+    [
+      "tracking noise",
+      "0.00"
+    ],
+    [
+      "vertical jump",
+      "0.00"
+    ],
+    [
+      "sparkle",
+      "0.00"
+    ],
+    [
+      "flicker",
+      "0.00"
+    ],
+    [
+      "grain",
+      "0.00"
+    ],
+    [
+      "saturation",
+      "1.35"
+    ],
+    [
+      "color shift",
+      "0.00"
+    ],
+    [
+      "color blend",
+      "0.20"
+    ],
+    [
+      "softness",
+      "0.40"
+    ],
+    [
+      "color delay",
+      "2.0"
+    ],
+    [
+      "sharpening",
+      "1.44"
+    ]
+  ],
+  "wrapper": "Normal 100%, no masks, solo",
+  "preview": {
+    "chart": [
+      5,
+      5,
+      5
+    ],
+    "photo": 5,
+    "extent": [
+      481,
+      320
+    ],
+    "status": "PASS",
+    "method": "paired black/white matte RGBA, top 216 rows, restored chart readback and preview"
+  },
+  "references": {
+    "reusedPNG": 0,
+    "newPNG": 3,
+    "reused": [
+      "CAP144 state",
+      "CAP141 step/wedge",
+      "CAP130 photo input"
+    ],
+    "root": ".private/capture/",
+    "runs": [
+      "vhs145",
+      "vhs145-photo"
+    ]
+  },
+  "probe": {
+    "scope": "offline grayscale only, no operator revision",
+    "sha": "fa57ccd4f6b744517247425d087f0142694e8a6d1974b1fdbe1f5e51bd2465fd",
+    "method": "linear 320 samples, unchanged coefficients at ±0.4 cells, linear reconstruction",
+    "bounds": [
+      {
+        "x": 238,
+        "centers": {
+          "native": [
+            61.361,
+            61.361,
+            61.361
+          ],
+          "raster": [
+            63.889,
+            63.889,
+            63.889
+          ],
+          "lattice": [
+            63.75,
+            63.75,
+            63.75
+          ]
+        }
+      },
+      {
+        "x": 241,
+        "centers": {
+          "native": [
+            194.639,
+            194.639,
+            194.639
+          ],
+          "raster": [
+            192,
+            192,
+            192
+          ],
+          "lattice": [
+            192.25,
+            192.25,
+            192.25
+          ]
+        }
+      }
+    ],
+    "reason": "Zero-sharp sampling mismatch; convex resampling with unchanged taps alone fails edge bound. Contrast still differs. Color not verified."
+  },
+  "cases": [
+    {
+      "id": "A",
+      "sharpening": 1.44,
+      "native": "5d4a981f20de6ec1979632d1a2f9f650295e68e466d2b3802049d2b07dfa6cce",
+      "raster": "d1ba2c4d5aa3c32fc99077b973c6f4c35fd194d3009a344689baf9f229d03a7c",
+      "lattice": "08b718e6b41710b2c31ca2c76473a5793e9eb515a810601bf88c79e5962312c0",
+      "file": "A-393a9270fb4a.png",
+      "png": "393a9270fb4af30139ba195513220ad3b44e349b6218c212c75040cbcc866528",
+      "frame": "0:00.2",
+      "receipt": "0410def5a246ffa669966093252bf152fbf3eabba125889059d259d740a1706f",
+      "before": {
+        "roi": {
+          "mae": 5.995,
+          "peak": 102
+        },
+        "edge": {
+          "mae": 4.975,
+          "peak": 41
+        },
+        "wedge": {
+          "mae": 19.641,
+          "peak": 102
+        },
+        "ramp": {
+          "mae": 0.609,
+          "peak": 10
+        },
+        "lines": {
+          "mae": 6.005,
+          "peak": 44
+        }
+      },
+      "probe": {
+        "roi": {
+          "mae": 1.986,
+          "peak": 53
+        },
+        "edge": {
+          "mae": 3.119,
+          "peak": 23
+        },
+        "wedge": {
+          "mae": 5.325,
+          "peak": 36
+        },
+        "ramp": {
+          "mae": 0.462,
+          "peak": 10
+        },
+        "lines": {
+          "mae": 1.581,
+          "peak": 15
+        }
+      },
+      "input": "de5ed018091658615ef44255e4eee958fda73e83ba8d65358348c996d65fc9a5",
+      "baseline": "FAIL",
+      "candidate": "NEAR",
+      "peakCodes": {
+        "native": [
+          157,
+          116,
+          157,
+          157,
+          116,
+          157
+        ],
+        "raster": [
+          165,
+          101,
+          165,
+          165,
+          101,
+          165
+        ],
+        "lattice": [
+          150,
+          115,
+          150,
+          150,
+          115,
+          150
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "sharpening": 0,
+      "native": "39423d6d539647632f495aa37ee90c64b526c1d1592d99d5d1d80ca948bcd290",
+      "raster": "a67ee63f97b675ea07228af2b4419d29297cda301407071ee3720aac1bfc5972",
+      "lattice": "04baedf80c9b7ebb1e0bbad192d5f64220506c2c7b2b3322afb1478f1885b0b1",
+      "file": "B-6d7265d1e210.png",
+      "png": "6d7265d1e2109a87d59e4d75a42b138d76552db64db12c4a7094c2b32ab3c2de",
+      "frame": "0:00.2",
+      "receipt": "a9abafff54ed412904e48ccf63d98181d30930ac0c8011a963b33dc988464631",
+      "before": {
+        "roi": {
+          "mae": 3.817,
+          "peak": 68
+        },
+        "edge": {
+          "mae": 3.713,
+          "peak": 29
+        },
+        "wedge": {
+          "mae": 12.231,
+          "peak": 68
+        },
+        "ramp": {
+          "mae": 0.932,
+          "peak": 34
+        },
+        "lines": {
+          "mae": 3.084,
+          "peak": 37
+        }
+      },
+      "probe": {
+        "roi": {
+          "mae": 1.113,
+          "peak": 60
+        },
+        "edge": {
+          "mae": 1.76,
+          "peak": 25
+        },
+        "wedge": {
+          "mae": 2.422,
+          "peak": 38
+        },
+        "ramp": {
+          "mae": 0.78,
+          "peak": 34
+        },
+        "lines": {
+          "mae": 0.968,
+          "peak": 20
+        }
+      },
+      "input": "de5ed018091658615ef44255e4eee958fda73e83ba8d65358348c996d65fc9a5",
+      "baseline": "FAIL",
+      "candidate": "NEAR",
+      "peakCodes": {
+        "native": [
+          132,
+          111,
+          132,
+          132,
+          111,
+          132
+        ],
+        "raster": [
+          133,
+          118,
+          133,
+          133,
+          118,
+          133
+        ],
+        "lattice": [
+          129,
+          110,
+          129,
+          129,
+          110,
+          129
+        ]
+      }
+    },
+    {
+      "id": "photo",
+      "sharpening": 1.44,
+      "baseline": "FAIL",
+      "candidate": "NEAR",
+      "frozen": "fa57ccd4f6b744517247425d087f0142694e8a6d1974b1fdbe1f5e51bd2465fd",
+      "input": "2215b1b63e9ec0a534ed4d3bc3ade8110e1a443dd73b5498c68a9a0e535d5fe6",
+      "receipt": "3f16a54ff8a0e3c251ee0ba61c092f5a582f635f7ab5c7dbb45828151de21782",
+      "png": "b17389f3ee49b08ef4b25a23aadeaf040c084b1a96580f859cb87b3af5a1f6f2",
+      "native": "9e7dc843ebcd4955eb7deae875a3f19e3f9e99dd6b506e20dd92e7cd55762dd2",
+      "raster": "d5947315189a7e795904c4569513b32d806cb59dbee686cd09b6925e64788c65",
+      "lattice": "e8a85d61e0f0bed0dfcf2d930324da4b98db6a6a667f293ff348048fc873415b",
+      "before": {
+        "mae": 1.712,
+        "peak": 76
+      },
+      "probe": {
+        "mae": 0.984,
+        "peak": 21
+      }
+    }
+  ],
+  "response": {
+    "before": {
+      "roi": {
+        "mae": 5.846,
+        "peak": 69
+      },
+      "edge": {
+        "mae": 2.875,
+        "peak": 36
+      },
+      "wedge": {
+        "mae": 19.01,
+        "peak": 69
+      },
+      "ramp": {
+        "mae": 0.927,
+        "peak": 26
+      },
+      "lines": {
+        "mae": 6.09,
+        "peak": 30
+      }
+    },
+    "probe": {
+      "roi": {
+        "mae": 1.524,
+        "peak": 35
+      },
+      "edge": {
+        "mae": 1.547,
+        "peak": 18
+      },
+      "wedge": {
+        "mae": 3.531,
+        "peak": 30
+      },
+      "ramp": {
+        "mae": 0.927,
+        "peak": 26
+      },
+      "lines": {
+        "mae": 1.088,
+        "peak": 15
+      }
+    }
+  },
+  "local": {
+    "tests": 12,
+    "graphChecks": 30,
+    "consumerRoundtrips": 9,
+    "pngPairs": [
+      "A",
+      "B",
+      "A2",
+      "reopened",
+      "reset",
+      "add",
+      "grayPhoto",
+      "fadedFull"
+    ],
+    "sheetSHA": "ac76c57a2eca695ba76a85dc662d1e09b83a0e7fec6088dd24b90055f6504b16"
+  },
+  "seconds": {
+    "previewChart": 11.75959675,
+    "previewPhoto": 4.571128667,
+    "exportChartSession": 5.762,
+    "exportPhotoSession": 2.777,
+    "replay": 0.865734375,
+    "tests": 2.092,
+    "locked": 1.942,
+    "build": 1.659,
+    "offline": 4.91,
+    "web": 5.227
+  }
+}

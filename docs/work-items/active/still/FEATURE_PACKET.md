@@ -275,3 +275,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP144 · VHS #28
 
 [Đối chứng](../../../../qa/v101/capture144.md). Messy Desktop solo giữ đúng readback 2→8→2 nhưng 15 preview khác hash ở cùng playhead. HOLD, chưa thu PNG native. Bất biến Delay ở vùng xám đạt, đáp ứng vạch mảnh khác. Giữ engine. 10 test scoped, 30 lượt mở graph và 7 cặp PNG local đã kiểm.
+
+### CAP145 · VHS xám
+
+[Đối chứng](../../../../qa/v101/capture145.md). 15 preview chart và 5 preview ảnh thật ổn định trên hai nền ở 0:00.2. Ba PNG native cho thấy sai khác lấy mẫu khi Sharpening 0. Mô hình QA cải thiện viền nhưng tương phản chưa đạt, giữ HOLD. 12 test, 30 lượt mở graph và 8 cặp PNG web/offline đạt nội bộ.
