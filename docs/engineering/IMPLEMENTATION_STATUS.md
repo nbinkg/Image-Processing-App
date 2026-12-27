@@ -145,3 +145,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP143 · Faded Copy
 
 [Báo cáo](../../qa/v101/capture143.md) · [Ledger](../../qa/v101/ledger143.json). Đã kiểm PNG full và từng prefix trên ảnh thật 480×640. Sai số đầu vào nhỏ làm đổi lựa chọn swatch ở 965 điểm. Vẫn có khác biệt cục bộ khi trùng đầu vào. Giữ #30 v5 và hai stock CAP142, chưa suy rộng kết quả cho chart màu.
+
+### CAP144 · VHS #28
+
+[Báo cáo](../../qa/v101/capture144.md) · [Ledger](../../qa/v101/ledger144.json). Preview không ổn định ở vùng màu, dù Color Delay và toàn bộ state trở lại giá trị gốc. Sai pha vạch xám đã xuất hiện trước khi đổi Delay. Chưa có PNG matched-state, không thay operator. Web và offline cùng RGBA trên 7 ca local.
