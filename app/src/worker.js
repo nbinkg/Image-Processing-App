@@ -1,3 +1,5 @@
+import { pilot } from "./pilot.js";
+let requested, executor;
 import { PrefixCache } from "./accelerate.js";
 import { draftGPU } from "./gpu.js";
 const fullCache = new PrefixCache(),
@@ -121,6 +123,7 @@ self.onmessage = (event) => {
 const processJob = async ({
   data: {
     active,
+    backend,
     archive,
     full,
     source,
@@ -189,6 +192,10 @@ const processJob = async ({
       await new Promise((resolve) => setTimeout(resolve, 0));
     }
     let src = draft && !options ? proxy(last, graph, decoded) : last;
+    if (requested !== backend) {
+      requested = backend;
+      executor = pilot(backend);
+    }
     const profile = [],
       palettes = Object.create(null);
     const proxyMode = !!draft && !options;
@@ -199,19 +206,24 @@ const processJob = async ({
       decoded,
       options ? null : debug,
       options
-        ? { progress }
+        ? { progress, executor, profile }
         : {
             ratio: proxyMode ? small.ratio : 1,
             cache: proxyMode ? draftCache : fullCache,
             active,
+            executor,
             palettes: draft ? undefined : palettes,
             profile,
             progress,
-            gpu: proxyMode ? gpu : null,
+            gpu: proxyMode && !executor ? gpu : null,
           },
     );
+    if (executor && backend==="webgl2") {
+      const times=executor.timing;
+      if(profile.length)profile[0].gpuTimer=times;
+    }
     if (options && heartbeat) self.postMessage({ token, progress: 100 });
-    if (options) self.postMessage({ blob: await output(img, options), token });
+    if (options) self.postMessage({ blob: await output(img, options), token, profile });
     else {
       img.data = img.data.slice();
       self.postMessage({ img, token, draft: !!draft, profile, palettes }, [

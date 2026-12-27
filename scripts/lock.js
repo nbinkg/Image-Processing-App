@@ -29,6 +29,7 @@ export const lock = {
       "proxy",
       "accelerate",
       "gpu",
+      "pilot",
     ].map((k) => {
       const source = fs.readFileSync("app/src/" + k + ".js");
       return [
@@ -62,6 +63,19 @@ export const lock = {
         ),
       ];
     }),
+  ),
+  rust: Object.fromEntries(
+    [
+      "Cargo.lock",
+      "Cargo.toml",
+      "rust-toolchain.toml",
+      "scripts/wasm.js",
+      ...fs
+        .readdirSync("rust", { recursive: true })
+        .filter((x) => /\.(rs|glsl|toml)$/.test(x))
+        .sort()
+        .map((x) => "rust/" + x),
+    ].map((f) => [f, sha(fs.readFileSync(f))]),
   ),
   observedKnots: sha(fs.readFileSync("app/src/observed-knots.json")),
   originals: sha(fs.readFileSync("app/src/originals.json")),

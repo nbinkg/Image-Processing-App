@@ -13,15 +13,31 @@
     "blur": "d2f8ab94acbfb7b0b5eeab4fb56a190c7b343aa964fdbe2a878f5e69f02c3aeb",
     "spec": "5407bb35bc3210e77b60571cf9e6003e0f828c594c842443949c9e348fc4ea2d",
     "graph": "ae802334a1623f289557e6ba56e46e85b3c587cfd5ed6f677801a311aaf421c9",
-    "render": "791cedf79b8331292d557b2935e79e1a80fdce0a8d6be8c36870fd3d0536ac21",
+    "render": "8ae3057e5a62259fb86dcff97a554228cbaf99fe60d6036da0d2f850112224a5",
     "recipes": "3cedf1bbab2d997fd23943ef2a5c5bc3bf1f67cbd64437471464b9f0ef22460c",
     "mixStock": "085b08c0ba384bbd8e9b697a2d8aa3c0b90af7f4da613e725354d973ee81b709",
     "loadMix": "34675d3a5ed44d03cb332610f5d7e3c851053c58550ead3140a94ae299166914",
     "io": "0158719d837f1259cea1e7168c04074d47d13c3a8fc1b286947e3021159da5bf",
-    "worker": "91548cfdd48129b8a4f2eef7ef74ff7998f0e731c835d0aa687061fb86016d87",
+    "worker": "0b5608f899482ecb5af8cc3ff791ea109db8c317e403e8dd43c6f58efc7f65d2",
     "proxy": "02dea6f1f2d635f5aeb1fa7893b66220e158cbfad7b5b81213e3f7e802f8898e",
     "accelerate": "bf4e349be3af9a4071a5460814b58e227989d2a65ae10dc18db9dea3ad0b0d7a",
-    "gpu": "a17312a7036aca0a043a436e40a0cd2b2b16c6f0b2fca6c3bb158f84a6aa22aa"
+    "gpu": "a17312a7036aca0a043a436e40a0cd2b2b16c6f0b2fca6c3bb158f84a6aa22aa",
+    "pilot": "a9f34b751ad40c72c78a1a47922189cf65ffd6893bab8bbb6b0ae2458e3b5989"
+  },
+  "rust": {
+    "Cargo.lock": "975ee7497d8f3d9fd101247e2e29cf25b0fd4ce48a035bc4ad9b1f3482449417",
+    "Cargo.toml": "7e9b0797fec5906abe81702ae6298c5d45319dd16bd6350dc57cf6de39cd0ae5",
+    "rust-toolchain.toml": "7d9611a374ad9a48a535a61752e593d787918f1af0bbfe233f7f286a0bc42eeb",
+    "scripts/wasm.js": "b8de0ba1e48dc00c08f4d121c526c2b53eede4e349e4398d0ee90227fd0966e3",
+    "rust/raster-core/Cargo.toml": "8e36e1bc0daaaafe0242c33381bd624d1dc925d2509d5ac6b1dd2366b81ea6fe",
+    "rust/raster-core/examples/compare.rs": "1eb67a0933f16e19f027a2032d2b83ae815a06c3960d68845bc1569e3ebd322a",
+    "rust/raster-core/src/lib.rs": "03161fdf4dba631c2729cf0ac6853f4e0c7e922f6baf122012e78335bf264ee5",
+    "rust/raster-web/Cargo.toml": "df9dee8aeecd6ab8aa4762afba4852f411386fcc5dff05623a65c8d15466d176",
+    "rust/raster-web/src/levels.glsl": "8f3875fd338452e00a63ae77ffd4bf85c7f728b5d995d7f4f693a1ffaf106fac",
+    "rust/raster-web/src/lib.rs": "9237e6ad8b5f042acd2b438ffceb1968421a387cfb23978b98e6a9e62cbd3818",
+    "rust/raster-web/src/matrix.glsl": "f1b814718abe9e96769d17e1fab21bd7b79b4cc5c31bd113947b68b097f7022d",
+    "rust/raster-web/src/table.glsl": "4ec80cc7ef7599962780dd1fa17df79f5f8bacefa6a642b26deff000426c2834",
+    "rust/raster-web/src/vertex.glsl": "805bc27d531efbdd6dab050a2213db5fdb5895f29ead0387a3e6330aa6c5ff85"
   },
   "observedKnots": "561c09534464409c2c02a6a64e6332d9767e6e59cfb758ebba243e58e20b9c75",
   "originals": "b94ab30e849b02da8df75df9baed6628a65d86857c010cb2af57f2474037b3c4",
@@ -37,5 +53,5 @@
     "reference": "BLOCKED_REFERENCE",
     "holdout": "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
   },
-  "frozenAt": "2026-12-27T18:22:00.921Z"
+  "frozenAt": "2026-12-27T19:38:19.826Z"
 }

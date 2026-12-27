@@ -27,11 +27,15 @@ const thumbs = Object.fromEntries(
     .readdirSync("dist/thumbs")
     .map((file) => [file.split(".")[0], data("jpeg", "thumbs/" + file)]),
 );
-const notices = ["lucide", "fast-png", "fflate", "iobuffer"]
-  .map(
-    (n) => n + "\n" + fs.readFileSync("node_modules/" + n + "/LICENSE", "utf8"),
-  )
-  .join("\n\n");
+const notices =
+  ["lucide", "fast-png", "fflate", "iobuffer"]
+    .map(
+      (n) =>
+        n + "\n" + fs.readFileSync("node_modules/" + n + "/LICENSE", "utf8"),
+    )
+    .join("\n\n") +
+  "\n\nwasm-bindgen, js-sys, web-sys (MIT)\n" +
+  fs.readFileSync("rust/LICENSE-wasm-bindgen", "utf8");
 fs.writeFileSync("THIRD_PARTY.txt", notices);
 fs.copyFileSync("THIRD_PARTY.txt", "dist/THIRD_PARTY.txt");
 const inject =
@@ -89,6 +93,10 @@ for (const hash of Object.keys(mixFiles)) {
   assert.equal(code("index").split(bytes).length, 2, hash);
   assert.equal(html.split(bytes).length, 2, hash);
 }
+const wasm = fs.readFileSync("app/src/generated/raster_web_bg.wasm");
+assert.equal(code("worker").split(wasm.toString("base64")).length, 2);
+assert.equal(html.split(wasm.toString("base64")).length, 2);
+assert.ok(!names.some((x) => x.endsWith(".wasm")));
 fs.writeFileSync("Raster.html", html);
 console.log(
   "Offline HTML built. Distribution excludes both native references.",

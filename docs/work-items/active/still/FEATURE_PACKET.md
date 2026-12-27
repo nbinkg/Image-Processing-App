@@ -319,3 +319,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP155 · Hard Mix #75
 
 [Đối chứng và hồi quy](../../../../qa/v101/capture155.md). Hai slot mới 57-ui5 Tile ×1 và 91-ui2 Fill ×5 dùng chung flecks v4 với 11-ui3. Cả hai đạt thị giác solo trên chart và ảnh thật. Kiểm 66 slot, 41 graph, 20 PNG web/offline và 25 bước tích hợp local. Không đổi kernel hay graph cũ. Chưa chấm native toàn preset.
+
+## CAP156 · Rust/WASM + WebGL2 opt-in
+
+[Phạm vi và kiểm chứng](../../../../qa/v101/capture156.md). #5, #6, #3 và #7 đạt nội bộ trên các nhánh đủ điều kiện. #4 và #14 giữ JS. 65 ca tăng tốc, 101 fallback, 24 PNG thực và 27 bước tích hợp local đạt. 25 receipt cũ, không thêm native. Giữ mặc định JS và schema cũ.

@@ -1,0 +1,161 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { preview } from "vite";
+import { chromium } from "playwright";
+import { sha, png } from "../scripts/capture/paper.js";
+import { graph, layer, pack, unpack } from "../app/src/graph.js";
+import { render } from "../app/src/render.js";
+import { chart } from "../scripts/capture/contract141.js";
+const t = performance.now(),
+  image = chart(),
+  source = png(image, 480, 320),
+  b = await chromium.launch({ channel: "chrome" }),
+  server = await preview({
+    root: "app",
+    build: { outDir: "../dist" },
+    preview: { host: "127.0.0.1" },
+  });
+const cases = [
+  [layer(5), layer(6)],
+  [layer(6), layer(5)],
+  [layer(5, {}, { archived: true })],
+  [
+    layer(3, { Exposure: 1.47 }),
+    layer(7, { LumaOnly: true, Gamma: 4 }),
+    layer(5),
+    layer(6),
+  ],
+];
+const rows = [];
+try {
+  for (const web of [true, false])
+    for (const backend of ["webgl2", "wasm", undefined]) {
+      const page = await b.newPage({ viewport: { width: 1440, height: 920 } });
+      page.setDefaultTimeout(8000);
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      page.on("dialog", (e) => e.accept());
+      await page.context().setOffline(!web);
+      const ready = async (name) =>
+        page.waitForFunction(
+          (n) =>
+            (!n || document.querySelector("#filename").textContent === n) &&
+            document.querySelector("#activity")?.hidden &&
+            document.querySelector("#frame")?.dataset.resolution === "full",
+          name,
+        );
+      const click = (s) => page.locator(s).first().click();
+      const dl = async (s) => {
+        const [f] = await Promise.all([
+          page.waitForEvent("download"),
+          click(s),
+        ]);
+        if (s === "#go") {
+          assert.match(f.suggestedFilename(), /\.png$/i);
+          const mime = await page.evaluate(async (url) => {
+            const response = await fetch(url);
+            return response.headers.get("content-type");
+          }, f.url());
+          assert.equal(mime, "image/png");
+        }
+        return fs.readFileSync(await f.path());
+      };
+      const read = async () => unpack(JSON.parse(await dl("#save"))).g;
+      const open = async (buf, name) => {
+        const [fc] = await Promise.all([
+          page.waitForEvent("filechooser"),
+          click("#open"),
+        ]);
+        await fc.setFiles({
+          name: "project.json",
+          mimeType: "application/json",
+          buffer: buf,
+        });
+        await ready(name);
+      };
+      const url =
+        (web
+          ? server.resolvedUrls.local[0]
+          : pathToFileURL(resolve("Raster.html")).href) +
+        (backend ? "?rasterBackend=" + backend : "");
+      await page.goto(url);
+      await ready();
+      for (const [i, layers] of cases.entries()) {
+        layers.forEach((l, j) => (l.uid = "case-" + i + "-" + j));
+        const name = "order" + i + ".png",
+          g = graph(layers);
+        await open(
+          Buffer.from(
+            JSON.stringify(
+              pack(g, {
+                name,
+                data: "data:image/png;base64," + image.toString("base64"),
+              }),
+            ),
+          ),
+          name,
+        );
+        const paths = await page
+          .locator("#frame")
+          .evaluate((n) => JSON.parse(n.dataset.passes));
+        const expected =
+          backend && i !== 2
+            ? backend === "webgl2"
+              ? "WebGL2"
+              : "WASM"
+            : "CPU";
+        assert.equal(paths[0].backend, expected, JSON.stringify(paths));
+        const saved = JSON.parse(await dl("#save"));
+        saved.source.name = "saved" + i + ".png";
+        await open(Buffer.from(JSON.stringify(saved)), saved.source.name);
+        assert.deepEqual((await read()).layers, layers);
+        const visible = await page
+          .locator("#result")
+          .evaluate((c) => c.toDataURL());
+        await page.selectOption("#quickFormat", "png");
+        await click("#export");
+        const bytes = await dl("#go");
+        assert.ok(visible.startsWith("data:image/png;base64,"));
+        const hash = sha(png(bytes, 480, 320).data);
+        assert.equal(
+          hash,
+          sha(png(Buffer.from(visible.split(",")[1], "base64"), 480, 320).data),
+        );
+        assert.equal(hash, sha(render(source, g).data));
+        rows.push({ web, i, expected, hash, paths });
+      }
+      await click("[data-tool=explore]");
+      await click("#effects");
+      await click("[data-key=e5]");
+      await ready();
+      assert.deepEqual((await read()).layers.at(-1).params, layer(5).params);
+      const red = page
+        .locator('input[type=number][data-field="params.Red"]')
+        .first();
+      await red.fill("-0.5");
+      await red.press("Enter");
+      await ready();
+      assert.equal((await read()).layers.at(-1).params.Red, -0.5);
+      await click("[data-op=reset]");
+      await ready();
+      assert.deepEqual((await read()).layers.at(-1).params, layer(5).params);
+      await click("#undo");
+      await ready();
+      assert.equal((await read()).layers.at(-1).params.Red, -0.5);
+      assert.deepEqual(errors, []);
+      console.log(web ? "web" : "offline", backend, rows.length);
+      await page.close();
+    }
+} finally {
+  await b.close();
+  await server.close();
+}
+const ms = performance.now() - t;
+if (process.env.RASTER_PROOF)
+  fs.writeFileSync(
+    process.env.RASTER_PROOF,
+    JSON.stringify({ rows, ms }, null, 2),
+  );
+console.log(ms);

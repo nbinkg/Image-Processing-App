@@ -1,0 +1,3150 @@
+{
+  "base": "3fa1386c250c9117ae25bdcd4ba74012cf45c64f",
+  "baselineCI": {
+    "url": "https://github.com/nbinkg/Image-Processing-App/actions/runs/52155254854",
+    "conclusion": "success"
+  },
+  "default": "JS",
+  "scope": "Opaque RGBA8, Normal 100%, no masks. No new native capture. No new native full preset pass.",
+  "identity": {
+    "engine": "756961f5da037fe68e7e4cbaec5b10a96244cd238348a225722bb7e607bf27f0",
+    "source": {
+      "film": "2dbab011c78149b25f974b85ddf363a48460ef212e94cb922efd1de0bc44bec5",
+      "jpeg": "a3c8fe30e915231c638ff2e1fbc6da07b2f6e741a1aa307774f412d837fa3d7f",
+      "core": "73697e73609835ca7dd00627d198d46c2f7b34cd30914a0445954f2d6f6d96b2",
+      "tone": "18b1dd5c770795220eb78772ea4301adfeee803ff5a7552613885dc989521661",
+      "spatial": "9839d8b3c9100e1a31a652078313c9d15e1e38253ee3f046aa50d0df99c06ac0",
+      "paperStock": "84f78b55ba8aa24fac8f6056de96f1c9de9be904754a7a4739808c33917d90e5",
+      "loadStock": "1d550ae0b51d244e082fe3e18c2b27e31ec8b1afa8bbf2d53d1019df75c6e10a",
+      "risoStock": "41a95e6480cfce7cf4bac161b1d8d55bf44a9e6349cf31b9d415464563deb5d7",
+      "draw": "c28333308a7719bbbd2787d7e245db8dbbf9f509c59cf55943e6b76305434b01",
+      "dither": "52c2529ba179efe0159fb991ee267890fc996db1e6a1adc79eb877e9201e2e75",
+      "blur": "d2f8ab94acbfb7b0b5eeab4fb56a190c7b343aa964fdbe2a878f5e69f02c3aeb",
+      "spec": "5407bb35bc3210e77b60571cf9e6003e0f828c594c842443949c9e348fc4ea2d",
+      "graph": "ae802334a1623f289557e6ba56e46e85b3c587cfd5ed6f677801a311aaf421c9",
+      "render": "8ae3057e5a62259fb86dcff97a554228cbaf99fe60d6036da0d2f850112224a5",
+      "recipes": "3cedf1bbab2d997fd23943ef2a5c5bc3bf1f67cbd64437471464b9f0ef22460c",
+      "mixStock": "085b08c0ba384bbd8e9b697a2d8aa3c0b90af7f4da613e725354d973ee81b709",
+      "loadMix": "34675d3a5ed44d03cb332610f5d7e3c851053c58550ead3140a94ae299166914",
+      "io": "0158719d837f1259cea1e7168c04074d47d13c3a8fc1b286947e3021159da5bf",
+      "worker": "0b5608f899482ecb5af8cc3ff791ea109db8c317e403e8dd43c6f58efc7f65d2",
+      "proxy": "02dea6f1f2d635f5aeb1fa7893b66220e158cbfad7b5b81213e3f7e802f8898e",
+      "accelerate": "bf4e349be3af9a4071a5460814b58e227989d2a65ae10dc18db9dea3ad0b0d7a",
+      "gpu": "a17312a7036aca0a043a436e40a0cd2b2b16c6f0b2fca6c3bb158f84a6aa22aa",
+      "pilot": "a9f34b751ad40c72c78a1a47922189cf65ffd6893bab8bbb6b0ae2458e3b5989"
+    },
+    "rust": {
+      "Cargo.lock": "975ee7497d8f3d9fd101247e2e29cf25b0fd4ce48a035bc4ad9b1f3482449417",
+      "Cargo.toml": "7e9b0797fec5906abe81702ae6298c5d45319dd16bd6350dc57cf6de39cd0ae5",
+      "rust-toolchain.toml": "7d9611a374ad9a48a535a61752e593d787918f1af0bbfe233f7f286a0bc42eeb",
+      "scripts/wasm.js": "b8de0ba1e48dc00c08f4d121c526c2b53eede4e349e4398d0ee90227fd0966e3",
+      "rust/raster-core/Cargo.toml": "8e36e1bc0daaaafe0242c33381bd624d1dc925d2509d5ac6b1dd2366b81ea6fe",
+      "rust/raster-core/examples/compare.rs": "1eb67a0933f16e19f027a2032d2b83ae815a06c3960d68845bc1569e3ebd322a",
+      "rust/raster-core/src/lib.rs": "03161fdf4dba631c2729cf0ac6853f4e0c7e922f6baf122012e78335bf264ee5",
+      "rust/raster-web/Cargo.toml": "df9dee8aeecd6ab8aa4762afba4852f411386fcc5dff05623a65c8d15466d176",
+      "rust/raster-web/src/levels.glsl": "8f3875fd338452e00a63ae77ffd4bf85c7f728b5d995d7f4f693a1ffaf106fac",
+      "rust/raster-web/src/lib.rs": "9237e6ad8b5f042acd2b438ffceb1968421a387cfb23978b98e6a9e62cbd3818",
+      "rust/raster-web/src/matrix.glsl": "f1b814718abe9e96769d17e1fab21bd7b79b4cc5c31bd113947b68b097f7022d",
+      "rust/raster-web/src/table.glsl": "4ec80cc7ef7599962780dd1fa17df79f5f8bacefa6a642b26deff000426c2834",
+      "rust/raster-web/src/vertex.glsl": "805bc27d531efbdd6dab050a2213db5fdb5895f29ead0387a3e6330aa6c5ff85"
+    },
+    "stock": {
+      "app/src/mix/519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a.jpg": {
+        "sha256": "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+        "bytes": 1449384
+      },
+      "app/src/mix/1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175.jpg": {
+        "sha256": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+        "bytes": 2960777
+      },
+      "app/src/mix/8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845.jpg": {
+        "sha256": "8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845",
+        "bytes": 1994255
+      },
+      "app/src/mix/45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c.jpg": {
+        "sha256": "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c",
+        "bytes": 1157237
+      },
+      "app/src/mix/af41349de4b49a36d0eb35dc45e65ba52c647e90ace155f769a11caa9f1025d5.jpg": {
+        "sha256": "af41349de4b49a36d0eb35dc45e65ba52c647e90ace155f769a11caa9f1025d5",
+        "bytes": 2331392
+      },
+      "app/src/mix/70b4ef779ecd26794e00b8c6efc2df2b136749cb8f73034cec5ae9fbf309f976.jpg": {
+        "sha256": "70b4ef779ecd26794e00b8c6efc2df2b136749cb8f73034cec5ae9fbf309f976",
+        "bytes": 3613800
+      },
+      "app/src/mix/9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d.jpg": {
+        "sha256": "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+        "bytes": 1977908
+      },
+      "app/src/mix/2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b.png": {
+        "sha256": "2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b",
+        "bytes": 3846235
+      },
+      "app/src/paper/black-paper-texture.jpg": {
+        "sha256": "3734d902c7f310a159992a98c241184b0ccd8fc2b263c56c3adb879c9bec4601",
+        "bytes": 998724
+      },
+      "app/src/paper/white-paper-texture.jpg": {
+        "sha256": "fe9abd49d25a656186152e9fea5eab8a504944858e61235c5711d08b3c5b0d0e",
+        "bytes": 856565
+      },
+      "app/src/paper/riso-pattern.webp": {
+        "sha256": "5a5d2b611d5771de267e9491e6359d4032ffb59641bc8d19b98ce59114c869b3",
+        "bytes": 816302
+      }
+    },
+    "recipes": "0e50865d71759c2d29708d5e58f6a411400ab037eca23bd43666ffa1cfe394f8",
+    "controls": "36ec0cd6dcb9d33dd5c7b68089322386c9620fb8bb5d8ea4e27b05d0f0fa67e7",
+    "artifacts": {
+      "app/src/generated/raster_web_bg.wasm": {
+        "sha256": "bd6050abde2857362927fc7d3d9c436ea44bc72afbd2bf06178553b9d741ca83",
+        "bytes": 37191
+      },
+      "app/src/generated/raster_web.js": {
+        "sha256": "6fb6e074a8128a343d451428c9af219ec07ca1c678b1b5c8489c967dacf4f379",
+        "bytes": 20106
+      },
+      "Raster.html": {
+        "sha256": "5ef9f826c4e1a910b63a1abb313f636d4313b48fb69f53f733ead8e22c80a6b8",
+        "bytes": 38143687
+      },
+      "qa/v101/lock.json": {
+        "sha256": "e81f286da980bce8b863dfceb339b1f3752abf419f6a3b8870072a1e952a26af",
+        "bytes": 4098
+      },
+      "package-lock.json": {
+        "sha256": "d6a64070319c270f6c0bc0096e3fe04e5d792234d2a899eb3c6c346ecc6685d4",
+        "bytes": 38006
+      }
+    }
+  },
+  "ops": [
+    {
+      "id": 5,
+      "status": "OPT_IN_ONLY",
+      "enabled": 2,
+      "eligible": 2,
+      "receipts": 3
+    },
+    {
+      "id": 6,
+      "status": "OPT_IN_ONLY",
+      "enabled": 2,
+      "eligible": 2,
+      "receipts": 6
+    },
+    {
+      "id": 3,
+      "status": "OPT_IN_ONLY",
+      "enabled": 9,
+      "eligible": 5,
+      "receipts": 2
+    },
+    {
+      "id": 7,
+      "status": "OPT_IN_ONLY",
+      "enabled": 24,
+      "eligible": 23,
+      "receipts": 6
+    },
+    {
+      "id": 4,
+      "status": "HOLD_JS",
+      "enabled": 8,
+      "eligible": 0,
+      "receipts": 5
+    },
+    {
+      "id": 14,
+      "status": "HOLD_JS",
+      "enabled": 20,
+      "eligible": 0,
+      "receipts": 3
+    }
+  ],
+  "panels": [
+    {
+      "name": "balance153-add",
+      "controls": [
+        [
+          "red",
+          [
+            "number",
+            "-1",
+            "1",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-1",
+            "1",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "green",
+          [
+            "number",
+            "-1",
+            "1",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-1",
+            "1",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "blue",
+          [
+            "number",
+            "-1",
+            "1",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-1",
+            "1",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "keep luma",
+          [
+            "checkbox",
+            "",
+            "",
+            "",
+            false
+          ]
+        ],
+        [
+          "gamma",
+          [
+            "number",
+            "0.2",
+            "5",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "0.2",
+            "5",
+            "0.01",
+            false
+          ]
+        ]
+      ],
+      "toggles": [
+        false
+      ]
+    },
+    {
+      "name": "solo119-6-add",
+      "controls": [
+        [
+          "Red from Red",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Red from Green",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Red from Blue",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Green from Red",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Green from Green",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Green from Blue",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Blue from Red",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Blue from Green",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Blue from Blue",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Red Offset",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Green Offset",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "Blue Offset",
+          [
+            "number",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-2",
+            "2",
+            "0.01",
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "tone147-old",
+      "controls": [
+        [
+          "exposure",
+          [
+            "number",
+            "-5",
+            "5",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "-5",
+            "5",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "gamma",
+          [
+            "number",
+            "0.5",
+            "10",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "0.5",
+            "10",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "gamut mapping",
+          [
+            "number",
+            "0",
+            "1",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "0",
+            "1",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "reinhard",
+          [
+            "checkbox",
+            "",
+            "",
+            "",
+            false
+          ]
+        ],
+        [
+          "show clipping",
+          [
+            "checkbox",
+            "",
+            "",
+            "",
+            false
+          ]
+        ]
+      ],
+      "toggles": [
+        false,
+        false
+      ]
+    },
+    {
+      "name": "hue148-photo",
+      "controls": [
+        [
+          "hue rotation",
+          [
+            "number",
+            "0",
+            "360",
+            "1",
+            false
+          ],
+          [
+            "range",
+            "0",
+            "360",
+            "1",
+            false
+          ]
+        ],
+        [
+          "saturation",
+          [
+            "number",
+            "0",
+            "5",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "0",
+            "5",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "invert colors",
+          [
+            "checkbox",
+            "",
+            "",
+            "",
+            false
+          ]
+        ],
+        [
+          "preserve lightness",
+          [
+            "checkbox",
+            "",
+            "",
+            "",
+            false
+          ]
+        ]
+      ],
+      "toggles": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "batch126-levels",
+      "controls": [
+        [
+          "input levels",
+          [
+            "number",
+            "0",
+            "1",
+            "0.01",
+            false
+          ],
+          [
+            "number",
+            "0",
+            "1",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "midpoint",
+          [
+            "number",
+            "0.2",
+            "5",
+            "0.01",
+            false
+          ],
+          [
+            "range",
+            "0.2",
+            "5",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "output levels",
+          [
+            "number",
+            "0",
+            "1",
+            "0.01",
+            false
+          ],
+          [
+            "number",
+            "0",
+            "1",
+            "0.01",
+            false
+          ]
+        ],
+        [
+          "affect luma only",
+          [
+            "checkbox",
+            "",
+            "",
+            "",
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "tone146-photo",
+      "controls": [
+        [
+          "red weight",
+          [
+            "number",
+            "-1",
+            "2",
+            "0.001",
+            false
+          ],
+          [
+            "range",
+            "-1",
+            "2",
+            "0.001",
+            false
+          ]
+        ],
+        [
+          "green weight",
+          [
+            "number",
+            "-1",
+            "2",
+            "0.001",
+            false
+          ],
+          [
+            "range",
+            "-1",
+            "2",
+            "0.001",
+            false
+          ]
+        ],
+        [
+          "blue weight",
+          [
+            "number",
+            "-1",
+            "2",
+            "0.001",
+            false
+          ],
+          [
+            "range",
+            "-1",
+            "2",
+            "0.001",
+            false
+          ]
+        ],
+        [
+          "normalize weights",
+          [
+            "checkbox",
+            "",
+            "",
+            "",
+            false
+          ]
+        ],
+        [
+          "tint color",
+          [
+            "color",
+            "",
+            "",
+            "",
+            false
+          ]
+        ]
+      ],
+      "toggles": [
+        true
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "name": "tone152-heat",
+      "id": 5,
+      "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+      "native": "8c33d21b2d7553864834614ef6f7005958e49c359684e9e3af49194dacfa22b8",
+      "state": "a348d34c3589972ba5fc4b591318fe875f7069f5780ec7d6e9730e23bcb0eac4",
+      "graph": [
+        [
+          5,
+          2,
+          {
+            "Zone": "All",
+            "Red": -0.54,
+            "Green": -0.79,
+            "Blue": -0.72,
+            "KeepLuma": false,
+            "Gamma": 2.51
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0,
+      "max": 0,
+      "js": "38d2d0c564564d286e41ec91a00e71d37eb98c9f232807216afc00e7c1b85f23",
+      "paths": [
+        [
+          "WASM:5"
+        ],
+        [
+          "WebGL2:5"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "balance153-green-photo",
+      "id": 5,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "native": "8b50446d091d82cab804913a16a16a61160aba0ca3f8b34e91ed71d860893220",
+      "state": "96c977a093c2d72feedb3163ac5810bbba2269e74123ef69e68492e76c48e6d2",
+      "graph": [
+        [
+          5,
+          2,
+          {
+            "Zone": "All",
+            "Red": -0.14,
+            "Green": -0.87,
+            "Blue": -0.69,
+            "KeepLuma": false,
+            "Gamma": 3.06
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        640
+      ],
+      "cut": 500,
+      "mae": 0,
+      "max": 0,
+      "js": "1465c0a6a86afa982c0bc8e0acaccebb7a4eef538357a5e49744034faa84206f",
+      "paths": [
+        [
+          "WASM:5"
+        ],
+        [
+          "WebGL2:5"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "balance153-add",
+      "id": 5,
+      "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+      "native": "ac085a284654db225224ad166bc9a906bf1b06114d7697399f585b423862e9a7",
+      "state": "ecdf83526327379120a66ebb695a6dd99c98552cdafb66227c62df30bbf370bd",
+      "graph": [
+        [
+          5,
+          2,
+          {
+            "Zone": "All",
+            "Red": 0.4,
+            "Green": -0.7,
+            "Blue": -1,
+            "KeepLuma": false,
+            "Gamma": 2
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0,
+      "max": 0,
+      "js": "892074a998fdba75ec6afd5d300237e5280bd5d39ddf08ea51923e3da56e3668",
+      "paths": [
+        [
+          "WASM:5"
+        ],
+        [
+          "WebGL2:5"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "solo119-6-add",
+      "id": 6,
+      "input": "7573561310cfaf31e675d05ed3f2bc0cb5a323845d6595f5aea8e80aaba1266d",
+      "native": "2029a26ec5f4a83b0cbd8bce52712072001d2d2b730e673305643535e49617ef",
+      "state": "08a260e944f4534c4a596ece76114533bf8822642d182dbdf0df6ee1ad37e84f",
+      "graph": [
+        [
+          6,
+          null,
+          {
+            "RR": -0.5,
+            "RG": 1.6,
+            "RB": 0.33,
+            "GR": -0.75,
+            "GG": -1.4,
+            "GB": 1.8,
+            "BR": 0.8,
+            "BG": -1,
+            "BB": 1,
+            "OffsetR": 1.35,
+            "OffsetG": 1.3,
+            "OffsetB": -0.2
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        512,
+        512
+      ],
+      "cut": 416,
+      "mae": 0.005258413461538462,
+      "max": 1,
+      "js": "3322b28641f3387d6e39e6cccdb227153a89b18edd35625b5de2f51c1b3a9358",
+      "paths": [
+        [
+          "WASM:6"
+        ],
+        [
+          "WebGL2:6"
+        ]
+      ],
+      "roi": "MAX_ONE_CODE"
+    },
+    {
+      "name": "solo119-6-edit",
+      "id": 6,
+      "input": "7573561310cfaf31e675d05ed3f2bc0cb5a323845d6595f5aea8e80aaba1266d",
+      "native": "83f4466ceb0602430d15ac511ebaa57e72ca30f0b96c84c2098a1b7c93b6497d",
+      "state": "d06be1b9f94b5587195a0afecddb37e933f273cdb0eb36998b1e437727b3f186",
+      "graph": [
+        [
+          6,
+          null,
+          {
+            "RR": 0.06,
+            "RG": 1.6,
+            "RB": 0.33,
+            "GR": -0.75,
+            "GG": -1.4,
+            "GB": 1.8,
+            "BR": 0.8,
+            "BG": -1,
+            "BB": 1,
+            "OffsetR": 1.35,
+            "OffsetG": 1.3,
+            "OffsetB": -0.2
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        512,
+        512
+      ],
+      "cut": 416,
+      "mae": 0.005258413461538462,
+      "max": 1,
+      "js": "d334591e8cfd9ee12c511fd7d826f14382907adef450c4d0f2cad5687d36396f",
+      "paths": [
+        [
+          "WASM:6"
+        ],
+        [
+          "WebGL2:6"
+        ]
+      ],
+      "roi": "MAX_ONE_CODE"
+    },
+    {
+      "name": "solo119-6-basis",
+      "id": 6,
+      "input": "7573561310cfaf31e675d05ed3f2bc0cb5a323845d6595f5aea8e80aaba1266d",
+      "native": "215565435456a9093e616cf9789e9b69b4b92ff495f74bc818f53ca712567975",
+      "state": "71a5010e785ea14aabd2f3cabdbbbdde316d772a9065e69462c7192ef2dd3acf",
+      "graph": [
+        [
+          6,
+          null,
+          {
+            "RR": 0.4,
+            "RG": 0.1,
+            "RB": 0.2,
+            "GR": 0.15,
+            "GG": 0.6,
+            "GB": 0.15,
+            "BR": 0.2,
+            "BG": 0.25,
+            "BB": 0.45,
+            "OffsetR": 0.15,
+            "OffsetG": -0.05,
+            "OffsetB": 0.05
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        512,
+        512
+      ],
+      "cut": 416,
+      "mae": 0.009965945512820512,
+      "max": 1,
+      "js": "06daf4a3a49518241550699ecaafd18805626bcbc659f45b769c300a10c617cd",
+      "paths": [
+        [
+          "WASM:6"
+        ],
+        [
+          "WebGL2:6"
+        ]
+      ],
+      "roi": "MAX_ONE_CODE"
+    },
+    {
+      "name": "solo119-6-hold",
+      "id": 6,
+      "input": "e9d382dc6e99a10c1c95c58e167d7009e993f5d61ae6abda7fec8345150fec11",
+      "native": "9059e6c99bf686bf80223ac8f758cc5934e51f487668d570f2b84594563c5319",
+      "state": "79047f21c6ea29b78398b1aa87fca120b89f487cf628192461caf2cddc24a3d3",
+      "graph": [
+        [
+          6,
+          null,
+          {
+            "RR": -0.5,
+            "RG": 1.6,
+            "RB": 0.33,
+            "GR": -0.75,
+            "GG": -1.4,
+            "GB": 1.8,
+            "BR": 0.8,
+            "BG": -1,
+            "BB": 1,
+            "OffsetR": 1.35,
+            "OffsetG": 1.3,
+            "OffsetB": -0.2
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        360,
+        560
+      ],
+      "cut": 448,
+      "mae": 0.0019407242063492064,
+      "max": 1,
+      "js": "b98baac15e000f0c22b837ba58b2ccc662ae4f25e22201ce7872233a59d77d42",
+      "paths": [
+        [
+          "WASM:6"
+        ],
+        [
+          "WebGL2:6"
+        ]
+      ],
+      "roi": "MAX_ONE_CODE"
+    },
+    {
+      "name": "gate141-A",
+      "id": 6,
+      "input": "cd0249c4f9576b3069ddb1b41dc96930b316f693e718db03333c09397ff7a28c",
+      "native": "0345d9c1e95c81a6071bf7aa608323be7b278c899e7f251c81c568662ede0b2c",
+      "state": "7416a7e5d8d1df0f8dae9c24d9a65f04953abb1840a3c32e5fa0cc9f752feedf",
+      "graph": [
+        [
+          6,
+          null,
+          {
+            "RR": -1,
+            "RG": 0,
+            "RB": 0,
+            "GR": 0,
+            "GG": -1,
+            "GB": 0,
+            "BR": 0,
+            "BG": 0,
+            "BB": -1,
+            "OffsetR": 1,
+            "OffsetG": 1,
+            "OffsetB": 1
+          },
+          0.5
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0,
+      "max": 0,
+      "js": "864927b9b1fa36eb695f38f09dcfe048d690ea7ac713ed7b46092f2b0feb2d54",
+      "paths": [
+        [
+          "CPU:6"
+        ],
+        [
+          "CPU:6"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "gate141-AB",
+      "id": 6,
+      "input": "cd0249c4f9576b3069ddb1b41dc96930b316f693e718db03333c09397ff7a28c",
+      "native": "123550f0ab1e46b62a146ce3542910e4a6568e41aa639939b4777d2abecdc060",
+      "state": "de9c9a5bef00266b1a52298a5c1f7bdb682a13e8a1610d016c14e5ae2e990952",
+      "graph": [
+        [
+          6,
+          null,
+          {
+            "RR": -1,
+            "RG": 0,
+            "RB": 0,
+            "GR": 0,
+            "GG": -1,
+            "GB": 0,
+            "BR": 0,
+            "BG": 0,
+            "BB": -1,
+            "OffsetR": 1,
+            "OffsetG": 1,
+            "OffsetB": 1
+          },
+          0.5
+        ],
+        [
+          6,
+          null,
+          {
+            "RR": 2,
+            "RG": 2,
+            "RB": 1.5,
+            "GR": 2,
+            "GG": 2,
+            "GB": 1.5,
+            "BR": 2,
+            "BG": 2,
+            "BB": 1.5,
+            "OffsetR": -2,
+            "OffsetG": -2,
+            "OffsetB": -2
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0,
+      "max": 0,
+      "js": "97a074b6f824310c9d108ed9bfccc5fc94b5633feacddd51b2d0da3709d79fb9",
+      "paths": [
+        [
+          "CPU:6",
+          "WASM:6"
+        ],
+        [
+          "CPU:6",
+          "WebGL2:6"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "tone147-old",
+      "id": 3,
+      "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+      "native": "9890cfd6ff6608ba03b5cfdab94885a3c70bfde7eca45e912ed131002dd929d9",
+      "state": "480e4b13eb0e8f296e313c0706e21da49a9a245b72a0dcf39c675790767105db",
+      "graph": [
+        [
+          3,
+          null,
+          {
+            "Exposure": 1.47,
+            "Gamma": 2.2,
+            "GamutMapping": 0,
+            "Reinhard": false,
+            "ShowClipping": false
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0,
+      "max": 0,
+      "js": "46f1acfb7c9359e78b4e50226c7c06034ed2a07fa096a87fcfde91e442c7adf5",
+      "paths": [
+        [
+          "WASM:3"
+        ],
+        [
+          "WebGL2:3"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "tone147-old-B",
+      "id": 3,
+      "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+      "native": "98728940a873e8f63700f96d580f54a4b40c71f791373420e93103fde1c57d8b",
+      "state": "db3b14516071d9329a7ae5547cc9a117afe6fccbf2781f999191fa00fec2aa80",
+      "graph": [
+        [
+          3,
+          null,
+          {
+            "Exposure": 1.47,
+            "Gamma": 1,
+            "GamutMapping": 0,
+            "Reinhard": false,
+            "ShowClipping": false
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0,
+      "max": 0,
+      "js": "b6316714b1bb6ec76e031c845065bb19c1e016a5ca07a9fc2fc45fab6d752641",
+      "paths": [
+        [
+          "WASM:3"
+        ],
+        [
+          "WebGL2:3"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "tone147-bronze",
+      "id": 4,
+      "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+      "native": "890f80afc34ee4873dde949ae936b91d2b1c07d203ad27b32f9dc9fd0c340ef5",
+      "state": "68599def49bb6ea8c36dd34b94ef8765c62f497e1438218735619c3d1600658c",
+      "graph": [
+        [
+          4,
+          2,
+          {
+            "Hue": 20,
+            "Saturation": 1,
+            "InvertColors": false,
+            "PreserveLightness": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0,
+      "max": 0,
+      "js": "3ffa80fce9a38a05ac060827d97b12d103ceb0ea7ff476657e1093b9f0a2413c",
+      "paths": [
+        [
+          "CPU:4"
+        ],
+        [
+          "CPU:4"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "tone147-blue",
+      "id": 4,
+      "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+      "native": "4c35c82146a31604749fa7dcc9789e2927e81ae27c1c63447eaad8e06b1b005c",
+      "state": "d86cbee415271be00b699ffbc6ce18a61e5bc2cb5f8c07f13007d60a22ad039d",
+      "graph": [
+        [
+          4,
+          2,
+          {
+            "Hue": 0,
+            "Saturation": 0.86,
+            "InvertColors": true,
+            "PreserveLightness": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0.000006430041152263374,
+      "max": 1,
+      "js": "ea85e29159fe72569e60f33afdabd4a596b6a63e7df19ce7faf2c2d911020f44",
+      "paths": [
+        [
+          "CPU:4"
+        ],
+        [
+          "CPU:4"
+        ]
+      ],
+      "roi": "MAX_ONE_CODE"
+    },
+    {
+      "name": "hue148-bronze",
+      "id": 4,
+      "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+      "native": "43bf33dcd11983956607032f5b3675e272fe9178d7b2e22d7f3079fc06ab5c33",
+      "state": "106865517b0b823e2c943b124405d796492246d9f11e66584d23444162938872",
+      "graph": [
+        [
+          4,
+          2,
+          {
+            "Hue": 20,
+            "Saturation": 1,
+            "InvertColors": false,
+            "PreserveLightness": false
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0,
+      "max": 0,
+      "js": "a1bbbb6b7b0f737d1e0c61502cc62e57768d00bd923f94e6eec4eaa35d45f4b4",
+      "paths": [
+        [
+          "CPU:4"
+        ],
+        [
+          "CPU:4"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "hue148-blue",
+      "id": 4,
+      "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+      "native": "328380906cb5565906b005e20cbe98038762dcfe815b956a0a25c05bd8085bcf",
+      "state": "4dcefd10ff3a24b59091ade303ac566f5eceb4039e9eeacfad94926d4b1919b6",
+      "graph": [
+        [
+          4,
+          2,
+          {
+            "Hue": 0,
+            "Saturation": 0.86,
+            "InvertColors": false,
+            "PreserveLightness": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0.000006430041152263374,
+      "max": 1,
+      "js": "42bf42837877b5ec53c11866bf2ba2a56e9da6dd6b24704d05424177cd5b1237",
+      "paths": [
+        [
+          "CPU:4"
+        ],
+        [
+          "CPU:4"
+        ]
+      ],
+      "roi": "MAX_ONE_CODE"
+    },
+    {
+      "name": "hue148-photo",
+      "id": 4,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "native": "d2ac08702f9c304d8f0096ca1072f897fda722ac895d548d8fede1aab699a2cc",
+      "state": "fa134b5352f3f1a02630679be888ac8e2643f39c01a83686b0ff9a212e7d4ad4",
+      "graph": [
+        [
+          4,
+          2,
+          {
+            "Hue": 27,
+            "Saturation": 1.09,
+            "InvertColors": false,
+            "PreserveLightness": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        640
+      ],
+      "cut": 500,
+      "mae": 0,
+      "max": 0,
+      "js": "68c7bd98c5f657dc66c5d193f579dc67a4dafdfd36b802435f91a2c00235f516",
+      "paths": [
+        [
+          "CPU:4"
+        ],
+        [
+          "CPU:4"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "tone146-grunge",
+      "id": 14,
+      "input": "65ad0778a81b36bad68143332b204534a2a701f7cbe22508267fdbaa9e31ffd9",
+      "native": "5a8144241a54975ef8553217666be1bd43ebb9898bb5e27beb14bbaa462c867a",
+      "state": "6b08701cf134fba15741b12b23efa312f18955b0ed60f31e75136d6acd933692",
+      "graph": [
+        [
+          14,
+          2,
+          {
+            "Red": -0.245,
+            "Green": 0.278,
+            "Blue": -0.932,
+            "Tint": "#ff00e6",
+            "Normalize": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0,
+      "max": 0,
+      "js": "72f21edcd1601ba3c4211ba425fd9b02e674000c63cea2cd3e2426f01a90f504",
+      "paths": [
+        [
+          "CPU:14"
+        ],
+        [
+          "CPU:14"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "tone146-cotton",
+      "id": 14,
+      "input": "65ad0778a81b36bad68143332b204534a2a701f7cbe22508267fdbaa9e31ffd9",
+      "native": "01d3dd8e811fd6ba01fb7c49a9f8dfa3f19a2ae78967c0e15b3aad8b286efc89",
+      "state": "8d388f11b842936cc03e55bd21c12fef1295f5c196f668bbf9db6b434e98db8b",
+      "graph": [
+        [
+          14,
+          2,
+          {
+            "Red": 0.683,
+            "Green": 1.155,
+            "Blue": 0.199,
+            "Tint": "#ffffff",
+            "Normalize": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        320
+      ],
+      "cut": 216,
+      "mae": 0,
+      "max": 0,
+      "js": "a9590ea975e49b5b9a57c230bbe21ebc2647e9936c1b54ae7f5991aca2adb505",
+      "paths": [
+        [
+          "CPU:14"
+        ],
+        [
+          "CPU:14"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "tone146-photo",
+      "id": 14,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "native": "5345b1017eb4a299157ead8369732509ee0ceabc134e7c4e7c931d98aacc8ce2",
+      "state": "9308262c9b0a30c79013634aa40dc0f43eaf18eb55eb87d6d997de2ccf1bcde8",
+      "graph": [
+        [
+          14,
+          2,
+          {
+            "Red": 0.197,
+            "Green": 0.453,
+            "Blue": 0.897,
+            "Tint": "#ffcc94",
+            "Normalize": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        640
+      ],
+      "cut": 500,
+      "mae": 0.005293055555555555,
+      "max": 1,
+      "js": "52006e1c93ed6f44af0443b3f48186a46a07c7aa0291d8545c5a3496776320f0",
+      "paths": [
+        [
+          "CPU:14"
+        ],
+        [
+          "CPU:14"
+        ]
+      ],
+      "roi": "MAX_ONE_CODE"
+    },
+    {
+      "name": "batch126-levels",
+      "id": 7,
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "4d03d56fd1eb3b858acb843855ad1ee3d5e20c8d95574cac205c1a4ce86259fd",
+      "state": "237e86305e8a940641419173963a08cb041b068a12869ec666996faea54c538f",
+      "graph": [
+        [
+          7,
+          2,
+          {
+            "Black": 255,
+            "White": 0,
+            "Gamma": 1,
+            "Invert": false,
+            "OutputBlack": 0,
+            "OutputWhite": 255,
+            "LumaOnly": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        512,
+        512
+      ],
+      "cut": 416,
+      "mae": 0.015474759615384616,
+      "max": 1,
+      "js": "25b19125e41ad07f039f2baa6de52d2bba3f4b359f3b85db3eef576257b1ae4f",
+      "paths": [
+        [
+          "WASM:7"
+        ],
+        [
+          "WebGL2:7"
+        ]
+      ],
+      "roi": "MAX_ONE_CODE"
+    },
+    {
+      "name": "batch126-levels-mid",
+      "id": 7,
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "6ea84941b178c3e57bb271b6d19c4cb74369153df621315c164af4d30ae32c67",
+      "state": "653c85aff206af0b3ea76a42cbb43f6d4f093d00b2839783563185f9f0b72cab",
+      "graph": [
+        [
+          7,
+          2,
+          {
+            "Black": 0,
+            "White": 255,
+            "Gamma": 4,
+            "Invert": false,
+            "OutputBlack": 0,
+            "OutputWhite": 255,
+            "LumaOnly": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        512,
+        512
+      ],
+      "cut": 416,
+      "mae": 0,
+      "max": 0,
+      "js": "a850607f254c916db02c3d7c95cdc45ea7f9cafa1c5a3ce71b2532848bdb3917",
+      "paths": [
+        [
+          "WASM:7"
+        ],
+        [
+          "WebGL2:7"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "batch126-levels-output",
+      "id": 7,
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "c19c4dbf59e1ce919c3455c8dec13c295a3c79944184b4b4f955beaf2942bb9d",
+      "state": "ffa2d2828ec9070bdd7f25de19d6de26cc3d3fa30688fcd677321cfd144c1988",
+      "graph": [
+        [
+          7,
+          2,
+          {
+            "Black": 0,
+            "White": 255,
+            "Gamma": 4,
+            "Invert": false,
+            "OutputBlack": 255,
+            "OutputWhite": 0,
+            "LumaOnly": false
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        512,
+        512
+      ],
+      "cut": 416,
+      "mae": 0,
+      "max": 0,
+      "js": "7a71832732c41975990ce69e416b0e28b459fb88ba9be72f8019966684b7f858",
+      "paths": [
+        [
+          "WASM:7"
+        ],
+        [
+          "WebGL2:7"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    },
+    {
+      "name": "batch126-reverse",
+      "id": 7,
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "7c1ad636e028cd1a11c5068d735150bcc3ed270a19ab722a03fc360bd4109805",
+      "state": "38c1cc989ec816014c252ba07e66af874a082bfe68f2b9325da91b914777833e",
+      "graph": [
+        [
+          7,
+          2,
+          {
+            "Black": 255,
+            "White": 0,
+            "Gamma": 1.04,
+            "Invert": false,
+            "OutputBlack": 36,
+            "OutputWhite": 255,
+            "LumaOnly": false
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        512,
+        512
+      ],
+      "cut": 416,
+      "mae": 0.07391826923076923,
+      "max": 1,
+      "js": "5e7fe94c169c55682ecbbf6a67e87640b18b4c70c1d3117a0c7241b84db3a037",
+      "paths": [
+        [
+          "WASM:7"
+        ],
+        [
+          "WebGL2:7"
+        ]
+      ],
+      "roi": "MAX_ONE_CODE"
+    },
+    {
+      "name": "batch126-photo",
+      "id": 7,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "native": "20a4c544aba3a6d54dafb5b7e565ab47ee9af114d5a019edd024291b827e73bf",
+      "state": "ac2aae3e20e877d406d7ca4039826ef3e4d37f7339b5bb24c01e722c85e239cf",
+      "graph": [
+        [
+          7,
+          2,
+          {
+            "Black": 255,
+            "White": 0,
+            "Gamma": 1,
+            "Invert": false,
+            "OutputBlack": 0,
+            "OutputWhite": 255,
+            "LumaOnly": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        640
+      ],
+      "cut": 500,
+      "mae": 0.28463055555555555,
+      "max": 1,
+      "js": "01d1d2a8f9c94974b74cfad6d1d487be68156c663c284957617f6e8765a3f427",
+      "paths": [
+        [
+          "WASM:7"
+        ],
+        [
+          "WebGL2:7"
+        ]
+      ],
+      "roi": "MAX_ONE_CODE"
+    },
+    {
+      "name": "batch126-photo-gamma",
+      "id": 7,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "native": "b350125af419494879ef0dc218a5e0005913ecb3e285336a2ae3d595df2bc9f1",
+      "state": "418ec587be12886e10bb3b33ab5ad7fea2fa93394908485ddca3d97aa81464f5",
+      "graph": [
+        [
+          7,
+          2,
+          {
+            "Black": 0,
+            "White": 255,
+            "Gamma": 1.34,
+            "Invert": false,
+            "OutputBlack": 0,
+            "OutputWhite": 255,
+            "LumaOnly": true
+          },
+          1
+        ]
+      ],
+      "dimensions": [
+        480,
+        640
+      ],
+      "cut": 500,
+      "mae": 0,
+      "max": 0,
+      "js": "1b265e9d0b437ea6dcfca5f1cda2adb2357ba695fa41a7a1402e63f4b1746a99",
+      "paths": [
+        [
+          "WASM:7"
+        ],
+        [
+          "WebGL2:7"
+        ]
+      ],
+      "roi": "ROI_EXACT"
+    }
+  ],
+  "firstMismatch": [
+    {
+      "id": 4,
+      "slot": "s7aec55c743f6",
+      "rgb": [
+        211,
+        61,
+        161
+      ],
+      "js": [
+        248,
+        39,
+        178
+      ],
+      "rejectedGPU": [
+        248,
+        38,
+        178
+      ]
+    },
+    {
+      "id": 14,
+      "slot": "s83c8119a6e94",
+      "rgb": [
+        200,
+        55,
+        255
+      ],
+      "js": [
+        120,
+        120,
+        120
+      ],
+      "rejectedGPU": [
+        121,
+        121,
+        121
+      ]
+    }
+  ],
+  "internal": {
+    "raw": 44,
+    "admitted": 65,
+    "fallback": 101,
+    "ms": 6488.822458,
+    "proof": "a19f3838badd0babe2d627b3800fefa5e3053aa9e7deab72b14c53877c8ea517",
+    "consumers": [
+      {
+        "ref": "preset:solarized print",
+        "slot": "s83c8119a6e94",
+        "id": 14,
+        "eligible": false,
+        "saved": "d2f0f5446bc656755b59e536f3175eebbf8ed49984dccd29d02370ea2b544a14"
+      },
+      {
+        "ref": "preset:receipt scans",
+        "slot": "s37d5e7f7c43c",
+        "id": 7,
+        "eligible": true,
+        "saved": "07ce94e8e60b918258118fc2509c552f1deaff413842be16c06c31bb0b2d7977"
+      },
+      {
+        "ref": "preset:vintage print",
+        "slot": "sb14e5a3345b8",
+        "id": 7,
+        "eligible": true,
+        "saved": "329469e276fea0173e285515627e656548215a6c435c778438574f664dcf9d0d"
+      },
+      {
+        "ref": "preset:print stamp",
+        "slot": "saa4c7db8c399",
+        "id": 7,
+        "eligible": true,
+        "saved": "4ce78e476bf025126ff53d7990262fb11da5f457514ecaeaec0f82957b338d74"
+      },
+      {
+        "ref": "preset:print stamp",
+        "slot": "sf9b04951efb7",
+        "id": 7,
+        "eligible": true,
+        "saved": "220ec02196c8482d0f6d34d8d48bf861dd55d06e8f41363079986f68c05a1c9e"
+      },
+      {
+        "ref": "preset:old painting",
+        "slot": "s6d106b53cd15",
+        "id": 4,
+        "eligible": false,
+        "saved": "8eadd1190612c72f4a2a903633503cd48fd5be54846bf7e19fe2e3cc8a54c08c"
+      },
+      {
+        "ref": "preset:old painting",
+        "slot": "sb3a0fdcc0e9e",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:old painting",
+        "slot": "s0e8883e981f1",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:old painting",
+        "slot": "s295edca1668a",
+        "id": 3,
+        "eligible": true,
+        "saved": "b3f02b4d5cb57fe73d0be3821c2cebb64a7d38478a4ed3ab32c1c1504b21aac2"
+      },
+      {
+        "ref": "preset:y2k ghost glow",
+        "slot": "s20f4778a0219",
+        "id": 3,
+        "eligible": true,
+        "saved": "341cc6387b6b2a43ae0eb301b2baee7a059e124a703653354342daf3898a046d"
+      },
+      {
+        "ref": "preset:photo booth",
+        "slot": "s102ca22a40d4",
+        "id": 14,
+        "eligible": false,
+        "saved": "df4fed948376c083892d9adb5a1825fd106077b549eac5402554fa5c68f03d71"
+      },
+      {
+        "ref": "preset:y2k street",
+        "slot": "sfa78e6ea8ef5",
+        "id": 7,
+        "eligible": true,
+        "saved": "69c31d91dda1552e4f474fddf3f46aa4be04186cccd7ebead7dd0e4f31665f05"
+      },
+      {
+        "ref": "preset:y2k blue",
+        "slot": "s41c1412de326",
+        "id": 14,
+        "eligible": false,
+        "saved": "3c4778a92f9e08c4fae83aa7c23558654a7bcd0b59d4e497b509edcac1345ffc"
+      },
+      {
+        "ref": "preset:soft editorial",
+        "slot": "s3b72325fa0bb",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:soft editorial",
+        "slot": "s0a7f50436957",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:kill bill",
+        "slot": "s7cb8388073c2",
+        "id": 6,
+        "eligible": true,
+        "saved": "b94b6a434adc39ae94feaaf2764b85250fdb6c60bfbd972d5fba995dcaa31915"
+      },
+      {
+        "ref": "preset:night vision",
+        "slot": "sb9233798aff8",
+        "id": 14,
+        "eligible": false,
+        "saved": "0b844b8726012cad8a58e313fa6157179a1d1c66873ab99de43e98f328dfad8c"
+      },
+      {
+        "ref": "preset:cotton halftone",
+        "slot": "s6ee0e89e2c96",
+        "id": 14,
+        "eligible": false,
+        "saved": "fa2c847b0ac9ef9bf15ca15dc8936e23cf2e0491db800c94f24f02d87620cf6b"
+      },
+      {
+        "ref": "preset:neon split",
+        "slot": "sd62b71a4ea8c",
+        "id": 7,
+        "eligible": false,
+        "saved": "224bcec98005deaa228a8f9ac29f68b9e8a1c9bed5e26e50a182ce61e02c3504"
+      },
+      {
+        "ref": "preset:figure in blue",
+        "slot": "s33c48aecae97",
+        "id": 7,
+        "eligible": true,
+        "saved": "b239522cc7989786ef7b59e501c00ea3cc38c84edb561e720a3ee105455de1a3"
+      },
+      {
+        "ref": "preset:vintage soft focus film",
+        "slot": "sddce1c360d5f",
+        "id": 6,
+        "eligible": true,
+        "saved": "fc698cca15a3b9d3efec6eacde3421b067ef7d82b9575be02671d51706b579be"
+      },
+      {
+        "ref": "preset:infrared pink",
+        "slot": "s121d5e7c9060",
+        "id": 4,
+        "eligible": false,
+        "saved": "663e43383c033863cb9397bdc8528842980d63566524d306ac917b64718cc31c"
+      },
+      {
+        "ref": "preset:washed green",
+        "slot": "sbfc2305d4481",
+        "id": 5,
+        "eligible": true,
+        "saved": "b38be9459efbd1ad405e2ddeb7ee45a1d8719a4be1ebadcde6e1ff63f71a8200"
+      },
+      {
+        "ref": "preset:heatwave",
+        "slot": "scb02d8fd7037",
+        "id": 5,
+        "eligible": true,
+        "saved": "e9c58b42bafab4280b9719e95cd4567ec2c4fd62bf6320f1d5854fc9823d3002"
+      },
+      {
+        "ref": "preset:heatwave",
+        "slot": "s805407bf8749",
+        "id": 3,
+        "eligible": true,
+        "saved": "62648ce26b53ab57421271cbe070804eaf20171c3bce9aa1361073678ebc7978"
+      },
+      {
+        "ref": "preset:a kind of blue",
+        "slot": "s264209b43c0f",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:a kind of blue",
+        "slot": "s51b685a1325e",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:a kind of blue",
+        "slot": "sb8f021e5f922",
+        "id": 4,
+        "eligible": false,
+        "saved": "c45f71da3f8855889aa29c00fc7e44a3dce34d2f30bbbf3d9e1edb9d0dbe7e5e"
+      },
+      {
+        "ref": "preset:a kind of blue",
+        "slot": "s73e1a0578ba6",
+        "id": 14,
+        "eligible": false,
+        "saved": "3c4778a92f9e08c4fae83aa7c23558654a7bcd0b59d4e497b509edcac1345ffc"
+      },
+      {
+        "ref": "preset:kitsch",
+        "slot": "s7aec55c743f6",
+        "id": 4,
+        "eligible": false,
+        "saved": "53106ecf16d20edbe94015b55bd8d171df32c2fcde464ccedbb01bb2ed831dfa"
+      },
+      {
+        "ref": "preset:kitsch",
+        "slot": "s1415fe853aeb",
+        "id": 3,
+        "eligible": false,
+        "saved": "b71d2efaf500e4b158698fc647036e46877a8e2a3ac9c0d16c222d4ebd2e403e"
+      },
+      {
+        "ref": "preset:kitsch",
+        "slot": "s9497c9a672a8",
+        "id": 4,
+        "eligible": false,
+        "saved": "53106ecf16d20edbe94015b55bd8d171df32c2fcde464ccedbb01bb2ed831dfa"
+      },
+      {
+        "ref": "preset:cute fungus",
+        "slot": "s5cfb5b677d4a",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:cute fungus",
+        "slot": "s4a350aba40c6",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:cute fungus",
+        "slot": "s460bcf60313b",
+        "id": 4,
+        "eligible": false,
+        "saved": "c45f71da3f8855889aa29c00fc7e44a3dce34d2f30bbbf3d9e1edb9d0dbe7e5e"
+      },
+      {
+        "ref": "preset:blue steel",
+        "slot": "sebd5dfe16f24",
+        "id": 14,
+        "eligible": false,
+        "saved": "82c153274fd1f75c33e68e56aea9d93574d9c258651a8491817b0f306ce83684"
+      },
+      {
+        "ref": "preset:bad signal",
+        "slot": "s0b59115f53d4",
+        "id": 14,
+        "eligible": false,
+        "saved": "fa2c847b0ac9ef9bf15ca15dc8936e23cf2e0491db800c94f24f02d87620cf6b"
+      },
+      {
+        "ref": "preset:slow shutter",
+        "slot": "sa5f3dc6b2aee",
+        "id": 14,
+        "eligible": false,
+        "saved": "4e6bd7384ec446c43c6a363e5ded077b83cb60bd9c2026efaf0e200a358159d0"
+      },
+      {
+        "ref": "preset:wet paper",
+        "slot": "se66e79d921c2",
+        "id": 14,
+        "eligible": false,
+        "saved": "fa2c847b0ac9ef9bf15ca15dc8936e23cf2e0491db800c94f24f02d87620cf6b"
+      },
+      {
+        "ref": "preset:red lights",
+        "slot": "s5ec65c1276d9",
+        "id": 14,
+        "eligible": false,
+        "saved": "395632df8a32e6f3d023e20cfc37150a7a54082839ae1d179f3da09d118a4874"
+      },
+      {
+        "ref": "preset:nokia 3310",
+        "slot": "sd8c1f15c9613",
+        "id": 14,
+        "eligible": false,
+        "saved": "b32e6be2fc1ee597d82eac83384d67ced1cb97004e5ce7a4059eac09914b5afa"
+      },
+      {
+        "ref": "preset:angelic",
+        "slot": "s62b5ff2b138f",
+        "id": 14,
+        "eligible": false,
+        "saved": "32d6816ad9a9de8d7eccb30ddf25d203273b06bcc16e45b635463c54558b7898"
+      },
+      {
+        "ref": "preset:angelic",
+        "slot": "sddc97819e6d5",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:bronze vessel",
+        "slot": "sf70ef243b871",
+        "id": 4,
+        "eligible": false,
+        "saved": "d164adfdf6e435929e99b52b329c7f656a0bc570975be565db86bdd2a8304567"
+      },
+      {
+        "ref": "preset:bronze vessel",
+        "slot": "sa38f75310f25",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:bronze vessel",
+        "slot": "se70b85952a24",
+        "id": 7,
+        "eligible": true,
+        "saved": "ded4c44f69b32ffbdfff7702c8debf3b2ce28f868b5dc8a5846a92b683057271"
+      },
+      {
+        "ref": "preset:bronze vessel",
+        "slot": "sb949b2bde33e",
+        "id": 3,
+        "eligible": true,
+        "saved": "be7ce017d2fecda45f2e34f3a05e60d0b687fa462825fd33e4e4dc93c2777005"
+      },
+      {
+        "ref": "preset:strobe",
+        "slot": "s284c62144575",
+        "id": 7,
+        "eligible": true,
+        "saved": "bb6916f8b2909443c7e2b6dbc53d30d1e125df02560872954aa7306e1d60b591"
+      },
+      {
+        "ref": "preset:marathon",
+        "slot": "sd88fc4842bd3",
+        "id": 14,
+        "eligible": false,
+        "saved": "fe4d3f97f7f8ad497b4c4af5704203b2541f6cf2250f780fa63d8024ca2869b8"
+      },
+      {
+        "ref": "preset:modulation dither",
+        "slot": "s4bf5ac8c946a",
+        "id": 14,
+        "eligible": false,
+        "saved": "3c4778a92f9e08c4fae83aa7c23558654a7bcd0b59d4e497b509edcac1345ffc"
+      },
+      {
+        "ref": "preset:type distreess ii",
+        "slot": "sa0b8fbbbc13e",
+        "id": 7,
+        "eligible": true,
+        "saved": "89f5618e0d7b2d72e9fb70760f103776c519267604de088e8ae3181b3c241c05"
+      },
+      {
+        "ref": "preset:type distreess ii",
+        "slot": "sc8a8cebcb914",
+        "id": 7,
+        "eligible": true,
+        "saved": "7c7fe2eabb2c5dd81d440d10552c0bffd08d664cb3f1b2877a4467d5c046749d"
+      },
+      {
+        "ref": "preset:type distreess ii",
+        "slot": "saa79ba81d03f",
+        "id": 14,
+        "eligible": false,
+        "saved": "fa2c847b0ac9ef9bf15ca15dc8936e23cf2e0491db800c94f24f02d87620cf6b"
+      },
+      {
+        "ref": "preset:type distress i",
+        "slot": "s5ac1126fc86b",
+        "id": 14,
+        "eligible": false,
+        "saved": "fa2c847b0ac9ef9bf15ca15dc8936e23cf2e0491db800c94f24f02d87620cf6b"
+      },
+      {
+        "ref": "preset:msx ascii",
+        "slot": "s28598f076937",
+        "id": 7,
+        "eligible": true,
+        "saved": "eda18861f6b36b1875580dcba6fc057f94d1c6ee30ce0a513986b8d9e06b95d6"
+      },
+      {
+        "ref": "preset:emboss dirt",
+        "slot": "sfdf7680f61cb",
+        "id": 7,
+        "eligible": true,
+        "saved": "679a364d9474939d26952c2e00e538e94f6b3162ede611f6e58d791e3cbbcd3f"
+      },
+      {
+        "ref": "preset:emboss dirt",
+        "slot": "s1c2a7717e2a7",
+        "id": 3,
+        "eligible": true,
+        "saved": "06c2c3ca0f42887af239561eef71c245e03b4d44c637b81a04fa270edabc280e"
+      },
+      {
+        "ref": "preset:rgb hatch",
+        "slot": "sb86d133fa026",
+        "id": 3,
+        "eligible": false,
+        "saved": "cd245a716f56fb762db311d3d076098b8b0cda38e756dfc638db114727f72537"
+      },
+      {
+        "ref": "preset:rgb hatch",
+        "slot": "s9f1e1fae123d",
+        "id": 7,
+        "eligible": true,
+        "saved": "ffefdea862d358ac076c68424c2a6542f39b08d2a19e9e4116d282c7274951da"
+      },
+      {
+        "ref": "preset:rgb hatch",
+        "slot": "s3f30f965d3f2",
+        "id": 4,
+        "eligible": false,
+        "saved": "e868bb75a9851ca7c3fc6fe94ac56c5a64b52995c6078a5424cf3c5359f61c97"
+      },
+      {
+        "ref": "preset:digital gobelen",
+        "slot": "s9122c6be5f3e",
+        "id": 3,
+        "eligible": false,
+        "saved": "aeb7f9bcda6463c076ac9a134727d39b07e3d0d8f4019e644190bb14e43945f3"
+      },
+      {
+        "ref": "preset:orb",
+        "slot": "s82fb43586072",
+        "id": 3,
+        "eligible": false,
+        "saved": "91d83bd86e12e6a69515ec5b3c4380a4d55fba9cf13964cf53ea779c734bd563"
+      },
+      {
+        "ref": "preset:grunge",
+        "slot": "s55ae122ca80a",
+        "id": 14,
+        "eligible": false,
+        "saved": "c31f9038520276f5d04e63d1bb92df0b16742b81a0050b4d5276618b8e313379"
+      },
+      {
+        "ref": "preset:static grain",
+        "slot": "s1ba6adcadf90",
+        "id": 14,
+        "eligible": false,
+        "saved": "eab60b319a6615b8770f31b1b610b15dc2ca28da099ee016192b7740c3591a78"
+      },
+      {
+        "ref": "preset:pinkish off-white",
+        "slot": "sb559769298ec",
+        "id": 14,
+        "eligible": false,
+        "saved": "4e3bb7cfbb839038a999f22f6b1dc3c2e2f362a958024e46e4a2730a2d9b56af"
+      }
+    ],
+    "stackRegression": {
+      "ms": 18189.930083,
+      "total": 43,
+      "wasmUsed": 21,
+      "refs": [
+        "preset:solarized print",
+        "preset:receipt scans",
+        "preset:vintage print",
+        "preset:print stamp",
+        "preset:old painting",
+        "preset:y2k ghost glow",
+        "preset:photo booth",
+        "preset:y2k street",
+        "preset:y2k blue",
+        "preset:soft editorial",
+        "preset:kill bill",
+        "preset:night vision",
+        "preset:cotton halftone",
+        "preset:neon split",
+        "preset:figure in blue",
+        "preset:vintage soft focus film",
+        "preset:infrared pink",
+        "preset:washed green",
+        "preset:heatwave",
+        "preset:a kind of blue",
+        "preset:kitsch",
+        "preset:cute fungus",
+        "preset:blue steel",
+        "preset:bad signal",
+        "preset:slow shutter",
+        "preset:wet paper",
+        "preset:red lights",
+        "preset:nokia 3310",
+        "preset:angelic",
+        "preset:bronze vessel",
+        "preset:strobe",
+        "preset:marathon",
+        "preset:modulation dither",
+        "preset:type distreess ii",
+        "preset:type distress i",
+        "preset:msx ascii",
+        "preset:emboss dirt",
+        "preset:rgb hatch",
+        "preset:digital gobelen",
+        "preset:orb",
+        "preset:grunge",
+        "preset:static grain",
+        "preset:pinkish off-white"
+      ],
+      "locks": [
+        "preset:echo",
+        "preset:pink paint brush",
+        "preset:crumpled paper",
+        "preset:paper towel print",
+        "preset:teal and peach",
+        "teal:original",
+        "raster:bridglanddamnman",
+        "preset:kitsch",
+        "preset:static grain",
+        "preset:faded copy"
+      ],
+      "cap155": [
+        "preset:paper towel print",
+        "preset:faded copy",
+        "preset:receipt scans",
+        "preset:receipt",
+        "preset:pink paint brush",
+        "preset:gritty risograph",
+        "preset:contour lines",
+        "preset:bvel wave",
+        "preset:dot matrix",
+        "preset:bronze vessel",
+        "preset:crumpled paper",
+        "preset:tracing paper"
+      ],
+      "proof": "5b46df00498deb8361d831d3ace352e8e8eff3afcca3197db31beb8b75d79546"
+    },
+    "downloads": {
+      "ms": 24659.42525,
+      "rows": [
+        [
+          "web",
+          0,
+          "cf0f877b9425c85e074fecf36bddea56d2e562e72625147ba598feb310380a8f",
+          [
+            "WebGL2:5/6"
+          ]
+        ],
+        [
+          "web",
+          1,
+          "8af7f85489cdf29d7df3cba6f41579b22001f96b4c88c87526fdaa4bbc7d7db5",
+          [
+            "WebGL2:6/5"
+          ]
+        ],
+        [
+          "web",
+          2,
+          "614d26478da123c3c99148f942d5a57d698c15d11461ea17489b9f9b23280d7e",
+          [
+            "CPU:5"
+          ]
+        ],
+        [
+          "web",
+          3,
+          "1022de52cc33c1a92e8cc8434cf6779237cf5a0e43bfea6e0ee09d06083aef90",
+          [
+            "WebGL2:3/7/5/6"
+          ]
+        ],
+        [
+          "web",
+          0,
+          "cf0f877b9425c85e074fecf36bddea56d2e562e72625147ba598feb310380a8f",
+          [
+            "WASM:5/6"
+          ]
+        ],
+        [
+          "web",
+          1,
+          "8af7f85489cdf29d7df3cba6f41579b22001f96b4c88c87526fdaa4bbc7d7db5",
+          [
+            "WASM:6/5"
+          ]
+        ],
+        [
+          "web",
+          2,
+          "614d26478da123c3c99148f942d5a57d698c15d11461ea17489b9f9b23280d7e",
+          [
+            "CPU:5"
+          ]
+        ],
+        [
+          "web",
+          3,
+          "1022de52cc33c1a92e8cc8434cf6779237cf5a0e43bfea6e0ee09d06083aef90",
+          [
+            "WASM:3/7/5/6"
+          ]
+        ],
+        [
+          "web",
+          0,
+          "cf0f877b9425c85e074fecf36bddea56d2e562e72625147ba598feb310380a8f",
+          [
+            "CPU:5",
+            "CPU:6"
+          ]
+        ],
+        [
+          "web",
+          1,
+          "8af7f85489cdf29d7df3cba6f41579b22001f96b4c88c87526fdaa4bbc7d7db5",
+          [
+            "CPU:6",
+            "CPU:5"
+          ]
+        ],
+        [
+          "web",
+          2,
+          "614d26478da123c3c99148f942d5a57d698c15d11461ea17489b9f9b23280d7e",
+          [
+            "CPU:5"
+          ]
+        ],
+        [
+          "web",
+          3,
+          "1022de52cc33c1a92e8cc8434cf6779237cf5a0e43bfea6e0ee09d06083aef90",
+          [
+            "CPU:3",
+            "CPU:7",
+            "CPU:5",
+            "CPU:6"
+          ]
+        ],
+        [
+          "offline",
+          0,
+          "cf0f877b9425c85e074fecf36bddea56d2e562e72625147ba598feb310380a8f",
+          [
+            "WebGL2:5/6"
+          ]
+        ],
+        [
+          "offline",
+          1,
+          "8af7f85489cdf29d7df3cba6f41579b22001f96b4c88c87526fdaa4bbc7d7db5",
+          [
+            "WebGL2:6/5"
+          ]
+        ],
+        [
+          "offline",
+          2,
+          "614d26478da123c3c99148f942d5a57d698c15d11461ea17489b9f9b23280d7e",
+          [
+            "CPU:5"
+          ]
+        ],
+        [
+          "offline",
+          3,
+          "1022de52cc33c1a92e8cc8434cf6779237cf5a0e43bfea6e0ee09d06083aef90",
+          [
+            "WebGL2:3/7/5/6"
+          ]
+        ],
+        [
+          "offline",
+          0,
+          "cf0f877b9425c85e074fecf36bddea56d2e562e72625147ba598feb310380a8f",
+          [
+            "WASM:5/6"
+          ]
+        ],
+        [
+          "offline",
+          1,
+          "8af7f85489cdf29d7df3cba6f41579b22001f96b4c88c87526fdaa4bbc7d7db5",
+          [
+            "WASM:6/5"
+          ]
+        ],
+        [
+          "offline",
+          2,
+          "614d26478da123c3c99148f942d5a57d698c15d11461ea17489b9f9b23280d7e",
+          [
+            "CPU:5"
+          ]
+        ],
+        [
+          "offline",
+          3,
+          "1022de52cc33c1a92e8cc8434cf6779237cf5a0e43bfea6e0ee09d06083aef90",
+          [
+            "WASM:3/7/5/6"
+          ]
+        ],
+        [
+          "offline",
+          0,
+          "cf0f877b9425c85e074fecf36bddea56d2e562e72625147ba598feb310380a8f",
+          [
+            "CPU:5",
+            "CPU:6"
+          ]
+        ],
+        [
+          "offline",
+          1,
+          "8af7f85489cdf29d7df3cba6f41579b22001f96b4c88c87526fdaa4bbc7d7db5",
+          [
+            "CPU:6",
+            "CPU:5"
+          ]
+        ],
+        [
+          "offline",
+          2,
+          "614d26478da123c3c99148f942d5a57d698c15d11461ea17489b9f9b23280d7e",
+          [
+            "CPU:5"
+          ]
+        ],
+        [
+          "offline",
+          3,
+          "1022de52cc33c1a92e8cc8434cf6779237cf5a0e43bfea6e0ee09d06083aef90",
+          [
+            "CPU:3",
+            "CPU:7",
+            "CPU:5",
+            "CPU:6"
+          ]
+        ]
+      ]
+    }
+  },
+  "bench": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "backend": "js",
+      "browser": "159.0.8154.113",
+      "source": "f82c1a8278c71c71ab15d999d52a989502953869608f2d94db65c9313ec3b1e8",
+      "graph": "ff33b81eb6a4698f101b3578256a337c66d26a6122ff89d486fa6baec941d0d9",
+      "rgba": "1a4d2998ccb8b50d9bc33dae0ceebdbce9d59e5a9944e3c06a1c2bccd8e5dfea",
+      "cold": 562.5660000000003,
+      "first": {
+        "ms": 332.09999999403954,
+        "p": [
+          {
+            "id": 5,
+            "ms": 18.5,
+            "backend": "CPU"
+          },
+          {
+            "id": 6,
+            "ms": 197.39999999850988,
+            "backend": "CPU"
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 226.7,
+            "p95": 230.9,
+            "max": 232.9
+          },
+          "cacheHits": 0
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 196.5,
+            "p95": 202.3,
+            "max": 202.6
+          },
+          "cacheHits": 0
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 423.4,
+        "p95": 429.7,
+        "max": 429.7
+      },
+      "download": {
+        "n": 5,
+        "p50": 151.82,
+        "p95": 188.42,
+        "max": 188.42
+      },
+      "baselineKiB": 1194160,
+      "peakKiB": 1538640
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "backend": "wasm",
+      "browser": "159.0.8154.113",
+      "source": "f82c1a8278c71c71ab15d999d52a989502953869608f2d94db65c9313ec3b1e8",
+      "graph": "ff33b81eb6a4698f101b3578256a337c66d26a6122ff89d486fa6baec941d0d9",
+      "rgba": "1a4d2998ccb8b50d9bc33dae0ceebdbce9d59e5a9944e3c06a1c2bccd8e5dfea",
+      "cold": 380.2873749999999,
+      "first": {
+        "ms": 149.79999999701977,
+        "p": [
+          {
+            "id": "5/6",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 16588800,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 1.7000000029802322,
+            "ms": 28.700000002980232
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 20.7,
+            "p95": 22.7,
+            "max": 23.4
+          },
+          "cacheHits": 0
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 21.4,
+            "p95": 22.5,
+            "max": 22.5
+          },
+          "cacheHits": 0
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 227,
+        "p95": 229.7,
+        "max": 229.7
+      },
+      "download": {
+        "n": 5,
+        "p50": 150.71,
+        "p95": 154.58,
+        "max": 154.58
+      },
+      "baselineKiB": 1195872,
+      "peakKiB": 1706352
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "backend": "webgl2",
+      "browser": "159.0.8154.113",
+      "source": "f82c1a8278c71c71ab15d999d52a989502953869608f2d94db65c9313ec3b1e8",
+      "graph": "ff33b81eb6a4698f101b3578256a337c66d26a6122ff89d486fa6baec941d0d9",
+      "rgba": "1a4d2998ccb8b50d9bc33dae0ceebdbce9d59e5a9944e3c06a1c2bccd8e5dfea",
+      "cold": 396.2737500000003,
+      "first": {
+        "ms": 139.90000000596046,
+        "p": [
+          {
+            "id": "5/6",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 2,
+            "paramsBytes": 49920,
+            "transferBytes": 16588800,
+            "wasmFrameCopies": 0,
+            "textureBytes": 16588800,
+            "initMs": 5,
+            "ms": 13.299999997019768,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 16.8,
+            "p95": 19.9,
+            "max": 20.3
+          },
+          "cacheHits": 0
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 17.1,
+            "p95": 18,
+            "max": 22.9
+          },
+          "cacheHits": 0
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 233.1,
+        "p95": 235.3,
+        "max": 235.3
+      },
+      "download": {
+        "n": 5,
+        "p50": 152.39,
+        "p95": 157.6,
+        "max": 157.6
+      },
+      "baselineKiB": 1197616,
+      "peakKiB": 1715840
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "backend": "js",
+      "browser": "159.0.8154.113",
+      "source": "04c7568ce1a9b8b47c6fc8c8fbc70e99873fbce883985d2ea343f7f795122a88",
+      "graph": "ff33b81eb6a4698f101b3578256a337c66d26a6122ff89d486fa6baec941d0d9",
+      "rgba": "45ec541be1aef63f61376b09937f4df68ad25d7c3c01db877620024e6081c7f6",
+      "cold": 1563.8193750000028,
+      "first": {
+        "ms": 1093.1000000014901,
+        "p": [
+          {
+            "id": 5,
+            "ms": 67.89999999850988,
+            "backend": "CPU"
+          },
+          {
+            "id": 6,
+            "ms": 769.3999999985099,
+            "backend": "CPU"
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 888.7,
+            "p95": 905.9,
+            "max": 911.3
+          },
+          "cacheHits": 0
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 762,
+            "p95": 797.5,
+            "max": 877.1
+          },
+          "cacheHits": 0
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 1400.7,
+        "p95": 1440.8,
+        "max": 1440.8
+      },
+      "download": {
+        "n": 5,
+        "p50": 386.26,
+        "p95": 402.84,
+        "max": 402.84
+      },
+      "baselineKiB": 1199344,
+      "peakKiB": 2030544
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "backend": "wasm",
+      "browser": "159.0.8154.113",
+      "source": "04c7568ce1a9b8b47c6fc8c8fbc70e99873fbce883985d2ea343f7f795122a88",
+      "graph": "ff33b81eb6a4698f101b3578256a337c66d26a6122ff89d486fa6baec941d0d9",
+      "rgba": "45ec541be1aef63f61376b09937f4df68ad25d7c3c01db877620024e6081c7f6",
+      "cold": 846.2289170000004,
+      "first": {
+        "ms": 378.29999999701977,
+        "p": [
+          {
+            "id": "5/6",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 1.7000000029802322,
+            "ms": 112.80000000447035
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 60.7,
+            "p95": 68.1,
+            "max": 69.2
+          },
+          "cacheHits": 0
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 60.4,
+            "p95": 64,
+            "max": 65.7
+          },
+          "cacheHits": 0
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 646.6,
+        "p95": 648.4,
+        "max": 648.4
+      },
+      "download": {
+        "n": 5,
+        "p50": 405.47,
+        "p95": 408.15,
+        "max": 408.15
+      },
+      "baselineKiB": 1194736,
+      "peakKiB": 2312096
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "backend": "webgl2",
+      "browser": "159.0.8154.113",
+      "source": "04c7568ce1a9b8b47c6fc8c8fbc70e99873fbce883985d2ea343f7f795122a88",
+      "graph": "ff33b81eb6a4698f101b3578256a337c66d26a6122ff89d486fa6baec941d0d9",
+      "rgba": "45ec541be1aef63f61376b09937f4df68ad25d7c3c01db877620024e6081c7f6",
+      "cold": 775.3621249999997,
+      "first": {
+        "ms": 300.79999999701977,
+        "p": [
+          {
+            "id": "5/6",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 2,
+            "paramsBytes": 49920,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 0,
+            "textureBytes": 66355200,
+            "initMs": 4.4000000059604645,
+            "ms": 33.599999994039536,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 39.7,
+            "p95": 45.1,
+            "max": 46.8
+          },
+          "cacheHits": 0
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 39.6,
+            "p95": 42.4,
+            "max": 43.5
+          },
+          "cacheHits": 0
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 630.6,
+        "p95": 631.9,
+        "max": 631.9
+      },
+      "download": {
+        "n": 5,
+        "p50": 385.21,
+        "p95": 401.78,
+        "max": 401.78
+      },
+      "baselineKiB": 1198272,
+      "peakKiB": 2245696
+    }
+  ],
+  "local": [
+    [
+      "1",
+      "cargo test --locked -p raster-core",
+      "0",
+      "1.63"
+    ],
+    [
+      "2",
+      "npm ci",
+      "0",
+      "1.16"
+    ],
+    [
+      "3",
+      "npm test",
+      "0",
+      "88.65"
+    ],
+    [
+      "4",
+      "npm run build",
+      "0",
+      "11.45"
+    ],
+    [
+      "5",
+      "node tests/wasm156.js",
+      "0",
+      "0.28"
+    ],
+    [
+      "6",
+      "google-chrome --version",
+      "0",
+      "0.03"
+    ],
+    [
+      "7",
+      "npm run e2e",
+      "0",
+      "22.91"
+    ],
+    [
+      "8",
+      "npm run offline",
+      "0",
+      "21.87"
+    ],
+    [
+      "9",
+      "node tests/editor.js --offline --keys",
+      "0",
+      "5.15"
+    ],
+    [
+      "10",
+      "node tests/editor.js --offline",
+      "0",
+      "15.03"
+    ],
+    [
+      "11",
+      "npm run flows",
+      "0",
+      "3.8"
+    ],
+    [
+      "12",
+      "node tests/flows5.js",
+      "0",
+      "6.67"
+    ],
+    [
+      "13",
+      "node tests/boundaries.js",
+      "0",
+      "4.2"
+    ],
+    [
+      "14",
+      "node tests/watch101.js",
+      "0",
+      "8.28"
+    ],
+    [
+      "15",
+      "node tests/reopen101.js",
+      "0",
+      "9.93"
+    ],
+    [
+      "16",
+      "node tests/crop10.js",
+      "0",
+      "1.67"
+    ],
+    [
+      "17",
+      "node tests/panels5.js",
+      "0",
+      "7.2"
+    ],
+    [
+      "18",
+      "node tests/interactions6.js",
+      "0",
+      "10.94"
+    ],
+    [
+      "19",
+      "node tests/state6.js",
+      "1",
+      "3.08"
+    ],
+    [
+      "19",
+      "node tests/state6.js",
+      "0",
+      "5.2"
+    ],
+    [
+      "20",
+      "npm run qa:full",
+      "0",
+      "941.86"
+    ],
+    [
+      "21",
+      "node scripts/core101.js",
+      "0",
+      "0.14"
+    ],
+    [
+      "22",
+      "node tests/profile8.js",
+      "0",
+      "7.59"
+    ],
+    [
+      "23",
+      "node tests/polish7.js",
+      "0",
+      "3.7"
+    ],
+    [
+      "24",
+      "node tests/night7.js",
+      "0",
+      "7.51"
+    ],
+    [
+      "25",
+      "node tests/scan7.js",
+      "0",
+      "1.66"
+    ],
+    [
+      "26",
+      "node tests/latency7.js",
+      "0",
+      "17.61"
+    ],
+    [
+      "27",
+      "node tests/profile6.js",
+      "0",
+      "70.8"
+    ]
+  ],
+  "storage": {
+    "key": "dfc745d6d2d6bd92e860628d0575c17fd50b596c69f0303dd4d55caaaf5b0c2a",
+    "rgba": "20bad4ef342b7f1ba97b85ee1c45e974d720f69128d0e02b1083ddc27ec970df",
+    "hit": true,
+    "input": "e230ec0e8809f42358a2213f964526ee0484322188f7da854b5c5b257d34beaf",
+    "sourceRGBA": "5e50c8b72571a857ee962cb25e552201d0b5447d182b26bdaf3af44e996b2be5",
+    "graph": "ddce274164f9c2141c2b6f0ecc085daeedcb8bbbfd351b6b9ef4776c07bc081b",
+    "asset": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+    "assetRGBA": "a2706b4963feb56d5c490ce8a17ee9bd94f587bb8248386205b6bcc89dbbfb17",
+    "allocatedBytes": {
+      ".private/cap156/target": 73502720,
+      ".private/cap156/bindgen.tar.gz": 6795264,
+      ".private/cap156/rustup-init": 11464704,
+      ".private/cap156/wasm-bindgen-0.2.100-aarch64-apple-darwin": 17907712,
+      ".private/cap156/check-b": 49152
+    },
+    "candidatesBytes": 109719552
+  }
+}

@@ -1,4 +1,5 @@
 // Native receipts never depend on this cache. A hit is a local render only.
+import { runtimeKey } from "./runtime156.js";
 import fs from "node:fs";
 import path from "node:path";
 import { encode } from "fast-png";
@@ -6,7 +7,15 @@ import { sha, digest, png } from "./paper.js";
 import { write } from "./store.js";
 export function cachedFrame(
   root,
-  { engine, graph, source, assets = {}, backend = "CPU" },
+  {
+    engine,
+    graph,
+    source,
+    assets = {},
+    backend = "CPU",
+    runtime = {},
+    quality = "full",
+  },
   produce,
 ) {
   const [x, y, w, h] = graph.crop ?? [0, 0, 1, 1];
@@ -17,7 +26,10 @@ export function cachedFrame(
     );
   const width = extent(source.width, x, w),
     height = extent(source.height, y, h);
+  const namespace = runtimeKey(graph, backend, runtime);
   const identity = {
+    namespace,
+    quality,
     engine,
     backend,
     graph,
@@ -53,6 +65,9 @@ export function cachedFrame(
   if (rgba !== sha(frame.data)) throw Error("BLOCKED_ROUNDTRIP");
   const meta = {
     key,
+    namespace,
+    quality,
+    backend,
     png: sha(bytes),
     rgba,
     palettes,

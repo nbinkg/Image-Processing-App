@@ -164,6 +164,7 @@ const catchIt =
     }
   };
 const offline = globalThis.__RASTER_OFFLINE__;
+const backend = new URLSearchParams(location.search).get("rasterBackend") || undefined;
 const worker = () =>
   offline
     ? new Worker(offline.worker)
@@ -588,6 +589,7 @@ function preview(delay = 0) {
         busy = true;
         pendingDraft = !!delay;
         job.postMessage({
+          backend,
           source: changed ? source : null,
           graph: g,
           active: get()?.uid,
@@ -4006,6 +4008,7 @@ function exportWindow(batch = false) {
           };
           try {
             active.postMessage({
+              backend,
               heartbeat: true,
               graph: snapshot,
               full: cached,

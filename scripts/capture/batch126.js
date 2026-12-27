@@ -127,7 +127,7 @@ export function params126({ id, values: v }) {
     LumaOnly: v[3],
   };
 }
-function verify(s, t) {
+export function verify(s, t) {
   if (
     s.controls
       .slice(2)

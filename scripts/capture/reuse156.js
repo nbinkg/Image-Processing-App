@@ -1,0 +1,209 @@
+import { verify as verify126, params126 } from "./batch126.js";
+// Private replay only. Never launch the vendor editor or create a receipt.
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { sha, png } from "./paper.js";
+import { assertReceipt } from "./series.js";
+import { rasterState, verifySolo } from "./solo119.js";
+import { build, settings, chart } from "./contract141.js";
+import { graph, layer } from "../../app/src/graph.js";
+import { render } from "../../app/src/render.js";
+const json = (path) => JSON.parse(fs.readFileSync(path));
+export async function reuse156(ids) {
+  const all = [];
+  async function load(name, graphFor, id, index = 0) {
+    const root = ".private/capture/" + name + "/",
+      r = json(root + "manifest.json").cases[index];
+    const file = (m) => {
+      const b = fs.readFileSync(root + m.file);
+      assert.equal(sha(b), m.sha256);
+      return b;
+    };
+    const src = file(r.input),
+      out = file(r.output),
+      { width: w, height: h } = r.input;
+    const check =
+      id === 7
+        ? verify126
+        : name.startsWith("solo119")
+          ? verifySolo
+          : (await import("./pink131.js?batch=" + name)).check;
+    assertReceipt(r, out, check);
+    assert.equal(r.status, "COMPLETE");
+    assert.equal(r.input.crop, "full");
+    const source = png(src, w, h),
+      native = png(out, w, h);
+    if (r.output.rgba) assert.equal(sha(native.data), r.output.rgba);
+    const g = graphFor(r),
+      result = render(source, g).data;
+    const [x, cut, x1, y1] = r.size.excludedXYXY;
+    assert.deepEqual([x, x1, y1], [0, w, h]);
+    const roi = 4 * w * cut;
+    let sum = 0,
+      max = 0;
+    for (let j = 0; j < roi; j++) {
+      const delta = Math.abs(result[j] - native.data[j]);
+      if (j % 4 === 3) assert.equal(delta, 0);
+      sum += delta;
+      max = Math.max(max, delta);
+    }
+    const stats = {
+      name: name + (index ? "-" + r.id : ""),
+      id,
+      input: sha(src),
+      native: sha(out),
+      state: r.expectedState,
+      graph: g.layers.map((l) => [
+        l.id,
+        l.operatorVersion ?? null,
+        l.params,
+        l.opacity,
+      ]),
+      dimensions: [w, h],
+      cut,
+      mae: sum / (3 * w * cut),
+      max,
+      js: sha(result),
+    };
+    all.push({ source, g, stats });
+  }
+  const freeze = ".private/cap153/freeze.json";
+  assert.equal(
+    sha(fs.readFileSync(freeze)),
+    "893787528550ffd57a7dd234dc094bf92a6602ee3b69a83fec109ec79bb24864",
+  );
+  for (const [tag, name, i] of [
+    ["heat", "tone152-heat", 6],
+    ["green", "balance153-green-photo", 5],
+    ["add", "balance153-add", 0],
+  ]) {
+    const c = json(freeze).cases[tag];
+    await load(
+      name,
+      (r) => {
+        const panel = r.readback.panels[i];
+        assert.deepEqual(
+          [
+            r.input.sha256,
+            r.target.ids,
+            r.readback.maskCount,
+            panel.numbers.slice(0, 5),
+            panel.toggles,
+            panel.controls[0].text,
+          ],
+          [c.input, [i], 0, [100, ...c.q], [false], "Blend\nNormal"],
+        );
+        return graph([c.node]);
+      },
+      5,
+    );
+    assert.equal(all.at(-1).stats.js, c.output);
+  }
+  for (const tag of ["add", "edit", "basis", "hold"]) {
+    await load(
+      "solo119-6-" + tag,
+      (r) => {
+        assert.equal(r.target.id, 6);
+        return graph([layer(6, rasterState(r.target).params)]);
+      },
+      6,
+    );
+  }
+  for (const tag of ["A", "AB"])
+    await load(
+      "gate141-" + tag,
+      (r) => {
+        assert.equal(
+          r.output.sha256,
+          json("qa/v101/ledger141.json").native[tag],
+        );
+        assert.equal(r.input.sha256, sha(chart()));
+        assert.deepEqual(r.target.ids, tag === "A" ? [0] : [1, 0]);
+        for (const [i, c] of [...tag].reverse().entries()) {
+          const panel = r.readback.panels[i];
+          assert.deepEqual(
+            panel.controls.flatMap((x) =>
+              x.inputs.filter((y) => y.type === "number").map((y) => +y.value),
+            ),
+            settings[c],
+          );
+        }
+        return build(tag);
+      },
+      6,
+    );
+  if (ids.includes(3))
+    for (const [i, gamma] of [2.2, 1].entries()) {
+      await load(
+        "tone147-old",
+        (r) => {
+          const p = r.readback.panels[r.target.ids.at(-1)];
+          assert.deepEqual(
+            [p.controls[0].text, p.numbers.slice(0, 4), p.toggles],
+            ["Blend\nNormal", [100, 1.47, gamma, 0], [false, false]],
+          );
+          return graph([layer(3, { Exposure: 1.47, Gamma: gamma })]);
+        },
+        3,
+        i,
+      );
+    }
+  for (const [id, series] of [
+    [
+      4,
+      [
+        "tone147-bronze",
+        "tone147-blue",
+        "hue148-bronze",
+        "hue148-blue",
+        "hue148-photo",
+      ],
+    ],
+    [14, ["tone146-grunge", "tone146-cotton", "tone146-photo"]],
+  ]) {
+    if (ids.includes(id))
+      for (const name of series)
+        await load(
+          name,
+          (r) => {
+            const a = r.readback.panels[r.target.ids.at(-1)],
+              [opacity, x, y, z] = a.numbers;
+            assert.deepEqual(
+              [opacity, a.controls[0].text, r.readback.maskCount],
+              [100, "Blend\nNormal", 0],
+            );
+            const params =
+              id === 4
+                ? {
+                    Hue: x,
+                    Saturation: y,
+                    InvertColors: a.toggles[0],
+                    PreserveLightness: a.toggles[1],
+                  }
+                : {
+                    Red: x,
+                    Green: y,
+                    Blue: z,
+                    Normalize: a.toggles[0],
+                    Tint: a.controls[6].inputs[0].value,
+                  };
+            return graph([layer(id, params)]);
+          },
+          id,
+        );
+  }
+  if (ids.includes(7))
+    for (const [key, n] of [
+      ["levels", 3],
+      ["reverse", 1],
+      ["photo", 2],
+    ])
+      for (let i = 0; i < n; i++)
+        await load(
+          "batch126-" + key,
+          (r) => graph([layer(7, params126(r.target))]),
+          7,
+          i,
+        );
+  return all;
+}

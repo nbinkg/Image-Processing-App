@@ -193,3 +193,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP155 · Layer Mix #75
 
 [Báo cáo](../../qa/v101/capture155.md) · [Ledger](../../qa/v101/ledger155.json). Gritty Risograph 57-ui5 và Dot Matrix 91-ui2 chuyển từ Dust sang stock v4 cho lần áp mới. Bốn PNG solo đạt thị giác trong ROI. Stock không tăng, dự án cũ giữ RGBA. 319/319 test và 25/25 bước tích hợp local đạt. Chưa kết luận toàn preset.
+
+## CAP156 · Backend thử nghiệm
+
+[Báo cáo](../../qa/v101/capture156.md) · [Ledger](../../qa/v101/ledger156.json). Rust core và adapter WebGL2 cho #5/#6/#3/#7 theo nhánh, bật qua URL, mặc định JS. #4 và #14 HOLD do làm tròn. Đã so 43 preset sau mở lại, 24 PNG web/offline, hai build byte-identical trên cùng máy. 321 test JS, 2 Rust và 27 bước local đạt. Không thêm kết luận native toàn preset hoặc CI cho patch.

@@ -427,6 +427,10 @@ export function render(
     ctx.curveBlurPilot?.accepts(g.layers)
       ? ctx.curveBlurPilot
       : null;
+  // Backend identity belongs to the execution, never to a saved graph.
+  const executor = !debug && !show && !ctx.onOperator && !pilot && ctx.executor;
+  if (executor) executor.begin();
+  const space = executor ? executor.namespace + ":" : "";
   let missingPalette = false;
   if (cache) {
     cache.pin = null;
@@ -446,7 +450,7 @@ export function render(
         if (missingPalette) needsPalette.add(l);
       }
     }
-    plan(g.layers, pilot ? "curve-blur-pilot:" : "");
+    plan(g.layers, pilot ? "curve-blur-pilot:" : space);
   }
   function compose(list, d, path = "", prefix = "") {
     let first = 0;
@@ -496,6 +500,18 @@ export function render(
         }
       }
       if (!activeLayer(l)) continue;
+      if (executor && !l.layers) {
+        const batch = executor.run(list, j, d, w, h, ctx.profile);
+        if (batch) {
+          j += batch.count - 1;
+          d = batch.data;
+          if (cache) {
+            prefix = keys.get(list[j]);
+            cache.set(prefix, d);
+          }
+          continue;
+        }
+      }
       let active = l;
       if (
         !l.layers &&

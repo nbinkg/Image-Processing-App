@@ -71,9 +71,16 @@ assert.equal(captured.length, 3);
 // in a temporary working directory with a link to private artifacts.
 const cwd = dir + "compare";
 fs.mkdirSync(cwd, { recursive: true });
-for (const target of ["app", "scripts"])
+for (const target of [
+  "app",
+  "scripts",
+  "rust",
+  "Cargo.lock",
+  "Cargo.toml",
+  "rust-toolchain.toml",
+])
   if (!fs.existsSync(cwd + "/" + target))
-    fs.symlinkSync(process.cwd() + "/" + target, cwd + "/" + target, "dir");
+    fs.symlinkSync(process.cwd() + "/" + target, cwd + "/" + target);
 for (const rec of Object.values(manifest.records)) {
   const file = artifact(rec.state, "download");
   fs.mkdirSync(cwd + "/" + file.slice(0, file.lastIndexOf("/")), {

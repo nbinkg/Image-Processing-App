@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "wasm": "node scripts/wasm.js",
+    "predev": "npm run wasm",
+    "prebuild": "npm run wasm",
+    "qa:pilot": "npm run wasm && cargo build --release --locked --example compare && node tests/pilot156.js",
     "dev": "vite app --host 127.0.0.1",
     "build": "vite build app --outDir ../dist --emptyOutDir && node scripts/offline.js",
     "test": "node --test --test-concurrency=1 tests/*.test.js",
