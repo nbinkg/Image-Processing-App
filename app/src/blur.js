@@ -1,6 +1,6 @@
-import { clamp, rad, rgb, lum } from "./core.js";
+import { transfer, clamp, rad, rgb, lum } from "./core.js";
 import { mix } from "./tone.js";
-import { sampler } from "./spatial.js";
+import { sampler, mixSampler } from "./spatial.js";
 // Three sliding boxes in each axis. Retain premultiplied precision between passes.
 export function gaussian(d, w, h, rx, ry = rx) {
   if (!rx && !ry) return d;
@@ -236,7 +236,158 @@ function sigmaBlur(d, w, h, p, blend, progress) {
   return out;
 }
 
+// Map filtering precedes displacement or aperture sampling. Layer Mix
+// has its own Tile contract and does not request the mip pyramid.
+export function scanMap(w, h, p, assets) {
+  const scan = assets?.[p.Scan];
+  if (!scan) throw Error("Relink scan");
+  const sample = mixSampler(scan, w, h, {
+    ...p,
+    mipUnorm: true,
+    filterTiles: true,
+  });
+  const curve = Uint8ClampedArray.from(transfer(p.MapCurve, "Natural"));
+  const field = new Uint8ClampedArray(w * h);
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i++) {
+      const t = sample(x + 0.5, y + 0.5);
+      const neutral = p.discScan ? 0 : 127.5;
+      if (!t || !t[3]) {
+        field[i] = neutral;
+        continue;
+      }
+      const l = 0.299 * t[0] + 0.587 * t[1] + 0.114 * t[2];
+      field[i] = mix(
+        neutral,
+        curve[Math.min(255, Math.floor((l * 256) / 255))],
+        t[3] / 255,
+      );
+    }
+  if (!p.mapBlur) return field;
+  const kernel = gaussianWeights(p.mapBlur * (p.proxyRatio ?? 1));
+  const tmp = new Float32Array(field.length);
+  for (const vertical of [false, true]) {
+    const src = vertical ? tmp : field,
+      dst = vertical ? field : tmp;
+    const len = vertical ? h : w,
+      count = vertical ? w : h;
+    for (let y = 0; y < count; y++)
+      for (let x = 0; x < len; x++) {
+        const i = y * len + x;
+        let z = src[i] * kernel[0];
+        for (let r = 1; r < kernel.length; r++)
+          z +=
+            kernel[r] *
+            (src[i - Math.min(r, x)] + src[i + Math.min(r, len - 1 - x)]);
+        dst[x * count + y] = z;
+      }
+  }
+  return field;
+}
+
+// A deterministic disk integration, independent of the JPEG/PNG decoder.
+// Filter encoded samples before converting to linear light. Small radii
+// need fewer quadrature points. Use the same rule for preview and export.
+const discs = new Map();
+function disk(n) {
+  if (!discs.has(n)) {
+    const taps = new Float32Array(n * 2);
+    for (let i = 0; i < n; i++) {
+      const a = i * Math.PI * (3 - Math.sqrt(5)),
+        r = Math.sqrt((i + 0.5) / n);
+      taps[2 * i] = r * Math.cos(a);
+      taps[2 * i + 1] = r * Math.sin(a);
+    }
+    discs.set(n, taps);
+  }
+  return discs.get(n);
+}
+const light = Float32Array.from({ length: 4081 }, (_, i) =>
+  i / 4080 <= 0.04045 ? i / 4080 / 12.92 : ((i / 4080 + 0.055) / 1.055) ** 2.4,
+);
+const encoded = (l) =>
+  255 * (l <= 0.0031308 ? 12.92 * l : 1.055 * l ** (1 / 2.4) - 0.055);
+function textureDisc(d, w, h, p, assets, progress) {
+  const field = scanMap(w, h, p, assets);
+  if (!p.Strength) return d;
+  const out = d.slice(),
+    rgb = new Float64Array(3),
+    taps = [disk(48), disk(96), disk(256)];
+  // Radius 0 selects normalized travel. A positive explicit radius
+  // remains an image-space length in pixels.
+  const cap = (p.Radius || Math.hypot(w, h) * 0.1) * p.Strength;
+  for (let y = 0, i = 0; y < h; y++) {
+    if (!(y % 16)) progress?.(y, h, 65);
+    for (let x = 0; x < w; x++, i += 4) {
+      const v = field[i >> 2];
+      const r = cap * mix(1, v / 255, p.textureInfluence);
+      if (!r || !d[i + 3]) continue;
+      const t = taps[r < 1.5 ? 0 : r < 5 ? 1 : 2];
+      rgb.fill(0);
+      let norm = 0;
+      for (let j = 0; j < t.length; j += 2) {
+        const u = clamp(x + t[j] * r, w - 1),
+          v = clamp(y + t[j + 1] * r, h - 1),
+          a = u | 0,
+          b = v | 0,
+          ix = (b * w + a) * 4,
+          dx = a + 1 < w ? 4 : 0,
+          dy = b + 1 < h ? 4 * w : 0,
+          fx = u - a,
+          fy = v - b,
+          wa = (1 - fx) * (1 - fy) * d[ix + 3],
+          wb = fx * (1 - fy) * d[ix + dx + 3],
+          wc = (1 - fx) * fy * d[ix + dy + 3],
+          wd = fx * fy * d[ix + dx + dy + 3],
+          alpha = wa + wb + wc + wd;
+        if (!alpha) continue;
+        const k = 16 / alpha;
+        const red =
+            light[
+              Math.round(
+                (wa * d[ix] +
+                  wb * d[ix + dx] +
+                  wc * d[ix + dy] +
+                  wd * d[ix + dx + dy]) *
+                  k,
+              )
+            ],
+          green =
+            light[
+              Math.round(
+                (wa * d[ix + 1] +
+                  wb * d[ix + dx + 1] +
+                  wc * d[ix + dy + 1] +
+                  wd * d[ix + dx + dy + 1]) *
+                  k,
+              )
+            ],
+          blue =
+            light[
+              Math.round(
+                (wa * d[ix + 2] +
+                  wb * d[ix + dx + 2] +
+                  wc * d[ix + dy + 2] +
+                  wd * d[ix + dx + dy + 2]) *
+                  k,
+              )
+            ];
+        const weight =
+          alpha *
+          (1 + p.HighlightBoost * (0.299 * red + 0.587 * green + 0.114 * blue));
+        rgb[0] += weight * red;
+        rgb[1] += weight * green;
+        rgb[2] += weight * blue;
+        norm += weight;
+      }
+      if (norm) for (let k = 0; k < 3; k++) out[i + k] = encoded(rgb[k] / norm);
+    }
+  }
+  return out;
+}
+
 export function blur(id, d, w, h, p, base, assets, blend, progress) {
+  if (id === 65 && p.discScan) return textureDisc(d, w, h, p, assets, progress);
   if (id === 72 && p.gaussianSigma)
     return sigmaBlur(d, w, h, p, blend, progress);
   if (id === 70 && p.centeredZoom && p.Samples === 3 && !p.Box)

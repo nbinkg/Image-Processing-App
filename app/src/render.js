@@ -11,7 +11,7 @@ import {
   resolvePalette,
   paletteHex,
 } from "./draw.js";
-import { blur, gaussian } from "./blur.js";
+import { blur, gaussian, scanMap } from "./blur.js";
 import { validate, operatorFlags } from "./graph.js";
 function visibleData(d) {
   // Normalize invisible samples before non-local reads, never on bypass.
@@ -33,6 +33,7 @@ function run(l, d, w, h, base, assets, onPalette, progress, onOperator) {
   const flags = operatorFlags(l);
   const params = flags ? { ...l.params, ...flags } : l.params;
   onOperator?.({ id, marker: l.operatorVersion ?? null, flags: flags ?? {} });
+  if (flags?.filteredScan) params.field = scanMap(w, h, params, assets);
   const args = [id, d, w, h, params, base, assets, blend, progress];
   if (id === 35) {
     const config = mappedGrid(w, h, l.params);
@@ -511,9 +512,12 @@ export function render(
         active = {
           ...active,
           params:
-            active.id === 75 && operatorFlags(active)?.stockScan
+            (active.id === 75 && operatorFlags(active)?.stockScan) ||
+            (active.id === 65 && operatorFlags(active)?.discScan)
               ? active.params
-              : draftParams(active.id, active.params, ctx.ratio),
+              : active.id === 44 && operatorFlags(active)?.filteredScan
+                ? { ...active.params, proxyRatio: ctx.ratio }
+                : draftParams(active.id, active.params, ctx.ratio),
         };
       const key = cache ? keys.get(l) : "";
       const start = ctx.profile && performance.now();

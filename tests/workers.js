@@ -33,7 +33,9 @@ try {
       async (data) => {
         const { graph, layer } = await import("/src/graph.js");
         const { specs } = await import("/src/spec.js");
-        const { catalog:recipes } = await import("/src/recipes.js");
+        const { catalog: recipes } = await import("/src/recipes.js");
+        const { bundledMix } = await import("/src/loadMix.js");
+        const { scanKeys, resolveStock } = await import("/src/mixStock.js");
         const { pixels } = await import("/src/io.js");
         const job = new Worker("/src/worker.js", { type: "module" });
         const run = (msg) =>
@@ -48,10 +50,16 @@ try {
           results = {};
         for (let s of [...recipes, ...specs]) {
           const g = graph([s.node || layer(s.id)]);
-          const { img } = await run({ graph: g, source });
+          // The real app resolves each referenced JPEG before dispatch.
+          // Both jobs must carry the files, even on a warm worker.
+          const assets = {};
+          for (const key of scanKeys(g))
+            assets[key] = await resolveStock(key, null, bundledMix);
+          const { img } = await run({ graph: g, source, assets });
           source = null;
           const { blob } = await run({
             graph: g,
+            assets,
             options: { format: "png" },
             mask: { path: "0", index: null },
             draft: true,

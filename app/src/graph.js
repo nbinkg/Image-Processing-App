@@ -114,14 +114,15 @@ const revisions = {
     readable: [2],
     feature: (_, p) => p.Samples === 3 && !p.Box && "centeredZoom",
   },
+  65: { readable: [2] },
   44: {
-    readable: [2],
+    readable: [2, 3],
     feature: (v, p) => v === 2 && p.Map === "Scan" && "scanXY",
   },
   72: { standard: 2, readable: [2], feature: () => "gaussianSigma" },
   75: {
     standard: 2,
-    readable: [2, 3, stockRevision],
+    readable: [2, 3, stockRevision, 5],
     feature: (_, p) =>
       ["Scan", "Base"].includes(p.Source) &&
       p.Rotation % 90 === 0 &&
@@ -201,6 +202,19 @@ export function operatorFlags({
     return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
+  // Explicit opt-in for scanned maps only. Never infer a revision from a
+  // file's name or from a procedural material with a similar name.
+  if (id === 44 && operatorVersion === 3 && params.Map === "Scan")
+    return { scanXY: true, filteredScan: true, mapBlur: params.MapBlur ?? 0 };
+  if (id === 65 && operatorVersion === 2 && params.Map === "Scan")
+    return { discScan: true, textureInfluence: params.TextureInfluence ?? 1 };
+  if (id === 75 && operatorVersion === 5 && params.Source === "Scan")
+    return {
+      stockScan: true,
+      exactRotation: true,
+      mipUnorm: true,
+      textureCurve: true,
+    };
   if (
     id === 75 &&
     operatorVersion === stockRevision &&
@@ -233,9 +247,11 @@ export function resetOperator(node) {
   // Never infer a stock from a name or a slot in an unmarked saved graph.
   const prior = node.operatorVersion;
   const xy = node.id === 44 && operatorFlags(node)?.scanXY && node.params.Scan;
+  const disc =
+    node.id === 65 && operatorFlags(node)?.discScan && node.params.Scan;
   const scan =
     node.id === 75 &&
-    (prior === 3 || prior === stockRevision) &&
+    (prior === 3 || prior === stockRevision || prior === 5) &&
     node.params.Source === "Scan" &&
     node.params.Scan;
   const portra = node.id === 20 && node.archived && node.operatorVersion === 2;
@@ -250,6 +266,10 @@ export function resetOperator(node) {
   if (portra)
     Object.assign(node.params, { GrainStock: portra800, RelativeScale: false });
   Object.assign(node, operatorRevision(node.id, node));
+  if (disc) {
+    node.operatorVersion = prior;
+    Object.assign(node.params, { Map: "Scan", Scan: disc, Radius: 0 });
+  }
   if (xy) {
     node.operatorVersion = prior;
     Object.assign(node.params, scanDefaults, { Map: "Scan", Scan: xy });
@@ -281,7 +301,9 @@ export const layer = (id, params = {}, wrapper = {}) => ({
     ...(id === 72 && !operatorRevision(id, wrapper).operatorVersion
       ? { Radius: 2 }
       : {}),
-    ...(id === 44 && operatorRevision(id, wrapper, params).operatorVersion === 2
+    ...(id === 44 &&
+    (operatorRevision(id, wrapper, params).operatorVersion === 2 ||
+      (wrapper.operatorVersion === 3 && params.Map === "Scan"))
       ? scanDefaults
       : {}),
     ...params,
@@ -509,7 +531,7 @@ export function validate(g) {
       for (let [k, v] of Object.entries(c))
         check(
           valid(
-            l.id === 44 && k === "Amount" && l.operatorVersion === 2
+            l.id === 44 && k === "Amount" && [2, 3].includes(l.operatorVersion)
               ? operatorFlags(l)?.scanXY
                 ? scanTravel
                 : { ...v, step: 0.01 }
@@ -525,7 +547,18 @@ export function validate(g) {
           l.name + " / " + k,
         );
       for (let k of Object.keys(l.params))
-        check(Object.hasOwn(c, k), "control " + k);
+        check(
+          Object.hasOwn(c, k) ||
+            (l.id === 44 &&
+              l.operatorVersion === 3 &&
+              k === "MapBlur" &&
+              num(l.params[k], 0, 50)) ||
+            (l.id === 65 &&
+              l.operatorVersion === 2 &&
+              k === "TextureInfluence" &&
+              num(l.params[k])),
+          "control " + k,
+        );
     }
   }
   visit(g.layers, 0);

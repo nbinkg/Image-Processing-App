@@ -343,14 +343,15 @@ function perspective(p) {
 }
 // Scan-only v3. Keep the legacy lookup for saved layers and other effects.
 // Tile uses a repeat count, Fill and Stretch zoom around the image centre.
-function mixSampler(scan, w, h, p) {
+export function mixSampler(scan, w, h, p) {
   const sx = scan.width / w,
     sy = scan.height / h,
     tile = p.Fit === "Tile";
   const scale = tile ? Math.max(sx, sy) * p.Zoom : Math.min(sx, sy) / p.Zoom;
   const dx = p.Fit === "Stretch" ? sx / p.Zoom : scale;
   const dy = p.Fit === "Stretch" ? sy / p.Zoom : scale;
-  const lod = tile ? 0 : Math.max(0, Math.log2(Math.max(dx, dy)));
+  const lod =
+    tile && !p.filterTiles ? 0 : Math.max(0, Math.log2(Math.max(dx, dy)));
   let low = scan,
     high = scan,
     f = 0;
@@ -748,7 +749,9 @@ function scanPaper(d, w, h, p) {
 // Angle is Raster's optional rotation of the normalized (1,1) vector.
 function scanXY(d, w, h, p, scan) {
   if (!scan) throw Error("Relink scan");
-  const sample = mixSampler(scan, w, h, { ...p, mipUnorm: true }),
+  const sample = p.field
+      ? null
+      : mixSampler(scan, w, h, { ...p, mipUnorm: true }),
     table = Uint8Array.from(transfer(p.MapCurve), Math.round),
     cos = Math.cos(p.Angle * rad),
     sin = Math.sin(p.Angle * rad),
@@ -757,14 +760,18 @@ function scanXY(d, w, h, p, scan) {
     out = d.slice();
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
-      const t = sample(x + 0.5, y + 0.5);
-      if (!t || !t[3]) continue;
-      const l = 0.299 * t[0] + 0.587 * t[1] + 0.114 * t[2],
+      let z;
+      if (p.field) z = p.field[i >> 2] / 255 - 0.5;
+      else {
+        const t = sample(x + 0.5, y + 0.5);
+        if (!t || !t[3]) continue;
+        const l = 0.299 * t[0] + 0.587 * t[1] + 0.114 * t[2];
         z =
           ((table[Math.min(255, Math.floor((l * 256) / 255))] / 255 - 0.5) *
             t[3]) /
-          255,
-        u = clamp(x + dx * z, w - 1),
+          255;
+      }
+      const u = clamp(x + dx * z, w - 1),
         v = clamp(y + dy * z, h - 1);
       // The zero-amount grid still softens in the outer 8px on the short side. Clamp
       // the centre first, then combine the axial neighbours in linear light.
@@ -1307,6 +1314,9 @@ export function print(id, d, w, h, p, base, assets, blend) {
           p.Shoulder +
           0.5,
       );
+      // A softened high handle still contributes above its midpoint.
+      // Preserve the historical hard cutoff for the earlier scan revisions.
+      if (p.textureCurve && hi < 1) return t * t * (3 - 2 * t);
       return Math.min(top, t * t * (3 - 2 * t));
     }
     return p.Shoulder
@@ -1560,18 +1570,22 @@ export function print(id, d, w, h, p, base, assets, blend) {
     const sample = p.stockScan && scan ? mixSampler(scan, w, h, p) : null;
     // Quarter-turn pixel centers can land exactly on a texel boundary.
     // A residual sin(pi) or cos(pi/2) changes the side chosen by floor.
+    const textureLut = p.textureCurve
+      ? Uint8ClampedArray.from(transfer(p.MixCurve, "Natural"))
+      : null;
     const angle = p.Rotation * rad,
       cardinal = bitmap && p.exactRotation && p.Rotation % 90 === 0,
       cos = cardinal ? Math.round(Math.cos(angle)) : Math.cos(angle),
       sin = cardinal ? Math.round(Math.sin(angle)) : Math.sin(angle),
       c = p.KeyEnabled && rgb(p.Key),
       channel = ["Red", "Green", "Blue", "Alpha"].indexOf(p.Channel),
-      strength =
-        mix(
-          mixer[Math.floor(p.Mix * 255)],
-          mixer[Math.ceil(p.Mix * 255)],
-          (p.Mix * 255) % 1,
-        ) / 255;
+      strength = textureLut
+        ? p.Mix
+        : mix(
+            mixer[Math.floor(p.Mix * 255)],
+            mixer[Math.ceil(p.Mix * 255)],
+            (p.Mix * 255) % 1,
+          ) / 255;
     for (let y = 0, i = 0; y < h; y++)
       for (let x = 0; x < w; x++, i += 4) {
         let xx = (x - w / 2) * cos + (y - h / 2) * sin + w / 2,
@@ -1594,6 +1608,12 @@ export function print(id, d, w, h, p, base, assets, blend) {
           } else if (xx < 0 || xx >= sx || yy < 0 || yy >= sy) continue;
         }
         const texel = sample?.(xx, yy);
+        // The RGB editor changes texture colours before Blend If. It
+        // does not remap the opacity slider on this revision.
+        if (texel && textureLut)
+          for (let k = 0; k < 3; k++)
+            texel[k] =
+              textureLut[Math.min(255, Math.floor((texel[k] * 256) / 255))];
         if (sample && !texel) continue;
         let z = texel
           ? 0

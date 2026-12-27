@@ -219,3 +219,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP130 · Displacement 44
 
 [Đối chứng và giới hạn](../../../../qa/v101/capture130.md). V2 cho một slot 9-ui4, dùng lại JPEG có SHA 519c6051. Kiểm 15 slot, 72 lượt mở project cũ và 12 cặp PNG Chrome. Chart full và ảnh thật solo đạt thị giác tại 0.36. Nét 1 px ở 1.08 còn chênh sáng cục bộ. Các slot khác giữ nguyên.
+
+### CAP131 · Pink Paint Brush
+
+[Đối chứng](../../../../qa/v101/capture131.md). Thử nghiệm riêng #44 v3, #65 v2, #75 v5. Không đổi mặc định. Cùng PNG theo SHA, lưu riêng cho QA. Đã kiểm 17 PNG native, 11 test, 162 snapshot và 7 cặp PNG Chrome web/offline. Pink HOLD ở cạnh sáng và màu, Paper Towel Print PASS trên ảnh thật. Fixture worker đã cấp stock cho preview và export.

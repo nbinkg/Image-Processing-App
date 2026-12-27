@@ -46,7 +46,7 @@ export function draftParams(id, p, ratio) {
 export function scaleDraftLength(l, key) {
   if (
     l.id === 44 &&
-    l.operatorVersion === 2 &&
+    [2, 3].includes(l.operatorVersion) &&
     l.params.Map === "Scan" &&
     key === "Amount"
   )

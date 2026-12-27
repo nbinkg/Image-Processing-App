@@ -93,3 +93,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP130 · verification
 
 [Displacement #44](../../qa/v101/capture130.md). JPEG cũ, v2 cho 9-ui4 mới. 4 PNG dùng lại và 8 PNG mới. MAE khi dùng cùng prefix 2.106 → 0.034, full chart 2.244 → 0.161. 5 test scoped, 72/72 snapshot giữ RGBA, 12 cặp web/offline khớp. Chưa xác minh native 14 slot khác. Grid 1.08 NEAR.
+
+### CAP131 · verification
+
+[Pink Paint Brush](../../qa/v101/capture131.md). #44 PASS chart và ảnh thật, #65 NEAR, #75 PASS chart. Toàn stack HOLD. 162/162 RGBA legacy giữ nguyên, 7/7 cặp PNG web/offline khớp. Worker local 663/663 sau sửa fixture. CI #37 failure, chưa có log chi tiết để xác định nguyên nhân hosted.
