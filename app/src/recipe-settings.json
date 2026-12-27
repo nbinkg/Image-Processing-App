@@ -17441,10 +17441,21 @@
      "instance": "72-ui5",
      "frame": "UNKNOWN",
      "params": {
-      "Zone": "Shadows",
-      "Blue": 0.44
+      "Zone": "All",
+      "Red": -0.14,
+      "Green": -0.87,
+      "Blue": -0.69,
+      "KeepLuma": false,
+      "Gamma": 3.06
      },
-     "origin": {},
+     "origin": {
+      "Zone": "CAP153_ALL_CHANNELS",
+      "Red": "CAP153_PANEL",
+      "Green": "CAP153_PANEL",
+      "Blue": "CAP153_PANEL",
+      "KeepLuma": "CAP153_PANEL",
+      "Gamma": "CAP153_PANEL"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -17818,8 +17829,22 @@
      "operator": "effect:color balance",
      "instance": "73-ui6",
      "frame": "UNKNOWN",
-     "params": {},
-     "origin": {},
+     "params": {
+      "Zone": "All",
+      "Red": -0.54,
+      "Green": -0.79,
+      "Blue": -0.72,
+      "KeepLuma": false,
+      "Gamma": 2.51
+     },
+     "origin": {
+      "Zone": "CAP153_ALL_CHANNELS",
+      "Red": "CAP153_PANEL",
+      "Green": "CAP153_PANEL",
+      "Blue": "CAP153_PANEL",
+      "KeepLuma": "CAP153_PANEL",
+      "Gamma": "CAP153_PANEL"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,

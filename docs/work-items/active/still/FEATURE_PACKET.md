@@ -307,3 +307,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP152 · #5 và #9
 
 [Đối chứng](../../../../qa/v101/capture152.md). Xác nhận bốn panel. Cả hai mapping thử đều FAIL thị giác trên chart. Giữ nguyên app, hai holdout chưa sử dụng. 20 test scoped đạt, kiểm 8 PNG web/offline và hồi quy 4 consumer.
+
+## CAP153 · Color Balance
+
+[Đối chứng](../../../../qa/v101/capture153.md). Ba ca solo khớp RGBA trong ROI. V2 áp dụng cho All khi tắt Keep Luma và Gamma ≥ 0,2. Hai factory #5 mới dùng thông số đã đo. Project cũ giữ transfer cũ. Kiểm 315 unit test, 12 PNG tải thật web/offline và 25 lệnh tích hợp local. #9 giữ HOLD.

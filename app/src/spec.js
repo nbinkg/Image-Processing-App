@@ -1298,7 +1298,7 @@ const v5 = (id, c) => extend(id, c, 5),
 for (const k of zones) specs[0].controls[k].value = "#808080";
 for (const k of ["TiltX", "TiltY", "Shear"]) specs[52].controls[k].value = 0;
 v5(1, { HueSoftness: n(0), LumaSoftness: n(0), Amount: n(1) });
-v5(5, { KeepLuma: false, Gamma: gamma });
+v5(5, { KeepLuma: false, Gamma: n(1, 0.1, 5) });
 v5(6, { OffsetR: offset, OffsetG: offset, OffsetB: offset });
 v5(7, {
   OutputBlack: int(0, 0, 255),
@@ -1557,6 +1557,9 @@ function initial(id, values) {
   for (const [key, value] of Object.entries(values))
     specs[id].controls[key].value = value;
 }
+// CAP153. Preserve the previous defaults for unmarked and archived layers.
+export const priorBalanceDefaults = Object.freeze(defaults(5));
+initial(5, { Red: 0.4, Green: -0.7, Blue: -1, Gamma: 2 });
 // CAP124. Omitted fields in a pre-v5 document still use the historical defaults.
 export const priorVignetteDefaults = Object.freeze(defaults(25));
 initial(25, {

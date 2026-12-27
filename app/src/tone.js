@@ -667,6 +667,9 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
   // proportion to their RMS area coverage, not as one full-size sample.
   const coverage =
     id === 20 && !p.legacy9 && p.RelativeScale ? Math.min(1, grainSize) : 1;
+  const balanceGain = p.balanceGain
+    ? [p.Red, p.Green, p.Blue].map((channel) => (1 + channel) ** (1 / p.Gamma))
+    : null;
   let zoneTable;
   if (id === 0) {
     zoneTable = Array.from({ length: 256 }, (_, j) => {
@@ -888,6 +891,10 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
           }
           break;
         case 5:
+          if (balanceGain) {
+            v = Math.round(v * balanceGain[k]);
+            break;
+          }
           v = 255 * u ** (1 / p.Gamma);
           v +=
             128 *

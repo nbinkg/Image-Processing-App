@@ -9,6 +9,7 @@ import {
 import {
   defaults,
   specs,
+  priorBalanceDefaults,
   priorNoiseDefaults,
   grainControl,
   portra800,
@@ -68,6 +69,13 @@ const revisions = {
     readable: [2],
     // Preserve off combined with Invert on has no matched reference.
     feature: (_, p) => (p.PreserveLightness || !p.InvertColors) && "hueAxis",
+  },
+  5: {
+    standard: 2,
+    readable: [2],
+    // Local zones, luma preservation and sub-native gamma keep the original transfer.
+    feature: (_, p) =>
+      p.Zone === "All" && !p.KeepLuma && p.Gamma >= 0.2 && "balanceGain",
   },
   7: { standard: 2, readable: [2], feature: () => "levelsLuma" },
   11: {
@@ -186,7 +194,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
-  if (wrapper.archived && [2, 4, 7, 14, 25, 71, 72].includes(id))
+  if (wrapper.archived && [2, 4, 5, 7, 14, 25, 71, 72].includes(id))
     return {};
   const brush = params?.Scan === brushScan;
   const version =
@@ -255,7 +263,7 @@ export function operatorFlags({
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
   if (id === 20 && !archived) return null;
-  if (archived && [0, 4, 14, 25, 58, 60, 71, 72].includes(id))
+  if (archived && [0, 4, 5, 14, 25, 58, 60, 71, 72].includes(id))
     return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
@@ -323,6 +331,7 @@ export const scanTravel = {
   value: 1,
 };
 const scanDefaults = { Amount: scanTravel.value, Angle: 0 };
+const historicalDefaults = { 5: priorBalanceDefaults, 25: priorVignetteDefaults };
 export function resetOperator(node) {
   // An explicit reset on a reviewed archive keeps its stock identity.
   // Never infer a stock from a name or a slot in an unmarked saved graph.
@@ -340,8 +349,8 @@ export function resetOperator(node) {
   delete node.legacy10;
   delete node.operatorVersion;
   node.params =
-    node.id === 25 && node.archived
-      ? { ...priorVignetteDefaults }
+    node.archived && historicalDefaults[node.id]
+      ? { ...historicalDefaults[node.id] }
       : defaults(node.id);
   if (node.id === 72 && node.archived) node.params.Radius = 2;
   if (portra)
@@ -366,12 +375,12 @@ export const layer = (id, params = {}, wrapper = {}) => ({
   ...operatorRevision(id, wrapper, params),
   id,
   params: {
-    ...(id === 25 &&
+    ...(historicalDefaults[id] &&
     (wrapper.archived ||
       wrapper.legacy9 ||
       wrapper.legacy10 ||
       (Object.hasOwn(wrapper, "operatorVersion") && !wrapper.operatorVersion))
-      ? priorVignetteDefaults
+      ? historicalDefaults[id]
       : id === 76 &&
           (wrapper.legacy9 ||
             wrapper.legacy10 ||
@@ -708,6 +717,7 @@ export function unpack(data) {
                   71: { Ringing: 0 },
                   3: { Gamma: 1 },
                   4: { PreserveLightness: false },
+                  5: priorBalanceDefaults,
                   10: { Gamma: 1, OutputMapping: 0 },
                   70: { Samples: 17, Box: true },
                   25: priorVignetteDefaults,

@@ -1,0 +1,372 @@
+{
+  "id": "CAP153",
+  "head": "37fa5cb89b2dafd89c7dfbede7180a7e1b24453b",
+  "decision": "PROMOTE #5 v2 All + KeepLuma off, Gamma >= 0.2. #9 HOLD.",
+  "html": "2858ac99d86df5077c045e579ec3dd2f2bd83a24be1a2091673216b4104bd32a",
+  "sourceLock": "8915354290c34e359f3196c24aa21e6cda80c6163d77cf503b64b4cce4157447",
+  "freezeSHA": "893787528550ffd57a7dd234dc094bf92a6602ee3b69a83fec109ec79bb24864",
+  "frozenAt": "2026-12-27T14:44:46.541Z",
+  "trialModules": {
+    "graph": "ccc8f2a50469de1c47290e9685c16669552d0eec9ac8f7d40f8ae259e5470acd",
+    "spec": "2772f1dca5f51912b523a52f676da91f87995b5872a903c7d28d495344cd0556",
+    "tone": "18b1dd5c770795220eb78772ea4301adfeee803ff5a7552613885dc989521661"
+  },
+  "productionLockAt": "2026-12-27T14:48:30.065Z",
+  "receiptCount": {
+    "reuse": 1,
+    "new": 2
+  },
+  "scope": "Solo only. Opaque. Normal 100%, no mask. Integer ROI [x0,y0,x1,y1) excludes watermark. MAE/max on RGB, exact comparison on decoded RGBA.",
+  "cases": [
+    {
+      "tag": "heat",
+      "verdict": "PASS / ROI_EXACT",
+      "role": "CAP152 replay",
+      "receipt": "/Users/phamnam/Developer/GitHub/Image-Processing-App/.private/capture/tone152-heat/manifest.json",
+      "receiptSHA": "0a5833958fc01fb301c7f5f948969e162d350241c5d7340801a52e64e4501baa",
+      "chrome": "159.0.8154.113",
+      "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+      "size": [
+        480,
+        320
+      ],
+      "crop": "full",
+      "roi": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "panelIndex": 6,
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "previewABA": [
+        "4c4a5a8826a63746d4336d09cbb935cb8c0eb3132bd7160ef0d0dbecd36f61aa",
+        "546d6c86f7040c5e52f2e703726b5f4f7e9da60d7e41386e05c14a4c2ad99b1d",
+        "4c4a5a8826a63746d4336d09cbb935cb8c0eb3132bd7160ef0d0dbecd36f61aa"
+      ],
+      "native": "8c33d21b2d7553864834614ef6f7005958e49c359684e9e3af49194dacfa22b8",
+      "pixels": 103680,
+      "actualGray": {
+        "32": {
+          "count": 1976,
+          "values": [
+            "23/17/19"
+          ]
+        },
+        "128": {
+          "count": 1976,
+          "values": [
+            "94/69/77"
+          ]
+        },
+        "224": {
+          "count": 1372,
+          "values": [
+            "164/120/135"
+          ]
+        }
+      },
+      "gains": [
+        0.7339062232858514,
+        0.5369920380741097,
+        0.6022048315714005
+      ],
+      "current": {
+        "name": "Color balance",
+        "enabled": true,
+        "opacity": 1,
+        "blend": "Normal",
+        "masks": [],
+        "operatorVersion": 2,
+        "id": 5,
+        "params": {
+          "Zone": "All",
+          "Red": -0.54,
+          "Green": -0.79,
+          "Blue": -0.72,
+          "KeepLuma": false,
+          "Gamma": 2.51
+        },
+        "slot": "scb02d8fd7037"
+      },
+      "priorParams": {
+        "Zone": "All",
+        "Red": 0.18,
+        "Green": 0,
+        "Blue": -0.12,
+        "KeepLuma": false,
+        "Gamma": 1
+      },
+      "priorActual": {
+        "mae": 42.6230195473251,
+        "max": 118
+      },
+      "priorMatched": {
+        "mae": 15.862345679012346,
+        "max": 34,
+        "changed": 101704,
+        "alpha": 0,
+        "bias": [
+          16.70108024691358,
+          12.22889660493827,
+          12.230748456790124
+        ],
+        "sha": "5804c5908d93d77bc4c3ecdc5090b8171e2530c18a45e3ea6f9e70faacb388b9"
+      },
+      "after": {
+        "mae": 0,
+        "max": 0,
+        "changed": 0,
+        "alpha": 0,
+        "bias": [
+          0,
+          0,
+          0
+        ],
+        "sha": "447524d416be643f126ac27c826ee40ff320a4db4876cbd379c37e9fbd056e5b"
+      },
+      "webOfflineNodeRGBA": "38d2d0c564564d286e41ec91a00e71d37eb98c9f232807216afc00e7c1b85f23",
+      "proof": ".private/cap153/heat.png"
+    },
+    {
+      "tag": "green",
+      "verdict": "PASS / ROI_EXACT",
+      "role": "independent photo",
+      "receipt": "/Users/phamnam/Developer/GitHub/Image-Processing-App/.private/capture/balance153-green-photo/manifest.json",
+      "receiptSHA": "1b36e11500087d4d1504b8260f382aa10e9613d5a0a96de2d5ed9d426817cb50",
+      "chrome": "159.0.8154.113",
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "size": [
+        480,
+        640
+      ],
+      "crop": "full",
+      "roi": [
+        0,
+        0,
+        480,
+        500
+      ],
+      "panelIndex": 5,
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "previewABA": [
+        "62a3dc24c3698e0cfa06805e1675f968a22ce683ebdee51523e8290c817078a0",
+        "32c614a96fd19bc51d428b440a0d494b0018706af3e07d07c92eb60fdc0dcd77",
+        "62a3dc24c3698e0cfa06805e1675f968a22ce683ebdee51523e8290c817078a0"
+      ],
+      "native": "8b50446d091d82cab804913a16a16a61160aba0ca3f8b34e91ed71d860893220",
+      "pixels": 240000,
+      "actualGray": {
+        "128": {
+          "count": 1,
+          "values": [
+            "122/66/87"
+          ]
+        },
+        "224": {
+          "count": 6,
+          "values": [
+            "213/115/153"
+          ]
+        }
+      },
+      "gains": [
+        0.9519064402609879,
+        0.5133800690146167,
+        0.6819905098312958
+      ],
+      "current": {
+        "name": "Color balance",
+        "enabled": true,
+        "opacity": 1,
+        "blend": "Normal",
+        "masks": [],
+        "operatorVersion": 2,
+        "id": 5,
+        "params": {
+          "Zone": "All",
+          "Red": -0.14,
+          "Green": -0.87,
+          "Blue": -0.69,
+          "KeepLuma": false,
+          "Gamma": 3.06
+        },
+        "slot": "sbfc2305d4481"
+      },
+      "priorParams": {
+        "Zone": "Shadows",
+        "Red": 0.18,
+        "Green": 0,
+        "Blue": 0.44,
+        "KeepLuma": false,
+        "Gamma": 1
+      },
+      "priorActual": {
+        "mae": 47.579030555555555,
+        "max": 123
+      },
+      "priorMatched": {
+        "mae": 27.814511111111113,
+        "max": 85,
+        "changed": 239998,
+        "alpha": 0,
+        "bias": [
+          50.53337916666667,
+          15.7794875,
+          13.915983333333333
+        ],
+        "sha": "44cfa4df657662419904ffe7ea638ae9ce46cb056e6798a5c2ce41d00aaebfae"
+      },
+      "after": {
+        "mae": 0,
+        "max": 0,
+        "changed": 0,
+        "alpha": 0,
+        "bias": [
+          0,
+          0,
+          0
+        ],
+        "sha": "4776ede32426ff9e778f7b8cb2e6040458d07f2b2d73c2f26b76b84ffb372be7"
+      },
+      "webOfflineNodeRGBA": "1465c0a6a86afa982c0bc8e0acaccebb7a4eef538357a5e49744034faa84206f",
+      "proof": ".private/cap153/green.png"
+    },
+    {
+      "tag": "add",
+      "verdict": "PASS / ROI_EXACT",
+      "role": "fresh Add after edit/reset",
+      "receipt": "/Users/phamnam/Developer/GitHub/Image-Processing-App/.private/capture/balance153-add/manifest.json",
+      "receiptSHA": "0718e06e835cfbe93b7ab61c36c21ccd450dc46fafecc4ac7c4b007587b4df84",
+      "chrome": "159.0.8154.113",
+      "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+      "size": [
+        480,
+        320
+      ],
+      "crop": "full",
+      "roi": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "panelIndex": 0,
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "previewABA": [
+        "a8aca6cab5542e604631a73799d77a9d54a16c8f191297d9a071f9b954983e13",
+        "546d6c86f7040c5e52f2e703726b5f4f7e9da60d7e41386e05c14a4c2ad99b1d",
+        "a8aca6cab5542e604631a73799d77a9d54a16c8f191297d9a071f9b954983e13"
+      ],
+      "addEqualsReset": true,
+      "editRed": 0.1,
+      "gammaDomain": [
+        0.2,
+        5,
+        0.01
+      ],
+      "native": "ac085a284654db225224ad166bc9a906bf1b06114d7697399f585b423862e9a7",
+      "pixels": 103680,
+      "actualGray": {
+        "32": {
+          "count": 1976,
+          "values": [
+            "38/18/0"
+          ]
+        },
+        "128": {
+          "count": 1976,
+          "values": [
+            "151/70/0"
+          ]
+        },
+        "224": {
+          "count": 1372,
+          "values": [
+            "255/123/0"
+          ]
+        }
+      },
+      "gains": [
+        1.1832159566199232,
+        0.5477225575051662,
+        0
+      ],
+      "current": {
+        "name": "Color balance",
+        "enabled": true,
+        "opacity": 1,
+        "blend": "Normal",
+        "masks": [],
+        "operatorVersion": 2,
+        "id": 5,
+        "params": {
+          "Zone": "All",
+          "Red": 0.4,
+          "Green": -0.7,
+          "Blue": -1,
+          "KeepLuma": false,
+          "Gamma": 2
+        }
+      },
+      "priorParams": {
+        "Zone": "All",
+        "Red": 0.18,
+        "Green": 0,
+        "Blue": -0.12,
+        "KeepLuma": false,
+        "Gamma": 1
+      },
+      "priorActual": {
+        "mae": 50.21424897119341,
+        "max": 240
+      },
+      "priorMatched": {
+        "mae": 41.58760288065844,
+        "max": 127,
+        "changed": 101760,
+        "alpha": 0,
+        "bias": [
+          66.85339506172839,
+          10.930015432098765,
+          43.059953703703705
+        ],
+        "sha": "6eae46e80b0c0f2a8ba39f2bbbf37d8eb891412acd4f18dfc6e3a2a66cfed9ac"
+      },
+      "after": {
+        "mae": 0,
+        "max": 0,
+        "changed": 0,
+        "alpha": 0,
+        "bias": [
+          0,
+          0,
+          0
+        ],
+        "sha": "b21e11afa81fd79ffe0523513e36d75c44035894165432fabf59c6e5a6ca4636"
+      },
+      "webOfflineNodeRGBA": "892074a998fdba75ec6afd5d300237e5280bd5d39ddf08ea51923e3da56e3668",
+      "proof": ".private/cap153/add.png"
+    }
+  ],
+  "regression": {
+    "scoped": 18,
+    "consumerSlots": 4,
+    "lockedRenders": 30,
+    "downloads": 12,
+    "localSteps": 25,
+    "localSeconds": 1267.38,
+    "tests": 315,
+    "skipped": 0,
+    "core": "PASS_ENGINE",
+    "coreBinding": "22fb878a003bfcd1510128a85af7feb315149b6f3f7da484e72182314f6c5d7e",
+    "rendererIDs": 221,
+    "fields": 894,
+    "qaFullNative": "BLOCKED_REFERENCE",
+    "knownNodeDifference": "Receipt on KITE/TIDAL (also CAP150)",
+    "log": ".private/cap153/timing.tsv"
+  }
+}

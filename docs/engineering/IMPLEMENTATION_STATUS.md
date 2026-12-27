@@ -181,3 +181,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP152 · Hai mapping tone giữ HOLD
 
 [Báo cáo](../../qa/v101/capture152.md) · [Ledger](../../qa/v101/ledger152.json). Heatwave khớp một công thức gain chẩn đoán trong ROI. Kernel hiện hành vẫn lệch khi cấp đúng tham số. Y2K Street nâng sai vùng tối và có đáp ứng liên kênh chưa cô lập. Không thay source production, giới hạn hay lock.
+
+## CAP153 · Color Balance #5 v2
+
+[Báo cáo](../../qa/v101/capture153.md) · [Ledger](../../qa/v101/ledger153.json). Heatwave, Washed Green và Add/Reset solo khớp RGBA ngoài watermark. Đã áp dụng cho All, Keep Luma tắt và Gamma ≥ 0,2. Graph lịch sử và 30 mốc giữ nguyên. 25/25 bước local đạt. Chưa kết luận preset đầy đủ, #9 giữ HOLD.
