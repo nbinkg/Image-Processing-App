@@ -7,11 +7,18 @@ import { scanKeys } from "../app/src/mixStock.js";
 import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
 const crumpled = process.argv.includes("--crumpled134");
-const dir = crumpled ? ".private/cap134/" : ".private/cap130/",
+const pairs = process.argv.includes("--pairs135");
+const dir = pairs
+    ? ".private/cap135/"
+    : crumpled
+      ? ".private/cap134/"
+      : ".private/cap130/",
   bytes = fs.readFileSync(
-    crumpled
-      ? ".private/capture/crumpled134/raster-holdout.png"
-      : ".private/capture/mix128-overlay/raster-holdout.png",
+    pairs
+      ? ".private/capture/pair135-13/raster-holdout.png"
+      : crumpled
+        ? ".private/capture/crumpled134/raster-holdout.png"
+        : ".private/capture/mix128-overlay/raster-holdout.png",
   );
 fs.mkdirSync(dir, { recursive: true });
 const web = process.argv.includes("--web");
@@ -327,6 +334,43 @@ async function verifyPrior() {
     await check("embedded", customHash);
   }
 }
+async function verifyPairs() {
+  const items = JSON.parse(fs.readFileSync(dir + "results.json"));
+  assert.equal(items.length, 12);
+  const loadCase = async (tag, file, g, hash) => {
+    const data =
+      "data:image/png;base64," + fs.readFileSync(file).toString("base64");
+    await open(pack(g, { name: tag + ".png", data }));
+    await check(tag, hash);
+  };
+  for (const x of items) {
+    await loadCase(x.tag, x.src, graph([x.fresh]), x.after.rgba);
+    if (x.tag === "13-ui7-chart") {
+      const doc = await save();
+      assert.deepEqual(doc.assets, {});
+      await loadCase("previous", x.src, graph([x.old]), x.before.rgba);
+      await open(doc);
+      await check("reopen", x.after.rgba);
+    }
+  }
+  const photo = items.find((x) => x.tag === "13-ui7-photo").src;
+  const { fresh, metrics } = JSON.parse(
+    fs.readFileSync(".private/cap134/results.json"),
+  );
+  await loadCase(
+    "Crumpled",
+    photo,
+    graph([fresh]),
+    metrics.find((x) => x.tag === "photo" && x.key === "full").after.rgba,
+  );
+  const { summary } = JSON.parse(
+    fs.readFileSync(".private/cap132/results.json"),
+  );
+  for (const tag of ["Photo-Pink", "Towel"]) {
+    const e = summary.find((x) => x.tag === tag);
+    await loadCase(tag, photo, e.after.g, e.after.rgba);
+  }
+}
 async function verifyCrumpled() {
   const { old, fresh, metrics } = JSON.parse(
     fs.readFileSync(dir + "results.json"),
@@ -383,13 +427,17 @@ try {
       : new URL("../Raster.html", import.meta.url).href,
   );
   await ready();
-  if (crumpled) await verifyCrumpled();
+  if (pairs) await verifyPairs();
+  else if (crumpled) await verifyCrumpled();
   else await verifyPrior();
   assert.deepEqual(errors, []);
   if (web) {
     const other = JSON.parse(
       fs.readFileSync(
-        dir + (displacement || crumpled ? "offline.json" : "mix-offline.json"),
+        dir +
+          (pairs || displacement || crumpled
+            ? "offline.json"
+            : "mix-offline.json"),
       ),
     );
     for (const tag of Object.keys(rows.memory))
@@ -397,7 +445,7 @@ try {
   }
   fs.writeFileSync(
     dir +
-      (displacement || crumpled ? "" : "mix-") +
+      (pairs || displacement || crumpled ? "" : "mix-") +
       (web ? "web.json" : "offline.json"),
     JSON.stringify(rows, null, 2),
   );

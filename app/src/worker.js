@@ -160,11 +160,13 @@ const processJob = async ({
       decoded[k] = scans.get(k);
       scans.delete(k);
       scans.set(k, decoded[k]);
-      let total = 0;
-      for (const [key, bitmap] of [...scans].reverse()) {
-        total += bitmap.data.byteLength;
-        if (total > 64 * 1024 * 1024) scans.delete(key);
-      }
+    }
+    // Trim the active set only after all hits have been resolved. Two full
+    // size stock scans need 94.67 MiB together. No stale graph is retained.
+    let remaining = (scans.size > 1 ? 96 : 64) * 1024 * 1024;
+    for (const [key, bitmap] of [...scans].reverse()) {
+      if (bitmap.data.byteLength > remaining) scans.delete(key);
+      else remaining -= bitmap.data.byteLength;
     }
     const progress = (options ? heartbeat : interactive)
       ? (y, h, effect) =>
@@ -218,5 +220,8 @@ const processJob = async ({
     }
   } catch (err) {
     self.postMessage({ error: err.message, token });
+  } finally {
+    // Prefix keys use weak buffer identities. Only scans owns retained pixels.
+    fullCache.assets = draftCache.assets = null;
   }
 };

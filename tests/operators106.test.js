@@ -36,11 +36,16 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   }
   const materials = slots.filter((s) => s.material);
   const stock = slots.filter((s) => s.id === 75 && s.role === "Scan");
-  assert.equal(stock.length, 8);
+  assert.equal(stock.length, 14);
   assert.ok(
     stock.every(
       (s) =>
-        s.marker === (s.slot === "s300d48466bd9" ? "5" : "4") && !s.material,
+        s.marker ===
+          (s.slot === "s300d48466bd9"
+            ? "5"
+            : ["s3a9ff7c68b9e", "s189308326316"].includes(s.slot)
+              ? "6"
+              : "4") && !s.material,
     ),
   );
   const maps = slots.filter((s) => s.id === 44 && s.role === "Scan");
@@ -61,7 +66,7 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
     materials.length + stock.length + maps.length + textures.length,
     95,
   );
-  assert.equal(new Set(materials.map((s) => s.ref)).size, 47);
+  assert.equal(new Set(materials.map((s) => s.ref)).size, 46);
   assert.equal(
     new Set([...materials, ...stock, ...maps].map((s) => s.ref)).size,
     50,

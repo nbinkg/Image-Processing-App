@@ -12,16 +12,21 @@ import { decodeMix } from "../scripts/capture/mixStock.js";
 import "../scripts/capture/preload.js";
 const bloomOnly = process.argv.includes("--bloom133");
 const scans = process.argv.includes("--scans134");
-const dir = scans
-    ? ".private/cap134/"
-    : bloomOnly
-      ? ".private/cap133/"
-      : ".private/cap132/",
-  head = scans
-    ? "53c1ccf811c7fddd45ef75ec126d20eba55c59ff"
-    : bloomOnly
-      ? "7a4eb08c03fd4de0f67949d0e2a0a463c2d6cf98"
-      : "23e4a28d2d6bff6f516708526b2caae9c35a26ea",
+const pairs = process.argv.includes("--pairs135");
+const dir = pairs
+    ? ".private/cap135/"
+    : scans
+      ? ".private/cap134/"
+      : bloomOnly
+        ? ".private/cap133/"
+        : ".private/cap132/",
+  head = pairs
+    ? "e09a7d7fed469978f3037ea4e357d19353bbdac5"
+    : scans
+      ? "53c1ccf811c7fddd45ef75ec126d20eba55c59ff"
+      : bloomOnly
+        ? "7a4eb08c03fd4de0f67949d0e2a0a463c2d6cf98"
+        : "23e4a28d2d6bff6f516708526b2caae9c35a26ea",
   root = dir + "head/";
 for (const entry of execFileSync("git", ["ls-tree", "-r", head, "app/src"], {
   encoding: "utf8",
@@ -53,19 +58,28 @@ assert.deepEqual(
 );
 const usesScanOperator = (r) =>
   r.node.layers.some((l) => l.id === 44 || l.id === 75);
-const rows = scans
-  ? prior.filter(usesScanOperator)
-  : bloomOnly
-    ? prior.filter((r) => active(r, 24))
-    : [
-        ...prior.filter(
-          (r) =>
-            wave.some((s) => s.ref === r.ref) ||
-            r.node.layers.some((l) => [44, 65, 75].includes(l.id)) ||
-            /teal|echo|bridgland/.test(r.ref),
-        ),
-        { ref: "teal:original", node: original.port["preset:teal and peach"] },
-      ];
+const rows = pairs
+  ? prior.filter((r) => r.node.layers.some((l) => l.id === 75))
+  : scans
+    ? prior.filter(usesScanOperator)
+    : bloomOnly
+      ? prior.filter((r) => active(r, 24))
+      : [
+          ...prior.filter(
+            (r) =>
+              wave.some((s) => s.ref === r.ref) ||
+              r.node.layers.some((l) => [44, 65, 75].includes(l.id)) ||
+              /teal|echo|bridgland/.test(r.ref),
+          ),
+          {
+            ref: "teal:original",
+            node: original.port["preset:teal and peach"],
+          },
+        ];
+if (pairs) {
+  assert.equal(rows.length, 41);
+  assert.equal(rows.filter((r) => active(r, 75)).length, 39);
+}
 if (bloomOnly) assert.equal(rows.length, 15);
 if (scans) {
   assert.equal(rows.length, 44);
@@ -86,7 +100,15 @@ for (const { ref, node } of rows) {
   const changed = current.layers
     .filter((l, i) => sha(l) !== sha(node.layers[i]))
     .map((l) => l.slot);
-  if (scans) {
+  if (pairs) {
+    const slots = {
+      "preset:receipt": ["s3a9ff7c68b9e"],
+      "preset:receipt scans": ["s189308326316"],
+      "preset:bronze vessel": ["s2501b1f700aa", "s6d2b20465e78"],
+      "preset:tracing paper": ["s7c7e6b51c85d", "s3bdfc5d0d269"],
+    };
+    assert.deepEqual(changed, slots[ref] ?? [], ref);
+  } else if (scans) {
     if (ref === "preset:crumpled paper")
       assert.deepEqual(changed, ["sa7e8409e4a14", "sd21234c4be32"]);
     else assert.deepEqual(current, node, ref);
@@ -121,7 +143,11 @@ for (const { ref, node } of rows) {
     changed,
     cases,
     active: current.layers
-      .filter((l) => l.enabled && (scans ? [44, 75] : [11, 24]).includes(l.id))
+      .filter(
+        (l) =>
+          l.enabled &&
+          (pairs ? [75] : scans ? [44, 75] : [11, 24]).includes(l.id),
+      )
       .map((l) => ({
         id: l.id,
         slot: l.slot,

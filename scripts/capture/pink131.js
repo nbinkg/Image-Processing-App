@@ -142,6 +142,7 @@ export async function start(
   const target = photo ? "towel.json" : "pink.json";
   save(target, m);
   for (let i = layerState.length - 1; i > 0; i--) {
+    if (fixture?.indices && !fixture.indices.includes(i)) continue;
     const a = (m.panels[i] = await panel(p, i));
     if (a.file) {
       const r = responses.get(a.file);

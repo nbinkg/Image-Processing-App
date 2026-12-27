@@ -4,6 +4,7 @@ import {
   displacementPaper,
   knownMix,
   stockRevision,
+  stockVersion,
 } from "./mixStock.js";
 import {
   defaults,
@@ -128,7 +129,7 @@ const revisions = {
   72: { standard: 2, readable: [2], feature: () => "gaussianSigma" },
   75: {
     standard: 2,
-    readable: [2, 3, stockRevision, 5],
+    readable: [2, 3, stockRevision, 5, 6],
     feature: (_, p) =>
       ["Scan", "Base"].includes(p.Source) &&
       p.Rotation % 90 === 0 &&
@@ -161,7 +162,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
               params.Scan === displacementPaper
             ? 2
             : id === 75 && params?.Source === "Scan" && knownMix(params.Scan)
-              ? stockRevision
+              ? stockVersion(params)
               : revisions[id]?.standard;
   // A pinned revision different from the standard is supplied by the
   // wrapper. Inserting a default first changes its serialized key order
@@ -241,6 +242,13 @@ export function operatorFlags({
     };
   if (id === 65 && operatorVersion === 2 && params.Map === "Scan")
     return { discScan: true, textureInfluence: params.TextureInfluence ?? 1 };
+  if (id === 75 && operatorVersion === 6 && params.Source === "Scan")
+    return {
+      stockScan: true,
+      exactRotation: true,
+      mipUnorm: true,
+      stretchUV: true,
+    };
   if (id === 75 && operatorVersion === 5 && params.Source === "Scan")
     return {
       stockScan: true,
@@ -284,7 +292,7 @@ export function resetOperator(node) {
     node.id === 65 && operatorFlags(node)?.discScan && node.params.Scan;
   const scan =
     node.id === 75 &&
-    (prior === 3 || prior === stockRevision || prior === 5) &&
+    (prior === 3 || prior === stockRevision || prior === 5 || prior === 6) &&
     node.params.Source === "Scan" &&
     node.params.Scan;
   const portra = node.id === 20 && node.archived && node.operatorVersion === 2;

@@ -235,3 +235,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP134 · Crumpled Paper
 
 [Đối chứng 1:1](../../../../qa/v101/capture134.md). #44 v3, #75 v4 và full PASS thị giác trên grid và ảnh thật tại state mặc định. Hai slot dùng cùng JPEG được cấp phép. Đã kiểm 17 test, 132 lượt graph cũ và 12 PNG Chrome. Không mở rộng nghiệm thu sang state khác.
+
+### CAP135 · Layer Mix
+
+[Đối chứng 1:1](../../../../qa/v101/capture135.md). Hai slot Overlay Stretch v6 và bốn slot Screen Fill v4 PASS trên chart và ảnh thật. 123/123 lượt mở graph cũ giữ nguyên RGBA. 34 PNG Chrome khớp preview và Node. Phạm vi nghiệm thu native chỉ gồm từng slot.

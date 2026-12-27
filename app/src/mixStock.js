@@ -7,6 +7,9 @@ const brush =
   "2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b";
 const crumpled =
   "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d";
+const creases =
+    "af41349de4b49a36d0eb35dc45e65ba52c647e90ace155f769a11caa9f1025d5",
+  grain = "70b4ef779ecd26794e00b8c6efc2df2b136749cb8f73034cec5ae9fbf309f976";
 const prefix = "stock:sha256:";
 export const crumpledScan = prefix + crumpled;
 export const brushScan = prefix + brush;
@@ -17,6 +20,8 @@ export const mixFiles = Object.freeze({
   [paper]: Object.freeze({ width: 2048, height: 2048 }),
   [dust]: Object.freeze({ width: 1920, height: 1254 }),
   [lines]: Object.freeze({ width: 1920, height: 1304 }),
+  [creases]: Object.freeze({ width: 4240, height: 3083 }),
+  [grain]: Object.freeze({ width: 4240, height: 2770 }),
   [crumpled]: Object.freeze({ width: 4240, height: 2832 }),
   [brush]: Object.freeze({ width: 1254, height: 1254, ext: "png" }),
 });
@@ -26,6 +31,20 @@ export const mixMime = (sha) =>
 // Bind observed instances, never a material family or a filename.
 // Low is the image gate, not the texture gate. Shoulder is an approximation
 // of the softened lower handle, tested separately on the RGB wedge.
+const stretchOverlay = Object.freeze({
+  sha: lines,
+  Low: 0.5446,
+  UnderHigh: 0.0982,
+  Shoulder: 0.5,
+});
+export const pairedScans = Object.freeze({
+  s3a9ff7c68b9e: stretchOverlay,
+  s189308326316: stretchOverlay,
+  s2501b1f700aa: Object.freeze({ sha: creases }),
+  s7c7e6b51c85d: Object.freeze({ sha: creases }),
+  s6d2b20465e78: Object.freeze({ sha: grain }),
+  s3bdfc5d0d269: Object.freeze({ sha: grain }),
+});
 export const mixSlots = Object.freeze({
   s772d96f3fae6: Object.freeze({ sha: lines, Low: 0.8964 }),
   se429cbfc28c0: Object.freeze({ sha: lines }),
@@ -33,9 +52,12 @@ export const mixSlots = Object.freeze({
   sea0e8c1c3f46: Object.freeze({ sha: paper, Low: 0.3063, Shoulder: 0.5 }),
   s6f967e8e472f: Object.freeze({ sha: dust }),
   s809230a0457d: Object.freeze({ sha: dust }),
+  ...pairedScans,
   sd21234c4be32: Object.freeze({ sha: crumpled }),
 });
 export const stockRevision = 4;
+export const stockVersion = (p) =>
+  p.Fit === "Stretch" && (p.Zoom ?? 1) !== 1 ? 6 : stockRevision;
 export const knownMix = (key) =>
   typeof key === "string" &&
   key.startsWith(prefix) &&
@@ -53,7 +75,7 @@ export function factoryScan(node) {
   const { sha, ...gate } = entry;
   const copy = {
     ...node,
-    operatorVersion: stockRevision,
+    operatorVersion: stockVersion(node.params),
     params: { ...node.params, Source: "Scan", Scan: prefix + sha, ...gate },
   };
   delete copy.material;

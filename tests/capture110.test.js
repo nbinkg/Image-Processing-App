@@ -177,7 +177,7 @@ test("White consumers and original Teal retain saved pixels under matching font 
     }
     // Rebuild the saved procedural snapshot; stock bindings are fresh only.
     prior.layers = prior.layers.map((l) => {
-      if (l.id !== 75 || l.operatorVersion !== 4) return l;
+      if (l.id !== 75 || ![4, 6].includes(l.operatorVersion)) return l;
       const s = book.presets[ref].slots[l.slot];
       return layer(75, s.params, {
         ...s.wrapper,

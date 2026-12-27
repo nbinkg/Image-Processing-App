@@ -109,3 +109,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP134 · Crumpled Paper
 
 [Kiểm chứng local](../../qa/v101/capture134.md) trên 53c1ccf. Đã nối một stock 9eb7d4f1 cho cả hai layer. Chỉ factory Crumpled Paper đổi trong 44 consumer. 132/132 lượt mở graph cũ giữ RGBA. PNG từ web và Raster.html khớp trên 6 cặp, gồm Pink và Paper Towel.
+
+### CAP135 · Layer Mix
+
+[Kiểm chứng local](../../qa/v101/capture135.md) trên e09a7d7. Đã sửa UV Stretch và dốc Blend If, nối đúng stock ở sáu slot. Hai scan đang dùng giải mã 2 lần thay cho 18 lần trong chín lượt render cùng kích thước. 11/11 hash buffer trước và sau sửa cache khớp. Web và Raster.html khớp 17 cặp PNG.

@@ -1316,7 +1316,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
       );
       // A softened high handle still contributes above its midpoint.
       // Preserve the historical hard cutoff for the earlier scan revisions.
-      if (p.textureCurve && hi < 1) return t * t * (3 - 2 * t);
+      if ((p.textureCurve || p.stretchUV) && hi < 1) return t * t * (3 - 2 * t);
       return Math.min(top, t * t * (3 - 2 * t));
     }
     return p.Shoulder
@@ -1567,7 +1567,9 @@ export function print(id, d, w, h, p, base, assets, blend) {
     return o;
   }
   if (id === 75) {
-    const sample = p.stockScan && scan ? mixSampler(scan, w, h, p) : null;
+    // Stretch maps the complete scan. Retain the panel Zoom for other fits.
+    const uv = p.stretchUV && p.Fit === "Stretch" ? { ...p, Zoom: 1 } : p;
+    const sample = p.stockScan && scan ? mixSampler(scan, w, h, uv) : null;
     // Quarter-turn pixel centers can land exactly on a texel boundary.
     // A residual sin(pi) or cos(pi/2) changes the side chosen by floor.
     const textureLut = p.textureCurve

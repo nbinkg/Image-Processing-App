@@ -49,8 +49,8 @@ test("75 mip ties affect coverage, v3 remains saved and v4 keeps the sampler geo
 });
 test("75 built-in identity is independent of HTML globals, host and project IO", async () => {
   const mapped = slots.filter((l) => mixSlots[l.slot]);
-  assert.equal(mapped.length, 7);
-  assert.equal(slots.filter((l) => l.material).length, 58);
+  assert.equal(mapped.length, 13);
+  assert.equal(slots.filter((l) => l.material).length, 52);
   const ref = "preset:receipt",
     expected = resolveFactory(ref).node;
   try {
@@ -62,8 +62,11 @@ test("75 built-in identity is independent of HTML globals, host and project IO",
   for (const n of mapped) {
     const key = n.params.Scan;
     assert.equal(key, "stock:sha256:" + mixSlots[n.slot].sha);
-    assert.equal(layer(75, n.params).operatorVersion, 4);
-    assert.equal(n.operatorVersion, 4);
+    const expectedVersion = ["s3a9ff7c68b9e", "s189308326316"].includes(n.slot)
+      ? 6
+      : 4;
+    assert.equal(layer(75, n.params).operatorVersion, expectedVersion);
+    assert.equal(n.operatorVersion, expectedVersion);
     assert.equal(n.material, undefined);
     for (const version of [3, 4]) {
       const loaded = unpack(pack(graph([{ ...n, operatorVersion: version }]))).g
@@ -111,9 +114,16 @@ test("75 isolated contract and prefix for all 66 instances and 41 consumers", as
   assert.equal(groups.length, 41);
   assert.equal(slots.filter((s) => s.enabled).length, 63);
   const stock = slots.filter((s) => s.role === "Scan");
-  assert.equal(stock.length, 8);
+  assert.equal(stock.length, 14);
   for (const s of stock) {
-    assert.equal(s.marker, s.slot === "s300d48466bd9" ? "5" : "4");
+    assert.equal(
+      s.marker,
+      s.slot === "s300d48466bd9"
+        ? "5"
+        : ["s3a9ff7c68b9e", "s189308326316"].includes(s.slot)
+          ? "6"
+          : "4",
+    );
     assert.equal(s.add, s.marker);
     assert.equal(s.mapping, "OK");
     assert.ok(s.pairs.every((p) => !p.drift));

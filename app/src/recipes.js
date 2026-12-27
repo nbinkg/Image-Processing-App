@@ -1,4 +1,9 @@
-import { displacementPaper, factoryScan, stockRevision } from "./mixStock.js";
+import {
+  displacementPaper,
+  factoryScan,
+  pairedScans,
+  stockRevision,
+} from "./mixStock.js";
 import { ditherSettings } from "./dither.js";
 import contract from "./recipe-settings.json" with { type: "json" };
 import {
@@ -132,7 +137,8 @@ export function resolveFactory(ref, book = contract, action = "add") {
         ...(material && !displacement ? { material } : {}),
       }),
     );
-    const stock = node.id === 75 && node.operatorVersion === stockRevision;
+    const stock =
+      node.id === 75 && [stockRevision, 6].includes(node.operatorVersion);
     const fields = Object.fromEntries(
       Object.entries(node.params).map(([k, value]) => [
         k,
@@ -143,10 +149,14 @@ export function resolveFactory(ref, book = contract, action = "add") {
             (displacement && Object.hasOwn(displacement, k)
               ? "CAP130_SCAN_XY"
               : undefined) ??
-            (stock && ["Source", "Scan", "Low", "Shoulder"].includes(k)
+            (stock &&
+            (["Source", "Scan", "Low", "Shoulder"].includes(k) ||
+              (k === "UnderHigh" && pairedScans[node.slot]?.UnderHigh != null))
               ? params.Source === "Scan"
                 ? origin[k]
-                : "CAP129_STOCK_SCAN"
+                : pairedScans[node.slot]
+                  ? "CAP135_STOCK_SCAN"
+                  : "CAP129_STOCK_SCAN"
               : undefined) ??
             (orderedLevels && k === "Invert"
               ? "CAP126_ORDERED_ENDPOINTS"
