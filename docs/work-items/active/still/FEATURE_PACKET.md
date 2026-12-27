@@ -251,3 +251,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP138 · Halftone Screen K-only ở pitch nhỏ
 
 [Đối chứng và nghiệm thu](../../../../qa/v101/capture138.md). Xác minh sai lệch độ phủ sát hai đầu của ramp v3. Một candidate QA khắc phục lưới vùng mũ nhưng làm tối má và mềm vân áo. Cotton FAIL, Line NEAR, giữ HOLD. 16 test, 81 lượt graph, 34 cặp PNG web/offline và Sunny 8→7→8 đạt kiểm tra nội bộ. Không đổi engine phát hành.
+
+### CAP139 · Color Grading
+
+[Đối chứng](../../../../qa/v101/capture139.md). Bốn PNG mới. V2 Oklab thử nghiệm đưa tint về trung tính ở Global Saturation 0, nhưng Heatwave 1,1 lệch thêm. HOLD. Pivot A/B/A thay đổi preview native. Không đổi factory. Kiểm 37 test, 129 lượt hồi quy graph cũ và 13 cặp PNG web/offline.

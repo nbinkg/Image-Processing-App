@@ -8,28 +8,33 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
 const crumpled = process.argv.includes("--crumpled134");
 const pairs = process.argv.includes("--pairs135");
+const grading = process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
 const apply = screen || process.argv.includes("--apply136");
-const dir = fineScreen
-    ? ".private/cap138/"
-    : apply
-      ? screen
-        ? ".private/cap137/"
-        : ".private/cap136/"
-      : pairs
-        ? ".private/cap135/"
-        : crumpled
-          ? ".private/cap134/"
-          : ".private/cap130/",
+const dir = grading
+    ? ".private/cap139/"
+    : fineScreen
+      ? ".private/cap138/"
+      : apply
+        ? screen
+          ? ".private/cap137/"
+          : ".private/cap136/"
+        : pairs
+          ? ".private/cap135/"
+          : crumpled
+            ? ".private/cap134/"
+            : ".private/cap130/",
   bytes = fs.readFileSync(
-    apply
-      ? ".private/capture/slot136-15/raster-holdout.png"
-      : pairs
-        ? ".private/capture/pair135-13/raster-holdout.png"
-        : crumpled
-          ? ".private/capture/crumpled134/raster-holdout.png"
-          : ".private/capture/mix128-overlay/raster-holdout.png",
+    grading
+      ? ".private/capture/grade139-fight/raster-holdout.png"
+      : apply
+        ? ".private/capture/slot136-15/raster-holdout.png"
+        : pairs
+          ? ".private/capture/pair135-13/raster-holdout.png"
+          : crumpled
+            ? ".private/capture/crumpled134/raster-holdout.png"
+            : ".private/capture/mix128-overlay/raster-holdout.png",
   );
 fs.mkdirSync(dir, { recursive: true });
 const web = process.argv.includes("--web");
@@ -345,6 +350,41 @@ async function verifyPrior() {
     await check("embedded", customHash);
   }
 }
+async function verifyGrade() {
+  const data = (buf, name) => ({
+    name: name + ".png",
+    data: "data:image/png;base64," + buf.toString("base64"),
+  });
+  await open(pack(graph([]), data(bytes, "base139")));
+  const base = await check("base");
+  await p.click("#effects");
+  await p.click("[data-key=e0]");
+  await check("gradeAdd", base);
+  assert.equal((await save()).layers[0].operatorVersion, undefined);
+  for (const { tag, path, input, old, trial, metrics } of JSON.parse(
+    fs.readFileSync(dir + "results.json"),
+  )) {
+    const file = fs.readFileSync(path);
+    assert.equal(sha(file), input);
+    await open(pack(graph([old]), data(file, tag + "-old")));
+    await check(tag + "-old", metrics[1].rgba);
+    await open(pack(graph([trial]), data(file, tag + "-trial")));
+    await check(tag + "-trial", metrics[2].rgba);
+    if (tag === "sat0") {
+      const doc = await save();
+      assert.equal(doc.layers[0].operatorVersion, 2);
+      await p.click("#layers [data-op=select]");
+      await p.click("[data-op=reset]");
+      await check("reset", base);
+      assert.equal((await save()).layers[0].operatorVersion, undefined);
+      await p.click("#undo");
+      await check("undo", metrics[2].rgba);
+      doc.source.name = "reopened.png";
+      await open(doc);
+      await check("reopen", metrics[2].rgba);
+    }
+  }
+}
 async function verifyApply() {
   const { catalog } = await import("../app/src/recipes.js");
   const { render } = await import("../app/src/render.js");
@@ -554,7 +594,8 @@ try {
       : new URL("../Raster.html", import.meta.url).href,
   );
   await ready();
-  if (apply) await verifyApply();
+  if (grading) await verifyGrade();
+  else if (apply) await verifyApply();
   else if (pairs) await verifyPairs();
   else if (crumpled) await verifyCrumpled();
   else await verifyPrior();
@@ -563,7 +604,7 @@ try {
     const other = JSON.parse(
       fs.readFileSync(
         dir +
-          (apply || pairs || displacement || crumpled
+          (grading || apply || pairs || displacement || crumpled
             ? "offline.json"
             : "mix-offline.json"),
       ),
@@ -573,7 +614,7 @@ try {
   }
   fs.writeFileSync(
     dir +
-      (apply || pairs || displacement || crumpled ? "" : "mix-") +
+      (grading || apply || pairs || displacement || crumpled ? "" : "mix-") +
       (web ? "web.json" : "offline.json"),
     JSON.stringify(rows, null, 2),
   );

@@ -1,0 +1,442 @@
+{
+  "baseline": "6068b5c01de42777414d6b8fe0d138a118dbadf0",
+  "freeze": {
+    "at": "2026-12-27T07:26:52.063Z",
+    "files": {
+      "tone": "690a067de15687b8f5da5a2c42de0e5c3593dadea83fc7a683d870e5314d738b",
+      "graph": "a2d141dc5ef5c2f161714892dc63ec6f0ee3b54b37a470f6de055650fd626ae8",
+      "render": "791cedf79b8331292d557b2935e79e1a80fdce0a8d6be8c36870fd3d0536ac21"
+    },
+    "cases": {
+      "fight": "35f59b99d465f56c1f9997f1bbabf6833ee2555b3d764c4e2fb9e4675457771a",
+      "heat": "00b0801fbaf8a6c5519471b7816116fb41a04c76ac00c71e70c93088e9f74bca",
+      "sat0": "ce6fb5a8a4639bb30448b4a6adc40bac3189c047f136b32c865739963a85f015"
+    }
+  },
+  "cases": [
+    {
+      "tag": "fight",
+      "slot": "s777067afae11",
+      "sat": 1,
+      "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+      "output": "97f125b5cf3ed51837981c4d9ca1eee19f346ba039f84058b4de472ecf9d6029",
+      "cut": 216,
+      "raw": [
+        100,
+        0.14,
+        69,
+        0,
+        1,
+        0.3,
+        142,
+        -1,
+        0.73,
+        0.28,
+        221,
+        -0.36,
+        0.92,
+        0.1,
+        40,
+        -0.54,
+        0.95,
+        0.3,
+        92,
+        0,
+        1.02,
+        0.24,
+        186,
+        -0.09,
+        0.86,
+        -4,
+        0,
+        1.2,
+        2,
+        1.76,
+        false,
+        1
+      ],
+      "wrapper": "solo Normal 100, unmasked, frame UNKNOWN",
+      "mae": [
+        12.78928,
+        12.78928
+      ],
+      "status": "FAIL"
+    },
+    {
+      "tag": "heat",
+      "slot": "sfec818ed939c",
+      "sat": 1.1,
+      "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+      "output": "069dc6ab859c35c27f34e974af0c52bb133f6e9ac3f12843e235499bb99e5175",
+      "cut": 216,
+      "raw": [
+        100,
+        1,
+        175,
+        0.57,
+        1.1,
+        0.01,
+        10,
+        0.06,
+        1.04,
+        0,
+        0,
+        -0.18,
+        0,
+        0.03,
+        342,
+        0.44,
+        1,
+        0.16,
+        12,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        -1.8,
+        1.05,
+        0.9,
+        2.35,
+        2.5,
+        false,
+        1
+      ],
+      "wrapper": "solo Normal 100, unmasked, frame UNKNOWN",
+      "mae": [
+        25.85353,
+        27.90345
+      ],
+      "status": "FAIL_REGRESSION"
+    },
+    {
+      "tag": "sat0",
+      "slot": "sfec818ed939c",
+      "sat": 0,
+      "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+      "output": "8c969132b3855112801bdeceb7a148eec4eb7de6b217aef006a90622d489604c",
+      "cut": 216,
+      "raw": [
+        100,
+        1,
+        175,
+        0.57,
+        0,
+        0.01,
+        10,
+        0.06,
+        1.04,
+        0,
+        0,
+        -0.18,
+        0,
+        0.03,
+        342,
+        0.44,
+        1,
+        0.16,
+        12,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        -1.8,
+        1.05,
+        0.9,
+        2.35,
+        2.5,
+        false,
+        1
+      ],
+      "wrapper": "solo Normal 100, unmasked, frame UNKNOWN",
+      "mae": [
+        44.01157,
+        1.2684
+      ],
+      "status": "NEAR"
+    },
+    {
+      "tag": "satPhoto",
+      "slot": "sfec818ed939c",
+      "sat": 0,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "output": "34fcac18dc88877ecbbbb58ef8e626907f9e092753d686e9b6029c438f20f467",
+      "cut": 500,
+      "raw": [
+        100,
+        1,
+        175,
+        0.57,
+        0,
+        0.01,
+        10,
+        0.06,
+        1.04,
+        0,
+        0,
+        -0.18,
+        0,
+        0.03,
+        342,
+        0.44,
+        1,
+        0.16,
+        12,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        -1.8,
+        1.05,
+        0.9,
+        2.35,
+        2.5,
+        false,
+        1
+      ],
+      "wrapper": "solo Normal 100, unmasked, frame UNKNOWN",
+      "mae": [
+        47.88767,
+        1.45895
+      ],
+      "status": "NEAR"
+    }
+  ],
+  "preview": {
+    "heat": {
+      "sha": "b3ff35c45fca5957aa7657d45fc80aecc957903bf632fb69e4cdf5f72a158d87",
+      "edits": {},
+      "status": "PREVIEW_ONLY"
+    },
+    "pivot": {
+      "sha": "33add6080e0bf360520226a61a4ac569bb6590436d4fc32d024806b5dd5b2615",
+      "edits": {
+        "26": 0.9,
+        "27": 1.05
+      },
+      "status": "PREVIEW_ONLY"
+    },
+    "return": {
+      "sha": "b3ff35c45fca5957aa7657d45fc80aecc957903bf632fb69e4cdf5f72a158d87",
+      "edits": {},
+      "status": "PREVIEW_ONLY"
+    },
+    "sat0": {
+      "sha": "9e58b69c244a3acb8fbfb791fea4cc65f0984ed62028eb47b00ad34aae49bf29",
+      "edits": {
+        "4": 0
+      },
+      "status": "PREVIEW_ONLY"
+    },
+    "sat1": {
+      "sha": "b3ff35c45fca5957aa7657d45fc80aecc957903bf632fb69e4cdf5f72a158d87",
+      "edits": {},
+      "status": "PREVIEW_ONLY"
+    },
+    "sat05": {
+      "sha": "b61bb3705e89e418735cb0bdecd523243a61a0b3df451b79b2535ef048918318",
+      "edits": {
+        "4": 0.5
+      },
+      "status": "PREVIEW_ONLY"
+    },
+    "zones": {
+      "sha": "f95c2b012337fd16047c767eb5ea9626e61c22e03aec8b4305f6ca8a1307afa1",
+      "edits": {
+        "30": true
+      },
+      "status": "PREVIEW_ONLY"
+    },
+    "zonesSwap": {
+      "sha": "379ceeb8f0801c87dd5a97b7019460c82f5fd8b49b94e2143209391b69519058",
+      "edits": {
+        "26": 0.9,
+        "27": 1.05,
+        "30": true
+      },
+      "status": "PREVIEW_ONLY"
+    },
+    "zonesBack": {
+      "sha": "f95c2b012337fd16047c767eb5ea9626e61c22e03aec8b4305f6ca8a1307afa1",
+      "edits": {
+        "30": true
+      },
+      "status": "PREVIEW_ONLY"
+    },
+    "add": {
+      "sha": "0b01b9af52c9ba143e82ec070e9d2b641450c3f85733a72a66fef01350f67b61",
+      "edits": {},
+      "status": "PREVIEW_ONLY"
+    },
+    "ev1": {
+      "sha": "c3a4a7182a78d1ec0da30d23ad627d1fc0a5e5da538b3bf2db4efdfd05c82918",
+      "edits": {
+        "3": 1
+      },
+      "status": "PREVIEW_ONLY"
+    },
+    "restore": {
+      "sha": "0b01b9af52c9ba143e82ec070e9d2b641450c3f85733a72a66fef01350f67b61",
+      "edits": {},
+      "status": "PREVIEW_ONLY"
+    }
+  },
+  "decision": "HOLD: explicit operatorVersion 2 only. No promotion.",
+  "consumer": [
+    {
+      "ref": "preset:polaroid transfer",
+      "slot": "s2d36ee9f0f1a",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:y2k flash",
+      "slot": "s610dbe2759a3",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:y2k ghost glow",
+      "slot": "sb8802f5dab16",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:y2k street",
+      "slot": "sd20fbc2d11a1",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:y2k summer",
+      "slot": "s3f4b2e6bbc82",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:euphoria",
+      "slot": "s672de211f502",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:fight club",
+      "slot": "s777067afae11",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:kill bill",
+      "slot": "sa615e5d575c5",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:twin peaks",
+      "slot": "s94d9c3c723a2",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:backrooms",
+      "slot": "s673799837880",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:fallen angels",
+      "slot": "s02037d8994be",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:twilight",
+      "slot": "sf2a06650ea7d",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:emulsion lift",
+      "slot": "sb4116d4b6f7f",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:old tape",
+      "slot": "s69f67ab7e491",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:cyberpunk",
+      "slot": "sfb5c9014cac7",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:acid dream",
+      "slot": "s6654ba42bc2a",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:washed green",
+      "slot": "sa6ee6bc60aa9",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:heatwave",
+      "slot": "sfec818ed939c",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:handheld portra",
+      "slot": "sed2558094c69",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:old editorial",
+      "slot": "sed1ec4ffe7f2",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:blue steel",
+      "slot": "s76fe39781585",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:slow shutter",
+      "slot": "s9c4e259cde81",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:light streaks",
+      "slot": "s826084d8c549",
+      "trialChanged": false,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:sepia",
+      "slot": "sa68c2dde3631",
+      "trialChanged": true,
+      "freshChanged": false
+    },
+    {
+      "ref": "preset:icy tones",
+      "slot": "s98666233be79",
+      "trialChanged": false,
+      "freshChanged": false
+    }
+  ]
+}

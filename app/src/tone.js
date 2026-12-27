@@ -103,6 +103,12 @@ function grade(d, o, p, co, names) {
             [255, 66, 94],
           ][k][z];
     }
+    // Global saturation also scales the combined wheel chroma. The source
+    // term already includes it below. Keep the old order for unmarked graphs.
+    if (p.saturateGrade) {
+      a *= p.Saturation;
+      b *= p.Saturation;
+    }
     return { ev: 2 ** (ev / 3), sat: sat * p.Saturation, a, b, lift, debug };
   });
   for (let i = 0; i < d.length; i += 4) {

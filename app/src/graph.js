@@ -52,6 +52,11 @@ const common = (name) => ({
 // shorthand for "latest". A readable revision need not be the Add default.
 // These policies are also used to resolve the actual CPU feature switches.
 const revisions = {
+  // CAP139: read explicit trial graphs only. Wheel transfer is still open.
+  0: {
+    readable: [2],
+    feature: (_, p) => p.Model === "Oklab" && "saturateGrade",
+  },
   2: {
     standard: 2,
     readable: [2],
@@ -235,7 +240,7 @@ export function operatorFlags({
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
   if (id === 20 && !archived) return null;
-  if (archived && (id === 25 || id === 58 || id === 60 || id === 72))
+  if (archived && (id === 0 || id === 25 || id === 58 || id === 60 || id === 72))
     return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;

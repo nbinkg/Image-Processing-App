@@ -14,9 +14,10 @@ const bloomOnly = process.argv.includes("--bloom133");
 const scans = process.argv.includes("--scans134");
 const pairs = process.argv.includes("--pairs135");
 const apply = process.argv.includes("--apply136");
+const grading = process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
-const dir = fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
+const dir = grading ? ".private/cap139/" : fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
     ? ".private/cap136/"
     : pairs
       ? ".private/cap135/"
@@ -25,7 +26,7 @@ const dir = fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : appl
         : bloomOnly
           ? ".private/cap133/"
           : ".private/cap132/",
-  head = fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
+  head = grading ? "6068b5c01de42777414d6b8fe0d138a118dbadf0" : fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
     ? "6f382851f765095385922984407bd5741bddd257"
     : pairs
       ? "e09a7d7fed469978f3037ea4e357d19353bbdac5"
@@ -65,8 +66,8 @@ assert.deepEqual(
 );
 const usesScanOperator = (r) =>
   r.node.layers.some((l) => l.id === 44 || l.id === 75);
-const rows = screen ? [
-  ...prior.filter((r) => r.node.layers.some(l=>l.id===60) ||
+const rows = screen || grading ? [
+  ...prior.filter((r) => r.node.layers.some(l=>l.id===(grading ? 0 : 60)) ||
   /^(teal and peach|echo|bridglanddamnman|pink paint brush|crumpled paper|paper towel print|gameboy camera|riso print|tracing paper|bronze vessel|receipt|receipt scans|faded copy|bvel wave|scribble|scribble frames|grunge dither)$/i.test(r.ref.split(":").at(-1))),
   {ref:"teal:original",node:original.port["preset:teal and peach"]},
 ] : apply
@@ -100,6 +101,10 @@ const rows = screen ? [
               node: original.port["preset:teal and peach"],
             },
           ];
+if (grading) {
+  assert.equal(rows.filter(r=>active(r,0)).length,25);
+  assert.ok(rows.some(r=>r.ref==="raster:bridglanddamnman"));
+}
 if (fineScreen) {
   assert.equal(rows.length, 27);
   assert.equal(rows.filter(r=>r.node.layers.some(l=>l.id===60)).length, 9);
@@ -129,7 +134,7 @@ for (const { ref, node } of rows) {
   const changed = current.layers
     .filter((l, i) => sha(l) !== sha(node.layers[i]))
     .map((l) => l.slot);
-  if (screen) assert.deepEqual(current,node,ref);
+  if (screen || grading) assert.deepEqual(current,node,ref);
   else if (apply) {
     const names = {
       se32d58c67d11: "Crystals",
@@ -186,6 +191,14 @@ for (const { ref, node } of rows) {
         !current.layers.some((l) => l.params?.ToneIndex === 7))
     )
       assert.equal(a, b, ref);
+    if (grading && active({node:current},0)) {
+      const trial=structuredClone(fresh);
+      for(const l of trial.layers[0].layers)
+        if(l.id===0&&!l.archived) l.operatorVersion=2;
+      const c=sha(render(img,trial).data);
+      assert.equal(sha(render(img,reopen(trial)).data),c,ref);
+      return {old:a,fresh:b,trial:c};
+    }
     return { old: a, fresh: b };
   });
   results.push({
@@ -196,7 +209,7 @@ for (const { ref, node } of rows) {
       .filter(
         (l) =>
           l.enabled &&
-          (screen ? [60,2,30] : apply
+          (grading ? [0] : screen ? [60,2,30] : apply
             ? [2, 30]
             : pairs
               ? [75]

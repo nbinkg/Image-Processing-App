@@ -125,3 +125,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP138 · K-only pitch nhỏ
 
 [Ledger](../../qa/v101/ledger138.json) · [Phép thử](../../qa/v101/capture138.md). 17 PNG tái dùng, 2 PNG chẩn đoán mới. Đã xác minh tăng sample đơn thuần không xử lý bước nhảy ở endpoint. Giữ v3 experimental và không promote mapping. Build giữ nguyên SHA. 27 graph × 3 fixture và 34 cặp PNG khớp nội bộ.
+
+### CAP139 · Color Grading
+
+[Ledger](../../qa/v101/ledger139.json) · [Đối chứng](../../qa/v101/capture139.md). Xác minh wheel raw hai slot, sửa thứ tự áp Global Saturation trong v2 chỉ nhận marker tường minh. Giữ mặc định và cả 25 consumer vì Heatwave 1,1 còn regression. 43 graph × 3 fixture mặc định giữ RGBA, 13 cặp PNG web/offline khớp.
