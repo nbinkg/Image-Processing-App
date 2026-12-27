@@ -247,3 +247,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP137 · Halftone Screen K-only
 
 [Đối chứng 1:1](../../../../qa/v101/capture137.md). 12 PNG tái dùng, 4 mới. V3 thử nghiệm tách vân mực khỏi mép hạt và loại plate tắt khi tính giới hạn K. HOLD vì Line còn lệch độ đậm và Cotton lộ lưới sáng ở vùng tối. Không đổi default hay factory. 36 test, 81 lượt so graph và 30 cặp PNG web/offline đạt kiểm tra nội bộ. Adaptive 4 giữ nguyên swatch khi đổi Distance 2 → 0 → 2.
+
+### CAP138 · Halftone Screen K-only ở pitch nhỏ
+
+[Đối chứng và nghiệm thu](../../../../qa/v101/capture138.md). Xác minh sai lệch độ phủ sát hai đầu của ramp v3. Một candidate QA khắc phục lưới vùng mũ nhưng làm tối má và mềm vân áo. Cotton FAIL, Line NEAR, giữ HOLD. 16 test, 81 lượt graph, 34 cặp PNG web/offline và Sunny 8→7→8 đạt kiểm tra nội bộ. Không đổi engine phát hành.

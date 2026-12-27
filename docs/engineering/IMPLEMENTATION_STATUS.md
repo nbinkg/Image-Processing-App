@@ -121,3 +121,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP137 · Halftone Screen K-only
 
 [Kiểm chứng local](../../qa/v101/capture137.md) trên 8fefab9. Chỉ opt-in #60 v3 K-only Round và Line. Qua kiểm tra hành vi Seed và Ink Limit, chưa đạt thị giác trên Cotton. Giữ nhánh mặc định, Archived, Dither và factory. Kiểm 36 test, 27 graph × 3 ảnh, 30 cặp PNG web/offline khớp sau giải mã.
+
+### CAP138 · K-only pitch nhỏ
+
+[Ledger](../../qa/v101/ledger138.json) · [Phép thử](../../qa/v101/capture138.md). 17 PNG tái dùng, 2 PNG chẩn đoán mới. Đã xác minh tăng sample đơn thuần không xử lý bước nhảy ở endpoint. Giữ v3 experimental và không promote mapping. Build giữ nguyên SHA. 27 graph × 3 fixture và 34 cặp PNG khớp nội bộ.

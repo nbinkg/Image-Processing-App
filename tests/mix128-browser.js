@@ -8,17 +8,20 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
 const crumpled = process.argv.includes("--crumpled134");
 const pairs = process.argv.includes("--pairs135");
-const screen = process.argv.includes("--screen137");
+const fineScreen = process.argv.includes("--screen138");
+const screen = fineScreen || process.argv.includes("--screen137");
 const apply = screen || process.argv.includes("--apply136");
-const dir = apply
-    ? screen
-      ? ".private/cap137/"
-      : ".private/cap136/"
-    : pairs
-      ? ".private/cap135/"
-      : crumpled
-        ? ".private/cap134/"
-        : ".private/cap130/",
+const dir = fineScreen
+    ? ".private/cap138/"
+    : apply
+      ? screen
+        ? ".private/cap137/"
+        : ".private/cap136/"
+      : pairs
+        ? ".private/cap135/"
+        : crumpled
+          ? ".private/cap134/"
+          : ".private/cap130/",
   bytes = fs.readFileSync(
     apply
       ? ".private/capture/slot136-15/raster-holdout.png"
@@ -363,7 +366,9 @@ async function verifyApply() {
     }
   }
   if (screen) {
-    const { results } = JSON.parse(fs.readFileSync(dir + "results.json"));
+    const { results } = JSON.parse(
+      fs.readFileSync(".private/cap137/results.json"),
+    );
     for (const {
       tag,
       src,
@@ -410,6 +415,33 @@ async function verifyApply() {
     assert.deepEqual(await palette(), r.colors.slice(0, r.count));
     assert.equal((await save()).layers[0].params.Palette, r.palette);
     if (r.palette === "Sunny") {
+      if (fineScreen) {
+        for (const count of [7, 8]) {
+          const field = p.locator(
+            'input[type=number][data-field="params.Colors"]',
+          );
+          await field.fill(String(count));
+          await field.press("Enter");
+          await p.waitForFunction(
+            (k) => document.querySelectorAll("[data-swatch]").length === k,
+            count,
+          );
+          await ready();
+          const saved = await save();
+          assert.equal(saved.layers[0].params.Palette, "Sunny");
+          assert.equal(saved.layers[0].params.Colors, count);
+          assert.deepEqual(await palette(), r.colors.slice(0, count));
+          const changed = structuredClone(n);
+          changed.params.Colors = count;
+          const expected = sha(render(decode(bytes), graph([changed])).data);
+          const result = await check("sunny" + count, expected);
+          if (count === 7) assert.notEqual(result, hash);
+          else assert.equal(result, hash);
+          await open(saved);
+          assert.deepEqual(await palette(), r.colors.slice(0, count));
+          await check("sunnyReopen" + count, result);
+        }
+      }
       await p.locator("[data-swatch]").nth(1).fill("#128d48");
       await ready();
       const updated = await save();

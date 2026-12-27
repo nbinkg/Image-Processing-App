@@ -1,4 +1,5 @@
 // CAP137 offline replay. Requires the original private receipts. No export.
+import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { encode } from "fast-png";
@@ -16,13 +17,13 @@ cases[60].cap137 = { ...cases[60].K, InkLimit: 200 };
 const results = [],
   screens = new Map();
 const round = (v) => +v.toFixed(4);
-async function load(tag) {
+export async function screenReference(tag, batch = "slot137-") {
   let root,
     data,
     check = adapter.verify;
   const solo = typeof tag === "number";
   if (solo) {
-    const api = await import("./pink131.js?batch=slot137-" + tag);
+    const api = await import("./pink131.js?batch=" + batch + tag);
     root = api.dir;
     check = api.check;
     data = JSON.parse(fs.readFileSync(root + "/manifest.json"));
@@ -61,12 +62,15 @@ async function load(tag) {
   }
   const p = printParams(target);
   assert.deepEqual([p.C, p.M, p.Y, p.K], [false, false, false, true]);
+  return { im, src, r, p, factory, cut, path: root + "/" + r.input.file };
+}
+async function load(tag) {
+  const { im, src, r, p, factory, cut, path } = await screenReference(tag);
   const nodes = [undefined, 2, 3].map((operatorVersion) =>
     layer(60, p, { operatorVersion }),
   );
   const imgs = [im, ...nodes.map((n) => render(src, graph([n])))];
   const metric = (m) => ({ rgba: sha(m.data), mae: outcome(im, m, cut).mae });
-  const path = root + "/" + r.input.file;
   const info = {
     tag,
     src: path,
@@ -141,64 +145,68 @@ function delta(A, B) {
     ),
   };
 }
-for (const t of [
-  "K",
-  "rough",
-  "seed137",
-  "cap137",
-  "gain",
-  "black",
-  "limit",
-  "angle",
-  "low",
-  "shape5",
-  "lineAngle",
-  "K80",
-  "portraitK",
-  "landK",
-  52,
-  56,
-]) {
-  const imgs = await load(t);
-  if (["K", "rough", "seed137", "cap137", 52, 56].includes(t))
-    screens.set(t, imgs);
-}
-const metrics = {};
-for (const [i, id] of ["rough", "seed137", "cap137"].entries()) {
-  assert.equal(results[0].input, results[i + 1].input);
-  assert.deepEqual(results[i + 1].p, {
-    ...results[0].p,
-    ...[{ Ragged: 1 }, { Seed: 1 }, { InkLimit: 2 }][i],
-  });
-  metrics[id] = screens
-    .get("K")
-    .map((img, j) => delta(img, screens.get(id)[j]));
-}
-const rows = [
-  ["K", 0, 72, 112],
-  ["rough", 0, 72, 112],
-  [52, 0, 16, 182],
-  [56, 0, 0, 500],
-];
-const width = 4 * 512,
-  height = rows.reduce((s, r) => s + r[3] + 4, 0),
-  data = new Uint8Array(width * height * 4).fill(255);
-let top = 0;
-for (let [tag, x, y, h] of rows) {
-  for (const [j, img] of screens.get(tag).entries()) {
-    const w = img.width;
-    for (let i = 0; i < h; i++) {
-      const pos = ((y + i) * w + x) * 4;
-      data.set(
-        img.data.subarray(pos, pos + w * 4),
-        ((top + i) * width + 512 * j) * 4,
-      );
-    }
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  await replay();
+async function replay() {
+  for (const t of [
+    "K",
+    "rough",
+    "seed137",
+    "cap137",
+    "gain",
+    "black",
+    "limit",
+    "angle",
+    "low",
+    "shape5",
+    "lineAngle",
+    "K80",
+    "portraitK",
+    "landK",
+    52,
+    56,
+  ]) {
+    const imgs = await load(t);
+    if (["K", "rough", "seed137", "cap137", 52, 56].includes(t))
+      screens.set(t, imgs);
   }
-  top += h + 4;
+  const metrics = {};
+  for (const [i, id] of ["rough", "seed137", "cap137"].entries()) {
+    assert.equal(results[0].input, results[i + 1].input);
+    assert.deepEqual(results[i + 1].p, {
+      ...results[0].p,
+      ...[{ Ragged: 1 }, { Seed: 1 }, { InkLimit: 2 }][i],
+    });
+    metrics[id] = screens
+      .get("K")
+      .map((img, j) => delta(img, screens.get(id)[j]));
+  }
+  const rows = [
+    ["K", 0, 72, 112],
+    ["rough", 0, 72, 112],
+    [52, 0, 16, 182],
+    [56, 0, 0, 500],
+  ];
+  const width = 4 * 512,
+    height = rows.reduce((s, r) => s + r[3] + 4, 0),
+    data = new Uint8Array(width * height * 4).fill(255);
+  let top = 0;
+  for (let [tag, x, y, h] of rows) {
+    for (const [j, img] of screens.get(tag).entries()) {
+      const w = img.width;
+      for (let i = 0; i < h; i++) {
+        const pos = ((y + i) * w + x) * 4;
+        data.set(
+          img.data.subarray(pos, pos + w * 4),
+          ((top + i) * width + 512 * j) * 4,
+        );
+      }
+    }
+    top += h + 4;
+  }
+  fs.writeFileSync(dir + "compare.png", encode({ width, height, data }));
+  fs.writeFileSync(
+    dir + "results.json",
+    JSON.stringify({ results, metrics }, null, 2),
+  );
 }
-fs.writeFileSync(dir + "compare.png", encode({ width, height, data }));
-fs.writeFileSync(
-  dir + "results.json",
-  JSON.stringify({ results, metrics }, null, 2),
-);

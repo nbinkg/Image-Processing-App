@@ -14,8 +14,9 @@ const bloomOnly = process.argv.includes("--bloom133");
 const scans = process.argv.includes("--scans134");
 const pairs = process.argv.includes("--pairs135");
 const apply = process.argv.includes("--apply136");
-const screen = process.argv.includes("--screen137");
-const dir = screen ? ".private/cap137/" : apply
+const fineScreen = process.argv.includes("--screen138");
+const screen = fineScreen || process.argv.includes("--screen137");
+const dir = fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
     ? ".private/cap136/"
     : pairs
       ? ".private/cap135/"
@@ -24,7 +25,7 @@ const dir = screen ? ".private/cap137/" : apply
         : bloomOnly
           ? ".private/cap133/"
           : ".private/cap132/",
-  head = screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
+  head = fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
     ? "6f382851f765095385922984407bd5741bddd257"
     : pairs
       ? "e09a7d7fed469978f3037ea4e357d19353bbdac5"
@@ -99,6 +100,11 @@ const rows = screen ? [
               node: original.port["preset:teal and peach"],
             },
           ];
+if (fineScreen) {
+  assert.equal(rows.length, 27);
+  assert.equal(rows.filter(r=>r.node.layers.some(l=>l.id===60)).length, 9);
+  assert.ok(rows.some(r=>r.ref==="raster:bridglanddamnman"));
+}
 if (pairs) {
   assert.equal(rows.length, 41);
   assert.equal(rows.filter((r) => active(r, 75)).length, 39);

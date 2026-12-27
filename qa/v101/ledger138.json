@@ -1,0 +1,230 @@
+{
+  "baseline": "48513a4ccb60bdc98b93a4ed23ae9961f1213009",
+  "operator": 60,
+  "scope": "Current K-only Round / Line, ROI RGB MAE, no promotion",
+  "decision": "HOLD",
+  "freeze": {
+    "at": "2026-12-27T06:58:45.448Z",
+    "files": {
+      "scripts/capture/footprint138.js": "267ce72d0dc50ed2df783a62276021f91ab51825b51aea359cd72065bc63c9d8",
+      "app/src/core.js": "73697e73609835ca7dd00627d198d46c2f7b34cd30914a0445954f2d6f6d96b2",
+      "app/src/render.js": "791cedf79b8331292d557b2935e79e1a80fdce0a8d6be8c36870fd3d0536ac21",
+      "app/src/graph.js": "761a66cb83a29eb66c954721eff58fa6d8cbd4c913f1806fedfcb50ff8cef875",
+      "app/src/blur.js": "321aecbea90cf3c96c1afc33ddb6f2f3e18b10d40e3ad3f0b83823777153e128"
+    },
+    "mode": 3,
+    "n": 4,
+    "rows": [
+      {
+        "tag": 56,
+        "sha": "89e7e995064b4cf24b8255bb6d0ba223e2e83999cb16c52fa29468b4c1460cb6"
+      },
+      {
+        "tag": 52,
+        "sha": "79fe2b28c24c9fd3678678c7566551ad9ebbe5aaf086cffaa010380d93da3c42"
+      }
+    ]
+  },
+  "chart": [
+    {
+      "slot": "56-ui2",
+      "input": "04809e274d0de8b3c2259dbe11f98da30796ac65ace4325626449cc2f3cc99c6",
+      "native": "a48117718b9246aed7f3170e9589d7c2a8ccc1b73e0c24d237d9f712f6461246",
+      "cut": 500,
+      "maeP0P1P2": [
+        20.7504,
+        16.60755,
+        17.34281
+      ],
+      "maeTrial": 12.86042,
+      "trialRGBA": "89e7e995064b4cf24b8255bb6d0ba223e2e83999cb16c52fa29468b4c1460cb6",
+      "status": "HOLD"
+    },
+    {
+      "slot": "52-ui2",
+      "input": "df1069c0fef06e03b34a26ac9313d09e290afce714e7ce0c5aca4c40dc6cdb83",
+      "native": "d4675810bc63ede55d9bd38f88888d9003a296170a8c42b62d6c4a5284cb8986",
+      "cut": 416,
+      "maeP0P1P2": [
+        17.55425,
+        15.8768,
+        19.12409
+      ],
+      "maeTrial": 10.68562,
+      "trialRGBA": "79fe2b28c24c9fd3678678c7566551ad9ebbe5aaf086cffaa010380d93da3c42",
+      "status": "HOLD"
+    }
+  ],
+  "cases": [
+    {
+      "tag": "K",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "e1b6adf930ca2db5e00e9f191ed22419735026d7003a7a929c1bf4cd29922ca8",
+      "cut": 416,
+      "maeV3": 7.83764,
+      "maeTrial": 7.37087,
+      "status": "NEAR"
+    },
+    {
+      "tag": "rough",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "80d2fd0fbdab87005eafd4deaa90f83daa00d10018b53783cb96aa13a47b3f93",
+      "cut": 416,
+      "maeV3": 15.85769,
+      "maeTrial": 15.5922,
+      "status": "NEAR"
+    },
+    {
+      "tag": "seed137",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "c6ddb3c6dcc451c71f265024dce5e8f06d65c5d3b7871e95f02f694e07402274",
+      "cut": 416,
+      "maeV3": 7.73575,
+      "maeTrial": 7.29494,
+      "status": "PASS_BEHAVIOR_ONLY"
+    },
+    {
+      "tag": "cap137",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "e1b6adf930ca2db5e00e9f191ed22419735026d7003a7a929c1bf4cd29922ca8",
+      "cut": 416,
+      "maeV3": 7.83764,
+      "maeTrial": 7.37087,
+      "status": "PASS_BEHAVIOR_ONLY"
+    },
+    {
+      "tag": "gain",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "37b3ce89be2a0984e294c0886a2d29134ef2920bd13d5f991b867ddcc3652b54",
+      "cut": 416,
+      "maeV3": 8.71626,
+      "maeTrial": 8.23805,
+      "status": "HOLD"
+    },
+    {
+      "tag": "black",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "7df414f5c3e6bcbe2e5840453e98c96cdcbc2f233b4f43c88b8a8972f1e92373",
+      "cut": 416,
+      "maeV3": 8.97268,
+      "maeTrial": 8.68244,
+      "status": "HOLD"
+    },
+    {
+      "tag": "limit",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "c1a5ac3e17366f881a52ba7d0f5c0ee29fed058242902fe1268f11764e8b83f9",
+      "cut": 416,
+      "maeV3": 7.79223,
+      "maeTrial": 7.40868,
+      "status": "HOLD"
+    },
+    {
+      "tag": "angle",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "e78ff987177d3b23b7133279df9a1c580c0cbddc2a4caceed5a58da23966fb41",
+      "cut": 416,
+      "maeV3": 8.8438,
+      "maeTrial": 8.58476,
+      "status": "HOLD"
+    },
+    {
+      "tag": "low",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "b00d67dbbafa4dcf0b7097387420566a659c3e42bd814a4a7f890e663a6f7b64",
+      "cut": 416,
+      "maeV3": 9.38104,
+      "maeTrial": 9.15836,
+      "status": "HOLD"
+    },
+    {
+      "tag": "shape5",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "f7b2d96afed57cad160ac85269855c872602796648194a06038548cc72c7b3dc",
+      "cut": 416,
+      "maeV3": 7.81654,
+      "maeTrial": 7.72912,
+      "status": "HOLD"
+    },
+    {
+      "tag": "lineAngle",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "a345e5cf3fd4bdf6a201f7ce4939a59d43db700179c0d736867b283ece14906f",
+      "cut": 416,
+      "maeV3": 9.40529,
+      "maeTrial": 8.88807,
+      "status": "HOLD"
+    },
+    {
+      "tag": "K80",
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "0fc8cbecb48d8cacfdad4e23f3f056c6b65c4948bed282341eb65ad0504acbe6",
+      "cut": 416,
+      "maeV3": 10.10804,
+      "maeTrial": 9.1829,
+      "status": "HOLD"
+    },
+    {
+      "tag": "portraitK",
+      "input": "3bbb8fc42b4032f5f6d20f39829dfffc94bfd565e06fe7d5cd1a14be489559aa",
+      "native": "ec0be404d5fd3175c491879a2cb92ba320b7ee5f48df42930911a1870a7735ae",
+      "cut": 380,
+      "maeV3": 8.47443,
+      "maeTrial": 6.58222,
+      "status": "HOLD"
+    },
+    {
+      "tag": "landK",
+      "input": "727492e95d1a25c64ab6e8301a3e8b23e30f7aa2b4b707d6a71507e339e05656",
+      "native": "04177a2ec7f58b9ef76c8341266cc1a1c7fe924a9e30f785abbd32fa048ed7bd",
+      "cut": 220,
+      "maeV3": 11.43361,
+      "maeTrial": 10.14242,
+      "status": "HOLD"
+    },
+    {
+      "tag": 52,
+      "input": "499b56aeb69765ee8da002964322d5136befaeb69321197737a9afbf4fb97f77",
+      "native": "d33a8f9ec2d58087538f4b4d5ae523037e9f4a635367538cac46da3d49a15280",
+      "cut": 416,
+      "maeV3": 13.47453,
+      "maeTrial": 8.73817,
+      "status": "NEAR"
+    },
+    {
+      "tag": 56,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "native": "acff397dba701aa88641d9d980897e12fdaff4d499e06e195dcdd6aff902481c",
+      "cut": 500,
+      "maeV3": 24.35367,
+      "maeTrial": 16.1177,
+      "status": "FAIL"
+    },
+    {
+      "tag": "holdK",
+      "input": "e9d382dc6e99a10c1c95c58e167d7009e993f5d61ae6abda7fec8345150fec11",
+      "native": "b0747f52c329129be41f42e9bbc7d3d0fddde9e9ec91540a56299ddbb2e412e4",
+      "cut": 448,
+      "maeV3": 9.6815,
+      "maeTrial": 9.07335,
+      "status": "HOLD"
+    }
+  ],
+  "responses": {
+    "rough": [
+      8.81999,
+      7.20012,
+      7.34146
+    ],
+    "seed137": [
+      3.5813,
+      3.54327,
+      3.50812
+    ],
+    "cap137": [
+      0,
+      0,
+      0
+    ]
+  }
+}
