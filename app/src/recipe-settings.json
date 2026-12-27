@@ -34803,15 +34803,17 @@
       "Intensity": 2.94,
       "Knee": 0.4,
       "Threshold": 207,
-      "UnresolvedTone": 7,
-      "Boost": 1
+      "ToneIndex": 7,
+      "Composite": "Add",
+      "Boost": 0.22
      },
      "origin": {
       "Intensity": "V3_PANEL_VALUE_APPROX",
       "Knee": "V3_PANEL_VALUE_APPROX",
       "Threshold": "V3_NORMALIZED_TO_BYTE_APPROX",
-      "UnresolvedTone": "CAP132_HOLD",
-      "Boost": "PRIOR_FALLBACK"
+      "ToneIndex": "CAP133_PANEL_TRANSFER_APPROX",
+      "Composite": "CAP133_PANEL_MODE_1",
+      "Boost": "CAP133_PANEL_FACTOR"
      },
      "wrapper": {
       "enabled": true,
@@ -34819,9 +34821,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "warnings": [
-      "Tonemapper 7 unverified. Prior transfer retained."
-     ]
+     "warnings": []
     },
     "s28598f076937": {
      "slot": "s28598f076937",

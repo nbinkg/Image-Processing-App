@@ -219,6 +219,8 @@ export function operatorFlags({
   if (id === 24 && operatorVersion === 4)
     return {
       nonnegativeScreen: true,
+      // CAP132 UnresolvedTone is a serialized fallback, never an opt-in.
+      ...(params.ToneIndex === 7 && { compressBloom: true }),
       linearBloom:
         params.UnresolvedTone !== 7 &&
         params.Tonemapper === "Clip" &&
@@ -581,7 +583,8 @@ export function validate(g) {
           Object.hasOwn(c, k) ||
             (l.id === 24 &&
               l.operatorVersion === 4 &&
-              k === "UnresolvedTone" &&
+              (k === "UnresolvedTone" || k === "ToneIndex") &&
+              !(l.params.UnresolvedTone && l.params.ToneIndex) &&
               l.params[k] === 7) ||
             (l.id === 44 &&
               l.operatorVersion === 3 &&

@@ -6,11 +6,13 @@ import assert from "node:assert/strict";
 import { decode } from "fast-png";
 import { sha } from "../scripts/capture/paper.js";
 import { pack, unpack } from "../app/src/graph.js";
-const integrated = process.argv.includes("--integrated");
-const dir = integrated ? ".private/cap132/" : ".private/cap131/",
+const bloomOnly = process.argv.includes("--bloom133");
+const integrated = bloomOnly || process.argv.includes("--integrated");
+const baselineDir = integrated ? ".private/cap132/" : ".private/cap131/",
+  dir = bloomOnly ? ".private/cap133/" : baselineDir,
   root = ".private/capture/pink131/";
 const { summary, key: embeddedKey } = JSON.parse(
-  fs.readFileSync(dir + "results.json"),
+  fs.readFileSync(baselineDir + "results.json"),
 );
 const key = integrated
   ? summary
@@ -23,15 +25,40 @@ const tex = fs.readFileSync(
 assert.equal(sha(tex), key);
 const url = (b) => "data:image/png;base64," + b.toString("base64");
 const embedded = { name: "Brush " + key.slice(0, 12) + ".png", data: url(tex) };
-const tests = [
-  ["Chart", integrated ? "Pink" : "Pink-full", "after"],
-  ["Photo", "Photo-Pink", "after"],
-  ["Legacy", "Photo-Pink", "before"],
-  ["Towel", integrated ? "Towel" : "Photo-Paper-Towel", "after"],
-  ["Warp", "Photo-D", "after"],
-  ["Blur", "Photo-DT", "after"],
-  ...(integrated ? [["LED", "LED-BG", "after"]] : []),
-];
+const tests = bloomOnly
+  ? [
+      ["Photo", "Photo-Pink", "after"],
+      ["Old MSX", "bloom132-mode7", "after"],
+      ["Tone 7", "MSX", "after"],
+    ]
+  : [
+      ["Chart", integrated ? "Pink" : "Pink-full", "after"],
+      ["Photo", "Photo-Pink", "after"],
+      ["Legacy", "Photo-Pink", "before"],
+      ["Towel", integrated ? "Towel" : "Photo-Paper-Towel", "after"],
+      ["Warp", "Photo-D", "after"],
+      ["Blur", "Photo-DT", "after"],
+      ...(integrated ? [["LED", "LED-BG", "after"]] : []),
+    ];
+if (bloomOnly) {
+  const { resolveFactory } = await import("../app/src/recipes.js");
+  const { graph } = await import("../app/src/graph.js");
+  const n = resolveFactory("preset:msx ascii").node.layers.find(
+    (l) => l.id === 24,
+  );
+  const held = JSON.parse(fs.readFileSync(dir + "results.json")).find(
+    (r) => r.batch === "hold133",
+  );
+  const photo = summary.find((r) => r.tag === "Photo-Pink");
+  const { approval } = JSON.parse(fs.readFileSync("qa/v101/ledger133.json"));
+  assert.equal(photo.after.rgba, approval.rgba);
+  assert.equal(held.input, approval.input.sha256);
+  summary.push({
+    tag: "MSX",
+    input: photo.input,
+    after: { g: graph([n]), rgba: held.after.rgba },
+  });
+}
 async function verify(web) {
   const server = web
     ? await preview({
@@ -112,8 +139,8 @@ async function verify(web) {
       const r = summary.find((e) => e.tag === name),
         { g, rgba } = r[state];
       const b = fs.readFileSync(
-        root +
-          (["Chart", "LED"].includes(tag)
+        (tag === "Old MSX" ? ".private/capture/bloom132/" : root) +
+          (["Chart", "LED", "Old MSX"].includes(tag)
             ? "raster-holdout.png"
             : "raster-photo118.png"),
       );
@@ -147,9 +174,11 @@ async function verify(web) {
         if (!web)
           fs.writeFileSync(
             dir +
-              (integrated
-                ? "Pink-CAP132.project.json"
-                : "Pink-CAP131.project.json"),
+              (bloomOnly
+                ? "Pink-CAP133.project.json"
+                : integrated
+                  ? "Pink-CAP132.project.json"
+                  : "Pink-CAP131.project.json"),
             bytes,
             {
               mode: 0o600,

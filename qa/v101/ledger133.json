@@ -1,0 +1,25 @@
+{
+  "approval": {
+    "ref": "preset:pink paint brush",
+    "scope": "Full factory defaults only, CAP132 Photo-Pink",
+    "reviewer": "Nam",
+    "visual": "PASS",
+    "zoom": "1:1",
+    "baseline": "7a4eb08",
+    "input": {
+      "file": "raster-photo118.png",
+      "sha256": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "width": 480,
+      "height": 640,
+      "crop": "full"
+    },
+    "native": "172f7ead0a2ca19f841cdb223ec4671c6dccbb514755d4a859ab1547d904d64d",
+    "roi": [
+      0,
+      0,
+      480,
+      500
+    ],
+    "rgba": "a20fabf6b2f734bd8aff6f13b6740a8e55f63c073fe3eae25cac185baf0ca165"
+  }
+}

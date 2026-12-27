@@ -10,8 +10,11 @@ import { render } from "../app/src/render.js";
 import { decodeStock } from "../scripts/capture/stock121.js";
 import { decodeMix } from "../scripts/capture/mixStock.js";
 import "../scripts/capture/preload.js";
-const dir = ".private/cap132/",
-  head = "23e4a28d2d6bff6f516708526b2caae9c35a26ea",
+const bloomOnly = process.argv.includes("--bloom133");
+const dir = bloomOnly ? ".private/cap133/" : ".private/cap132/",
+  head = bloomOnly
+    ? "7a4eb08c03fd4de0f67949d0e2a0a463c2d6cf98"
+    : "23e4a28d2d6bff6f516708526b2caae9c35a26ea",
   root = dir + "head/";
 for (const entry of execFileSync("git", ["ls-tree", "-r", head, "app/src"], {
   encoding: "utf8",
@@ -41,15 +44,18 @@ assert.deepEqual(
   ],
   [15, 19, 6, 28],
 );
-const rows = [
-  ...prior.filter(
-    (r) =>
-      wave.some((s) => s.ref === r.ref) ||
-      r.node.layers.some((l) => [44, 65, 75].includes(l.id)) ||
-      /teal|echo|bridgland/.test(r.ref),
-  ),
-  { ref: "teal:original", node: original.port["preset:teal and peach"] },
-];
+const rows = bloomOnly
+  ? prior.filter((r) => active(r, 24))
+  : [
+      ...prior.filter(
+        (r) =>
+          wave.some((s) => s.ref === r.ref) ||
+          r.node.layers.some((l) => [44, 65, 75].includes(l.id)) ||
+          /teal|echo|bridgland/.test(r.ref),
+      ),
+      { ref: "teal:original", node: original.port["preset:teal and peach"] },
+    ];
+if (bloomOnly) assert.equal(rows.length, 15);
 const nodes = rows.map((r) => r.node);
 await (await from("mixStock")).prepareMix(decodeMix);
 await (await from("risoStock")).prepareRiso(nodes, decodeStock);
@@ -62,6 +68,11 @@ for (const { ref, node } of rows) {
     .filter((l, i) => sha(l) !== sha(node.layers[i]))
     .map((l) => l.slot);
   if (!wave.some((r) => r.ref === ref)) assert.deepEqual(current, node, ref);
+  if (bloomOnly) {
+    if (ref === "preset:msx ascii")
+      assert.deepEqual(changed, ["s0624d9e0716d"]);
+    else assert.deepEqual(current, node, ref);
+  }
   const saved = graph([node]),
     fresh = graph([current]);
   const opened = reopen(saved),
@@ -73,7 +84,12 @@ for (const { ref, node } of rows) {
     assert.equal(sha(render(img, opened).data), a, ref);
     const b = sha(render(img, fresh).data);
     assert.equal(sha(render(img, loaded).data), b, ref);
-    if (!changed.length || ref === "preset:msx ascii") assert.equal(a, b, ref);
+    if (
+      !changed.length ||
+      (ref === "preset:msx ascii" &&
+        !current.layers.some((l) => l.params?.ToneIndex === 7))
+    )
+      assert.equal(a, b, ref);
     return { old: a, fresh: b };
   });
   results.push({
@@ -102,7 +118,7 @@ console.log(
   rows.length,
   "graphs x",
   sources.length,
-  "fixtures. 28 wave,",
+  "fixtures.",
   results.filter((r) => r.cases.some((c) => c.fresh !== c.old)).length,
   "changed fresh outputs",
 );

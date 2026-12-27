@@ -101,3 +101,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP132 · verification
 
 [CAP132 local](../../qa/v101/capture132.md) trên 23e4a28. Pink Paint Brush full MAE chart 5.8219 → 0.913 và ảnh thật 12.952 → 0.9616. Pink LED chỉ xác minh hai operator trên chart, thiếu state full ổn định. QA local 269 unit, 894 field, 663 so worker, 8 cặp PNG web/offline, 71 graph cũ × 3 fixture đều qua. CI #38 thành công trên baseline. Chưa phát hành.
+
+### CAP133 · Bloom #24
+
+[Kiểm chứng local](../../qa/v101/capture133.md) trên 7a4eb08. Ca Pink mặc định Nam duyệt giữ nguyên RGBA. Tone 7 solo trên ảnh thật giảm MAE 32.3732 → 0.3776. Trong 15 preset Bloom chỉ MSX tạo mới đổi ảnh. 45/45 lượt kiểm graph cũ và 8/8 PNG Chrome web/offline khớp baseline tương ứng. Chưa có nghiệm thu MSX full hoặc Pink LED full.

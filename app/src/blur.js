@@ -505,15 +505,24 @@ function bloomField(d, w, h, p, progress) {
     progress?.(levels + i + 1, levels * 2, 24);
   }
   const out = d.slice();
-  for (let i = 0, j = 0; i < d.length; i += 4, j += 3)
+  const rgb = p.compressBloom ? new Float64Array(3) : null;
+  for (let i = 0, j = 0; i < d.length; i += 4, j += 3) {
     for (let k = 0; k < 3; k++) {
       const a = light[d[i + k] * 16] * p.BackgroundGain;
       const level = field[j + k];
       const b = level * p.Boost * (1 + p.Spread * (1 - level));
-      out[i + k] = encoded(
-        a + b * (p.Composite === "Add" ? 1 : Math.max(0, 1 - a)),
-      );
+      const value = a + b * (p.Composite === "Add" ? 1 : Math.max(0, 1 - a));
+      if (rgb) rgb[k] = value;
+      else out[i + k] = encoded(value);
     }
+    if (rgb) {
+      // CAP133 tone 7. Empirical shoulder from the paired ramp and RGB/CMY
+      // patches. Scale linear RGB together, retaining over-white headroom.
+      const y = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+      const gain = 1 / (1 + 0.6 * y + 0.3 * Math.sqrt(y));
+      for (let k = 0; k < 3; k++) out[i + k] = encoded(rgb[k] * gain);
+    }
+  }
   return out;
 }
 

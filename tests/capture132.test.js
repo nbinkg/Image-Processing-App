@@ -88,8 +88,11 @@ test("Bloom 4 linear factor, falloff and knee follow the measured step response"
       at(a, 190) > at(a, 180) &&
       at(a, 180) > at(a, 160),
   );
-  const msx = resolveFactory("preset:msx ascii").node.layers.find(
-    (l) => l.id === 24,
+  // A serialized CAP132 fallback must not acquire the new transfer.
+  const msx = layer(
+    24,
+    { Threshold: 207, Intensity: 2.94, Knee: 0.4, Boost: 1, UnresolvedTone: 7 },
+    { operatorVersion: 4 },
   );
   assert.equal(operatorFlags(msx).linearBloom, false);
 });
