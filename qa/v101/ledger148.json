@@ -1,0 +1,439 @@
+{
+  "id": "CAP148",
+  "head": "02b26146c64c863a061a451ab23d204819f3cd5a",
+  "operator": 4,
+  "revision": 2,
+  "status": "PROMOTED_THREE_SWITCH_COMBINATIONS",
+  "fallback": "Unmarked, legacy, archived or Preserve off plus Invert on",
+  "toneSHA": "d91c17bc2f6993cb6f14b809e4e8d98b5879cb9bc3ee9bc4128818a211093434",
+  "htmlSHA": "170eeadef56098c439495809aada5c05224e82953ce87d4e85774eb0b882844f",
+  "wrapper": "solo Normal 100%, no masks, opaque, uncropped",
+  "freeze": {
+    "at": "2026-12-27T09:49:40.006Z",
+    "tone": "d91c17bc2f6993cb6f14b809e4e8d98b5879cb9bc3ee9bc4128818a211093434",
+    "graph": "1eac97d594d5ece9881c59411b83e91194e111eee2a7140bb69ef3ac336d5578",
+    "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+    "layer": {
+      "name": "Hue/saturation",
+      "enabled": true,
+      "opacity": 1,
+      "blend": "Normal",
+      "masks": [],
+      "id": 4,
+      "params": {
+        "Hue": 27,
+        "Saturation": 1.09,
+        "InvertColors": false,
+        "PreserveLightness": true
+      },
+      "slot": "s6d106b53cd15"
+    },
+    "prediction": "Unclipped RGB rotation 27 degrees, scale residual to original Y601 by 1.09, add original Y and clamp at output. Saturating before rotation about the same fixed Y commutes. No recalibration on holdout.",
+    "expected": "68c7bd98c5f657dc66c5d193f579dc67a4dafdfd36b802435f91a2c00235f516",
+    "roi": "f9e85b06e45ce3ea19d085ad7c041bf5d9aa99f016beca5dc48760879a8d8054"
+  },
+  "native": {
+    "newPNG": 3,
+    "reusedPNG": 4,
+    "reused": [
+      "CAP147 Bronze and Blue (ON)",
+      "CAP147 Exposure Gamma 2.2 and 1 historical replay"
+    ],
+    "exposureControl": [
+      {
+        "png": "9890cfd6ff6608ba03b5cfdab94885a3c70bfde7eca45e912ed131002dd929d9",
+        "native": "2731415da7f4a3b89fa4a907682952d1c59a698a8d640887980d07c5fc6666fb",
+        "metrics": {
+          "mae": 0,
+          "max": 0,
+          "pixels": 0,
+          "channels": 0
+        }
+      },
+      {
+        "png": "98728940a873e8f63700f96d580f54a4b40c71f791373420e93103fde1c57d8b",
+        "native": "b978b3419bb37d737f621447b56a4a4aa39b1ec693a521b2c41c539551e56446",
+        "metrics": {
+          "mae": 0,
+          "max": 0,
+          "pixels": 0,
+          "channels": 0
+        }
+      }
+    ],
+    "runs": [
+      {
+        "tag": "bronze",
+        "batch": "tone147-bronze",
+        "name": "bronze vessel",
+        "slot": "sf70ef243b871",
+        "index": 8,
+        "params": {
+          "Hue": 20,
+          "Saturation": 1,
+          "InvertColors": false,
+          "PreserveLightness": true
+        },
+        "chrome": "159.0.8154.113",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "receipt": "68599def49bb6ea8c36dd34b94ef8765c62f497e1438218735619c3d1600658c",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "png": "890f80afc34ee4873dde949ae936b91d2b1c07d203ad27b32f9dc9fd0c340ef5",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "d942950570c302a65b78713e9d2d4040e8cc4040e380e1ef9feeecd7dfcff433",
+        "legacy": "fdf1fe54eeb208223789d0b55c49bff1b71da3a6842a22a53c13d15d57b16bbf",
+        "raster": "3ffa80fce9a38a05ac060827d97b12d103ceb0ea7ff476657e1093b9f0a2413c",
+        "before": {
+          "mae": 18.82172389403292,
+          "max": 99,
+          "pixels": 71040,
+          "rgba": "c3f80477917738e94347389474dd9f793f2b2be8608cccabb34938a917436fd9"
+        },
+        "after": {
+          "mae": 0,
+          "max": 0,
+          "pixels": 0,
+          "rgba": "d942950570c302a65b78713e9d2d4040e8cc4040e380e1ef9feeecd7dfcff433"
+        },
+        "status": "ROI_EXACT"
+      },
+      {
+        "tag": "bronzeOff",
+        "batch": "hue148-bronze",
+        "name": "bronze vessel",
+        "slot": "sf70ef243b871",
+        "index": 8,
+        "params": {
+          "Hue": 20,
+          "Saturation": 1,
+          "InvertColors": false,
+          "PreserveLightness": false
+        },
+        "chrome": "159.0.8154.113",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "receipt": "106865517b0b823e2c943b124405d796492246d9f11e66584d23444162938872",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "png": "43bf33dcd11983956607032f5b3675e272fe9178d7b2e22d7f3079fc06ab5c33",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "31581e02dfbda9903c5f16be8b5bf64291e6ed8cf502a5ecaf132eeae840264d",
+        "legacy": "1eb0ee4959df614f547abb70a0579bb7be253cd14a57cd86367cd8f95c6db40c",
+        "raster": "a1bbbb6b7b0f737d1e0c61502cc62e57768d00bd923f94e6eec4eaa35d45f4b4",
+        "before": {
+          "mae": 53.28142361111111,
+          "max": 255,
+          "pixels": 71040,
+          "rgba": "1de45bd45da67c7962942a4269124ed4edbc7c02b05a801a93219966adac6692"
+        },
+        "after": {
+          "mae": 0,
+          "max": 0,
+          "pixels": 0,
+          "rgba": "31581e02dfbda9903c5f16be8b5bf64291e6ed8cf502a5ecaf132eeae840264d"
+        },
+        "status": "ROI_EXACT"
+      },
+      {
+        "tag": "blue",
+        "batch": "tone147-blue",
+        "name": "a kind of blue",
+        "slot": "sb8f021e5f922",
+        "index": 9,
+        "params": {
+          "Hue": 0,
+          "Saturation": 0.86,
+          "InvertColors": true,
+          "PreserveLightness": true
+        },
+        "chrome": "159.0.8154.113",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "receipt": "d86cbee415271be00b699ffbc6ce18a61e5bc2cb5f8c07f13007d60a22ad039d",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "png": "4c35c82146a31604749fa7dcc9789e2927e81ae27c1c63447eaad8e06b1b005c",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "c9fa4bab104fd9986aed537f71b9c99d48b34186fe45316487afdba6fd7c2020",
+        "legacy": "d3aa8a6e6b748c3737d77a1c2f439180271d7319d6e1162336ffbb93b38f38d7",
+        "raster": "ea85e29159fe72569e60f33afdabd4a596b6a63e7df19ce7faf2c2d911020f44",
+        "before": {
+          "mae": 52.89415509259259,
+          "max": 232,
+          "pixels": 71040,
+          "rgba": "b0a58b30236122b23dc4934b865f0394e46a40594c4f7e17483dadcd3c8bab14"
+        },
+        "after": {
+          "mae": 0.000006430041152263374,
+          "max": 1,
+          "pixels": 2,
+          "rgba": "028b59885722c6c749cada5e88844d62bc3a8f05a77a926f73b021ec08862d40"
+        },
+        "status": "PASS_VISUAL"
+      },
+      {
+        "tag": "blueOff",
+        "batch": "hue148-blue",
+        "name": "a kind of blue",
+        "slot": "sb8f021e5f922",
+        "index": 9,
+        "params": {
+          "Hue": 0,
+          "Saturation": 0.86,
+          "InvertColors": false,
+          "PreserveLightness": true
+        },
+        "chrome": "159.0.8154.113",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "receipt": "4dcefd10ff3a24b59091ade303ac566f5eceb4039e9eeacfad94926d4b1919b6",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "png": "328380906cb5565906b005e20cbe98038762dcfe815b956a0a25c05bd8085bcf",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "4b9ed95bb8f11faefa41c7b6f91b893ab0473aa969daaab9d1164ac16b07da5e",
+        "legacy": "4b4f11719d8b67b7ca12c14d89cdda81c2f2c8aed7a28c77a4ebe09d6321e827",
+        "raster": "42bf42837877b5ec53c11866bf2ba2a56e9da6dd6b24704d05424177cd5b1237",
+        "before": {
+          "mae": 0.9143904320987655,
+          "max": 5,
+          "pixels": 57542,
+          "rgba": "d0f3f31d83dcab45b9d302c5fcc58b80177e523184ec2daf399ed837a06377c2"
+        },
+        "after": {
+          "mae": 0.000006430041152263374,
+          "max": 1,
+          "pixels": 2,
+          "rgba": "18b4210f0312679a7b51448c5b3095f41db602e6d1c30e1b938eb6f9feba5832"
+        },
+        "status": "PASS_VISUAL"
+      },
+      {
+        "tag": "photo",
+        "batch": "hue148-photo",
+        "name": "old painting",
+        "slot": "s6d106b53cd15",
+        "index": 8,
+        "params": {
+          "Hue": 27,
+          "Saturation": 1.09,
+          "InvertColors": false,
+          "PreserveLightness": true
+        },
+        "chrome": "159.0.8154.113",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "receipt": "fa134b5352f3f1a02630679be888ac8e2643f39c01a83686b0ff9a212e7d4ad4",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "png": "d2ac08702f9c304d8f0096ca1072f897fda722ac895d548d8fede1aab699a2cc",
+        "roi": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "native": "f9e85b06e45ce3ea19d085ad7c041bf5d9aa99f016beca5dc48760879a8d8054",
+        "legacy": "ad8a1e65157d750de8e7fba19580401eed8d901cbd66758972ca3b416ce5f924",
+        "raster": "68c7bd98c5f657dc66c5d193f579dc67a4dafdfd36b802435f91a2c00235f516",
+        "before": {
+          "mae": 12.507134722222222,
+          "max": 85,
+          "pixels": 239187,
+          "rgba": "f2b32f4cbfa6aa89eb8a889b0dc53f5c51211734e854c6db83ba5abd1972e540"
+        },
+        "after": {
+          "mae": 0,
+          "max": 0,
+          "pixels": 0,
+          "rgba": "f9e85b06e45ce3ea19d085ad7c041bf5d9aa99f016beca5dc48760879a8d8054"
+        },
+        "status": "ROI_EXACT"
+      }
+    ]
+  },
+  "visualSHA": "ba74eaeacc31535d623affeb757a8027770c42c4429a5f8a0e3d2c1019500559",
+  "consumers": [
+    {
+      "slot": "s6d106b53cd15",
+      "ref": "preset:old painting",
+      "fullChanged": true,
+      "nativeSolo": "photo",
+      "fullNative": "NOT_TESTED"
+    },
+    {
+      "slot": "s121d5e7c9060",
+      "ref": "preset:infrared pink",
+      "fullChanged": true,
+      "nativeSolo": null,
+      "fullNative": "NOT_TESTED"
+    },
+    {
+      "slot": "sb8f021e5f922",
+      "ref": "preset:a kind of blue",
+      "fullChanged": true,
+      "nativeSolo": "blue",
+      "fullNative": "NOT_TESTED"
+    },
+    {
+      "slot": "s7aec55c743f6",
+      "ref": "preset:kitsch",
+      "fullChanged": true,
+      "nativeSolo": null,
+      "fullNative": "NOT_TESTED"
+    },
+    {
+      "slot": "s9497c9a672a8",
+      "ref": "preset:kitsch",
+      "fullChanged": true,
+      "nativeSolo": null,
+      "fullNative": "NOT_TESTED"
+    },
+    {
+      "slot": "s460bcf60313b",
+      "ref": "preset:cute fungus",
+      "fullChanged": true,
+      "nativeSolo": null,
+      "fullNative": "NOT_TESTED"
+    },
+    {
+      "slot": "sf70ef243b871",
+      "ref": "preset:bronze vessel",
+      "fullChanged": true,
+      "nativeSolo": "bronze",
+      "fullNative": "NOT_TESTED"
+    },
+    {
+      "slot": "s3f30f965d3f2",
+      "ref": "preset:rgb hatch",
+      "fullChanged": true,
+      "nativeSolo": null,
+      "fullNative": "NOT_TESTED"
+    }
+  ],
+  "checks": {
+    "scopedTests": 16,
+    "savedSoloPairs": 16,
+    "savedUniqueGraphPairs": 14,
+    "approvedChecks": 30,
+    "approvedNote": "Kitsch compared as saved with its historical #4 nodes. Both fresh active #4 instances intentionally change.",
+    "pngPairs": [
+      "bronze",
+      "edited",
+      "undo",
+      "reopened",
+      "legacy",
+      "legacyReopen",
+      "reset",
+      "add",
+      "bronzeOff",
+      "blue",
+      "blueOff",
+      "photo"
+    ]
+  },
+  "runtimeSeconds": {
+    "panelOpenAndPreview": [
+      10.359,
+      9.783,
+      5.985
+    ],
+    "capture": [
+      2.05,
+      1.87,
+      2.406
+    ],
+    "replay": 0.704377875,
+    "previousReplay": 0.531985,
+    "union": 3.651,
+    "locks": 2.194,
+    "build": 1.763,
+    "offline": 5.464,
+    "web": 5.8,
+    "firstOfflinePaintTimeout": 12.031
+  },
+  "warmNodeMs": [
+    {
+      "tag": "bronze",
+      "legacy": {
+        "n": 16,
+        "p50": 7.412624999999991,
+        "p95": 8.17504199999999
+      },
+      "fresh": {
+        "n": 16,
+        "p50": 1.3581669999999804,
+        "p95": 1.505625000000009
+      }
+    },
+    {
+      "tag": "bronzeOff",
+      "legacy": {
+        "n": 16,
+        "p50": 7.307667000000038,
+        "p95": 7.419500000000028
+      },
+      "fresh": {
+        "n": 16,
+        "p50": 1.3944999999999936,
+        "p95": 1.483083000000022
+      }
+    },
+    {
+      "tag": "blue",
+      "legacy": {
+        "n": 16,
+        "p50": 7.9212909999999965,
+        "p95": 8.126792000000023
+      },
+      "fresh": {
+        "n": 16,
+        "p50": 1.0627499999999372,
+        "p95": 1.1644580000000815
+      }
+    },
+    {
+      "tag": "blueOff",
+      "legacy": {
+        "n": 16,
+        "p50": 7.917374999999993,
+        "p95": 8.056582999999932
+      },
+      "fresh": {
+        "n": 16,
+        "p50": 1.0009579999999687,
+        "p95": 1.062665999999922
+      }
+    },
+    {
+      "tag": "photo",
+      "legacy": {
+        "n": 16,
+        "p50": 16.72720800000002,
+        "p95": 21.626125000000002
+      },
+      "fresh": {
+        "n": 16,
+        "p50": 1.996417000000065,
+        "p95": 5.0090419999999085
+      }
+    }
+  ]
+}

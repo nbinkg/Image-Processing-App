@@ -620,7 +620,27 @@ function normalizedTint(d, p) {
   }
   return out;
 }
+// CAP148: rotate encoded RGB around the grey axis. The luma anchor belongs
+// to the input, even when a rotated channel falls outside the byte range.
+function axisHue(d, p) {
+  const out = d.slice();
+  const angle = (p.Hue % 360) * rad;
+  const cos = Math.cos(angle), sin = Math.sin(angle) / Math.sqrt(3);
+  const scale = p.PreserveLightness ? p.Saturation : -p.Saturation;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i + 1], b = d[i + 2];
+    const y = 0.299 * r + 0.587 * g + 0.114 * b;
+    const m = (r + g + b) / 3;
+    const anchor = p.InvertColors ? 255 - y : y;
+    // Uint8ClampedArray rounds and clips only after saturation and inversion.
+    out[i] = anchor + scale * (m + (r - m) * cos + (g - b) * sin - y);
+    out[i + 1] = anchor + scale * (m + (g - m) * cos + (b - r) * sin - y);
+    out[i + 2] = anchor + scale * (m + (b - m) * cos + (r - g) * sin - y);
+  }
+  return out;
+}
 function composeTone(id, d, w, h, p, base, assets, blend) {
+  if (id === 4 && p.hueAxis) return axisHue(d, p);
   if (id === 14 && p.monoTintPower && p.Tint.toLowerCase() !== "#ffffff")
     return normalizedTint(d, p);
   if (id === 20 && p.portraGrain) return portraGrain(d, w, h, p);

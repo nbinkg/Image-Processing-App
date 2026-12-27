@@ -29,13 +29,11 @@ test("neutral HSV and exposure, hue wrap, primaries, CMY, ramp", () => {
   );
   assert.deepEqual(run(a, 4, { Hue: 0, Saturation: 1 }), a.data);
   assert.deepEqual(run(a, 1, { Shift: 0, Light: 0, Saturation: 1 }), a.data);
+  // Unmarked projects retain the original HSV primary rotation.
+  const legacy = layer(4, { Hue: 120, Saturation: 1, PreserveLightness: false });
+  delete legacy.operatorVersion;
   assert.deepEqual(
-    [
-      ...run(a, 4, { Hue: 120, Saturation: 1, PreserveLightness: false }).slice(
-        1024,
-        1028,
-      ),
-    ],
+    [...render(a, graph([legacy])).data.slice(1024, 1028)],
     [0, 255, 0, 255],
   );
   assert.deepEqual(run(a, 3), a.data);

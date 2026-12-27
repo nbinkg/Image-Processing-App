@@ -161,3 +161,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP147 · Tone
 
 [Báo cáo](../../qa/v101/capture147.md) · [Ledger](../../qa/v101/ledger147.json). #3 ROI_EXACT tại EV 1,47 và Gamma 2,2 hoặc 1. #4 FAIL tại hai state. Phép quay trục xám và đảo độ sáng là giả thuyết có bằng chứng trên chart, chưa promote. Giữ engine và HTML. Đã kiểm 10 cặp PNG trình duyệt.
+
+## CAP148 · Hue/Saturation
+
+[Báo cáo](../../qa/v101/capture148.md) · [Ledger](../../qa/v101/ledger148.json). V2 dùng phép quay RGB và Y từ nguồn ở ba tổ hợp đã đo. Old Painting solo khớp dự báo khóa trước trên 240000 pixel. Hai trạng thái Bronze ROI_EXACT, hai trạng thái Blue đạt thị giác. Bản lưu cũ giữ RGBA. Chưa xác minh tổ hợp tắt Preserve đồng thời bật Invert hay preset nguyên stack.

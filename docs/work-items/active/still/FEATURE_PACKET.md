@@ -287,3 +287,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP147 · Exposure và Hue/Saturation
 
 [Đối chứng](../../../../qa/v101/capture147.md). Exposure khớp hai Gamma trên chart. Hai ca #4 lệch màu, chờ holdout và tách mode. Sửa đồng bộ test khi mở liên tiếp project trùng tên nguồn. 12 test và 10 cặp PNG local đạt. Không thay engine.
+
+## CAP148 · Hue/Saturation #4
+
+[Đối chứng](../../../../qa/v101/capture148.md). Đã bật revision 2 cho ba tổ hợp Preserve/Invert có bằng chứng. Ba ROI khớp từng byte, hai ROI lệch tối đa một mức màu. Đã kiểm 8 slot, 7 graph cũ, 16 test và 12 cặp PNG web/offline. Giữ HSV cho Preserve OFF cùng Invert ON và graph lịch sử.

@@ -103,6 +103,8 @@ for (const [tag, name, index, slot] of [
     [op.id, op.enabled, op.blend, op.opacity, op.masks, !!op.archived],
     [exp ? 3 : 4, true, "Normal", 1, [], false],
   );
+  // Reproduce the pre-CAP148 HSV baseline.
+  if (!exp) delete op.operatorVersion;
   if (exp) {
     const aba = read(dir, "aba");
     assert.equal(aba.input.sha256, input);
