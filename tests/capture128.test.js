@@ -71,7 +71,7 @@ test("75 verified stock bindings, project roundtrip, reset and nested visibility
   const local = nodes
     .map((n) => factoryScan(n, mixFiles))
     .filter((n) => n.operatorVersion === 4);
-  assert.equal(local.length, 6);
+  assert.equal(local.length, 7);
   for (const n of local) {
     const k = "stock:sha256:" + mixSlots[n.slot].sha;
     assert.equal(n.params.Scan, k);

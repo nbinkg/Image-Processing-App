@@ -5,7 +5,10 @@ const paper =
   lines = "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c";
 const brush =
   "2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b";
+const crumpled =
+  "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d";
 const prefix = "stock:sha256:";
+export const crumpledScan = prefix + crumpled;
 export const brushScan = prefix + brush;
 export const displacementPaper = prefix + paper;
 export const isStock = (key) =>
@@ -14,6 +17,7 @@ export const mixFiles = Object.freeze({
   [paper]: Object.freeze({ width: 2048, height: 2048 }),
   [dust]: Object.freeze({ width: 1920, height: 1254 }),
   [lines]: Object.freeze({ width: 1920, height: 1304 }),
+  [crumpled]: Object.freeze({ width: 4240, height: 2832 }),
   [brush]: Object.freeze({ width: 1254, height: 1254, ext: "png" }),
 });
 export const mixFile = (sha) => sha + "." + (mixFiles[sha].ext ?? "jpg");
@@ -29,6 +33,7 @@ export const mixSlots = Object.freeze({
   sea0e8c1c3f46: Object.freeze({ sha: paper, Low: 0.3063, Shoulder: 0.5 }),
   s6f967e8e472f: Object.freeze({ sha: dust }),
   s809230a0457d: Object.freeze({ sha: dust }),
+  sd21234c4be32: Object.freeze({ sha: crumpled }),
 });
 export const stockRevision = 4;
 export const knownMix = (key) =>

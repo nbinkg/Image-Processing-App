@@ -105,3 +105,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP133 · Bloom #24
 
 [Kiểm chứng local](../../qa/v101/capture133.md) trên 7a4eb08. Ca Pink mặc định Nam duyệt giữ nguyên RGBA. Tone 7 solo trên ảnh thật giảm MAE 32.3732 → 0.3776. Trong 15 preset Bloom chỉ MSX tạo mới đổi ảnh. 45/45 lượt kiểm graph cũ và 8/8 PNG Chrome web/offline khớp baseline tương ứng. Chưa có nghiệm thu MSX full hoặc Pink LED full.
+
+### CAP134 · Crumpled Paper
+
+[Kiểm chứng local](../../qa/v101/capture134.md) trên 53c1ccf. Đã nối một stock 9eb7d4f1 cho cả hai layer. Chỉ factory Crumpled Paper đổi trong 44 consumer. 132/132 lượt mở graph cũ giữ RGBA. PNG từ web và Raster.html khớp trên 6 cặp, gồm Pink và Paper Towel.

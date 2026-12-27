@@ -31890,15 +31890,33 @@
      "instance": "125-ui2",
      "frame": "UNKNOWN",
      "params": {
-      "Scale": 36,
-      "Amount": 7,
-      "Map": "Fibres",
-      "Seed": 669
+      "Map": "Scan",
+      "Scan": "stock:sha256:9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+      "Fit": "Fill",
+      "Zoom": 1,
+      "Amount": 0.22,
+      "Angle": 0,
+      "MapBlur": 3.8,
+      "MapCurve": [
+       [
+        0,
+        75
+       ],
+       [
+        100,
+        0
+       ]
+      ]
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP134_PANEL",
+      "Scan": "CAP134_PANEL",
+      "Fit": "CAP134_PANEL",
+      "Zoom": "CAP134_PANEL",
+      "Amount": "CAP134_PANEL",
+      "Angle": "CAP134_PANEL",
+      "MapBlur": "CAP134_PANEL",
+      "MapCurve": "CAP134_PANEL"
      },
      "wrapper": {
       "enabled": true,
@@ -31906,10 +31924,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "material": "m881b4d6d9b7f",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     "warnings": []
     },
     "sd21234c4be32": {
      "slot": "sd21234c4be32",
@@ -31918,11 +31933,10 @@
      "instance": "125-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Fibres",
-      "Scale": 36,
+      "Source": "Scan",
+      "Scan": "stock:sha256:9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
       "Mix": 1,
       "InternalBlend": "Overlay",
-      "Seed": 669,
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
@@ -31934,20 +31948,19 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP134_PANEL",
+      "Scan": "CAP134_PANEL",
+      "Mix": "CAP134_PANEL",
+      "InternalBlend": "CAP134_PANEL",
+      "Fit": "CAP134_PANEL",
+      "Zoom": "CAP134_PANEL",
+      "Rotation": "CAP134_PANEL",
+      "KeyEnabled": "CAP134_PANEL",
+      "Key": "CAP134_PANEL",
+      "Tolerance": "CAP134_PANEL",
+      "Softness": "CAP134_PANEL",
+      "Despill": "CAP134_PANEL",
+      "Matte": "CAP134_PANEL"
      },
      "wrapper": {
       "enabled": true,
@@ -31955,10 +31968,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "material": "m881b4d6d9b7f",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     "warnings": []
     }
    }
   },

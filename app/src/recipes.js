@@ -144,7 +144,9 @@ export function resolveFactory(ref, book = contract, action = "add") {
               ? "CAP130_SCAN_XY"
               : undefined) ??
             (stock && ["Source", "Scan", "Low", "Shoulder"].includes(k)
-              ? "CAP129_STOCK_SCAN"
+              ? params.Source === "Scan"
+                ? origin[k]
+                : "CAP129_STOCK_SCAN"
               : undefined) ??
             (orderedLevels && k === "Invert"
               ? "CAP126_ORDERED_ENDPOINTS"

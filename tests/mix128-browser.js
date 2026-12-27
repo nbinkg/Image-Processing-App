@@ -6,8 +6,13 @@ import { sha } from "../scripts/capture/paper.js";
 import { scanKeys } from "../app/src/mixStock.js";
 import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
-const dir = ".private/cap130/",
-  bytes = fs.readFileSync(".private/capture/mix128-overlay/raster-holdout.png");
+const crumpled = process.argv.includes("--crumpled134");
+const dir = crumpled ? ".private/cap134/" : ".private/cap130/",
+  bytes = fs.readFileSync(
+    crumpled
+      ? ".private/capture/crumpled134/raster-holdout.png"
+      : ".private/capture/mix128-overlay/raster-holdout.png",
+  );
 fs.mkdirSync(dir, { recursive: true });
 const web = process.argv.includes("--web");
 const server = web
@@ -133,13 +138,7 @@ const open = async (doc) => {
   );
   await ready();
 };
-try {
-  await p.goto(
-    web
-      ? server.resolvedUrls.local[0]
-      : new URL("../Raster.html", import.meta.url).href,
-  );
-  await ready();
+async function verifyPrior() {
   const source = {
     name: "chart128.png",
     data: "data:image/png;base64," + bytes.toString("base64"),
@@ -327,18 +326,79 @@ try {
     await open(embedded);
     await check("embedded", customHash);
   }
+}
+async function verifyCrumpled() {
+  const { old, fresh, metrics } = JSON.parse(
+    fs.readFileSync(dir + "results.json"),
+  );
+  const photo = fs.readFileSync(
+    ".private/capture/crumpled134/raster-photo118.png",
+  );
+  const source = (name, b) => ({
+    name: name + ".png",
+    data: "data:image/png;base64," + b.toString("base64"),
+  });
+  const full = (tag) => metrics.find((r) => r.tag === tag && r.key === "full");
+  await open(pack(graph([]), source("chart", bytes)));
+  await p.click("#presets");
+  await p.fill("#query", "Crumpled paper");
+  await p.click('[data-key="p125"]');
+  await p.waitForSelector("#layers [data-op=fold]");
+  const result = await check("factory", full("chart").after.rgba);
+  const doc = await save();
+  const g = unpack(doc).g;
+  assert.deepEqual(scanKeys(g), scanKeys(graph([fresh])));
+  assert.equal(scanKeys(g).length, 1);
+  assert.deepEqual(doc.assets, {});
+  assert.deepEqual(
+    g.layers[0].layers.map((n) => n.operatorVersion),
+    [3, 4],
+  );
+  const preset = JSON.parse(await download("#savepreset"));
+  assert.ok(!preset.assets);
+  await p.reload();
+  await ready();
+  await open(doc);
+  await check("reopen", result);
+  await open(pack(graph([old]), source("legacy", bytes)));
+  await check("legacy", full("chart").before.rgba);
+  await open(pack(graph([]), source("holdout", photo)));
+  await load("#loadpreset", preset);
+  await p.waitForSelector("#layers [data-op=fold]");
+  await check("photo", full("photo").after.rgba);
+  const { summary } = JSON.parse(
+    fs.readFileSync(".private/cap132/results.json"),
+  );
+  for (const tag of ["Photo-Pink", "Towel"]) {
+    const entry = summary.find((r) => r.tag === tag);
+    assert.equal(sha(decode(photo).data), entry.input);
+    await open(pack(entry.after.g, source(tag, photo)));
+    await check(tag, entry.after.rgba);
+  }
+}
+try {
+  await p.goto(
+    web
+      ? server.resolvedUrls.local[0]
+      : new URL("../Raster.html", import.meta.url).href,
+  );
+  await ready();
+  if (crumpled) await verifyCrumpled();
+  else await verifyPrior();
   assert.deepEqual(errors, []);
   if (web) {
     const other = JSON.parse(
       fs.readFileSync(
-        dir + (displacement ? "offline.json" : "mix-offline.json"),
+        dir + (displacement || crumpled ? "offline.json" : "mix-offline.json"),
       ),
     );
     for (const tag of Object.keys(rows.memory))
       assert.equal(rows[tag], other[tag], tag);
   }
   fs.writeFileSync(
-    dir + (displacement ? "" : "mix-") + (web ? "web.json" : "offline.json"),
+    dir +
+      (displacement || crumpled ? "" : "mix-") +
+      (web ? "web.json" : "offline.json"),
     JSON.stringify(rows, null, 2),
   );
 } catch (e) {

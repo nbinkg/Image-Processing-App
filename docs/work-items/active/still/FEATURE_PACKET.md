@@ -231,3 +231,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP133 · Bloom
 
 [Đối chứng](../../../../qa/v101/capture133.md) · [Nam duyệt đúng ca Pink mặc định trên ảnh thật](../../../../qa/v101/ledger133.json). Không đổi sampling. Bloom v4 có thêm transfer tone 7 qua tham số tường minh, chỉ MSX ASCII mới nhận mapping đã kiểm. 16 test, 45/45 so sánh graph cũ và 8/8 PNG Chrome đạt. MSX và LED full vẫn HOLD.
+
+### CAP134 · Crumpled Paper
+
+[Đối chứng 1:1](../../../../qa/v101/capture134.md). #44 v3, #75 v4 và full PASS thị giác trên grid và ảnh thật tại state mặc định. Hai slot dùng cùng JPEG được cấp phép. Đã kiểm 17 test, 132 lượt graph cũ và 12 PNG Chrome. Không mở rộng nghiệm thu sang state khác.

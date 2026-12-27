@@ -11,10 +11,17 @@ import { decodeStock } from "../scripts/capture/stock121.js";
 import { decodeMix } from "../scripts/capture/mixStock.js";
 import "../scripts/capture/preload.js";
 const bloomOnly = process.argv.includes("--bloom133");
-const dir = bloomOnly ? ".private/cap133/" : ".private/cap132/",
-  head = bloomOnly
-    ? "7a4eb08c03fd4de0f67949d0e2a0a463c2d6cf98"
-    : "23e4a28d2d6bff6f516708526b2caae9c35a26ea",
+const scans = process.argv.includes("--scans134");
+const dir = scans
+    ? ".private/cap134/"
+    : bloomOnly
+      ? ".private/cap133/"
+      : ".private/cap132/",
+  head = scans
+    ? "53c1ccf811c7fddd45ef75ec126d20eba55c59ff"
+    : bloomOnly
+      ? "7a4eb08c03fd4de0f67949d0e2a0a463c2d6cf98"
+      : "23e4a28d2d6bff6f516708526b2caae9c35a26ea",
   root = dir + "head/";
 for (const entry of execFileSync("git", ["ls-tree", "-r", head, "app/src"], {
   encoding: "utf8",
@@ -44,18 +51,30 @@ assert.deepEqual(
   ],
   [15, 19, 6, 28],
 );
-const rows = bloomOnly
-  ? prior.filter((r) => active(r, 24))
-  : [
-      ...prior.filter(
-        (r) =>
-          wave.some((s) => s.ref === r.ref) ||
-          r.node.layers.some((l) => [44, 65, 75].includes(l.id)) ||
-          /teal|echo|bridgland/.test(r.ref),
-      ),
-      { ref: "teal:original", node: original.port["preset:teal and peach"] },
-    ];
+const usesScanOperator = (r) =>
+  r.node.layers.some((l) => l.id === 44 || l.id === 75);
+const rows = scans
+  ? prior.filter(usesScanOperator)
+  : bloomOnly
+    ? prior.filter((r) => active(r, 24))
+    : [
+        ...prior.filter(
+          (r) =>
+            wave.some((s) => s.ref === r.ref) ||
+            r.node.layers.some((l) => [44, 65, 75].includes(l.id)) ||
+            /teal|echo|bridgland/.test(r.ref),
+        ),
+        { ref: "teal:original", node: original.port["preset:teal and peach"] },
+      ];
 if (bloomOnly) assert.equal(rows.length, 15);
+if (scans) {
+  assert.equal(rows.length, 44);
+  assert.equal(rows.filter((r) => active(r, 44) || active(r, 75)).length, 42);
+  assert.deepEqual(
+    catalog.filter(usesScanOperator).map((r) => r.ref),
+    rows.map((r) => r.ref),
+  );
+}
 const nodes = rows.map((r) => r.node);
 await (await from("mixStock")).prepareMix(decodeMix);
 await (await from("risoStock")).prepareRiso(nodes, decodeStock);
@@ -67,7 +86,12 @@ for (const { ref, node } of rows) {
   const changed = current.layers
     .filter((l, i) => sha(l) !== sha(node.layers[i]))
     .map((l) => l.slot);
-  if (!wave.some((r) => r.ref === ref)) assert.deepEqual(current, node, ref);
+  if (scans) {
+    if (ref === "preset:crumpled paper")
+      assert.deepEqual(changed, ["sa7e8409e4a14", "sd21234c4be32"]);
+    else assert.deepEqual(current, node, ref);
+  } else if (!wave.some((r) => r.ref === ref))
+    assert.deepEqual(current, node, ref);
   if (bloomOnly) {
     if (ref === "preset:msx ascii")
       assert.deepEqual(changed, ["s0624d9e0716d"]);
@@ -97,7 +121,7 @@ for (const { ref, node } of rows) {
     changed,
     cases,
     active: current.layers
-      .filter((l) => l.enabled && [11, 24].includes(l.id))
+      .filter((l) => l.enabled && (scans ? [44, 75] : [11, 24]).includes(l.id))
       .map((l) => ({
         id: l.id,
         slot: l.slot,

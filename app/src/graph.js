@@ -1,5 +1,6 @@
 import {
   brushScan,
+  crumpledScan,
   displacementPaper,
   knownMix,
   stockRevision,
@@ -147,7 +148,9 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if ((id === 7 || id === 25 || id === 72) && wrapper.archived) return {};
   const brush = params?.Scan === brushScan;
   const version =
-    brush && id === 44 && params.Map === "Scan"
+    (brush || params?.Scan === crumpledScan) &&
+    id === 44 &&
+    params.Map === "Scan"
       ? 3
       : brush && id === 65 && params.Map === "Scan"
         ? 3

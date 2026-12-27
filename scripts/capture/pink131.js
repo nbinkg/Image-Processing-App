@@ -93,15 +93,22 @@ export async function panel(p, i) {
   } = s;
   return JSON.parse(JSON.stringify({ ...rest, ...extra }));
 }
-export async function start(p, name = "pink paint brush", photo = false) {
+export async function start(
+  p,
+  name = "pink paint brush",
+  photo = false,
+  fixture,
+) {
   const responses = new Map();
   p.on("response", (r) => {
     if (r.ok() && r.url().startsWith("https://cdn.effect.app/textures/"))
       responses.set(r.url().split("?")[0], r);
   });
-  const bytes = photo
-    ? fs.readFileSync(runPath("disp130-photo") + "/raster-holdout.png")
-    : chart();
+  const bytes =
+    fixture?.bytes ??
+    (photo
+      ? fs.readFileSync(runPath("disp130-photo") + "/raster-holdout.png")
+      : chart());
   const file = photo ? "raster-photo118.png" : "raster-holdout.png";
   fs.writeFileSync(dir + "/" + file, bytes);
   await p.setViewportSize({ width: 1680, height: 1080 });
@@ -123,7 +130,7 @@ export async function start(p, name = "pink paint brush", photo = false) {
       file,
       sha256: sha(bytes),
       width: 480,
-      height: photo ? 640 : 480,
+      height: fixture?.height ?? (photo ? 640 : 480),
       crop: "full",
     },
     dimensions,
@@ -257,7 +264,12 @@ export async function captureCase(
   const size = {
     width,
     height,
-    excludedXYXY: [0, height === 480 ? 360 : 500, width, height],
+    excludedXYXY: [
+      0,
+      height === 320 ? 216 : height === 480 ? 360 : 500,
+      width,
+      height,
+    ],
   };
   const rows = p.locator(".layers__item:visible");
   const prev = await adapter.read(p);
