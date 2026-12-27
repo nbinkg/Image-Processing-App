@@ -267,7 +267,7 @@ export async function captureCase(
     height,
     excludedXYXY: [
       0,
-      height === 320 ? 216 : height === 480 ? 360 : 500,
+      height === 320 ? 216 : height === 480 ? 360 : height === 512 ? 416 : 500,
       width,
       height,
     ],

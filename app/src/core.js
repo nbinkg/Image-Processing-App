@@ -219,9 +219,73 @@ function screenRank(shape) {
   thresholds.set(shape, rank);
   return rank;
 }
+// CAP137 K-only trial. Roughness perturbs the ink boundary coherently.
+// Stock/ink tooth remains seed-dependent even on an unbroken solid.
+function edgeField(x, y, seed) {
+  const i = Math.floor(x),
+    j = Math.floor(y),
+    a = x - i,
+    b = y - j;
+  return (
+    (1 - b) * ((1 - a) * rand(i, j, seed) + a * rand(i + 1, j, seed)) +
+    b * ((1 - a) * rand(i, j + 1, seed) + a * rand(i + 1, j + 1, seed)) -
+    0.5
+  );
+}
+function keyScreen(src, out, w, h, p, q, paper, pitch, rank) {
+  const exp = 1.3 - 0.7 * p.Black,
+    mix = p.InkMix ** 2;
+  const grain = Math.max(1, pitch / 8);
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      const gray = 1 - Math.max(src[i], src[i + 1], src[i + 2]) / 255;
+      // The neutral wedges at Black 0, .5 and 1 separate most in
+      // highlights. Keep the black and white endpoints pinned.
+      const k = gray ** (exp + (0.04 - 0.12 * p.Black ** 4) * (1 - gray));
+      const tone = k * k * (3 - 2 * k);
+      const area = clamp(
+        ((tone + p.Gain * 4 * tone * (1 - tone)) * q.coverage * src[i + 3]) /
+          255,
+        Math.min(1, p.InkLimit),
+      );
+      const X = x + 0.5 - q.ox,
+        Y = y + 0.5 + q.oy;
+      const threshold = rank(
+        (X * q.c + Y * q.s) / pitch,
+        (Y * q.c - X * q.s) / pitch,
+      );
+      const rim = 4 * area * (1 - area);
+      const displacement =
+        p.Ragged && rim
+          ? p.Ragged *
+            Math.sqrt(rim) *
+            (0.45 * edgeField(X / grain, Y / grain, p.Seed + 3) +
+              0.08 * (rand(x, y, p.Seed + 4) - 0.5))
+          : 0;
+      const ink =
+        area === 0 || area === 1
+          ? area
+          : clamp(
+              0.5 +
+                (area + displacement - threshold) * pitch * 0.45 -
+                (0.12 + 0.12 * area ** 3) * Math.sqrt(rim),
+            );
+      const tooth = rand(x, y, p.Seed) + rand(y, x, p.Seed + 21) - 1;
+      const opacity = mix * ink * clamp(0.923 + 0.07 * tooth);
+      for (let c = 0; c < 3; c++)
+        out[i + c] =
+          paper[c] *
+          (1 - 0.008 * mix + 0.01 * mix * tooth) *
+          (1 - opacity * (1 - q.color[c] / 255));
+      if (p.Opaque) out[i + 3] = 255;
+    }
+  return out;
+}
 function areaScreen(src, out, w, h, p, plates, paper, pitch) {
   const rank = screenRank(p.Shape),
     exp = 1.3 - 0.7 * p.Black;
+  if (p.keyScreen)
+    return keyScreen(src, out, w, h, p, plates[0], paper, pitch, rank);
   // On a neutral wedge isolated C/M/Y do not carry equal undercolor.
   // Empirical separation for the measured four process inks only.
   const balance = [1, 0.28, 0.67];

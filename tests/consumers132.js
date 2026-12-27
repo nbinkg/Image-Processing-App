@@ -14,7 +14,8 @@ const bloomOnly = process.argv.includes("--bloom133");
 const scans = process.argv.includes("--scans134");
 const pairs = process.argv.includes("--pairs135");
 const apply = process.argv.includes("--apply136");
-const dir = apply
+const screen = process.argv.includes("--screen137");
+const dir = screen ? ".private/cap137/" : apply
     ? ".private/cap136/"
     : pairs
       ? ".private/cap135/"
@@ -23,7 +24,7 @@ const dir = apply
         : bloomOnly
           ? ".private/cap133/"
           : ".private/cap132/",
-  head = apply
+  head = screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
     ? "6f382851f765095385922984407bd5741bddd257"
     : pairs
       ? "e09a7d7fed469978f3037ea4e357d19353bbdac5"
@@ -63,7 +64,11 @@ assert.deepEqual(
 );
 const usesScanOperator = (r) =>
   r.node.layers.some((l) => l.id === 44 || l.id === 75);
-const rows = apply
+const rows = screen ? [
+  ...prior.filter((r) => r.node.layers.some(l=>l.id===60) ||
+  /^(teal and peach|echo|bridglanddamnman|pink paint brush|crumpled paper|paper towel print|gameboy camera|riso print|tracing paper|bronze vessel|receipt|receipt scans|faded copy|bvel wave|scribble|scribble frames|grunge dither)$/i.test(r.ref.split(":").at(-1))),
+  {ref:"teal:original",node:original.port["preset:teal and peach"]},
+] : apply
   ? [
       ...prior.filter(
         (r) =>
@@ -118,7 +123,8 @@ for (const { ref, node } of rows) {
   const changed = current.layers
     .filter((l, i) => sha(l) !== sha(node.layers[i]))
     .map((l) => l.slot);
-  if (apply) {
+  if (screen) assert.deepEqual(current,node,ref);
+  else if (apply) {
     const names = {
       se32d58c67d11: "Crystals",
       s24df4fb0804b: "Crystals",
@@ -184,7 +190,7 @@ for (const { ref, node } of rows) {
       .filter(
         (l) =>
           l.enabled &&
-          (apply
+          (screen ? [60,2,30] : apply
             ? [2, 30]
             : pairs
               ? [75]

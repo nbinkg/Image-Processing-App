@@ -243,3 +243,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP136 · Curves và Dither
 
 [Đối chứng 1:1](../../../../qa/v101/capture136.md). Curves v2 chỉ đổi luma nội bộ Natural Color/Luminosity. Kiểm 5 PNG native, 5 palette có tên, 53 test, 246 lượt mở graph cũ và 30 PNG Chrome. Còn sai số cục bộ ở dải vàng. Phạm vi Dither là mapping, chưa đánh giá native toàn preset.
+
+### CAP137 · Halftone Screen K-only
+
+[Đối chứng 1:1](../../../../qa/v101/capture137.md). 12 PNG tái dùng, 4 mới. V3 thử nghiệm tách vân mực khỏi mép hạt và loại plate tắt khi tính giới hạn K. HOLD vì Line còn lệch độ đậm và Cotton lộ lưới sáng ở vùng tối. Không đổi default hay factory. 36 test, 81 lượt so graph và 30 cặp PNG web/offline đạt kiểm tra nội bộ. Adaptive 4 giữ nguyên swatch khi đổi Distance 2 → 0 → 2.

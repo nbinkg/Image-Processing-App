@@ -117,3 +117,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP136 · Curves và Dither
 
 [Kiểm chứng local](../../qa/v101/capture136.md) trên 6f38285. Curves v2 dùng Rec.709 cho Natural C/L. Đã xác minh và nối lại tên palette ở năm slot Dither, giữ RGBA. 82 graph × 3 fixture mở lại khớp. Web và Raster.html khớp 15 cặp PNG tải thật.
+
+### CAP137 · Halftone Screen K-only
+
+[Kiểm chứng local](../../qa/v101/capture137.md) trên 8fefab9. Chỉ opt-in #60 v3 K-only Round và Line. Qua kiểm tra hành vi Seed và Ink Limit, chưa đạt thị giác trên Cotton. Giữ nhánh mặc định, Archived, Dither và factory. Kiểm 36 test, 27 graph × 3 ảnh, 30 cặp PNG web/offline khớp sau giải mã.

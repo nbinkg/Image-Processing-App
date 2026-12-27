@@ -8,9 +8,12 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 const displacement = process.argv.includes("--displacement");
 const crumpled = process.argv.includes("--crumpled134");
 const pairs = process.argv.includes("--pairs135");
-const apply = process.argv.includes("--apply136");
+const screen = process.argv.includes("--screen137");
+const apply = screen || process.argv.includes("--apply136");
 const dir = apply
-    ? ".private/cap136/"
+    ? screen
+      ? ".private/cap137/"
+      : ".private/cap136/"
     : pairs
       ? ".private/cap135/"
       : crumpled
@@ -342,7 +345,7 @@ async function verifyPrior() {
 async function verifyApply() {
   const { catalog } = await import("../app/src/recipes.js");
   const { render } = await import("../app/src/render.js");
-  const cases = JSON.parse(fs.readFileSync(dir + "results.json"));
+  const cases = JSON.parse(fs.readFileSync(".private/cap136/results.json"));
   const loadCase = async (tag, n, file = bytes) => {
     const data = "data:image/png;base64," + file.toString("base64");
     await open(pack(graph([n]), { name: tag + ".png", data }));
@@ -357,6 +360,41 @@ async function verifyApply() {
       await check("previous", x.before.rgba);
       await open(doc);
       await check("reopen", x.after.rgba);
+    }
+  }
+  if (screen) {
+    const { results } = JSON.parse(fs.readFileSync(dir + "results.json"));
+    for (const {
+      tag,
+      src,
+      input,
+      p: params,
+      metrics,
+      actual,
+      factory,
+    } of results) {
+      if (!["K", "rough", 52, 56].includes(tag)) continue;
+      const file = fs.readFileSync(src);
+      assert.equal(sha(file), input);
+      if (factory) {
+        await loadCase("factory" + tag, factory, file);
+        await check("factory" + tag, actual.rgba);
+      }
+      for (const version of [1, 2, 3]) {
+        const key = tag + "-v" + version;
+        await loadCase(
+          key,
+          layer(60, params, version === 1 ? {} : { operatorVersion: version }),
+          file,
+        );
+        await check(key, metrics[version].rgba);
+        if (tag === 56 && version === 3) {
+          const saved = await save();
+          assert.equal(saved.layers[0].operatorVersion, 3);
+          await open(saved);
+          await check("screenReopen", metrics[version].rgba);
+        }
+      }
     }
   }
   const panels = JSON.parse(fs.readFileSync("qa/v101/palettes136.json"));

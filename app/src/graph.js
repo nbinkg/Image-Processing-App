@@ -104,7 +104,19 @@ const revisions = {
       p.NormalizedRegistration &&
       "spotTransfer",
   },
-  60: { readable: [2], feature: () => "areaScreen" },
+  60: {
+    readable: [2, 3],
+    feature: (v, p) =>
+      v === 2
+        ? "areaScreen"
+        : v === 3 &&
+          p.K &&
+          !p.C &&
+          !p.M &&
+          !p.Y &&
+          (p.Shape === "Round" || p.Shape === "Line") &&
+          "keyScreen",
+  },
   // White and fine grain v2 are scoped approvals, not general defaults.
   // White v3–v5 stay experimental. CAP122 approves both stocks for new layers.
   61: {
@@ -272,6 +284,7 @@ export function operatorFlags({
   if (id === 75 && operatorVersion === 3 && params.Source === "Scan")
     return { stockScan: true, exactRotation: true };
   const feature = policy?.feature?.(operatorVersion, params);
+  if (feature === "keyScreen") return { areaScreen: true, keyScreen: true };
   if (feature === "spotTransfer" && operatorVersion === 4)
     return { spotTransfer: true, stockGrain: true, registeredGrain: true };
   if (feature === "spotTransfer" && operatorVersion === 3)
