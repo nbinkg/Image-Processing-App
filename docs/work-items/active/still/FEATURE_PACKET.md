@@ -283,3 +283,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP146 · Monochrome
 
 [Đối chứng](../../../../qa/v101/capture146.md). V2 sửa Tint khi Normalize bật. Hai chart solo ROI_EXACT, ảnh thật Photo Booth đạt thị giác. Không tự nâng graph cũ. 10 test, 40 ca mở lại consumer, 30 ca look khóa và 10 cặp PNG trình duyệt đạt.
+
+### CAP147 · Exposure và Hue/Saturation
+
+[Đối chứng](../../../../qa/v101/capture147.md). Exposure khớp hai Gamma trên chart. Hai ca #4 lệch màu, chờ holdout và tách mode. Sửa đồng bộ test khi mở liên tiếp project trùng tên nguồn. 12 test và 10 cặp PNG local đạt. Không thay engine.

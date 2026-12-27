@@ -1,0 +1,470 @@
+{
+  "id": "CAP147",
+  "head": "4769590a6e03d7acbcd9216fd691425d760eb834",
+  "htmlSHA": "8a4da799b309e88cf0cd7c4f9118fc8917340d34ea67fd74b9402ea83fbaceb9",
+  "engineChanged": false,
+  "candidate": null,
+  "inventory": [
+    {
+      "id": 3,
+      "enabled": [
+        {
+          "ref": "preset:old painting",
+          "slot": "s295edca1668a"
+        },
+        {
+          "ref": "preset:y2k ghost glow",
+          "slot": "s20f4778a0219"
+        },
+        {
+          "ref": "preset:heatwave",
+          "slot": "s805407bf8749"
+        },
+        {
+          "ref": "preset:kitsch",
+          "slot": "s1415fe853aeb"
+        },
+        {
+          "ref": "preset:bronze vessel",
+          "slot": "sb949b2bde33e"
+        },
+        {
+          "ref": "preset:emboss dirt",
+          "slot": "s1c2a7717e2a7"
+        },
+        {
+          "ref": "preset:rgb hatch",
+          "slot": "sb86d133fa026"
+        },
+        {
+          "ref": "preset:digital gobelen",
+          "slot": "s9122c6be5f3e"
+        },
+        {
+          "ref": "preset:orb",
+          "slot": "s82fb43586072"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "enabled": [
+        {
+          "ref": "preset:old painting",
+          "slot": "s6d106b53cd15"
+        },
+        {
+          "ref": "preset:infrared pink",
+          "slot": "s121d5e7c9060"
+        },
+        {
+          "ref": "preset:a kind of blue",
+          "slot": "sb8f021e5f922"
+        },
+        {
+          "ref": "preset:kitsch",
+          "slot": "s7aec55c743f6"
+        },
+        {
+          "ref": "preset:kitsch",
+          "slot": "s9497c9a672a8"
+        },
+        {
+          "ref": "preset:cute fungus",
+          "slot": "s460bcf60313b"
+        },
+        {
+          "ref": "preset:bronze vessel",
+          "slot": "sf70ef243b871"
+        },
+        {
+          "ref": "preset:rgb hatch",
+          "slot": "s3f30f965d3f2"
+        }
+      ]
+    }
+  ],
+  "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+  "dimensions": [
+    480,
+    320
+  ],
+  "roiXYXY": [
+    0,
+    0,
+    480,
+    216
+  ],
+  "wrapper": "solo Normal 100%, no mask",
+  "screenCount": 9,
+  "reference": {
+    "newPNG": 4,
+    "existingExactTonePNG": 0,
+    "offlineContourPNG": 1,
+    "root": ".private/capture/tone147-"
+  },
+  "cases": [
+    {
+      "id": "A",
+      "name": "old painting",
+      "slot": "s295edca1668a",
+      "index": 1,
+      "params": {
+        "Exposure": 1.47,
+        "Gamma": 2.2,
+        "GamutMapping": 0,
+        "Reinhard": false,
+        "ShowClipping": false
+      },
+      "chrome": "159.0.8154.113",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "state": "480e4b13eb0e8f296e313c0706e21da49a9a245b72a0dcf39c675790767105db",
+      "preview": "23d82718d64bf3e6ad934bde6334e5732cb2e47ff52c038456855775bd36260c",
+      "png": "9890cfd6ff6608ba03b5cfdab94885a3c70bfde7eca45e912ed131002dd929d9",
+      "native": "2731415da7f4a3b89fa4a907682952d1c59a698a8d640887980d07c5fc6666fb",
+      "rasterROI": "2731415da7f4a3b89fa4a907682952d1c59a698a8d640887980d07c5fc6666fb",
+      "raster": "46f1acfb7c9359e78b4e50226c7c06034ed2a07fa096a87fcfde91e442c7adf5",
+      "metrics": {
+        "mae": 0,
+        "max": 0,
+        "pixels": 0,
+        "channels": 0
+      },
+      "firstWhite": 161,
+      "models": {
+        "encoded": {
+          "mae": 0,
+          "max": 0,
+          "pixels": 0,
+          "channels": 0
+        },
+        "physicalEV": {
+          "mae": 2.4598765432098766,
+          "max": 7,
+          "pixels": 75245,
+          "channels": 190652
+        }
+      },
+      "status": "ROI_EXACT"
+    },
+    {
+      "id": "B",
+      "name": "old painting",
+      "slot": "s295edca1668a",
+      "index": 1,
+      "params": {
+        "Exposure": 1.47,
+        "Gamma": 1,
+        "GamutMapping": 0,
+        "Reinhard": false,
+        "ShowClipping": false
+      },
+      "chrome": "159.0.8154.113",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "state": "db3b14516071d9329a7ae5547cc9a117afe6fccbf2781f999191fa00fec2aa80",
+      "preview": "fd4ac2a03e2e9aa89af72f5b5b7391ec71bda0584a21811fe8df26a1b6ac9084",
+      "png": "98728940a873e8f63700f96d580f54a4b40c71f791373420e93103fde1c57d8b",
+      "native": "b978b3419bb37d737f621447b56a4a4aa39b1ec693a521b2c41c539551e56446",
+      "rasterROI": "b978b3419bb37d737f621447b56a4a4aa39b1ec693a521b2c41c539551e56446",
+      "raster": "b6316714b1bb6ec76e031c845065bb19c1e016a5ca07a9fc2fc45fab6d752641",
+      "metrics": {
+        "mae": 0,
+        "max": 0,
+        "pixels": 0,
+        "channels": 0
+      },
+      "firstWhite": 92,
+      "models": {
+        "encoded": {
+          "mae": 0,
+          "max": 0,
+          "pixels": 0,
+          "channels": 0
+        },
+        "physicalEV": {
+          "mae": 28.626260288065843,
+          "max": 107,
+          "pixels": 75947,
+          "channels": 197284
+        }
+      },
+      "status": "ROI_EXACT"
+    },
+    {
+      "id": "bronze",
+      "name": "bronze vessel",
+      "slot": "sf70ef243b871",
+      "index": 8,
+      "params": {
+        "Hue": 20,
+        "Saturation": 1,
+        "InvertColors": false,
+        "PreserveLightness": true
+      },
+      "chrome": "159.0.8154.113",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "state": "68599def49bb6ea8c36dd34b94ef8765c62f497e1438218735619c3d1600658c",
+      "preview": "2e134a36afdfc8b3cf5c4ec2b54aaa0eaa85d44c7fe6546c1269f50ccb736c1b",
+      "png": "890f80afc34ee4873dde949ae936b91d2b1c07d203ad27b32f9dc9fd0c340ef5",
+      "native": "d942950570c302a65b78713e9d2d4040e8cc4040e380e1ef9feeecd7dfcff433",
+      "rasterROI": "c3f80477917738e94347389474dd9f793f2b2be8608cccabb34938a917436fd9",
+      "raster": "fdf1fe54eeb208223789d0b55c49bff1b71da3a6842a22a53c13d15d57b16bbf",
+      "metrics": {
+        "mae": 18.82172389403292,
+        "max": 99,
+        "pixels": 71040,
+        "channels": 203292
+      },
+      "firstWhite": null,
+      "models": {
+        "axis": {
+          "mae": 0,
+          "max": 0,
+          "pixels": 0,
+          "channels": 0
+        },
+        "opposite": {
+          "mae": 17.34431262860082,
+          "max": 101,
+          "pixels": 67200,
+          "channels": 189758
+        },
+        "hsv601": {
+          "mae": 18.603108924897118,
+          "max": 97,
+          "pixels": 71040,
+          "channels": 201402
+        },
+        "hsvSignOnly": {
+          "mae": 5.773161008230453,
+          "max": 51,
+          "pixels": 71040,
+          "channels": 179303
+        }
+      },
+      "status": "FAIL_READY_DIAGNOSTIC_HOLD_PROMOTION"
+    },
+    {
+      "id": "blue",
+      "name": "a kind of blue",
+      "slot": "sb8f021e5f922",
+      "index": 9,
+      "params": {
+        "Hue": 0,
+        "Saturation": 0.86,
+        "InvertColors": true,
+        "PreserveLightness": true
+      },
+      "chrome": "159.0.8154.113",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "state": "d86cbee415271be00b699ffbc6ce18a61e5bc2cb5f8c07f13007d60a22ad039d",
+      "preview": "0af20a1c314bb250c4e326a3956565f9b175cb7b1dc885e85f1ceb0e450c6f6c",
+      "png": "4c35c82146a31604749fa7dcc9789e2927e81ae27c1c63447eaad8e06b1b005c",
+      "native": "c9fa4bab104fd9986aed537f71b9c99d48b34186fe45316487afdba6fd7c2020",
+      "rasterROI": "b0a58b30236122b23dc4934b865f0394e46a40594c4f7e17483dadcd3c8bab14",
+      "raster": "d3aa8a6e6b748c3737d77a1c2f439180271d7319d6e1162336ffbb93b38f38d7",
+      "metrics": {
+        "mae": 52.89415509259259,
+        "max": 232,
+        "pixels": 71040,
+        "channels": 209230
+      },
+      "firstWhite": null,
+      "models": {
+        "luma601": {
+          "mae": 0.000006430041152263374,
+          "max": 1,
+          "pixels": 2,
+          "channels": 2
+        },
+        "luma709": {
+          "mae": 7.811188271604938,
+          "max": 61,
+          "pixels": 67200,
+          "channels": 163850
+        },
+        "invertRGB601": {
+          "mae": 52.989197530864196,
+          "max": 234,
+          "pixels": 71040,
+          "channels": 211164
+        }
+      },
+      "status": "FAIL_READY_DIAGNOSTIC_HOLD_PROMOTION"
+    }
+  ],
+  "cute": {
+    "slot": "s460bcf60313b",
+    "preview": "0af20a1c314bb250c4e326a3956565f9b175cb7b1dc885e85f1ceb0e450c6f6c",
+    "identity": "same source, panel, dimensions, wrapper, preview x3; translation 10 CSS px",
+    "nativeExports": 0,
+    "status": "PREVIEW_ONLY"
+  },
+  "contour": {
+    "png": "0690265ed5d3fda155c31add75b1c97616c044a5f95a0c81aaa1dd2d5b8c7cc5",
+    "frame": "0:00.2",
+    "points": [
+      [
+        "0%",
+        "100%"
+      ],
+      [
+        "100%",
+        "0%"
+      ],
+      [
+        "4.05%",
+        "14.81%"
+      ],
+      [
+        "100%",
+        "100%"
+      ],
+      [
+        "0%",
+        "3.7%"
+      ],
+      [
+        "95.95%",
+        "0%"
+      ]
+    ],
+    "v4": "a9b6af8b786a70ccc8a5a994b1c463037bb786abcf75563bb756bc3384febc15",
+    "bins": [
+      {
+        "lo": 0,
+        "n": 936,
+        "over5": 246,
+        "peak": 39,
+        "strong": 267,
+        "ratio": 0.5098
+      },
+      {
+        "lo": 1,
+        "n": 3744,
+        "over5": 1458,
+        "peak": 39,
+        "strong": 1731,
+        "ratio": 0.5567
+      },
+      {
+        "lo": 8,
+        "n": 4680,
+        "over5": 1740,
+        "peak": 31,
+        "strong": 2664,
+        "ratio": 0.6461
+      },
+      {
+        "lo": 16,
+        "n": 4368,
+        "over5": 873,
+        "peak": 23,
+        "strong": 2169,
+        "ratio": 0.7331
+      },
+      {
+        "lo": 24,
+        "n": 5304,
+        "over5": 408,
+        "peak": 17,
+        "strong": 1929,
+        "ratio": 0.8171
+      },
+      {
+        "lo": 32,
+        "n": 8736,
+        "over5": 81,
+        "peak": 9,
+        "strong": 4716,
+        "ratio": 0.9183
+      },
+      {
+        "lo": 48,
+        "n": 8160,
+        "over5": 0,
+        "peak": 2,
+        "strong": 6623,
+        "ratio": 0.9892
+      },
+      {
+        "lo": 62,
+        "n": 2163,
+        "over5": 0,
+        "peak": 1,
+        "strong": 1786,
+        "ratio": 1
+      },
+      {
+        "lo": 64,
+        "n": 120516,
+        "over5": 0,
+        "peak": 1,
+        "strong": 62665,
+        "ratio": 1
+      },
+      {
+        "lo": 128,
+        "n": 107685,
+        "over5": 0,
+        "peak": 1,
+        "strong": 25891,
+        "ratio": 1
+      },
+      {
+        "lo": 180,
+        "n": 44748,
+        "over5": 0,
+        "peak": 1,
+        "strong": 442,
+        "ratio": 0.9995
+      }
+    ],
+    "status": "HOLD_OFFLINE_ONLY"
+  },
+  "sheet": "3208976c723cdda9961ed21488a797eb479bd0af0faa1100ce6e23b1398cf0ca",
+  "local": {
+    "scopedTests": 12,
+    "approved": 30,
+    "restores": 12,
+    "pngPairs": [
+      "A",
+      "B",
+      "undo",
+      "reopen",
+      "bronze",
+      "blue",
+      "reset3",
+      "add3",
+      "reset4",
+      "add4"
+    ],
+    "firstOffline": "QA race, reused source filename. Previous Bronze preview with correct Blue export. Waited for new full frame without changing expected hash."
+  },
+  "seconds": {
+    "open": [
+      4.991,
+      5.028,
+      5.072,
+      5.195
+    ],
+    "gammaABA": 5.02,
+    "blueRecheck": 1.577,
+    "exports": [
+      4.25,
+      1.924,
+      1.854
+    ],
+    "offlineReplay": 0.509300917,
+    "tests": 1.532,
+    "locks": 1.917,
+    "build": 1.557,
+    "offline": 4.752,
+    "web": 4.968,
+    "offlineFirstFailed": 3.542
+  }
+}
