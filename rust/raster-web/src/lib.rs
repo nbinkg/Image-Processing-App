@@ -7,7 +7,9 @@ use web_sys::{WebGl2RenderingContext as Gl, WebGlFramebuffer, WebGlProgram, WebG
 type Result<T> = std::result::Result<T, JsValue>;
 const VS: &str = include_str!("vertex.glsl");
 const TABLE: &str = include_str!("table.glsl");
-const MATRIX: &str = include_str!("matrix.glsl");
+const GRADIENT: &str = concat!(include_str!("sum.glsl"), include_str!("gradient.glsl"));
+const MATRIX: &str = concat!(include_str!("sum.glsl"), include_str!("matrix.glsl"));
+const MONO: &str = concat!(include_str!("sum.glsl"), include_str!("thresholds.glsl"));
 const TEX: u32 = Gl::TEXTURE_2D;
 
 #[wasm_bindgen]
@@ -15,18 +17,16 @@ pub fn cpu(data: &mut [u8], chain: &[f64]) -> Result<()> {
     if data.len() % 4 != 0 {
         return Err("RGBA length".into());
     }
-    for pass in chain.chunks_exact(13) {
-        let id = pass[0] as u32;
-        let args = match id {
-            3 => &pass[1..3],
-            7 => &pass[1..7],
-            5 => &pass[1..5],
-            _ => &pass[1..],
-        };
-        compile(id, args).ok_or("unsupported CPU pass")?.apply(data);
-    }
-    if chain.len() % 13 != 0 {
-        return Err("descriptor length".into());
+    let mut rest = chain;
+    while !rest.is_empty() {
+        let header = rest.get(..2).ok_or("missing descriptor")?;
+        let n = header[1] as usize;
+        rest = &rest[2..];
+        let (args, next) = rest.split_at_checked(n).ok_or("descriptor length")?;
+        compile(header[0] as u32, args)
+            .ok_or("unsupported CPU pass")?
+            .apply(data);
+        rest = next;
     }
     Ok(())
 }
@@ -75,19 +75,48 @@ struct Pass {
     last: Vec<f64>,
 }
 
-fn products(m: [f64; 12]) -> Vec<i32> {
-    let mut data = Vec::with_capacity(12 * 256 * 4);
+// Q60 matches the existing matrix add. Products are exact on this
+// lattice for admitted weights. Round thresholds upward, never the pixel.
+fn digits(value: f64) -> [i32; 4] {
+    let v = value * 1024.;
+    let high = v.floor();
+    let rest = (v - high) * 33554432.;
+    [
+        high as i32,
+        rest.floor() as i32,
+        (rest.fract() * 33554432.).ceil() as i32,
+        0,
+    ]
+}
+fn products<const N: usize>(m: [f64; N]) -> Vec<i32> {
+    let mut data = Vec::with_capacity(N * 256 * 4);
     for coeff in m {
         for i in 0..256 {
-            let v = coeff * (i as f64) * 1024.;
-            let high = v.floor();
-            let rest = (v - high) * 33554432.;
-            data.extend([
-                high as i32,
-                rest.floor() as i32,
-                (rest.fract() * 33554432.) as i32,
-                0,
-            ]);
+            data.extend(digits(coeff * i as f64));
+        }
+    }
+    data
+}
+fn mono_table(m: raster_core::Mono) -> Vec<i32> {
+    // Flip both signs for a negative divisor. The transfer now increases
+    // monotonically. Find the first binary64 value per code by evaluating
+    // the CPU operation itself, including its two divisions and tint.
+    let sign = m.divisor.signum();
+    let mut data = products(m.weights.map(|v| sign * v));
+    for k in 0..3 {
+        data.extend([0; 4]);
+        for code in 1..=255 {
+            let mut lo = 0;
+            let mut hi = 2048f64.to_bits();
+            while hi - lo > 1 {
+                let mid = lo + (hi - lo) / 2;
+                if m.channel(sign * f64::from_bits(mid), k) >= code {
+                    hi = mid;
+                } else {
+                    lo = mid;
+                }
+            }
+            data.extend(digits(f64::from_bits(hi)));
         }
     }
     data
@@ -164,8 +193,10 @@ impl Device {
         }
         gl.active_texture(Gl::TEXTURE1);
         let (shader, format, rows) = match (id, revision) {
+            (11, 2) if p.starts_with(&[0., 1.]) => (GRADIENT, Gl::RGBA32I, 4),
+            (14, 2) => (MONO, Gl::RGBA32I, 6),
             (7, 2) if p.get(5) == Some(&1.) => (include_str!("levels.glsl"), Gl::R8UI, 1021),
-            (3, 1) | (7, 2) | (5, 2) => (TABLE, Gl::R8UI, 3),
+            (2, 2) | (3, 1) | (7, 2) | (5, 2) => (TABLE, Gl::R8UI, 3),
             (6, 1) if p.iter().all(|v| *v == 0. || v.abs() >= 1. / 128.) => {
                 (MATRIX, Gl::RGBA32I, 12)
             }
@@ -211,10 +242,22 @@ impl Device {
                         Gl::UNSIGNED_BYTE,
                         Some(&t),
                     )?,
-                Op::Matrix(m) => {
-                    let v = products(m);
+                Op::Hue(_) => return Err("CPU pass".into()),
+                op => {
+                    let v = match op {
+                        Op::Gradient(colors, _, _) => {
+                            let mut v = products([0.2126, 0.7152, 0.0722]);
+                            for rgb in colors.chunks_exact(3) {
+                                v.extend([rgb[0] as i32, rgb[1] as i32, rgb[2] as i32, 0])
+                            }
+                            v
+                        }
+                        Op::Matrix(m) => products(m),
+                        Op::Mono(m) => mono_table(m),
+                        _ => unreachable!(),
+                    };
                     let a = Int32Array::from(&v[..]);
-                    gl.tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_array_buffer_view(TEX,0,0,0,256,12,Gl::RGBA_INTEGER,Gl::INT,Some(&a))?;
+                    gl.tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_array_buffer_view(TEX,0,0,0,256,rows,Gl::RGBA_INTEGER,Gl::INT,Some(&a))?;
                 }
             }
             pass.last = p.to_vec();

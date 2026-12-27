@@ -1,15 +1,58 @@
 //! Straight RGBA8 point operations. One rounding boundary per graph layer.
+mod curves;
 pub enum Op {
+    Gradient(Box<[u8; 768]>, f64, f64),
+    Hue([f64; 4]),
+    Mono(Mono),
     Levels(Vec<u8>),
     Table(Box<[u8; 768]>),
     Matrix([f64; 12]),
 }
 
+#[derive(Clone, Copy)]
+pub struct Mono {
+    pub weights: [f64; 3],
+    pub divisor: f64,
+    powers: Option<[f64; 3]>,
+}
+impl Mono {
+    pub fn channel(&self, sum: f64, k: usize) -> u8 {
+        // White uses the original multiply then divide, even near a half code.
+        let code = match self.powers {
+            None => sum * 255. / 255. / self.divisor,
+            Some(p) => 255. * (sum / (255. * self.divisor)).clamp(0., 1.).powf(p[k]),
+        };
+        code.round_ties_even() as u8
+    }
+}
 pub fn compile(id: u32, p: &[f64]) -> Option<Op> {
     if !p.iter().all(|x| x.is_finite()) {
         return None;
     }
     match id {
+        11 if p.len() == 770 => {
+            let mut colors = Box::new([0; 768]);
+            for (byte, v) in colors.iter_mut().zip(&p[2..]) {
+                *byte = *v as u8;
+            }
+            Some(Op::Gradient(colors, p[0], p[1]))
+        }
+        2 => Some(Op::Table(curves::table(p)?)),
+        // The host supplies cos, sin/sqrt(3) using the same libm as the UI.
+        4 if p.len() == 4 => Some(Op::Hue(p.try_into().ok()?)),
+        14 if p.len() == 6 => {
+            let weights = [p[0], p[1], p[2]];
+            let divisor = p[0] + p[1] + p[2];
+            if divisor == 0. {
+                return None;
+            }
+            let powers = (p[3..] != [255.; 3]).then(|| [p[3], p[4], p[5]].map(|v| 2. - v / 255.));
+            Some(Op::Mono(Mono {
+                weights,
+                divisor,
+                powers,
+            }))
+        }
         3 if p.len() == 2 && p[1] > 0. => {
             let gain = 2_f64.powf(p[0] / p[1]);
             let mut tab = Box::new([0; 768]);
@@ -62,6 +105,41 @@ pub fn compile(id: u32, p: &[f64]) -> Option<Op> {
 impl Op {
     pub fn apply(&self, bytes: &mut [u8]) {
         match self {
+            Self::Gradient(colors, shift, repeat) => {
+                for px in bytes.chunks_exact_mut(4) {
+                    let y = 0.2126 * px[0] as f64 + 0.7152 * px[1] as f64 + 0.0722 * px[2] as f64;
+                    let phase = y / 255. * repeat + shift;
+                    let t = if phase > 0.999 && (phase - phase.round()).abs() < 0.001 {
+                        1.
+                    } else {
+                        phase - phase.floor()
+                    };
+                    let j = 3 * ((t * 256.) as usize).min(255);
+                    px[..3].copy_from_slice(&colors[j..j + 3]);
+                }
+            }
+            Self::Hue([cos, sin, scale, invert]) => {
+                for px in bytes.chunks_exact_mut(4) {
+                    let (r, g, b) = (px[0] as f64, px[1] as f64, px[2] as f64);
+                    let y = 0.299 * r + 0.587 * g + 0.114 * b;
+                    let m = (r + g + b) / 3.;
+                    let anchor = if *invert != 0. { 255. - y } else { y };
+                    for (k, (v, d)) in [(r, g - b), (g, b - r), (b, r - g)].into_iter().enumerate()
+                    {
+                        px[k] = (anchor + scale * (m + (v - m) * cos + d * sin - y))
+                            .round_ties_even() as u8;
+                    }
+                }
+            }
+            Self::Mono(m) => {
+                for px in bytes.chunks_exact_mut(4) {
+                    let w = m.weights;
+                    let sum = w[0] * px[0] as f64 + w[1] * px[1] as f64 + w[2] * px[2] as f64;
+                    for (k, x) in px[..3].iter_mut().enumerate() {
+                        *x = m.channel(sum, k)
+                    }
+                }
+            }
             Self::Levels(t) => {
                 for px in bytes.chunks_exact_mut(4) {
                     let l = (px[0] as usize + 2 * px[1] as usize + px[2] as usize) * 256;
@@ -103,6 +181,18 @@ mod tests {
         let mut a = [1, 3, 17, 1, 255, 128, 64, 255];
         compile(5, &[-0.5, 0., -1., 1.]).unwrap().apply(&mut a);
         assert_eq!(a, [1, 3, 0, 1, 128, 128, 0, 255]);
+    }
+    #[test]
+    fn coupled_ties() {
+        let mut px = [211, 61, 161, 128];
+        compile(4, &[1., 0., 1.4, 0.]).unwrap().apply(&mut px);
+        assert_eq!(px, [248, 39, 178, 128]);
+        let mut px = [200, 55, 255, 1];
+        compile(14, &[0.3, 0.59, 0.11, 255., 255., 255.])
+            .unwrap()
+            .apply(&mut px);
+        assert_eq!(px, [120, 120, 120, 1]);
+        assert!(compile(14, &[1., -1., 0., 255., 255., 255.]).is_none());
     }
     #[test]
     fn bounds() {

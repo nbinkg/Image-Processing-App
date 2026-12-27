@@ -6,6 +6,7 @@ import { sha, png } from "./paper.js";
 import { assertReceipt } from "./series.js";
 import { rasterState, verifySolo } from "./solo119.js";
 import { build, settings, chart } from "./contract141.js";
+import { catalog } from "../../app/src/recipes.js";
 import { graph, layer } from "../../app/src/graph.js";
 import { render } from "../../app/src/render.js";
 const json = (path) => JSON.parse(fs.readFileSync(path));
@@ -205,5 +206,62 @@ export async function reuse156(ids) {
           7,
           i,
         );
+  if (ids.includes(11)) {
+    for (const tag of [
+      "add",
+      "colors",
+      "edit",
+      "four",
+      "hold",
+      "holdCombo",
+      "modes",
+      "repeat",
+      "seams",
+      "white",
+    ]) {
+      await load(
+        "solo119-11-" + tag,
+        (r) => {
+          assert.equal(r.target.id, 11);
+          return graph([layer(11, rasterState(r.target).params)]);
+        },
+        11,
+      );
+    }
+  }
+  if (ids.includes(2)) {
+    await load(
+      "slot136-n",
+      (r) => {
+        const panel = r.readback.panels[r.target.ids[0]];
+        assert.deepEqual(
+          [
+            panel.radio,
+            panel.numbers[0],
+            panel.controls[0].text,
+            r.readback.maskCount,
+          ],
+          [["0"], 100, "Blend\nNormal", 0],
+        );
+        const l = structuredClone(
+          catalog
+            .flatMap((c) => c.node.layers)
+            .find((l) => l.slot === "sd85c544c8523"),
+        );
+        l.params.ApplyMode = "Normal";
+        assert.equal(l.params.Interpolation, "Natural");
+        const knots = ["Master", "Red", "Green", "Blue"].flatMap((key) =>
+          l.params[key].flatMap(([x, y]) => [x, 100 - y]),
+        );
+        const actual = panel.points
+          .flat()
+          .map((x) => +parseFloat(x).toFixed(2));
+        assert.equal(knots.length, actual.length);
+        assert.ok(knots.every((x, i) => Math.abs(actual[i] - x) < 0.011));
+        return graph([l]);
+      },
+      2,
+    );
+  }
   return all;
 }

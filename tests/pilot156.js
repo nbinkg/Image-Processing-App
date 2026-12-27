@@ -1,4 +1,5 @@
 // Strict opt-in gate. A CPU fallback never satisfies a required GPU case.
+import { mixed, nested, workerUnion, chains, transfers } from "./tone157.js";
 import { createServer } from "vite";
 import { chromium } from "playwright";
 import { execFileSync } from "node:child_process";
@@ -9,11 +10,12 @@ import { layer, graph, mask } from "../app/src/graph.js";
 import { catalog } from "../app/src/recipes.js";
 import { supports, pilot, wasmChain } from "../app/src/pilot.js";
 import { render } from "../app/src/render.js";
+import { core } from "../app/src/core.js";
 import { tone } from "../app/src/tone.js";
 import { operatorFlags } from "../app/src/graph.js";
 import { reopen } from "./operators/contract.js";
 import { reuse156 } from "../scripts/capture/reuse156.js";
-const ids = [5, 6, 3, 7],
+const ids = [5, 6, 3, 7, 4, 14, 2, 11],
   start = performance.now();
 const report = { states: [], native: [], fallback: [], consumers: [], raw: 0 };
 const file = process.env.RASTER_PROOF;
@@ -42,7 +44,12 @@ const native = (data, ops) =>
   execFileSync(
     (process.env.CARGO_TARGET_DIR || "target") + "/release/examples/compare",
     ops.map((o) => [o.id, ...o.values].join(",")),
-    { input: data, maxBuffer: 1 << 24 },
+    {
+      input: data,
+      maxBuffer: 1 << 24,
+      timeout: 10000,
+      env: { ...process.env, RASTER_INPUT_BYTES: String(data.byteLength) },
+    },
   );
 const expected = (s, g) => render(s, g).data;
 const browser = await chromium.launch({ channel: "chrome" });
@@ -97,7 +104,7 @@ try {
   const cap = (s) => ({ ...s, max: 16384 });
   const raw = pilot("wasm");
   assert.ok(!raw.error);
-  async function check(tag, s, g, admit = true) {
+  async function check(tag, s, g, admit = true, expectedPaths) {
     const ref = expected(s, g),
       hash = sha(ref);
     const ops = g.layers.map((l) => supports(l, cap(s)));
@@ -135,23 +142,36 @@ try {
         }),
       );
     }
-    for (const [k, backend] of [
-      [1, "WASM"],
-      [2, "WebGL2"],
-    ]) {
-      const passes = v.traces[k].filter((x) => x.backend === backend);
-      assert.equal(
-        passes.length,
-        Number(admit),
-        tag + " " + JSON.stringify(v.traces[k]),
+    for (const k of [1, 2]) {
+      const passes = v.traces[k];
+      const accelerated = passes.filter((p) =>
+        ["WebGL2", "WASM"].includes(p.backend),
       );
-      if (k === 2 && admit) {
-        const tr = passes[0];
-        assert.equal(tr.reads, 1);
-        assert.equal(tr.uploads, 1);
-        assert.ok(!/unknown|software|swiftshader/i.test(tr.renderer));
-        if (ops.every(Boolean))
-          assert.equal(tr.id, ops.map((o) => o.id).join("/"));
+      const target =
+        k === 2 && !ops.some((o) => o?.wasmOnly) ? "WebGL2" : "WASM";
+      const expected =
+        expectedPaths?.[k - 1] ??
+        (admit
+          ? [
+              target +
+                ":" +
+                ops
+                  .filter(Boolean)
+                  .map((o) => o.id)
+                  .join("/"),
+            ]
+          : []);
+      assert.deepEqual(
+        accelerated.map((p) => p.backend + ":" + p.id),
+        expected,
+        tag + JSON.stringify(passes),
+      );
+      assert.ok(!passes.some((p) => p.hit || p.backend === "fallback"));
+      for (const p of accelerated) {
+        const gl = p.backend === "WebGL2";
+        assert.equal(p.reads, +gl);
+        assert.equal(p.uploads, +gl);
+        if (gl) assert.ok(!/unknown|software|swiftshader/i.test(p.renderer));
       }
     }
     report[admit ? "states" : "fallback"].push({
@@ -164,6 +184,18 @@ try {
     five = layer(5),
     six = layer(6);
   const cases = [
+    layer(11),
+    layer(11, { Shift: -0.19, Repeat: 2 }),
+    layer(2),
+    layer(4, { Hue: 20, PreserveLightness: false }),
+    layer(4, { Hue: 0, Saturation: 1.4 }),
+    layer(4, { Hue: -120, Saturation: 0 }),
+    layer(4, { Hue: 27, Saturation: 5, InvertColors: true }),
+    layer(14),
+    layer(14, { Red: -1, Green: 0, Blue: 0.5, Tint: "#fa0082" }),
+    layer(14, { Red: 1, Green: -0.5, Blue: 0.25 }),
+    layer(14, { Red: 0.001 }),
+
     layer(7),
     layer(7, { Gamma: 4, LumaOnly: true }),
     layer(3),
@@ -183,10 +215,16 @@ try {
   for (const [i, l] of cases.entries()) {
     const alpha = source(259, 13, true),
       op = supports(l, cap(alpha));
-    const buf = tone(l.id, alpha.data, alpha.width, alpha.height, {
-      ...l.params,
-      ...operatorFlags(l),
-    });
+    const buf = (l.id === 2 ? core : tone)(
+      l.id,
+      alpha.data,
+      alpha.width,
+      alpha.height,
+      {
+        ...l.params,
+        ...operatorFlags(l),
+      },
+    );
     assert.equal(sha(native(alpha.data, [op])), sha(buf), "native raw " + i);
     assert.equal(sha(wasmChain(alpha.data, [op])), sha(buf));
     report.raw++;
@@ -200,6 +238,10 @@ try {
   ].entries())
     await check("order-" + i, s, graph(p));
   for (const l of [
+    layer(4, { PreserveLightness: false, InvertColors: true }),
+    layer(14, { Normalize: false }),
+    layer(14, { Red: 1, Green: -1, Blue: 0 }),
+    ...[4, 14].map((id) => layer(id, {}, { archived: true })),
     layer(7, { Invert: true }),
     layer(3, { Reinhard: true }),
     layer(3, { GamutMapping: 0.2 }),
@@ -214,6 +256,11 @@ try {
     layer(5, {}, { masks: [mask()] }),
   ])
     await check("unsupported-" + report.fallback.length, s, graph([l]), false);
+  for (const id of ids) {
+    const unknown = { ...layer(id), operatorVersion: 99 };
+    assert.equal(supports(unknown, cap(s)), null);
+    assert.throws(() => expected(s, graph([unknown])), /unsupported layer/);
+  }
   const old = structuredClone(five);
   delete old.operatorVersion;
   await check("old", s, reopen(graph([old])), false);
@@ -251,6 +298,7 @@ try {
         slot: l.slot,
         id: l.id,
         eligible: !!supports(l, cap(s)),
+        gpu: !!supports(l, cap(s)) && !supports(l, cap(s)).wasmOnly,
         saved: sha(expected(s, saved)),
       });
     }
@@ -269,11 +317,74 @@ try {
     ],
   ].entries())
     await check(
-      "rollback-" + i,
+      "half-tie-" + i,
       { width: 1, height: 1, data: new Uint8ClampedArray([...rgb, 255]) },
       graph([l]),
-      false,
+      true,
     );
+  const mid = layer(4, { Saturation: 1.4 });
+  await check("gpu-wasm-gpu", s, mixed(), true, [
+    ["WASM:2/4/14/11"],
+    ["WebGL2:2", "WASM:4", "WebGL2:14/11"],
+  ]);
+  for (const l of [
+    layer(14, { Normalize: false }),
+    layer(4, {}, { opacity: 0.55 }),
+    layer(4, {}, { archived: true }),
+    layer(2, { ApplyMode: "Color" }),
+    layer(11, { Interpolation: "sRGB" }),
+  ]) {
+    await check("cpu-split-" + l.id, s, graph([five, l, six]), true, [
+      ["WASM:5", "WASM:6"],
+      ["WebGL2:5", "WebGL2:6"],
+    ]);
+  }
+  for (const id of [2, 4, 11, 14]) {
+    const old = layer(id);
+    delete old.operatorVersion;
+    await check("unmarked-" + id, s, reopen(graph([old])), false);
+  }
+  const a = nested(),
+    b = nested(0.24);
+  await check("nested", s, a, true, [
+    ["WASM:3", "WASM:5/6", "WASM:7"],
+    ["WebGL2:3", "WebGL2:5/6", "WebGL2:7"],
+  ]);
+  const checks = await page.evaluate(
+    async ({ s, a, b, g }) => {
+      const { run, input, gpu, PrefixCache } = window.test;
+      const x = input(s),
+        cache = new PrefixCache();
+      const series = [];
+      for (const q of [a, b, a, a]) series.push(await run(x, q, gpu, cache));
+      const epoch = gpu.namespace;
+      const before = await run(x, g, gpu);
+      const split = structuredClone(g);
+      split.layers[1].params.Saturation = 0.86;
+      const edit = await run(x, split, gpu);
+      const after = await run(x, g, gpu);
+      return { series, before, edit, after, same: epoch === gpu.namespace };
+    },
+    { s: pack(s), a, b, g: graph([five, mid, six]) },
+  );
+  assert.notEqual(checks.series[0].hash, checks.series[1].hash);
+  for (const [i, g] of [a, b, a, a].entries()) {
+    const result = checks.series[i];
+    assert.equal(result.hash, sha(expected(s, g)));
+    if (i) assert.ok(result.profile.some((p) => p.hit));
+  }
+  assert.ok(checks.series[1].profile.filter((p) => p.hit).length >= 2);
+  assert.deepEqual(chains(checks.series[1].profile), ["WebGL2:7"]);
+  assert.deepEqual(chains(checks.series[3].profile), []);
+  assert.ok(checks.same);
+  assert.equal(checks.before.hash, checks.after.hash);
+  assert.notEqual(checks.before.hash, checks.edit.hash);
+  for (const r of [checks.before, checks.edit, checks.after]) {
+    transfers(r.profile);
+    assert.deepEqual(chains(r.profile), ["WebGL2:5", "WASM:4", "WebGL2:6"]);
+    assert.ok(r.profile.every((p) => !p.compiles));
+  }
+  report.nested = checks;
   const paths = await page.evaluate(
     async ({ s, g }) => {
       const { run, input, gpu, wasm, Device, PrefixCache } = window.test;
@@ -350,6 +461,13 @@ try {
   assert.equal(paths.hit.profile[0].hit, true);
   assert.equal(paths.other.profile[0].backend, "WASM");
   report.recovery = paths;
+  if (process.argv.includes("--union")) {
+    const at = performance.now();
+    report.union = await workerUnion(page, [
+      ...new Set(report.consumers.map((c) => c.ref)),
+    ]);
+    report.union.ms = performance.now() - at;
+  }
   report.ms = performance.now() - start;
   if (file) fs.writeFileSync(file, JSON.stringify(report, null, 2));
   console.log({

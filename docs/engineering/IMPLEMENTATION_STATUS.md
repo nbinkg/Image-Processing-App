@@ -197,3 +197,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP156 · Backend thử nghiệm
 
 [Báo cáo](../../qa/v101/capture156.md) · [Ledger](../../qa/v101/ledger156.json). Rust core và adapter WebGL2 cho #5/#6/#3/#7 theo nhánh, bật qua URL, mặc định JS. #4 và #14 HOLD do làm tròn. Đã so 43 preset sau mở lại, 24 PNG web/offline, hai build byte-identical trên cùng máy. 321 test JS, 2 Rust và 27 bước local đạt. Không thêm kết luận native toàn preset hoặc CI cho patch.
+
+## CAP157 · Color/Tone
+
+[Báo cáo](../../qa/v101/capture157.md) · [Ledger](../../qa/v101/ledger157.json). Chuỗi WebGL2 tự tách trước lớp chỉ chạy WASM. Trong 96 preset liên quan, 82 thực thi GPU trên fixture Chrome M3 Max và 12 chỉ đi JS. Đã xác minh nested group, graph cũ, 42 download và 27 bước local. Shader #4 còn HOLD. WASM riêng sửa cuối stack chậm hơn JS ở benchmark đã đo. Chưa đổi mặc định hoặc chạy CI trên patch.

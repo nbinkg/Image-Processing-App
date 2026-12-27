@@ -13,6 +13,7 @@ const srv = await preview({
   build: { outDir: "../dist" },
   preview: { host: "127.0.0.1" },
 });
+const family = process.argv.includes("--tone");
 const rows = [],
   count = process.env.SHORT ? 2 : 20;
 const stats = (values) => {
@@ -51,10 +52,23 @@ try {
         name: "bench156.png",
         data: "data:image/png;base64," + bytes.toString("base64"),
       };
-    const g = graph([
-      layer(5, {}, { uid: "start" }),
-      layer(6, {}, { uid: "end" }),
-    ]);
+    const g = graph(
+      family
+        ? [
+            layer(14, {}, { uid: "start" }),
+            layer(2, {
+              Master: [
+                [0, 0],
+                [50, 43],
+                [100, 100],
+              ],
+            }),
+            layer(4, { Hue: 27, Saturation: 1.09 }),
+            layer(11),
+            layer(5, {}, { uid: "end" }),
+          ]
+        : [layer(5, {}, { uid: "start" }), layer(6, {}, { uid: "end" })],
+    );
     const doc = Buffer.from(JSON.stringify(pack(g, source)));
     const expected = sha(render({ width, height, data }, g).data);
     for (const backend of ["js", "wasm", "webgl2"]) {
@@ -126,14 +140,19 @@ try {
           expectedBackend,
           JSON.stringify(first),
         );
+        if (family && backend === "webgl2")
+          assert.deepEqual(
+            first.p.map((p) => p.backend + ":" + p.id),
+            ["WebGL2:14/2", "WASM:4", "WebGL2:11/5"],
+          );
         const sets = [];
         for (const [uid, field, b] of [
-          ["start", "Red", 0.4],
-          ["end", "RR", -0.5],
+          ["start", "Red", family ? 0.3 : 0.4],
+          ["end", family ? "Red" : "RR", family ? 0.4 : -0.5],
         ]) {
           await page.click(
             '.layer[data-path="' +
-              (uid === "start" ? 0 : 1) +
+              (uid === "start" ? 0 : g.layers.length - 1) +
               '"] [data-op=select]',
             { timeout: 2500 },
           );
@@ -180,6 +199,10 @@ try {
           );
           for (const r of samples) {
             assert.ok(!r.worker.draft);
+            if (family) {
+              assert.equal(r.worker.p.at(-1).backend, expectedBackend);
+              assert.ok(!r.worker.p.some((p) => p.backend === "fallback"));
+            }
             assert.ok(
               r.worker.p.some((x) => x.backend === expectedBackend) ||
                 r.worker.p.some((x) => x.hit),

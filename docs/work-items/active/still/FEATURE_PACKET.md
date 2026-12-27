@@ -323,3 +323,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP156 · Rust/WASM + WebGL2 opt-in
 
 [Phạm vi và kiểm chứng](../../../../qa/v101/capture156.md). #5, #6, #3 và #7 đạt nội bộ trên các nhánh đủ điều kiện. #4 và #14 giữ JS. 65 ca tăng tốc, 101 fallback, 24 PNG thực và 27 bước tích hợp local đạt. 25 receipt cũ, không thêm native. Giữ mặc định JS và schema cũ.
+
+## CAP157 · Color/Tone
+
+[Bằng chứng](../../../../qa/v101/capture157.md). #2 Natural/Normal, #11 OKLCH và #14 Normalize đã vào backend thử theo nhánh. #4 v2 đi WASM, shader còn HOLD. 96 preset Worker khớp JS trên fixture, 42 PNG web/offline qua kiểm giải mã. 36 native receipt dùng lại, không nghiệm thu thêm toàn preset. 27 bước local đạt. Giữ JS mặc định.

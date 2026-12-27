@@ -1,4 +1,5 @@
 // Opt-in only. No backend state in serialized layers or in the recipe resolver.
+import { gradient } from "./tone.js";
 import { operatorFlags } from "./graph.js";
 import { Device, cpu, initSync } from "./generated/raster_web.js";
 import { binary, build } from "./generated/bytes.js";
@@ -44,6 +45,97 @@ export function supports(
   const p = l.params,
     id = l.id,
     revision = l.operatorVersion ?? 1;
+  if (
+    id === 11 &&
+    revision === 2 &&
+    operatorFlags(l)?.gradientTable &&
+    Number.isFinite(p.Shift) &&
+    Number.isFinite(p.Repeat)
+  ) {
+    // Reuse the inspector's OKLCH palette. Only this 1D table is host-side.
+    const stops = p.Stops.length
+      ? p.Stops
+      : [p.Shadows, p.Middle, p.Highlights].map((color, i) => ({
+          color,
+          at: [0, p.Pivot, 1][i],
+          mode: p.Mode,
+          mid: 0.5,
+        }));
+    const sample = gradient(stops, p.Interpolation, true);
+    const values = [p.Shift, p.Repeat];
+    for (let i = 0; i < 256; i++)
+      for (let c = 0; c < 3; c++) values.push(sample(i / 256, c));
+    return {
+      id,
+      revision,
+      values,
+      variant: "gradient",
+      wasmOnly: p.Shift !== 0 || p.Repeat !== 1,
+    };
+  }
+  if (
+    id === 2 &&
+    revision === 2 &&
+    p.ApplyMode === "Normal" &&
+    p.Interpolation === "Natural"
+  ) {
+    const values = [];
+    for (const pts of [p.Master, p.Red, p.Green, p.Blue]) {
+      if (
+        !Array.isArray(pts) ||
+        pts.length < 2 ||
+        pts.length > 256 ||
+        pts.some(
+          ([x, y], i) =>
+            !Number.isFinite(x + y) || (i > 0 && x <= pts[i - 1][0]),
+        )
+      )
+        return null;
+      values.push(pts.length, ...pts.flat());
+    }
+    return { id, revision, values, variant: "natural" };
+  }
+  if (
+    id === 4 &&
+    revision === 2 &&
+    operatorFlags(l)?.hueAxis &&
+    [p.Hue, p.Saturation].every(Number.isFinite)
+  ) {
+    const a = (p.Hue % 360) * (Math.PI / 180);
+    return {
+      id,
+      revision,
+      values: [
+        Math.cos(a),
+        Math.sin(a) / Math.sqrt(3),
+        p.PreserveLightness ? p.Saturation : -p.Saturation,
+        +p.InvertColors,
+      ],
+      variant: "axis",
+      wasmOnly: true,
+    };
+  }
+  if (
+    id === 14 &&
+    revision === 2 &&
+    operatorFlags(l)?.monoTintPower &&
+    /^#[a-f0-9]{6}$/i.test(p.Tint)
+  ) {
+    const weights = [p.Red, p.Green, p.Blue];
+    if (weights.every((x) => Number.isFinite(x) && x >= -1 && x <= 2))
+      return {
+        id,
+        revision,
+        values: [
+          ...weights,
+          ...p.Tint.slice(1)
+            .match(/../g)
+            .map((s) => parseInt(s, 16)),
+        ],
+        variant: "mono",
+        wasmOnly: weights.some((x) => x !== 0 && Math.abs(x) < 1 / 128),
+      };
+  }
   if (
     id === 3 &&
     l.operatorVersion === undefined &&
@@ -109,11 +201,16 @@ export function supports(
   return null;
 }
 export function wasmChain(data, passes) {
-  const chain = new Float64Array(passes.length * 13);
-  passes.forEach(({ id, values }, i) => {
-    chain[13 * i] = id;
-    chain.set(values, 13 * i + 1);
-  });
+  const chain = new Float64Array(
+    passes.reduce((n, p) => n + 2 + p.values.length, 0),
+  );
+  let at = 0;
+  for (const { id, values } of passes) {
+    chain[at++] = id;
+    chain[at++] = values.length;
+    chain.set(values, at);
+    at += values.length;
+  }
   const out = data.slice();
   cpu(new Uint8Array(out.buffer, out.byteOffset, out.byteLength), chain);
   return out;
@@ -173,9 +270,13 @@ export function pilot(mode) {
     run(list, index, data, width, height, profile) {
       if (failed) return null;
       const passes = [];
+      let useGL;
       for (let i = index; i < list.length; i++) {
         const op = supports(list[i], { width, height, max });
         if (!op) break;
+        const eligible = gpu && !op.wasmOnly;
+        if (passes.length && useGL !== eligible) break;
+        useGL = eligible;
         passes.push(op);
       }
       if (!passes.length) return null;
@@ -185,7 +286,7 @@ export function pilot(mode) {
         n = data.byteLength;
       const stats = {
         id: passes.map((p) => p.id).join("/"),
-        backend: gpu ? "WebGL2" : "WASM",
+        backend: useGL ? "WebGL2" : "WASM",
         renderer,
         uploads: 0,
         reads: 0,
@@ -200,7 +301,7 @@ export function pilot(mode) {
       try {
         if (api.error) throw Error(api.error);
         let result;
-        if (gpu) {
+        if (useGL) {
           if (gl.isContextLost()) throw Error("context lost");
           device ??= new Device(gl);
           if (timer && pending.length < 4) {
@@ -224,7 +325,15 @@ export function pilot(mode) {
             stats.compiles += flags & 1;
             if (flags & 2)
               stats.paramsBytes +=
-                p.id === 6 ? 49152 : p.variant === "luma" ? 261376 : 768;
+                p.id === 11
+                  ? 16384
+                  : p.id === 14
+                    ? 24576
+                    : p.id === 6
+                      ? 49152
+                      : p.variant === "luma"
+                        ? 261376
+                        : 768;
           }
           if (q) {
             gl.endQuery(timer.TIME_ELAPSED_EXT);

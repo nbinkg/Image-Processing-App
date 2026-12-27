@@ -7,6 +7,7 @@ import { chromium } from "playwright";
 import { sha, png } from "../scripts/capture/paper.js";
 import { graph, layer, pack, unpack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
+import { mixed, nested, chains, transfers } from "./tone157.js";
 import { chart } from "../scripts/capture/contract141.js";
 const t = performance.now(),
   image = chart(),
@@ -25,6 +26,14 @@ const cases = [
     layer(3, { Exposure: 1.47 }),
     layer(7, { LumaOnly: true, Gamma: 4 }),
     layer(5),
+    layer(6),
+  ],
+  nested().layers,
+  mixed().layers,
+  [
+    layer(14),
+    layer(4, { Saturation: 1.4 }),
+    layer(11, { Shift: 0.28, Repeat: 3 }),
     layer(6),
   ],
 ];
@@ -83,7 +92,14 @@ try {
       await page.goto(url);
       await ready();
       for (const [i, layers] of cases.entries()) {
-        layers.forEach((l, j) => (l.uid = "case-" + i + "-" + j));
+        function setIds(nodes, base) {
+          nodes.forEach((l, j) => {
+            l.uid = base + "-" + j;
+            if (l.layers) setIds(l.layers, l.uid);
+            if (l.masks) setIds(l.masks, l.uid + "-mask");
+          });
+        }
+        setIds(layers, "case-" + i);
         const name = "order" + i + ".png",
           g = graph(layers);
         await open(
@@ -107,6 +123,17 @@ try {
               : "WASM"
             : "CPU";
         assert.equal(paths[0].backend, expected, JSON.stringify(paths));
+        transfers(paths);
+        if (backend === "webgl2" && i >= 4) {
+          assert.deepEqual(
+            chains(paths),
+            [
+              ["WebGL2:3", "WebGL2:5/6", "WebGL2:7"],
+              ["WebGL2:2", "WASM:4", "WebGL2:14/11"],
+              ["WebGL2:14", "WASM:4/11", "WebGL2:6"],
+            ][i - 4],
+          );
+        }
         const saved = JSON.parse(await dl("#save"));
         saved.source.name = "saved" + i + ".png";
         await open(Buffer.from(JSON.stringify(saved)), saved.source.name);
@@ -128,22 +155,31 @@ try {
       }
       await click("[data-tool=explore]");
       await click("#effects");
-      await click("[data-key=e5]");
-      await ready();
-      assert.deepEqual((await read()).layers.at(-1).params, layer(5).params);
-      const red = page
-        .locator('input[type=number][data-field="params.Red"]')
-        .first();
-      await red.fill("-0.5");
-      await red.press("Enter");
-      await ready();
-      assert.equal((await read()).layers.at(-1).params.Red, -0.5);
-      await click("[data-op=reset]");
-      await ready();
-      assert.deepEqual((await read()).layers.at(-1).params, layer(5).params);
-      await click("#undo");
-      await ready();
-      assert.equal((await read()).layers.at(-1).params.Red, -0.5);
+      for (const [id, key, value] of [
+        [5, "Red", -0.5],
+        [4, "Saturation", 1.4],
+        [14, "Red", -0.245],
+        [11, "Shift", 0.28],
+        [2, null, null],
+      ]) {
+        await click("[data-key=e" + id + "]");
+        await ready();
+        assert.deepEqual((await read()).layers.at(-1).params, layer(id).params);
+        if (!key) continue;
+        const field = page
+          .locator('input[type=number][data-field="params.' + key + '"]')
+          .first();
+        await field.fill(String(value));
+        await field.press("Enter");
+        await ready();
+        assert.equal((await read()).layers.at(-1).params[key], value);
+        await click("[data-op=reset]");
+        await ready();
+        assert.deepEqual((await read()).layers.at(-1).params, layer(id).params);
+        await click("#undo");
+        await ready();
+        assert.equal((await read()).layers.at(-1).params[key], value);
+      }
       assert.deepEqual(errors, []);
       console.log(web ? "web" : "offline", backend, rows.length);
       await page.close();

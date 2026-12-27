@@ -22,7 +22,7 @@
     "proxy": "02dea6f1f2d635f5aeb1fa7893b66220e158cbfad7b5b81213e3f7e802f8898e",
     "accelerate": "bf4e349be3af9a4071a5460814b58e227989d2a65ae10dc18db9dea3ad0b0d7a",
     "gpu": "a17312a7036aca0a043a436e40a0cd2b2b16c6f0b2fca6c3bb158f84a6aa22aa",
-    "pilot": "a9f34b751ad40c72c78a1a47922189cf65ffd6893bab8bbb6b0ae2458e3b5989"
+    "pilot": "9321feb4f5c83cca77aaf2c2261bc130e882cb415b2f6324148ecc7b126e813c"
   },
   "rust": {
     "Cargo.lock": "975ee7497d8f3d9fd101247e2e29cf25b0fd4ce48a035bc4ad9b1f3482449417",
@@ -30,13 +30,17 @@
     "rust-toolchain.toml": "7d9611a374ad9a48a535a61752e593d787918f1af0bbfe233f7f286a0bc42eeb",
     "scripts/wasm.js": "b8de0ba1e48dc00c08f4d121c526c2b53eede4e349e4398d0ee90227fd0966e3",
     "rust/raster-core/Cargo.toml": "8e36e1bc0daaaafe0242c33381bd624d1dc925d2509d5ac6b1dd2366b81ea6fe",
-    "rust/raster-core/examples/compare.rs": "1eb67a0933f16e19f027a2032d2b83ae815a06c3960d68845bc1569e3ebd322a",
-    "rust/raster-core/src/lib.rs": "03161fdf4dba631c2729cf0ac6853f4e0c7e922f6baf122012e78335bf264ee5",
+    "rust/raster-core/examples/compare.rs": "c5050be4fea36b4a40d8c2b16de85ceef6cd4ca9c341a61c8c04ad734a4152d8",
+    "rust/raster-core/src/curves.rs": "5e102c37b9236b9b94503ba1ff6ffa00bdd728371f3bf6aa964e66b46677cc7f",
+    "rust/raster-core/src/lib.rs": "0397f3e941e59f86df28e27a1888efc1c9ba61f9a4094b5b9254701e881ff9b9",
     "rust/raster-web/Cargo.toml": "df9dee8aeecd6ab8aa4762afba4852f411386fcc5dff05623a65c8d15466d176",
+    "rust/raster-web/src/gradient.glsl": "57e5ec8f2021211e1e46e8f1b2bc160415871a05cc37194d1ea4ae5df7db9be7",
     "rust/raster-web/src/levels.glsl": "8f3875fd338452e00a63ae77ffd4bf85c7f728b5d995d7f4f693a1ffaf106fac",
-    "rust/raster-web/src/lib.rs": "9237e6ad8b5f042acd2b438ffceb1968421a387cfb23978b98e6a9e62cbd3818",
-    "rust/raster-web/src/matrix.glsl": "f1b814718abe9e96769d17e1fab21bd7b79b4cc5c31bd113947b68b097f7022d",
+    "rust/raster-web/src/lib.rs": "a12a8e77598f59bd959a2b6d9e4865381978c5f19d83779d02eee83f2c4d7458",
+    "rust/raster-web/src/matrix.glsl": "eecb3ca25312de69a99368929ed32fd19548301db4804136d5705e2c4297dcbb",
+    "rust/raster-web/src/sum.glsl": "9c935dcc6be5bd692e79db8fdc9d86fd5ed9ba2036f58242fe162e7c748a774d",
     "rust/raster-web/src/table.glsl": "4ec80cc7ef7599962780dd1fa17df79f5f8bacefa6a642b26deff000426c2834",
+    "rust/raster-web/src/thresholds.glsl": "99fc76628583fb40b6244f06776571e01dc5827eaaa78285ab3144077b468fa2",
     "rust/raster-web/src/vertex.glsl": "805bc27d531efbdd6dab050a2213db5fdb5895f29ead0387a3e6330aa6c5ff85"
   },
   "observedKnots": "561c09534464409c2c02a6a64e6332d9767e6e59cfb758ebba243e58e20b9c75",
@@ -53,5 +57,5 @@
     "reference": "BLOCKED_REFERENCE",
     "holdout": "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
   },
-  "frozenAt": "2026-12-27T19:38:19.826Z"
+  "frozenAt": "2026-12-27T20:40:20.969Z"
 }
