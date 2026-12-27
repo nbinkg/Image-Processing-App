@@ -606,7 +606,23 @@ function vignette(d, w, h, p, blend) {
   }
   return out;
 }
+// Normalized Monochrome v2. Tint shapes midtones while keeping both
+// endpoints neutral. Keep the weighted value fractional until RGB output.
+function normalizedTint(d, p) {
+  const out = d.slice();
+  const divisor = 255 * (p.Red + p.Green + p.Blue);
+  const powers = rgb(p.Tint).map((v) => 2 - v / 255);
+  for (let i = 0; i < d.length; i += 4) {
+    const m = clamp(
+      (p.Red * d[i] + p.Green * d[i + 1] + p.Blue * d[i + 2]) / divisor,
+    );
+    for (let k = 0; k < 3; k++) out[i + k] = 255 * m ** powers[k];
+  }
+  return out;
+}
 function composeTone(id, d, w, h, p, base, assets, blend) {
+  if (id === 14 && p.monoTintPower && p.Tint.toLowerCase() !== "#ffffff")
+    return normalizedTint(d, p);
   if (id === 20 && p.portraGrain) return portraGrain(d, w, h, p);
   if (id === 25 && p.linearVignette) return vignette(d, w, h, p, blend);
   if (id === 76 && (p.correlatedNoise || p.noiseTransfer))

@@ -153,3 +153,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ### CAP145 · VHS xám
 
 [Báo cáo](../../qa/v101/capture145.md) · [Ledger](../../qa/v101/ledger145.json). Cùng graph solo, 2 PNG chart và 1 ảnh thật. Sửa cách lấy mẫu trong phép thử QA chưa giải thích được cả hai profile cạnh. Không promote hoặc thay bản dựng. Đã kiểm 8 cặp PNG Chrome và 30 phép so graph cũ. Nhánh màu và preset đầy đủ chưa nghiệm thu.
+
+### CAP146 · Monochrome #14
+
+[Báo cáo](../../qa/v101/capture146.md) · [Ledger](../../qa/v101/ledger146.json). V2 dùng đường cong từng kênh cho Tint khi Normalize bật và tổng trọng số khác 0. Grunge và Cotton khớp RGBA ngoài watermark. Photo Booth solo lệch tối đa 1 mã. Sáu factory đổi ảnh trên fixture, không đổi project đã lưu. Chi phí trung vị tăng 3,96 ms trên ảnh 480×640. Chưa xác minh full preset hoặc Normalize tắt với hãng.

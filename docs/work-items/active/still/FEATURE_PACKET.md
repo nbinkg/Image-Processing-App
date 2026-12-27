@@ -279,3 +279,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ### CAP145 · VHS xám
 
 [Đối chứng](../../../../qa/v101/capture145.md). 15 preview chart và 5 preview ảnh thật ổn định trên hai nền ở 0:00.2. Ba PNG native cho thấy sai khác lấy mẫu khi Sharpening 0. Mô hình QA cải thiện viền nhưng tương phản chưa đạt, giữ HOLD. 12 test, 30 lượt mở graph và 8 cặp PNG web/offline đạt nội bộ.
+
+### CAP146 · Monochrome
+
+[Đối chứng](../../../../qa/v101/capture146.md). V2 sửa Tint khi Normalize bật. Hai chart solo ROI_EXACT, ảnh thật Photo Booth đạt thị giác. Không tự nâng graph cũ. 10 test, 40 ca mở lại consumer, 30 ca look khóa và 10 cặp PNG trình duyệt đạt.
