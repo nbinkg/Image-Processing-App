@@ -18,6 +18,7 @@ export function scanPass(l, w, h, assets, max = 16384) {
     p.Fit === "Fill" &&
     p.Zoom === 1 &&
     p.Angle === 0 &&
+    !p.MapAxis &&
     Number.isFinite(p.Amount) &&
     p.Amount >= 0 &&
     p.Amount <= 10 &&

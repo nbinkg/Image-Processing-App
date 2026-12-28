@@ -6972,13 +6972,12 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "25-ui3",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Scale": 36,
+      "Source": "Scan",
+      "Scan": "stock:sha256:23a2c73bdf10b1d0b0cac948d925bbc5f85577f3724d1b15caf1d63bcde99562",
       "Mix": 0.3,
       "InternalBlend": "Hard Light",
-      "Source": "Fibres",
-      "Seed": 4840,
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
@@ -6990,31 +6989,26 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP164_PANEL",
+      "Scan": "CAP164_PANEL",
+      "Mix": "CAP164_PANEL",
+      "InternalBlend": "CAP164_PANEL",
+      "Fit": "CAP164_PANEL",
+      "Zoom": "CAP164_PANEL",
+      "Rotation": "CAP164_PANEL",
+      "KeyEnabled": "CAP164_PANEL",
+      "Key": "CAP164_PANEL",
+      "Tolerance": "CAP164_PANEL",
+      "Softness": "CAP164_PANEL",
+      "Despill": "CAP164_PANEL",
+      "Matte": "CAP164_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m97f6a968b116",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s6850e65466bc": {
      "slot": "s6850e65466bc",
@@ -7835,69 +7829,100 @@
      "id": 44,
      "operator": "effect:displacement",
      "instance": "29-ui3",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Fibres",
-      "Scale": 36,
-      "Amount": 6,
-      "Seed": 4840
+      "Map": "Scan",
+      "Scan": "stock:sha256:23a2c73bdf10b1d0b0cac948d925bbc5f85577f3724d1b15caf1d63bcde99562",
+      "Fit": "Tile",
+      "Zoom": 1,
+      "MapAxis": "X",
+      "Amount": 0.27,
+      "Angle": 0,
+      "MapBlur": 0,
+      "MapCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ]
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP164_PANEL",
+      "Scan": "CAP164_PANEL",
+      "Fit": "CAP164_PANEL",
+      "Zoom": "CAP164_PANEL",
+      "MapAxis": "CAP164_PANEL",
+      "Amount": "CAP164_PANEL",
+      "Angle": "CAP164_PANEL",
+      "MapBlur": "CAP164_PANEL",
+      "MapCurve": "CAP164_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m97f6a968b116",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sb044ed4a92ee": {
      "slot": "sb044ed4a92ee",
      "id": 44,
      "operator": "effect:displacement",
      "instance": "29-ui2",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Fibres",
-      "Scale": 36,
-      "Amount": 3,
-      "Seed": 4840
+      "Map": "Scan",
+      "Scan": "stock:sha256:23a2c73bdf10b1d0b0cac948d925bbc5f85577f3724d1b15caf1d63bcde99562",
+      "Fit": "Fill",
+      "Zoom": 1,
+      "MapAxis": "Y",
+      "Amount": 1.52,
+      "Angle": 0,
+      "MapBlur": 0,
+      "MapCurve": [
+       [
+        0,
+        52.68
+       ],
+       [
+        100,
+        40.18
+       ]
+      ]
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP164_PANEL",
+      "Scan": "CAP164_PANEL",
+      "Fit": "CAP164_PANEL",
+      "Zoom": "CAP164_PANEL",
+      "MapAxis": "CAP164_PANEL",
+      "Amount": "CAP164_PANEL",
+      "Angle": "CAP164_PANEL",
+      "MapBlur": "CAP164_PANEL",
+      "MapCurve": "CAP164_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m97f6a968b116",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sda3843f191c6": {
      "slot": "sda3843f191c6",
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "29-ui1",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Source": "Fibres",
-      "Scale": 36,
+      "Source": "Scan",
+      "Scan": "stock:sha256:23a2c73bdf10b1d0b0cac948d925bbc5f85577f3724d1b15caf1d63bcde99562",
       "Mix": 1,
       "InternalBlend": "Hard Light",
-      "Seed": 4840,
       "Fit": "Tile",
       "Zoom": 1,
       "Rotation": 0,
@@ -7906,34 +7931,41 @@
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "Low": 0.1339,
+      "High": 0.9821,
+      "Shoulder": 0.5,
+      "UnderLow": 0.7277,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.4732
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP164_PANEL",
+      "Scan": "CAP164_PANEL",
+      "Mix": "CAP164_PANEL",
+      "InternalBlend": "CAP164_PANEL",
+      "Fit": "CAP164_PANEL",
+      "Zoom": "CAP164_PANEL",
+      "Rotation": "CAP164_PANEL",
+      "KeyEnabled": "CAP164_PANEL",
+      "Key": "CAP164_PANEL",
+      "Tolerance": "CAP164_PANEL",
+      "Softness": "CAP164_PANEL",
+      "Despill": "CAP164_PANEL",
+      "Matte": "CAP164_PANEL",
+      "Low": "CAP164_PANEL",
+      "High": "CAP164_PANEL",
+      "Shoulder": "CAP164_PANEL",
+      "UnderLow": "CAP164_PANEL",
+      "UnderHigh": "CAP164_PANEL",
+      "UnderShoulder": "CAP164_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m97f6a968b116",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     }
    }
   },

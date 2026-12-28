@@ -69,11 +69,15 @@ test("75 verified stock bindings, project roundtrip, reset and nested visibility
     .flatMap((x) => x.node.layers)
     .filter((x) => x.id === 75);
   assert.equal(nodes.length, 66);
-  // Independent of factoryScan: CAP129/132/134/135/142/149/155/161/163 approvals.
+  // Independent of factoryScan: CAP129/132/134/135/142/149/155/161/163/164 approvals.
   // Pink's v5 key lives directly in the recipe, not in mixSlots.
   const lines =
     "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c";
+  const fibres =
+    "23a2c73bdf10b1d0b0cac948d925bbc5f85577f3724d1b15caf1d63bcde99562";
   const approved = [
+    [4, fibres, ["s8355f3b1b2fd"]],
+    [6, fibres, ["sda3843f191c6"]],
     [
       4,
       "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",

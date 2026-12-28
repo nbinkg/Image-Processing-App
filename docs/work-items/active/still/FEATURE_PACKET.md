@@ -359,3 +359,7 @@ Gate catalog trên ba ảnh và ba phiên bản kiểm đủ 143 preset, 142 b�
 ## CAP163 · Đối chứng trước migration và stock Receipt Scans
 
 Trên baseline 6abac9c, đối chiếu HTML thật của CAP155 3fa1386 cho 286 graph và 858 lượt mở lại trên ba ảnh. Chỉ fresh Smudged Scan đổi có chủ đích từ CAP161. Nam đã duyệt Echo. Giữ độ phân giải export Gameboy. Đã xác minh 12-ui10 ở hai mức Zoom trên chart và ảnh, chuyển fresh từ Dust sang JPEG đã có và nhánh v6 giữ mềm ngưỡng trên. Kiểm 65 graph × 3 fixture, project cũ giữ RGBA, 12 PNG tải thật khớp web/offline, 327 unit và 27 lệnh tích hợp local qua sau khi phục hồi fixture CAP110, không đổi golden. [Báo cáo và giới hạn](../../../../qa/v101/capture163.md). Full Receipt Scans chưa có reference cùng state. Không phát hành.
+
+### CAP164 · Tích hợp một stock đã xác minh
+
+Đã đối chiếu 25-ui3 và 29-ui1/2/3 trên chart và ảnh thật. Bản mới chỉ thay các slot fresh trên. Một JPEG trong mỗi build, kiểm SHA file và bitmap. 195 lượt mở graph cũ không đổi, kiểm 18 PNG tải thật, fallback CPU giữa hai đoạn tăng tốc và 27 bước workflow local. Quyền phân phối được Nam xác nhận cho 30 nhóm SHA. Thiếu đối chứng toàn preset, 77-ui4 và 87-ui3/5 chờ frame ổn định. [Bằng chứng và cách tái lập](../../../../qa/v101/capture164.md). Không phát hành.

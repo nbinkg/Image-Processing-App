@@ -9,11 +9,14 @@ const brush =
   "2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b";
 const crumpled =
   "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d";
+const fibres =
+  "23a2c73bdf10b1d0b0cac948d925bbc5f85577f3724d1b15caf1d63bcde99562";
 const creases =
     "af41349de4b49a36d0eb35dc45e65ba52c647e90ace155f769a11caa9f1025d5",
   grain = "70b4ef779ecd26794e00b8c6efc2df2b136749cb8f73034cec5ae9fbf309f976";
 const prefix = "stock:sha256:";
 export const crumpledScan = prefix + crumpled;
+export const fibreScan = prefix + fibres;
 export const brushScan = prefix + brush;
 export const displacementPaper = prefix + paper;
 export const scanHashes = Object.freeze({ paper, crumpled, flecks });
@@ -27,6 +30,7 @@ export const mixFiles = Object.freeze({
   [creases]: Object.freeze({ width: 4240, height: 3083 }),
   [grain]: Object.freeze({ width: 4240, height: 2770 }),
   [crumpled]: Object.freeze({ width: 4240, height: 2832 }),
+  [fibres]: Object.freeze({ width: 4240, height: 3480 }),
   [brush]: Object.freeze({ width: 1254, height: 1254, ext: "png" }),
 });
 export const mixFile = (sha) => sha + "." + (mixFiles[sha].ext ?? "jpg");
@@ -50,6 +54,8 @@ export const pairedScans = Object.freeze({
   s3bdfc5d0d269: Object.freeze({ sha: grain }),
 });
 export const mixSlots = Object.freeze({
+  s8355f3b1b2fd: Object.freeze({ sha: fibres }),
+  sda3843f191c6: Object.freeze({ sha: fibres }),
   s4f5c52f94d06: Object.freeze({ sha: dust }),
   s97b0f3ed0421: Object.freeze({ sha: dust }),
   s85490c7f2701: Object.freeze({ sha: flecks }),
@@ -68,6 +74,18 @@ export const mixSlots = Object.freeze({
 });
 export const stockRevision = 4;
 export function stockVersion(p) {
+  // The softened upper source gate continues beyond its midpoint.
+  // Keep the texture's independently measured low ramp on this Tile path.
+  if (
+    p.Scan === fibreScan &&
+    p.Fit === "Tile" &&
+    p.InternalBlend === "Hard Light" &&
+    p.BlendIf === "Luminance" &&
+    p.High < 1 &&
+    p.Shoulder > 0 &&
+    p.UnderShoulder > 0
+  )
+    return 6;
   // CAP163. The source high handle is a soft midpoint, not a cutoff.
   // v6 retains the Tile sampler and separates the hard texture gate.
   if (

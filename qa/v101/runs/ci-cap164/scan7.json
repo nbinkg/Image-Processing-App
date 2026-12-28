@@ -1,0 +1,157 @@
+{
+  "browser": "159.0.8154.113",
+  "decoded": "2048x2048",
+  "target": "256x256",
+  "results": [
+    {
+      "i": 0,
+      "phase": "off",
+      "ms": 0.8000000007450581,
+      "cacheBytes": 0,
+      "profile": [],
+      "probe": 255
+    },
+    {
+      "i": 0,
+      "phase": "first",
+      "ms": 18.5,
+      "cacheBytes": 262144,
+      "profile": [
+        {
+          "id": 75,
+          "ms": 18.299999998882413,
+          "backend": "CPU"
+        }
+      ],
+      "probe": 250
+    },
+    {
+      "i": 0,
+      "phase": "warm",
+      "ms": 0,
+      "cacheBytes": 262144,
+      "profile": [
+        {
+          "id": 75,
+          "hit": true,
+          "depth": 1
+        }
+      ],
+      "probe": 250
+    },
+    {
+      "i": 0,
+      "phase": "replacement",
+      "ms": 16.699999999254942,
+      "cacheBytes": 524288,
+      "profile": [
+        {
+          "id": 75,
+          "ms": 16.59999999962747,
+          "backend": "CPU"
+        }
+      ],
+      "probe": 85
+    },
+    {
+      "i": 1,
+      "phase": "off",
+      "ms": 0.19999999925494194,
+      "cacheBytes": 0,
+      "profile": [],
+      "probe": 255
+    },
+    {
+      "i": 1,
+      "phase": "first",
+      "ms": 15.099999999627471,
+      "cacheBytes": 262144,
+      "profile": [
+        {
+          "id": 75,
+          "ms": 14.900000000372529,
+          "backend": "CPU"
+        }
+      ],
+      "probe": 250
+    },
+    {
+      "i": 1,
+      "phase": "warm",
+      "ms": 0,
+      "cacheBytes": 262144,
+      "profile": [
+        {
+          "id": 75,
+          "hit": true,
+          "depth": 1
+        }
+      ],
+      "probe": 250
+    },
+    {
+      "i": 1,
+      "phase": "replacement",
+      "ms": 14.599999999627471,
+      "cacheBytes": 524288,
+      "profile": [
+        {
+          "id": 75,
+          "ms": 14.5,
+          "backend": "CPU"
+        }
+      ],
+      "probe": 85
+    },
+    {
+      "i": 2,
+      "phase": "off",
+      "ms": 0.2999999988824129,
+      "cacheBytes": 0,
+      "profile": [],
+      "probe": 255
+    },
+    {
+      "i": 2,
+      "phase": "first",
+      "ms": 14.400000000372529,
+      "cacheBytes": 262144,
+      "profile": [
+        {
+          "id": 75,
+          "ms": 14.299999998882413,
+          "backend": "CPU"
+        }
+      ],
+      "probe": 250
+    },
+    {
+      "i": 2,
+      "phase": "warm",
+      "ms": 0.10000000149011612,
+      "cacheBytes": 262144,
+      "profile": [
+        {
+          "id": 75,
+          "hit": true,
+          "depth": 1
+        }
+      ],
+      "probe": 250
+    },
+    {
+      "i": 2,
+      "phase": "replacement",
+      "ms": 15.799999998882413,
+      "cacheBytes": 524288,
+      "profile": [
+        {
+          "id": 75,
+          "ms": 15.799999998882413,
+          "backend": "CPU"
+        }
+      ],
+      "probe": 85
+    }
+  ]
+}

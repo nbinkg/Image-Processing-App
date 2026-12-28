@@ -231,3 +231,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP163 · Baseline CAP155 và Receipt Scans
 
 [Gate](../../qa/v101/capture163.md) · [Ledger](../../qa/v101/ledger163.json) · [Asset queue](../../qa/v101/assets163.csv). CAP155 → CAP162 giữ 858/858 lượt mở lại và 285/286 graph fresh trên ba fixture. Smudged Scan là thay đổi có chủ đích. CAP163 chỉ chuyển fresh Receipt Scans 12-ui10 sang Scan v6. Solo PASS thị giác ở 1,46 và 1,92, không tăng stock bytes. Còn 42 Layer Mix, 11 Displacement và 11 Texture Blur procedural. 327/327 unit, 12/12 PNG Save/Open, full gate local qua. CI #69 SUCCESS chỉ áp dụng CAP162.
+
+## CAP164 · Scan dùng chung cho Pencil Drawing và Scribble
+
+[Đối chứng](../../qa/v101/capture164.md) · [Ledger](../../qa/v101/ledger164.json) · [Inventory](../../qa/v101/assets164.csv). Bốn slot fresh dùng một JPEG 23a2c73b… đúng hash, #75 v4/v6 và #44 v3 với trục X/Y tùy chọn. 8 PNG solo qua đánh giá 1:1, chưa có đối chứng full preset. 195/195 lượt graph cũ giữ RGBA, 18 PNG web/offline khớp. 329 test Node, 10 Rust và 27 bước local qua sau khi bổ sung MapAxis vào kiểm tra factory. CI #70 chỉ cho baseline CAP163. Còn 60 slot procedural, tách quyền phân phối đã xác nhận khỏi byte, state và outcome. Không đổi backend mặc định.

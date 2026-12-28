@@ -1,6 +1,7 @@
 import {
   brushScan,
   crumpledScan,
+  fibreScan,
   displacementPaper,
   knownMix,
   stockRevision,
@@ -198,7 +199,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
     return {};
   const brush = params?.Scan === brushScan;
   const version =
-    (brush || params?.Scan === crumpledScan) &&
+    (brush || params?.Scan === crumpledScan || params?.Scan === fibreScan) &&
     id === 44 &&
     params.Map === "Scan"
       ? 3
@@ -655,6 +656,10 @@ export function validate(g) {
               (k === "UnresolvedTone" || k === "ToneIndex") &&
               !(l.params.UnresolvedTone && l.params.ToneIndex) &&
               l.params[k] === 7) ||
+            (l.id === 44 &&
+              l.operatorVersion === 3 &&
+              k === "MapAxis" &&
+              ["X", "Y"].includes(l.params[k])) ||
             (l.id === 44 &&
               l.operatorVersion === 3 &&
               k === "MapBlur" &&

@@ -135,11 +135,16 @@ for (const { ref, id } of [...specs, ...recipes]) {
         // serialized parameters have no inspector visibility predicate.
         const internal = {
           24: ["ToneIndex", "UnresolvedTone"],
-          44: ["MapBlur"],
+          44: ["MapBlur", "MapAxis"],
           65: ["TextureInfluence"],
           75: ["UnderShoulder", "SourceLowSoftness"],
         };
         assert.ok(internal[l.id]?.includes(k), `${ref} / ${l.slot} / ${k}`);
+        if (k === "MapAxis") {
+          assert.equal(l.operatorVersion, 3);
+          assert.equal(l.params.Map, "Scan");
+          assert.ok(["X", "Y"].includes(f.value));
+        }
         assert.deepEqual(f.value, l.params[k]);
         f.gate = "ENGINE_ONLY";
       }

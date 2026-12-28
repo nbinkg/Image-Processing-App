@@ -746,7 +746,7 @@ function scanPaper(d, w, h, p) {
 
 // XY displacement reads one quantized, curved luminance field. Both
 // components are proportions of the canvas, not lengths in source pixels.
-// Angle is Raster's optional rotation of the normalized (1,1) vector.
+// Rotate the measured map direction. Omitted axis keeps historical XY.
 function scanXY(d, w, h, p, scan) {
   if (!scan) throw Error("Relink scan");
   const sample = p.field
@@ -755,8 +755,10 @@ function scanXY(d, w, h, p, scan) {
     table = Uint8Array.from(transfer(p.MapCurve), Math.round),
     cos = Math.cos(p.Angle * rad),
     sin = Math.sin(p.Angle * rad),
-    dx = (cos - sin) * w * 0.1 * p.Amount,
-    dy = (cos + sin) * h * 0.1 * p.Amount,
+    axisX = p.MapAxis === "Y" ? 0 : 1,
+    axisY = p.MapAxis === "X" ? 0 : 1,
+    dx = (cos * axisX - sin * axisY) * w * 0.1 * p.Amount,
+    dy = (sin * axisX + cos * axisY) * h * 0.1 * p.Amount,
     out = d.slice();
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {

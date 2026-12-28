@@ -6,12 +6,26 @@ import { resolve } from "node:path";
 import assert from "node:assert/strict";
 import { sha, png, digest } from "../scripts/capture/paper.js";
 import { catalog } from "../app/src/recipes.js";
-import { pack, graph, unpack } from "../app/src/graph.js";
+import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
+import { chains, transfers } from "./tone157.js";
+const stock = process.argv.includes("--stock164");
+const solo = [
+  "s8355f3b1b2fd",
+  "sda3843f191c6",
+  "s2dadd61d5e41",
+  "sb044ed4a92ee",
+].map((slot) =>
+  catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
+);
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
-  count = extended ? 6 : 4,
-  dir = extended ? ".private/cap163/" : ".private/cap162/",
+  count = stock ? 9 : extended ? 6 : 4,
+  dir = stock
+    ? ".private/cap164/"
+    : extended
+      ? ".private/cap163/"
+      : ".private/cap162/",
   rows = [];
 const b = await chromium.launch({ channel: "chrome" }),
   s = await preview({
@@ -24,11 +38,10 @@ try {
     const page = await b.newPage({ viewport: { width: 1440, height: 920 } });
     page.on("dialog", (d) => d.accept());
     await page.context().setOffline(!web);
-    await page.goto(
-      web
-        ? s.resolvedUrls.local[0]
-        : pathToFileURL(resolve("Raster.html")).href,
-    );
+    const url = web
+      ? s.resolvedUrls.local[0]
+      : pathToFileURL(resolve("Raster.html")).href;
+    await page.goto(url);
     const ready = (name) =>
       page.waitForFunction(
         (n) =>
@@ -68,8 +81,16 @@ try {
       return fs.readFileSync(await f.path());
     };
     for (let i = 0; i < count; i++) {
-      const f =
-        i === 0
+      const backend = stock
+        ? ["js", "wasm", "webgl2"][Math.max(i - 6, 0)]
+        : "js";
+      if (backend !== "js") {
+        await page.goto(url + "?rasterBackend=" + backend);
+        await ready();
+      }
+      const f = stock
+        ? ".private/capture/stock164-25/raster-photo118.png"
+        : i === 0
           ? file(0)
           : i === 3
             ? ".private/capture/dither117-blind/raster-blind117.png"
@@ -78,16 +99,26 @@ try {
         bytes = fs.readFileSync(f),
         name = "src" + i + ".png",
         n = structuredClone(
-          catalog.find(
-            (x) =>
-              x.ref ===
-              "preset:" +
-                (i === 0
-                  ? "echo"
-                  : i >= 4
-                    ? "receipt scans"
-                    : "gameboy camera"),
-          ).node,
+          stock
+            ? i < 4
+              ? solo[i]
+              : i < 6
+                ? catalog.find(
+                    (r) =>
+                      r.ref ===
+                      "preset:" + (i === 4 ? "pencil drawing" : "scribble"),
+                  ).node
+                : null
+            : catalog.find(
+                (x) =>
+                  x.ref ===
+                  "preset:" +
+                    (i === 0
+                      ? "echo"
+                      : i >= 4
+                        ? "receipt scans"
+                        : "gameboy camera"),
+              ).node,
         );
       let uid = 0;
       const ids = (l) => {
@@ -95,13 +126,16 @@ try {
         l.layers?.forEach(ids);
         l.masks?.forEach(ids);
       };
-      if (i === 4) {
+      if (!stock && i === 4) {
         n.layers = n.layers.filter((l) => l.slot === "s4f5c52f94d06");
         assert.equal(n.layers.length, 1);
       }
-      ids(n);
-      if (i === 2) n.layers[0].enabled = false;
-      const g = graph([n]),
+      const nodes = n
+        ? [n]
+        : [layer(5), ...structuredClone(solo.slice(1)).reverse(), layer(6)];
+      nodes.forEach(ids);
+      if (!stock && i === 2) n.layers[0].enabled = false;
+      const g = graph(nodes),
         doc = pack(g, {
           name,
           data: "data:image/png;base64," + bytes.toString("base64"),
@@ -109,6 +143,22 @@ try {
       await open(Buffer.from(JSON.stringify(doc)));
       const saved = JSON.parse(await dl("#save"));
       assert.deepEqual(unpack(saved).g, g);
+      if (stock) {
+        assert.ok(!JSON.stringify(saved).includes("data:image/jpeg;base64,"));
+        if (i < 4) {
+          await page.click("[data-op=reset]");
+          await ready();
+          const changed = unpack(JSON.parse(await dl("#save"))).g.layers[0];
+          assert.deepEqual(
+            changed.params,
+            resetOperator(structuredClone(n)).params,
+          );
+          assert.equal(changed.operatorVersion, n.operatorVersion);
+          await page.click("#undo");
+          await ready();
+          assert.deepEqual(unpack(JSON.parse(await dl("#save"))).g, g);
+        }
+      }
       saved.source.name = "reopened" + name;
       await open(Buffer.from(JSON.stringify(saved)));
       const data = await page.locator("#result").evaluate((c) => c.toDataURL());
@@ -123,6 +173,20 @@ try {
         png(Buffer.from(data.split(",")[1], "base64"), width, height).data,
       );
       assert.equal(visible, rgba);
+      if (stock && i >= 6) {
+        const trace = JSON.parse(paths),
+          name = { webgl2: "WebGL2", wasm: "WASM", js: "CPU" }[backend];
+        transfers(trace);
+        assert.deepEqual(chains(trace), [
+          name + ":5",
+          "CPU:44",
+          "CPU:44",
+          "CPU:75",
+          name + ":6",
+        ]);
+        if (i > 6)
+          assert.equal(rgba, rows.find((r) => r.i === 6 && r.web === web).rgba);
+      }
       if (!web)
         assert.equal(rows.find((row) => row.web && row.i === i).rgba, rgba);
       fs.writeFileSync(dir + (web ? "web" : "offline") + i + ".png", buf);
@@ -139,6 +203,23 @@ try {
         visible,
       });
       console.log(web, i, rgba.slice(0, 12));
+    }
+    if (stock) {
+      await page.click("#clear");
+      await page.click("[data-tool=explore]");
+      await page.click("#effects");
+      for (const id of [44, 75]) {
+        await page.fill("#query", "");
+        await page
+          .locator("[data-key=e" + id + "]")
+          .first()
+          .click();
+        await ready();
+        const n = unpack(JSON.parse(await dl("#save"))).g.layers.at(-1);
+        assert.equal(n.id, id);
+        assert.equal(n.operatorVersion, layer(id).operatorVersion);
+        assert.equal(n.params.Scan, "");
+      }
     }
     await page.close();
   }
