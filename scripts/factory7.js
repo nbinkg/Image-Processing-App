@@ -137,9 +137,23 @@ for (const { ref, id } of [...specs, ...recipes]) {
           24: ["ToneIndex", "UnresolvedTone"],
           44: ["MapBlur", "MapAxis"],
           65: ["TextureInfluence"],
-          75: ["UnderShoulder", "SourceLowSoftness"],
+          75: [
+            "UnderShoulder",
+            "SourceLowSoftness",
+            "SourceHighSoftness",
+            "TextureLowSoftness",
+            "TextureHighSoftness",
+          ],
         };
         assert.ok(internal[l.id]?.includes(k), `${ref} / ${l.slot} / ${k}`);
+        if (l.id === 75 && k.endsWith("Softness")) {
+          const high = k.endsWith("HighSoftness");
+          const side = k.startsWith("Texture") ? "Under" : "";
+          assert.equal(l.params.Source, "Scan");
+          assert.ok([4, 5, 6, 7].includes(l.operatorVersion));
+          assert.equal(l.params[side + (high ? "High" : "Low")], high ? 1 : 0);
+          assert.ok(Number.isFinite(f.value) && f.value >= 0 && f.value <= 0.5);
+        }
         if (k === "MapAxis") {
           assert.equal(l.operatorVersion, 3);
           assert.equal(l.params.Map, "Scan");

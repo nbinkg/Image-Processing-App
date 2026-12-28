@@ -26,6 +26,42 @@ const folded =
   "6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863";
 const dustLines =
   "968ba8d0f94ae828af4796ebc122c39e6bfaea7382af166d1875c28eb4558bf1";
+const stockae33117b =
+  "ae33117be52cfeeb61c291f88bf9d03113098ce462b29a12591e7ded0b0aae0a";
+const stock90ba82e6 =
+  "90ba82e635439ca56e1de72f7f85b5c663c5cdeecae55017ab3c7b613c369a6a";
+export const blackPaperSHA =
+  "3734d902c7f310a159992a98c241184b0ccd8fc2b263c56c3adb879c9bec4601";
+const stock1ba5f73e =
+  "1ba5f73e3d6af0c6949bec3099b2cb9d89ceb9ee0bfb6ac364be63ac17984696";
+const stock61c60475 =
+  "61c60475e81e8b28bdee1734c8e8f423d3fd41cdd433680f0a6570fa817bcca4";
+const stockd9a362b8 =
+  "d9a362b8383aa62e40ceecd3a06ad8853850afcf059854ed0435e22ed962e61a";
+const stock4ec7b67c =
+  "4ec7b67c4003e1ecf41e935bb1cac669851a2f9d5c49f36c4f24848f8926c3b7";
+const stock9a66e99f =
+  "9a66e99f42bd55c0ce7e6fd5f224cd8a804a18149ffaac22c6ed55b4f39af94d";
+const stockd7904b81 =
+  "d7904b81428e3a4bb1aec4bcbc5303fa13dae938b6b41dce42815748d0e2e3c0";
+const stockeed90e51 =
+  "eed90e51c7f4d61bdf4685cbcce858715d325219bac3903a6cc5462695f4520b";
+const stock3d9782aa =
+  "3d9782aa08b0b72e96154e0b7ccc31c04bd3d65b63f9ff3c351a034b9b004806";
+const stock57856f2b =
+  "57856f2baad17a65faf4decd75d5cb8b62c84e0fa5c120c7d048357600e51f0c";
+const stocke53e5079 =
+  "e53e50794585493a7dd05bbc8608da865c2c232e1a9877902404c428f07784d1";
+const stock12cd7345 =
+  "12cd734503f0220674fdcd22fbbd46ec4119a102145208913c3afc941958dc2f";
+const stock982ad1b7 =
+  "982ad1b7ad4c436b1457bf25f47d3b40654848964b2e10eb33ba7e27351da6c6";
+const stockf1cf6d34 =
+  "f1cf6d3456cb269d47354f48120edc8a6a76b13aa8dc5d01ff4ce5621dc03897";
+const stock23296f43 =
+  "23296f43c24fd64a2b57702b8d78f0c9046cffcb32a7a9b25cc20c5eaff4e7d1";
+const stockb2a6c431 =
+  "b2a6c43138f15c9d751e39a9ea13779c90c528ffc85fab23feade5157b5840a4";
 const prefix = "stock:sha256:";
 export const crumpledScan = prefix + crumpled;
 export const fibreScan = prefix + fibres;
@@ -42,6 +78,24 @@ export const mixFiles = Object.freeze({
   [paperGrain]: Object.freeze({ width: 4240, height: 3301 }),
   [folded]: Object.freeze({ width: 4240, height: 2736 }),
   [dustLines]: Object.freeze({ width: 1463, height: 1920 }),
+  [stockae33117b]: Object.freeze({ width: 4240, height: 2828 }),
+  [stock90ba82e6]: Object.freeze({ width: 4240, height: 3061 }),
+  [blackPaperSHA]: Object.freeze({ width: 2782, height: 3840, paper: true }),
+  [stock1ba5f73e]: Object.freeze({ width: 2048, height: 2048, ext: "png" }),
+  [stock61c60475]: Object.freeze({ width: 1920, height: 1585 }),
+  [stockd9a362b8]: Object.freeze({ width: 2048, height: 2048, ext: "png" }),
+  [stock4ec7b67c]: Object.freeze({ width: 2048, height: 2048, ext: "png" }),
+  [stock9a66e99f]: Object.freeze({ width: 3456, height: 4608 }),
+  [stockd7904b81]: Object.freeze({ width: 1531, height: 1920 }),
+  [stockeed90e51]: Object.freeze({ width: 1920, height: 1365 }),
+  [stock3d9782aa]: Object.freeze({ width: 1920, height: 1281 }),
+  [stock57856f2b]: Object.freeze({ width: 1024, height: 1024 }),
+  [stocke53e5079]: Object.freeze({ width: 1920, height: 1247 }),
+  [stock12cd7345]: Object.freeze({ width: 1920, height: 1458 }),
+  [stock982ad1b7]: Object.freeze({ width: 2048, height: 2048, ext: "png" }),
+  [stockf1cf6d34]: Object.freeze({ width: 4096, height: 4096 }),
+  [stock23296f43]: Object.freeze({ width: 4096, height: 4096 }),
+  [stockb2a6c431]: Object.freeze({ width: 3840, height: 2613 }),
   [paper]: Object.freeze({ width: 2048, height: 2048 }),
   [flecks]: Object.freeze({ width: 1920, height: 1282 }),
   [dust]: Object.freeze({ width: 1920, height: 1254 }),
@@ -53,7 +107,10 @@ export const mixFiles = Object.freeze({
   [fibres]: Object.freeze({ width: 4240, height: 3480 }),
   [brush]: Object.freeze({ width: 1254, height: 1254, ext: "png" }),
 });
-export const mixFile = (sha) => sha + "." + (mixFiles[sha].ext ?? "jpg");
+export const mixFile = (sha) =>
+  mixFiles[sha].paper
+    ? "../paper/black-paper-texture.jpg"
+    : sha + "." + (mixFiles[sha].ext ?? "jpg");
 export const mixMime = (sha) =>
   mixFiles[sha].ext === "png" ? "image/png" : "image/jpeg";
 // Bind observed instances, never a material family or a filename.
@@ -80,6 +137,29 @@ export const mixSlots = Object.freeze({
   sfe64fc39cff8: Object.freeze({ sha: folded }),
   sc69b80c4f877: Object.freeze({ sha: dustLines }),
   s1e4c90fa61a6: Object.freeze({ sha: folded }),
+  sf390e396e38a: Object.freeze({ sha: stockae33117b }),
+  s43243017c5b4: Object.freeze({ sha: stockae33117b }),
+  sfe8edd610211: Object.freeze({ sha: stock90ba82e6 }),
+  s810f8370a42d: Object.freeze({ sha: blackPaperSHA }),
+  s840c02ca8d26: Object.freeze({ sha: speckled }),
+  s2a033a8a88a6: Object.freeze({ sha: speckled }),
+  s2befc29a151f: Object.freeze({ sha: stock1ba5f73e }),
+  s72d9574dd10e: Object.freeze({ sha: stock61c60475 }),
+  s00a15e5f7258: Object.freeze({ sha: stock4ec7b67c }),
+  sbf3979b914cb: Object.freeze({ sha: stock9a66e99f }),
+  s03386dcde637: Object.freeze({ sha: stockd7904b81 }),
+  scfaf1030da55: Object.freeze({ sha: fibres }),
+  s1fbb66507630: Object.freeze({ sha: scratches }),
+  s7cabb76e4517: Object.freeze({ sha: fibres }),
+  sb8f87cffed7f: Object.freeze({ sha: stockeed90e51 }),
+  s765921fef228: Object.freeze({ sha: stock3d9782aa }),
+  sdf4d545b3e7f: Object.freeze({ sha: stock57856f2b }),
+  sc364eeba742e: Object.freeze({ sha: stock57856f2b }),
+  s660e20775ffe: Object.freeze({ sha: stocke53e5079 }),
+  sc111ae7fb1cb: Object.freeze({ sha: stock12cd7345 }),
+  sc4e19cc39b5d: Object.freeze({ sha: stock23296f43 }),
+  sece3e156b5af: Object.freeze({ sha: stock57856f2b }),
+  sed4a37ffd52e: Object.freeze({ sha: stock57856f2b }),
   s6850e65466bc: Object.freeze({ sha: scratches }),
   s7f326426295c: Object.freeze({ sha: scratches }),
   s03bc3ff741c0: Object.freeze({ sha: scratches }),
@@ -101,8 +181,39 @@ export const mixSlots = Object.freeze({
   ...pairedScans,
   sd21234c4be32: Object.freeze({ sha: crumpled }),
 });
+// Admission by verified scan and operation, independent of factory identity.
+const scanXY = new Set([
+  prefix + stock90ba82e6,
+  prefix + stockd9a362b8,
+  prefix + fibres,
+  prefix + stock982ad1b7,
+  prefix + stockf1cf6d34,
+]);
+const scanDisc = new Set([prefix + stockf1cf6d34, prefix + stockb2a6c431]);
+const curveScans = new Set([prefix + blackPaperSHA, prefix + stock4ec7b67c]);
+const upperScans = new Set([
+  prefix + stockae33117b,
+  prefix + stock9a66e99f,
+  prefix + fibres,
+  prefix + stock3d9782aa,
+  prefix + stock57856f2b,
+]);
+export const measuredMap = (id, key) =>
+  (id === 44 && scanXY.has(key)) || (id === 65 && scanDisc.has(key));
 export const stockRevision = 4;
 export function stockVersion(p) {
+  if (
+    curveScans.has(p.Scan) &&
+    p.Fit !== "Stretch" &&
+    p.MixCurve?.some(([x, y]) => x !== y)
+  )
+    return 5;
+  if (
+    upperScans.has(p.Scan) &&
+    p.BlendIf === "Luminance" &&
+    ((p.High < 1 && p.Shoulder > 0) || (p.UnderHigh < 1 && p.UnderShoulder > 0))
+  )
+    return 6;
   // v6 keeps the soft upper ramp on the measured texture or source gate.
   if (
     p.BlendIf === "Luminance" &&
@@ -124,8 +235,12 @@ export function stockVersion(p) {
     p.BlendIf === "Luminance" &&
     p.High < 1 &&
     p.Shoulder > 0 &&
-    ((p.Fit === "Fill" && p.InternalBlend === "Overlay" && p.UnderShoulder === 0) ||
-      (p.Fit === "Tile" && p.InternalBlend === "Hard Light" && p.UnderShoulder > 0))
+    ((p.Fit === "Fill" &&
+      p.InternalBlend === "Overlay" &&
+      p.UnderShoulder === 0) ||
+      (p.Fit === "Tile" &&
+        p.InternalBlend === "Hard Light" &&
+        p.UnderShoulder > 0))
   )
     return 6;
   // The softened upper source gate continues beyond its midpoint.
@@ -208,6 +323,14 @@ export async function resolveStock(key, embedded, files) {
   if (!knownMix(key)) throw Error("Unknown stock texture · " + key);
   const asset = embedded ?? files?.[sha];
   if (!asset) throw Error("Missing stock texture · " + key);
+  // Only the built-in worker reference travels by identity. Embedded
+  // assets still need their own byte and digest checks.
+  if (
+    sha === blackPaperSHA &&
+    asset === files?.[sha] &&
+    asset.workerStock === sha
+  )
+    return asset;
   if (!asset.data?.startsWith("data:" + mixMime(sha) + ";base64,"))
     throw Error("Invalid stock texture · " + key);
   const encoded = asset.data.split(",")[1];

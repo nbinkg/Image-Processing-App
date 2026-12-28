@@ -9,6 +9,11 @@ const sources = import.meta.glob("./mix/*.{jpg,png}", {
 export const bundledMix = Object.freeze(
   Object.fromEntries(
     Object.keys(mixFiles).flatMap((sha) => {
+      // Black paper already ships inside the worker for Paper Scan.
+      if (mixFiles[sha].paper)
+        return [
+          [sha, Object.freeze({ name: "Black paper", workerStock: sha })],
+        ];
       const data = sources["./mix/" + mixFile(sha)];
       return data
         ? [

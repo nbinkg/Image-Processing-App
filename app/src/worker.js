@@ -41,7 +41,10 @@ async function bundle({ entry, end, limit = 512 * 1024 * 1024 }) {
 }
 import { preparePaper } from "./paperStock.js";
 import { prepareRiso } from "./risoStock.js";
-import { loadStock } from "./loadStock.js";
+import { blackPaperSHA, resolveStock } from "./mixStock.js";
+const paperKey = "stock:sha256:" + blackPaperSHA;
+let paperAsset;
+import { blackPaper, loadStock } from "./loadStock.js";
 import { pixels, output } from "./io.js";
 import { render, crop, alignDraftPalettes } from "./render.js";
 import { operatorFlags } from "./graph.js";
@@ -154,6 +157,10 @@ const processJob = async ({
     if (!last) throw Error("Missing decoded source");
     await preparePaper(graph.layers, loadStock);
     await prepareRiso(graph.layers, loadStock);
+    if (assets[paperKey]?.workerStock === blackPaperSHA) {
+      paperAsset ??= await resolveStock(paperKey, { data: blackPaper });
+      assets[paperKey] = paperAsset;
+    }
     for (let [key, scan] of scans)
       if (assets[key]?.data !== scan.dataURL) scans.delete(key);
     let decoded = {};

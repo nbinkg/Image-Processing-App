@@ -371,3 +371,7 @@ Trên baseline 6abac9c, đối chiếu HTML thật của CAP155 3fa1386 cho 286 
 ### CAP166 · Texture dùng chung
 
 [Đối chứng CAP166](../../../../qa/v101/capture166.md) ghi kết quả tám slot trên chart và ảnh thật, hai ca HOLD ở ngưỡng sáng. Năm JPEG được nhúng một lần mỗi file ở mỗi bản. Kiểm 195 lượt mở graph cũ không đổi, 16 cặp PNG web/offline và 27/27 bước local sau sửa fixture CAP110/149. Chưa nghiệm thu preset nguyên stack từ các ca solo.
+
+### CAP167 · Đối chứng 49 slot stock còn lại
+
+[Báo cáo và ảnh 1:1](../../../../qa/v101/capture167.md) · [Kết quả từng slot](../../../../qa/v101/ledger167.json). Đã xác minh danh tính cả 49 slot. Nhận 32 slot cho preset áp mới, giữ 17 slot chưa qua kiểm. Không còn ứng viên sẵn sàng chưa thử. Thin Paper Print và Folded Paper đạt trên chart và ảnh thật. Riso Print còn NEAR, sai lệch cấu trúc đầu tiên tại Transform Archived. Bảo toàn 210 phép kiểm graph đã lưu. Đã tải và so 57 cặp PNG web/offline, kiểm chuyển graph và giải phóng cache. Đã chạy 27 bước tích hợp local, sửa ba kỳ vọng cũ và chạy lại đúng ba file (19/19), tiếp tục gate từ bước kiểm factory sau khi cập nhật ràng buộc. Chưa có CI cho patch local.

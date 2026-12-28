@@ -9,10 +9,44 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
-const stock166 = process.argv.includes("--stock166");
+const stock167 = process.argv.includes("--stock167");
+const stock166 = stock167 || process.argv.includes("--stock166");
 const stock165 = process.argv.includes("--stock165");
 const stock = stock166 || stock165 || process.argv.includes("--stock164");
-const solo = (
+const solo = (stock167 ? [
+  "s2befc29a151f",
+  "sf390e396e38a",
+  "s43243017c5b4",
+  "sba209ad476d2",
+  "sfe8edd610211",
+  "sc111ae7fb1cb",
+  "s72d9574dd10e",
+  "s840c02ca8d26",
+  "s859884de1cc6",
+  "s00a15e5f7258",
+  "s810f8370a42d",
+  "s2bdb2f89a278",
+  "scfaf1030da55",
+  "s1fbb66507630",
+  "sa8b6d05b4c48",
+  "s07e3622ec22b",
+  "s7cabb76e4517",
+  "sbf3979b914cb",
+  "s03386dcde637",
+  "sece3e156b5af",
+  "sa84ac446f2c7",
+  "sd81f51acc627",
+  "sc4e19cc39b5d",
+  "sdf4d545b3e7f",
+  "s765921fef228",
+  "sb8f87cffed7f",
+  "s2a033a8a88a6",
+  "s5b268bc4bc17",
+  "s2c72d120eb22",
+  "s660e20775ffe",
+  "sc364eeba742e",
+  "sed4a37ffd52e"
+] :
   stock166
     ? [
         "s3e3b3838ce54",
@@ -30,7 +64,30 @@ const solo = (
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
-const consumers = stock166
+const consumers = stock167 ? [
+  "polaroid transfer",
+  "riso print",
+  "vintage poster",
+  "spray paint",
+  "old painting",
+  "emulsion lift",
+  "neon split",
+  "acid dream",
+  "bubble type",
+  "damaged jpeg",
+  "scribble frames",
+  "tranquil",
+  "wet paper",
+  "grunge dither",
+  "broken glass",
+  "ghosts",
+  "kodak gold 200",
+  "bronze vessel",
+  "interlacing",
+  "tv",
+  "type distreess ii",
+  "type distress i"
+] : stock166
   ? [
       "cyanotype",
       "thin paper print",
@@ -40,11 +97,11 @@ const consumers = stock166
     ]
   : ["pencil drawing", stock165 ? "pastel" : "scribble"];
 const firstMixed = solo.length + consumers.length;
-const mixed = stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
+const mixed = stock167 ? ["sba209ad476d2","sfe8edd610211","s43243017c5b4"].map(id=>solo.find(l=>l.slot===id)) : stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = stock166
+  dir = stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -115,7 +172,7 @@ try {
         await page.goto(url + "?rasterBackend=" + backend);
         await ready();
       }
-      const f = stock166
+      const f = stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
         ? ".private/capture/stock166-17/raster-photo118.png"
         : stock165
           ? ".private/capture/stock165-25/raster-photo118.png"
@@ -240,7 +297,7 @@ try {
       await page.click("#clear");
       await page.click("[data-tool=explore]");
       await page.click("#effects");
-      for (const id of [44, 75]) {
+      for (const id of stock167 ? [44, 65, 75] : [44, 75]) {
         await page.fill("#query", "");
         await page
           .locator("[data-key=e" + id + "]")

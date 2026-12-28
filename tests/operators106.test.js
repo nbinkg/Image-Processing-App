@@ -1,3 +1,4 @@
+import { approved167, mix167, revisions167 } from "./operators/approved167.js";
 import { priorPortra } from "./operators/contract.js";
 import { historicalEcho } from "../scripts/capture/historicalEcho.js";
 import "../scripts/capture/preload.js";
@@ -32,33 +33,40 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   }
   const materials = slots.filter((s) => s.material);
   const stock = slots.filter((s) => s.id === 75 && s.role === "Scan");
-  assert.equal(stock.length, 32);
+  assert.equal(stock.length, 32 + mix167.length);
   assert.ok(
     stock.every(
       (s) =>
         s.marker ===
-          (s.slot === "s9a1bf33b0ea6"
-            ? "7"
-            : s.slot === "s300d48466bd9"
-              ? "5"
-              : [
-                    "s3a9ff7c68b9e",
-                    "s189308326316",
-                    "s4f5c52f94d06",
-                    "sda3843f191c6",
-                    "s7f326426295c",
-                    "s03bc3ff741c0",
-                    "se8a5d6a0c0b5",
-                    "sfe64fc39cff8",
-                    "s1e4c90fa61a6",
-                  ].includes(s.slot)
-                ? "6"
-                : "4") && !s.material,
+          (revisions167.has(s.slot)
+            ? String(revisions167.get(s.slot))
+            : s.slot === "s9a1bf33b0ea6"
+              ? "7"
+              : s.slot === "s300d48466bd9"
+                ? "5"
+                : [
+                      "s3a9ff7c68b9e",
+                      "s189308326316",
+                      "s4f5c52f94d06",
+                      "sda3843f191c6",
+                      "s7f326426295c",
+                      "s03bc3ff741c0",
+                      "se8a5d6a0c0b5",
+                      "sfe64fc39cff8",
+                      "s1e4c90fa61a6",
+                    ].includes(s.slot)
+                  ? "6"
+                  : "4") && !s.material,
     ),
+  );
+  const addedMaps = new Map(
+    approved167
+      .filter(([, id]) => id !== 75)
+      .map(([slot, id, v]) => [slot, [id, String(v)]]),
   );
   const maps = slots.filter((s) => s.id === 44 && s.role === "Scan");
   assert.deepEqual(
-    maps.map((s) => [s.slot, s.marker]),
+    maps.filter((s) => !addedMaps.has(s.slot)).map((s) => [s.slot, s.marker]),
     [
       ["se085599ffd45", "2"],
       ["s38304f0343e4", "3"],
@@ -71,8 +79,18 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   );
   const textures = slots.filter((s) => s.id === 65 && s.role === "Scan");
   assert.deepEqual(
-    textures.map((s) => [s.slot, s.marker]),
+    textures
+      .filter((s) => !addedMaps.has(s.slot))
+      .map((s) => [s.slot, s.marker]),
     [["s96e88dbc3534", "3"]],
+  );
+  assert.deepEqual(
+    new Map(
+      [...maps, ...textures]
+        .filter((s) => addedMaps.has(s.slot))
+        .map((s) => [s.slot, [s.id, s.marker]]),
+    ),
+    addedMaps,
   );
   assert.equal(
     materials.length + stock.length + maps.length + textures.length,
@@ -90,9 +108,9 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
     "preset:receipt scans",
   ])
     assert.ok(!materials.some((s) => s.ref === ref));
-  assert.equal(new Set(materials.map((s) => s.ref)).size, 36);
+  assert.equal(new Set(materials.map((s) => s.ref)).size, 20);
   assert.equal(
-    new Set([...materials, ...stock, ...maps].map((s) => s.ref)).size,
+    new Set([...materials, ...stock, ...maps, ...textures].map((s) => s.ref)).size,
     50,
   );
   for (const ref of [

@@ -1,3 +1,4 @@
+import { mix167, revisions167 } from "./operators/approved167.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { layer, graph, pack, unpack, resetOperator } from "../app/src/graph.js";
@@ -49,8 +50,8 @@ test("75 mip ties affect coverage, v3 remains saved and v4 keeps the sampler geo
 });
 test("75 built-in identity is independent of HTML globals, host and project IO", async () => {
   const mapped = slots.filter((l) => mixSlots[l.slot]);
-  assert.equal(mapped.length, 31);
-  assert.equal(slots.filter((l) => l.material).length, 34);
+  assert.equal(mapped.length, 31 + mix167.length);
+  assert.equal(slots.filter((l) => l.material).length, 34 - mix167.length);
   const ref = "preset:receipt",
     expected = resolveFactory(ref).node;
   try {
@@ -63,7 +64,8 @@ test("75 built-in identity is independent of HTML globals, host and project IO",
     const key = n.params.Scan;
     assert.equal(key, "stock:sha256:" + mixSlots[n.slot].sha);
     const expectedVersion =
-      n.slot === "s9a1bf33b0ea6"
+      revisions167.get(n.slot) ??
+      (n.slot === "s9a1bf33b0ea6"
         ? 7
         : [
               "s3a9ff7c68b9e",
@@ -77,7 +79,7 @@ test("75 built-in identity is independent of HTML globals, host and project IO",
               "s1e4c90fa61a6",
             ].includes(n.slot)
           ? 6
-          : 4;
+          : 4);
     assert.equal(layer(75, n.params).operatorVersion, expectedVersion);
     assert.equal(n.operatorVersion, expectedVersion);
     assert.equal(n.material, undefined);
@@ -87,6 +89,9 @@ test("75 built-in identity is independent of HTML globals, host and project IO",
       if (version === 3) {
         delete saved.params.UnderShoulder;
         delete saved.params.SourceLowSoftness;
+        delete saved.params.SourceHighSoftness;
+        delete saved.params.TextureLowSoftness;
+        delete saved.params.TextureHighSoftness;
       }
       const loaded = unpack(pack(graph([saved]))).g.layers[0];
       assert.deepEqual(loaded.params, saved.params);
@@ -133,27 +138,29 @@ test("75 isolated contract and prefix for all 66 instances and 41 consumers", as
   assert.equal(groups.length, 41);
   assert.equal(slots.filter((s) => s.enabled).length, 63);
   const stock = slots.filter((s) => s.role === "Scan");
-  assert.equal(stock.length, 32);
+  assert.equal(stock.length, 32 + mix167.length);
   for (const s of stock) {
     assert.equal(
       s.marker,
-      s.slot === "s9a1bf33b0ea6"
-        ? "7"
-        : s.slot === "s300d48466bd9"
-          ? "5"
-          : [
-                "s3a9ff7c68b9e",
-                "s189308326316",
-                "s4f5c52f94d06",
-                "sda3843f191c6",
-                "s7f326426295c",
-                "s03bc3ff741c0",
-                "se8a5d6a0c0b5",
-                "sfe64fc39cff8",
-                "s1e4c90fa61a6",
-              ].includes(s.slot)
-            ? "6"
-            : "4",
+      revisions167.has(s.slot)
+        ? String(revisions167.get(s.slot))
+        : s.slot === "s9a1bf33b0ea6"
+          ? "7"
+          : s.slot === "s300d48466bd9"
+            ? "5"
+            : [
+                  "s3a9ff7c68b9e",
+                  "s189308326316",
+                  "s4f5c52f94d06",
+                  "sda3843f191c6",
+                  "s7f326426295c",
+                  "s03bc3ff741c0",
+                  "se8a5d6a0c0b5",
+                  "sfe64fc39cff8",
+                  "s1e4c90fa61a6",
+                ].includes(s.slot)
+              ? "6"
+              : "4",
     );
     assert.equal(s.add, s.marker);
     assert.equal(s.mapping, "OK");

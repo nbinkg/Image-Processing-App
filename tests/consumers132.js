@@ -14,7 +14,8 @@ const bloomOnly = process.argv.includes("--bloom133");
 const scans = process.argv.includes("--scans134");
 const pairs = process.argv.includes("--pairs135");
 const apply = process.argv.includes("--apply136");
-const stock166 = process.argv.includes("--stock166");
+const stock167 = process.argv.includes("--stock167");
+const stock166 = stock167 || process.argv.includes("--stock166");
 const stock165 = stock166 || process.argv.includes("--stock165");
 const stock164 = stock165 || process.argv.includes("--stock164");
 const receipt = process.argv.includes("--mix163");
@@ -24,7 +25,7 @@ const wheel = process.argv.includes("--grade140");
 const grading = wheel || process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
-const dir = stock166 ? ".private/cap166/" : stock165 ? ".private/cap165/" : stock164 ? ".private/cap164/" : receipt ? ".private/cap163/" : faded ? ".private/cap142/" : signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading ? ".private/cap139/" : fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
+const dir = stock167 ? ".private/cap167/" : stock166 ? ".private/cap166/" : stock165 ? ".private/cap165/" : stock164 ? ".private/cap164/" : receipt ? ".private/cap163/" : faded ? ".private/cap142/" : signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading ? ".private/cap139/" : fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
     ? ".private/cap136/"
     : pairs
       ? ".private/cap135/"
@@ -33,7 +34,7 @@ const dir = stock166 ? ".private/cap166/" : stock165 ? ".private/cap165/" : stoc
         : bloomOnly
           ? ".private/cap133/"
           : ".private/cap132/",
-  head = stock166 ? "4c85752372e187465535a330f09edb2972a4f7cf" : stock165 ? "c0b2b1e24b8cf21b959c18cc143824d5dcfe4bd0" : stock164 ? "80e297919374019d1d69f10cc0695613b0ca9be0" : receipt ? "6abac9ce042d109c8a0366d8db124c2bcfede8f8" : faded ? "30a633f03427deefcac03949f32ad21c96de54f5" : signed ? "9f423a06fd0e45d88f62226b544eaf3006c0a5e6" : wheel ? "f5ec09cc47e8ade76d1c93ab1227ed1e6ac0da9c" : grading ? "6068b5c01de42777414d6b8fe0d138a118dbadf0" : fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
+  head = stock167 ? "365d14d5fda15489ca9a48b5b73001ed6cf29ecb" : stock166 ? "4c85752372e187465535a330f09edb2972a4f7cf" : stock165 ? "c0b2b1e24b8cf21b959c18cc143824d5dcfe4bd0" : stock164 ? "80e297919374019d1d69f10cc0695613b0ca9be0" : receipt ? "6abac9ce042d109c8a0366d8db124c2bcfede8f8" : faded ? "30a633f03427deefcac03949f32ad21c96de54f5" : signed ? "9f423a06fd0e45d88f62226b544eaf3006c0a5e6" : wheel ? "f5ec09cc47e8ade76d1c93ab1227ed1e6ac0da9c" : grading ? "6068b5c01de42777414d6b8fe0d138a118dbadf0" : fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
     ? "6f382851f765095385922984407bd5741bddd257"
     : pairs
       ? "e09a7d7fed469978f3037ea4e357d19353bbdac5"
@@ -74,7 +75,7 @@ assert.deepEqual(
 const usesScanOperator = (r) =>
   r.node.layers.some((l) => l.id === 44 || l.id === 75);
 const rows = faded || screen || grading || signed ? [
-  ...prior.filter((r) => r.node.layers.some(l=>faded ? l.id===75 || l.id===71 || (stock164 && l.id===44) : l.id===(signed ? 71 : grading ? 0 : 60)) ||
+  ...prior.filter((r) => r.node.layers.some(l=>faded ? l.id===75 || l.id===71 || (stock164 && l.id===44) || (stock167 && l.id===65) : l.id===(signed ? 71 : grading ? 0 : 60)) ||
   /^(teal and peach|echo|bridglanddamnman|pink paint brush|crumpled paper|paper towel print|gameboy camera|riso print|tracing paper|bronze vessel|receipt|receipt scans|faded copy|bvel wave|scribble|scribble frames|grunge dither)$/i.test(r.ref.split(":").at(-1))),
   {ref:"teal:original",node:original.port["preset:teal and peach"]},
 ] : apply
@@ -156,7 +157,84 @@ for (const { ref, node } of rows) {
     .filter((l, i) => sha(l) !== sha(node.layers[i]))
     .map((l) => l.slot);
   if (faded) {
-    const expected = stock166 ? ({
+    const expected = stock167 ? ({
+  "preset:polaroid transfer": [
+    "s2befc29a151f"
+  ],
+  "preset:riso print": [
+    "sf390e396e38a",
+    "s43243017c5b4",
+    "sba209ad476d2",
+    "sfe8edd610211"
+  ],
+  "preset:vintage poster": [
+    "sc111ae7fb1cb"
+  ],
+  "preset:spray paint": [
+    "s72d9574dd10e"
+  ],
+  "preset:old painting": [
+    "s840c02ca8d26"
+  ],
+  "preset:emulsion lift": [
+    "s859884de1cc6",
+    "s00a15e5f7258"
+  ],
+  "preset:neon split": [
+    "s810f8370a42d"
+  ],
+  "preset:acid dream": [
+    "s2bdb2f89a278"
+  ],
+  "preset:bubble type": [
+    "scfaf1030da55",
+    "s1fbb66507630"
+  ],
+  "preset:damaged jpeg": [
+    "sa8b6d05b4c48"
+  ],
+  "preset:scribble frames": [
+    "s07e3622ec22b",
+    "s7cabb76e4517"
+  ],
+  "preset:tranquil": [
+    "sbf3979b914cb"
+  ],
+  "preset:wet paper": [
+    "s03386dcde637"
+  ],
+  "preset:grunge dither": [
+    "sece3e156b5af"
+  ],
+  "preset:broken glass": [
+    "sa84ac446f2c7",
+    "sd81f51acc627",
+    "sc4e19cc39b5d"
+  ],
+  "preset:ghosts": [
+    "sdf4d545b3e7f",
+    "s765921fef228"
+  ],
+  "preset:kodak gold 200": [
+    "sb8f87cffed7f"
+  ],
+  "preset:bronze vessel": [
+    "s2a033a8a88a6"
+  ],
+  "preset:interlacing": [
+    "s5b268bc4bc17"
+  ],
+  "preset:tv": [
+    "s2c72d120eb22"
+  ],
+  "preset:type distreess ii": [
+    "s660e20775ffe",
+    "sc364eeba742e"
+  ],
+  "preset:type distress i": [
+    "sed4a37ffd52e"
+  ]
+}[ref] ?? []) : stock166 ? ({
       "preset:thin paper print": ["s38304f0343e4", "se8a5d6a0c0b5", "sc12ed8dd4336"],
       "preset:riso print": ["sc69b80c4f877"],
       "preset:cyanotype": ["s3e3b3838ce54"],
@@ -255,7 +333,7 @@ for (const { ref, node } of rows) {
       .filter(
         (l) =>
           l.enabled &&
-          (stock164 ? [44,75,71] : faded ? [75,71] : signed ? [71] : grading ? [0] : screen ? [60,2,30] : apply
+          (stock167 ? [44,65,75,71] : stock164 ? [44,75,71] : faded ? [75,71] : signed ? [71] : grading ? [0] : screen ? [60,2,30] : apply
             ? [2, 30]
             : pairs
               ? [75]

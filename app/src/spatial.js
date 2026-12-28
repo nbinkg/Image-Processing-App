@@ -1296,24 +1296,39 @@ export function print(id, d, w, h, p, base, assets, blend) {
   if (id === 75 && p.Source === "Scan" && !scan)
     throw Error("Relink scan: " + (p.Scan || "choose a file"));
   const blendChannel = ["Red", "Green", "Blue", "Alpha"].indexOf(p.BlendIf);
-  function range(d, i, lo, hi, shoulder = p.Shoulder, sourceLowSoftness) {
+  function range(
+    d,
+    i,
+    lo,
+    hi,
+    shoulder = p.Shoulder,
+    lowSoftness,
+    highSoftness,
+  ) {
     let k = blendChannel,
       v = (k < 0 ? lum(d, i) : d[i + k]) / 255;
     if (p.stockScan && k < 0) {
       // The source wedge spans one encoded gray interval at a hard cutoff.
       const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-      // Both handles end at zero coverage at pure white, even at High=1.
+      // By default both handles end at zero coverage at pure white, even at High=1.
       // The measured upper ramp spans 254..255 on the encoded RGB wedge.
-      const top = clamp(Math.ceil(hi * 255) - gray);
-      // A source handle at x=0 can still have a soft transition. Only
+      let top = clamp(Math.ceil(hi * 255) - gray);
+      if (hi === 1 && highSoftness > 0) {
+        const u = clamp(0.5 + (1 - gray / 255) / highSoftness);
+        top = u * u * (3 - 2 * u);
+      }
+      // A handle at x=0 can still have a soft transition. Only
       // explicitly measured handles opt in. The texture gate stays separate.
       let lower = 1;
-      if (lo === 0 && sourceLowSoftness > 0) {
-        const u = clamp(0.5 + gray / 255 / sourceLowSoftness);
+      if (lo === 0 && lowSoftness > 0) {
+        const u = clamp(0.5 + gray / 255 / lowSoftness);
         lower = u * u * (3 - 2 * u);
       }
       if (!shoulder)
-        return Math.min(lo === 0 ? lower : clamp(gray - Math.floor(lo * 255)), top);
+        return Math.min(
+          lo === 0 ? lower : clamp(gray - Math.floor(lo * 255)),
+          top,
+        );
       // A soft low cutoff must not introduce an upper cutoff (or vice versa).
       const t = clamp(
         Math.min(
@@ -1696,10 +1711,26 @@ export function print(id, d, w, h, p, base, assets, blend) {
           z = 0;
         }
         let factor =
-          range(d, i, p.Low, p.High, p.Shoulder, p.SourceLowSoftness) *
+          range(
+            d,
+            i,
+            p.Low,
+            p.High,
+            p.Shoulder,
+            p.SourceLowSoftness,
+            p.SourceHighSoftness,
+          ) *
           // Native Gray handles have independent transition widths. Older
           // graphs carry only Shoulder and keep the linked response.
-          range(under, z, p.UnderLow, p.UnderHigh, p.stockScan ? p.UnderShoulder : undefined);
+          range(
+            under,
+            z,
+            p.UnderLow,
+            p.UnderHigh,
+            p.stockScan ? p.UnderShoulder : undefined,
+            p.TextureLowSoftness,
+            p.TextureHighSoftness,
+          );
 
         let gate = 1;
         if (c) {

@@ -26,3 +26,4 @@ export async function loadStock(name) {
     bitmap.close();
   }
 }
+export { blackPaper };

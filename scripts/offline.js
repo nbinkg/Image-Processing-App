@@ -9,6 +9,7 @@ assert.deepEqual(
     .filter((f) => /\.(jpg|png)$/.test(f))
     .sort(),
   Object.keys(mixFiles)
+    .filter((h) => !mixFiles[h].paper)
     .map((h) => mixFile(h))
     .sort(),
 );
@@ -90,7 +91,7 @@ for (const hash of Object.keys(mixFiles)) {
   const raw = fs.readFileSync("app/src/mix/" + mixFile(hash));
   assert.equal(sha(raw), hash);
   const bytes = raw.toString("base64");
-  assert.equal(code("index").split(bytes).length, 2, hash);
+  assert.equal(code(mixFiles[hash].paper ? "worker" : "index").split(bytes).length, 2, hash);
   assert.equal(html.split(bytes).length, 2, hash);
 }
 const wasm = fs.readFileSync("app/src/generated/raster_web_bg.wasm");

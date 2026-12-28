@@ -801,16 +801,21 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "4-ui3",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Mix": 1,
-      "InternalBlend": "Hard Light",
-      "Source": "Fibres",
-      "Scale": 36,
-      "Seed": 6666,
+      "Source": "Scan",
+      "Scan": "stock:sha256:1ba5f73e3d6af0c6949bec3099b2cb9d89ceb9ee0bfb6ac364be63ac17984696",
       "Fit": "Fill",
       "Zoom": 2,
       "Rotation": 0,
+      "InternalBlend": "Hard Light",
+      "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "UnderShoulder": 0,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -819,31 +824,32 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "ma0b28f5abdd3",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s8d25244b4bae": {
      "slot": "s8d25244b4bae",
@@ -4381,98 +4387,114 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "15-ui6",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "InternalBlend": "Multiply",
-      "Source": "Specks",
-      "Scale": 36,
-      "Seed": 9061,
-      "Mix": 0.61,
+      "Source": "Scan",
+      "Scan": "stock:sha256:ae33117be52cfeeb61c291f88bf9d03113098ce462b29a12591e7ded0b0aae0a",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Multiply",
+      "Mix": 0.61,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "UnderShoulder": 0,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "SourceHighSoftness": 0.1607
      },
      "origin": {
-      "Source": "INDEPENDENT_SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "SourceHighSoftness": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m7f8f51f5789a",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s43243017c5b4": {
      "slot": "s43243017c5b4",
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "15-ui5",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "InternalBlend": "Screen",
-      "Source": "Specks",
-      "Scale": 36,
-      "Seed": 9061,
-      "Mix": 0.83,
+      "Source": "Scan",
+      "Scan": "stock:sha256:ae33117be52cfeeb61c291f88bf9d03113098ce462b29a12591e7ded0b0aae0a",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Screen",
+      "Mix": 0.83,
+      "Low": 0,
+      "High": 0.5893,
+      "Shoulder": 0.5,
+      "UnderLow": 0,
+      "UnderHigh": 0.7545,
+      "UnderShoulder": 0.5,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "SourceLowSoftness": 0.5
      },
      "origin": {
-      "Source": "INDEPENDENT_SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "SourceLowSoftness": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m7f8f51f5789a",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s13b3b7ff5bcb": {
      "slot": "s13b3b7ff5bcb",
@@ -4565,44 +4587,63 @@
      "id": 44,
      "operator": "effect:displacement",
      "instance": "15-ui3",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Fibres",
-      "Scale": 36,
-      "Amount": 2,
-      "Seed": 9693
+      "Map": "Scan",
+      "Scan": "stock:sha256:90ba82e635439ca56e1de72f7f85b5c663c5cdeecae55017ab3c7b613c369a6a",
+      "Fit": "Fill",
+      "Zoom": 1,
+      "MapBlur": 4.9,
+      "Amount": 0.67,
+      "Angle": 0,
+      "MapCurve": [
+       [
+        0,
+        13.39
+       ],
+       [
+        97.32,
+        43.75
+       ]
+      ]
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "MapBlur": "CAP167_PANEL",
+      "Amount": "CAP167_PANEL",
+      "Angle": "CAP167_PANEL",
+      "MapCurve": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m957f059dc073",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sfe8edd610211": {
      "slot": "sfe8edd610211",
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "15-ui2",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "InternalBlend": "Hard Light",
-      "Source": "Fibres",
-      "Scale": 36,
-      "Seed": 9693,
-      "Mix": 1,
+      "Source": "Scan",
+      "Scan": "stock:sha256:90ba82e635439ca56e1de72f7f85b5c663c5cdeecae55017ab3c7b613c369a6a",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Hard Light",
+      "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0.97,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.5,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -4611,31 +4652,32 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m957f059dc073",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s86357d86b1ae": {
      "slot": "s86357d86b1ae",
@@ -5076,16 +5118,21 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "18-ui6",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Source": "Dust",
-      "Scale": 36,
-      "Mix": 1,
-      "InternalBlend": "Screen",
-      "Seed": 7206,
+      "Source": "Scan",
+      "Scan": "stock:sha256:12cd734503f0220674fdcd22fbbd46ec4119a102145208913c3afc941958dc2f",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Screen",
+      "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "UnderShoulder": 0,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -5094,31 +5141,32 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m3428c5660a2f",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s5e98c0e73995": {
      "slot": "s5e98c0e73995",
@@ -8207,49 +8255,59 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "31-ui2",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Scale": 36,
-      "Mix": 1,
-      "InternalBlend": "Hard Light",
-      "Source": "Fibres",
-      "Seed": 1879,
+      "Source": "Scan",
+      "Scan": "stock:sha256:61c60475e81e8b28bdee1734c8e8f423d3fd41cdd433680f0a6570fa817bcca4",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Hard Light",
+      "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0.5,
+      "UnderLow": 0.0446,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.5,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "SourceLowSoftness": 0.5,
+      "SourceHighSoftness": 0.25895
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "SourceLowSoftness": "CAP167_PANEL",
+      "SourceHighSoftness": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "me5218f774477",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sd6d363fc6ff8": {
      "slot": "sd6d363fc6ff8",
@@ -8353,49 +8411,57 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "32-ui12",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Source": "Cotton",
-      "Scale": 36,
-      "Mix": 0.42,
-      "InternalBlend": "Multiply",
-      "Seed": 4815,
+      "Source": "Scan",
+      "Scan": "stock:sha256:2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
       "Fit": "Tile",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Multiply",
+      "Mix": 0.42,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0.0357,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.1607,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "SourceHighSoftness": 0.25
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "SourceHighSoftness": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "mc3b6eaef5d81",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sb067befc544d": {
      "slot": "sb067befc544d",
@@ -13901,77 +13967,112 @@
      "id": 44,
      "operator": "effect:displacement",
      "instance": "55-ui4",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Fibres",
-      "Scale": 36,
-      "Amount": 5,
-      "Seed": 4783
+      "Map": "Scan",
+      "Scan": "stock:sha256:d9a362b8383aa62e40ceecd3a06ad8853850afcf059854ed0435e22ed962e61a",
+      "Fit": "Fill",
+      "Zoom": 1,
+      "MapBlur": 6.1,
+      "Amount": 0.27,
+      "Angle": 0,
+      "MapCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        48.66,
+        53.57
+       ],
+       [
+        100,
+        100
+       ]
+      ]
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "MapBlur": "CAP167_PANEL",
+      "Amount": "CAP167_PANEL",
+      "Angle": "CAP167_PANEL",
+      "MapCurve": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m30f221ff0518",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s00a15e5f7258": {
      "slot": "s00a15e5f7258",
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "55-ui3",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Source": "Fibres",
-      "Scale": 36,
-      "Mix": 1,
-      "InternalBlend": "Overlay",
-      "Seed": 5636,
+      "Source": "Scan",
+      "Scan": "stock:sha256:4ec7b67c4003e1ecf41e935bb1cac669851a2f9d5c49f36c4f24848f8926c3b7",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Overlay",
+      "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0,
+      "UnderHigh": 0.9434,
+      "UnderShoulder": 0.46155,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "MixCurve": [
+       [
+        7.59,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ]
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "MixCurve": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 0.79,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m02a3228402f8",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sd27c55d9453c": {
      "slot": "sd27c55d9453c",
@@ -15648,49 +15749,78 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "64-ui2",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Source": "Dust",
-      "Scale": 36,
-      "Mix": 0.8,
-      "InternalBlend": "Screen",
-      "Seed": 8255,
+      "Source": "Scan",
+      "Scan": "stock:sha256:3734d902c7f310a159992a98c241184b0ccd8fc2b263c56c3adb879c9bec4601",
       "Fit": "Fill",
       "Zoom": 1.22,
       "Rotation": -180,
+      "InternalBlend": "Screen",
+      "Mix": 0.8,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0.5,
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.5,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "SourceLowSoftness": 0.5,
+      "MixCurve": [
+       [
+        7.59,
+        0
+       ],
+       [
+        43.3,
+        75
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "SourceHighSoftness": 0.5,
+      "TextureLowSoftness": 0.5,
+      "TextureHighSoftness": 0.5
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "SourceLowSoftness": "CAP167_PANEL",
+      "MixCurve": "CAP167_PANEL",
+      "SourceHighSoftness": "CAP167_PANEL",
+      "TextureLowSoftness": "CAP167_PANEL",
+      "TextureHighSoftness": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "mee86e68fdd7c",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s1e4c90fa61a6": {
      "slot": "s1e4c90fa61a6",
@@ -17426,27 +17556,56 @@
      "id": 65,
      "operator": "effect:texture blur",
      "instance": "71-ui4",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Scratches",
-      "Scale": 36,
-      "Seed": 5779
+      "Map": "Scan",
+      "Scan": "stock:sha256:b2a6c43138f15c9d751e39a9ea13779c90c528ffc85fab23feade5157b5840a4",
+      "Fit": "Fill",
+      "Zoom": 1,
+      "MapCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        26.35,
+        25.14
+       ],
+       [
+        52.11,
+        43.48
+       ],
+       [
+        72.5,
+        74.02
+       ],
+       [
+        99.12,
+        100
+       ]
+      ],
+      "Radius": 0,
+      "Strength": 0.008,
+      "HighlightBoost": 0,
+      "TextureInfluence": 1
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "MapCurve": "CAP167_PANEL",
+      "Radius": "CAP167_PANEL",
+      "Strength": "CAP167_PANEL",
+      "HighlightBoost": "CAP167_PANEL",
+      "TextureInfluence": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m83c8d0230212",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "seaada0bf8075": {
      "slot": "seaada0bf8075",
@@ -19842,16 +20001,21 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "77-ui4",
-     "frame": "0:03.1",
+     "frame": "0:00.5",
      "params": {
-      "InternalBlend": "Hard Light",
-      "Source": "Fibres",
-      "Scale": 36,
-      "Seed": 4840,
-      "Mix": 0.3,
+      "Source": "Scan",
+      "Scan": "stock:sha256:23a2c73bdf10b1d0b0cac948d925bbc5f85577f3724d1b15caf1d63bcde99562",
       "Fit": "Tile",
       "Zoom": 5,
       "Rotation": 0,
+      "InternalBlend": "Hard Light",
+      "Mix": 0.3,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "UnderShoulder": 0,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -19860,80 +20024,89 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m97f6a968b116",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s1fbb66507630": {
      "slot": "s1fbb66507630",
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "77-ui3",
-     "frame": "0:03.1",
+     "frame": "0:00.5",
      "params": {
-      "InternalBlend": "Screen",
-      "Source": "Scratches",
-      "Scale": 36,
-      "Seed": 8028,
-      "Mix": 1,
+      "Source": "Scan",
+      "Scan": "stock:sha256:d0328a92cba2820c79ec091e91068a8123f28020e4b3b477984dc9e1432fa4e0",
       "Fit": "Tile",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Screen",
+      "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0.7188,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.44645,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "SourceHighSoftness": 0.5
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "SourceHighSoftness": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "ma9d80abc5712",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sd17d67b7233d": {
      "slot": "sd17d67b7233d",
@@ -21619,28 +21792,44 @@
      "id": 44,
      "operator": "effect:displacement",
      "instance": "81-ui4",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Fibres",
-      "Scale": 36,
-      "Amount": 12,
-      "Seed": 7993
+      "Map": "Scan",
+      "Scan": "stock:sha256:982ad1b7ad4c436b1457bf25f47d3b40654848964b2e10eb33ba7e27351da6c6",
+      "Fit": "Tile",
+      "Zoom": 1.37,
+      "MapBlur": 0,
+      "Amount": 0.09,
+      "Angle": 0,
+      "MapAxis": "X",
+      "MapCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ]
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "MapBlur": "CAP167_PANEL",
+      "Amount": "CAP167_PANEL",
+      "Angle": "CAP167_PANEL",
+      "MapAxis": "CAP167_PANEL",
+      "MapCurve": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "mb21850c9a5e1",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "see0a9a6b24ee": {
      "slot": "see0a9a6b24ee",
@@ -22783,28 +22972,42 @@
      "id": 44,
      "operator": "effect:displacement",
      "instance": "87-ui5",
-     "frame": "0:04.4",
+     "frame": "0:00.5",
      "params": {
-      "Map": "Fibres",
-      "Scale": 36,
-      "Amount": 17,
-      "Seed": 4840
+      "Map": "Scan",
+      "Scan": "stock:sha256:23a2c73bdf10b1d0b0cac948d925bbc5f85577f3724d1b15caf1d63bcde99562",
+      "Fit": "Fill",
+      "Zoom": 1.2,
+      "MapBlur": 0,
+      "Amount": 0.22,
+      "Angle": 0,
+      "MapCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ]
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "MapBlur": "CAP167_PANEL",
+      "Amount": "CAP167_PANEL",
+      "Angle": "CAP167_PANEL",
+      "MapCurve": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m97f6a968b116",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s0b520bc0c6e7": {
      "slot": "s0b520bc0c6e7",
@@ -22838,16 +23041,21 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "87-ui3",
-     "frame": "0:04.4",
+     "frame": "0:00.5",
      "params": {
-      "Source": "Fibres",
-      "Scale": 36,
-      "Mix": 0.1,
-      "InternalBlend": "Hard Light",
-      "Seed": 4840,
+      "Source": "Scan",
+      "Scan": "stock:sha256:23a2c73bdf10b1d0b0cac948d925bbc5f85577f3724d1b15caf1d63bcde99562",
       "Fit": "Tile",
-      "Zoom": 2.14,
+      "Zoom": 1.42,
       "Rotation": 0,
+      "InternalBlend": "Hard Light",
+      "Mix": 0.02,
+      "Low": 0.2054,
+      "High": 0.9821,
+      "Shoulder": 0.5,
+      "UnderLow": 0.3839,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.5,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -22856,31 +23064,32 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m97f6a968b116",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s55a670293884": {
      "slot": "s55a670293884",
@@ -25090,49 +25299,57 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "92-ui1",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Source": "Deckle",
-      "Scale": 36,
-      "Mix": 1,
-      "Seed": 7504,
-      "InternalBlend": "Normal",
+      "Source": "Scan",
+      "Scan": "stock:sha256:9a66e99f42bd55c0ce7e6fd5f224cd8a804a18149ffaac22c6ed55b4f39af94d",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Normal",
+      "Mix": 1,
+      "Low": 0,
+      "High": 0.25,
+      "Shoulder": 0.5,
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.5,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "TextureLowSoftness": 0.5
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "TextureLowSoftness": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m71cddf805da0",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     }
    }
   },
@@ -26604,16 +26821,21 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "100-ui4",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Scale": 36,
-      "Mix": 0.63,
-      "InternalBlend": "Overlay",
-      "Source": "Fibres",
-      "Seed": 7498,
+      "Source": "Scan",
+      "Scan": "stock:sha256:d7904b81428e3a4bb1aec4bcbc5303fa13dae938b6b41dce42815748d0e2e3c0",
       "Fit": "Fill",
       "Zoom": 1.97,
       "Rotation": 0,
+      "InternalBlend": "Overlay",
+      "Mix": 0.63,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0,
+      "UnderHigh": 0.6027,
+      "UnderShoulder": 0,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -26622,31 +26844,32 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "mdd67310aad20",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s6bf122641926": {
      "slot": "s6bf122641926",
@@ -27035,16 +27258,21 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "101-ui3",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Scale": 36,
-      "Mix": 1,
-      "InternalBlend": "Screen",
-      "Source": "Scratches",
-      "Seed": 5779,
+      "Source": "Scan",
+      "Scan": "stock:sha256:57856f2baad17a65faf4decd75d5cb8b62c84e0fa5c120c7d048357600e51f0c",
       "Fit": "Tile",
       "Zoom": 1.93,
       "Rotation": 0,
+      "InternalBlend": "Screen",
+      "Mix": 1,
+      "Low": 0.125,
+      "High": 0.808,
+      "Shoulder": 0.2143,
+      "UnderLow": 0,
+      "UnderHigh": 0.6295,
+      "UnderShoulder": 0.5,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -27053,31 +27281,32 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m83c8d0230212",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s5ca5995b0b8c": {
      "slot": "s5ca5995b0b8c",
@@ -28140,104 +28369,149 @@
      "id": 65,
      "operator": "effect:texture blur",
      "instance": "108-ui3",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Fibres",
-      "Scale": 36,
-      "Seed": 5143
+      "Map": "Scan",
+      "Scan": "stock:sha256:f1cf6d3456cb269d47354f48120edc8a6a76b13aa8dc5d01ff4ce5621dc03897",
+      "Fit": "Fill",
+      "Zoom": 1,
+      "MapCurve": [
+       [
+        26.79,
+        100
+       ],
+       [
+        42.41,
+        0
+       ]
+      ],
+      "Radius": 0,
+      "Strength": 0.217,
+      "HighlightBoost": 0,
+      "TextureInfluence": 1
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "MapCurve": "CAP167_PANEL",
+      "Radius": "CAP167_PANEL",
+      "Strength": "CAP167_PANEL",
+      "HighlightBoost": "CAP167_PANEL",
+      "TextureInfluence": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m8d2fe0979005",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sd81f51acc627": {
      "slot": "sd81f51acc627",
      "id": 44,
      "operator": "effect:displacement",
      "instance": "108-ui2",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Fibres",
-      "Scale": 36,
-      "Amount": 26,
-      "Seed": 5143
+      "Map": "Scan",
+      "Scan": "stock:sha256:f1cf6d3456cb269d47354f48120edc8a6a76b13aa8dc5d01ff4ce5621dc03897",
+      "Fit": "Fill",
+      "Zoom": 1,
+      "MapBlur": 0.2,
+      "Amount": 1.57,
+      "Angle": 0,
+      "MapCurve": [
+       [
+        8.04,
+        0
+       ],
+       [
+        62.05,
+        67.86
+       ],
+       [
+        100,
+        100
+       ]
+      ]
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "MapBlur": "CAP167_PANEL",
+      "Amount": "CAP167_PANEL",
+      "Angle": "CAP167_PANEL",
+      "MapCurve": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m8d2fe0979005",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sc4e19cc39b5d": {
      "slot": "sc4e19cc39b5d",
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "108-ui1",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Source": "Dust",
-      "Scale": 36,
-      "Mix": 1,
-      "InternalBlend": "Screen",
-      "Seed": 1218,
+      "Source": "Scan",
+      "Scan": "stock:sha256:23296f43c24fd64a2b57702b8d78f0c9046cffcb32a7a9b25cc20c5eaff4e7d1",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Screen",
+      "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.4107,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "TextureLowSoftness": 0.4107,
+      "TextureHighSoftness": 0.01785
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "TextureLowSoftness": "CAP167_PANEL",
+      "TextureHighSoftness": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m0a733082a40a",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     }
    }
   },
@@ -28806,16 +29080,21 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "112-ui7",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Source": "Scratches",
-      "Scale": 36,
-      "Mix": 0.49,
-      "InternalBlend": "Screen",
-      "Seed": 5779,
+      "Source": "Scan",
+      "Scan": "stock:sha256:57856f2baad17a65faf4decd75d5cb8b62c84e0fa5c120c7d048357600e51f0c",
       "Fit": "Tile",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Screen",
+      "Mix": 0.49,
+      "Low": 0,
+      "High": 0.0804,
+      "Shoulder": 0.5,
+      "UnderLow": 0.6295,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.5,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -28824,47 +29103,53 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m83c8d0230212",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s765921fef228": {
      "slot": "s765921fef228",
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "112-ui6",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Scale": 36,
-      "Mix": 0.78,
-      "InternalBlend": "Screen",
-      "Source": "Dust",
-      "Seed": 1275,
+      "Source": "Scan",
+      "Scan": "stock:sha256:3d9782aa08b0b72e96154e0b7ccc31c04bd3d65b63f9ff3c351a034b9b004806",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Screen",
+      "Mix": 0.78,
+      "Low": 0,
+      "High": 0.1027,
+      "Shoulder": 0.5,
+      "UnderLow": 0.8036,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.11605,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -28873,31 +29158,32 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m3aef9adb48a7",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s06d6717048f7": {
      "slot": "s06d6717048f7",
@@ -29459,16 +29745,21 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "114-ui1",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Scale": 36,
-      "Mix": 0.35,
-      "InternalBlend": "Screen",
-      "Source": "Dust",
-      "Seed": 5205,
+      "Source": "Scan",
+      "Scan": "stock:sha256:eed90e51c7f4d61bdf4685cbcce858715d325219bac3903a6cc5462695f4520b",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Screen",
+      "Mix": 0.35,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0.1741,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.5,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -29477,31 +29768,32 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m3dd0aa150692",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     }
    }
   },
@@ -31433,49 +31725,57 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "122-ui11",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "InternalBlend": "Multiply",
-      "Source": "Cotton",
-      "Scale": 36,
-      "Seed": 4815,
-      "Mix": 0.42,
+      "Source": "Scan",
+      "Scan": "stock:sha256:2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Multiply",
+      "Mix": 0.42,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0.0357,
+      "UnderHigh": 1,
+      "UnderShoulder": 0.1607,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "SourceHighSoftness": 0.25
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "SourceHighSoftness": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "mc3b6eaef5d81",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sd23ad21ba50d": {
      "slot": "sd23ad21ba50d",
@@ -31998,28 +32298,48 @@
      "id": 44,
      "operator": "effect:displacement",
      "instance": "123-ui2",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Fibres",
-      "Scale": 36,
-      "Amount": 9,
-      "Seed": 7993
+      "Map": "Scan",
+      "Scan": "stock:sha256:982ad1b7ad4c436b1457bf25f47d3b40654848964b2e10eb33ba7e27351da6c6",
+      "Fit": "Tile",
+      "Zoom": 1,
+      "MapBlur": 0,
+      "Amount": 0.22,
+      "Angle": 0,
+      "MapAxis": "X",
+      "MapCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        48.13,
+        41.07
+       ],
+       [
+        100,
+        100
+       ]
+      ]
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "MapBlur": "CAP167_PANEL",
+      "Amount": "CAP167_PANEL",
+      "Angle": "CAP167_PANEL",
+      "MapAxis": "CAP167_PANEL",
+      "MapCurve": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "mb21850c9a5e1",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s5e019dedd1a8": {
      "slot": "s5e019dedd1a8",
@@ -32538,28 +32858,44 @@
      "id": 44,
      "operator": "effect:displacement",
      "instance": "128-ui8",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Fibres",
-      "Scale": 36,
-      "Amount": 3,
-      "Seed": 7993
+      "Map": "Scan",
+      "Scan": "stock:sha256:982ad1b7ad4c436b1457bf25f47d3b40654848964b2e10eb33ba7e27351da6c6",
+      "Fit": "Tile",
+      "Zoom": 1.37,
+      "MapBlur": 0,
+      "Amount": 0.13,
+      "Angle": 0,
+      "MapAxis": "X",
+      "MapCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        100
+       ]
+      ]
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "MapBlur": "CAP167_PANEL",
+      "Amount": "CAP167_PANEL",
+      "Angle": "CAP167_PANEL",
+      "MapAxis": "CAP167_PANEL",
+      "MapCurve": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "mb21850c9a5e1",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s59bf5e78184a": {
      "slot": "s59bf5e78184a",
@@ -34103,16 +34439,21 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "132-ui7",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Scale": 36,
-      "Mix": 1,
-      "InternalBlend": "Hard Mix",
-      "Source": "Fibres",
-      "Seed": 1159,
+      "Source": "Scan",
+      "Scan": "stock:sha256:e53e50794585493a7dd05bbc8608da865c2c232e1a9877902404c428f07784d1",
       "Fit": "Fill",
       "Zoom": 1,
       "Rotation": 0,
+      "InternalBlend": "Hard Mix",
+      "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "UnderShoulder": 0,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -34121,31 +34462,32 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m656cada72c36",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sa0b8fbbbc13e": {
      "slot": "sa0b8fbbbc13e",
@@ -34284,16 +34626,21 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "132-ui3",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Source": "Scratches",
-      "Scale": 36,
-      "Mix": 1,
-      "InternalBlend": "Hard Mix",
-      "Seed": 5779,
+      "Source": "Scan",
+      "Scan": "stock:sha256:57856f2baad17a65faf4decd75d5cb8b62c84e0fa5c120c7d048357600e51f0c",
       "Fit": "Tile",
       "Zoom": 5,
       "Rotation": 0,
+      "InternalBlend": "Hard Mix",
+      "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "UnderShoulder": 0,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
@@ -34302,31 +34649,32 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m83c8d0230212",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "sc8a8cebcb914": {
      "slot": "sc8a8cebcb914",
@@ -34595,49 +34943,57 @@
      "id": 75,
      "operator": "effect:layer mix",
      "instance": "133-ui3",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Scale": 36,
-      "Mix": 1,
-      "InternalBlend": "Hard Mix",
-      "Source": "Scratches",
-      "Seed": 5779,
+      "Source": "Scan",
+      "Scan": "stock:sha256:57856f2baad17a65faf4decd75d5cb8b62c84e0fa5c120c7d048357600e51f0c",
       "Fit": "Tile",
       "Zoom": 3.83,
       "Rotation": 0,
+      "InternalBlend": "Hard Mix",
+      "Mix": 1,
+      "Low": 0,
+      "High": 1,
+      "Shoulder": 0,
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "UnderShoulder": 0,
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "SourceHighSoftness": 0.00895
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP167_PANEL",
+      "Scan": "CAP167_PANEL",
+      "Fit": "CAP167_PANEL",
+      "Zoom": "CAP167_PANEL",
+      "Rotation": "CAP167_PANEL",
+      "InternalBlend": "CAP167_PANEL",
+      "Mix": "CAP167_PANEL",
+      "Low": "CAP167_PANEL",
+      "High": "CAP167_PANEL",
+      "Shoulder": "CAP167_PANEL",
+      "UnderLow": "CAP167_PANEL",
+      "UnderHigh": "CAP167_PANEL",
+      "UnderShoulder": "CAP167_PANEL",
+      "KeyEnabled": "CAP167_PANEL",
+      "Key": "CAP167_PANEL",
+      "Tolerance": "CAP167_PANEL",
+      "Softness": "CAP167_PANEL",
+      "Despill": "CAP167_PANEL",
+      "Matte": "CAP167_PANEL",
+      "SourceHighSoftness": "CAP167_PANEL"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m83c8d0230212",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s5ac1126fc86b": {
      "slot": "s5ac1126fc86b",

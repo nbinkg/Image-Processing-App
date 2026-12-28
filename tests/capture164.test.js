@@ -16,7 +16,7 @@ const [pencil, tile, x, y] = [
   op("scribble", 3),
   op("scribble", 2),
 ];
-test("CAP164 one scan, four independent states and the three pending slots", async () => {
+test("CAP164 one scan, four independent states and three CAP167 frame checks", async () => {
   const scan = await decodeMix(fibreScan.slice(13));
   assert.equal(
     sha(scan.data),
@@ -54,14 +54,23 @@ test("CAP164 one scan, four independent states and the three pending slots", asy
     ],
     [0.1339, 0.9821, 0.5, 0.7277, 0.4732],
   );
-  for (const l of [
+  // CAP167 verified these three states separately at 0:00.5.
+  const frames = [
     op("bubble type", 4),
     op("scribble frames", 3),
     op("scribble frames", 5),
-  ]) {
-    assert.ok(l.material);
-    assert.equal(l.params.Scan, "");
-  }
+  ];
+  assert.deepEqual(scanKeys(graph(frames)), [fibreScan]);
+  assert.deepEqual(
+    frames.map(({ slot, operatorVersion, params: p, material }) => [
+      slot, operatorVersion, p.Scan, p.Fit, p.Zoom, p.Mix ?? p.Amount, material,
+    ]),
+    [
+      ["scfaf1030da55", 4, fibreScan, "Tile", 5, 0.3, undefined],
+      ["s7cabb76e4517", 6, fibreScan, "Tile", 1.42, 0.02, undefined],
+      ["s07e3622ec22b", 3, fibreScan, "Fill", 1.2, 0.22, undefined],
+    ],
+  );
   const frozen = [
     "50c4d7dd961c60c86c1fe8ef6db9988ab9afdd9e1875546dd78a4c74fd8bf997",
     "3d7728937f660abeda799a4ade636d42228fd3ca7b88a58a542ac68fd5548a59",

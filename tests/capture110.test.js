@@ -148,7 +148,35 @@ import { createCanvas } from "@napi-rs/canvas";
 const pixels = (g) => inputs.map((src) => hash(render(src, g).data));
 // From 9c9d1d9 recipe-settings.json. CAP166 replaces these five factory
 // inputs with real scans, which are absent from the saved White graphs.
+// CAP167. Keep the original map type for blur as well as displacement.
 const savedPaper = {
+  sfa8e12882c14: [
+    "m83c8d0230212",
+    { Radius: 3, Map: "Scratches", Seed: 5779 },
+    65,
+  ],
+  s1b485d6522b3: ["m83c8d0230212", { Map: "Scratches", Seed: 5779 }, 65],
+  sece3e156b5af: [
+    "m83c8d0230212",
+    {
+      Mix: 1,
+      InternalBlend: "Screen",
+      Source: "Scratches",
+      Seed: 5779,
+      Fit: "Tile",
+      Zoom: 1.93,
+    },
+  ],
+  s2a033a8a88a6: [
+    "mc3b6eaef5d81",
+    {
+      Mix: 0.42,
+      InternalBlend: "Multiply",
+      Source: "Cotton",
+      Seed: 4815,
+      Zoom: 1,
+    },
+  ],
   s38304f0343e4: ["m9bceb3b5bb21", { Map: "Cotton", Seed: 4901, Amount: 2 }],
   se8a5d6a0c0b5: [
     "m9bceb3b5bb21",
@@ -219,7 +247,7 @@ test("White consumers and original Teal retain saved pixels under matching font 
     // Rebuild the saved procedural snapshot; stock bindings are fresh only.
     prior.layers = prior.layers.map((l) => {
       if (savedPaper[l.slot]) {
-        const [material, params] = savedPaper[l.slot];
+        const [material, params, mapId = 44] = savedPaper[l.slot];
         const mix = params.Source
           ? {
               Fit: "Fill",
@@ -233,7 +261,7 @@ test("White consumers and original Teal retain saved pixels under matching font 
             }
           : {};
         return layer(
-          params.Source ? 75 : 44,
+          params.Source ? 75 : mapId,
           { Scale: 36, ...mix, ...params },
           {
             slot: l.slot,

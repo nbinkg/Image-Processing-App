@@ -1,0 +1,363 @@
+{
+  "rows": [
+    {
+      "id": "preset:shift",
+      "input": "00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31",
+      "assetDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "graph": "bfcc64b32c38a3c0f89e0559165f580ebb5145be4a86bb65957fe6c0059b852b",
+      "rendererLock": "2c846aa907c87d194ceb7498115065592cf4b7e591ed0714be73060eb0472926",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "size": "240x96",
+      "run": "ci-cap167",
+      "seed": "0,27,155",
+      "frame": 0,
+      "repeat": 1,
+      "key": "preset:shift|00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|bfcc64b32c38a3c0f89e0559165f580ebb5145be4a86bb65957fe6c0059b852b|2c846aa907c87d194ceb7498115065592cf4b7e591ed0714be73060eb0472926|0,0,1,1|240x96|ci-cap167|0,27,155|0|1",
+      "file": "preset_shift/00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945/bfcc64b32c38a3c0f89e0559165f580ebb51/2c846aa907c87d194ceb7498115065592cf4/0_0_1_1/240x96/ci-cap167/0_27_155/0/1-f11172fbbf978e6f",
+      "excluded": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "region": [
+        0,
+        0,
+        240,
+        96
+      ],
+      "count": 23040,
+      "pixels": 0,
+      "visible": 0,
+      "changed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mae": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "features": [
+        {
+          "meanRGB": [
+            233.03094618055556,
+            229.63151041666666,
+            236.75069444444443
+          ],
+          "alphaMass": 23040,
+          "cx": 85.81832293443605,
+          "cy": 46.064563781264425,
+          "edgeMass": 322993.9299068743,
+          "energyX": 681.3063625803604,
+          "energyY": 693.5993884349574,
+          "texture": 12.269289670138441
+        },
+        {
+          "meanRGB": [
+            233.03094618055556,
+            229.63151041666666,
+            236.75069444444443
+          ],
+          "alphaMass": 23040,
+          "cx": 85.81832293443605,
+          "cy": 46.064563781264425,
+          "edgeMass": 322993.9299068743,
+          "energyX": 681.3063625803604,
+          "energyY": 693.5993884349574,
+          "texture": 12.269289670138441
+        }
+      ],
+      "verdict": "PIXEL_EXACT",
+      "native": {
+        "w": 240,
+        "h": 96,
+        "n": 23040,
+        "black": 0,
+        "colored": 2280,
+        "mean": 233.13771701386864,
+        "runs": 0,
+        "medianGuide": 2,
+        "greenPeakSpacing": null,
+        "textureSD": null,
+        "landmarks": []
+      },
+      "local": {
+        "w": 240,
+        "h": 96,
+        "n": 23040,
+        "black": 0,
+        "colored": 2280,
+        "mean": 233.13771701386864,
+        "runs": 0,
+        "medianGuide": 2,
+        "greenPeakSpacing": null,
+        "textureSD": null,
+        "landmarks": []
+      },
+      "localHash": "70c048239f889c54a412b4d4803802b4902a0bb90cae878ef7ad9589cb4be956",
+      "nativeSnapshotHash": "3b8114b121ceaf0537115c3ef848e28fdb26e2df9b31c3d28c4b96da4a9714dd",
+      "measurement": "BROWSER_DOWNLOAD",
+      "reference": "3002ba12d0f737c021fd720f60f0319157a562779902c009d23a7d0307b018e8",
+      "recordHash": "35459f5c55109a7ee08576526d0a4f23fbc3d244c6c510c8327ee07e9b5ca68a",
+      "referenceState": "VERIFIED",
+      "synthetic": true,
+      "path": "Chrome PNG download"
+    },
+    {
+      "id": "preset:shift",
+      "input": "00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31",
+      "assetDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "graph": "4356799d6784eac01a0c7db50205a3715499437ccced636992c3c60be220a93a",
+      "rendererLock": "2c846aa907c87d194ceb7498115065592cf4b7e591ed0714be73060eb0472926",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "size": "240x96",
+      "run": "ci-cap167",
+      "seed": "0,27,155",
+      "frame": 0,
+      "repeat": 1,
+      "key": "preset:shift|00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|4356799d6784eac01a0c7db50205a3715499437ccced636992c3c60be220a93a|2c846aa907c87d194ceb7498115065592cf4b7e591ed0714be73060eb0472926|0,0,1,1|240x96|ci-cap167|0,27,155|0|1",
+      "file": "preset_shift/00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945/4356799d6784eac01a0c7db50205a3715499/2c846aa907c87d194ceb7498115065592cf4/0_0_1_1/240x96/ci-cap167/0_27_155/0/1-a109643fa644240c",
+      "excluded": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "region": [
+        0,
+        0,
+        240,
+        96
+      ],
+      "count": 23040,
+      "pixels": 0,
+      "visible": 0,
+      "changed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mae": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "features": [
+        {
+          "meanRGB": [
+            245.40421006944445,
+            243.36944444444444,
+            246.426953125
+          ],
+          "alphaMass": 23040,
+          "cx": 92.83300753254673,
+          "cy": 46.03375858332589,
+          "edgeMass": 182611.66354118232,
+          "energyX": 358.8797193151036,
+          "energyY": 333.36278428559257,
+          "texture": 6.6778614583333
+        },
+        {
+          "meanRGB": [
+            245.40421006944445,
+            243.36944444444444,
+            246.426953125
+          ],
+          "alphaMass": 23040,
+          "cx": 92.83300753254673,
+          "cy": 46.03375858332589,
+          "edgeMass": 182611.66354118232,
+          "energyX": 358.8797193151036,
+          "energyY": 333.36278428559257,
+          "texture": 6.6778614583333
+        }
+      ],
+      "verdict": "PIXEL_EXACT",
+      "native": {
+        "w": 240,
+        "h": 96,
+        "n": 23040,
+        "black": 0,
+        "colored": 1158,
+        "mean": 245.06686921295733,
+        "runs": 0,
+        "medianGuide": 10,
+        "greenPeakSpacing": null,
+        "textureSD": null,
+        "landmarks": []
+      },
+      "local": {
+        "w": 240,
+        "h": 96,
+        "n": 23040,
+        "black": 0,
+        "colored": 1158,
+        "mean": 245.06686921295733,
+        "runs": 0,
+        "medianGuide": 10,
+        "greenPeakSpacing": null,
+        "textureSD": null,
+        "landmarks": []
+      },
+      "localHash": "a5010bb5ab82e424d92048c8ee0c41cd5f1423c2f759a63631275b679e2be9be",
+      "nativeSnapshotHash": "80a1ae4444d04d8164563b6ab24e3c611aed92e75bef2b923e1b70041a6eb05c",
+      "measurement": "BROWSER_DOWNLOAD",
+      "reference": "9637d1e64a02f3f305d9dc6367b7c571cae8815cbf5d748c53c99e4116db3079",
+      "recordHash": "7833ea00e6cd4426880bc8ad8f2807b599c18fa7eddc5346548b634acf0cff24",
+      "referenceState": "VERIFIED",
+      "synthetic": true,
+      "path": "Chrome PNG download"
+    },
+    {
+      "id": "preset:shift",
+      "input": "00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31",
+      "assetDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "graph": "278f89a059bf3364d1a4cfc2fbcec87ec6da219c2643298cbb8c19c8bc0e0975",
+      "rendererLock": "2c846aa907c87d194ceb7498115065592cf4b7e591ed0714be73060eb0472926",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "size": "240x96",
+      "run": "ci-cap167",
+      "seed": "0,27,155",
+      "frame": 0,
+      "repeat": 1,
+      "key": "preset:shift|00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|278f89a059bf3364d1a4cfc2fbcec87ec6da219c2643298cbb8c19c8bc0e0975|2c846aa907c87d194ceb7498115065592cf4b7e591ed0714be73060eb0472926|0,0,1,1|240x96|ci-cap167|0,27,155|0|1",
+      "file": "preset_shift/00b44f0f7c6ffcd18bdda48882945397044a6001e3dba1b6589d8b46fb094c31/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945/278f89a059bf3364d1a4cfc2fbcec87ec6da/2c846aa907c87d194ceb7498115065592cf4/0_0_1_1/240x96/ci-cap167/0_27_155/0/1-915f37b744100866",
+      "excluded": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "region": [
+        0,
+        0,
+        240,
+        96
+      ],
+      "count": 23040,
+      "pixels": 0,
+      "visible": 0,
+      "changed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mae": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "features": [
+        {
+          "meanRGB": [
+            231.55434027777778,
+            228.41801215277778,
+            235.84344618055556
+          ],
+          "alphaMass": 23040,
+          "cx": 78.33034258651706,
+          "cy": 46.96621410944107,
+          "edgeMass": 295792.89986404404,
+          "energyX": 704.4326093708324,
+          "energyY": 672.3370626031228,
+          "texture": 11.462215364583342
+        },
+        {
+          "meanRGB": [
+            231.55434027777778,
+            228.41801215277778,
+            235.84344618055556
+          ],
+          "alphaMass": 23040,
+          "cx": 78.33034258651706,
+          "cy": 46.96621410944107,
+          "edgeMass": 295792.89986404404,
+          "energyX": 704.4326093708324,
+          "energyY": 672.3370626031228,
+          "texture": 11.462215364583342
+        }
+      ],
+      "verdict": "PIXEL_EXACT",
+      "native": {
+        "w": 240,
+        "h": 96,
+        "n": 23040,
+        "black": 0,
+        "colored": 2214,
+        "mean": 231.93859953701306,
+        "runs": 0,
+        "medianGuide": 0,
+        "greenPeakSpacing": null,
+        "textureSD": null,
+        "landmarks": []
+      },
+      "local": {
+        "w": 240,
+        "h": 96,
+        "n": 23040,
+        "black": 0,
+        "colored": 2214,
+        "mean": 231.93859953701306,
+        "runs": 0,
+        "medianGuide": 0,
+        "greenPeakSpacing": null,
+        "textureSD": null,
+        "landmarks": []
+      },
+      "localHash": "0a80a83a2d25bc43214994bfc71ee611720bf5cd01ba8fef58aae444a0ce8097",
+      "nativeSnapshotHash": "35cf99a5a27fa937cc5f18669c9fd7f42e4fb9bf81a8da013c8709eea0992fc9",
+      "measurement": "BROWSER_DOWNLOAD",
+      "reference": "701ff4260a81a3fb9e15467b56ddf7adc745059b94687a3a797bedf424f767a4",
+      "recordHash": "de1a69d78cb757afc987fb82ea7b5fd4f2d0399852a04fc4a9e515ad1784d6da",
+      "referenceState": "VERIFIED",
+      "synthetic": true,
+      "path": "Chrome PNG download"
+    }
+  ],
+  "rejected": [
+    "graph",
+    "state",
+    "nativeState"
+  ]
+}

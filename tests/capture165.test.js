@@ -62,6 +62,12 @@ test("CAP165 three scan bindings keep independent source and texture ramps", asy
       assert.equal(factoryScan(old), old);
     }
   }
-  assert.ok(group("bubble type").layers.at(-3).material);
+  // Same asset as Pencil Drawing, independently verified Tile at 0:00.5.
+  const bubble = group("bubble type").layers.at(-3);
+  assert.deepEqual(
+    [bubble.slot, bubble.operatorVersion, bubble.material, bubble.params.Scan,
+      bubble.params.Fit, bubble.params.Zoom, bubble.params.InternalBlend, bubble.params.Mix],
+    ["s1fbb66507630", 4, undefined, key, "Tile", 1, "Screen", 1],
+  );
   assert.ok(pastel.layers.at(-4).material);
 });

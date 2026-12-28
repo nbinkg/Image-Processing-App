@@ -38,9 +38,15 @@ test("factory separates repeat slots, three riso inks and shared paper roles", (
     a.filter((l) => l.id === 75).map((l) => l.params.Mix),
     [1, 0.61, 0.83, 1],
   );
-  assert.equal(a[4].material, a[5].material);
-  assert.equal(a[7].material, a[8].material);
-  assert.notEqual(a[2].material, a[4].material);
+  // Original scan identities from the three native stock groups. Comparing
+  // procedural material IDs after promotion compares undefined to undefined.
+  const dust = "stock:sha256:968ba8d0f94ae828af4796ebc122c39e6bfaea7382af166d1875c28eb4558bf1";
+  const specks = "stock:sha256:ae33117be52cfeeb61c291f88bf9d03113098ce462b29a12591e7ded0b0aae0a";
+  const grain = "stock:sha256:90ba82e635439ca56e1de72f7f85b5c663c5cdeecae55017ab3c7b613c369a6a";
+  assert.deepEqual(
+    [2, 4, 5, 7, 8].map(i => a[i].params.Scan),
+    [dust, specks, specks, grain, grain],
+  );
 });
 test("factory carries ordered Crystals swatches through kernel", () => {
   const a = recipe("faded copy").layers[2];

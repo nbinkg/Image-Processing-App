@@ -85,11 +85,13 @@ test("CAP166 stock mapping matches frozen chart candidates and leaves other stat
     "s840c02ca8d26",
     "s2a033a8a88a6",
     "s810f8370a42d",
-    "s108252eb76d4",
-    "s433fcbadf01b",
     "sf390e396e38a",
     "s43243017c5b4",
-  ])
+  ]) {
+    assert.equal(find(s).material, undefined);
+    assert.equal(find(s).params.Source, "Scan");
+  }
+  for (const s of ["s108252eb76d4", "s433fcbadf01b"])
     assert.ok(find(s).material, s);
 });
 test("CAP166 displacement, texture and source ramps use independent controls", () => {

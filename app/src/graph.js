@@ -1,5 +1,6 @@
 import {
   brushScan,
+  measuredMap,
   crumpledScan,
   fibreScan,
   thinPaperScan,
@@ -205,11 +206,12 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
       params?.Scan === crumpledScan ||
       params?.Scan === fibreScan ||
       params?.Scan === thinPaperScan ||
-      params?.Scan === foldedScan) &&
+      params?.Scan === foldedScan ||
+      measuredMap(44, params?.Scan)) &&
     id === 44 &&
     params.Map === "Scan"
       ? 3
-      : brush && id === 65 && params.Map === "Scan"
+      : id === 65 && (brush || measuredMap(65, params?.Scan)) && params.Map === "Scan"
         ? 3
         : brush && id === 75 && params.Source === "Scan"
           ? 5
@@ -646,16 +648,26 @@ export function validate(g) {
           ),
           l.name + " / " + k,
         );
+      const independentWidths =
+        l.id === 75 &&
+        ([stockRevision, 6, 7].includes(l.operatorVersion) ||
+          (l.operatorVersion === 5 &&
+            (l.params.SourceHighSoftness != null ||
+              l.params.MixCurve.some(([x, y]) => x !== y))));
       for (let k of Object.keys(l.params))
         check(
           Object.hasOwn(c, k) ||
             (l.id === 75 &&
-              [stockRevision, 6, 7].includes(l.operatorVersion) &&
+              [stockRevision, 5, 6, 7].includes(l.operatorVersion) &&
               k === "UnderShoulder" &&
               num(l.params[k])) ||
-            (l.id === 75 &&
-              [stockRevision, 6, 7].includes(l.operatorVersion) &&
-              k === "SourceLowSoftness" &&
+            (independentWidths &&
+              [
+                "SourceLowSoftness",
+                "SourceHighSoftness",
+                "TextureLowSoftness",
+                "TextureHighSoftness",
+              ].includes(k) &&
               num(l.params[k], 0, 0.5)) ||
             (l.id === 24 &&
               l.operatorVersion === 4 &&

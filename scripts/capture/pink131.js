@@ -217,6 +217,15 @@ export function check(s, t) {
       ["motion blur", 1, "Show layer"],
       ["motion blur", 1, "Show layer"],
     ]);
+  } else if (batch.startsWith("stock167-")) {
+    // A solo may retain dormant masks on hidden siblings in the UI tree.
+    // Compare the complete tree to the receipt below, never allow active masks.
+    assert.equal(s.maskCount, s.layerState.reduce((n, l) => n + l.masks, 0));
+    for (const [i, l] of s.layerState.entries())
+      if (l.masks) {
+        assert.ok(i > 0 && !t.ids.includes(i));
+        assert.equal(l.eye, "Show layer");
+      }
   } else if (batch === "stock166-64") {
     // Neon Split's only mask belongs to the inactive Levels sibling.
     assert.deepEqual(t.ids, [1]);
@@ -228,7 +237,19 @@ export function check(s, t) {
     ]);
   } else assert.equal(s.maskCount, 0);
   assert.equal(s.canvas, 1);
-  const m = json(t.towel ? "towel.json" : "pink.json");
+  // The two endpoint probes shared the ramp input. Their panel snapshots
+  // predate the photo holdout which now occupies towel.json.
+  const ramp = batch === "stock167-32" && t.input.file === "raster-ramp167.png";
+  let file = t.towel ? "towel.json" : "pink.json";
+  if (ramp) {
+    assert.deepEqual(t.ids, [12]);
+    const [x, y] = s.panels[12].points.at(-1);
+    assert.equal(x, "100%");
+    assert.ok(y === "50%" || y === "100%");
+    file = y === "50%" ? "high-soft.json" : "high-hard.json";
+  }
+  const m = json(file);
+  if (ramp) assert.deepEqual(m.input, t.input);
   assert.deepEqual(
     s.layerState,
     m.layerState.map((l, i) =>

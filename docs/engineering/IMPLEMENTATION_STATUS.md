@@ -243,3 +243,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP166 · Shared stock
 
 [Đối chứng](../../qa/v101/capture166.md) · [Ledger](../../qa/v101/ledger166.json) · [Inventory](../../qa/v101/assets166.csv). Tám slot mới qua kiểm thị giác solo trên hai nguồn, dùng năm JPEG với #44 v3 và #75 v4/v6. Old Painting 32-ui12 và Bronze Vessel 122-ui11 còn HOLD ở Source High. 40/89 slot dùng stock. Đã xác minh 195 lượt mở graph cũ, 32 PNG tải thật và 27/27 bước tích hợp local. CI #72 chỉ xác nhận baseline.
+
+## CAP167 · Stock đã kiểm theo slot
+
+[Đối chứng](../../qa/v101/capture167.md) · [Ledger](../../qa/v101/ledger167.json) · [Inventory](../../qa/v101/assets167.csv). Thêm 23 Layer Mix, 7 Displacement và 2 Texture Blur cho 22 preset áp mới. Cộng dồn 72/89 slot. 17 file gốc mới, tái dùng giấy đen qua alias. Tách độ mềm ngưỡng Blend If nguồn và texture ở các endpoint đã đo. 70 graph cũ × 3 ảnh không đổi, 114 PNG tải thật khớp web/offline, 663 ca worker có delta 0. Hai preset giấy đạt đối chứng riêng trên cả hai nguồn. Riso Print NEAR. 17 slot còn BLOCKED. Gate local đã chạy hết sau sửa fixture và kiểm factory, CI #73 chỉ cho CAP166.
