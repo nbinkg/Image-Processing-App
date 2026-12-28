@@ -1,0 +1,12 @@
+{
+  "browser": "159.0.8154.113",
+  "passed": [
+    "Preset highlight follows undo/redo/clear",
+    "Zero renders rename, tab and fold. Red direct point + Undo",
+    "Independent X/Y rotations and BR outside image after reopen",
+    "10 hovers, 0 full. Custom assigned swatch/18, gamma 4 save/open, Strength 0 and Fishnet, actual PNG",
+    "8/32 stops, clamped readout, 1px midpoint and undo",
+    "Same asset target slow A/fast B, B wins, one Undo",
+    "1 success + 2 retries. ZIP before/after retry, links preserved"
+  ]
+}

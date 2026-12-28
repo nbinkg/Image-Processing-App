@@ -27,11 +27,12 @@ const scan = (slot) =>
 const ptp = scan("se085599ffd45"),
   tile = scan("sf3ae420ea708"),
   fill = scan("s073191f6c9ff"),
-  crease = scan("sa7e8409e4a14");
+  crease = scan("sa7e8409e4a14"),
+  stretch = scan("s9a1bf33b0ea6");
 const assets = {};
 for (const {
   params: { Scan },
-} of [ptp, crease, tile, fill])
+} of [ptp, crease, tile, fill, stretch])
   assets[Scan] ??= await decodeMix(Scan.slice(13));
 const game = () => scan("s6cf12846455e");
 const second = game();
@@ -82,6 +83,7 @@ const cases = [
     layer(76, { Size: 0.57, Seed: 9999, Chroma: 0.46 }),
     layer(6),
   ],
+  [layer(5), stretch, layer(6)],
 ];
 const rows = [];
 try {
@@ -197,6 +199,7 @@ try {
               ["WebGL2:5/30/6"],
               ["WebGL2:5", "WASM:76", "WebGL2:6"],
               ["WebGL2:5/30/30", "WASM:76", "WebGL2:6"],
+              ["WebGL2:5", "CPU:75", "WebGL2:6"],
             ][i - 4],
           );
         }

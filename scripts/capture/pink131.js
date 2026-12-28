@@ -206,7 +206,18 @@ if (
 export function check(s, t) {
   assert.deepEqual(s.dimensions, [t.input.width, t.input.height]);
   assert.equal(s.format, "PNG");
-  assert.equal(s.maskCount, 0);
+  // Smudged has two Gradient rows under the two muted Motion Blur
+  // siblings. They remain in the DOM throughout the solo capture.
+  if (batch === "smudged161-61") {
+    assert.deepEqual(t.ids, [1]);
+    assert.equal(s.maskCount, 2);
+    assert.deepEqual(s.layerState.map((l) => [l.name, l.masks, l.eye]), [
+      ["smudged scan", 0, "Hide group"],
+      ["layer mix", 0, "Hide layer"],
+      ["motion blur", 1, "Show layer"],
+      ["motion blur", 1, "Show layer"],
+    ]);
+  } else assert.equal(s.maskCount, 0);
   assert.equal(s.canvas, 1);
   const m = json(t.towel ? "towel.json" : "pink.json");
   assert.deepEqual(

@@ -215,3 +215,11 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 [Báo cáo](../../qa/v101/capture160.md) · [Ledger](../../qa/v101/ledger160.json). Trên M3 Max, Chrome 159, 38/40 slot Noise bật chạy WASM. Hai slot giảm opacity chạy JS. Gameboy Camera dùng Dither v5 tăng tốc ở 1/16 slot Dither, một đoạn GL cho #5→#30→#6 ở 1080p và WASM cho #30 ở 4K. FP32 Noise HOLD. Đã đối chiếu 92 ca số với baseline và 78 PNG thực. Không đổi mặc định JS, marker lưu, stock hoặc recipe.
 
 Tích hợp local đạt 27/27 lệnh trên snapshot CAP160. 441 đầu vào khớp với bản build tách biệt, WASM `38d5884a`, HTML `6258f75f`. Native local dùng lại 14 PNG. Checkout sạch thiếu reference riêng, giữ BLOCKED_REFERENCE tại gate native.
+
+## CAP161 · Layer Mix và ba thí nghiệm màu
+
+[Report](../../qa/v101/capture161.md) · [Ledger](../../qa/v101/ledger161.json). Smudged Scan 61-ui1 dùng lại JPEG `45d1343d…`, v7 trên CPU cho Stretch zoom khác 1, Screen có curve RGB khác đường chéo. Tách marker để giữ v6 đã lưu. Tổng 20 slot #75 dùng scan đã xác minh, gồm cả Pink. Hai bản dùng cùng SHA stock, mỗi bản một lần. #0/#1/#9 không đổi production. Không suy ra PASS preset từ layer.
+
+Đã kiểm trên M3 Max với Chrome 159. Nhánh #5 → #75 → #6 dùng CPU riêng ở #75 rồi trở lại WebGL2 hoặc WASM. Cả sáu PNG của graph này khớp JS, web và offline. WASM `38d5884a…` giữ nguyên, HTML `282a01d5…`. 324 test Node và 10 test Rust đã qua.
+
+Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy lại riêng active6. CORE 894 trường, 663/663 preview và PNG khớp trong bộ worker. Ghi nhận riêng Scatter #43 ở lượt active6 đầu, MinSize 2,34, PNG tính mới lệch 88 pixel. Không tái hiện khi phát lại cô lập cả hai bản. HOLD, giữ bằng chứng tại `.private/cap161/first-failure/`. Báo cáo active6 và options6 cuối bằng CAP160. CI #67 chỉ cho baseline.

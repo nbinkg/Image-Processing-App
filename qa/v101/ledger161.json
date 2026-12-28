@@ -1,0 +1,4213 @@
+{
+  "cap": 161,
+  "head": "e24bd57cd77da0ad12ffc2ca65dedfb870d13394",
+  "ciBaseline": {
+    "id": 52216705616,
+    "head_sha": "e24bd57cd77da0ad12ffc2ca65dedfb870d13394",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 67,
+    "html_url": "https://github.com/nbinkg/Image-Processing-App/actions/runs/52216705616",
+    "run_started_at": "2026-12-28T03:25:10Z",
+    "updated_at": "2026-12-28T04:05:39Z"
+  },
+  "productionChange": "Only versioned Stretch + RGB curve and its measured stock mapping. JS default unchanged.",
+  "counts": {
+    "new": 6,
+    "reused": 12,
+    "budget": 7
+  },
+  "metrics": "RGB in valid half-open ROI at native dimensions. Residual = trial minus native. absHue in degrees only where both OKLab chromas exceed 0.01. RGB MAE is diagnostic.",
+  "index": [
+    {
+      "batch": "grade140-half",
+      "id": "half",
+      "manifest": "2bb257152d029ae9fda378a3ff22cb456f1cca3ba24a9d6e41d9b1ad1478c568",
+      "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+      "output": "5f395e724bdbf52b8e01d327b8039375bda67a230cb60e40ad3ac5f151a4d17c",
+      "rgba": "3f717bd7fbc9d7e9a5c0e1b4168b5d32ab1ae07c0c1e313b1630fa6d5ac8ffe5",
+      "state": "4ebc7f70707a492ad30a03a3aa657ec1d72fa52af5bf40aed7e02e2ef3ea56b1",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "FAIL",
+      "kind": "reuse",
+      "pngBytes": 108707,
+      "preview": "ca34bc35879ab952bd031ac49fcf3ec0f46d14009a2ad70ed62f96990d69982b",
+      "ids": [
+        0
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "grade140-full",
+      "id": "full",
+      "manifest": "b9f2ce4ec4c1bb0cfd5ffc18079c540e78f93e8652a0105b76d908eb4337a448",
+      "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+      "output": "bc429d350e6de057b766c88fc9f18665b00f04feec577b6f61981a88a81ebfae",
+      "rgba": "9ca35555dbf2f668b821b23e1880353db1caf2cd2b631c173eee194e01e090d0",
+      "state": "551171e4de192945d16c51f45c1f4be65b802283218bc11a4de35592c4b21d11",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "FAIL",
+      "kind": "reuse",
+      "pngBytes": 103777,
+      "preview": "171997f9238e3cc89631f6569c9c0d1da0d2a99178fef3e544ddcfb7f681af3e",
+      "ids": [
+        0
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "grade139-fight",
+      "id": "fight",
+      "manifest": "6911e3264b8ebff882ef3d7e38cc39c9e14c8d1168b78df1fb7a569ebc094c17",
+      "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+      "output": "97f125b5cf3ed51837981c4d9ca1eee19f346ba039f84058b4de472ecf9d6029",
+      "rgba": "462889fc46a619954fe8b6ea074396eb565610d9c9fba32fa62aeaa006b45506",
+      "state": "a44aeb5e24bb6ac4123f85b62746ee495f687b5f95aee5d875ad2cfc4c77037d",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "FAIL",
+      "kind": "reuse",
+      "pngBytes": 117950,
+      "preview": "42b67bb80910380dce49253821af2f66a1bd1090bb1e3ae75550a5ef07a3d5bd",
+      "ids": [
+        2
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "grade139-heat",
+      "id": "heat",
+      "manifest": "0a0ef80d157d47840d2a1904d71ef697e32a0e4a821282de0892ef4380e3cd46",
+      "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+      "output": "069dc6ab859c35c27f34e974af0c52bb133f6e9ac3f12843e235499bb99e5175",
+      "rgba": "592b7e6777f9eb3d5b0ba3a2021c87cda5bcbacc8a1a796d0fe9a470436425c6",
+      "state": "4b6fc0580f27e336fa887920e228a0b7a4273141d38aa036b359473322b658b9",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "FAIL",
+      "kind": "reuse",
+      "pngBytes": 112454,
+      "preview": "b3ff35c45fca5957aa7657d45fc80aecc957903bf632fb69e4cdf5f72a158d87",
+      "ids": [
+        5
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "grade139-sat0",
+      "id": "sat0",
+      "manifest": "0f9252eee2397bbc31812d2d0a4c009ead221cc20b8e70c9b3180ec035362b81",
+      "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+      "output": "8c969132b3855112801bdeceb7a148eec4eb7de6b217aef006a90622d489604c",
+      "rgba": "1a8947923ebe210e7295dc49ebd98418b1a583a519b5b898273aa09ab968322a",
+      "state": "ef2a34df59e43a4e174e034daaec599bdc4f3e7d4561fd7c2f84c5c44936d2ce",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "NEAR_NO_TINT",
+      "kind": "reuse",
+      "pngBytes": 57292,
+      "preview": "9e58b69c244a3acb8fbfb791fea4cc65f0984ed62028eb47b00ad34aae49bf29",
+      "ids": [
+        5
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "grade139-satPhoto",
+      "id": "satPhoto",
+      "manifest": "100f52a45ccbb0db4d5464fc6809f33c17b90b709cfaa66294da8625ae872441",
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "output": "34fcac18dc88877ecbbbb58ef8e626907f9e092753d686e9b6029c438f20f467",
+      "rgba": "0cf69b9ada833e3e9b517300d39343e6a4338773f45a76bfc2868666babe0e67",
+      "state": "e703585cca5e0bd0aff9d31a92116fc618468d15bb89f78431e8279028a71853",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        640
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        500
+      ],
+      "fresh": false,
+      "status": "NEAR_NO_TINT",
+      "kind": "reuse",
+      "pngBytes": 193155,
+      "preview": "0a061451f9c40302048382b537f08581217050579488bf04fe747a4d80f33fed",
+      "ids": [
+        5
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "temperature161-a",
+      "id": "solo",
+      "manifest": "f724d08a00ced3debc91d73c18b2ad1e5bc87039af2d6587c4a910e9ecfe825e",
+      "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+      "output": "410e5215a4ac500fdf2cb4c514863bc19090768eee89ae7e1468e5395ecb214c",
+      "rgba": "33fbb053eb142e01bfc110c6e3870de92c1316c32e9157b915df812a5459d850",
+      "state": "3380cb248349fec2038ad72bfa5c68aa29c4ef609cc4ad79f4219935eb9b60c0",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": true,
+      "status": "NEAR",
+      "kind": "calibration on unclip sweeps only",
+      "pngBytes": 19457,
+      "preview": "2edcd40e1543d8568225fcd2108ca3284bde33fc7da98b21cfc849395132b86a",
+      "ids": [
+        0
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "temperature154-a",
+      "id": "solo",
+      "manifest": "9f06f55df2376dabaa5f38e86d824e1479bb97a0fe395430853d7ccf6f66fe31",
+      "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+      "output": "c40d4058c0b0dce020a487c53748ed185b6d26703e755a979720f91d8a3cba3b",
+      "rgba": "306c52ae4f8d900a1769a07713e2b877fd6b6aa41b6c5435994fb8b8624ba933",
+      "state": "58c3bf5a288f5ccf530857fc5ac9f7c51299f014fbbfcf18b382b6f3810d4134",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "ROI_EXACT",
+      "kind": "reuse retrospective",
+      "pngBytes": 14643,
+      "preview": "9988a0c1c553ea63b2921a1d41959f400a19f9917e4483bf3fa30bf1d46a1451",
+      "ids": [
+        0
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "temperature154-b",
+      "id": "solo",
+      "manifest": "e60bf37d1084691bab7120e6958d87d30e41967298720fd417c52745b327ffd5",
+      "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+      "output": "1afa3731fd75d6be2639f10ab204c913dc9fc329a5b870f95ac4115c68f96376",
+      "rgba": "87e5c053e93b4ffbf3eb77ef0b5d102d29e84f105e31fdcd1b77ce5814e4396a",
+      "state": "6011ba056d44a6fd8d706f74ae8d725312a8953b1d7d03f8bfcfab38a81b5511",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "NEAR",
+      "kind": "reuse retrospective",
+      "pngBytes": 15326,
+      "preview": "c3bed99d663402a55f1fdbf0efdd9577f255efaf99bb3d66196de04b6f7719e8",
+      "ids": [
+        0
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "tone152-street",
+      "id": "solo",
+      "manifest": "bf506e9a05d1dd0d1549051d6065ec8785d7e80dc7e1032e65ebdeeddc855e61",
+      "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+      "output": "6a707afbdd148f473a2a7613e299ffa5d7e67f92e15e9ea1516fba0f62e30c65",
+      "rgba": "950f617678cf43ef61da8f7ae03e99e0315bdf997755e577226c0629ef51432c",
+      "state": "6016c29b3946392a83be7eb8de5dd9f29c5c7e75377bd70e5c6653d80af26fa5",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "NEAR",
+      "kind": "reuse retrospective",
+      "pngBytes": 18127,
+      "preview": "842e0b235bb01c03e4383ef6f4f66337dc6b985f5ca806d3e474f4b7cd0bb4db",
+      "ids": [
+        5
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "temperature161-photo",
+      "id": "solo",
+      "manifest": "b84c7f14613e04f6927b0f9c33db18101831abea5b1aab29313b2ee8d991d025",
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "output": "7823ea702fcc02f44cfe27360dc6cf82e044450da86313a0de2dd927e9de538d",
+      "rgba": "3016ba1332ff582513e04f4bbe9a5246da3d61002cbc12cbebc32c4dc78a1fbc",
+      "state": "a7ed8840d479acdf9c5a526eefbb6de01dd81920cbaaa4aa17906c37207bca23",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        640
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        500
+      ],
+      "fresh": true,
+      "status": "PASS_NATIVE_VISUAL",
+      "kind": "same-pair, independent input",
+      "pngBytes": 347726,
+      "preview": "894e7b4248b698ff8c63a04e39fdb5f733657b92d89fde1cfcb951a8f8c9b8c9",
+      "ids": [
+        0
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "hue151-A",
+      "id": "A",
+      "manifest": "70aab2072e4d947bb252b8f00f31b77e368e9656d0350ebef5de4e39bce935fc",
+      "input": "51ca54b26212124d4a9081acd3284f63704bf8b162b4fe1852655617cf2310a0",
+      "output": "3aed062bd27fa9ecba25bf5e992fbf0a70c02f3a02d4778e55df5dd3b5af8e5e",
+      "rgba": "bbf4844ebc887e4679cd8e117640309d963b98d39e24b5d4bded91032cc22ee1",
+      "state": "e4491447b2a30fe15c29645faf4bff59f64cb45181b18ba86a324f6be14eb109",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "NEAR",
+      "kind": "reuse",
+      "pngBytes": 32785,
+      "preview": "8768668d94297d2c555720c7453f747c45c02ceaf89be596aeeb84eb83ff04ab",
+      "ids": [
+        0
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "hue151-B",
+      "id": "B",
+      "manifest": "cb64f1e9826204741bebf7ce1c0ad8ea0be72cd63f5807a651ce552bfc955dd3",
+      "input": "51ca54b26212124d4a9081acd3284f63704bf8b162b4fe1852655617cf2310a0",
+      "output": "7dcc78ce684759caa91028fd94fbec2052b60d7a85d0bdb575b068a1c4157056",
+      "rgba": "4b11e9977e2c4b47c019eaba8aef0a501855b7ef6aae731d6156cb590a4926ca",
+      "state": "e9af73b790fb4b313f427b9072583d791c94952062f0a380df6925020f1835b4",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "NEAR",
+      "kind": "reuse",
+      "pngBytes": 32476,
+      "preview": "b3a80c866ff49f4bcced82d86bedb9f0259f5b8622f6a8f1556f00944515fde3",
+      "ids": [
+        0
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "hue161-C",
+      "id": "C",
+      "manifest": "acd09ed7ef3f7824944a3804527e457524b59947d5d9aca8d2970562f70f07be",
+      "input": "35ded9406870108ad344890ce231a732ae2211e2aba1a322f3664864883bd8d8",
+      "output": "9298f27436aa51409cbc8c2238997cfe9e87d31e63e750733e10e9babd77e21e",
+      "rgba": "86c16566e1ed99c9517e2489455a910a29d7ce05bedb7b5b05fa4f36b48814b3",
+      "state": "483a7f6ae7e39bd0d0878f55d9bedbeed4fbaa667fcc4d110138f02c478722dd",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": true,
+      "status": "FAIL",
+      "kind": "axis diagnostic",
+      "pngBytes": 39921,
+      "preview": "0d2deb6772bcb70a14d597d6988ba92060c92e359ffc6429b0280b3ec126330e",
+      "ids": [
+        0
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "hue161-D",
+      "id": "D",
+      "manifest": "25b0079ab3f23e81ee7c46cef6bf8c4bb1e4c888d0601b819e2dba1ddbf19e23",
+      "input": "35ded9406870108ad344890ce231a732ae2211e2aba1a322f3664864883bd8d8",
+      "output": "065828a22541c1ddfbf10cbc7233a1829fe50a3e4129ca16092de02a9137adce",
+      "rgba": "d5b160c362cd758d77e73afd93f17fe27745ac1ae66b36e2f8c264fa723067b8",
+      "state": "70735fe86751633d8c13164f37e076a62f78d347b1fa67c08a5f10995cd5d56a",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": true,
+      "status": "FAIL",
+      "kind": "axis diagnostic",
+      "pngBytes": 37914,
+      "preview": "2894eb4c2b77a27d56ce5e0eb35e7be22a23d7c5271ef67355e7e994f24416ef",
+      "ids": [
+        0
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "gate149-torn",
+      "id": "solo",
+      "manifest": "1f666ba73da353567fb766a4a8a3b45f84c0fbed46a1d04f2dc80ffa02fcd87a",
+      "input": "713106b086675c15a4a5d229d63ff396b52e87348167945ab2e619867f169e4f",
+      "output": "26261f2c33369a60821255f17b35702c44bb3b53fa56f80d37b1ea32675b0949",
+      "rgba": "524f6f30a6a821e4469da648087f8e7e132cfec53ab59cacb977aa22be2fa383",
+      "state": "f26d14a7df9b9a3a7fabdce5c7a1cccf8954da68ab497b19cc3035fdb8ae4e1a",
+      "frame": "0:00.3",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": false,
+      "status": "FAIL",
+      "kind": "reuse",
+      "pngBytes": 90520,
+      "preview": "7194e96ef41aa49fe1ab681cb520ddc942a81281eb501e1241de54de64ddaaf6",
+      "ids": [
+        6
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "smudged161-61",
+      "id": "61-ui1-chart",
+      "manifest": "2a07cc6e33cf32b3e5f60eed565be4a63d8ae5e13c95c09e865421aa745a91a2",
+      "input": "e230ec0e8809f42358a2213f964526ee0484322188f7da854b5c5b257d34beaf",
+      "output": "ccc082122a3d899c315db5cd08b1afe114c826f4daf87b74c3f087d639feb6af",
+      "rgba": "4f71b47311cfa4cf2d50df4e709e75bcc7f0232cda5d3325575240996b4daa06",
+      "state": "1f9e32afad07e734b3f355606ac3dacc8af605908f8aea0ffd45b3cb80c33f65",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        320
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        216
+      ],
+      "fresh": true,
+      "status": "PASS_NATIVE_VISUAL",
+      "kind": "diagnostic",
+      "pngBytes": 142162,
+      "preview": "53c7c4f7687a0a41eb17b53ae14d146282c288edaef16a8f0a7de4e774f7a730",
+      "ids": [
+        1
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    },
+    {
+      "batch": "smudged161-61",
+      "id": "61-ui1-photo",
+      "manifest": "2a07cc6e33cf32b3e5f60eed565be4a63d8ae5e13c95c09e865421aa745a91a2",
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "output": "e03f1752dc679867e80425de67c3d9f41983ccec4852d601279744a0e1d825a6",
+      "rgba": "9288535bf9c4c8e56f1c8978f0a1528fbeba88b4c2a76265012e2aeb01547ac8",
+      "state": "2365c3cc6faedfced84cdc3be8451acc5a4416f2910077d7dce2f8e8eee504cd",
+      "frame": "UNKNOWN",
+      "seed": "UNKNOWN",
+      "dimensions": [
+        480,
+        640
+      ],
+      "valid": [
+        0,
+        0,
+        480,
+        500
+      ],
+      "fresh": true,
+      "status": "PASS_NATIVE_VISUAL",
+      "kind": "independent input",
+      "pngBytes": 421221,
+      "preview": "df7d964ff74c9bdd28470518397827d347b19e53f0635b8fac3eff718d4ab287",
+      "ids": [
+        1
+      ],
+      "wrapper": [
+        "Normal",
+        100,
+        0
+      ],
+      "crop": "full"
+    }
+  ],
+  "grading": {
+    "verdict": "HOLD",
+    "reason": "A fixed L model fails on clipped samples. The single free-L projection does not recover colored regions even inside gamut. Zone and pivot transfer unresolved.",
+    "order": [
+      "current",
+      "raw radial",
+      "fixed L control",
+      "nearest LC at fixed hue"
+    ],
+    "patchRGB": [
+      24,
+      192,
+      24
+    ],
+    "fullPatch": {
+      "pixelCount": 64,
+      "nativeRGBcounts": {
+        "0,196,118": 32,
+        "0,196,117": 22,
+        "0,197,118": 10
+      },
+      "meanDeltaL": 0.019749789
+    },
+    "cases": [
+      {
+        "tag": "half",
+        "ref": "grade140-half/half",
+        "raw": [
+          100,
+          0.5,
+          175,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          -4,
+          0,
+          1.2,
+          2,
+          1,
+          false,
+          1
+        ],
+        "firstPixel": [
+          [
+            0,
+            194,
+            98
+          ],
+          [
+            0,
+            209,
+            54
+          ],
+          [
+            0,
+            204,
+            0
+          ],
+          [
+            0,
+            190,
+            90
+          ],
+          [
+            0,
+            200,
+            95
+          ]
+        ],
+        "all": [
+          {
+            "n": 103680,
+            "mae": 14.247071116,
+            "max": 85,
+            "changed": 103617
+          },
+          {
+            "n": 103680,
+            "mae": 5.605160108,
+            "max": 123,
+            "changed": 95547
+          },
+          {
+            "n": 103680,
+            "mae": 2.726797197,
+            "max": 196,
+            "changed": 96430
+          },
+          {
+            "n": 103680,
+            "mae": 1.790486754,
+            "max": 35,
+            "changed": 92052
+          }
+        ],
+        "alternative": {
+          "inside": {
+            "n": 38464,
+            "mae": 0.495034318,
+            "max": 4,
+            "changed": 33695,
+            "bias": [
+              0.389195092,
+              -0.078488977,
+              -0.736532862
+            ],
+            "absRGB": [
+              0.43765599,
+              0.255381656,
+              0.792065308
+            ],
+            "dL": 0.000030225,
+            "dC": 0.0000703,
+            "absHue": 0.508330809,
+            "chromatic": 38464
+          },
+          "outside": {
+            "n": 65216,
+            "mae": 2.554536719,
+            "max": 35,
+            "changed": 58357,
+            "bias": [
+              0.061855986,
+              4.63404686,
+              -2.312315996
+            ],
+            "absRGB": [
+              0.207863101,
+              4.661187439,
+              2.794559617
+            ],
+            "dL": 0.009756465,
+            "dC": -0.0049471,
+            "absHue": 3.117180962,
+            "chromatic": 65152
+          }
+        },
+        "fixedL": {
+          "n": 65216,
+          "mae": 4.043077363,
+          "max": 196,
+          "changed": 62735,
+          "bias": [
+            0.85405422,
+            0.406127331,
+            -4.75343474
+          ],
+          "absRGB": [
+            0.85405422,
+            3.200564279,
+            8.074613592
+          ],
+          "dL": -0.003495727,
+          "dC": -0.009855067,
+          "absHue": 3.106386677,
+          "chromatic": 64960
+        }
+      },
+      {
+        "tag": "full",
+        "ref": "grade140-full/full",
+        "raw": [
+          100,
+          1,
+          175,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          -4,
+          0,
+          1.2,
+          2,
+          1,
+          false,
+          1
+        ],
+        "firstPixel": [
+          [
+            0,
+            196,
+            118
+          ],
+          [
+            0,
+            216,
+            54
+          ],
+          [
+            0,
+            214,
+            0
+          ],
+          [
+            0,
+            189,
+            110
+          ],
+          [
+            0,
+            206,
+            120
+          ]
+        ],
+        "all": [
+          {
+            "n": 103680,
+            "mae": 13.103115355,
+            "max": 87,
+            "changed": 103680
+          },
+          {
+            "n": 103680,
+            "mae": 9.038776363,
+            "max": 150,
+            "changed": 98131
+          },
+          {
+            "n": 103680,
+            "mae": 4.314547968,
+            "max": 214,
+            "changed": 95933
+          },
+          {
+            "n": 103680,
+            "mae": 2.377935314,
+            "max": 30,
+            "changed": 95375
+          }
+        ],
+        "alternative": {
+          "inside": {
+            "n": 17088,
+            "mae": 0.415106117,
+            "max": 5,
+            "changed": 13394,
+            "bias": [
+              0.353932584,
+              -0.138518258,
+              0.519019195
+            ],
+            "absRGB": [
+              0.453066479,
+              0.270774813,
+              0.52147706
+            ],
+            "dL": -0.000005368,
+            "dC": 0.000108162,
+            "absHue": 0.327094101,
+            "chromatic": 17088
+          },
+          "outside": {
+            "n": 86592,
+            "mae": 2.765278548,
+            "max": 30,
+            "changed": 81981,
+            "bias": [
+              0.4247852,
+              4.269482169,
+              -0.841013027
+            ],
+            "absRGB": [
+              0.635474409,
+              4.278536123,
+              3.381825111
+            ],
+            "dL": 0.010970655,
+            "dC": -0.002337342,
+            "absHue": 3.742112063,
+            "chromatic": 86528
+          }
+        },
+        "fixedL": {
+          "n": 86592,
+          "mae": 5.084060883,
+          "max": 214,
+          "changed": 82539,
+          "bias": [
+            3.132656596,
+            -2.026803862,
+            -3.610229582
+          ],
+          "absRGB": [
+            3.150256375,
+            3.636305894,
+            8.465620381
+          ],
+          "dL": -0.007863484,
+          "dC": -0.009855265,
+          "absHue": 3.776625228,
+          "chromatic": 86336
+        }
+      },
+      {
+        "tag": "fight",
+        "ref": "grade139-fight/fight",
+        "raw": [
+          100,
+          0.14,
+          69,
+          0,
+          1,
+          0.3,
+          142,
+          -1,
+          0.73,
+          0.28,
+          221,
+          -0.36,
+          0.92,
+          0.1,
+          40,
+          -0.54,
+          0.95,
+          0.3,
+          92,
+          0,
+          1.02,
+          0.24,
+          186,
+          -0.09,
+          0.86,
+          -4,
+          0,
+          1.2,
+          2,
+          1.76,
+          false,
+          1
+        ],
+        "firstPixel": [
+          [
+            83,
+            170,
+            0
+          ],
+          [
+            13,
+            176,
+            0
+          ],
+          [
+            56,
+            173,
+            0
+          ],
+          [
+            91,
+            166,
+            0
+          ],
+          [
+            95,
+            174,
+            0
+          ]
+        ],
+        "all": [
+          {
+            "n": 103680,
+            "mae": 12.789284336,
+            "max": 93,
+            "changed": 103680
+          },
+          {
+            "n": 103680,
+            "mae": 13.379157022,
+            "max": 93,
+            "changed": 103603
+          },
+          {
+            "n": 103680,
+            "mae": 11.93511124,
+            "max": 126,
+            "changed": 103527
+          },
+          {
+            "n": 103680,
+            "mae": 12.29136767,
+            "max": 74,
+            "changed": 103617
+          }
+        ],
+        "alternative": {
+          "inside": {
+            "n": 53776,
+            "mae": 11.968901865,
+            "max": 68,
+            "changed": 53776,
+            "bias": [
+              -3.023932609,
+              -4.238600863,
+              16.219670485
+            ],
+            "absRGB": [
+              5.11947709,
+              7.354712139,
+              23.432516364
+            ],
+            "dL": 0.000381975,
+            "dC": 0.01751718,
+            "absHue": 31.585906172,
+            "chromatic": 52239
+          },
+          "outside": {
+            "n": 49904,
+            "mae": 12.638853265,
+            "max": 74,
+            "changed": 49841,
+            "bias": [
+              -4.669124719,
+              -2.815265309,
+              9.577047932
+            ],
+            "absRGB": [
+              15.17056749,
+              11.409686598,
+              11.336305707
+            ],
+            "dL": 0.009594066,
+            "dC": 0.016226659,
+            "absHue": 15.344175779,
+            "chromatic": 49819
+          }
+        },
+        "fixedL": {
+          "n": 49904,
+          "mae": 11.898698835,
+          "max": 126,
+          "changed": 49751,
+          "bias": [
+            -5.636582238,
+            -4.774386823,
+            8.562620231
+          ],
+          "absRGB": [
+            15.029176018,
+            10.172631452,
+            10.494289035
+          ],
+          "dL": 0.001718882,
+          "dC": 0.013157163,
+          "absHue": 15.322420579,
+          "chromatic": 49819
+        }
+      },
+      {
+        "tag": "heat",
+        "ref": "grade139-heat/heat",
+        "raw": [
+          100,
+          1,
+          175,
+          0.57,
+          1.1,
+          0.01,
+          10,
+          0.06,
+          1.04,
+          0,
+          0,
+          -0.18,
+          0,
+          0.03,
+          342,
+          0.44,
+          1,
+          0.16,
+          12,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          -1.8,
+          1.05,
+          0.9,
+          2.35,
+          2.5,
+          false,
+          1
+        ],
+        "firstPixel": [
+          [
+            0,
+            221,
+            124
+          ],
+          [
+            0,
+            242,
+            111
+          ],
+          [
+            0,
+            242,
+            75
+          ],
+          [
+            0,
+            223,
+            131
+          ],
+          [
+            0,
+            235,
+            139
+          ]
+        ],
+        "all": [
+          {
+            "n": 103680,
+            "mae": 25.853530093,
+            "max": 187,
+            "changed": 101994
+          },
+          {
+            "n": 103680,
+            "mae": 25.340792181,
+            "max": 184,
+            "changed": 102080
+          },
+          {
+            "n": 103680,
+            "mae": 25.101401749,
+            "max": 255,
+            "changed": 103285
+          },
+          {
+            "n": 103680,
+            "mae": 21.547325103,
+            "max": 184,
+            "changed": 103618
+          }
+        ],
+        "alternative": {
+          "inside": {
+            "n": 6832,
+            "mae": 37.99770687,
+            "max": 179,
+            "changed": 6832,
+            "bias": [
+              -74.470286885,
+              19.527663934,
+              -19.182816159
+            ],
+            "absRGB": [
+              74.470286885,
+              19.527663934,
+              19.995169789
+            ],
+            "dL": 0.005142849,
+            "dC": 0.050233588,
+            "absHue": 43.78943936,
+            "chromatic": 6832
+          },
+          "outside": {
+            "n": 96848,
+            "mae": 20.386857068,
+            "max": 184,
+            "changed": 96786,
+            "bias": [
+              -36.783929456,
+              10.089180985,
+              -5.423405749
+            ],
+            "absRGB": [
+              37.184061622,
+              10.089222286,
+              13.887287296
+            ],
+            "dL": 0.01156361,
+            "dC": 0.019784285,
+            "absHue": 24.350052917,
+            "chromatic": 96784
+          }
+        },
+        "fixedL": {
+          "n": 96848,
+          "mae": 24.191650834,
+          "max": 255,
+          "changed": 96453,
+          "bias": [
+            -20.608809681,
+            4.904148769,
+            0.390901206
+          ],
+          "absRGB": [
+            50.563646126,
+            6.800708326,
+            15.210598051
+          ],
+          "dL": 0.002839862,
+          "dC": 0.000247813,
+          "absHue": 24.740426452,
+          "chromatic": 91376
+        }
+      },
+      {
+        "tag": "sat0",
+        "ref": "grade139-sat0/sat0",
+        "raw": [
+          100,
+          1,
+          175,
+          0.57,
+          0,
+          0.01,
+          10,
+          0.06,
+          1.04,
+          0,
+          0,
+          -0.18,
+          0,
+          0.03,
+          342,
+          0.44,
+          1,
+          0.16,
+          12,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          -1.8,
+          1.05,
+          0.9,
+          2.35,
+          2.5,
+          false,
+          1
+        ],
+        "firstPixel": [
+          [
+            185,
+            185,
+            185
+          ],
+          [
+            0,
+            220,
+            192
+          ],
+          [
+            188,
+            188,
+            188
+          ],
+          [
+            188,
+            188,
+            188
+          ],
+          [
+            188,
+            188,
+            188
+          ]
+        ],
+        "all": [
+          {
+            "n": 103680,
+            "mae": 44.011567644,
+            "max": 202,
+            "changed": 103680
+          },
+          {
+            "n": 103680,
+            "mae": 1.268396348,
+            "max": 5,
+            "changed": 67631
+          },
+          {
+            "n": 103680,
+            "mae": 1.268396348,
+            "max": 5,
+            "changed": 67631
+          },
+          {
+            "n": 103680,
+            "mae": 1.268396348,
+            "max": 5,
+            "changed": 67631
+          }
+        ],
+        "alternative": {
+          "inside": {
+            "n": 98640,
+            "mae": 1.322313463,
+            "max": 5,
+            "changed": 67132,
+            "bias": [
+              0.416980941,
+              0.416980941,
+              0.416980941
+            ],
+            "absRGB": [
+              1.322313463,
+              1.322313463,
+              1.322313463
+            ],
+            "dL": 0.001245575,
+            "dC": 0,
+            "absHue": null,
+            "chromatic": 0
+          },
+          "outside": {
+            "n": 5040,
+            "mae": 0.213161376,
+            "max": 4,
+            "changed": 499,
+            "bias": [
+              0.213095238,
+              0.213095238,
+              0.213293651
+            ],
+            "absRGB": [
+              0.213095238,
+              0.213095238,
+              0.213293651
+            ],
+            "dL": 0.00063435,
+            "dC": -2.61e-7,
+            "absHue": null,
+            "chromatic": 0
+          }
+        },
+        "fixedL": {
+          "n": 5040,
+          "mae": 0.213161376,
+          "max": 4,
+          "changed": 499,
+          "bias": [
+            0.213095238,
+            0.213095238,
+            0.213293651
+          ],
+          "absRGB": [
+            0.213095238,
+            0.213095238,
+            0.213293651
+          ],
+          "dL": 0.00063435,
+          "dC": -2.61e-7,
+          "absHue": null,
+          "chromatic": 0
+        }
+      },
+      {
+        "tag": "satPhoto",
+        "ref": "grade139-satPhoto/satPhoto",
+        "raw": [
+          100,
+          1,
+          175,
+          0.57,
+          0,
+          0.01,
+          10,
+          0.06,
+          1.04,
+          0,
+          0,
+          -0.18,
+          0,
+          0.03,
+          342,
+          0.44,
+          1,
+          0.16,
+          12,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          -1.8,
+          1.05,
+          0.9,
+          2.35,
+          2.5,
+          false,
+          1
+        ],
+        "firstPixel": null,
+        "all": [
+          {
+            "n": 240000,
+            "mae": 47.887672222,
+            "max": 205,
+            "changed": 240000
+          },
+          {
+            "n": 240000,
+            "mae": 1.458951389,
+            "max": 5,
+            "changed": 147701
+          },
+          {
+            "n": 240000,
+            "mae": 1.458951389,
+            "max": 5,
+            "changed": 147701
+          },
+          {
+            "n": 240000,
+            "mae": 1.458951389,
+            "max": 5,
+            "changed": 147701
+          }
+        ],
+        "alternative": {
+          "inside": {
+            "n": 207780,
+            "mae": 1.658948567,
+            "max": 5,
+            "changed": 145329,
+            "bias": [
+              1.163100395,
+              1.16311002,
+              1.16311002
+            ],
+            "absRGB": [
+              1.65894215,
+              1.658951776,
+              1.658951776
+            ],
+            "dL": 0.003577888,
+            "dC": -1e-8,
+            "absHue": null,
+            "chromatic": 0
+          },
+          "outside": {
+            "n": 32220,
+            "mae": 0.16921167,
+            "max": 5,
+            "changed": 2372,
+            "bias": [
+              0.16921167,
+              0.16921167,
+              0.16921167
+            ],
+            "absRGB": [
+              0.16921167,
+              0.16921167,
+              0.16921167
+            ],
+            "dL": 0.000503706,
+            "dC": 0,
+            "absHue": null,
+            "chromatic": 0
+          }
+        },
+        "fixedL": {
+          "n": 32220,
+          "mae": 0.16921167,
+          "max": 5,
+          "changed": 2372,
+          "bias": [
+            0.16921167,
+            0.16921167,
+            0.16921167
+          ],
+          "absRGB": [
+            0.16921167,
+            0.16921167,
+            0.16921167
+          ],
+          "dL": 0.000503706,
+          "dC": 0,
+          "absHue": null,
+          "chromatic": 0
+        }
+      }
+    ]
+  },
+  "temperature": {
+    "verdict": "HOLD",
+    "reason": "Only a predictor at one pair, no law across Kelvin. Gamma1 exact matrix infeasible within quantization bounds.",
+    "order": [
+      "old algorithm (Warmth and Tint zero)",
+      "encoded",
+      "power"
+    ],
+    "predictionsFrozenAtSHA": "54508ad07b230350c341199f1fef07b17212b4697f24e6fc2ddafd7f561447d5",
+    "fit": {
+      "meta": "temperature161-a/solo",
+      "params": [
+        6153,
+        6878,
+        1
+      ],
+      "M": [
+        [
+          0.945447786,
+          -0.030945587,
+          -0.005067907
+        ],
+        [
+          0.003072726,
+          0.973379806,
+          -0.00311448
+        ],
+        [
+          0.004023572,
+          0.010067755,
+          1.060104792
+        ]
+      ],
+      "intervals": [
+        [
+          [
+            0.941422594,
+            0.949790795
+          ],
+          [
+            -0.033472803,
+            -0.029288703
+          ],
+          [
+            -0.008368201,
+            -0.0041841
+          ]
+        ],
+        [
+          [
+            0,
+            0.0041841
+          ],
+          [
+            0.966527197,
+            0.974895397
+          ],
+          [
+            -0.0041841,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0.0041841
+          ],
+          [
+            0.0041841,
+            0.012552301
+          ],
+          [
+            1.056521739,
+            1.060606061
+          ]
+        ]
+      ],
+      "samples": [
+        2880,
+        2880,
+        2846
+      ],
+      "constraints": [
+        {
+          "joint": {
+            "used": 811,
+            "inconsistent": {
+              "x": [
+                98,
+                167,
+                193
+              ],
+              "y": [
+                87,
+                162,
+                207
+              ]
+            }
+          },
+          "maxResidual": 0.51587641
+        },
+        {
+          "joint": {
+            "used": 962,
+            "inconsistent": {
+              "x": [
+                37,
+                9,
+                161
+              ],
+              "y": [
+                34,
+                9,
+                171
+              ]
+            }
+          },
+          "maxResidual": 0.6585388
+        },
+        {
+          "joint": {
+            "used": 605,
+            "inconsistent": {
+              "x": [
+                132,
+                53,
+                103
+              ],
+              "y": [
+                123,
+                52,
+                111
+              ]
+            }
+          },
+          "maxResidual": 0.961324731
+        }
+      ],
+      "current": {
+        "n": 103680,
+        "changed": 101760,
+        "max": 30,
+        "mae": 6.789840535,
+        "bias": [
+          8.076774691,
+          2.690142747,
+          -6.077218364
+        ],
+        "absRGB": [
+          9.543865741,
+          2.690142747,
+          8.135513117
+        ],
+        "dL": 0.010529987,
+        "dC": -0.003370066,
+        "chromatic": 86216,
+        "absHue": 19.794933011
+      },
+      "bands": {
+        "fit": {
+          "n": 28800,
+          "changed": 6680,
+          "max": 1,
+          "mae": 0.081365741,
+          "bias": [
+            0.001388889,
+            0.013194444,
+            -0.045486111
+          ],
+          "absRGB": [
+            0.007638889,
+            0.063888889,
+            0.172569444
+          ],
+          "dL": -5.79e-7,
+          "dC": 0.000018781,
+          "chromatic": 28800,
+          "absHue": 0.167068125
+        },
+        "primary": {
+          "n": 11520,
+          "changed": 3840,
+          "max": 1,
+          "mae": 0.111111111,
+          "bias": [
+            0,
+            0.166666667,
+            0.166666667
+          ],
+          "absRGB": [
+            0,
+            0.166666667,
+            0.166666667
+          ],
+          "dL": 0.000047105,
+          "dC": -0.000056405,
+          "chromatic": 11520,
+          "absHue": 0.033348223
+        },
+        "pair": {
+          "n": 11520,
+          "changed": 6720,
+          "max": 1,
+          "mae": 0.194444444,
+          "bias": [
+            0,
+            -0.166666667,
+            -0.083333333
+          ],
+          "absRGB": [
+            0,
+            0.166666667,
+            0.416666667
+          ],
+          "dL": -0.000569795,
+          "dC": -0.000230492,
+          "chromatic": 11520,
+          "absHue": 0.341080589
+        },
+        "mixed": {
+          "n": 24960,
+          "changed": 7488,
+          "max": 1,
+          "mae": 0.1,
+          "bias": [
+            0,
+            -0.05,
+            -0.05
+          ],
+          "absRGB": [
+            0,
+            0.05,
+            0.25
+          ],
+          "dL": -0.000179498,
+          "dC": -0.000114957,
+          "chromatic": 23712,
+          "absHue": 0.333347549
+        },
+        "gray": {
+          "n": 13440,
+          "changed": 3864,
+          "max": 1,
+          "mae": 0.095833333,
+          "bias": [
+            0,
+            0.022916667,
+            -0.010416667
+          ],
+          "absRGB": [
+            0,
+            0.022916667,
+            0.264583333
+          ],
+          "dL": 0.000036672,
+          "dC": -0.00007285,
+          "chromatic": 10640,
+          "absHue": 0.591737195
+        },
+        "near": {
+          "n": 13440,
+          "changed": 2688,
+          "max": 1,
+          "mae": 0.066666667,
+          "bias": [
+            0,
+            0,
+            0
+          ],
+          "absRGB": [
+            0,
+            0,
+            0.2
+          ],
+          "dL": -0.000010034,
+          "dC": 0.000011753,
+          "chromatic": 10752,
+          "absHue": 0.166915524
+        }
+      }
+    },
+    "retrospective": [
+      {
+        "ref": "temperature154-a/solo",
+        "params": [
+          8156,
+          8156,
+          1
+        ],
+        "scores": [
+          {
+            "n": 103680,
+            "mae": 21.411419753,
+            "max": 36,
+            "changed": 101760,
+            "bias": [
+              34.313580247,
+              0,
+              -29.920679012
+            ],
+            "absRGB": [
+              34.313580247,
+              0,
+              29.920679012
+            ],
+            "dL": 0.026183078,
+            "dC": 0.02231257,
+            "absHue": 37.444229224,
+            "chromatic": 78232
+          },
+          {
+            "n": 103680,
+            "mae": 0,
+            "max": 0,
+            "changed": 0,
+            "bias": [
+              0,
+              0,
+              0
+            ],
+            "absRGB": [
+              0,
+              0,
+              0
+            ],
+            "dL": 0,
+            "dC": 0,
+            "absHue": 0,
+            "chromatic": 78232
+          },
+          {
+            "n": 103680,
+            "mae": 0,
+            "max": 0,
+            "changed": 0,
+            "bias": [
+              0,
+              0,
+              0
+            ],
+            "absRGB": [
+              0,
+              0,
+              0
+            ],
+            "dL": 0,
+            "dC": 0,
+            "absHue": 0,
+            "chromatic": 78232
+          }
+        ]
+      },
+      {
+        "ref": "temperature154-b/solo",
+        "params": [
+          8156,
+          8156,
+          2.2
+        ],
+        "scores": [
+          {
+            "n": 103680,
+            "mae": 47.502276235,
+            "max": 108,
+            "changed": 102720,
+            "bias": [
+              76.817399691,
+              45.857368827,
+              12.757908951
+            ],
+            "absRGB": [
+              76.817399691,
+              46.246257716,
+              19.443171296
+            ],
+            "dL": 0.175705432,
+            "dC": 0.019399449,
+            "absHue": 42.457958208,
+            "chromatic": 78232
+          },
+          {
+            "n": 103680,
+            "mae": 0.107471708,
+            "max": 5,
+            "changed": 13258,
+            "bias": [
+              -0.075733025,
+              -0.194444444,
+              -0.018518519
+            ],
+            "absRGB": [
+              0.10945216,
+              0.194444444,
+              0.018518519
+            ],
+            "dL": -0.000089464,
+            "dC": 0.000090746,
+            "absHue": 0.044888606,
+            "chromatic": 78232
+          },
+          {
+            "n": 103680,
+            "mae": 0.107471708,
+            "max": 5,
+            "changed": 13258,
+            "bias": [
+              -0.075733025,
+              -0.194444444,
+              -0.018518519
+            ],
+            "absRGB": [
+              0.10945216,
+              0.194444444,
+              0.018518519
+            ],
+            "dL": -0.000089464,
+            "dC": 0.000090746,
+            "absHue": 0.044888606,
+            "chromatic": 78232
+          }
+        ]
+      },
+      {
+        "ref": "tone152-street/solo",
+        "params": [
+          6153,
+          6878,
+          2.35
+        ],
+        "scores": [
+          {
+            "n": 103680,
+            "mae": 50.102301955,
+            "max": 94,
+            "changed": 101760,
+            "bias": [
+              51.329243827,
+              49.267592593,
+              45.167322531
+            ],
+            "absRGB": [
+              51.329243827,
+              49.860185185,
+              49.117476852
+            ],
+            "dL": 0.169813213,
+            "dC": -0.00400217,
+            "absHue": 15.647997371,
+            "chromatic": 59776
+          },
+          {
+            "n": 103680,
+            "mae": 4.002211934,
+            "max": 35,
+            "changed": 93520,
+            "bias": [
+              -4.378587963,
+              -1.731558642,
+              1.674266975
+            ],
+            "absRGB": [
+              5.119328704,
+              1.916743827,
+              4.970563272
+            ],
+            "dL": -0.006755323,
+            "dC": 0.004738821,
+            "absHue": 4.95488461,
+            "chromatic": 75464
+          },
+          {
+            "n": 103680,
+            "mae": 0.168081276,
+            "max": 6,
+            "changed": 31104,
+            "bias": [
+              0.001350309,
+              0.150308642,
+              0.024266975
+            ],
+            "absRGB": [
+              0.001890432,
+              0.224382716,
+              0.277970679
+            ],
+            "dL": 0.000107164,
+            "dC": -0.000274108,
+            "absHue": 0.251468385,
+            "chromatic": 75296
+          }
+        ]
+      }
+    ],
+    "photo": {
+      "ref": "temperature161-photo/solo",
+      "lock": {
+        "time": "2026-12-28T05:11:36.641Z",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "matrix": "54508ad07b230350c341199f1fef07b17212b4697f24e6fc2ddafd7f561447d5",
+        "encoded": "7009b7dcc99221314e8118e90ad6ebc8d1480cb591495939155e2f0b69817b3e",
+        "power": "c75a69258293e984e3070ea0e89e95c687b2e6afab1c66622872e7596e6ed38b",
+        "state": [
+          6153,
+          6878,
+          2.35
+        ],
+        "size": [
+          480,
+          640
+        ],
+        "cut": 500
+      },
+      "scores": [
+        {
+          "n": 240000,
+          "changed": 240000,
+          "max": 82,
+          "mae": 50.753188889,
+          "bias": [
+            53.976308333,
+            53.219995833,
+            44.8410625
+          ],
+          "absRGB": [
+            53.976308333,
+            53.220945833,
+            45.0623125
+          ],
+          "dL": 0.180708586,
+          "dC": -0.009373234,
+          "chromatic": 135611,
+          "absHue": 18.478865945
+        },
+        {
+          "n": 240000,
+          "changed": 234790,
+          "max": 14,
+          "mae": 4.4304,
+          "bias": [
+            -6.727541667,
+            -1.750229167,
+            4.734795833
+          ],
+          "absRGB": [
+            6.727541667,
+            1.750229167,
+            4.813429167
+          ],
+          "dL": -0.008206442,
+          "dC": 0.005261459,
+          "chromatic": 188348,
+          "absHue": 6.677830935
+        },
+        {
+          "n": 240000,
+          "changed": 64091,
+          "max": 1,
+          "mae": 0.097420833,
+          "bias": [
+            0.007,
+            0.072329167,
+            -0.174858333
+          ],
+          "absRGB": [
+            0.010341667,
+            0.078420833,
+            0.2035
+          ],
+          "dL": 0.00009695,
+          "dC": -0.000093488,
+          "chromatic": 192100,
+          "absHue": 0.675935994
+        }
+      ],
+      "clipped": {
+        "n": 544,
+        "changed": 31,
+        "max": 1,
+        "mae": 0.018995098,
+        "bias": [
+          0,
+          0.056985294,
+          0
+        ],
+        "absRGB": [
+          0,
+          0.056985294,
+          0
+        ],
+        "dL": 0.000538737,
+        "dC": -0.000566338,
+        "chromatic": 541,
+        "absHue": 0.835819002
+      },
+      "free": {
+        "n": 239456,
+        "changed": 64060,
+        "max": 1,
+        "mae": 0.097599002,
+        "bias": [
+          0.007015903,
+          0.072364025,
+          -0.175255579
+        ],
+        "absRGB": [
+          0.010365161,
+          0.078469531,
+          0.203962315
+        ],
+        "dL": 0.000095946,
+        "dC": -0.000092414,
+        "chromatic": 191559,
+        "absHue": 0.675484453
+      }
+    }
+  },
+  "curves": {
+    "verdict": "HOLD",
+    "reason": "Moderate-chroma phase and gain supported. Saturated reds and combined Torn fail. Softness not isolated.",
+    "order": [
+      "current explicit OKLab",
+      "CAP151 experiment",
+      "red axis on all curves"
+    ],
+    "forecast": "f690677642a28601a5afb044aaa1226fe97ae3ca7265cba830c5df8ad6f3812c",
+    "cases": {
+      "A": {
+        "ref": "hue151-A/A",
+        "params": {
+          "Target": 0,
+          "Width": 105,
+          "Shift": 0,
+          "Saturation": 1,
+          "Light": 0,
+          "Model": "OKLab",
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              60
+            ],
+            [
+              100,
+              60
+            ]
+          ],
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1
+        },
+        "hashes": [
+          "1bd2ee0235d1e4b0c0407b7508723ed7576ec354e25626366c4e4f7ba9bda699",
+          "d954df34987855b9834a36f56c26190e8a655e3ba5a90915fe5c6e910cae1482",
+          "d954df34987855b9834a36f56c26190e8a655e3ba5a90915fe5c6e910cae1482"
+        ],
+        "scores": [
+          {
+            "n": 103680,
+            "changed": 103584,
+            "max": 124,
+            "mae": 31.124479167,
+            "bias": [
+              30.907600309,
+              31.29380787,
+              31.172029321
+            ],
+            "absRGB": [
+              30.907600309,
+              31.29380787,
+              31.172029321
+            ],
+            "dL": 0.095124168,
+            "dC": -0.004954756,
+            "chromatic": 39381,
+            "absHue": 0.556910194
+          },
+          {
+            "n": 103680,
+            "changed": 20586,
+            "max": 1,
+            "mae": 0.110378086,
+            "bias": [
+              -0.013387346,
+              -0.043846451,
+              -0.017476852
+            ],
+            "absRGB": [
+              0.11398534,
+              0.11248071,
+              0.10466821
+            ],
+            "dL": -0.000107311,
+            "dC": 0.000061236,
+            "chromatic": 40320,
+            "absHue": 0.286647815
+          },
+          {
+            "n": 103680,
+            "changed": 20586,
+            "max": 1,
+            "mae": 0.110378086,
+            "bias": [
+              -0.013387346,
+              -0.043846451,
+              -0.017476852
+            ],
+            "absRGB": [
+              0.11398534,
+              0.11248071,
+              0.10466821
+            ],
+            "dL": -0.000107311,
+            "dC": 0.000061236,
+            "chromatic": 40320,
+            "absHue": 0.286647815
+          }
+        ]
+      },
+      "B": {
+        "ref": "hue151-B/B",
+        "params": {
+          "Target": 0,
+          "Width": 105,
+          "Shift": 0,
+          "Saturation": 1,
+          "Light": 0,
+          "Model": "OKLab",
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              65
+            ],
+            [
+              50,
+              35
+            ],
+            [
+              100,
+              65
+            ]
+          ],
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1
+        },
+        "hashes": [
+          "e43dc039ff0f634614074318f7b1d5b1c72948a239abf41a47c1549ac69be9b4",
+          "32a41a86d0e52e1dc4e6e4d63ab105a0b96d2d7c9903a40ee53b877bfb49f055",
+          "32a41a86d0e52e1dc4e6e4d63ab105a0b96d2d7c9903a40ee53b877bfb49f055"
+        ],
+        "scores": [
+          {
+            "n": 103680,
+            "changed": 103529,
+            "max": 96,
+            "mae": 33.462078832,
+            "bias": [
+              -20.204205247,
+              -19.193904321,
+              -19.635561343
+            ],
+            "absRGB": [
+              32.19214892,
+              35.316936728,
+              32.877150849
+            ],
+            "dL": -0.073329001,
+            "dC": -0.002811524,
+            "chromatic": 40320,
+            "absHue": 0.779857742
+          },
+          {
+            "n": 103680,
+            "changed": 18159,
+            "max": 1,
+            "mae": 0.104157022,
+            "bias": [
+              0.02820216,
+              -0.00779321,
+              0.004253472
+            ],
+            "absRGB": [
+              0.10148534,
+              0.103684414,
+              0.107301312
+            ],
+            "dL": 0.000007989,
+            "dC": 0.000066393,
+            "chromatic": 40320,
+            "absHue": 0.219314773
+          },
+          {
+            "n": 103680,
+            "changed": 18159,
+            "max": 1,
+            "mae": 0.104157022,
+            "bias": [
+              0.02820216,
+              -0.00779321,
+              0.004253472
+            ],
+            "absRGB": [
+              0.10148534,
+              0.103684414,
+              0.107301312
+            ],
+            "dL": 0.000007989,
+            "dC": 0.000066393,
+            "chromatic": 40320,
+            "absHue": 0.219314773
+          }
+        ]
+      },
+      "C": {
+        "ref": "hue161-C/C",
+        "params": {
+          "Target": 0,
+          "Width": 105,
+          "Shift": 0,
+          "Saturation": 1,
+          "Light": 0,
+          "Model": "OKLab",
+          "HueVsHue": [
+            [
+              0,
+              60
+            ],
+            [
+              3.00001,
+              60
+            ],
+            [
+              6.00001,
+              50
+            ],
+            [
+              10,
+              50
+            ],
+            [
+              90,
+              50
+            ],
+            [
+              94,
+              50
+            ],
+            [
+              97,
+              60
+            ],
+            [
+              100,
+              60
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1
+        },
+        "hashes": [
+          "af62377df1f05a751aa171b3a4d3a6a9a59bd00ba74ee2381c5e5cd248f766ad",
+          "af62377df1f05a751aa171b3a4d3a6a9a59bd00ba74ee2381c5e5cd248f766ad",
+          "dbf40dec83cdc58e032897a217762ea77bf543625e535382b9dc339ad9efa014"
+        ],
+        "scores": [
+          {
+            "n": 103680,
+            "changed": 63809,
+            "max": 100,
+            "mae": 8.423771862,
+            "bias": [
+              3.773620756,
+              -2.688840664,
+              -0.459104938
+            ],
+            "absRGB": [
+              4.099623843,
+              4.542525077,
+              16.629166667
+            ],
+            "dL": 0.000047258,
+            "dC": 0.001171489,
+            "chromatic": 86400,
+            "absHue": 21.142321355
+          },
+          {
+            "n": 103680,
+            "changed": 63809,
+            "max": 100,
+            "mae": 8.423771862,
+            "bias": [
+              3.773620756,
+              -2.688840664,
+              -0.459104938
+            ],
+            "absRGB": [
+              4.099623843,
+              4.542525077,
+              16.629166667
+            ],
+            "dL": 0.000047258,
+            "dC": 0.001171489,
+            "chromatic": 86400,
+            "absHue": 21.142321355
+          },
+          {
+            "n": 103680,
+            "changed": 47737,
+            "max": 25,
+            "mae": 0.588419496,
+            "bias": [
+              0.116213349,
+              -0.130970293,
+              0.102237654
+            ],
+            "absRGB": [
+              0.612972608,
+              0.420032793,
+              0.732253086
+            ],
+            "dL": 0.000193389,
+            "dC": 0.000492115,
+            "chromatic": 86400,
+            "absHue": 1.328780207
+          }
+        ],
+        "moderateMax": 4,
+        "center": {
+          "j": 4,
+          "k": 9,
+          "color": [
+            195,
+            125,
+            114
+          ],
+          "native": {
+            "rgb": [
+              184,
+              135,
+              86
+            ],
+            "turn": 35.852247647,
+            "scale": 0.991171339
+          },
+          "candidate": {
+            "rgb": [
+              184,
+              135,
+              85
+            ],
+            "turn": 36.369510084,
+            "scale": 1.000398782
+          },
+          "before": {
+            "rgb": [
+              195,
+              125,
+              116
+            ],
+            "turn": -1.71345683,
+            "scale": 0.994105642
+          }
+        },
+        "pureRed": {
+          "j": 6,
+          "k": 0,
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "native": {
+            "rgb": [
+              208,
+              99,
+              0
+            ],
+            "turn": 21.677004502,
+            "scale": 0.62920514
+          },
+          "candidate": {
+            "rgb": [
+              233,
+              81,
+              0
+            ],
+            "turn": 10.687329081,
+            "scale": 0.775729095
+          },
+          "before": {
+            "rgb": [
+              255,
+              0,
+              28
+            ],
+            "turn": -2.065136518,
+            "scale": 0.995122021
+          }
+        }
+      },
+      "D": {
+        "ref": "hue161-D/D",
+        "params": {
+          "Target": 0,
+          "Width": 105,
+          "Shift": 0,
+          "Saturation": 1,
+          "Light": 0,
+          "Model": "OKLab",
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              65
+            ],
+            [
+              3.00001,
+              65
+            ],
+            [
+              6.00001,
+              50
+            ],
+            [
+              10,
+              50
+            ],
+            [
+              90,
+              50
+            ],
+            [
+              94,
+              50
+            ],
+            [
+              97,
+              65
+            ],
+            [
+              100,
+              65
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1
+        },
+        "hashes": [
+          "4761558a008951c458d11d6762ab29a90a8e13c9f8f517ffade1e571a0a692c9",
+          "4761558a008951c458d11d6762ab29a90a8e13c9f8f517ffade1e571a0a692c9",
+          "bf2fb367cdbd531162df81b61ae16e1e44b2ddd770971765655b3927469a9cf0"
+        ],
+        "scores": [
+          {
+            "n": 103680,
+            "changed": 61579,
+            "max": 43,
+            "mae": 4.731613297,
+            "bias": [
+              -0.240846836,
+              0.284076003,
+              2.177498071
+            ],
+            "absRGB": [
+              5.734037423,
+              4.701533565,
+              3.759268904
+            ],
+            "dL": 0.000082874,
+            "dC": -0.000134287,
+            "chromatic": 86400,
+            "absHue": 0.288423049
+          },
+          {
+            "n": 103680,
+            "changed": 61579,
+            "max": 43,
+            "mae": 4.731613297,
+            "bias": [
+              -0.240846836,
+              0.284076003,
+              2.177498071
+            ],
+            "absRGB": [
+              5.734037423,
+              4.701533565,
+              3.759268904
+            ],
+            "dL": 0.000082874,
+            "dC": -0.000134287,
+            "chromatic": 86400,
+            "absHue": 0.288423049
+          },
+          {
+            "n": 103680,
+            "changed": 40190,
+            "max": 53,
+            "mae": 0.481696888,
+            "bias": [
+              0.089014275,
+              0.000511188,
+              -0.681298225
+            ],
+            "absRGB": [
+              0.389496528,
+              0.217756559,
+              0.837837577
+            ],
+            "dL": 0.000150495,
+            "dC": 0.000070832,
+            "chromatic": 86400,
+            "absHue": 0.263670568
+          }
+        ],
+        "moderateMax": 3,
+        "center": {
+          "j": 4,
+          "k": 9,
+          "color": [
+            195,
+            125,
+            114
+          ],
+          "native": {
+            "rgb": [
+              208,
+              117,
+              104
+            ],
+            "turn": -0.258615822,
+            "scale": 1.30265826
+          },
+          "candidate": {
+            "rgb": [
+              208,
+              117,
+              104
+            ],
+            "turn": -0.258615822,
+            "scale": 1.30265826
+          },
+          "before": {
+            "rgb": [
+              194,
+              125,
+              115
+            ],
+            "turn": -0.751453831,
+            "scale": 0.983241615
+          }
+        },
+        "pureRed": {
+          "j": 6,
+          "k": 0,
+          "color": [
+            255,
+            0,
+            0
+          ],
+          "native": {
+            "rgb": [
+              247,
+              0,
+              52
+            ],
+            "turn": -6.217271624,
+            "scale": 0.964776568
+          },
+          "candidate": {
+            "rgb": [
+              255,
+              0,
+              0
+            ],
+            "turn": 0,
+            "scale": 1
+          },
+          "before": {
+            "rgb": [
+              253,
+              17,
+              10
+            ],
+            "turn": 0.013693541,
+            "scale": 0.980649174
+          }
+        }
+      },
+      "live": {
+        "ref": "gate149-torn/solo",
+        "params": {
+          "Target": 0,
+          "Width": 105,
+          "Shift": 0,
+          "Saturation": 1,
+          "Light": 0,
+          "Model": "OKLab",
+          "HueVsHue": [
+            [
+              0,
+              49.11
+            ],
+            [
+              7.14,
+              46.43
+            ],
+            [
+              12.95,
+              42.86
+            ],
+            [
+              28.13,
+              50
+            ],
+            [
+              86.61,
+              50
+            ],
+            [
+              93.75,
+              50.89
+            ],
+            [
+              100,
+              49.11
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              16.52,
+              47.32
+            ],
+            [
+              33.93,
+              32.14
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              42.86
+            ],
+            [
+              17.41,
+              39.29
+            ],
+            [
+              29.46,
+              50
+            ],
+            [
+              100,
+              42.86
+            ]
+          ],
+          "HueSoftness": 0.025,
+          "LumaSoftness": 0.13,
+          "Amount": 1
+        },
+        "hashes": [
+          "8fd60426d6f18a8da770a8cec6544ccbec723672aa350c4535cd05464fa88be3",
+          "b8b80027ca0777ed7b947ddd5d801774c88c278153920d87618027b302eaf7a0",
+          "291375c5a30f69f704dbb43b1805c2ec561b213563c8351e5f0b23a099336868"
+        ],
+        "scores": [
+          {
+            "n": 103680,
+            "changed": 89826,
+            "max": 57,
+            "mae": 8.845955504,
+            "bias": [
+              -8.51322338,
+              -8.817062114,
+              -2.577527006
+            ],
+            "absRGB": [
+              8.633825231,
+              10.627671682,
+              7.276369599
+            ],
+            "dL": -0.023248737,
+            "dC": 0.001111066,
+            "chromatic": 65180,
+            "absHue": 3.689718814
+          },
+          {
+            "n": 103680,
+            "changed": 67095,
+            "max": 46,
+            "mae": 3.023540381,
+            "bias": [
+              -1.253115355,
+              -0.367351466,
+              4.988117284
+            ],
+            "absRGB": [
+              2.16648341,
+              1.514226466,
+              5.389911265
+            ],
+            "dL": 0.000787561,
+            "dC": 0.000657023,
+            "chromatic": 65180,
+            "absHue": 4.107349836
+          },
+          {
+            "n": 103680,
+            "changed": 63337,
+            "max": 15,
+            "mae": 1.212757202,
+            "bias": [
+              0.084538966,
+              0.510850694,
+              -0.091994599
+            ],
+            "absRGB": [
+              1.435773534,
+              1.171228781,
+              1.03126929
+            ],
+            "dL": 0.000697553,
+            "dC": 0.000079355,
+            "chromatic": 65180,
+            "absHue": 1.036046025
+          }
+        ]
+      }
+    }
+  },
+  "smudged": {
+    "verdict": "PASS_NATIVE_VISUAL",
+    "fullPreset": "NOT_TESTED",
+    "scope": "61-ui1 only, solo. Existing v6 geometry + v5 scan RGB transfer, version 7. Strength and shape not swept.",
+    "frame": "UNKNOWN",
+    "slot": "s9a1bf33b0ea6",
+    "stock": "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c",
+    "stockRGBA": "51e6a9c7e83123d3a574fbc18937252c1d961aab1215dde079cb8501887e1896",
+    "bytes": 1157237,
+    "width": 1920,
+    "height": 1304,
+    "addedBytes": 0,
+    "freeze": "52e9a09d6f597aa2b4676cd3b38b2453a34853a34ad096a086e3e5ed261fc9e4",
+    "frozenUtc": "2026-12-28T05:19:51.918Z",
+    "actual": {
+      "name": "Layer Mix",
+      "enabled": true,
+      "opacity": 1,
+      "blend": "Normal",
+      "masks": [],
+      "operatorVersion": 7,
+      "id": 75,
+      "params": {
+        "Source": "Scan",
+        "Scale": 35,
+        "Mix": 1,
+        "Low": 0,
+        "High": 0.783,
+        "Seed": 27,
+        "Scan": "stock:sha256:45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c",
+        "Fit": "Stretch",
+        "Zoom": 1.23,
+        "BlendIf": "Luminance",
+        "UnderLow": 0,
+        "UnderHigh": 1,
+        "Shoulder": 0.4904,
+        "InternalBlend": "Screen",
+        "MixCurve": [
+          [
+            0,
+            0
+          ],
+          [
+            27.1,
+            42.06
+          ],
+          [
+            60.28,
+            53.27
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "Rotation": 0,
+        "Channel": "RGB",
+        "KeyEnabled": false,
+        "Key": "#00c745",
+        "Tolerance": 0.05,
+        "Softness": 0.1,
+        "Despill": 1,
+        "Matte": false,
+        "InvertMatte": false,
+        "UnderShoulder": 0
+      },
+      "slot": "s9a1bf33b0ea6"
+    },
+    "stages": [
+      "before",
+      "stock",
+      "gate",
+      "candidate"
+    ],
+    "cases": {
+      "chart": {
+        "ref": "smudged161-61/61-ui1-chart",
+        "aba": [
+          "53c7c4f7687a0a41eb17b53ae14d146282c288edaef16a8f0a7de4e774f7a730",
+          "82fb6a01505f0e310804a5ae2d349fcf52d7083de63c117be98194e6bbc2fc1b",
+          "53c7c4f7687a0a41eb17b53ae14d146282c288edaef16a8f0a7de4e774f7a730"
+        ],
+        "rgba": {
+          "input": "e230ec0e8809f42358a2213f964526ee0484322188f7da854b5c5b257d34beaf",
+          "before": "0392a8acb75fb3230c09cced0ef406f5127b0a9677e5b41dc033c2cb9f265e34",
+          "stock": "624a082c0e7a60972e9be6d6ba6c3450baf936a086737ebdf1316392376fa5a9",
+          "gate": "a243033bf51ab6219b569f336f7c22ebbd0a8c17d4d80dac69f7bbc6c0963019",
+          "candidate": "89dfc854a78a6110843780639d1dc0c3b0903362eb50b36092c113e3ca8bc1ac"
+        },
+        "errors": {
+          "before": {
+            "n": 103680,
+            "changed": 98522,
+            "max": 246,
+            "mae": 18.619724151,
+            "bias": [
+              -17.77025463,
+              -18.083506944,
+              -17.364110725
+            ],
+            "absRGB": [
+              18.716936728,
+              18.886959877,
+              18.255275849
+            ],
+            "dL": -0.056067623,
+            "dC": 0.002279373,
+            "chromatic": 24652,
+            "absHue": 0.842077672
+          },
+          "stock": {
+            "n": 103680,
+            "changed": 98712,
+            "max": 198,
+            "mae": 6.459944059,
+            "bias": [
+              -5.896248071,
+              -6.186111111,
+              -5.116493056
+            ],
+            "absRGB": [
+              6.232282022,
+              6.510358796,
+              6.637191358
+            ],
+            "dL": -0.017601963,
+            "dC": 0.000788463,
+            "chromatic": 24594,
+            "absHue": 0.420391991
+          },
+          "gate": {
+            "n": 103680,
+            "changed": 98146,
+            "max": 38,
+            "mae": 6.341756687,
+            "bias": [
+              -6.072627315,
+              -6.250308642,
+              -5.862364969
+            ],
+            "absRGB": [
+              6.35320216,
+              6.526003086,
+              6.146064815
+            ],
+            "dL": -0.017859505,
+            "dC": 0.001162037,
+            "chromatic": 24622,
+            "absHue": 0.403936281
+          },
+          "candidate": {
+            "n": 103680,
+            "changed": 26549,
+            "max": 1,
+            "mae": 0.189994856,
+            "bias": [
+              0.051282793,
+              0.055324074,
+              0.046460262
+            ],
+            "absRGB": [
+              0.19148341,
+              0.196990741,
+              0.181510417
+            ],
+            "dL": 0.000143759,
+            "dC": -0.000017483,
+            "chromatic": 24645,
+            "absHue": 0.090362819
+          }
+        },
+        "downloadSHA": {
+          "base-web": "786435d9943d26ee0f19e562c71b8c7f71c39129f2bf92c8279c6ff972b75977",
+          "base-offline": "786435d9943d26ee0f19e562c71b8c7f71c39129f2bf92c8279c6ff972b75977",
+          "trial-web": "28c674915cbb4b870ce70f1fcb35ab15bf3860d518424cfd7ebcce386f9c08c9",
+          "trial-offline": "28c674915cbb4b870ce70f1fcb35ab15bf3860d518424cfd7ebcce386f9c08c9"
+        }
+      },
+      "photo": {
+        "ref": "smudged161-61/61-ui1-photo",
+        "aba": [
+          "df7d964ff74c9bdd28470518397827d347b19e53f0635b8fac3eff718d4ab287",
+          "1b922ea545d47e68bec90594212fedea96ed0d57d91d32e5104ebde3c422064e",
+          "df7d964ff74c9bdd28470518397827d347b19e53f0635b8fac3eff718d4ab287"
+        ],
+        "rgba": {
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "before": "5aad2c367ff7d06e04ee3c4e6e6e6c13ab14dbb2c81666d44ed5058dcf63e8e9",
+          "stock": "78eadf8213dab4773e56a1b0c5a094da445b7986e646cc85e41e87fd62dbd4e5",
+          "gate": "3feb015b9a3945a1e43431bd264dcf7efc1ca978088ec050b8d7d251bf8fa151",
+          "candidate": "6483936e6d1fbd3a1ee93ae26307e1cb0067a6d3f20d4f3f4c76d90b0e81c1d6"
+        },
+        "errors": {
+          "before": {
+            "n": 240000,
+            "changed": 227378,
+            "max": 243,
+            "mae": 18.6560875,
+            "bias": [
+              -16.632204167,
+              -18.151454167,
+              -18.2658875
+            ],
+            "absRGB": [
+              17.524329167,
+              19.1569625,
+              19.286970833
+            ],
+            "dL": -0.063999627,
+            "dC": 0.005292492,
+            "chromatic": 168719,
+            "absHue": 1.513428747
+          },
+          "stock": {
+            "n": 240000,
+            "changed": 233094,
+            "max": 48,
+            "mae": 6.334308333,
+            "bias": [
+              -4.9462,
+              -5.474216667,
+              -5.552833333
+            ],
+            "absRGB": [
+              5.836616667,
+              6.51235,
+              6.653958333
+            ],
+            "dL": -0.019814286,
+            "dC": 0.001496346,
+            "chromatic": 167645,
+            "absHue": 1.511910586
+          },
+          "gate": {
+            "n": 240000,
+            "changed": 223935,
+            "max": 38,
+            "mae": 6.351906944,
+            "bias": [
+              -5.569758333,
+              -6.264183333,
+              -6.3600125
+            ],
+            "absRGB": [
+              5.859933333,
+              6.554658333,
+              6.641129167
+            ],
+            "dL": -0.022089782,
+            "dC": 0.001805129,
+            "chromatic": 168677,
+            "absHue": 1.46965597
+          },
+          "candidate": {
+            "n": 240000,
+            "changed": 113318,
+            "max": 2,
+            "mae": 0.261694444,
+            "bias": [
+              0.080758333,
+              0.0916875,
+              0.095154167
+            ],
+            "absRGB": [
+              0.239425,
+              0.269020833,
+              0.2766375
+            ],
+            "dL": 0.000327668,
+            "dC": -0.000026101,
+            "chromatic": 168367,
+            "absHue": 1.201354167
+          }
+        },
+        "downloadSHA": {
+          "base-web": "7f5ed21d380ac09fbb20e034db7fc57356781821f46be2035e4164b25f436057",
+          "base-offline": "7f5ed21d380ac09fbb20e034db7fc57356781821f46be2035e4164b25f436057",
+          "trial-web": "de5f293f0d61cdd7d37a6ee133d65f92c6650a4de13df423c57cc67549deca3f",
+          "trial-offline": "de5f293f0d61cdd7d37a6ee133d65f92c6650a4de13df423c57cc67549deca3f"
+        }
+      }
+    }
+  },
+  "build": {
+    "inputs": 441,
+    "inputHash": "41a274320e51839bc6511a28b337c03f9c5997af87baacf594b3b13c57f3743e",
+    "engine": "ff09fdd39a80818f3c4eb7c1faafad466083e506e18781c99f6a0f64c39e2d1a",
+    "rust": "91d490440680bcf9c6292bea17ecc466634a168701b70e3557fb7f3a1abf4742",
+    "wasm": "38d5884ab2d8d2becb3c6e5ac3b8c5392ff62b9211d300413c4f835d58e0e92d",
+    "html": "282a01d51bc844ffa0761c07dfb63abdf2ff8b2313147dfa1062eee7a689c07f",
+    "dist": "b2c5f315e183d524f96e6dc8e07ddbef7c710871186be5ab02bfedb145e4f29b",
+    "entries": 369,
+    "worker": "assets/worker-DgnPqx1v.js",
+    "htmlBytes": 38231754,
+    "distBytes": 36343020,
+    "stockBytes": 1157237,
+    "portable": {
+      "files": 368,
+      "dist": "9cc878abad85f9944eb1e4dfb3accb563a6973ca91879be96a8651e0a67b7dd6",
+      "bytes": 36336872
+    },
+    "htmlChangeBytes": 787,
+    "bundledCopies": {
+      "web": 1,
+      "offline": 1
+    }
+  },
+  "regression": {
+    "scope": {
+      "sources": [
+        "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+        "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+        "be80a98c0a51ba00ff5950d64d4131ef4dd22202b72e7563396e9cbdd9ea1df9"
+      ],
+      "graphs": 66,
+      "slots": 101,
+      "archived": 18,
+      "changed": [
+        "preset:smudged scan"
+      ],
+      "approved": [
+        "preset:echo",
+        "preset:pink paint brush",
+        "preset:crumpled paper",
+        "preset:paper towel print",
+        "preset:teal and peach",
+        "teal:original",
+        "raster:bridglanddamnman",
+        "preset:kitsch",
+        "preset:static grain",
+        "preset:faded copy"
+      ],
+      "ms": 22346.024125
+    },
+    "changed": "One fresh preset, unchanged saved graphs and protected renders",
+    "sources": "fixtures tests/operators/contract.js inputs + fixture(96,81,2)",
+    "consumerRefs": [
+      "preset:polaroid transfer",
+      "preset:abstract comics",
+      "preset:paper towel print",
+      "preset:torn photo",
+      "preset:faded copy",
+      "preset:receipt scans",
+      "preset:receipt",
+      "preset:thin paper print",
+      "preset:riso print",
+      "preset:cyanotype",
+      "preset:vintage poster",
+      "preset:pink paint brush",
+      "preset:pencil drawing",
+      "preset:scribble",
+      "preset:pastel",
+      "preset:spray paint",
+      "preset:old painting",
+      "preset:y2k flash",
+      "preset:y2k ghost glow",
+      "preset:y2k street",
+      "preset:y2k summer",
+      "preset:euphoria",
+      "preset:fight club",
+      "preset:kill bill",
+      "preset:twin peaks",
+      "preset:backrooms",
+      "preset:fallen angels",
+      "preset:twilight",
+      "preset:emulsion lift",
+      "preset:gritty risograph",
+      "preset:smudged scan",
+      "preset:neon split",
+      "preset:old tape",
+      "preset:cyberpunk",
+      "preset:acid dream",
+      "preset:washed green",
+      "preset:heatwave",
+      "preset:polaroid 600",
+      "preset:bubble type",
+      "preset:handheld portra",
+      "preset:kitsch",
+      "preset:liquid lines",
+      "preset:contour lines",
+      "preset:old editorial",
+      "preset:hrungy light glow",
+      "preset:scribble frames",
+      "preset:bvel wave",
+      "preset:dot matrix",
+      "preset:tranquil",
+      "preset:blue steel",
+      "preset:slow shutter",
+      "preset:wet paper",
+      "preset:grunge dither",
+      "preset:light streaks",
+      "preset:sepia",
+      "preset:icy tones",
+      "preset:broken glass",
+      "preset:ghosts",
+      "preset:kodak gold 200",
+      "preset:bronze vessel",
+      "preset:crumpled paper",
+      "preset:folded paper",
+      "preset:tracing paper",
+      "preset:type distreess ii",
+      "preset:type distress i",
+      "preset:dry brush"
+    ],
+    "unionSHA": "d2693e2a69163f7aad4086a945b95f6c532bbdd9a2892fcc148cc08eebf79d69",
+    "historicalSHA": "9b2fb8193727d18c5dc0e3dade3107b9b08897d9ba02d4335bc455798fcbf99d",
+    "nativePresetsPromoted": 0,
+    "backend": {
+      "ms": 149834.077834,
+      "downloads": 84,
+      "smudged": [
+        {
+          "web": true,
+          "i": 13,
+          "expected": "WebGL2",
+          "hash": "f6f54ffbfc911a0df6d3dade7897ade184fd53ad7a29fae6e226aebfc3a799d1",
+          "paths": [
+            {
+              "id": "5",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 1,
+              "paramsBytes": 768,
+              "transferBytes": 1228800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 1228800,
+              "initMs": 6.7,
+              "ms": 7.6,
+              "gpuTimer": {
+                "supported": true,
+                "ms": []
+              }
+            },
+            {
+              "id": 75,
+              "ms": 52.2,
+              "backend": "CPU"
+            },
+            {
+              "id": "6",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 1,
+              "paramsBytes": 49152,
+              "transferBytes": 1228800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 1228800,
+              "initMs": 0,
+              "ms": 5.9
+            }
+          ]
+        },
+        {
+          "web": true,
+          "i": 13,
+          "expected": "WASM",
+          "hash": "f6f54ffbfc911a0df6d3dade7897ade184fd53ad7a29fae6e226aebfc3a799d1",
+          "paths": [
+            {
+              "id": "5",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 1228800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 3.8,
+              "ms": 2.5
+            },
+            {
+              "id": 75,
+              "ms": 52.3,
+              "backend": "CPU"
+            },
+            {
+              "id": "6",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 1228800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "ms": 0.9
+            }
+          ]
+        },
+        {
+          "web": true,
+          "i": 13,
+          "expected": "CPU",
+          "hash": "f6f54ffbfc911a0df6d3dade7897ade184fd53ad7a29fae6e226aebfc3a799d1",
+          "paths": [
+            {
+              "id": 5,
+              "ms": 3.7,
+              "backend": "CPU"
+            },
+            {
+              "id": 75,
+              "ms": 49,
+              "backend": "CPU"
+            },
+            {
+              "id": 6,
+              "ms": 15.9,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "web": false,
+          "i": 13,
+          "expected": "WebGL2",
+          "hash": "f6f54ffbfc911a0df6d3dade7897ade184fd53ad7a29fae6e226aebfc3a799d1",
+          "paths": [
+            {
+              "id": "5",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 1,
+              "paramsBytes": 768,
+              "transferBytes": 1228800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 1228800,
+              "initMs": 6.5,
+              "ms": 5.9,
+              "gpuTimer": {
+                "supported": true,
+                "ms": []
+              }
+            },
+            {
+              "id": 75,
+              "ms": 51.3,
+              "backend": "CPU"
+            },
+            {
+              "id": "6",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 1,
+              "paramsBytes": 49152,
+              "transferBytes": 1228800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 1228800,
+              "initMs": 0,
+              "ms": 3.4
+            }
+          ]
+        },
+        {
+          "web": false,
+          "i": 13,
+          "expected": "WASM",
+          "hash": "f6f54ffbfc911a0df6d3dade7897ade184fd53ad7a29fae6e226aebfc3a799d1",
+          "paths": [
+            {
+              "id": "5",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 1228800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 3.5,
+              "ms": 2.7
+            },
+            {
+              "id": 75,
+              "ms": 51.1,
+              "backend": "CPU"
+            },
+            {
+              "id": "6",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 1228800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "ms": 1
+            }
+          ]
+        },
+        {
+          "web": false,
+          "i": 13,
+          "expected": "CPU",
+          "hash": "f6f54ffbfc911a0df6d3dade7897ade184fd53ad7a29fae6e226aebfc3a799d1",
+          "paths": [
+            {
+              "id": 5,
+              "ms": 3.7,
+              "backend": "CPU"
+            },
+            {
+              "id": 75,
+              "ms": 51.6,
+              "backend": "CPU"
+            },
+            {
+              "id": 6,
+              "ms": 15.9,
+              "backend": "CPU"
+            }
+          ]
+        }
+      ]
+    },
+    "scoped": 17,
+    "rust": 10,
+    "node": 324,
+    "release": {
+      "firstAttemptFailures": [
+        [
+          "8",
+          "tests/active6.js",
+          "1",
+          "22.01"
+        ]
+      ],
+      "incident": {
+        "start": "2026-12-28T05:43:40.861Z",
+        "delta": {
+          "pixels": 88,
+          "channels": 252,
+          "alpha": 0,
+          "max": 59
+        },
+        "trace": {
+          "token": 1444,
+          "graph": {
+            "version": 11,
+            "renderer": "raster-11",
+            "layers": [
+              {
+                "name": "Scatter",
+                "enabled": true,
+                "opacity": 1,
+                "blend": "Normal",
+                "masks": [],
+                "id": 43,
+                "params": {
+                  "Pitch": 12,
+                  "Spread": 0.45,
+                  "Size": 1,
+                  "Shape": "Circle",
+                  "Original": false,
+                  "Ink": "#12131c",
+                  "Paper": "#fff9ec",
+                  "Seed": 27,
+                  "Threshold": 1,
+                  "Rotation": -34,
+                  "Variation": 0,
+                  "Scan": "",
+                  "ColorKey": false,
+                  "Key": "#ffffff",
+                  "Tolerance": 0.1,
+                  "ShadowOpacity": 0,
+                  "ShadowBlur": 4,
+                  "ShadowX": 3,
+                  "ShadowY": 3,
+                  "ShadowColor": "#000000",
+                  "SizeMode": "Range",
+                  "KeySpace": "Hue + lightness",
+                  "MinSize": 2.34,
+                  "MaxSize": 0,
+                  "Density": 64
+                },
+                "uid": "f88615de-3609-481f-a3d2-8acd3e240881"
+              }
+            ],
+            "crop": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "profile": [
+            {
+              "id": 43,
+              "ms": 7.2,
+              "backend": "CPU"
+            }
+          ],
+          "assets": {},
+          "key": "MinSize",
+          "value": 2.34,
+          "input": "7f44f55b195611198d08bc85966def93ca7dff0de2a41f6a1b081085372a8ab4",
+          "preview": "c1e932848dfc833028c547df49658af8636ae2a7562c9273e678354c1f15a93c",
+          "png": "a6d1efb77d53dcf986d8f6e1b834975f71534e07c51e475f48383f37b39bc975",
+          "channels": 252
+        },
+        "checks": [
+          {
+            "ref": "HEAD",
+            "html": "6258f75f3168341fb907d0967cbb769a6efadcaa2c9dc66a627e0f8245716c6d",
+            "mode": "unmodified",
+            "n": 12,
+            "counts": {
+              "c1e932848d/c1e932848d/c1e932848d": 12
+            }
+          },
+          {
+            "ref": "HEAD",
+            "html": "6258f75f3168341fb907d0967cbb769a6efadcaa2c9dc66a627e0f8245716c6d",
+            "mode": "trace",
+            "n": 12,
+            "counts": {
+              "c1e932848d/c1e932848d/c1e932848d": 12
+            },
+            "commands": "f8ef4a698192f54b5cde04511b1157d661bf2e89d972638f35b00b8f7175ed03"
+          },
+          {
+            "ref": "HEAD",
+            "html": "6258f75f3168341fb907d0967cbb769a6efadcaa2c9dc66a627e0f8245716c6d",
+            "mode": "readback",
+            "n": 12,
+            "counts": {
+              "658224a44a/658224a44a/658224a44a": 12
+            },
+            "commands": "f8ef4a698192f54b5cde04511b1157d661bf2e89d972638f35b00b8f7175ed03"
+          },
+          {
+            "ref": "CAP161",
+            "html": "282a01d51bc844ffa0761c07dfb63abdf2ff8b2313147dfa1062eee7a689c07f",
+            "mode": "unmodified",
+            "n": 12,
+            "counts": {
+              "c1e932848d/c1e932848d/c1e932848d": 12
+            }
+          },
+          {
+            "ref": "CAP161",
+            "html": "282a01d51bc844ffa0761c07dfb63abdf2ff8b2313147dfa1062eee7a689c07f",
+            "mode": "trace",
+            "n": 12,
+            "counts": {
+              "c1e932848d/c1e932848d/c1e932848d": 12
+            },
+            "commands": "f8ef4a698192f54b5cde04511b1157d661bf2e89d972638f35b00b8f7175ed03"
+          },
+          {
+            "ref": "CAP161",
+            "html": "282a01d51bc844ffa0761c07dfb63abdf2ff8b2313147dfa1062eee7a689c07f",
+            "mode": "readback",
+            "n": 12,
+            "counts": {
+              "658224a44a/658224a44a/658224a44a": 12
+            },
+            "commands": "f8ef4a698192f54b5cde04511b1157d661bf2e89d972638f35b00b8f7175ed03"
+          }
+        ],
+        "status": "HOLD_TRANSIENT_FIRST_ATTEMPT",
+        "phase": "active6 #43 MinSize during independent export recomputation",
+        "sha": "5a37a9007527667a9c7fc8dcb9421abf0a500fa86e94f017e5af7ae5a7ac5609",
+        "proof": ".private/cap161/first-failure/",
+        "hashDefinition": "preview / re-encode of reused full buffer / recomputed PNG",
+        "identicalCommands": true,
+        "scope": "No production patch for Scatter. Initial mismatch retained. A later replay is not a stability guarantee."
+      },
+      "run": "ci-cap161",
+      "fields": 894,
+      "noResponse": [],
+      "unstable": [],
+      "audit": "221 × 2 + A/B/A",
+      "controlComparisons": {
+        "active6.json": {
+          "equal": true,
+          "before": {
+            "LOCAL_PASS": 825,
+            "PREVIEW_ONLY": 4,
+            "MIGRATION_ONLY": 5,
+            "NODE_DIFFERENCE": 60
+          },
+          "now": {
+            "LOCAL_PASS": 825,
+            "PREVIEW_ONLY": 4,
+            "MIGRATION_ONLY": 5,
+            "NODE_DIFFERENCE": 60
+          }
+        },
+        "options6.json": {
+          "equal": true,
+          "before": {
+            "LOCAL_PASS": 333,
+            "MIGRATION_ONLY": 2,
+            "NODE_DIFFERENCE": 24
+          },
+          "now": {
+            "LOCAL_PASS": 333,
+            "MIGRATION_ONLY": 2,
+            "NODE_DIFFERENCE": 24
+          }
+        }
+      },
+      "binding": "31563d2416631d436f0cf33680e110df6ed6f483383abd29cb444517918410dc",
+      "rendererLock": "9a5babbfceb0435b4172119994361af17e8d97e7ddedc4e8a6c98cad552a17bf",
+      "build": "282a01d51bc844ffa0761c07dfb63abdf2ff8b2313147dfa1062eee7a689c07f",
+      "summary": {
+        "run": "ci-cap161",
+        "ids": 220,
+        "explorePresets": 142,
+        "footer": [
+          "preset:pinkish off-white"
+        ],
+        "uiVerifiedDescriptors": 889,
+        "historicalOverrides": 114,
+        "unknownOverrideFrame": 80,
+        "observedInstances": 832,
+        "independentInstances": 833,
+        "explore": 219,
+        "added": [],
+        "missing": [
+          "preset:pinkish off-white"
+        ],
+        "activeBrowser": 889,
+        "workerPNG": 885,
+        "previewOnly": 4,
+        "restoredBrowser": 889,
+        "nodeDifferences": 60,
+        "localCases": 660,
+        "uiDownloads": 219,
+        "localFields": 894,
+        "localChanged": 894,
+        "addRows": 973,
+        "unknownAdd": 256,
+        "settingRows": 10747,
+        "unknownBindings": 3902,
+        "blockedBindings": 176,
+        "dropdowns": 88,
+        "dropdownsWithSomeObserved": 88,
+        "completeOptionLists": 0,
+        "blockedOptionLists": 0,
+        "unknownOptionLists": 88,
+        "review": 165,
+        "reviewWithProbe": 100,
+        "previewsFromV3": 219,
+        "resets": 76,
+        "kiteDownloads": 17,
+        "kitePreviewPass": 17,
+        "kiteNodeDifferences": [
+          "preset:receipt"
+        ],
+        "domFields": 755,
+        "rendererLock": "9a5babbfceb0435b4172119994361af17e8d97e7ddedc4e8a6c98cad552a17bf",
+        "tidalDownloads": 17,
+        "tidalPreviewPass": 17,
+        "tidalNodeDifferences": [
+          "preset:receipt"
+        ],
+        "outcomeRepeats": 170,
+        "prefixChecks": 570,
+        "prefixUnchanged": 31,
+        "appearance": 2,
+        "reference": "APPEARANCE_ONLY",
+        "referenceExact": 0,
+        "matchedStatePNG": 0,
+        "synthetic": [],
+        "verifiedVendorState": 0,
+        "prismPairs": 0,
+        "soloPrefixIDs": 0
+      },
+      "releaseFiles": 60,
+      "hashes": "2300cdcd2caf1a35092a1df9938285373f2bd314b13dfcb7c6d7fbca8d14ee19",
+      "subcommands": 32,
+      "interruption": {
+        "after": [
+          "tests/workers.js",
+          "tests/catalog.js",
+          "tests/reset.js",
+          "tests/artwork.js"
+        ],
+        "resumedAt": "scripts/probe.js",
+        "firstLoggedSeconds": 276.358333588,
+        "continuationMeasuredSeconds": 909.05
+      },
+      "workerDifferences": [
+        {
+          "ref": "preset:smudged scan",
+          "fixture": "offset",
+          "before": "208b056883afd09e671e272d9a46db4e252763670182a4ce72cefecbd6c9810f",
+          "after": "ab078a6f4377aac651b695ce699afcc5c53256ec0353869642aa5312f31aff88"
+        },
+        {
+          "ref": "preset:smudged scan",
+          "fixture": "orbital",
+          "before": "635c095b5be1cae22421030cb0f348f2f39853abdf7a4aa6d1a0ca2e2bd32d40",
+          "after": "f83820ec5db210446d2ef70222a9d1321eb253a6c826583b59b6e9db531b35f3"
+        },
+        {
+          "ref": "preset:smudged scan",
+          "fixture": "atlas3",
+          "before": "05d501140012ef745917a2fe3b8a9f9b1b83dd02619e22df84c936c9ab5b6ba9",
+          "after": "b8ffc6c7b87204da3cdea066b778cb124fcc6b34aa60db6810572db27fca3c8f"
+        }
+      ],
+      "workerCount": 663
+    }
+  },
+  "smoke": {
+    "first": {
+      "decodeMs": 14.748459,
+      "runs": [
+        {
+          "variant": "saved",
+          "w": 1920,
+          "h": 1080,
+          "input": "115157eaff5fc0e8532f8da031ad44844611aaf677709c1c203b16b73892d179",
+          "ms": 1165.570667,
+          "encode": 184.570333,
+          "profile": [
+            {
+              "id": 68,
+              "ms": 319.256083,
+              "backend": "CPU"
+            },
+            {
+              "id": 68,
+              "ms": 319.72275,
+              "backend": "CPU"
+            },
+            {
+              "id": 75,
+              "ms": 336.690917,
+              "backend": "CPU"
+            }
+          ],
+          "rgba": "3c0f6c65effd43579a2ee85ff6da3f303895ec6b2b2b10eb72afb9f77a6ab037",
+          "pngBytes": 4049006
+        },
+        {
+          "variant": "current",
+          "w": 1920,
+          "h": 1080,
+          "input": "115157eaff5fc0e8532f8da031ad44844611aaf677709c1c203b16b73892d179",
+          "ms": 1543.329334,
+          "encode": 222.139125,
+          "profile": [
+            {
+              "id": 68,
+              "ms": 422.547375,
+              "backend": "CPU"
+            },
+            {
+              "id": 68,
+              "ms": 416.434625,
+              "backend": "CPU"
+            },
+            {
+              "id": 75,
+              "ms": 401.70375,
+              "backend": "CPU"
+            }
+          ],
+          "rgba": "f278eb86add5d2d6966ad375e0a3462c93dc935ed3ccf6654acaf1fbdcea7d75",
+          "pngBytes": 6133465
+        }
+      ]
+    },
+    "warm": {
+      "runs": [
+        {
+          "saved": 339.657,
+          "stock": 328.963958,
+          "current": 417.267333
+        },
+        {
+          "saved": 412.16975,
+          "current": 412.426042,
+          "stock": 365.147584
+        },
+        {
+          "stock": 356.970875,
+          "saved": 408.412833,
+          "current": 393.555334
+        },
+        {
+          "current": 397.0505,
+          "stock": 352.103375,
+          "saved": 406.588667
+        }
+      ],
+      "hashes": {
+        "saved": "b83213c6c64684f6e43cf10267783cdabd4e853e292290dbed0e217b4392c524",
+        "stock": "a3e4e476e58c7a20bd29497db3afaeb261bf487d76fa6a7100bd67be1f1d3535",
+        "current": "1f629b4066a49252836c9dfb0cb96d279ca86fbe09162821875e80771057650a"
+      },
+      "input": "115157eaff5fc0e8532f8da031ad44844611aaf677709c1c203b16b73892d179",
+      "median": {
+        "saved": 408.412833,
+        "stock": 356.970875,
+        "current": 397.0505
+      }
+    }
+  },
+  "timing": {
+    "captureTimes": {
+      "units": "ms. Includes pre/post checks, export, browser download and receipt. For C/D includes the state check at entry of out.mjs.",
+      "temperatureChart": 1048,
+      "temperaturePhoto": 1926,
+      "hueC": 3852,
+      "hueD": 2359,
+      "smudgedChart": 2177.353292,
+      "smudgedPhoto": 1512.4875
+    },
+    "scopedTestMs": 29877.232291,
+    "replayMs": {
+      "grade": 2933.947417,
+      "hue": 1159.32275,
+      "temp": 2434.514083,
+      "photo": 464.912791,
+      "smudged": 988.65175
+    },
+    "chartAndPhotoChromeMs": 14952.775,
+    "baselineMs": 8094.675917,
+    "workflow": [
+      {
+        "n": 1,
+        "cmd": "cargo test --locked -p raster-core",
+        "rc": 0,
+        "seconds": 0.39
+      },
+      {
+        "n": 2,
+        "cmd": "npm ci",
+        "rc": 0,
+        "seconds": 1.12
+      },
+      {
+        "n": 3,
+        "cmd": "npm test",
+        "rc": 0,
+        "seconds": 93.92
+      },
+      {
+        "n": 4,
+        "cmd": "npm run build",
+        "rc": 0,
+        "seconds": 2.89
+      },
+      {
+        "n": 5,
+        "cmd": "node tests/wasm156.js",
+        "rc": 0,
+        "seconds": 1.36
+      },
+      {
+        "n": 6,
+        "cmd": "google-chrome --version",
+        "rc": 0,
+        "seconds": 0.05
+      },
+      {
+        "n": 7,
+        "cmd": "npm run e2e",
+        "rc": 0,
+        "seconds": 23.77
+      },
+      {
+        "n": 8,
+        "cmd": "npm run offline",
+        "rc": 0,
+        "seconds": 21.91
+      },
+      {
+        "n": 9,
+        "cmd": "node tests/editor.js --offline --keys",
+        "rc": 0,
+        "seconds": 4.96
+      },
+      {
+        "n": 10,
+        "cmd": "node tests/editor.js --offline",
+        "rc": 0,
+        "seconds": 14.96
+      },
+      {
+        "n": 11,
+        "cmd": "npm run flows",
+        "rc": 0,
+        "seconds": 3.92
+      },
+      {
+        "n": 12,
+        "cmd": "node tests/flows5.js",
+        "rc": 0,
+        "seconds": 6.79
+      },
+      {
+        "n": 13,
+        "cmd": "node tests/boundaries.js",
+        "rc": 0,
+        "seconds": 4.36
+      },
+      {
+        "n": 14,
+        "cmd": "node tests/watch101.js",
+        "rc": 0,
+        "seconds": 8.4
+      },
+      {
+        "n": 15,
+        "cmd": "node tests/reopen101.js",
+        "rc": 0,
+        "seconds": 9.8
+      },
+      {
+        "n": 16,
+        "cmd": "node tests/crop10.js",
+        "rc": 0,
+        "seconds": 1.68
+      },
+      {
+        "n": 17,
+        "cmd": "node tests/panels5.js",
+        "rc": 0,
+        "seconds": 7.45
+      },
+      {
+        "n": 18,
+        "cmd": "node tests/interactions6.js",
+        "rc": 0,
+        "seconds": 10.85
+      },
+      {
+        "n": 19,
+        "cmd": "node tests/state6.js",
+        "rc": 0,
+        "seconds": 5.15
+      },
+      {
+        "n": 20,
+        "cmd": "npm run qa:full (continued from scripts/probe.js)",
+        "rc": 0,
+        "seconds": 1185.41
+      },
+      {
+        "n": 21,
+        "cmd": "node scripts/core101.js",
+        "rc": 0,
+        "seconds": 0.14
+      },
+      {
+        "n": 22,
+        "cmd": "node tests/profile8.js",
+        "rc": 0,
+        "seconds": 10.43
+      },
+      {
+        "n": 23,
+        "cmd": "node tests/polish7.js",
+        "rc": 0,
+        "seconds": 3.85
+      },
+      {
+        "n": 24,
+        "cmd": "node tests/night7.js",
+        "rc": 0,
+        "seconds": 7.61
+      },
+      {
+        "n": 25,
+        "cmd": "node tests/scan7.js",
+        "rc": 0,
+        "seconds": 1.8
+      },
+      {
+        "n": 26,
+        "cmd": "node tests/latency7.js",
+        "rc": 0,
+        "seconds": 17.92
+      },
+      {
+        "n": 27,
+        "cmd": "node tests/profile6.js",
+        "rc": 0,
+        "seconds": 70.88
+      }
+    ],
+    "localSeconds": 1521.77
+  },
+  "privateProof": ".private/cap161",
+  "sheets": {
+    "grade": "39181937496462b49bdca04d396424dd04d841325bc1cc56fc4f8ea84f8029d7",
+    "temp": "54a81357775de6fe8ac58d296bd37a1f4c6910a745f5ff42c7b35b5f044f9166",
+    "temperature-photo": "b8b5e1a030fbfe9f168c6950f15323e0e11924aa5eacd878a9a72743818aa2f2",
+    "hue-compare": "c75f9b6afd62caa52d7288a0d4137283a955c68dc0f3a5cc5ac00c419e1dfe9e",
+    "smudged": "56c54831d9188eb0f5d82df7876481e5ca4564b357a4c71f6a742b7d49770f5f",
+    "smudged-full": "4c1d46b78bfc338a0f47d6db56933e51b54dbc435c9b0b4bd4ab8a6bdffb276f"
+  },
+  "nextTests": {
+    "grading": "Separate a single zone at moderate in-gamut chroma, holding valid pivots fixed.",
+    "temperature": "Vary one Kelvin endpoint and predict the reversed pair before looking at its output. Validate low-light clipping outside the calibrated pair.",
+    "hueCurves": "A fixed-L chroma sweep crossing the red boundary, then independently isolate softness.",
+    "smudged": "A native full stack would also need matched states of both masked Motion Blur instances.",
+    "scatter": "Capture both post-draw buffers before encoding on the actual failing action chain. No conclusion about a backend switch."
+  },
+  "deferred": {
+    "receiptScans": "12-ui10 HOLD. Tile Zoom1.92 vs historical 1.46. No resolver change.",
+    "broaderNative": "No full-preset promotion."
+  }
+}

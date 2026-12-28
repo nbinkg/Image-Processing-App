@@ -13,9 +13,7 @@ import baseline from "../qa/v101/operators/baseline.json" with { type: "json" };
 
 test("77 Add + Reset and 837 isolated slots, including disabled instances and all three originals", () => {
   const { slots, groups } = checkCatalog();
-  const exceptions = new Set([
-    "sf093818192a0",
-  ]);
+  const exceptions = new Set(["sf093818192a0"]);
   assert.equal(new Set(slots.map((s) => s.slot)).size, 837);
   for (const s of slots) {
     assert.equal(s.mapping, "OK", s.slot);
@@ -34,16 +32,18 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   }
   const materials = slots.filter((s) => s.material);
   const stock = slots.filter((s) => s.id === 75 && s.role === "Scan");
-  assert.equal(stock.length, 19);
+  assert.equal(stock.length, 20);
   assert.ok(
     stock.every(
       (s) =>
         s.marker ===
-          (s.slot === "s300d48466bd9"
-            ? "5"
-            : ["s3a9ff7c68b9e", "s189308326316"].includes(s.slot)
-              ? "6"
-              : "4") && !s.material,
+          (s.slot === "s9a1bf33b0ea6"
+            ? "7"
+            : s.slot === "s300d48466bd9"
+              ? "5"
+              : ["s3a9ff7c68b9e", "s189308326316"].includes(s.slot)
+                ? "6"
+                : "4") && !s.material,
     ),
   );
   const maps = slots.filter((s) => s.id === 44 && s.role === "Scan");
@@ -64,10 +64,14 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
     materials.length + stock.length + maps.length + textures.length,
     95,
   );
-  // CAP155 moved the last procedural slot of both presets to flecks.
-  for (const ref of ["preset:gritty risograph", "preset:dot matrix"])
+  // CAP155 and CAP161 replaced the last substitutes in these presets.
+  for (const ref of [
+    "preset:gritty risograph",
+    "preset:dot matrix",
+    "preset:smudged scan",
+  ])
     assert.ok(!materials.some((s) => s.ref === ref));
-  assert.equal(new Set(materials.map((s) => s.ref)).size, 42);
+  assert.equal(new Set(materials.map((s) => s.ref)).size, 41);
   assert.equal(
     new Set([...materials, ...stock, ...maps].map((s) => s.ref)).size,
     50,

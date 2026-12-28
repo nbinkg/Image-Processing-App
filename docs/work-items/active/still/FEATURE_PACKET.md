@@ -341,3 +341,11 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 [Đối chứng](../../../../qa/v101/capture160.md) · [Ledger](../../../../qa/v101/ledger160.json). Giữ JS mặc định. Noise v4 có WASM. Shader Noise bị loại vì sai một byte tại (131,23). Dither v5 Custom 4, Bayer 5, pitch 4, Perceptual, Invert tắt có WASM và WebGL2 theo ngân sách. Chỉ công bố palette của đoạn tăng tốc sau khi nhận kết quả. Đã kiểm 51 preset liên quan, 78 PNG tải từ web/offline, 30 ảnh khóa và 21 phép so graph revision cũ. Tái dùng 14 PNG gồm một ảnh Base, không thu mới. Hai ca Gameboy solo khớp ROI. Giữ CAP114 làm mốc thị giác Noise. [CI #66](https://github.com/nbinkg/Image-Processing-App/actions/runs/52209563767) thành công trên baseline `55ad3cc`.
 
 Kiểm cuối từ checkout tách biệt đạt 27/27 lệnh local, 10 test Rust, 321 test Node, 894 trường CORE ổn định. Hai báo cáo active6/options6 giữ nguyên 60/24 khác biệt Node. Build xác minh 441 đầu vào, 368 file web và HTML `6258f75f`.
+
+## CAP161 · Đối chứng màu và Layer Mix
+
+[Đối chứng](../../../../qa/v101/capture161.md) · [Ledger](../../../../qa/v101/ledger161.json). Đạt thị giác trên chart và ảnh riêng cho Smudged Scan 61-ui1. V7 kết hợp lấy mẫu Stretch và curve RGB trên texture trước Blend If. Giữ v6 cho file đã lưu. Không đổi Tile, renderer mặc định, UI hay WASM. #0 và #1 còn lệch ở màu bão hòa. #9 dự báo đúng ảnh riêng trong phạm vi 6153/6878 K nhưng chưa có quy luật Kelvin. Giữ ba nhánh màu ở HOLD.
+
+12 PNG cũ và 6 PNG mới. Ba fixture trên 66 graph cho thấy chỉ Smudged áp mới đổi ảnh. Kiểm 30 render đã duyệt, 8 PNG chart/ảnh web và offline của v2/v7 và 84 PNG phối hợp ba đường thực thi. Chưa nghiệm thu toàn preset.
+
+Lượt tích hợp CAP161 hoàn tất 27 bước local, 32 tác vụ qa:full, 894 trường phản ứng. So với CAP160 có 660/663 hash worker giữ nguyên, ba ảnh khác thuộc Smudged mới. Lỗi gián đoạn Scatter #43 MinSize ở lần đầu vẫn HOLD. Replay active6 và options6 trùng báo cáo CAP160. Giữ trace lần lỗi, chưa kết luận nguyên nhân.

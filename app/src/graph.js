@@ -177,7 +177,7 @@ const revisions = {
   72: { standard: 2, readable: [2], feature: () => "gaussianSigma" },
   75: {
     standard: 2,
-    readable: [2, 3, stockRevision, 5, 6],
+    readable: [2, 3, stockRevision, 5, 6, 7],
     feature: (_, p) =>
       ["Scan", "Base"].includes(p.Source) &&
       p.Rotation % 90 === 0 &&
@@ -289,12 +289,13 @@ export function operatorFlags({
     };
   if (id === 65 && operatorVersion === 2 && params.Map === "Scan")
     return { discScan: true, textureInfluence: params.TextureInfluence ?? 1 };
-  if (id === 75 && operatorVersion === 6 && params.Source === "Scan")
+  if (id === 75 && [6, 7].includes(operatorVersion) && params.Source === "Scan")
     return {
       stockScan: true,
       exactRotation: true,
       mipUnorm: true,
       stretchUV: true,
+      ...(operatorVersion === 7 && { textureCurve: true }),
     };
   if (id === 75 && operatorVersion === 5 && params.Source === "Scan")
     return {
@@ -341,7 +342,7 @@ export function resetOperator(node) {
     node.id === 65 && operatorFlags(node)?.discScan && node.params.Scan;
   const scan =
     node.id === 75 &&
-    (prior === 3 || prior === stockRevision || prior === 5 || prior === 6) &&
+    [3, stockRevision, 5, 6, 7].includes(prior) &&
     node.params.Source === "Scan" &&
     node.params.Scan;
   const portra = node.id === 20 && node.archived && node.operatorVersion === 2;
@@ -642,11 +643,11 @@ export function validate(g) {
         check(
           Object.hasOwn(c, k) ||
             (l.id === 75 &&
-              [stockRevision, 6].includes(l.operatorVersion) &&
+              [stockRevision, 6, 7].includes(l.operatorVersion) &&
               k === "UnderShoulder" &&
               num(l.params[k])) ||
             (l.id === 75 &&
-              [stockRevision, 6].includes(l.operatorVersion) &&
+              [stockRevision, 6, 7].includes(l.operatorVersion) &&
               k === "SourceLowSoftness" &&
               num(l.params[k], 0, 0.5)) ||
             (l.id === 24 &&

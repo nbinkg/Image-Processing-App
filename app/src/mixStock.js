@@ -55,6 +55,7 @@ export const mixSlots = Object.freeze({
   sf3ae420ea708: Object.freeze({ sha: flecks }),
   s073191f6c9ff: Object.freeze({ sha: flecks }),
   sc9ddd3d989c0: Object.freeze({ sha: lines }),
+  s9a1bf33b0ea6: Object.freeze({ sha: lines }),
   s772d96f3fae6: Object.freeze({ sha: lines, Low: 0.8964 }),
   se429cbfc28c0: Object.freeze({ sha: lines }),
   s35143f7801d4: Object.freeze({ sha: paper }),
@@ -65,8 +66,14 @@ export const mixSlots = Object.freeze({
   sd21234c4be32: Object.freeze({ sha: crumpled }),
 });
 export const stockRevision = 4;
-export const stockVersion = (p) =>
-  p.Fit === "Stretch" && (p.Zoom ?? 1) !== 1 ? 6 : stockRevision;
+export function stockVersion(p) {
+  if (p.Fit !== "Stretch" || (p.Zoom ?? 1) === 1) return stockRevision;
+  // A non-neutral RGB curve transforms the scan before Blend If. Keep
+  // saved v6 (Mix curve on opacity) and identity-curve Stretch unchanged.
+  return p.InternalBlend === "Screen" && p.MixCurve?.some(([x, y]) => x !== y)
+    ? 7
+    : 6;
+}
 export const knownMix = (key) =>
   typeof key === "string" &&
   key.startsWith(prefix) &&

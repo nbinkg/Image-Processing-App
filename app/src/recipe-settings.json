@@ -14993,36 +14993,71 @@
      "instance": "61-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Scale": 36,
+      "Source": "Scan",
       "Mix": 1,
-      "InternalBlend": "Screen",
-      "Source": "Scratches",
-      "Seed": 1860,
+      "Low": 0,
+      "High": 0.783,
+      "Scan": "stock:sha256:45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c",
       "Fit": "Stretch",
       "Zoom": 1.23,
+      "BlendIf": "Luminance",
+      "UnderLow": 0,
+      "UnderHigh": 1,
+      "Shoulder": 0.4904,
+      "InternalBlend": "Screen",
+      "MixCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        27.1,
+        42.06
+       ],
+       [
+        60.28,
+        53.27
+       ],
+       [
+        100,
+        100
+       ]
+      ],
       "Rotation": 0,
+      "Channel": "RGB",
       "KeyEnabled": false,
       "Key": "#00c745",
       "Tolerance": 0.05,
       "Softness": 0.1,
       "Despill": 1,
-      "Matte": false
+      "Matte": false,
+      "InvertMatte": false,
+      "UnderShoulder": 0
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
-      "InternalBlend": "OBSERVED",
-      "Mix": "LIVE_UI_APPROX",
-      "Fit": "LIVE_UI_APPROX",
-      "Zoom": "LIVE_UI_APPROX",
-      "Rotation": "LIVE_UI_APPROX",
-      "KeyEnabled": "LIVE_UI_APPROX",
-      "Key": "LIVE_UI_APPROX",
-      "Tolerance": "LIVE_UI_APPROX",
-      "Softness": "LIVE_UI_APPROX",
-      "Despill": "LIVE_UI_APPROX",
-      "Matte": "LIVE_UI_APPROX"
+      "Source": "CAP161_STOCK_SCAN",
+      "Mix": "CAP161_STOCK_SCAN",
+      "Low": "CAP161_STOCK_SCAN",
+      "High": "CAP161_STOCK_SCAN",
+      "Scan": "CAP161_STOCK_SCAN",
+      "Fit": "CAP161_STOCK_SCAN",
+      "Zoom": "CAP161_STOCK_SCAN",
+      "BlendIf": "CAP161_STOCK_SCAN",
+      "UnderLow": "CAP161_STOCK_SCAN",
+      "UnderHigh": "CAP161_STOCK_SCAN",
+      "Shoulder": "CAP161_GATE_APPROX",
+      "InternalBlend": "CAP161_STOCK_SCAN",
+      "MixCurve": "CAP161_STOCK_SCAN",
+      "Rotation": "CAP161_STOCK_SCAN",
+      "Channel": "CAP161_STOCK_SCAN",
+      "KeyEnabled": "CAP161_STOCK_SCAN",
+      "Key": "CAP161_STOCK_SCAN",
+      "Tolerance": "CAP161_STOCK_SCAN",
+      "Softness": "CAP161_STOCK_SCAN",
+      "Despill": "CAP161_STOCK_SCAN",
+      "Matte": "CAP161_STOCK_SCAN",
+      "InvertMatte": "CAP161_STOCK_SCAN",
+      "UnderShoulder": "CAP161_GATE_APPROX"
      },
      "wrapper": {
       "enabled": true,
@@ -15030,10 +15065,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "material": "m2aac1ad59969",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     "warnings": []
     }
    }
   },
