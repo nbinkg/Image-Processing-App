@@ -13,6 +13,7 @@ const srv = await preview({
   build: { outDir: "../dist" },
   preview: { host: "127.0.0.1" },
 });
+const blur = process.argv.includes("--blur");
 const family = process.argv.includes("--tone");
 const rows = [],
   count = process.env.SHORT ? 2 : 20;
@@ -53,21 +54,29 @@ try {
         data: "data:image/png;base64," + bytes.toString("base64"),
       };
     const g = graph(
-      family
+      blur
         ? [
-            layer(14, {}, { uid: "start" }),
-            layer(2, {
-              Master: [
-                [0, 0],
-                [50, 43],
-                [100, 100],
-              ],
-            }),
-            layer(4, { Hue: 27, Saturation: 1.09 }),
-            layer(11),
-            layer(5, {}, { uid: "end" }),
+            layer(5, {}, { uid: "start" }),
+            layer(71, { Strength: -1 }),
+            layer(72, { Radius: 2.97 }),
+            layer(24),
+            layer(6, {}, { uid: "end" }),
           ]
-        : [layer(5, {}, { uid: "start" }), layer(6, {}, { uid: "end" })],
+        : family
+          ? [
+              layer(14, {}, { uid: "start" }),
+              layer(2, {
+                Master: [
+                  [0, 0],
+                  [50, 43],
+                  [100, 100],
+                ],
+              }),
+              layer(4, { Hue: 27, Saturation: 1.09 }),
+              layer(11),
+              layer(5, {}, { uid: "end" }),
+            ]
+          : [layer(5, {}, { uid: "start" }), layer(6, {}, { uid: "end" })],
     );
     const doc = Buffer.from(JSON.stringify(pack(g, source)));
     const expected = sha(render({ width, height, data }, g).data);
@@ -145,6 +154,11 @@ try {
             first.p.map((p) => p.backend + ":" + p.id),
             ["WebGL2:14/2", "WASM:4", "WebGL2:11/5"],
           );
+        if (blur && backend === "webgl2")
+          assert.deepEqual(
+            first.p.map((p) => p.backend + ":" + p.id),
+            ["WebGL2:5/71", "WASM:72/24", "WebGL2:6"],
+          );
         const sets = [];
         for (const [uid, field, b] of [
           ["start", "Red", family ? 0.3 : 0.4],
@@ -199,7 +213,7 @@ try {
           );
           for (const r of samples) {
             assert.ok(!r.worker.draft);
-            if (family) {
+            if (family || blur) {
               assert.equal(r.worker.p.at(-1).backend, expectedBackend);
               assert.ok(!r.worker.p.some((p) => p.backend === "fallback"));
             }

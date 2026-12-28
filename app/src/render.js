@@ -501,7 +501,16 @@ export function render(
       }
       if (!activeLayer(l)) continue;
       if (executor && !l.layers) {
-        const batch = executor.run(list, j, d, w, h, ctx.profile);
+        const batch = executor.run(
+          list,
+          j,
+          d,
+          w,
+          h,
+          ctx.profile,
+          ctx.ratio,
+          cache && ctx.active,
+        );
         if (batch) {
           j += batch.count - 1;
           d = batch.data;

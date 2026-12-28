@@ -23,15 +23,17 @@ pub fn cpu(data: &mut [u8], chain: &[f64]) -> Result<()> {
         let n = header[1] as usize;
         rest = &rest[2..];
         let (args, next) = rest.split_at_checked(n).ok_or("descriptor length")?;
-        compile(header[0] as u32, args)
-            .ok_or("unsupported CPU pass")?
-            .apply(data);
+        let op = compile(header[0] as u32, args).ok_or("unsupported CPU pass")?;
+        if matches!(&op, Op::Neighborhood(pass) if !pass.matches(data.len())) {
+            return Err("image dimensions".into());
+        }
+        op.apply(data);
         rest = next;
     }
     Ok(())
 }
 
-fn program(gl: &Gl, fs: &str) -> Result<WebGlProgram> {
+fn program(gl: &Gl, fs: &str, lookup: bool) -> Result<WebGlProgram> {
     let p = gl.create_program().ok_or("program")?;
     for (kind, source) in [(Gl::VERTEX_SHADER, VS), (Gl::FRAGMENT_SHADER, fs)] {
         let s = gl.create_shader(kind).ok_or("shader")?;
@@ -49,6 +51,9 @@ fn program(gl: &Gl, fs: &str) -> Result<WebGlProgram> {
     }
     gl.use_program(Some(&p));
     for (name, unit) in [("src", 0), ("params", 1)] {
+        if unit == 1 && !lookup {
+            continue;
+        }
         let loc = gl.get_uniform_location(&p, name).ok_or("sampler")?;
         gl.uniform1i(Some(&loc), unit);
     }
@@ -71,7 +76,7 @@ fn verify(gl: &Gl) -> Result<()> {
 }
 struct Pass {
     program: WebGlProgram,
-    lookup: WebGlTexture,
+    lookup: Option<WebGlTexture>,
     last: Vec<f64>,
 }
 
@@ -193,6 +198,9 @@ impl Device {
         }
         gl.active_texture(Gl::TEXTURE1);
         let (shader, format, rows) = match (id, revision) {
+            (71, 2) if p == [self.width as f64, self.height as f64, -1., 2.] => {
+                (include_str!("soften.glsl"), Gl::R8UI, 0)
+            }
             (11, 2) if p.starts_with(&[0., 1.]) => (GRADIENT, Gl::RGBA32I, 4),
             (14, 2) => (MONO, Gl::RGBA32I, 6),
             (7, 2) if p.get(5) == Some(&1.) => (include_str!("levels.glsl"), Gl::R8UI, 1021),
@@ -207,16 +215,20 @@ impl Device {
         let key = (id * 256 + revision) * 2 + u32::from(rows == 1021);
         if let std::collections::btree_map::Entry::Vacant(e) = self.passes.entry(key) {
             e.insert(Pass {
-                program: program(gl, shader)?,
-                lookup: texture(gl, format, 256, rows)?,
+                program: program(gl, shader, rows != 0)?,
+                lookup: if rows == 0 {
+                    None
+                } else {
+                    Some(texture(gl, format, 256, rows)?)
+                },
                 last: vec![],
             });
             changed |= 1;
         }
         let pass = self.passes.get_mut(&key).unwrap();
         gl.use_program(Some(&pass.program));
-        gl.bind_texture(TEX, Some(&pass.lookup));
-        if pass.last != p || p.is_empty() {
+        gl.bind_texture(TEX, pass.lookup.as_ref());
+        if rows != 0 && (pass.last != p || p.is_empty()) {
             match compile(id, p).ok_or("invalid params")? {
                 Op::Table(t) => gl
                     .tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_u8_array(
@@ -242,7 +254,7 @@ impl Device {
                         Gl::UNSIGNED_BYTE,
                         Some(&t),
                     )?,
-                Op::Hue(_) => return Err("CPU pass".into()),
+                Op::Neighborhood(_) | Op::Hue(_) => return Err("CPU pass".into()),
                 op => {
                     let v = match op {
                         Op::Gradient(colors, _, _) => {
@@ -303,7 +315,7 @@ impl Drop for Device {
         }
         for p in self.passes.values() {
             self.gl.delete_program(Some(&p.program));
-            self.gl.delete_texture(Some(&p.lookup));
+            self.gl.delete_texture(p.lookup.as_ref());
         }
         self.gl.delete_framebuffer(Some(&self.fbo));
     }

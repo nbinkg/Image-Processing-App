@@ -21,7 +21,7 @@ const matrix = [
 const limit = 12 * 1024 * 1024;
 export function supports(
   l,
-  { width, height, max, format = "RGBA8", opaque = true },
+  { width, height, max, format = "RGBA8", opaque = true, ratio = 1 },
 ) {
   if (
     !opaque ||
@@ -45,6 +45,80 @@ export function supports(
   const p = l.params,
     id = l.id,
     revision = l.operatorVersion ?? 1;
+  if (
+    ratio === 1 &&
+    id === 71 &&
+    revision === 2 &&
+    operatorFlags(l)?.signedSoften &&
+    p.Radius >= 0 &&
+    p.Radius <= 2 &&
+    Number.isFinite(p.Strength)
+  )
+    return {
+      id,
+      revision,
+      values: [width, height, p.Strength, p.Radius],
+      variant: "soften",
+      wasmOnly: p.Strength !== -1 || p.Radius !== 2,
+    };
+  if (
+    ratio === 1 &&
+    id === 24 &&
+    revision === 4 &&
+    operatorFlags(l)?.linearBloom &&
+    p.Radius === 12 &&
+    p.Spread === 0 &&
+    ["Add", "Screen"].includes(p.Composite) &&
+    [undefined, 0, 7].includes(p.ToneIndex) &&
+    p.UnresolvedTone === undefined
+  ) {
+    const values = [
+      width,
+      height,
+      p.Threshold,
+      p.Knee,
+      p.Intensity,
+      p.Boost,
+      p.BackgroundGain,
+      +(p.Composite === "Add"),
+      +(p.ToneIndex === 7),
+    ];
+    if (values.every(Number.isFinite))
+      return { id, revision, values, variant: "linear-bloom", wasmOnly: true };
+  }
+  // Proxy radius conversion belongs to draftParams. Keep scaled passes on
+  // the reference path. Bound scratch memory and work before entering WASM.
+  if (
+    ratio === 1 &&
+    id === 72 &&
+    revision === 2 &&
+    operatorFlags(l)?.gaussianSigma &&
+    ["Normal", "Screen"].includes(p.InternalBlend) &&
+    p.Radius >= 0 &&
+    p.Radius <= 60 &&
+    Math.abs(p.Aspect) <= 2 &&
+    p.BlurOpacity >= 0 &&
+    p.BlurOpacity <= 1
+  ) {
+    const axis = Math.exp(p.Aspect);
+    const taps =
+      Math.ceil(2.75 * (p.Radius * axis)) + Math.ceil(2.75 * (p.Radius / axis));
+    if (width * height * taps > 1e9) return null;
+    return {
+      id,
+      revision,
+      values: [
+        width,
+        height,
+        p.Radius,
+        p.Aspect,
+        p.BlurOpacity,
+        +(p.InternalBlend === "Screen"),
+      ],
+      variant: "sigma",
+      wasmOnly: true,
+    };
+  }
   if (
     id === 11 &&
     revision === 2 &&
@@ -267,15 +341,20 @@ export function pilot(mode) {
       if (gl?.isContextLost()) invalidate();
       poll();
     },
-    run(list, index, data, width, height, profile) {
+    run(list, index, data, width, height, profile, ratio, active) {
       if (failed) return null;
       const passes = [];
       let useGL;
       for (let i = index; i < list.length; i++) {
-        const op = supports(list[i], { width, height, max });
+        const op = supports(list[i], { width, height, max, ratio });
         if (!op) break;
         const eligible = gpu && !op.wasmOnly;
-        if (passes.length && useGL !== eligible) break;
+        // Keep the preceding result for tail edits, without splitting GPU runs.
+        if (
+          passes.length &&
+          (useGL !== eligible || (!useGL && active && list[i].uid === active))
+        )
+          break;
         useGL = eligible;
         passes.push(op);
       }

@@ -24,7 +24,7 @@ export async function reuse156(ids) {
       out = file(r.output),
       { width: w, height: h } = r.input;
     const check =
-      id === 7
+      id === 7 || id === 72
         ? verify126
         : name.startsWith("solo119")
           ? verifySolo
@@ -32,8 +32,8 @@ export async function reuse156(ids) {
     assertReceipt(r, out, check);
     assert.equal(r.status, "COMPLETE");
     assert.equal(r.input.crop, "full");
-    const source = png(src, w, h),
-      native = png(out, w, h);
+    const source = png(src, w, h, !!r.size.allowAlpha),
+      native = png(out, w, h, !!r.size.allowAlpha);
     if (r.output.rgba) assert.equal(sha(native.data), r.output.rgba);
     const g = graphFor(r),
       result = render(source, g).data;
@@ -263,5 +263,83 @@ export async function reuse156(ids) {
       2,
     );
   }
+  if (ids.includes(72)) {
+    const cases = json(".private/cap127/blur.json").cases;
+    for (const group of ["blur", "half", "aspect", "positive127", "photo127"]) {
+      const name = (group.endsWith("127") ? "batch127-" : "batch126-") + group;
+      const rows = json(".private/capture/" + name + "/manifest.json").cases;
+      for (const [i, row] of rows.entries()) {
+        const c = cases[group + "/" + row.id];
+        await load(
+          name,
+          (r) => {
+            assert.equal(r.target.id, 72);
+            assert.deepEqual(params126(r.target), c.params);
+            assert.equal(r.input.sha256, c.input);
+            assert.equal(r.output.sha256, c.native);
+            assert.equal(r.size.excludedXYXY[1], c.cut);
+            return graph([layer(72, c.params)]);
+          },
+          72,
+          i,
+        );
+        assert.equal(all.at(-1).stats.js, c.after.rgba);
+      }
+    }
+    assert.equal(all.filter((x) => x.stats.id === 72).length, 8);
+  }
+  if (ids.includes(71))
+    for (const tag of ["edge", "photo"]) {
+      await load(
+        "gate141-" + tag,
+        (r) => {
+          assert.equal(
+            r.output.sha256,
+            json("qa/v101/ledger141.json").native[tag],
+          );
+          const panel = r.readback.panels[12],
+            ring = +(tag === "edge");
+          assert.deepEqual(r.target.ids, [0, 12]);
+          assert.equal(panel.controls[0].text, "Blend\nNormal");
+          assert.deepEqual(panel.numbers, [100, 1, 1, ring, 0, 0]);
+          return graph([layer(71, { Strength: -1, Ringing: ring })]);
+        },
+        71,
+      );
+    }
+  if (ids.includes(24))
+    for (const name of [
+      "bloom132",
+      "phase133",
+      "tone133",
+      "color133",
+      "hold133",
+    ]) {
+      const rows = json(".private/capture/" + name + "/manifest.json").cases;
+      for (const i of rows.keys())
+        await load(
+          name,
+          (r) => {
+            const panel = r.readback.panels[0];
+            const [opacity, t, Intensity, Knee, Boost, add, tone, ...tail] =
+              panel.numbers;
+            assert.equal(panel.controls[0].text, "Blend\nNormal");
+            assert.deepEqual([opacity, ...tail], [100, 0, 0]);
+            assert.ok([0, 1].includes(add) && [0, 7].includes(tone));
+            return graph([
+              layer(24, {
+                Threshold: Math.round(t * 255),
+                Intensity,
+                Knee,
+                Boost,
+                Composite: add ? "Add" : "Screen",
+                ...(tone === 7 && { ToneIndex: 7 }),
+              }),
+            ]);
+          },
+          24,
+          i,
+        );
+    }
   return all;
 }

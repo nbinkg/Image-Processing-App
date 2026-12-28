@@ -1,6 +1,8 @@
-//! Straight RGBA8 point operations. One rounding boundary per graph layer.
+//! Straight RGBA8 operations. One rounding boundary per graph layer.
 mod curves;
+mod neighborhood;
 pub enum Op {
+    Neighborhood(neighborhood::Pass),
     Gradient(Box<[u8; 768]>, f64, f64),
     Hue([f64; 4]),
     Mono(Mono),
@@ -30,6 +32,7 @@ pub fn compile(id: u32, p: &[f64]) -> Option<Op> {
         return None;
     }
     match id {
+        24 | 71 | 72 => neighborhood::Pass::compile(id, p).map(Op::Neighborhood),
         11 if p.len() == 770 => {
             let mut colors = Box::new([0; 768]);
             for (byte, v) in colors.iter_mut().zip(&p[2..]) {
@@ -105,6 +108,7 @@ pub fn compile(id: u32, p: &[f64]) -> Option<Op> {
 impl Op {
     pub fn apply(&self, bytes: &mut [u8]) {
         match self {
+            Self::Neighborhood(pass) => pass.apply(bytes),
             Self::Gradient(colors, shift, repeat) => {
                 for px in bytes.chunks_exact_mut(4) {
                     let y = 0.2126 * px[0] as f64 + 0.7152 * px[1] as f64 + 0.0722 * px[2] as f64;

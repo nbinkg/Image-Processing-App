@@ -327,3 +327,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP157 · Color/Tone
 
 [Bằng chứng](../../../../qa/v101/capture157.md). #2 Natural/Normal, #11 OKLCH và #14 Normalize đã vào backend thử theo nhánh. #4 v2 đi WASM, shader còn HOLD. 96 preset Worker khớp JS trên fixture, 42 PNG web/offline qua kiểm giải mã. 36 native receipt dùng lại, không nghiệm thu thêm toàn preset. 27 bước local đạt. Giữ JS mặc định.
+
+## CAP158 · Gaussian, Blur/Sharp và Bloom
+
+[Bằng chứng](../../../../qa/v101/capture158.md). Đã kiểm backend tùy chọn trên 74 preset liên quan và 112 preset khi gộp CAP157, 48 PNG web/offline, 27/27 bước local. Gaussian v2 và Bloom v4 dùng WASM theo nhánh. Blur/Sharp v2 có shader cho Strength −1, Threshold 1, Radius 2 trên ảnh đục. GPU Gaussian HOLD do sai 3 byte trên M3 Max. Không đổi mặc định hoặc nâng mức nghiệm thu native của preset.

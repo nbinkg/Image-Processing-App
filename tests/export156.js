@@ -36,17 +36,33 @@ const cases = [
     layer(11, { Shift: 0.28, Repeat: 3 }),
     layer(6),
   ],
+  [
+    layer(3),
+    layer(71, { Strength: -1 }),
+    layer(5),
+    layer(72, { Radius: 2.97, Aspect: -0.3 }),
+    layer(4, { Hue: 27, Saturation: 1.09 }),
+    layer(24),
+    layer(71),
+    layer(6),
+  ],
 ];
 const rows = [];
 try {
   for (const web of [true, false])
     for (const backend of ["webgl2", "wasm", undefined]) {
-      const page = await b.newPage({ viewport: { width: 1440, height: 920 } });
-      page.setDefaultTimeout(8000);
       const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
-      page.on("dialog", (e) => e.accept());
-      await page.context().setOffline(!web);
+      const session = async () => {
+        const page = await b.newPage({
+          viewport: { width: 1440, height: 920 },
+        });
+        page.setDefaultTimeout(8000);
+        page.on("pageerror", (e) => errors.push(e.message));
+        page.on("dialog", (e) => e.accept());
+        await page.context().setOffline(!web);
+        return page;
+      };
+      let page = await session();
       const ready = async (name) =>
         page.waitForFunction(
           (n) =>
@@ -56,7 +72,14 @@ try {
           name,
         );
       const click = (s) => page.locator(s).first().click();
+      // Avoid bursts of identical project downloads in Chrome. Every
+      // click still has to deliver its own Playwright download event.
+      let lastDownload = 0;
       const dl = async (s) => {
+        const pause = 200 - (performance.now() - lastDownload);
+        if (pause > 0)
+          await new Promise((resolve) => setTimeout(resolve, pause));
+        lastDownload = performance.now();
         const [f] = await Promise.all([
           page.waitForEvent("download"),
           click(s),
@@ -91,6 +114,7 @@ try {
         (backend ? "?rasterBackend=" + backend : "");
       await page.goto(url);
       await ready();
+      let lastProject;
       for (const [i, layers] of cases.entries()) {
         function setIds(nodes, base) {
           nodes.forEach((l, j) => {
@@ -131,13 +155,15 @@ try {
               ["WebGL2:3", "WebGL2:5/6", "WebGL2:7"],
               ["WebGL2:2", "WASM:4", "WebGL2:14/11"],
               ["WebGL2:14", "WASM:4/11", "WebGL2:6"],
+              ["WebGL2:3/71/5", "WASM:72/4/24", "CPU:71", "WebGL2:6"],
             ][i - 4],
           );
         }
         const saved = JSON.parse(await dl("#save"));
         saved.source.name = "saved" + i + ".png";
         await open(Buffer.from(JSON.stringify(saved)), saved.source.name);
-        assert.deepEqual((await read()).layers, layers);
+        lastProject = await dl("#save");
+        assert.deepEqual(unpack(JSON.parse(lastProject)).g.layers, layers);
         const visible = await page
           .locator("#result")
           .evaluate((c) => c.toDataURL());
@@ -153,6 +179,13 @@ try {
         assert.equal(hash, sha(render(source, g).data));
         rows.push({ web, i, expected, hash, paths });
       }
+      // Separate the sequential download and editor workflows. Start a
+      // clean browser context from the last file actually saved by Raster.
+      await page.close();
+      page = await session();
+      await page.goto(url);
+      await ready();
+      await open(lastProject, "saved" + (cases.length - 1) + ".png");
       await click("[data-tool=explore]");
       await click("#effects");
       for (const [id, key, value] of [
@@ -161,7 +194,11 @@ try {
         [14, "Red", -0.245],
         [11, "Shift", 0.28],
         [2, null, null],
+        [72, "Radius", 2.97],
+        [71, "Strength", -1],
+        [24, "Intensity", 1.08],
       ]) {
+        console.log({ web, backend, id });
         await click("[data-key=e" + id + "]");
         await ready();
         assert.deepEqual((await read()).layers.at(-1).params, layer(id).params);

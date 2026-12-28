@@ -201,3 +201,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP157 · Color/Tone
 
 [Báo cáo](../../qa/v101/capture157.md) · [Ledger](../../qa/v101/ledger157.json). Chuỗi WebGL2 tự tách trước lớp chỉ chạy WASM. Trong 96 preset liên quan, 82 thực thi GPU trên fixture Chrome M3 Max và 12 chỉ đi JS. Đã xác minh nested group, graph cũ, 42 download và 27 bước local. Shader #4 còn HOLD. WASM riêng sửa cuối stack chậm hơn JS ở benchmark đã đo. Chưa đổi mặc định hoặc chạy CI trên patch.
+
+## CAP158 · Neighborhood kernels
+
+[Báo cáo](../../qa/v101/capture158.md) · [Ledger](../../qa/v101/ledger158.json). JS mặc định. Opt-in WASM #72 v2, #71 v2 âm và #24 v4 có giới hạn theo nhánh. WebGL2 chỉ thêm #71 đục ở −1/1/2 (Strength/Threshold/Radius). Worker khớp JS trên 112 graph, gồm 74 preset thuộc wave. Đã kiểm 48 PNG và 27/27 lệnh local. Cache trước lớp đang chỉnh giảm p50 sửa cuối WASM ở graph CAP157 UHD từ 145,3 xuống 26,9 ms. Mở lạnh graph mới chậm hơn JS. GPU Gaussian HOLD, chưa kiểm thiết bị thứ hai.

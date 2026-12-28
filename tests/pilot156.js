@@ -9,13 +9,14 @@ import { sha } from "../scripts/capture/paper.js";
 import { layer, graph, mask } from "../app/src/graph.js";
 import { catalog } from "../app/src/recipes.js";
 import { supports, pilot, wasmChain } from "../app/src/pilot.js";
-import { render } from "../app/src/render.js";
+import { blur } from "../app/src/blur.js";
+import { render, blend } from "../app/src/render.js";
 import { core } from "../app/src/core.js";
 import { tone } from "../app/src/tone.js";
 import { operatorFlags } from "../app/src/graph.js";
 import { reopen } from "./operators/contract.js";
 import { reuse156 } from "../scripts/capture/reuse156.js";
-const ids = [5, 6, 3, 7, 4, 14, 2, 11],
+const ids = [5, 6, 3, 7, 4, 14, 2, 11, 72, 71, 24],
   start = performance.now();
 const report = { states: [], native: [], fallback: [], consumers: [], raw: 0 };
 const file = process.env.RASTER_PROOF;
@@ -183,7 +184,12 @@ try {
   const s = source(259, 87),
     five = layer(5),
     six = layer(6);
+  const soft = layer(71, { Strength: -1 });
   const cases = [
+    soft,
+    layer(71, { Strength: -0.55, Radius: 1 }),
+    layer(72, { Radius: 2.97 }),
+    layer(24),
     layer(11),
     layer(11, { Shift: -0.19, Repeat: 2 }),
     layer(2),
@@ -215,7 +221,7 @@ try {
   for (const [i, l] of cases.entries()) {
     const alpha = source(259, 13, true),
       op = supports(l, cap(alpha));
-    const buf = (l.id === 2 ? core : tone)(
+    const buf = ([72, 71, 24].includes(l.id) ? blur : l.id === 2 ? core : tone)(
       l.id,
       alpha.data,
       alpha.width,
@@ -224,6 +230,9 @@ try {
         ...l.params,
         ...operatorFlags(l),
       },
+      null,
+      null,
+      blend,
     );
     assert.equal(sha(native(alpha.data, [op])), sha(buf), "native raw " + i);
     assert.equal(sha(wasmChain(alpha.data, [op])), sha(buf));
@@ -275,7 +284,9 @@ try {
         stats.name,
         s,
         g,
-        ids.includes(stats.id) && stats.name !== "gate141-A",
+        ids.includes(stats.id) &&
+          stats.name !== "gate141-A" &&
+          !s.data.some((v, i) => i % 4 === 3 && v !== 255),
       );
       report.native.push(stats);
     }
@@ -290,6 +301,17 @@ try {
       if (!supports(l, cap(s))) await check("excluded-" + l.slot, s, g, false);
       const historical = structuredClone(l);
       delete historical.operatorVersion;
+      // ToneIndex is part of v4 only. Exercise the unmarked graph and
+      // separately check the unresolved v4 state (CAP132).
+      if (historical.id === 24 && historical.params.ToneIndex === 7) {
+        assert.throws(() => reopen(graph([historical])), /control ToneIndex/);
+        delete historical.params.ToneIndex;
+        const unresolved = layer(24, {
+          ...historical.params,
+          UnresolvedTone: 7,
+        });
+        await check("unresolved-tone", s, reopen(graph([unresolved])), false);
+      }
       const saved = graph([historical]);
       assert.deepEqual(reopen(saved), saved);
       assert.equal(sha(expected(s, saved)), sha(expected(s, reopen(saved))));
@@ -323,11 +345,42 @@ try {
       true,
     );
   const mid = layer(4, { Saturation: 1.4 });
+  const branch = [
+    five,
+    soft,
+    six,
+    layer(72, { Radius: 2.97 }),
+    layer(4, { Hue: 27, Saturation: 1.09 }),
+    layer(24),
+    layer(71),
+    six,
+  ];
+  for (const [w, h] of [
+    [1, 73],
+    [107, 1],
+    [259, 87],
+    [113, 161],
+  ]) {
+    await check("neighborhood-" + w, source(w, h), graph(branch), true, [
+      ["WASM:5/71/6/72/4/24", "WASM:6"],
+      ["WebGL2:5/71/6", "WASM:72/4/24", "WebGL2:6"],
+    ]);
+  }
+  const nestedBlur = nested();
+  nestedBlur.layers[1].layers = [soft, layer(72), layer(24)];
+  await check("group-blur", s, nestedBlur, true, [
+    ["WASM:3", "WASM:71/72/24", "WASM:7"],
+    ["WebGL2:3", "WebGL2:71", "WASM:72/24", "WebGL2:7"],
+  ]);
   await check("gpu-wasm-gpu", s, mixed(), true, [
     ["WASM:2/4/14/11"],
     ["WebGL2:2", "WASM:4", "WebGL2:14/11"],
   ]);
   for (const l of [
+    layer(71, { Strength: -1 }, { archived: true }),
+    layer(72, {}, { masks: [mask()] }),
+    layer(24, {}, { opacity: 0.7 }),
+    layer(72, {}, { blend: "Screen" }),
     layer(14, { Normalize: false }),
     layer(4, {}, { opacity: 0.55 }),
     layer(4, {}, { archived: true }),
@@ -385,82 +438,88 @@ try {
     assert.ok(r.profile.every((p) => !p.compiles));
   }
   report.nested = checks;
-  const paths = await page.evaluate(
-    async ({ s, g }) => {
-      const { run, input, gpu, wasm, Device, PrefixCache } = window.test;
-      s = input(s);
-      const a = await run(s, g);
-      const edit = structuredClone(g);
-      edit.layers[0].params.Red = -0.3;
-      const b = await run(s, edit),
-        restore = await run(s, g);
-      const c = new PrefixCache(),
-        cached = await run(s, g, gpu, c),
-        hit = await run(s, g, gpu, c),
-        other = await run(s, g, wasm, c);
-      const draw = Device.prototype.draw;
-      let n = 0;
-      Device.prototype.draw = function (...args) {
-        if (++n === 2) gpu.gl.enable(0xffffffff);
-        return draw.apply(this, args);
-      };
-      let fail;
-      try {
-        fail = await run(s, g);
-      } finally {
-        Device.prototype.draw = draw;
-      }
-      const restart = await run(s, g, gpu, c);
-      const gl = gpu.gl,
-        ext = gl.getExtension("WEBGL_lose_context");
-      const event = (name) =>
-        new Promise((res, rej) => {
-          const timer = setTimeout(() => rej(Error(name)), 4000);
-          gl.canvas.addEventListener(
-            name,
-            () => {
-              clearTimeout(timer);
-              res();
-            },
-            { once: true },
-          );
-        });
-      const lost = event("webglcontextlost");
-      ext.loseContext();
-      await lost;
-      const cpu = await run(s, g, gpu, c);
-      await new Promise((resolve) => setTimeout(resolve, 150));
-      const ok = event("webglcontextrestored");
-      ext.restoreContext();
-      await ok;
-      const recovered = await run(s, g, gpu, c);
-      return {
-        a,
-        b,
-        restore,
-        cached,
-        hit,
-        other,
-        fail,
-        restart,
-        cpu,
-        recovered,
-      };
-    },
-    { s: pack(s), g: graph([five, six]) },
-  );
-  for (const [k, v] of Object.entries(paths))
-    if (k !== "b") assert.equal(v.hash, paths.a.hash, k);
-  assert.notEqual(paths.b.hash, paths.a.hash);
-  for (const k of ["b", "restore"])
-    assert.equal(paths[k].profile[0].compiles, 0);
-  for (const k of ["cpu", "fail"])
-    assert.ok(paths[k].profile.some((x) => x.backend === "fallback"));
-  for (const k of ["restart", "recovered"])
-    assert.equal(paths[k].profile[0].backend, "WebGL2");
-  assert.equal(paths.hit.profile[0].hit, true);
-  assert.equal(paths.other.profile[0].backend, "WASM");
-  report.recovery = paths;
+  for (const [key, layers] of [
+    ["recovery", [five, six]],
+    ["blurRecovery", [five, soft, six, layer(72), layer(24)]],
+  ]) {
+    const paths = await page.evaluate(
+      async ({ s, g }) => {
+        const { run, input, gpu, wasm, Device, PrefixCache } = window.test;
+        s = input(s);
+        const a = await run(s, g);
+        const edit = structuredClone(g);
+        edit.layers[0].params.Red = -0.3;
+        const b = await run(s, edit),
+          restore = await run(s, g);
+        const c = new PrefixCache(),
+          cached = await run(s, g, gpu, c),
+          hit = await run(s, g, gpu, c),
+          other = await run(s, g, wasm, c);
+        const draw = Device.prototype.draw;
+        let n = 0;
+        Device.prototype.draw = function (...args) {
+          if (++n === 2) gpu.gl.enable(0xffffffff);
+          return draw.apply(this, args);
+        };
+        let fail;
+        try {
+          fail = await run(s, g);
+        } finally {
+          Device.prototype.draw = draw;
+        }
+        const restart = await run(s, g, gpu, c);
+        const gl = gpu.gl,
+          ext = gl.getExtension("WEBGL_lose_context");
+        const event = (name) =>
+          new Promise((res, rej) => {
+            const timer = setTimeout(() => rej(Error(name)), 4000);
+            gl.canvas.addEventListener(
+              name,
+              () => {
+                clearTimeout(timer);
+                res();
+              },
+              { once: true },
+            );
+          });
+        const lost = event("webglcontextlost");
+        ext.loseContext();
+        await lost;
+        const cpu = await run(s, g, gpu, c);
+        await new Promise((resolve) => setTimeout(resolve, 150));
+        const ok = event("webglcontextrestored");
+        ext.restoreContext();
+        await ok;
+        const recovered = await run(s, g, gpu, c);
+        return {
+          a,
+          b,
+          restore,
+          cached,
+          hit,
+          other,
+          fail,
+          restart,
+          cpu,
+          recovered,
+        };
+      },
+      { s: pack(s), g: graph(layers) },
+    );
+    for (const [k, v] of Object.entries(paths))
+      if (k !== "b") assert.equal(v.hash, paths.a.hash, k);
+    assert.notEqual(paths.b.hash, paths.a.hash);
+    for (const k of ["b", "restore"])
+      assert.equal(paths[k].profile[0].compiles, 0);
+    for (const k of ["cpu", "fail"])
+      assert.ok(paths[k].profile.some((x) => x.backend === "fallback"));
+    for (const k of ["restart", "recovered"])
+      assert.equal(paths[k].profile[0].backend, "WebGL2");
+    assert.equal(paths.hit.profile[0].hit, true);
+    assert.equal(paths.other.profile[0].backend, "WASM");
+    assert.equal(paths.a.hash, sha(expected(s, graph(layers))));
+    report[key] = paths;
+  }
   if (process.argv.includes("--union")) {
     const at = performance.now();
     report.union = await workerUnion(page, [
@@ -476,7 +535,7 @@ try {
     fallback: report.fallback.length,
     native: report.native.length,
     ms: report.ms,
-    renderer: paths.a.profile[0].renderer,
+    renderer: report.recovery.a.profile[0].renderer,
   });
 } finally {
   await browser.close();
