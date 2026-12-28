@@ -239,3 +239,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP165 · Layer Mix trên Pencil Drawing và Pastel
 
 [Đối chứng](../../qa/v101/capture165.md) · [Ledger](../../qa/v101/ledger165.json) · [Inventory](../../qa/v101/assets165.csv). Đã kiểm 25-ui2, 30-ui3 và 30-ui2 trên hai nguồn. Local 27/27, 195 lượt mở graph cũ giữ RGBA và 9 cặp web/offline khớp. Hai preset nguyên stack vẫn HOLD.
+
+## CAP166 · Shared stock
+
+[Đối chứng](../../qa/v101/capture166.md) · [Ledger](../../qa/v101/ledger166.json) · [Inventory](../../qa/v101/assets166.csv). Tám slot mới qua kiểm thị giác solo trên hai nguồn, dùng năm JPEG với #44 v3 và #75 v4/v6. Old Painting 32-ui12 và Bronze Vessel 122-ui11 còn HOLD ở Source High. 40/89 slot dùng stock. Đã xác minh 195 lượt mở graph cũ, 32 PNG tải thật và 27/27 bước tích hợp local. CI #72 chỉ xác nhận baseline.

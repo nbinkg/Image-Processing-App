@@ -1,0 +1,3965 @@
+{
+  "task": "CAP166",
+  "baseline": "4c85752372e187465535a330f09edb2972a4f7cf",
+  "localUncommitted": true,
+  "authorization": "CAP164 Nam authorized distribution in Raster. Only the five admitted SHAs were packaged.",
+  "assets": [
+    {
+      "hash": "aedc8ad6aae37c1ce8e06f3a4e8f18aec27c83eb915adee43ab7b7fa3c51e1ef",
+      "rgba": "ca91deef76291d8d0a21bbd068ed68afc7282bfc0e5409d823436c1108ed5071",
+      "width": 1920,
+      "height": 1386,
+      "bytes": 1527409
+    },
+    {
+      "hash": "deda963b2cbf723a1d86ad7c081a43218b5bf7610d0130953c854a4c967d5aec",
+      "rgba": "d9d4e54618e85a05acfa58561ddf10e8f403081eb7caad7e57f420570fd60b65",
+      "width": 4240,
+      "height": 3301,
+      "bytes": 1844266
+    },
+    {
+      "hash": "968ba8d0f94ae828af4796ebc122c39e6bfaea7382af166d1875c28eb4558bf1",
+      "rgba": "93106b83761cd28c2864703070c77232e6f4c6bcb7ae598feba7a33f63a4c1a9",
+      "width": 1463,
+      "height": 1920,
+      "bytes": 430733
+    },
+    {
+      "hash": "2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
+      "rgba": "b617b0500da6ecffa29d450e801f84d2849f310e97b43139974afed9cc127b5e",
+      "width": 4240,
+      "height": 3096,
+      "bytes": 4108366
+    },
+    {
+      "hash": "6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+      "rgba": "af5410cb00228ad09963c846e4eff927a040aa42195c28d4b5efa97d0d2e7c09",
+      "width": 4240,
+      "height": 2736,
+      "bytes": 3521834
+    }
+  ],
+  "compressedBytes": 11432608,
+  "admit": [
+    "17-ui3",
+    "14-ui3",
+    "14-ui2",
+    "14-ui1",
+    "126-ui3",
+    "126-ui1",
+    "15-ui8",
+    "64-ui1"
+  ],
+  "hold": [
+    "32-ui12",
+    "122-ui11"
+  ],
+  "live": {
+    "14-ui3": {
+      "slot": "s38304f0343e4",
+      "receipt": ".private/capture/stock166-14/pink.json",
+      "asset": {
+        "sha": "aedc8ad6aae37c1ce8e06f3a4e8f18aec27c83eb915adee43ab7b7fa3c51e1ef",
+        "bytes": 1527409,
+        "url": "https://cdn.effect.app/textures/877a598c-7b20-480e-aa03-5f3948a8d92c.jpg",
+        "image": [
+          1920,
+          1386
+        ]
+      },
+      "fit": "Fill",
+      "raw": [
+        100,
+        1,
+        2.7,
+        1.08,
+        0,
+        0
+      ],
+      "radio": [
+        "0",
+        "0"
+      ],
+      "toggles": [
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "PASS_SOLO_166",
+      "zoom": 1,
+      "curve": [
+        [
+          "0%",
+          "21.43%"
+        ],
+        [
+          "51.79%",
+          "42.86%"
+        ],
+        [
+          "100%",
+          "58.93%"
+        ]
+      ]
+    },
+    "14-ui2": {
+      "slot": "se8a5d6a0c0b5",
+      "receipt": ".private/capture/stock166-14/pink.json",
+      "asset": {
+        "sha": "aedc8ad6aae37c1ce8e06f3a4e8f18aec27c83eb915adee43ab7b7fa3c51e1ef",
+        "bytes": 1527409,
+        "url": "https://cdn.effect.app/textures/877a598c-7b20-480e-aa03-5f3948a8d92c.jpg",
+        "image": [
+          1920,
+          1386
+        ]
+      },
+      "fit": "Fill",
+      "raw": [
+        100,
+        0.61,
+        1,
+        0,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "0"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "PASS_SOLO_166",
+      "blend": "Multiply",
+      "mix": 0.61,
+      "zoom": 1,
+      "rotation": 0,
+      "texture": [
+        [
+          "2.23%",
+          "0%"
+        ],
+        [
+          "74.55%",
+          "23.21%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    },
+    "14-ui1": {
+      "slot": "sc12ed8dd4336",
+      "receipt": ".private/capture/stock166-14/pink.json",
+      "asset": {
+        "sha": "deda963b2cbf723a1d86ad7c081a43218b5bf7610d0130953c854a4c967d5aec",
+        "bytes": 1844266,
+        "url": "https://cdn.effect.app/textures/2acea7a9-edc5-49a2-9316-05f3bb855cbf.jpg",
+        "image": [
+          4240,
+          3301
+        ]
+      },
+      "fit": "Fill",
+      "raw": [
+        100,
+        1,
+        1.4,
+        0,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "0"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "PASS_SOLO_166",
+      "blend": "Overlay",
+      "mix": 1,
+      "zoom": 1.4,
+      "rotation": 0,
+      "texture": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    },
+    "15-ui8": {
+      "slot": "sc69b80c4f877",
+      "receipt": ".private/capture/stock166-15/pink.json",
+      "asset": {
+        "sha": "968ba8d0f94ae828af4796ebc122c39e6bfaea7382af166d1875c28eb4558bf1",
+        "bytes": 430733,
+        "url": "https://cdn.effect.app/textures/0c4e9168-1cb1-4d56-a085-1991176d7d34.jpg",
+        "image": [
+          1463,
+          1920
+        ]
+      },
+      "fit": "Fill",
+      "raw": [
+        100,
+        1,
+        1.2,
+        0,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "0"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "PASS_SOLO_166",
+      "blend": "Screen",
+      "mix": 1,
+      "zoom": 1.2,
+      "rotation": 0,
+      "texture": [
+        [
+          "14.29%",
+          "0%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "0%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    },
+    "15-ui6": {
+      "slot": "sf390e396e38a",
+      "receipt": ".private/capture/stock166-15/pink.json",
+      "asset": {
+        "sha": "ae33117be52cfeeb61c291f88bf9d03113098ce462b29a12591e7ded0b0aae0a",
+        "bytes": 1782341,
+        "url": "https://cdn.effect.app/textures/369ebf06-b888-4525-836d-65f320d84cda.jpg",
+        "image": [
+          4240,
+          2828
+        ]
+      },
+      "fit": "Fill",
+      "raw": [
+        100,
+        0.61,
+        1,
+        0,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "0"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "HOLD_PREFLIGHT_ONLY",
+      "blend": "Multiply",
+      "mix": 0.61,
+      "zoom": 1,
+      "rotation": 0,
+      "texture": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "67.86%"
+        ]
+      ],
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    },
+    "15-ui5": {
+      "slot": "s43243017c5b4",
+      "receipt": ".private/capture/stock166-15/pink.json",
+      "asset": {
+        "sha": "ae33117be52cfeeb61c291f88bf9d03113098ce462b29a12591e7ded0b0aae0a",
+        "bytes": 1782341,
+        "url": "https://cdn.effect.app/textures/369ebf06-b888-4525-836d-65f320d84cda.jpg",
+        "image": [
+          4240,
+          2828
+        ]
+      },
+      "fit": "Fill",
+      "raw": [
+        100,
+        0.83,
+        1,
+        0,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "0"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "HOLD_PREFLIGHT_ONLY",
+      "blend": "Screen",
+      "mix": 0.83,
+      "zoom": 1,
+      "rotation": 0,
+      "texture": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "75.45%",
+          "0%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "0%"
+        ],
+        [
+          "58.93%",
+          "0%"
+        ]
+      ],
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    },
+    "17-ui3": {
+      "slot": "s3e3b3838ce54",
+      "receipt": ".private/capture/stock166-17/pink.json",
+      "asset": {
+        "sha": "2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
+        "bytes": 4108366,
+        "url": "https://cdn.effect.app/textures/75ad1f62-1682-4cfc-ad5d-227fb5678aca.jpg",
+        "image": [
+          4240,
+          3096
+        ]
+      },
+      "fit": "Tile",
+      "raw": [
+        100,
+        0.86,
+        1,
+        0,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "2"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "PASS_SOLO_166",
+      "blend": "Overlay",
+      "mix": 0.86,
+      "zoom": 1,
+      "rotation": 0,
+      "texture": [
+        [
+          "5.36%",
+          "82.14%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    },
+    "29-ui5": {
+      "slot": "s433fcbadf01b",
+      "receipt": ".private/capture/stock166-29/pink.json",
+      "asset": {
+        "sha": "4bde089eb052168d5ea617767acf2630f00b5462e352b31f92567dd00417acff",
+        "bytes": 1904358,
+        "url": "https://cdn.effect.app/textures/2aec4bff-8bf7-41df-8421-e2f2a0ed49e0.jpg",
+        "image": [
+          1920,
+          1545
+        ]
+      },
+      "fit": "Tile",
+      "raw": [
+        100,
+        1,
+        0.058,
+        0,
+        0.7,
+        0,
+        0
+      ],
+      "radio": [
+        "2"
+      ],
+      "toggles": [
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "HOLD_STATE_MECHANISM",
+      "zoom": 1,
+      "curve": [
+        [
+          "56.87%",
+          "100%"
+        ],
+        [
+          "59.38%",
+          "0%"
+        ]
+      ]
+    },
+    "30-ui4": {
+      "slot": "s108252eb76d4",
+      "receipt": ".private/capture/stock166-30/pink.json",
+      "asset": {
+        "sha": "d0328a92cba2820c79ec091e91068a8123f28020e4b3b477984dc9e1432fa4e0",
+        "bytes": 623647,
+        "url": "https://cdn.effect.app/textures/5fd322e6-5c83-4492-9f0e-2af3b65b7725.jpg",
+        "image": [
+          1920,
+          1420
+        ]
+      },
+      "fit": "Tile",
+      "raw": [
+        100,
+        1,
+        0.054,
+        0.6,
+        0.9,
+        0,
+        0
+      ],
+      "radio": [
+        "2"
+      ],
+      "toggles": [
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "HOLD_STATE_MECHANISM",
+      "zoom": 1,
+      "curve": [
+        [
+          "59.38%",
+          "98.21%"
+        ],
+        [
+          "67.41%",
+          "0%"
+        ]
+      ]
+    },
+    "32-ui12": {
+      "slot": "s840c02ca8d26",
+      "receipt": ".private/capture/stock166-32/pink.json",
+      "asset": {
+        "sha": "2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
+        "bytes": 4108366,
+        "url": "https://cdn.effect.app/textures/75ad1f62-1682-4cfc-ad5d-227fb5678aca.jpg",
+        "image": [
+          4240,
+          3096
+        ]
+      },
+      "fit": "Tile",
+      "raw": [
+        100,
+        0.42,
+        1,
+        0,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "2"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "HOLD_SOURCE_HIGH_ENDPOINT",
+      "blend": "Multiply",
+      "mix": 0.42,
+      "zoom": 1,
+      "rotation": 0,
+      "texture": [
+        [
+          "3.57%",
+          "67.86%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "50%"
+        ]
+      ],
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    },
+    "64-ui2": {
+      "slot": "s810f8370a42d",
+      "receipt": ".private/capture/stock166-64/pink.json",
+      "asset": {
+        "sha": "3734d902c7f310a159992a98c241184b0ccd8fc2b263c56c3adb879c9bec4601",
+        "image": [
+          2782,
+          3840
+        ],
+        "url": "https://cdn.effect.app/textures/4cc29b2d-4508-485c-8322-71082d00812d.jpg",
+        "bytes": 998724
+      },
+      "fit": "Fill",
+      "raw": [
+        100,
+        0.8,
+        1.22,
+        -180,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "0"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "HOLD_CROSS_REGISTRY_STATE",
+      "blend": "Screen",
+      "mix": 0.8,
+      "zoom": 1.22,
+      "rotation": -180,
+      "texture": [
+        [
+          "0%",
+          "0%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "0%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "curve": [
+        [
+          "7.59%",
+          "100%"
+        ],
+        [
+          "43.3%",
+          "25%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    },
+    "64-ui1": {
+      "slot": "s1e4c90fa61a6",
+      "receipt": ".private/capture/stock166-64/pink.json",
+      "asset": {
+        "sha": "6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+        "image": [
+          4240,
+          2736
+        ],
+        "url": "https://cdn.effect.app/textures/5e20bed0-6699-4f5d-83a6-5085205167c0.jpg",
+        "bytes": 3521834
+      },
+      "fit": "Tile",
+      "raw": [
+        100,
+        0.32,
+        0.63,
+        90,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "2"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "PASS_SOLO_166",
+      "blend": "Hard Light",
+      "mix": 0.32,
+      "zoom": 0.63,
+      "rotation": 90,
+      "texture": [
+        [
+          "18.75%",
+          "0%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "95.98%",
+          "0%"
+        ]
+      ],
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    },
+    "122-ui11": {
+      "slot": "s2a033a8a88a6",
+      "receipt": ".private/capture/stock166-122/pink.json",
+      "asset": {
+        "sha": "2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
+        "bytes": 4108366,
+        "url": "https://cdn.effect.app/textures/75ad1f62-1682-4cfc-ad5d-227fb5678aca.jpg",
+        "image": [
+          4240,
+          3096
+        ]
+      },
+      "fit": "Fill",
+      "raw": [
+        100,
+        0.42,
+        1,
+        0,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "0"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "HOLD_SOURCE_HIGH_ENDPOINT",
+      "blend": "Multiply",
+      "mix": 0.42,
+      "zoom": 1,
+      "rotation": 0,
+      "texture": [
+        [
+          "3.57%",
+          "67.86%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "50%"
+        ]
+      ],
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    },
+    "126-ui3": {
+      "slot": "s295f26f0fde5",
+      "receipt": ".private/capture/stock166-126/pink.json",
+      "asset": {
+        "sha": "6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+        "bytes": 3521834,
+        "url": "https://cdn.effect.app/textures/5e20bed0-6699-4f5d-83a6-5085205167c0.jpg",
+        "image": [
+          4240,
+          2736
+        ]
+      },
+      "fit": "Fill",
+      "raw": [
+        100,
+        1,
+        1.6,
+        0.18,
+        0,
+        0
+      ],
+      "radio": [
+        "0",
+        "0"
+      ],
+      "toggles": [
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "PASS_SOLO_166",
+      "zoom": 1,
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "32.14%",
+          "43.75%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ]
+    },
+    "126-ui1": {
+      "slot": "sfe64fc39cff8",
+      "receipt": ".private/capture/stock166-126/pink.json",
+      "asset": {
+        "sha": "6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+        "bytes": 3521834,
+        "url": "https://cdn.effect.app/textures/5e20bed0-6699-4f5d-83a6-5085205167c0.jpg",
+        "image": [
+          4240,
+          2736
+        ]
+      },
+      "fit": "Fill",
+      "raw": [
+        100,
+        1,
+        1,
+        0,
+        0.05,
+        0.1,
+        1,
+        0,
+        0
+      ],
+      "radio": [
+        "0"
+      ],
+      "toggles": [
+        false,
+        false
+      ],
+      "opacity": 1,
+      "masks": 0,
+      "wrapper": "Normal",
+      "frame": "0:00.0",
+      "status": "PASS_SOLO_166",
+      "blend": "Hard Light",
+      "mix": 1,
+      "zoom": 1,
+      "rotation": 0,
+      "texture": [
+        [
+          "18.75%",
+          "0%"
+        ],
+        [
+          "100%",
+          "100%"
+        ]
+      ],
+      "source": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "95.98%",
+          "0%"
+        ]
+      ],
+      "curve": [
+        [
+          "0%",
+          "100%"
+        ],
+        [
+          "100%",
+          "0%"
+        ]
+      ],
+      "keyEnabled": false,
+      "matte": false
+    }
+  },
+  "native": {
+    "reusedPNG": 0,
+    "newSolo": 18,
+    "chart": 10,
+    "photo": 8,
+    "newFull": 0,
+    "firstToLastStartSeconds": 198.35,
+    "wrapper": "Normal 100%, no slot mask. Full crop. Frame 0:00.0. Seed unknown. Chart 480x320 y<216, photo 480x640 y<500. Active Layer Mix: RGB diagonal, Blend If Gray, handles in DOM [left%,top%]. Source and texture independent. MAE RGB in ROI. overN counts pixels with maximum channel delta > N. Boards: native | CAP165 | tested, 1:1.",
+    "cases": [
+      {
+        "name": "17-ui3-chart",
+        "slot": "s3e3b3838ce54",
+        "instance": "17-ui3",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
+          "Fit": "Tile",
+          "Zoom": 1,
+          "Rotation": 0,
+          "InternalBlend": "Overlay",
+          "Mix": 0.86,
+          "Low": 0,
+          "High": 1,
+          "Shoulder": 0,
+          "UnderLow": 0.0536,
+          "UnderHigh": 1,
+          "UnderShoulder": 0.0893,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 4,
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "native": "b80a3195c7cfac08549e38807099da088c71e00a0f2d37ab00e178ad135a0f02",
+        "state": "497851bc35e1beffcf9c6065b392663c754b988186bebc1bd08888d91a5cc678",
+        "receipt": ".private/capture/stock166-17/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "time": "2026-12-28T10:59:52.848Z",
+        "before": {
+          "mae": 84.91353845164609,
+          "max": 188,
+          "over1": 103321,
+          "over5": 101836,
+          "over20": 96458,
+          "bias": [
+            76.07790316358025,
+            102.59558256172839,
+            76.06707175925926
+          ],
+          "rgba": "7ce8d17db63f02061372fe4dbafed5c6fbe3f684850eb8b4d2960b287a041e56"
+        },
+        "after": {
+          "mae": 0.06082497427983539,
+          "max": 49,
+          "over1": 403,
+          "over5": 236,
+          "over20": 65,
+          "bias": [
+            0.0359375,
+            0.03745177469135803,
+            0.03614969135802469
+          ],
+          "rgba": "e93dde3aa178f600065dda269392e6845523b4a50393fe45cf3d6a7223fd17ea"
+        },
+        "board": ".private/cap166/17-ui3-chart.png",
+        "boardSHA": "4cf570a214b4f8c76230fd9713654317763c395ac47ab1310ee3a4aef487e236",
+        "receiptSHA": "3dc99b3c99901b36ff49b321a9bd218e03d49a9767c89057204e90d7e67f07ef",
+        "aba": ".private/capture/stock166-17/17-ui3-chart-aba.json",
+        "abaSHA": "976d031550b7239bd5051f6169b7afca7c30b4dcbfd49b7f217ec7b3536e3df2",
+        "frozenSHA": "ee0267b12967569ed11509c46e98ed1effecb3ff16e342fe7b2f732068af7854",
+        "nativeRGBA": "11b104624731509884ec4d085dd051ebacb691c8d115c215e694798009cbb321",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "17-ui3-photo",
+        "slot": "s3e3b3838ce54",
+        "instance": "17-ui3",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
+          "Fit": "Tile",
+          "Zoom": 1,
+          "Rotation": 0,
+          "InternalBlend": "Overlay",
+          "Mix": 0.86,
+          "Low": 0,
+          "High": 1,
+          "Shoulder": 0,
+          "UnderLow": 0.0536,
+          "UnderHigh": 1,
+          "UnderShoulder": 0.0893,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 4,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "native": "64b08b9a53203416240e7d27e0d4fbbc290e91bc9854cfd0e412c21ca4c63e42",
+        "state": "3b01fdb9ea45fe3c1d6488c4e2675925de04ea18a370ae38ce40c1dfd74f584b",
+        "receipt": ".private/capture/stock166-17/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "time": "2026-12-28T11:01:55.192Z",
+        "before": {
+          "mae": 73.03691527777778,
+          "max": 189,
+          "over1": 239937,
+          "over5": 238327,
+          "over20": 222172,
+          "bias": [
+            77.16942083333333,
+            75.98564583333334,
+            65.95567916666667
+          ],
+          "rgba": "c6a7342261c97a44f44d3a2778f3d52434220adbb779c2c857ffed5d72e36b0c"
+        },
+        "after": {
+          "mae": 0.0531625,
+          "max": 51,
+          "over1": 1107,
+          "over5": 609,
+          "over20": 114,
+          "bias": [
+            0.03502916666666667,
+            0.0334125,
+            0.0285125
+          ],
+          "rgba": "7bb081f5fb5150a30e0ac0377d30d56d22df909e46aaa021852154638c20c7fc"
+        },
+        "board": ".private/cap166/17-ui3-photo.png",
+        "boardSHA": "eaa0f3a0b94d789c625cc4c057ffb528fec8ad4b473c66f43d76e4ce64059cb1",
+        "receiptSHA": "3dc99b3c99901b36ff49b321a9bd218e03d49a9767c89057204e90d7e67f07ef",
+        "aba": ".private/capture/stock166-17/17-ui3-photo-aba.json",
+        "abaSHA": "da509ed89c3d75957f87e10d0340aacb221371f636ea0774d42b6a94fc21ca0d",
+        "frozenSHA": "ee0267b12967569ed11509c46e98ed1effecb3ff16e342fe7b2f732068af7854",
+        "nativeRGBA": "fae01cfdffc057583480291a2a1fce18515549e050b17d9ae08a9aee6c5ca363",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "14-ui3-chart",
+        "slot": "s38304f0343e4",
+        "instance": "14-ui3",
+        "id": 44,
+        "params": {
+          "Map": "Scan",
+          "Scan": "stock:sha256:aedc8ad6aae37c1ce8e06f3a4e8f18aec27c83eb915adee43ab7b7fa3c51e1ef",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapBlur": 2.7,
+          "Amount": 1.08,
+          "Angle": 0,
+          "MapCurve": [
+            [
+              0,
+              78.57
+            ],
+            [
+              51.79,
+              57.14
+            ],
+            [
+              100,
+              41.07
+            ]
+          ]
+        },
+        "rev": 3,
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "native": "ac147d8b75da174623583edd95770ad6437fc78a33d504e67d6e55e6885c65e5",
+        "state": "5917f341872d312951639d33300f2d8db54ac1a7b1232efb8d1dee7629aa27b3",
+        "receipt": ".private/capture/stock166-14/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "time": "2026-12-28T11:00:18.653Z",
+        "before": {
+          "mae": 6.138294110082304,
+          "max": 255,
+          "over1": 93383,
+          "over5": 30193,
+          "over20": 12442,
+          "bias": [
+            1.6283179012345679,
+            1.3090181327160493,
+            0.6743441358024691
+          ],
+          "rgba": "9d1e2842076ecb12a41c04958343b844def3844923fe59a59168af88a58a5410"
+        },
+        "after": {
+          "mae": 0.05883166152263374,
+          "max": 49,
+          "over1": 698,
+          "over5": 305,
+          "over20": 92,
+          "bias": [
+            -0.028231095679012344,
+            -0.01013695987654321,
+            0.015055941358024691
+          ],
+          "rgba": "7b78823d13779f35c687b3458f1ad910500d136d0f2afa4a12f1dbd3b07d1b14"
+        },
+        "board": ".private/cap166/14-ui3-chart.png",
+        "boardSHA": "62c2d47e73aea7308abde614c972295c039f28c229cb6b29dd2a03908728d4a3",
+        "receiptSHA": "ba6728ce68745d9caffc6ba89fbdeebb153564163927c945a57cd9cf7c5215b3",
+        "aba": ".private/capture/stock166-14/14-ui3-chart-aba.json",
+        "abaSHA": "8c11ddac784a9632b96f24605b634bbc1503fb40670c17938439beb17a4b95c9",
+        "frozenSHA": "7b9aab195ee3cc1d20508790d42d5903d7313ea488f67b93aa5be41c01fc8487",
+        "nativeRGBA": "515a6dea5684c35d41164cfce06ebe4f730a1395cc3f97704e7783d80ed1034a",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "14-ui3-photo",
+        "slot": "s38304f0343e4",
+        "instance": "14-ui3",
+        "id": 44,
+        "params": {
+          "Map": "Scan",
+          "Scan": "stock:sha256:aedc8ad6aae37c1ce8e06f3a4e8f18aec27c83eb915adee43ab7b7fa3c51e1ef",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapBlur": 2.7,
+          "Amount": 1.08,
+          "Angle": 0,
+          "MapCurve": [
+            [
+              0,
+              78.57
+            ],
+            [
+              51.79,
+              57.14
+            ],
+            [
+              100,
+              41.07
+            ]
+          ]
+        },
+        "rev": 3,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "native": "62b2df3c5efc5d526d6deffa40b3a381e1bc45c3545dde0383b89b1473dd0aeb",
+        "state": "d955fedead753e91b897b27d139ff7f220ab9bc104cc5ce583fe0d6bb88272c5",
+        "receipt": ".private/capture/stock166-14/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "time": "2026-12-28T11:02:05.428Z",
+        "before": {
+          "mae": 12.037213888888889,
+          "max": 225,
+          "over1": 211027,
+          "over5": 138356,
+          "over20": 54049,
+          "bias": [
+            0.7285166666666667,
+            0.6002333333333333,
+            0.5084583333333333
+          ],
+          "rgba": "6d96526a52118a29c8d077caca06049bb052c6c92c1c748a34246468628d3816"
+        },
+        "after": {
+          "mae": 0.10183611111111111,
+          "max": 36,
+          "over1": 4757,
+          "over5": 586,
+          "over20": 7,
+          "bias": [
+            -0.002175,
+            -0.006125,
+            -0.0061
+          ],
+          "rgba": "7f0031b3ac8f13a3c323534293d10440dff0ceb81617b45db1ebd0f197f34d19"
+        },
+        "board": ".private/cap166/14-ui3-photo.png",
+        "boardSHA": "75d0e22d9a961bb0510fa0ab7afa10840e7ceb19400b9c2245bc3ff65e861b69",
+        "receiptSHA": "ba6728ce68745d9caffc6ba89fbdeebb153564163927c945a57cd9cf7c5215b3",
+        "aba": ".private/capture/stock166-14/14-ui3-photo-aba.json",
+        "abaSHA": "68a7740f8d64ef3dd7154ec082446766af74bde68dbd2ec84a3d1fa78c17b399",
+        "frozenSHA": "7b9aab195ee3cc1d20508790d42d5903d7313ea488f67b93aa5be41c01fc8487",
+        "nativeRGBA": "c07a938a12b25c3b4508d0a81a8328b7b0f73ad53c4c617cb0a0fd50caddb96a",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "14-ui2-chart",
+        "slot": "se8a5d6a0c0b5",
+        "instance": "14-ui2",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:aedc8ad6aae37c1ce8e06f3a4e8f18aec27c83eb915adee43ab7b7fa3c51e1ef",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "Rotation": 0,
+          "InternalBlend": "Multiply",
+          "Mix": 0.61,
+          "Low": 0,
+          "High": 1,
+          "Shoulder": 0,
+          "UnderLow": 0.0223,
+          "UnderHigh": 0.7455,
+          "UnderShoulder": 0.38395,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 6,
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "native": "bfcdd71204c175c05b1b47f5970988027f4bf23968f523f95efa90e31bf9f347",
+        "state": "be9d73b0e48cc14cee64e87b303c7d06e83bbb83e1f4f8606e8add899a11b5de",
+        "receipt": ".private/capture/stock166-14/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "time": "2026-12-28T11:00:26.980Z",
+        "before": {
+          "mae": 4.044688786008231,
+          "max": 41,
+          "over1": 85167,
+          "over5": 35519,
+          "over20": 404,
+          "bias": [
+            -3.7335648148148146,
+            -3.865104166666667,
+            -3.977391975308642
+          ],
+          "rgba": "1637e64229830cb52d8428c90317b1d9b825ae0bd181507a2a6d858398a2531e"
+        },
+        "after": {
+          "mae": 0.01823881172839506,
+          "max": 1,
+          "over1": 0,
+          "over5": 0,
+          "over20": 0,
+          "bias": [
+            0.01087962962962963,
+            0.010966435185185185,
+            0.011709104938271604
+          ],
+          "rgba": "6dacb1f7f8fd23a55a27c34cc232ac9d6c57fd2fc3a6959bb5d3d5f96cb57d6d"
+        },
+        "board": ".private/cap166/14-ui2-chart.png",
+        "boardSHA": "d42a408d3a6dac32e0113b74159d103b7bee5b20d3c33126de328e81533f9e07",
+        "receiptSHA": "ba6728ce68745d9caffc6ba89fbdeebb153564163927c945a57cd9cf7c5215b3",
+        "aba": ".private/capture/stock166-14/14-ui2-chart-aba.json",
+        "abaSHA": "880b8b5163fecd5b604377864f5a0b29cffaef12d44e0f937c156b04ca1b7987",
+        "frozenSHA": "b477f3a426d91b15892eeb89ddad1dfcc52e2487e5f45be2e25301892eefc7ec",
+        "nativeRGBA": "97e8d0c7a974c12d52032763e82bb470012914908b351583b8e177faa128216b",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "14-ui2-photo",
+        "slot": "se8a5d6a0c0b5",
+        "instance": "14-ui2",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:aedc8ad6aae37c1ce8e06f3a4e8f18aec27c83eb915adee43ab7b7fa3c51e1ef",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "Rotation": 0,
+          "InternalBlend": "Multiply",
+          "Mix": 0.61,
+          "Low": 0,
+          "High": 1,
+          "Shoulder": 0,
+          "UnderLow": 0.0223,
+          "UnderHigh": 0.7455,
+          "UnderShoulder": 0.38395,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 6,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "native": "961be665ad46490077c84d767dae96594e26e28c9736193e888df23d14836bd2",
+        "state": "767f1e5925e88950295c6201a059ba144eb7eec41ca09a3c8601fc9e3556de5d",
+        "receipt": ".private/capture/stock166-14/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "time": "2026-12-28T11:02:14.483Z",
+        "before": {
+          "mae": 3.906809722222222,
+          "max": 26,
+          "over1": 176012,
+          "over5": 74534,
+          "over20": 525,
+          "bias": [
+            -4.042741666666666,
+            -3.5829833333333334,
+            -3.4606875
+          ],
+          "rgba": "c92c337b5e7b55caf56a3551537298f19509c43f4b45c2de6950ee6ce444ca76"
+        },
+        "after": {
+          "mae": 0.011888888888888888,
+          "max": 1,
+          "over1": 0,
+          "over5": 0,
+          "over20": 0,
+          "bias": [
+            0.007441666666666667,
+            0.00605,
+            0.006475
+          ],
+          "rgba": "cd3e37004b7b957ae2f188c03cd34525d218ff2aadca4de845abca463448c890"
+        },
+        "board": ".private/cap166/14-ui2-photo.png",
+        "boardSHA": "311d04266c4337e43b9cc77c302aa02c6780bcdf89313b65ab44df0b5649b293",
+        "receiptSHA": "ba6728ce68745d9caffc6ba89fbdeebb153564163927c945a57cd9cf7c5215b3",
+        "aba": ".private/capture/stock166-14/14-ui2-photo-aba.json",
+        "abaSHA": "907e844ab6d85059254ee39bce341fafff5df3385ad2f44623c89a8639eceaeb",
+        "frozenSHA": "b477f3a426d91b15892eeb89ddad1dfcc52e2487e5f45be2e25301892eefc7ec",
+        "nativeRGBA": "938df3fe4747a31c8c6414091aa4eb88df60282346d4ebc22046de81b34d8662",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "14-ui1-chart",
+        "slot": "sc12ed8dd4336",
+        "instance": "14-ui1",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:deda963b2cbf723a1d86ad7c081a43218b5bf7610d0130953c854a4c967d5aec",
+          "Fit": "Fill",
+          "Zoom": 1.4,
+          "Rotation": 0,
+          "InternalBlend": "Overlay",
+          "Mix": 1,
+          "Low": 0,
+          "High": 1,
+          "Shoulder": 0,
+          "UnderLow": 0,
+          "UnderHigh": 1,
+          "UnderShoulder": 0,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 4,
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "native": "d72cb2781eb62ed2f248534603a52a03a7e3e80f79dd6a39c382ef144dda726c",
+        "state": "2b8ce6f7cb2ea9e76c5cee2fe67364dfdebe970675f9b5d49948ea82a1c95c7a",
+        "receipt": ".private/capture/stock166-14/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "time": "2026-12-28T11:00:35.063Z",
+        "before": {
+          "mae": 8.015303497942387,
+          "max": 51,
+          "over1": 89208,
+          "over5": 63749,
+          "over20": 13053,
+          "bias": [
+            -1.8684799382716049,
+            -1.8010802469135803,
+            -1.3745756172839507
+          ],
+          "rgba": "a884845fb522d95aacf76be7ee2c193a108b2e3b72d9fa0264809ee5ac6629db"
+        },
+        "after": {
+          "mae": 0.03375771604938271,
+          "max": 1,
+          "over1": 0,
+          "over5": 0,
+          "over20": 0,
+          "bias": [
+            0.006307870370370371,
+            0.004677854938271605,
+            0.002613811728395062
+          ],
+          "rgba": "fd8bdeccba30e2978c6b21344e8a3c77910744958917b04da37cdc1002643e1f"
+        },
+        "board": ".private/cap166/14-ui1-chart.png",
+        "boardSHA": "c302ae295208b6651d6b0b7bb0fe0418069c628f60a4c3ecc5b2cf9fcf8e6fb6",
+        "receiptSHA": "ba6728ce68745d9caffc6ba89fbdeebb153564163927c945a57cd9cf7c5215b3",
+        "aba": ".private/capture/stock166-14/14-ui1-chart-aba.json",
+        "abaSHA": "8439de6c37d234fe2c632100d0075ed0fe465c9e48c71e5c298ab6d6354b00bf",
+        "frozenSHA": "aeca49075351a94222861387ad33f06a9ae2d643c89e057fc2a30e1f5cf4d0ae",
+        "nativeRGBA": "d05fdcefbd7a379f1eac4b9e24b845e9f7dffe2557b9524ad51164317d78ab40",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "14-ui1-photo",
+        "slot": "sc12ed8dd4336",
+        "instance": "14-ui1",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:deda963b2cbf723a1d86ad7c081a43218b5bf7610d0130953c854a4c967d5aec",
+          "Fit": "Fill",
+          "Zoom": 1.4,
+          "Rotation": 0,
+          "InternalBlend": "Overlay",
+          "Mix": 1,
+          "Low": 0,
+          "High": 1,
+          "Shoulder": 0,
+          "UnderLow": 0,
+          "UnderHigh": 1,
+          "UnderShoulder": 0,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 4,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "native": "e908c440acb5cf8cb622d085599cac59dd708cc61adcd81c29d62874b76f85b8",
+        "state": "73476c218e063c266c91d34ce84f23f52cf2cc392d941e3e2f8b9207d763cf13",
+        "receipt": ".private/capture/stock166-14/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "time": "2026-12-28T11:02:23.464Z",
+        "before": {
+          "mae": 6.849081944444444,
+          "max": 68,
+          "over1": 201913,
+          "over5": 126762,
+          "over20": 21588,
+          "bias": [
+            -1.7238958333333334,
+            -1.6472166666666668,
+            -1.3966833333333333
+          ],
+          "rgba": "22db0a65b8d6f12ab7e3fb10134d9d47f21aab517a6ee368545537c55a7fdb48"
+        },
+        "after": {
+          "mae": 0.021104166666666667,
+          "max": 1,
+          "over1": 0,
+          "over5": 0,
+          "over20": 0,
+          "bias": [
+            0.0024333333333333334,
+            0.0017333333333333333,
+            0.0015541666666666666
+          ],
+          "rgba": "85f6f388d001da6d4a4d35be02ca14ce84ddc898fff97a09d2985d26354d3f77"
+        },
+        "board": ".private/cap166/14-ui1-photo.png",
+        "boardSHA": "395d79a4ae59577c0cd7988f100199df61488541c4a8ca985d2c8b6b867b6bcb",
+        "receiptSHA": "ba6728ce68745d9caffc6ba89fbdeebb153564163927c945a57cd9cf7c5215b3",
+        "aba": ".private/capture/stock166-14/14-ui1-photo-aba.json",
+        "abaSHA": "676dc5ef1223f3401c14645f90dfcafb7a1bdf33a39f1ce3e0f48c6dc328553a",
+        "frozenSHA": "aeca49075351a94222861387ad33f06a9ae2d643c89e057fc2a30e1f5cf4d0ae",
+        "nativeRGBA": "d650ae65411c7b5db6892e16d27f6ce588ac14d77ee39455e108e4d11f24c5a7",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "126-ui3-chart",
+        "slot": "s295f26f0fde5",
+        "instance": "126-ui3",
+        "id": 44,
+        "params": {
+          "Map": "Scan",
+          "Scan": "stock:sha256:6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapBlur": 1.6,
+          "Amount": 0.18,
+          "Angle": 0,
+          "MapCurve": [
+            [
+              0,
+              0
+            ],
+            [
+              32.14,
+              56.25
+            ],
+            [
+              100,
+              100
+            ]
+          ]
+        },
+        "rev": 3,
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "native": "877c00228841e30a835df47fc21ee39f96167ce6e71c5e69f37b48e73506ecca",
+        "state": "1370ec31773c0e942db8b1ac8f8048ab92d3841f44e5fefa2f069b293d8f2b1a",
+        "receipt": ".private/capture/stock166-126/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "time": "2026-12-28T11:00:42.826Z",
+        "before": {
+          "mae": 4.426774691358025,
+          "max": 254,
+          "over1": 58143,
+          "over5": 21918,
+          "over20": 9486,
+          "bias": [
+            -1.215846836419753,
+            -0.7581211419753087,
+            -0.32940779320987656
+          ],
+          "rgba": "badad7f8c4823406a21f33ac99f5cfd31e57b05dd2d417b493265173d0c5626a"
+        },
+        "after": {
+          "mae": 0.039036779835390945,
+          "max": 9,
+          "over1": 347,
+          "over5": 55,
+          "over20": 0,
+          "bias": [
+            -0.0025945216049382716,
+            -0.013483796296296296,
+            -0.0003761574074074074
+          ],
+          "rgba": "779bc2feb1cc336a168f3c12168106acebd9c74c616b3ec0b915499bcaff8c19"
+        },
+        "board": ".private/cap166/126-ui3-chart.png",
+        "boardSHA": "659f58286dacd33908fd9d61a63e7ac38e5bd334b30ecdd1ce674e599e7f9a84",
+        "receiptSHA": "85e573c651a81321b4a443847b6aed2eaf6673e602ece58c89a001d841be814f",
+        "aba": ".private/capture/stock166-126/126-ui3-chart-aba.json",
+        "abaSHA": "84da8fc29b11735a64f1a5f356a32f4e7b8d7e7f8e26ba0b13a47344f784a0f6",
+        "frozenSHA": "dd679a2be68f1c6e5173aa703920f76af4e8d398785f1c826639e5444637784f",
+        "nativeRGBA": "8f1ce7f57655d8703d06f77efc53bdbdb8813a153d52e4382b1b651c074ae1aa",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "126-ui3-photo",
+        "slot": "s295f26f0fde5",
+        "instance": "126-ui3",
+        "id": 44,
+        "params": {
+          "Map": "Scan",
+          "Scan": "stock:sha256:6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapBlur": 1.6,
+          "Amount": 0.18,
+          "Angle": 0,
+          "MapCurve": [
+            [
+              0,
+              0
+            ],
+            [
+              32.14,
+              56.25
+            ],
+            [
+              100,
+              100
+            ]
+          ]
+        },
+        "rev": 3,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "native": "3a48545280472df9a0aefeae7ff86ecedbc08e37cb0b7490d4504c4b638ea487",
+        "state": "51421d69824a024f8cf3027959b7fed2b621fdfc8477c6a82e664555d6ff2305",
+        "receipt": ".private/capture/stock166-126/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "time": "2026-12-28T11:02:33.152Z",
+        "before": {
+          "mae": 9.420765277777777,
+          "max": 225,
+          "over1": 195990,
+          "over5": 117819,
+          "over20": 40565,
+          "bias": [
+            -0.5866125,
+            -0.5360083333333333,
+            -0.46405833333333335
+          ],
+          "rgba": "7f28e3344bf1fda2e348f0fd8c49c729983229fe25b63b7943a7d63bdeb97489"
+        },
+        "after": {
+          "mae": 0.04319722222222222,
+          "max": 6,
+          "over1": 453,
+          "over5": 4,
+          "over20": 0,
+          "bias": [
+            -0.0052833333333333335,
+            -0.0101,
+            -0.008608333333333334
+          ],
+          "rgba": "66605a094f383adfdc9cac1cea16aef057237f762eb687f8960e640f3cb4fbf8"
+        },
+        "board": ".private/cap166/126-ui3-photo.png",
+        "boardSHA": "683c32aaa1c278b7f800e8c5bc0944405b30eb62942e2733d49dfbfe544a059c",
+        "receiptSHA": "85e573c651a81321b4a443847b6aed2eaf6673e602ece58c89a001d841be814f",
+        "aba": ".private/capture/stock166-126/126-ui3-photo-aba.json",
+        "abaSHA": "e202e93b68ce13b6d1874f0c06195bbec652409ac530c24746fefa9b14d7d47f",
+        "frozenSHA": "dd679a2be68f1c6e5173aa703920f76af4e8d398785f1c826639e5444637784f",
+        "nativeRGBA": "7da3900fd11b1c3a693263f0910b816cc7b910f7e3470efdf9c3ad584eeaf4d3",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "126-ui1-chart",
+        "slot": "sfe64fc39cff8",
+        "instance": "126-ui1",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "Rotation": 0,
+          "InternalBlend": "Hard Light",
+          "Mix": 1,
+          "Low": 0,
+          "High": 0.9598,
+          "Shoulder": 0.5,
+          "UnderLow": 0.1875,
+          "UnderHigh": 1,
+          "UnderShoulder": 0.5,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 6,
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "native": "292a1a29c2497fef792a2985f40347435d018b4675b7fac809803adf5ed4141d",
+        "state": "2e1d0589b22f2464f1d7c76502fb4991ed81bb05e82105b259b32dbf20ae3410",
+        "receipt": ".private/capture/stock166-126/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "time": "2026-12-28T11:00:50.716Z",
+        "before": {
+          "mae": 14.111908436213993,
+          "max": 164,
+          "over1": 95474,
+          "over5": 78075,
+          "over20": 33671,
+          "bias": [
+            2.7194444444444446,
+            2.9161940586419752,
+            2.785368441358025
+          ],
+          "rgba": "ffb5610e303f838fbf2d77bceb64da7e268ec4795c28ec2445d8d4cfe2882a8b"
+        },
+        "after": {
+          "mae": 0.025163966049382716,
+          "max": 1,
+          "over1": 0,
+          "over5": 0,
+          "over20": 0,
+          "bias": [
+            0.002826003086419753,
+            0.0014756944444444444,
+            0.00238233024691358
+          ],
+          "rgba": "fe28f926a9df7c9e56fb67445493c1841f8b1bfa4c3b0e572a28054ef049f553"
+        },
+        "board": ".private/cap166/126-ui1-chart.png",
+        "boardSHA": "d6015c8cc5a4d3f0e21b6674080e22acb8139a135dc6a191693f488bdf6b2dc8",
+        "receiptSHA": "85e573c651a81321b4a443847b6aed2eaf6673e602ece58c89a001d841be814f",
+        "aba": ".private/capture/stock166-126/126-ui1-chart-aba.json",
+        "abaSHA": "c1ba71f486555154482ff3aaee238c7145ca3f17a752b0ef82fc86b653c387af",
+        "frozenSHA": "4d8e21b279c20c7bc0ebe3b414e03d839bc1cd0699724dc2f1eb65dad8fe41b3",
+        "nativeRGBA": "9b21061750eeb09120c291f6623ae1ec0988003515bf0124ba3897bbe3800e6b",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "126-ui1-photo",
+        "slot": "sfe64fc39cff8",
+        "instance": "126-ui1",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "Rotation": 0,
+          "InternalBlend": "Hard Light",
+          "Mix": 1,
+          "Low": 0,
+          "High": 0.9598,
+          "Shoulder": 0.5,
+          "UnderLow": 0.1875,
+          "UnderHigh": 1,
+          "UnderShoulder": 0.5,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 6,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "native": "a9b61acc5c4822ba049db47d659f748d0af69bb394e75df86dc72e9b97ff8899",
+        "state": "bc2f8d7ed5909af7e385f76e62ca63e9756fc34aca6c08bac6341800a20d1996",
+        "receipt": ".private/capture/stock166-126/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "time": "2026-12-28T11:02:42.285Z",
+        "before": {
+          "mae": 14.471259722222221,
+          "max": 123,
+          "over1": 215680,
+          "over5": 172884,
+          "over20": 71361,
+          "bias": [
+            3.530858333333333,
+            4.501204166666667,
+            4.570633333333333
+          ],
+          "rgba": "612e056bf07d7c720cd9ba8149a4993ff91b4c6c62c6163ab8173e63478214d6"
+        },
+        "after": {
+          "mae": 0.0193375,
+          "max": 1,
+          "over1": 0,
+          "over5": 0,
+          "over20": 0,
+          "bias": [
+            0.004225,
+            0.0024083333333333335,
+            0.0033875
+          ],
+          "rgba": "ec0a9764a89d311111a003cae1383977309e1de04785e7745d59229c08b06ef0"
+        },
+        "board": ".private/cap166/126-ui1-photo.png",
+        "boardSHA": "1500cea1808409c9bc8ab79301dd5be7bf675cdb48a6b147c488f037a8fdf389",
+        "receiptSHA": "85e573c651a81321b4a443847b6aed2eaf6673e602ece58c89a001d841be814f",
+        "aba": ".private/capture/stock166-126/126-ui1-photo-aba.json",
+        "abaSHA": "7ae7fad937ea6bac97f3262eb7a6ba3e37bc079ebfcd549d8c90ab21a7ffe7ed",
+        "frozenSHA": "4d8e21b279c20c7bc0ebe3b414e03d839bc1cd0699724dc2f1eb65dad8fe41b3",
+        "nativeRGBA": "cef9a48c8f0cb7af1865259cb3c5ba81af1d8079501f219abcebc9d20aaaf5d0",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "15-ui8-chart",
+        "slot": "sc69b80c4f877",
+        "instance": "15-ui8",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:968ba8d0f94ae828af4796ebc122c39e6bfaea7382af166d1875c28eb4558bf1",
+          "Fit": "Fill",
+          "Zoom": 1.2,
+          "Rotation": 0,
+          "InternalBlend": "Screen",
+          "Mix": 1,
+          "Low": 0,
+          "High": 1,
+          "Shoulder": 0.5,
+          "UnderLow": 0.1429,
+          "UnderHigh": 1,
+          "UnderShoulder": 0.5,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false,
+          "SourceLowSoftness": 0.5
+        },
+        "rev": 4,
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "native": "4bc7aa44ee821cebc468082439f1a71820ba5f0de0d9ca895fcf2d264a32f353",
+        "state": "725379d0ffefe2b5b13bb21c6598700700bfe5dab9fed86dcf213c4cd7a0b6d0",
+        "receipt": ".private/capture/stock166-15/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "time": "2026-12-28T11:01:33.016Z",
+        "before": {
+          "mae": 4.805725951646091,
+          "max": 208,
+          "over1": 66023,
+          "over5": 29457,
+          "over20": 6909,
+          "bias": [
+            1.4393518518518518,
+            2.092930169753086,
+            2.160956790123457
+          ],
+          "rgba": "ad378fb1ce39890c67f24ec205c70f35bb82b4d4c79079ae92e8f97a7d16117d"
+        },
+        "after": {
+          "mae": 0.03659014917695473,
+          "max": 2,
+          "over1": 1,
+          "over5": 0,
+          "over20": 0,
+          "bias": [
+            0.00014467592592592592,
+            0.0007233796296296296,
+            -0.00010609567901234568
+          ],
+          "rgba": "397e7f207c4c7815d7a6141a61bd521ba8718edb0a9d6d78e611e27e2c50df71"
+        },
+        "board": ".private/cap166/15-ui8-chart.png",
+        "boardSHA": "e29d73fdf1d94b73fdb2700a8835a311f84f2f3172e44c0154cc866a1252c880",
+        "receiptSHA": "69be1fc4b66fab1f53d219aa19e3c7ca25511d1f373cdc57bfd0591e0f55aef2",
+        "aba": ".private/capture/stock166-15/15-ui8-chart-aba.json",
+        "abaSHA": "275298a087bf29abbe2a54d9be10bf2c4e6005574ec25dd7e61881dfad85181b",
+        "frozenSHA": "a94203cd0c7c485b9d0b8985ac2eca37205159ff0859ff83b4ae72b66735cf6f",
+        "nativeRGBA": "62d8920edecf7e05d3d75d03857c91041fd5db47e82f14ea14582572a45b2d93",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "15-ui8-photo",
+        "slot": "sc69b80c4f877",
+        "instance": "15-ui8",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:968ba8d0f94ae828af4796ebc122c39e6bfaea7382af166d1875c28eb4558bf1",
+          "Fit": "Fill",
+          "Zoom": 1.2,
+          "Rotation": 0,
+          "InternalBlend": "Screen",
+          "Mix": 1,
+          "Low": 0,
+          "High": 1,
+          "Shoulder": 0.5,
+          "UnderLow": 0.1429,
+          "UnderHigh": 1,
+          "UnderShoulder": 0.5,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false,
+          "SourceLowSoftness": 0.5
+        },
+        "rev": 4,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "native": "15d2f8a229ecd8325734a4779d7320c218fb7f94b5912c55ee37750bdc1069b4",
+        "state": "a6bbf6ae628ff147ce16e46cb1c08698d4d1e272a70e53c6bcc38c105e539016",
+        "receipt": ".private/capture/stock166-15/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "time": "2026-12-28T11:02:52.376Z",
+        "before": {
+          "mae": 5.521918055555555,
+          "max": 211,
+          "over1": 157456,
+          "over5": 71833,
+          "over20": 14953,
+          "bias": [
+            2.2339166666666666,
+            2.6197833333333334,
+            2.8349208333333333
+          ],
+          "rgba": "475270f01b16ca72e4c6f0e840dc3f42badf28d5988a980502a88246f7a7de3a"
+        },
+        "after": {
+          "mae": 0.060422222222222224,
+          "max": 5,
+          "over1": 111,
+          "over5": 0,
+          "over20": 0,
+          "bias": [
+            0.02105,
+            0.037429166666666666,
+            0.0358375
+          ],
+          "rgba": "4e29e8465fe13c8905924d8fa5c9714d3522956a093c5abc53d391e9ac2bff63"
+        },
+        "board": ".private/cap166/15-ui8-photo.png",
+        "boardSHA": "e4545cd73749fd2de20a8ee9479d4cab982d446bb7c4af7f81b0e0208e259af7",
+        "receiptSHA": "69be1fc4b66fab1f53d219aa19e3c7ca25511d1f373cdc57bfd0591e0f55aef2",
+        "aba": ".private/capture/stock166-15/15-ui8-photo-aba.json",
+        "abaSHA": "c54c1810f0d7da9389f0af5a9b98c38b491d3006a63a80514bf58a9103fea73d",
+        "frozenSHA": "a94203cd0c7c485b9d0b8985ac2eca37205159ff0859ff83b4ae72b66735cf6f",
+        "nativeRGBA": "8fcc3d0052c43b379d368c5c3ffd3b2c20223eeadccdd0fb1ce455746aabe811",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "64-ui1-chart",
+        "slot": "s1e4c90fa61a6",
+        "instance": "64-ui1",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+          "Fit": "Tile",
+          "Zoom": 0.63,
+          "Rotation": -90,
+          "InternalBlend": "Hard Light",
+          "Mix": 0.32,
+          "Low": 0,
+          "High": 0.9598,
+          "Shoulder": 0.5,
+          "UnderLow": 0.1875,
+          "UnderHigh": 1,
+          "UnderShoulder": 0.5,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 6,
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "native": "151e27c23988c58c6c416590c8b772ed0dc0e95fbd7d9ecc80e79baefdeb6efb",
+        "state": "ab2659fdcaa0235809a79ba540565a044eca69c7a2707edc9f946e6b509657b2",
+        "receipt": ".private/capture/stock166-64/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "time": "2026-12-28T11:00:58.001Z",
+        "before": {
+          "mae": 3.8682806069958846,
+          "max": 60,
+          "over1": 79759,
+          "over5": 32931,
+          "over20": 469,
+          "bias": [
+            0.49864969135802467,
+            0.557860725308642,
+            0.5841724537037037
+          ],
+          "rgba": "fd1e2563a87bf16740f72ece935c3418f1bd28b5d62fd1355f3286fc191df764"
+        },
+        "after": {
+          "mae": 0.0005497685185185186,
+          "max": 1,
+          "over1": 0,
+          "over5": 0,
+          "over20": 0,
+          "bias": [
+            -0.000009645061728395062,
+            0.00011574074074074075,
+            0.00007716049382716049
+          ],
+          "rgba": "88f63a63ca55b863f0b9991ea34b18a7dabd4cbd6fc9d10eeb909f3a9c475fa3"
+        },
+        "board": ".private/cap166/64-ui1-chart.png",
+        "boardSHA": "c8db5622981e081d06e9cf6d64298687ac4a073916bc8a7027d7c01e0563cfd3",
+        "receiptSHA": "f7d5f03c1a04771047610ed22a2eabd420539680d2bee6f38da516bad3639dbf",
+        "aba": ".private/capture/stock166-64/64-ui1-chart-aba.json",
+        "abaSHA": "935b6ddfe3f5b6527cdc14b94bb7334c56fa3486e3067a83dc5378f8c64043d5",
+        "frozenSHA": "80d10a64c9f0b222480b361fe0d5485819a8e10b6f6c68c5aa37dc51fef74ee1",
+        "nativeRGBA": "15d4eafbaf5eb800683df709d40dc33e1ccfc1b81e056e63e8ade660906b5aa2",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "64-ui1-photo",
+        "slot": "s1e4c90fa61a6",
+        "instance": "64-ui1",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+          "Fit": "Tile",
+          "Zoom": 0.63,
+          "Rotation": -90,
+          "InternalBlend": "Hard Light",
+          "Mix": 0.32,
+          "Low": 0,
+          "High": 0.9598,
+          "Shoulder": 0.5,
+          "UnderLow": 0.1875,
+          "UnderHigh": 1,
+          "UnderShoulder": 0.5,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 6,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "native": "66c567e1440f068943e90ee15bcf5d3544479705e6b752e46d9f0ed76710171f",
+        "state": "5ac1e56a47274f40ed1cc2a418e4a31032ddb572b5133268afc03b267428ba76",
+        "receipt": ".private/capture/stock166-64/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "time": "2026-12-28T11:03:11.198Z",
+        "before": {
+          "mae": 4.512641666666667,
+          "max": 70,
+          "over1": 181523,
+          "over5": 87732,
+          "over20": 722,
+          "bias": [
+            0.24236666666666667,
+            0.4340833333333333,
+            0.4334
+          ],
+          "rgba": "c9124a66775be0043769f2528591520f0d2182e9b6384a49b37830d2f90d5a00"
+        },
+        "after": {
+          "mae": 0.0009416666666666667,
+          "max": 1,
+          "over1": 0,
+          "over5": 0,
+          "over20": 0,
+          "bias": [
+            0.000033333333333333335,
+            0.00010833333333333333,
+            0.000041666666666666665
+          ],
+          "rgba": "ef89222efdd0545ad10d51fa96ae581d3acb83baba5e2f73356ad6a32863e306"
+        },
+        "board": ".private/cap166/64-ui1-photo.png",
+        "boardSHA": "cd81cdef4af44180e17876c45f1efa446cc7b31e88996c557f52df756fb7ad33",
+        "receiptSHA": "f7d5f03c1a04771047610ed22a2eabd420539680d2bee6f38da516bad3639dbf",
+        "aba": ".private/capture/stock166-64/64-ui1-photo-aba.json",
+        "abaSHA": "245ef46fefdb5bbab7dab3404f2edd09e90eaf7f8494f5c74b962b3724f4070a",
+        "frozenSHA": "80d10a64c9f0b222480b361fe0d5485819a8e10b6f6c68c5aa37dc51fef74ee1",
+        "nativeRGBA": "5fd79ac36f771b73667366f6f718ab99001809d7f86a2b00eff8b9e5d7606943",
+        "verdict": "PASS_NATIVE_VISUAL_SOLO"
+      },
+      {
+        "name": "32-ui12-chart",
+        "slot": "s840c02ca8d26",
+        "instance": "32-ui12",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
+          "Fit": "Tile",
+          "Zoom": 1,
+          "Rotation": 0,
+          "InternalBlend": "Multiply",
+          "Mix": 0.42,
+          "Low": 0,
+          "High": 1,
+          "Shoulder": 0,
+          "UnderLow": 0.0357,
+          "UnderHigh": 1,
+          "UnderShoulder": 0.1607,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 4,
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "native": "da7fa754009efcfba8b68a79a3b5cd13df9d75fd00c8c3507705d538d91ff27a",
+        "state": "8b956689c3843a12c8e273924cc36196f161c4a2a526a2c4254da02605d02618",
+        "receipt": ".private/capture/stock166-32/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "time": "2026-12-28T11:00:01.487Z",
+        "before": {
+          "mae": 34.83020190329218,
+          "max": 91,
+          "over1": 102645,
+          "over5": 99637,
+          "over20": 87229,
+          "bias": [
+            34.97630208333333,
+            34.24164737654321,
+            35.25045331790123
+          ],
+          "rgba": "1223aaf5c6a236211962e52c1ef5459e6728a9e03f014d093146df350a2482ce"
+        },
+        "after": {
+          "mae": 0.9368795010288066,
+          "max": 48,
+          "over1": 5009,
+          "over5": 4204,
+          "over20": 2118,
+          "bias": [
+            -0.8416377314814815,
+            -0.842042824074074,
+            -0.8411168981481482
+          ],
+          "rgba": "b8ef49cb1d771448542ea85d998f2acbfe5fe439d186decff845beae9bf2458e"
+        },
+        "board": ".private/cap166/32-ui12-chart.png",
+        "boardSHA": "437ab922b7697879af267ed615eca4f14e58806dc1c0347f1a178f8005bee49e",
+        "receiptSHA": "55b03c5606b5a4da08feefa0f8e3ff431337e3f598e4c77e079ae79d11543c45",
+        "aba": ".private/capture/stock166-32/32-ui12-chart-aba.json",
+        "abaSHA": "a6850a2bf06b276a9172027e2052c5e8dae0bb0b9b8720474031776fc0fa52a3",
+        "frozenSHA": "fdb8f0cfacefd0bb2ff8ce2232a132692e92741545803d73d7340a0858f70e91",
+        "nativeRGBA": "d527bcafa5ed06f989f3c1f6a0234f2f71abe107cd98781b567ba98a6f6f558a",
+        "verdict": "HOLD_VISIBLE_HIGHLIGHTS"
+      },
+      {
+        "name": "122-ui11-chart",
+        "slot": "s2a033a8a88a6",
+        "instance": "122-ui11",
+        "id": 75,
+        "params": {
+          "Source": "Scan",
+          "Scan": "stock:sha256:2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "Rotation": 0,
+          "InternalBlend": "Multiply",
+          "Mix": 0.42,
+          "Low": 0,
+          "High": 1,
+          "Shoulder": 0,
+          "UnderLow": 0.0357,
+          "UnderHigh": 1,
+          "UnderShoulder": 0.1607,
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false
+        },
+        "rev": 4,
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "native": "826cd95a7984a33e303b610cd7f92fff31718934fa23618411c616adcf4bce4b",
+        "state": "adb706db79a01710a2ee931c9655ba7a35e90d344f1bdb0c8d2364ace0453c53",
+        "receipt": ".private/capture/stock166-122/manifest.json",
+        "roi": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "time": "2026-12-28T11:00:10.040Z",
+        "before": {
+          "mae": 37.459223894032924,
+          "max": 91,
+          "over1": 102824,
+          "over5": 100379,
+          "over20": 90716,
+          "bias": [
+            37.53071952160494,
+            36.89499421296296,
+            37.951900077160495
+          ],
+          "rgba": "99eb909292bb5f58ec959f4be3039f99a8f2f427c83dfe2c60f6b684d9f4a90c"
+        },
+        "after": {
+          "mae": 0.8596482767489712,
+          "max": 46,
+          "over1": 5189,
+          "over5": 4261,
+          "over20": 1727,
+          "bias": [
+            -0.7726658950617284,
+            -0.7737847222222223,
+            -0.7725790895061728
+          ],
+          "rgba": "c7ce51619d526e48a8f1d08cb890e8c9fedfc911574d649d1c0ad61ee9a9710a"
+        },
+        "board": ".private/cap166/122-ui11-chart.png",
+        "boardSHA": "11ade0567700877066cc65d92d6f60ad56b6916f2d2e2e2f7a21db4fb85390f2",
+        "receiptSHA": "e5d60571e61a1faab231b50ac6db0d5220b1ff5766e18d560127ed10f083af74",
+        "aba": ".private/capture/stock166-122/122-ui11-chart-aba.json",
+        "abaSHA": "d1af9084c7fa6c7a14e8601e6e873751fd925f6b812e6b5efb7497bf7c9165fc",
+        "frozenSHA": "f2b5b3f86b0caaa29e1db9400a129ea95393243fbf3ff995ab205d041a209597",
+        "nativeRGBA": "503a5cf9460ea0308c4c3fd81a646b6b0b573dd507aec2241bf31235c0ae29aa",
+        "verdict": "HOLD_VISIBLE_HIGHLIGHTS"
+      }
+    ]
+  },
+  "diagnosis": {
+    "tileRotation": {
+      "control": ".private/cap166/64-ui1-chart-control.png",
+      "sha": "d2dd7cd77552c62532135e0650183ed103ed8c60e27cbc3055f897f7f895e5de",
+      "current": {
+        "mae": 2.969653420781893,
+        "max": 64,
+        "over1": 67322,
+        "over5": 18566,
+        "over20": 1236,
+        "bias": [
+          -0.03956404320987654,
+          0.08275462962962964,
+          0.15697337962962962
+        ],
+        "rgba": "c951a79f8296be9ee29223120f776b9c156dff08a118f71a718ae7ad70a9c5a8"
+      },
+      "flipped": {
+        "mae": 0.0005497685185185186,
+        "max": 1,
+        "over1": 0,
+        "over5": 0,
+        "over20": 0,
+        "bias": [
+          -0.000009645061728395062,
+          0.00011574074074074075,
+          0.00007716049382716049
+        ],
+        "rgba": "88f63a63ca55b863f0b9991ea34b18a7dabd4cbd6fc9d10eeb909f3a9c475fa3"
+      }
+    },
+    "sourceUpperEndpoint": {
+      "scope": "Diagnostic only. v4 with hi=1 bypasses high shoulder. Multiply on gray with post attenuation smoothstep(.5+(1-Y/255)/.25) for analysis. Counts are channels. Endpoint 255 unresolved. No mapping.",
+      "oldPainting": [
+        {
+          "a": 0,
+          "b": 221,
+          "count": 129792,
+          "before": 0.010123890532544378,
+          "after": 0.010123890532544378
+        },
+        {
+          "a": 224,
+          "b": 253,
+          "count": 17784,
+          "before": 13.960188933873145,
+          "after": 0.2236842105263158
+        },
+        {
+          "a": 255,
+          "b": 255,
+          "count": 312,
+          "before": 41.83653846153846,
+          "after": 41.83653846153846
+        }
+      ],
+      "bronzeVessel": [
+        {
+          "a": 0,
+          "b": 221,
+          "count": 129792,
+          "before": 0.01629530325443787,
+          "after": 0.01629530325443787
+        },
+        {
+          "a": 224,
+          "b": 253,
+          "count": 17784,
+          "before": 12.774628879892038,
+          "after": 0.20630904183535761
+        },
+        {
+          "a": 255,
+          "b": 255,
+          "count": 312,
+          "before": 35.91346153846154,
+          "after": 35.91346153846154
+        }
+      ]
+    },
+    "pencil": "CAP165 full remained HOLD. Hidden seed UNKNOWN. No matched boundary capture.",
+    "full": "No fresh full native evidence. No new full PASS."
+  },
+  "preflightOnly": {
+    "riso": {
+      "hash": "ae33117be52cfeeb61c291f88bf9d03113098ce462b29a12591e7ded0b0aae0a",
+      "rgba": "7bd0a4f1dda9f099fcff4f2e03953b758431c20e3de6a1a14310fb9d5bb50fcd",
+      "width": 4240,
+      "height": 2828,
+      "bytes": 1782341
+    },
+    "scribble": {
+      "hash": "4bde089eb052168d5ea617767acf2630f00b5462e352b31f92567dd00417acff",
+      "width": 1920,
+      "height": 1545,
+      "bytes": 1904358,
+      "rgba": "33c3255c9f7238abebb83b6d526af840a9d2d3aff3a6635d2a09b2092dda761e"
+    },
+    "notes": "29-ui5 verified bytes, 87-ui4 historical identity only. 30-ui4 matches CAP165 d0328a92. 64-ui2 cross-registry alias and curve unverified."
+  },
+  "cache": {
+    "peak": 1297.375,
+    "runs": [
+      {
+        "ms": 677.6999999992549,
+        "decodes": 2,
+        "retained": 66629440,
+        "hash": "2eb51d79ca6259d59299a8219017ebafc664ac564b19fc6961b073682b912bf9"
+      },
+      {
+        "ms": 1.199999999254942,
+        "decodes": 2,
+        "retained": 66629440,
+        "hash": "2eb51d79ca6259d59299a8219017ebafc664ac564b19fc6961b073682b912bf9"
+      },
+      {
+        "ms": 1.0999999977648258,
+        "decodes": 2,
+        "retained": 66629440,
+        "hash": "2eb51d79ca6259d59299a8219017ebafc664ac564b19fc6961b073682b912bf9"
+      },
+      {
+        "ms": 1.2999999970197678,
+        "decodes": 2,
+        "retained": 66629440,
+        "hash": "2eb51d79ca6259d59299a8219017ebafc664ac564b19fc6961b073682b912bf9"
+      },
+      {
+        "ms": 1.5,
+        "decodes": 2,
+        "retained": 66629440,
+        "hash": "2eb51d79ca6259d59299a8219017ebafc664ac564b19fc6961b073682b912bf9"
+      },
+      {
+        "ms": 1.4000000022351742,
+        "decodes": 2,
+        "retained": 66629440,
+        "hash": "2eb51d79ca6259d59299a8219017ebafc664ac564b19fc6961b073682b912bf9"
+      },
+      {
+        "ms": 191.29999999701977,
+        "decodes": 2,
+        "retained": 66629440,
+        "hash": "e77175f60670b7dfff4f7e6829d87bc14fdbf258e7ec4f9601703b318e8782cf"
+      },
+      {
+        "ms": 187.59999999776483,
+        "decodes": 2,
+        "retained": 66629440,
+        "hash": "d7b3264aa3e354d7a66b5518ea47bfe207cdf269317803b5e17a1946864a91b2"
+      },
+      {
+        "ms": 193.30000000074506,
+        "decodes": 2,
+        "retained": 66629440,
+        "hash": "02c88ca8d0000a3de4b44a83aebf706e38efbee78add39b5006229511dcc2ccb"
+      },
+      {
+        "ms": 418.9000000022352,
+        "decodes": 3,
+        "retained": 46402560,
+        "hash": "dc43ecc96654f6dc95502626985788d25ebaa44db1079ee58393c1b6fbd48abb"
+      },
+      {
+        "ms": 0.19999999925494194,
+        "decodes": 3,
+        "retained": 0,
+        "hash": "dc73e0b56cee250169361340ebd09b0c394fdc4a300f08bdfc8ccf724b0ae559"
+      }
+    ],
+    "units": "Chrome Vite worker, 480x320. Thin Paper 44/75/75 cold, 5 warm, 3 edits, Folded 44/75, empty graph. retained scan RGBA bytes. Peak sampled Chrome process RSS sum in MiB, not exclusive memory."
+  },
+  "inventory": {
+    "path": "qa/v101/assets166.csv",
+    "sha": "1e2fe791b4d463ea4db4729f6b9a8322c78e64c013b87546b4d7b42ca500bf3f",
+    "enabled": 89,
+    "stock": 40,
+    "pending": {
+      "44": 7,
+      "65": 11,
+      "75": 31
+    }
+  },
+  "regression": {
+    "proof": ".private/cap166/regression.json",
+    "proofSHA": "036653b4b99e330ac462a591708ac749a260cc4fe1d59291193bef31480829aa",
+    "graphs": 65,
+    "inputs": [
+      "ee3120c49b8d060aa45f666be7091581971ed4dfecafdb96646e9072eecf0107",
+      "5603ae925414bee17d3c191245497e96df179ddfc747ca51f8ef4b359b000f1b",
+      "be80a98c0a51ba00ff5950d64d4131ef4dd22202b72e7563396e9cbdd9ea1df9"
+    ],
+    "changed": [
+      {
+        "ref": "preset:thin paper print",
+        "changed": [
+          "s38304f0343e4",
+          "se8a5d6a0c0b5",
+          "sc12ed8dd4336"
+        ],
+        "cases": [
+          {
+            "old": "3d0a82943c711b64d5892690c10cdaf027cbed287c9c07853ae1367d027ba3b8",
+            "fresh": "4d4bff4f7fad125b8f37ee76768a0eea98adf64c30b1325b9563fdf556f79649"
+          },
+          {
+            "old": "312c3025de386b21d1a6918572d42ef863293e29e5fb4dd47f5b3739d5e50e5b",
+            "fresh": "ea0a0833c9b160c84ac42f847d6910548251155af6a7fb8bf072bc4ab867d180"
+          },
+          {
+            "old": "0e555f46a8fdf015783dbdd859111062671174802dd90b535383a65c9601b2e8",
+            "fresh": "ac2b3ae94645f7a2507056416fb7179b003b8e500948125091b4af4dcbd27f7a"
+          }
+        ],
+        "active": [
+          {
+            "id": 44,
+            "slot": "s38304f0343e4",
+            "revision": 3,
+            "flags": {
+              "scanXY": true,
+              "filteredScan": true,
+              "mapBlur": 2.7
+            }
+          },
+          {
+            "id": 75,
+            "slot": "se8a5d6a0c0b5",
+            "revision": 6,
+            "flags": {
+              "stockScan": true,
+              "exactRotation": true,
+              "mipUnorm": true,
+              "stretchUV": true
+            }
+          },
+          {
+            "id": 75,
+            "slot": "sc12ed8dd4336",
+            "revision": 4,
+            "flags": {
+              "stockScan": true,
+              "exactRotation": true,
+              "mipUnorm": true
+            }
+          }
+        ]
+      },
+      {
+        "ref": "preset:riso print",
+        "changed": [
+          "sc69b80c4f877"
+        ],
+        "cases": [
+          {
+            "old": "d44fcf704be253ed9cc75ff5716b24b1109f2cd18b9104ce89b10702a7a66972",
+            "fresh": "e10e674780cfa5bcd5ca9c3217846fbddb80f3ebf9a0f435f17303e5c8c5083b"
+          },
+          {
+            "old": "e8ea9e8037d826d4a95138b03256fc775c59cf67c3a7c0efe2c2d79d4652a56e",
+            "fresh": "7d14630d674ae491ecbfb5729c9c3d9a23f29af6cfbe42ef204ef61ac7138e7f"
+          },
+          {
+            "old": "8b544ae0cbe01a2368ea2d042b6c0874f3594c5d128dff67996f38b2fbd2aa71",
+            "fresh": "c8248439e14a45406da54dc8695ee2b6d2a5c91a96f02db9b04e4eb6a65939b4"
+          }
+        ],
+        "active": [
+          {
+            "id": 75,
+            "slot": "sc69b80c4f877",
+            "revision": 4,
+            "flags": {
+              "stockScan": true,
+              "exactRotation": true,
+              "mipUnorm": true
+            }
+          },
+          {
+            "id": 75,
+            "slot": "sf390e396e38a",
+            "revision": 2,
+            "flags": null
+          },
+          {
+            "id": 75,
+            "slot": "s43243017c5b4",
+            "revision": 2,
+            "flags": null
+          },
+          {
+            "id": 44,
+            "slot": "sba209ad476d2",
+            "flags": null
+          },
+          {
+            "id": 75,
+            "slot": "sfe8edd610211",
+            "revision": 2,
+            "flags": null
+          }
+        ]
+      },
+      {
+        "ref": "preset:cyanotype",
+        "changed": [
+          "s3e3b3838ce54"
+        ],
+        "cases": [
+          {
+            "old": "00795c4f6bfdc158209422973ac7490e945ea69142b8489fe7f8f523552add3d",
+            "fresh": "47d9ba20b80641802b88580b6e8b1c4cf4e0f100a94d4e9f66c6949786f55f7e"
+          },
+          {
+            "old": "1e47e9877d89cdc6a716623ef856932371c9d3ec2dbf89420f10c4c0d73643de",
+            "fresh": "a7bf96bb30adcb10567520c2447f8031ecd5a9473820e2c83a6242e4f24d7625"
+          },
+          {
+            "old": "7b7e529fc5e412c5c67ad9f87eaeace9c840c820b33317c11b60eafbe39c3d81",
+            "fresh": "00093dd6a54bb4b8fa7b1ef9614e4a7e5af56b3040b5e39260b39acd423fcc9d"
+          }
+        ],
+        "active": [
+          {
+            "id": 75,
+            "slot": "s3e3b3838ce54",
+            "revision": 4,
+            "flags": {
+              "stockScan": true,
+              "exactRotation": true,
+              "mipUnorm": true
+            }
+          }
+        ]
+      },
+      {
+        "ref": "preset:neon split",
+        "changed": [
+          "s1e4c90fa61a6"
+        ],
+        "cases": [
+          {
+            "old": "a09c7fe29bf841d15e24f9408d48207015156ac043fa47a38500e46319620f2f",
+            "fresh": "c9fb20b7692d46077306a8845f28700c989fa2ae294cfeda7f3dfe26e7123a60"
+          },
+          {
+            "old": "601e71a028a2fa148fc0318d8d22096d0cbc551a9f91519c601c2816974bad48",
+            "fresh": "158dec581ea45eb5bf2f8f00e1b8b0813a6be870b15f09b5f77c434844318232"
+          },
+          {
+            "old": "7aff28412092ada86256df471e9b90d58df473bab2bd4457e007363e32fd581b",
+            "fresh": "b61792d165637e16948c2c9841599ac7c0e6f6d5f8519aa47f7445eb709aa243"
+          }
+        ],
+        "active": [
+          {
+            "id": 75,
+            "slot": "s810f8370a42d",
+            "revision": 2,
+            "flags": null
+          },
+          {
+            "id": 75,
+            "slot": "s1e4c90fa61a6",
+            "revision": 6,
+            "flags": {
+              "stockScan": true,
+              "exactRotation": true,
+              "mipUnorm": true,
+              "stretchUV": true
+            }
+          }
+        ]
+      },
+      {
+        "ref": "preset:folded paper",
+        "changed": [
+          "s295f26f0fde5",
+          "sfe64fc39cff8"
+        ],
+        "cases": [
+          {
+            "old": "ca02e708b0082ab61215b6c8116fec7798db88bbdcbd2a40b4ea05762a8ddfee",
+            "fresh": "77f16402ea441cd45bcfc0124a84f3818257f6fabb46d2f3cbe44f2c3eaea2ac"
+          },
+          {
+            "old": "e6f88c6c4e4cde2b0e0ccb756de0737cc1c385c08a409e61159ef3f3f5497ebe",
+            "fresh": "2fdc9bc1186ba154d833918fe5953584e7863513f0ff3e800df31e2f96134039"
+          },
+          {
+            "old": "ab8eaa8725a65923163b9af840a86a5624ed944196554540fc89cf76a3d2c0b5",
+            "fresh": "92272bbcedd1822cfc9f27f8a9c9a15f53b81136080e6ebc5d10a92182f8c095"
+          }
+        ],
+        "active": [
+          {
+            "id": 44,
+            "slot": "s295f26f0fde5",
+            "revision": 3,
+            "flags": {
+              "scanXY": true,
+              "filteredScan": true,
+              "mapBlur": 1.6
+            }
+          },
+          {
+            "id": 75,
+            "slot": "sfe64fc39cff8",
+            "revision": 6,
+            "flags": {
+              "stockScan": true,
+              "exactRotation": true,
+              "mipUnorm": true,
+              "stretchUV": true
+            }
+          }
+        ]
+      }
+    ],
+    "unchangedSaved": 195
+  },
+  "stageSeconds": {
+    "preflight": 125,
+    "research": 222,
+    "scoped": 101.468,
+    "consumer": 41,
+    "baselineWaitOverlappingDocs": 1206,
+    "elapsedThroughProof": 3695
+  },
+  "ci": {
+    "url": "https://github.com/nbinkg/Image-Processing-App/actions/runs/52278422860",
+    "conclusion": "success",
+    "baselineOnly": true
+  },
+  "build": {
+    "html": {
+      "sha": "0eafc0a3ac416457f611298ec4cd93212598f2b6990bdaa394632582ba72aaa4",
+      "bytes": 58134289,
+      "deltaFromCAP165": 15247901
+    },
+    "web": [
+      {
+        "path": "dist/index.html",
+        "sha": "51351f9c7ad677838fa63bb8bad5176841f12bdf21e6f53e9b8a4399335789c2",
+        "bytes": 7779
+      },
+      {
+        "path": "dist/assets/index-DvoQFJUU.js",
+        "sha": "5c23baff862e2e3d90fdd563a164daf15406846b3bc8ea82dda1de7a9ae6f57d",
+        "bytes": 46628438
+      },
+      {
+        "path": "dist/assets/worker-C059mSAC.js",
+        "sha": "1a9fab1f8fb009355e065c9b87f818f24c6cf4b990750459c54a9ae49ac82b3d",
+        "bytes": 3931203
+      }
+    ],
+    "webBytes": 56245555,
+    "sourceLock": "c070697d6eb52a19918612843179a8a9bd4f28e8e7cefa40e71789c0293a1703",
+    "stockCount": 15,
+    "occurrences": [
+      {
+        "path": "app/src/mix/aedc8ad6aae37c1ce8e06f3a4e8f18aec27c83eb915adee43ab7b7fa3c51e1ef.jpg",
+        "width": 1920,
+        "height": 1386,
+        "bytes": 1527409,
+        "rgbaBytes": 10644480,
+        "base64Bytes": 2036548,
+        "webCount": 1,
+        "offlineCount": 1
+      },
+      {
+        "path": "app/src/mix/deda963b2cbf723a1d86ad7c081a43218b5bf7610d0130953c854a4c967d5aec.jpg",
+        "width": 4240,
+        "height": 3301,
+        "bytes": 1844266,
+        "rgbaBytes": 55984960,
+        "base64Bytes": 2459024,
+        "webCount": 1,
+        "offlineCount": 1
+      },
+      {
+        "path": "app/src/mix/968ba8d0f94ae828af4796ebc122c39e6bfaea7382af166d1875c28eb4558bf1.jpg",
+        "width": 1463,
+        "height": 1920,
+        "bytes": 430733,
+        "rgbaBytes": 11235840,
+        "base64Bytes": 574312,
+        "webCount": 1,
+        "offlineCount": 1
+      },
+      {
+        "path": "app/src/mix/2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082.jpg",
+        "width": 4240,
+        "height": 3096,
+        "bytes": 4108366,
+        "rgbaBytes": 52508160,
+        "base64Bytes": 5477824,
+        "webCount": 1,
+        "offlineCount": 1
+      },
+      {
+        "path": "app/src/mix/6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863.jpg",
+        "width": 4240,
+        "height": 2736,
+        "bytes": 3521834,
+        "rgbaBytes": 46402560,
+        "base64Bytes": 4695780,
+        "webCount": 1,
+        "offlineCount": 1
+      }
+    ]
+  },
+  "validation": {
+    "workflow": [
+      {
+        "n": 1,
+        "command": "cargo test --locked -p raster-core",
+        "status": 0,
+        "s": 0.36
+      },
+      {
+        "n": 2,
+        "command": "npm ci",
+        "status": 0,
+        "s": 1.22
+      },
+      {
+        "n": 3,
+        "command": "npm test",
+        "status": 0,
+        "s": 151.77
+      },
+      {
+        "n": 4,
+        "command": "npm run build",
+        "status": 0,
+        "s": 3.77
+      },
+      {
+        "n": 5,
+        "command": "node tests/wasm156.js",
+        "status": 0,
+        "s": 1.27
+      },
+      {
+        "n": 6,
+        "command": "google-chrome --version",
+        "status": 0,
+        "s": 0.04
+      },
+      {
+        "n": 7,
+        "command": "npm run e2e",
+        "status": 0,
+        "s": 23.32
+      },
+      {
+        "n": 8,
+        "command": "npm run offline",
+        "status": 0,
+        "s": 21.83
+      },
+      {
+        "n": 9,
+        "command": "node tests/editor.js --offline --keys",
+        "status": 0,
+        "s": 5.31
+      },
+      {
+        "n": 10,
+        "command": "node tests/editor.js --offline",
+        "status": 0,
+        "s": 15.16
+      },
+      {
+        "n": 11,
+        "command": "npm run flows",
+        "status": 0,
+        "s": 4
+      },
+      {
+        "n": 12,
+        "command": "node tests/flows5.js",
+        "status": 0,
+        "s": 6.94
+      },
+      {
+        "n": 13,
+        "command": "node tests/boundaries.js",
+        "status": 0,
+        "s": 4.23
+      },
+      {
+        "n": 14,
+        "command": "node tests/watch101.js",
+        "status": 0,
+        "s": 8.48
+      },
+      {
+        "n": 15,
+        "command": "node tests/reopen101.js",
+        "status": 0,
+        "s": 10.32
+      },
+      {
+        "n": 16,
+        "command": "node tests/crop10.js",
+        "status": 0,
+        "s": 1.69
+      },
+      {
+        "n": 17,
+        "command": "node tests/panels5.js",
+        "status": 0,
+        "s": 7.26
+      },
+      {
+        "n": 18,
+        "command": "node tests/interactions6.js",
+        "status": 0,
+        "s": 11.04
+      },
+      {
+        "n": 19,
+        "command": "node tests/state6.js",
+        "status": 0,
+        "s": 6.25
+      },
+      {
+        "n": 20,
+        "command": "npm run qa:full",
+        "status": 0,
+        "s": 1171.45
+      },
+      {
+        "n": 21,
+        "command": "node scripts/core101.js",
+        "status": 0,
+        "s": 0.15
+      },
+      {
+        "n": 22,
+        "command": "node tests/profile8.js",
+        "status": 0,
+        "s": 9.94
+      },
+      {
+        "n": 23,
+        "command": "node tests/polish7.js",
+        "status": 0,
+        "s": 3.9
+      },
+      {
+        "n": 24,
+        "command": "node tests/night7.js",
+        "status": 0,
+        "s": 8.31
+      },
+      {
+        "n": 25,
+        "command": "node tests/scan7.js",
+        "status": 0,
+        "s": 1.82
+      },
+      {
+        "n": 26,
+        "command": "node tests/latency7.js",
+        "status": 0,
+        "s": 17.38
+      },
+      {
+        "n": 27,
+        "command": "node tests/profile6.js",
+        "status": 0,
+        "s": 70.05
+      }
+    ],
+    "totalSeconds": 1567.26,
+    "workersChanged": {
+      "offset": [
+        "preset:thin paper print",
+        "preset:riso print",
+        "preset:cyanotype",
+        "preset:neon split",
+        "preset:folded paper"
+      ],
+      "orbital": [
+        "preset:thin paper print",
+        "preset:riso print",
+        "preset:cyanotype",
+        "preset:neon split",
+        "preset:folded paper"
+      ],
+      "atlas3": [
+        "preset:thin paper print",
+        "preset:riso print",
+        "preset:cyanotype",
+        "preset:neon split",
+        "preset:folded paper"
+      ]
+    },
+    "fields": 894,
+    "noResponse": [],
+    "unstable": [],
+    "downloads": {
+      "rows": [
+        {
+          "web": true,
+          "i": 0,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "57a287e0282495050a6b1eb92e21f66a7cf7d2287083c6201f9f408516029209",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "dc48c11b121ea82bc99606c450a600a9c02354b8a3f016c5ac1078a3eaa38285",
+          "rgba": "7bb081f5fb5150a30e0ac0377d30d56d22df909e46aaa021852154638c20c7fc",
+          "visible": "7bb081f5fb5150a30e0ac0377d30d56d22df909e46aaa021852154638c20c7fc",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": true,
+          "i": 1,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "c490178fb9af75cad23d3a3d03c85e62a6e95ee1a5b96f8c0a1d6648b5c754ba",
+          "paths": [
+            [
+              "CPU",
+              44
+            ]
+          ],
+          "png": "da45fd09e4276de49845ae36d4d4e5e549310b400aed9492ad8e9a94e7bbc496",
+          "rgba": "7f0031b3ac8f13a3c323534293d10440dff0ceb81617b45db1ebd0f197f34d19",
+          "visible": "7f0031b3ac8f13a3c323534293d10440dff0ceb81617b45db1ebd0f197f34d19",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": true,
+          "i": 2,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "9fb14f642e18115581160b004c613e17ca7127b6913299263c787b7bef5d19c4",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "a10d51deb0d2b504d1df6c6c6fa6b61cd0f98bc6bef8ec76165c79ba36796201",
+          "rgba": "cd3e37004b7b957ae2f188c03cd34525d218ff2aadca4de845abca463448c890",
+          "visible": "cd3e37004b7b957ae2f188c03cd34525d218ff2aadca4de845abca463448c890",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": true,
+          "i": 3,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "6f3707dce016fb2953316828c342ccc74bdc5406d9323853b614a326068dad92",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "e770523585afb70ee0143c2193251a930fb3efce02106658651cbf9759969dde",
+          "rgba": "85f6f388d001da6d4a4d35be02ca14ce84ddc898fff97a09d2985d26354d3f77",
+          "visible": "85f6f388d001da6d4a4d35be02ca14ce84ddc898fff97a09d2985d26354d3f77",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": true,
+          "i": 4,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "403bb729feb71430a5380dbf52021d318387da935706a81c87d2f9367bb1a756",
+          "paths": [
+            [
+              "CPU",
+              44
+            ]
+          ],
+          "png": "78f2c518bc801c48c7bfcec98e6eaf35a0091ff4b1e74ccb1dd7241565d51cfc",
+          "rgba": "66605a094f383adfdc9cac1cea16aef057237f762eb687f8960e640f3cb4fbf8",
+          "visible": "66605a094f383adfdc9cac1cea16aef057237f762eb687f8960e640f3cb4fbf8",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": true,
+          "i": 5,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "78d2e188b0334069ecb27560affccdd6dcf45215c48635e9f0d80e93599f9064",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "008b5eb10445def5e41a517c458f197344b7594776f7b3c168580747e7725151",
+          "rgba": "ec0a9764a89d311111a003cae1383977309e1de04785e7745d59229c08b06ef0",
+          "visible": "ec0a9764a89d311111a003cae1383977309e1de04785e7745d59229c08b06ef0",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": true,
+          "i": 6,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "f7aab5393b2ee6fe6adc0119be82ab261ade5020e5274472eb04ccbc0015a56f",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "989a48e865347795e314919b8301284c54978672c0dd4810e4321d292a3448ce",
+          "rgba": "4e29e8465fe13c8905924d8fa5c9714d3522956a093c5abc53d391e9ac2bff63",
+          "visible": "4e29e8465fe13c8905924d8fa5c9714d3522956a093c5abc53d391e9ac2bff63",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": true,
+          "i": 7,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "84bcea47605781d9fdd494c4b7398cde02061e8e4895d6ba9f6e77528111a593",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "56444c58d2bac254d53d9bdde4aee414c30a47c3ae2135115ff8d115bbabbdcf",
+          "rgba": "ef89222efdd0545ad10d51fa96ae581d3acb83baba5e2f73356ad6a32863e306",
+          "visible": "ef89222efdd0545ad10d51fa96ae581d3acb83baba5e2f73356ad6a32863e306",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": true,
+          "i": 8,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "272f637ebc5a84709987b82f65cb859a896d692d8183d7c0c33d07820a4ddeac",
+          "paths": [
+            [
+              "CPU",
+              66
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              76
+            ],
+            [
+              "CPU",
+              11
+            ]
+          ],
+          "png": "f6c5fc544e3d1461f774d5cc9e30ff04e20b6eaa0274892f9306e437e7fe1b43",
+          "rgba": "228f7491423623803c7218bb7e8f48fde185543e55caa4455dc42649912024f4",
+          "visible": "228f7491423623803c7218bb7e8f48fde185543e55caa4455dc42649912024f4"
+        },
+        {
+          "web": true,
+          "i": 9,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "07e8c590089a034cecb1aba6b820bb798be76fdf5f5a4eef2d79d09110b8f12f",
+          "paths": [
+            [
+              "CPU",
+              76
+            ],
+            [
+              "CPU",
+              61
+            ],
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "1a104cde39f42da4e67c8ba26b9fa4e92fb57e997a04ba38e101ea3770e041bd",
+          "rgba": "7deffd499cc5a7e2c36ea67fcbd95ce9c38bbfd6e5248c243b68a800fcba4a3c",
+          "visible": "7deffd499cc5a7e2c36ea67fcbd95ce9c38bbfd6e5248c243b68a800fcba4a3c"
+        },
+        {
+          "web": true,
+          "i": 10,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "04f622c34e18fb64b3142c715f3702f32d51392f6a387e41a397efb5d367113c",
+          "paths": [
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              61
+            ],
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "2df25631c0190007b3ec709d2be765fcf7ac59cee4476882cfdffb5a33d0e5c9",
+          "rgba": "74ab41d6b2dce5d316c82654729ee6f9b24661db5408fb42fdb8dcda73bf7850",
+          "visible": "74ab41d6b2dce5d316c82654729ee6f9b24661db5408fb42fdb8dcda73bf7850"
+        },
+        {
+          "web": true,
+          "i": 11,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "482d9b1de2e60badb9efcb0c2010029606f225a2afdd1b5df28d58ac4295109e",
+          "paths": [
+            [
+              "CPU",
+              2
+            ],
+            [
+              "CPU",
+              58
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              49
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              1
+            ],
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              2
+            ]
+          ],
+          "png": "6a0fdb3a455c2f00aada9692c1a40d7405eb0657043d8cfb0203ecec366a7a36",
+          "rgba": "3a15ca7ee908aac484f821051a11087f310cfbe0d54855038fe3ae194c54f2a8",
+          "visible": "3a15ca7ee908aac484f821051a11087f310cfbe0d54855038fe3ae194c54f2a8"
+        },
+        {
+          "web": true,
+          "i": 12,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "db27c8a4b17666ebb8030b4e9696a5de3e0ffc13955cd8a68bbc6fa8e52115e3",
+          "paths": [
+            [
+              "CPU",
+              7
+            ],
+            [
+              "CPU",
+              24
+            ],
+            [
+              "CPU",
+              76
+            ],
+            [
+              "CPU",
+              11
+            ],
+            [
+              "CPU",
+              2
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "4ba2cf8baf4a973fcce6561f413e1e4db8a3a418c1cab7655600172d324a4e57",
+          "rgba": "28e44905d0a3180f00a061ad1155dbad3316184202628f1e0449fdfef2bbdfec",
+          "visible": "28e44905d0a3180f00a061ad1155dbad3316184202628f1e0449fdfef2bbdfec"
+        },
+        {
+          "web": true,
+          "i": 13,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "5114a98da9ee34c9352892c1c6231c8fb688a13c02b7abee73ac1f4b7f1d5292",
+          "paths": [
+            [
+              "CPU",
+              5
+            ],
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              6
+            ]
+          ],
+          "png": "f961f90cf6547aeb27c6cdf0f9440c28906eb7e2aee956052090fe3432c21c2e",
+          "rgba": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1",
+          "visible": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1"
+        },
+        {
+          "web": true,
+          "i": 14,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "5114a98da9ee34c9352892c1c6231c8fb688a13c02b7abee73ac1f4b7f1d5292",
+          "paths": [
+            [
+              "WASM",
+              "5"
+            ],
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "WASM",
+              "6"
+            ]
+          ],
+          "png": "f961f90cf6547aeb27c6cdf0f9440c28906eb7e2aee956052090fe3432c21c2e",
+          "rgba": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1",
+          "visible": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1"
+        },
+        {
+          "web": true,
+          "i": 15,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "5114a98da9ee34c9352892c1c6231c8fb688a13c02b7abee73ac1f4b7f1d5292",
+          "paths": [
+            [
+              "WebGL2",
+              "5"
+            ],
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "WebGL2",
+              "6"
+            ]
+          ],
+          "png": "f961f90cf6547aeb27c6cdf0f9440c28906eb7e2aee956052090fe3432c21c2e",
+          "rgba": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1",
+          "visible": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1"
+        },
+        {
+          "web": false,
+          "i": 0,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "57a287e0282495050a6b1eb92e21f66a7cf7d2287083c6201f9f408516029209",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "dc48c11b121ea82bc99606c450a600a9c02354b8a3f016c5ac1078a3eaa38285",
+          "rgba": "7bb081f5fb5150a30e0ac0377d30d56d22df909e46aaa021852154638c20c7fc",
+          "visible": "7bb081f5fb5150a30e0ac0377d30d56d22df909e46aaa021852154638c20c7fc",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": false,
+          "i": 1,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "c490178fb9af75cad23d3a3d03c85e62a6e95ee1a5b96f8c0a1d6648b5c754ba",
+          "paths": [
+            [
+              "CPU",
+              44
+            ]
+          ],
+          "png": "da45fd09e4276de49845ae36d4d4e5e549310b400aed9492ad8e9a94e7bbc496",
+          "rgba": "7f0031b3ac8f13a3c323534293d10440dff0ceb81617b45db1ebd0f197f34d19",
+          "visible": "7f0031b3ac8f13a3c323534293d10440dff0ceb81617b45db1ebd0f197f34d19",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": false,
+          "i": 2,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "9fb14f642e18115581160b004c613e17ca7127b6913299263c787b7bef5d19c4",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "a10d51deb0d2b504d1df6c6c6fa6b61cd0f98bc6bef8ec76165c79ba36796201",
+          "rgba": "cd3e37004b7b957ae2f188c03cd34525d218ff2aadca4de845abca463448c890",
+          "visible": "cd3e37004b7b957ae2f188c03cd34525d218ff2aadca4de845abca463448c890",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": false,
+          "i": 3,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "6f3707dce016fb2953316828c342ccc74bdc5406d9323853b614a326068dad92",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "e770523585afb70ee0143c2193251a930fb3efce02106658651cbf9759969dde",
+          "rgba": "85f6f388d001da6d4a4d35be02ca14ce84ddc898fff97a09d2985d26354d3f77",
+          "visible": "85f6f388d001da6d4a4d35be02ca14ce84ddc898fff97a09d2985d26354d3f77",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": false,
+          "i": 4,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "403bb729feb71430a5380dbf52021d318387da935706a81c87d2f9367bb1a756",
+          "paths": [
+            [
+              "CPU",
+              44
+            ]
+          ],
+          "png": "78f2c518bc801c48c7bfcec98e6eaf35a0091ff4b1e74ccb1dd7241565d51cfc",
+          "rgba": "66605a094f383adfdc9cac1cea16aef057237f762eb687f8960e640f3cb4fbf8",
+          "visible": "66605a094f383adfdc9cac1cea16aef057237f762eb687f8960e640f3cb4fbf8",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": false,
+          "i": 5,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "78d2e188b0334069ecb27560affccdd6dcf45215c48635e9f0d80e93599f9064",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "008b5eb10445def5e41a517c458f197344b7594776f7b3c168580747e7725151",
+          "rgba": "ec0a9764a89d311111a003cae1383977309e1de04785e7745d59229c08b06ef0",
+          "visible": "ec0a9764a89d311111a003cae1383977309e1de04785e7745d59229c08b06ef0",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": false,
+          "i": 6,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "f7aab5393b2ee6fe6adc0119be82ab261ade5020e5274472eb04ccbc0015a56f",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "989a48e865347795e314919b8301284c54978672c0dd4810e4321d292a3448ce",
+          "rgba": "4e29e8465fe13c8905924d8fa5c9714d3522956a093c5abc53d391e9ac2bff63",
+          "visible": "4e29e8465fe13c8905924d8fa5c9714d3522956a093c5abc53d391e9ac2bff63",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": false,
+          "i": 7,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "84bcea47605781d9fdd494c4b7398cde02061e8e4895d6ba9f6e77528111a593",
+          "paths": [
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "56444c58d2bac254d53d9bdde4aee414c30a47c3ae2135115ff8d115bbabbdcf",
+          "rgba": "ef89222efdd0545ad10d51fa96ae581d3acb83baba5e2f73356ad6a32863e306",
+          "visible": "ef89222efdd0545ad10d51fa96ae581d3acb83baba5e2f73356ad6a32863e306",
+          "matchesMeasuredCandidate": true
+        },
+        {
+          "web": false,
+          "i": 8,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "272f637ebc5a84709987b82f65cb859a896d692d8183d7c0c33d07820a4ddeac",
+          "paths": [
+            [
+              "CPU",
+              66
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              76
+            ],
+            [
+              "CPU",
+              11
+            ]
+          ],
+          "png": "f6c5fc544e3d1461f774d5cc9e30ff04e20b6eaa0274892f9306e437e7fe1b43",
+          "rgba": "228f7491423623803c7218bb7e8f48fde185543e55caa4455dc42649912024f4",
+          "visible": "228f7491423623803c7218bb7e8f48fde185543e55caa4455dc42649912024f4"
+        },
+        {
+          "web": false,
+          "i": 9,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "07e8c590089a034cecb1aba6b820bb798be76fdf5f5a4eef2d79d09110b8f12f",
+          "paths": [
+            [
+              "CPU",
+              76
+            ],
+            [
+              "CPU",
+              61
+            ],
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "1a104cde39f42da4e67c8ba26b9fa4e92fb57e997a04ba38e101ea3770e041bd",
+          "rgba": "7deffd499cc5a7e2c36ea67fcbd95ce9c38bbfd6e5248c243b68a800fcba4a3c",
+          "visible": "7deffd499cc5a7e2c36ea67fcbd95ce9c38bbfd6e5248c243b68a800fcba4a3c"
+        },
+        {
+          "web": false,
+          "i": 10,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "04f622c34e18fb64b3142c715f3702f32d51392f6a387e41a397efb5d367113c",
+          "paths": [
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              61
+            ],
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "2df25631c0190007b3ec709d2be765fcf7ac59cee4476882cfdffb5a33d0e5c9",
+          "rgba": "74ab41d6b2dce5d316c82654729ee6f9b24661db5408fb42fdb8dcda73bf7850",
+          "visible": "74ab41d6b2dce5d316c82654729ee6f9b24661db5408fb42fdb8dcda73bf7850"
+        },
+        {
+          "web": false,
+          "i": 11,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "482d9b1de2e60badb9efcb0c2010029606f225a2afdd1b5df28d58ac4295109e",
+          "paths": [
+            [
+              "CPU",
+              2
+            ],
+            [
+              "CPU",
+              58
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              49
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              1
+            ],
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              2
+            ]
+          ],
+          "png": "6a0fdb3a455c2f00aada9692c1a40d7405eb0657043d8cfb0203ecec366a7a36",
+          "rgba": "3a15ca7ee908aac484f821051a11087f310cfbe0d54855038fe3ae194c54f2a8",
+          "visible": "3a15ca7ee908aac484f821051a11087f310cfbe0d54855038fe3ae194c54f2a8"
+        },
+        {
+          "web": false,
+          "i": 12,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "db27c8a4b17666ebb8030b4e9696a5de3e0ffc13955cd8a68bbc6fa8e52115e3",
+          "paths": [
+            [
+              "CPU",
+              7
+            ],
+            [
+              "CPU",
+              24
+            ],
+            [
+              "CPU",
+              76
+            ],
+            [
+              "CPU",
+              11
+            ],
+            [
+              "CPU",
+              2
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ]
+          ],
+          "png": "4ba2cf8baf4a973fcce6561f413e1e4db8a3a418c1cab7655600172d324a4e57",
+          "rgba": "28e44905d0a3180f00a061ad1155dbad3316184202628f1e0449fdfef2bbdfec",
+          "visible": "28e44905d0a3180f00a061ad1155dbad3316184202628f1e0449fdfef2bbdfec"
+        },
+        {
+          "web": false,
+          "i": 13,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "5114a98da9ee34c9352892c1c6231c8fb688a13c02b7abee73ac1f4b7f1d5292",
+          "paths": [
+            [
+              "CPU",
+              5
+            ],
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              6
+            ]
+          ],
+          "png": "f961f90cf6547aeb27c6cdf0f9440c28906eb7e2aee956052090fe3432c21c2e",
+          "rgba": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1",
+          "visible": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1"
+        },
+        {
+          "web": false,
+          "i": 14,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "5114a98da9ee34c9352892c1c6231c8fb688a13c02b7abee73ac1f4b7f1d5292",
+          "paths": [
+            [
+              "WASM",
+              "5"
+            ],
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "WASM",
+              "6"
+            ]
+          ],
+          "png": "f961f90cf6547aeb27c6cdf0f9440c28906eb7e2aee956052090fe3432c21c2e",
+          "rgba": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1",
+          "visible": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1"
+        },
+        {
+          "web": false,
+          "i": 15,
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "width": 480,
+          "height": 640,
+          "graph": "5114a98da9ee34c9352892c1c6231c8fb688a13c02b7abee73ac1f4b7f1d5292",
+          "paths": [
+            [
+              "WebGL2",
+              "5"
+            ],
+            [
+              "CPU",
+              44
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "CPU",
+              75
+            ],
+            [
+              "WebGL2",
+              "6"
+            ]
+          ],
+          "png": "f961f90cf6547aeb27c6cdf0f9440c28906eb7e2aee956052090fe3432c21c2e",
+          "rgba": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1",
+          "visible": "badf2d5674a0e9cff931dc86451a14af9cb0ac8b2db7cffacf5b0cfb13dc99f1"
+        }
+      ],
+      "ms": 61955.36675
+    },
+    "scoped": 14,
+    "node": 332,
+    "rust": 10,
+    "resume": {
+      "failedStep": 3,
+      "firstAttemptSeconds": 156.2,
+      "initial": "330/332. Historical procedural graph used fresh scans. CAP149 exclusivity omitted 15-ui8.",
+      "repairs": [
+        "tests/capture110.test.js: restore 5 inputs from 9c9d1d9",
+        "tests/capture149.test.js: two explicit stock widths"
+      ],
+      "testsAfterRepair": 5,
+      "scopedSeconds": 0.899,
+      "log": ".private/cap166/step3-initial.log",
+      "productionChanged": false
+    }
+  }
+}

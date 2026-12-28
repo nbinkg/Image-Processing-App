@@ -367,3 +367,7 @@ Trên baseline 6abac9c, đối chiếu HTML thật của CAP155 3fa1386 cho 286 
 ### CAP165 · Pencil Drawing và Pastel
 
 Đã kiểm ba slot #75 trên chart và ảnh độc lập. Một JPEG dùng chung trong mỗi build, v4 cho 25-ui2, v6 cho 30-ui3 và 30-ui2. Giữ 195/195 lượt mở lại graph cũ. 27/27 bước local và 18/18 PNG web/offline đạt. Pencil Drawing nguyên stack vẫn ám vàng sau #58, Pastel còn thiếu asset #65. [Kết quả và giới hạn](../../../../qa/v101/capture165.md).
+
+### CAP166 · Texture dùng chung
+
+[Đối chứng CAP166](../../../../qa/v101/capture166.md) ghi kết quả tám slot trên chart và ảnh thật, hai ca HOLD ở ngưỡng sáng. Năm JPEG được nhúng một lần mỗi file ở mỗi bản. Kiểm 195 lượt mở graph cũ không đổi, 16 cặp PNG web/offline và 27/27 bước local sau sửa fixture CAP110/149. Chưa nghiệm thu preset nguyên stack từ các ca solo.

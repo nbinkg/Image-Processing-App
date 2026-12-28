@@ -217,6 +217,15 @@ export function check(s, t) {
       ["motion blur", 1, "Show layer"],
       ["motion blur", 1, "Show layer"],
     ]);
+  } else if (batch === "stock166-64") {
+    // Neon Split's only mask belongs to the inactive Levels sibling.
+    assert.deepEqual(t.ids, [1]);
+    assert.equal(s.maskCount, 1);
+    assert.equal(s.layerState[1].name, "layer mix");
+    assert.equal(s.layerState[1].masks, 0);
+    assert.deepEqual(s.layerState.filter((l) => l.masks), [
+      { name: "levels", eye: "Show layer", group: false, masks: 1 },
+    ]);
   } else assert.equal(s.maskCount, 0);
   assert.equal(s.canvas, 1);
   const m = json(t.towel ? "towel.json" : "pink.json");

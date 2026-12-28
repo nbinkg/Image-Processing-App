@@ -9,25 +9,50 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
+const stock166 = process.argv.includes("--stock166");
 const stock165 = process.argv.includes("--stock165");
-const stock = stock165 || process.argv.includes("--stock164");
+const stock = stock166 || stock165 || process.argv.includes("--stock164");
 const solo = (
-  stock165
-    ? ["s8355f3b1b2fd", "s6850e65466bc", "s7f326426295c", "s03bc3ff741c0"]
-    : ["s8355f3b1b2fd", "sda3843f191c6", "s2dadd61d5e41", "sb044ed4a92ee"]
+  stock166
+    ? [
+        "s3e3b3838ce54",
+        "s38304f0343e4",
+        "se8a5d6a0c0b5",
+        "sc12ed8dd4336",
+        "s295f26f0fde5",
+        "sfe64fc39cff8",
+        "sc69b80c4f877",
+        "s1e4c90fa61a6",
+      ]
+    : stock165
+      ? ["s8355f3b1b2fd", "s6850e65466bc", "s7f326426295c", "s03bc3ff741c0"]
+      : ["s8355f3b1b2fd", "sda3843f191c6", "s2dadd61d5e41", "sb044ed4a92ee"]
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
+const consumers = stock166
+  ? [
+      "cyanotype",
+      "thin paper print",
+      "folded paper",
+      "riso print",
+      "neon split",
+    ]
+  : ["pencil drawing", stock165 ? "pastel" : "scribble"];
+const firstMixed = solo.length + consumers.length;
+const mixed = stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
-  count = stock ? 9 : extended ? 6 : 4,
-  dir = stock165
-    ? ".private/cap165/"
-    : stock
-      ? ".private/cap164/"
-      : extended
-        ? ".private/cap163/"
-        : ".private/cap162/",
+  count = stock ? firstMixed + 3 : extended ? 6 : 4,
+  dir = stock166
+    ? ".private/cap166/"
+    : stock165
+      ? ".private/cap165/"
+      : stock
+        ? ".private/cap164/"
+        : extended
+          ? ".private/cap163/"
+          : ".private/cap162/",
   rows = [];
 const b = await chromium.launch({ channel: "chrome" }),
   s = await preview({
@@ -84,38 +109,33 @@ try {
     };
     for (let i = 0; i < count; i++) {
       const backend = stock
-        ? ["js", "wasm", "webgl2"][Math.max(i - 6, 0)]
+        ? ["js", "wasm", "webgl2"][Math.max(i - firstMixed, 0)]
         : "js";
       if (backend !== "js") {
         await page.goto(url + "?rasterBackend=" + backend);
         await ready();
       }
-      const f = stock165
-        ? ".private/capture/stock165-25/raster-photo118.png"
-        : stock
-          ? ".private/capture/stock164-25/raster-photo118.png"
-          : i === 0
-            ? file(0)
-            : i === 3
-              ? ".private/capture/dither117-blind/raster-blind117.png"
-              : ".private/capture/game162/raster-photo118.png";
+      const f = stock166
+        ? ".private/capture/stock166-17/raster-photo118.png"
+        : stock165
+          ? ".private/capture/stock165-25/raster-photo118.png"
+          : stock
+            ? ".private/capture/stock164-25/raster-photo118.png"
+            : i === 0
+              ? file(0)
+              : i === 3
+                ? ".private/capture/dither117-blind/raster-blind117.png"
+                : ".private/capture/game162/raster-photo118.png";
       const { width, height } = read(f),
         bytes = fs.readFileSync(f),
         name = "src" + i + ".png",
         n = structuredClone(
           stock
-            ? i < 4
+            ? i < solo.length
               ? solo[i]
-              : i < 6
+              : i < firstMixed
                 ? catalog.find(
-                    (r) =>
-                      r.ref ===
-                      "preset:" +
-                        (i === 4
-                          ? "pencil drawing"
-                          : stock165
-                            ? "pastel"
-                            : "scribble"),
+                    (r) => r.ref === "preset:" + consumers[i - solo.length],
                   ).node
                 : null
             : catalog.find(
@@ -139,9 +159,7 @@ try {
         n.layers = n.layers.filter((l) => l.slot === "s4f5c52f94d06");
         assert.equal(n.layers.length, 1);
       }
-      const nodes = n
-        ? [n]
-        : [layer(5), ...structuredClone(solo.slice(1)).reverse(), layer(6)];
+      const nodes = n ? [n] : [layer(5), ...structuredClone(mixed), layer(6)];
       nodes.forEach(ids);
       if (!stock && i === 2) n.layers[0].enabled = false;
       const g = graph(nodes),
@@ -154,7 +172,7 @@ try {
       assert.deepEqual(unpack(saved).g, g);
       if (stock) {
         assert.ok(!JSON.stringify(saved).includes("data:image/jpeg;base64,"));
-        if (i < 4) {
+        if (i < solo.length) {
           await page.click("[data-op=reset]");
           await ready();
           const changed = unpack(JSON.parse(await dl("#save"))).g.layers[0];
@@ -182,19 +200,24 @@ try {
         png(Buffer.from(data.split(",")[1], "base64"), width, height).data,
       );
       assert.equal(visible, rgba);
-      if (stock && i >= 6) {
+      if (stock && i >= firstMixed) {
         const trace = JSON.parse(paths),
           name = { webgl2: "WebGL2", wasm: "WASM", js: "CPU" }[backend];
         transfers(trace);
         assert.deepEqual(chains(trace), [
           name + ":5",
-          stock165 ? "CPU:75" : "CPU:44",
-          stock165 ? "CPU:75" : "CPU:44",
-          "CPU:75",
+          ...(stock166
+            ? ["CPU:44", "CPU:75", "CPU:75"]
+            : stock165
+              ? ["CPU:75", "CPU:75", "CPU:75"]
+              : ["CPU:44", "CPU:44", "CPU:75"]),
           name + ":6",
         ]);
-        if (i > 6)
-          assert.equal(rgba, rows.find((r) => r.i === 6 && r.web === web).rgba);
+        if (i > firstMixed)
+          assert.equal(
+            rgba,
+            rows.find((r) => r.i === firstMixed && r.web === web).rgba,
+          );
       }
       if (!web)
         assert.equal(rows.find((row) => row.web && row.i === i).rgba, rgba);

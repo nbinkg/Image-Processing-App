@@ -16,15 +16,32 @@ const fibres =
 const creases =
     "af41349de4b49a36d0eb35dc45e65ba52c647e90ace155f769a11caa9f1025d5",
   grain = "70b4ef779ecd26794e00b8c6efc2df2b136749cb8f73034cec5ae9fbf309f976";
+const speckled =
+  "2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082";
+const thinPaper =
+  "aedc8ad6aae37c1ce8e06f3a4e8f18aec27c83eb915adee43ab7b7fa3c51e1ef";
+const paperGrain =
+  "deda963b2cbf723a1d86ad7c081a43218b5bf7610d0130953c854a4c967d5aec";
+const folded =
+  "6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863";
+const dustLines =
+  "968ba8d0f94ae828af4796ebc122c39e6bfaea7382af166d1875c28eb4558bf1";
 const prefix = "stock:sha256:";
 export const crumpledScan = prefix + crumpled;
 export const fibreScan = prefix + fibres;
+export const thinPaperScan = prefix + thinPaper;
+export const foldedScan = prefix + folded;
 export const brushScan = prefix + brush;
 export const displacementPaper = prefix + paper;
 export const scanHashes = Object.freeze({ paper, crumpled, flecks });
 export const isStock = (key) =>
   typeof key === "string" && key.startsWith("stock:");
 export const mixFiles = Object.freeze({
+  [speckled]: Object.freeze({ width: 4240, height: 3096 }),
+  [thinPaper]: Object.freeze({ width: 1920, height: 1386 }),
+  [paperGrain]: Object.freeze({ width: 4240, height: 3301 }),
+  [folded]: Object.freeze({ width: 4240, height: 2736 }),
+  [dustLines]: Object.freeze({ width: 1463, height: 1920 }),
   [paper]: Object.freeze({ width: 2048, height: 2048 }),
   [flecks]: Object.freeze({ width: 1920, height: 1282 }),
   [dust]: Object.freeze({ width: 1920, height: 1254 }),
@@ -57,6 +74,12 @@ export const pairedScans = Object.freeze({
   s3bdfc5d0d269: Object.freeze({ sha: grain }),
 });
 export const mixSlots = Object.freeze({
+  s3e3b3838ce54: Object.freeze({ sha: speckled }),
+  se8a5d6a0c0b5: Object.freeze({ sha: thinPaper }),
+  sc12ed8dd4336: Object.freeze({ sha: paperGrain }),
+  sfe64fc39cff8: Object.freeze({ sha: folded }),
+  sc69b80c4f877: Object.freeze({ sha: dustLines }),
+  s1e4c90fa61a6: Object.freeze({ sha: folded }),
   s6850e65466bc: Object.freeze({ sha: scratches }),
   s7f326426295c: Object.freeze({ sha: scratches }),
   s03bc3ff741c0: Object.freeze({ sha: scratches }),
@@ -80,6 +103,21 @@ export const mixSlots = Object.freeze({
 });
 export const stockRevision = 4;
 export function stockVersion(p) {
+  // v6 keeps the soft upper ramp on the measured texture or source gate.
+  if (
+    p.BlendIf === "Luminance" &&
+    ((p.Scan === thinPaperScan &&
+      p.Fit === "Fill" &&
+      p.InternalBlend === "Multiply" &&
+      p.UnderHigh < 1 &&
+      p.UnderShoulder > 0) ||
+      (p.Scan === foldedScan &&
+        (p.Fit === "Fill" || p.Fit === "Tile") &&
+        p.InternalBlend === "Hard Light" &&
+        p.High < 1 &&
+        p.Shoulder > 0))
+  )
+    return 6;
   // CAP165. The two soft high gates have different texture ramps.
   if (
     p.Scan === prefix + scratches &&

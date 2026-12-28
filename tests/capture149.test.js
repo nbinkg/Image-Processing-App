@@ -62,7 +62,7 @@ test("CAP149 explicit source width at x=0 softens black and near-black without c
     }
   }
 });
-test("CAP149 only the measured stock opts in, older graphs retain their gate and material", () => {
+test("CAP149 and CAP166 only measured slots opt in, older graphs retain their gate and material", () => {
   const op = contour(),
     p = op.params;
   assert.equal(op.operatorVersion, 4);
@@ -92,9 +92,12 @@ test("CAP149 only the measured stock opts in, older graphs retain their gate and
   const opted = catalog.flatMap((r) =>
     r.node.layers
       .filter((l) => l.params?.SourceLowSoftness != null)
-      .map((l) => l.slot),
+      .map((l) => [l.slot, l.operatorVersion, l.params.SourceLowSoftness]),
   );
-  assert.deepEqual(opted, [op.slot]);
+  assert.deepEqual(opted, [
+    ["sc69b80c4f877", 4, 0.5], // Riso Print 15-ui8
+    [op.slot, 4, 0.4815],
+  ]);
   assert.deepEqual(layer(75, p).params, p);
   const reset = resetOperator(structuredClone(op));
   assert.equal(reset.params.Scan, p.Scan);

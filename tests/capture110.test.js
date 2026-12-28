@@ -146,6 +146,42 @@ function glyphFixture(width, height) {
 }
 import { createCanvas } from "@napi-rs/canvas";
 const pixels = (g) => inputs.map((src) => hash(render(src, g).data));
+// From 9c9d1d9 recipe-settings.json. CAP166 replaces these five factory
+// inputs with real scans, which are absent from the saved White graphs.
+const savedPaper = {
+  s38304f0343e4: ["m9bceb3b5bb21", { Map: "Cotton", Seed: 4901, Amount: 2 }],
+  se8a5d6a0c0b5: [
+    "m9bceb3b5bb21",
+    {
+      Source: "Cotton",
+      Seed: 4901,
+      Mix: 0.61,
+      InternalBlend: "Multiply",
+      Zoom: 1,
+    },
+  ],
+  sc12ed8dd4336: [
+    "m121d85e5630d",
+    {
+      Source: "Fibres",
+      Seed: 4709,
+      Mix: 1,
+      InternalBlend: "Overlay",
+      Zoom: 1.4,
+    },
+  ],
+  s295f26f0fde5: ["m7bb627bc99bd", { Map: "Fibres", Seed: 5292, Amount: 12 }],
+  sfe64fc39cff8: [
+    "m7bb627bc99bd",
+    {
+      Source: "Fibres",
+      Seed: 5292,
+      Mix: 1,
+      InternalBlend: "Hard Light",
+      Zoom: 1,
+    },
+  ],
+};
 test("White consumers and original Teal retain saved pixels under matching font inputs", () => {
   const consumers = catalog.filter((r) =>
     r.node.layers.some((l) => l.id === 61 && l.params.Mode === "White"),
@@ -182,6 +218,33 @@ test("White consumers and original Teal retain saved pixels under matching font 
     }
     // Rebuild the saved procedural snapshot; stock bindings are fresh only.
     prior.layers = prior.layers.map((l) => {
+      if (savedPaper[l.slot]) {
+        const [material, params] = savedPaper[l.slot];
+        const mix = params.Source
+          ? {
+              Fit: "Fill",
+              Rotation: 0,
+              KeyEnabled: false,
+              Key: "#00c745",
+              Tolerance: 0.05,
+              Softness: 0.1,
+              Despill: 1,
+              Matte: false,
+            }
+          : {};
+        return layer(
+          params.Source ? 75 : 44,
+          { Scale: 36, ...mix, ...params },
+          {
+            slot: l.slot,
+            material,
+            enabled: true,
+            opacity: 1,
+            blend: "Normal",
+            masks: [],
+          },
+        );
+      }
       if (l.id !== 75 || ![4, 6].includes(l.operatorVersion)) return l;
       const s = book.presets[ref].slots[l.slot];
       // 9c9d1d9 saved Receipt Scans as Dust. Reading the new recipe here

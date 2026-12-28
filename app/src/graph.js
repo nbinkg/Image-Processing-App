@@ -2,6 +2,8 @@ import {
   brushScan,
   crumpledScan,
   fibreScan,
+  thinPaperScan,
+  foldedScan,
   displacementPaper,
   knownMix,
   stockRevision,
@@ -199,7 +201,11 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
     return {};
   const brush = params?.Scan === brushScan;
   const version =
-    (brush || params?.Scan === crumpledScan || params?.Scan === fibreScan) &&
+    (brush ||
+      params?.Scan === crumpledScan ||
+      params?.Scan === fibreScan ||
+      params?.Scan === thinPaperScan ||
+      params?.Scan === foldedScan) &&
     id === 44 &&
     params.Map === "Scan"
       ? 3

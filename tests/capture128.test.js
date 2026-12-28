@@ -69,7 +69,7 @@ test("75 verified stock bindings, project roundtrip, reset and nested visibility
     .flatMap((x) => x.node.layers)
     .filter((x) => x.id === 75);
   assert.equal(nodes.length, 66);
-  // Independent of factoryScan: CAP129/132/134/135/142/149/155/161/163/164/165 approvals.
+  // Independent of factoryScan: CAP129/132/134/135/142/149/155/161/163/164/165/166 approvals.
   // Pink's v5 key lives directly in the recipe, not in mixSlots.
   const lines =
     "45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c";
@@ -78,6 +78,31 @@ test("75 verified stock bindings, project roundtrip, reset and nested visibility
   const scratches =
     "d0328a92cba2820c79ec091e91068a8123f28020e4b3b477984dc9e1432fa4e0";
   const approved = [
+    [
+      4,
+      "2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
+      ["s3e3b3838ce54"],
+    ],
+    [
+      6,
+      "aedc8ad6aae37c1ce8e06f3a4e8f18aec27c83eb915adee43ab7b7fa3c51e1ef",
+      ["se8a5d6a0c0b5"],
+    ],
+    [
+      4,
+      "deda963b2cbf723a1d86ad7c081a43218b5bf7610d0130953c854a4c967d5aec",
+      ["sc12ed8dd4336"],
+    ],
+    [
+      6,
+      "6221f320118f0b776bbd38bda1c0540b1edf8d2a8e7b875dd71138954ca7d863",
+      ["sfe64fc39cff8", "s1e4c90fa61a6"],
+    ],
+    [
+      4,
+      "968ba8d0f94ae828af4796ebc122c39e6bfaea7382af166d1875c28eb4558bf1",
+      ["sc69b80c4f877"],
+    ],
     [4, scratches, ["s6850e65466bc"]],
     [6, scratches, ["s7f326426295c", "s03bc3ff741c0"]],
     [4, fibres, ["s8355f3b1b2fd"]],
