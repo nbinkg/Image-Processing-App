@@ -30,6 +30,7 @@ export const lock = {
       "accelerate",
       "gpu",
       "pilot",
+      "scanPass",
     ].map((k) => {
       const source = fs.readFileSync("app/src/" + k + ".js");
       return [

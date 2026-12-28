@@ -16,6 +16,7 @@ const prefix = "stock:sha256:";
 export const crumpledScan = prefix + crumpled;
 export const brushScan = prefix + brush;
 export const displacementPaper = prefix + paper;
+export const scanHashes = Object.freeze({ paper, crumpled, flecks });
 export const isStock = (key) =>
   typeof key === "string" && key.startsWith("stock:");
 export const mixFiles = Object.freeze({

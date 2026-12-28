@@ -13,7 +13,7 @@ const MONO: &str = concat!(include_str!("sum.glsl"), include_str!("thresholds.gl
 const TEX: u32 = Gl::TEXTURE_2D;
 
 #[wasm_bindgen]
-pub fn cpu(data: &mut [u8], chain: &[f64]) -> Result<()> {
+pub fn cpu(data: &mut [u8], chain: &[f64], field: &[u8], gates: &[u8]) -> Result<()> {
     if data.len() % 4 != 0 {
         return Err("RGBA length".into());
     }
@@ -23,6 +23,22 @@ pub fn cpu(data: &mut [u8], chain: &[f64]) -> Result<()> {
         let n = header[1] as usize;
         rest = &rest[2..];
         let (args, next) = rest.split_at_checked(n).ok_or("descriptor length")?;
+        if header[0] == 75. {
+            if !matches!(args, [w,h] if *w>0. && *h>0. && w.fract()==0. && h.fract()==0. && w*h*4.==data.len() as f64)
+                || !raster_core::scan::hard_mix(data, field, gates)
+            {
+                return Err("invalid threshold field".into());
+            }
+            rest = next;
+            continue;
+        }
+        if header[0] == 44. {
+            if !gates.is_empty() || !raster_core::scan::displace(data, args, field) {
+                return Err("invalid map".into());
+            }
+            rest = next;
+            continue;
+        }
         let op = compile(header[0] as u32, args).ok_or("unsupported CPU pass")?;
         if matches!(&op, Op::Neighborhood(pass) if !pass.matches(data.len())) {
             return Err("image dimensions".into());
@@ -33,7 +49,7 @@ pub fn cpu(data: &mut [u8], chain: &[f64]) -> Result<()> {
     Ok(())
 }
 
-fn program(gl: &Gl, fs: &str, lookup: bool) -> Result<WebGlProgram> {
+fn program(gl: &Gl, fs: &str, lookup: bool, scan: bool) -> Result<WebGlProgram> {
     let p = gl.create_program().ok_or("program")?;
     for (kind, source) in [(Gl::VERTEX_SHADER, VS), (Gl::FRAGMENT_SHADER, fs)] {
         let s = gl.create_shader(kind).ok_or("shader")?;
@@ -56,6 +72,12 @@ fn program(gl: &Gl, fs: &str, lookup: bool) -> Result<WebGlProgram> {
         }
         let loc = gl.get_uniform_location(&p, name).ok_or("sampler")?;
         gl.uniform1i(Some(&loc), unit);
+    }
+    if scan {
+        for (name, unit) in [("field", 2), ("gates", 3)] {
+            let loc = gl.get_uniform_location(&p, name).ok_or("scan sampler")?;
+            gl.uniform1i(Some(&loc), unit);
+        }
     }
     Ok(p)
 }
@@ -198,6 +220,9 @@ impl Device {
         }
         gl.active_texture(Gl::TEXTURE1);
         let (shader, format, rows) = match (id, revision) {
+            (75, 4) if p == [self.width as f64, self.height as f64] => {
+                (include_str!("hard_mix.glsl"), Gl::R8UI, 0)
+            }
             (71, 2) if p == [self.width as f64, self.height as f64, -1., 2.] => {
                 (include_str!("soften.glsl"), Gl::R8UI, 0)
             }
@@ -215,7 +240,7 @@ impl Device {
         let key = (id * 256 + revision) * 2 + u32::from(rows == 1021);
         if let std::collections::btree_map::Entry::Vacant(e) = self.passes.entry(key) {
             e.insert(Pass {
-                program: program(gl, shader, rows != 0)?,
+                program: program(gl, shader, rows != 0, id == 75)?,
                 lookup: if rows == 0 {
                     None
                 } else {

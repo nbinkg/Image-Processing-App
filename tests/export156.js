@@ -9,6 +9,8 @@ import { graph, layer, pack, unpack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 import { mixed, nested, chains, transfers } from "./tone157.js";
 import { chart } from "../scripts/capture/contract141.js";
+import { catalog } from "../app/src/recipes.js";
+import { decodeMix } from "../scripts/capture/mixStock.js";
 const t = performance.now(),
   image = chart(),
   source = png(image, 480, 320),
@@ -18,6 +20,19 @@ const t = performance.now(),
     build: { outDir: "../dist" },
     preview: { host: "127.0.0.1" },
   });
+const scan = (slot) =>
+  structuredClone(
+    catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
+  );
+const ptp = scan("se085599ffd45"),
+  tile = scan("sf3ae420ea708"),
+  fill = scan("s073191f6c9ff"),
+  crease = scan("sa7e8409e4a14");
+const assets = {};
+for (const {
+  params: { Scan },
+} of [ptp, crease, tile, fill])
+  assets[Scan] ??= await decodeMix(Scan.slice(13));
 const cases = [
   [layer(5), layer(6)],
   [layer(6), layer(5)],
@@ -46,6 +61,15 @@ const cases = [
     layer(71),
     layer(6),
   ],
+  [
+    layer(5),
+    tile,
+    layer(6),
+    ptp,
+    layer(4, { Hue: 27, Saturation: 1.09 }),
+    layer(6),
+  ],
+  [layer(5), fill, crease, layer(6)],
 ];
 const rows = [];
 try {
@@ -156,6 +180,8 @@ try {
               ["WebGL2:2", "WASM:4", "WebGL2:14/11"],
               ["WebGL2:14", "WASM:4/11", "WebGL2:6"],
               ["WebGL2:3/71/5", "WASM:72/4/24", "CPU:71", "WebGL2:6"],
+              ["WebGL2:5/75/6", "WASM:44/4", "WebGL2:6"],
+              ["WebGL2:5/75", "WASM:44", "WebGL2:6"],
             ][i - 4],
           );
         }
@@ -176,7 +202,7 @@ try {
           hash,
           sha(png(Buffer.from(visible.split(",")[1], "base64"), 480, 320).data),
         );
-        assert.equal(hash, sha(render(source, g).data));
+        assert.equal(hash, sha(render(source, g, null, assets).data));
         rows.push({ web, i, expected, hash, paths });
       }
       // Separate the sequential download and editor workflows. Start a
@@ -197,6 +223,8 @@ try {
         [72, "Radius", 2.97],
         [71, "Strength", -1],
         [24, "Intensity", 1.08],
+        [44, "Amount", 7],
+        [75, "Mix", 0.65],
       ]) {
         console.log({ web, backend, id });
         await click("[data-key=e" + id + "]");

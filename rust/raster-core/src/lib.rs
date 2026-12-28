@@ -1,6 +1,7 @@
 //! Straight RGBA8 operations. One rounding boundary per graph layer.
 mod curves;
 mod neighborhood;
+pub mod scan;
 pub enum Op {
     Neighborhood(neighborhood::Pass),
     Gradient(Box<[u8; 768]>, f64, f64),

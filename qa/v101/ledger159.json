@@ -1,0 +1,5017 @@
+{
+  "base": "5b7f53410a8341d922e5afc977a487a586ad335d",
+  "baseline": {
+    "id": 52201647529,
+    "head_sha": "5b7f53410a8341d922e5afc977a487a586ad335d",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 65,
+    "html_url": "https://github.com/nbinkg/Image-Processing-App/actions/runs/52201647529",
+    "run_started_at": "2026-12-28T01:21:36Z",
+    "updated_at": "2026-12-28T01:53:07Z"
+  },
+  "default": "JS",
+  "policy": "Opt-in opaque RGBA8 at full scale. Normal 100%, enabled, no mask, no legacy/archive. No new native captures or new full-stack native verdicts.",
+  "identity": {
+    "inputs": 438,
+    "engine": "7dcacfd1ab33a56349963346c54cbf4edf7dd7406721cc027f9b926ca56dd0b3",
+    "rust": "011f200bf6938c0d7e90fde10aa9a4390e86aef70302f2879b76f7193145183d",
+    "wasm": "e8cf3d8167ad225229e8094b61bdafe097d1ed8005b7e93288536084178b3efc",
+    "html": "e7fa0e1c16e7ce6774bf4b47e9b0bafa06203acd49bd141d8952e55f55f47509",
+    "dist": "dcb8ad67dead8ad490bb03cfabf717d43aa16f9fd64b13057ed7b4d67287dc5c",
+    "entries": 368,
+    "worker": "assets/worker-g9yQcO1R.js",
+    "source": {
+      "film": "2dbab011c78149b25f974b85ddf363a48460ef212e94cb922efd1de0bc44bec5",
+      "jpeg": "a3c8fe30e915231c638ff2e1fbc6da07b2f6e741a1aa307774f412d837fa3d7f",
+      "core": "73697e73609835ca7dd00627d198d46c2f7b34cd30914a0445954f2d6f6d96b2",
+      "tone": "18b1dd5c770795220eb78772ea4301adfeee803ff5a7552613885dc989521661",
+      "spatial": "9839d8b3c9100e1a31a652078313c9d15e1e38253ee3f046aa50d0df99c06ac0",
+      "paperStock": "84f78b55ba8aa24fac8f6056de96f1c9de9be904754a7a4739808c33917d90e5",
+      "loadStock": "1d550ae0b51d244e082fe3e18c2b27e31ec8b1afa8bbf2d53d1019df75c6e10a",
+      "risoStock": "41a95e6480cfce7cf4bac161b1d8d55bf44a9e6349cf31b9d415464563deb5d7",
+      "draw": "c28333308a7719bbbd2787d7e245db8dbbf9f509c59cf55943e6b76305434b01",
+      "dither": "52c2529ba179efe0159fb991ee267890fc996db1e6a1adc79eb877e9201e2e75",
+      "blur": "d2f8ab94acbfb7b0b5eeab4fb56a190c7b343aa964fdbe2a878f5e69f02c3aeb",
+      "spec": "5407bb35bc3210e77b60571cf9e6003e0f828c594c842443949c9e348fc4ea2d",
+      "graph": "ae802334a1623f289557e6ba56e46e85b3c587cfd5ed6f677801a311aaf421c9",
+      "render": "2f7661184ee04cebaef2f3d39528fb806edf280577ab22ae51cef573f1014f9a",
+      "recipes": "3cedf1bbab2d997fd23943ef2a5c5bc3bf1f67cbd64437471464b9f0ef22460c",
+      "mixStock": "7b7b6ae5e23067315511ffdd3894e23520195e3406d2449fd5930410a095d863",
+      "loadMix": "34675d3a5ed44d03cb332610f5d7e3c851053c58550ead3140a94ae299166914",
+      "io": "0158719d837f1259cea1e7168c04074d47d13c3a8fc1b286947e3021159da5bf",
+      "worker": "0b5608f899482ecb5af8cc3ff791ea109db8c317e403e8dd43c6f58efc7f65d2",
+      "proxy": "02dea6f1f2d635f5aeb1fa7893b66220e158cbfad7b5b81213e3f7e802f8898e",
+      "accelerate": "bf4e349be3af9a4071a5460814b58e227989d2a65ae10dc18db9dea3ad0b0d7a",
+      "gpu": "a17312a7036aca0a043a436e40a0cd2b2b16c6f0b2fca6c3bb158f84a6aa22aa",
+      "pilot": "52ee5165c21bcb285782e76a66d7fcc0c58a4a28d4c0de23ccf6663f060ccf4b",
+      "scanPass": "c039c0de5a4167c76551addf858e790bf801fb120e468f53cfe203b8de0f1d55"
+    },
+    "rustSource": {
+      "Cargo.lock": "975ee7497d8f3d9fd101247e2e29cf25b0fd4ce48a035bc4ad9b1f3482449417",
+      "Cargo.toml": "7e9b0797fec5906abe81702ae6298c5d45319dd16bd6350dc57cf6de39cd0ae5",
+      "rust-toolchain.toml": "7d9611a374ad9a48a535a61752e593d787918f1af0bbfe233f7f286a0bc42eeb",
+      "scripts/wasm.js": "b8de0ba1e48dc00c08f4d121c526c2b53eede4e349e4398d0ee90227fd0966e3",
+      "rust/raster-core/Cargo.toml": "8e36e1bc0daaaafe0242c33381bd624d1dc925d2509d5ac6b1dd2366b81ea6fe",
+      "rust/raster-core/examples/compare.rs": "c5050be4fea36b4a40d8c2b16de85ceef6cd4ca9c341a61c8c04ad734a4152d8",
+      "rust/raster-core/src/curves.rs": "5e102c37b9236b9b94503ba1ff6ffa00bdd728371f3bf6aa964e66b46677cc7f",
+      "rust/raster-core/src/lib.rs": "f9dafc9b547e2e3f22ed6bdbb4e3f229611cf3af8e9606c0a740cdb0cd4170fc",
+      "rust/raster-core/src/neighborhood.rs": "8b6b154349ac753a8709095cf667540d444e4940681a05c20e4eb772e9ed87a6",
+      "rust/raster-core/src/scan.rs": "38b3fa6df3ae99cc17526adb76d4853e9a67e51d9554f780223c1491e42c4408",
+      "rust/raster-web/Cargo.toml": "df9dee8aeecd6ab8aa4762afba4852f411386fcc5dff05623a65c8d15466d176",
+      "rust/raster-web/src/gradient.glsl": "57e5ec8f2021211e1e46e8f1b2bc160415871a05cc37194d1ea4ae5df7db9be7",
+      "rust/raster-web/src/hard_mix.glsl": "de7e52b5cbdc9bc6843cef44d6c97dcb039cc5d1a6fe298a69a12295309f7b0b",
+      "rust/raster-web/src/levels.glsl": "8f3875fd338452e00a63ae77ffd4bf85c7f728b5d995d7f4f693a1ffaf106fac",
+      "rust/raster-web/src/lib.rs": "a41df0cf6c303fc3e9bb44381d15a3c09f8fcb1f623c11ac1eb6f1907a4363ef",
+      "rust/raster-web/src/matrix.glsl": "eecb3ca25312de69a99368929ed32fd19548301db4804136d5705e2c4297dcbb",
+      "rust/raster-web/src/soften.glsl": "c12f5f97de221cb45f3b65e4678de58fd7e4e7aa67ff5871d58fb220f18f3715",
+      "rust/raster-web/src/sum.glsl": "9c935dcc6be5bd692e79db8fdc9d86fd5ed9ba2036f58242fe162e7c748a774d",
+      "rust/raster-web/src/table.glsl": "4ec80cc7ef7599962780dd1fa17df79f5f8bacefa6a642b26deff000426c2834",
+      "rust/raster-web/src/thresholds.glsl": "99fc76628583fb40b6244f06776571e01dc5827eaaa78285ab3144077b468fa2",
+      "rust/raster-web/src/vertex.glsl": "805bc27d531efbdd6dab050a2213db5fdb5895f29ead0387a3e6330aa6c5ff85"
+    },
+    "recipes": "0e50865d71759c2d29708d5e58f6a411400ab037eca23bd43666ffa1cfe394f8",
+    "controls": "36ec0cd6dcb9d33dd5c7b68089322386c9620fb8bb5d8ea4e27b05d0f0fa67e7",
+    "artifacts": {
+      "app/src/generated/raster_web_bg.wasm": {
+        "sha256": "e8cf3d8167ad225229e8094b61bdafe097d1ed8005b7e93288536084178b3efc",
+        "bytes": 85707
+      },
+      "app/src/generated/raster_web.js": {
+        "sha256": "6e5976ac8609ae039faad6f4769b1b2df8cd07f71cc263e4bfee51f19da90cd3",
+        "bytes": 20424
+      },
+      "Raster.html": {
+        "sha256": "e7fa0e1c16e7ce6774bf4b47e9b0bafa06203acd49bd141d8952e55f55f47509",
+        "bytes": 38215992
+      },
+      "qa/v101/lock.json": {
+        "sha256": "96858404413ce87e0b77fd77a7fcd6677301543ad904371b3fa397b4f46107c9",
+        "bytes": 5044
+      }
+    },
+    "stocks": {
+      "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a": {
+        "path": "app/src/mix/519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a.jpg",
+        "sha256": "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+        "bytes": 1449384,
+        "decoded": "0d05dc64cad2305b10752b3ec923769fac8f60240c3a70b7efc8ffec287568bf",
+        "shape": [
+          2048,
+          2048
+        ],
+        "web": 1,
+        "offline": 1
+      },
+      "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d": {
+        "path": "app/src/mix/9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d.jpg",
+        "sha256": "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+        "bytes": 1977908,
+        "decoded": "f0bf64aef9ffe95cebe97073a381055f6765eb8c47a7de2d0f5909c4866a4d53",
+        "shape": [
+          4240,
+          2832
+        ],
+        "web": 1,
+        "offline": 1
+      },
+      "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175": {
+        "path": "app/src/mix/1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175.jpg",
+        "sha256": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+        "bytes": 2960777,
+        "decoded": "a2706b4963feb56d5c490ce8a17ee9bd94f587bb8248386205b6bcc89dbbfb17",
+        "shape": [
+          1920,
+          1282
+        ],
+        "web": 1,
+        "offline": 1
+      }
+    }
+  },
+  "branches": [
+    {
+      "id": 44,
+      "v": 2,
+      "slot": "9-ui4",
+      "mode": "XY Fill x1 angle 0, paper",
+      "result": "PASS_BACKEND_EXACT WASM, HOLD GPU"
+    },
+    {
+      "id": 44,
+      "v": 3,
+      "slot": "125-ui2",
+      "mode": "XY Fill x1 angle 0, crumpled",
+      "result": "PASS_BACKEND_EXACT WASM, HOLD GPU"
+    },
+    {
+      "id": 75,
+      "v": 4,
+      "slot": "57-ui5",
+      "mode": "Hard Mix RGB Tile x1, Mix 1, flecks",
+      "result": "PASS_BACKEND_EXACT WASM and WebGL2 under budget"
+    },
+    {
+      "id": 75,
+      "v": 4,
+      "slot": "91-ui2",
+      "mode": "Hard Mix RGB Fill x5, Mix 1, flecks",
+      "result": "PASS_BACKEND_EXACT WASM and WebGL2 under budget"
+    }
+  ],
+  "gpu44": [
+    {
+      "name": "disp130-grid",
+      "field": "e6c8adfbfaac444170482d641442bf0d26da5f5fad3ee1ac2638c5cc42cf2092",
+      "js": "02c14c55fdc8daf592c40780f6a4d85f050388f72224a35a4e3b7c2a83755cf2",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+      "changed": 13,
+      "first": [
+        306,
+        31,
+        2,
+        159,
+        158
+      ]
+    },
+    {
+      "name": "crumpled134",
+      "field": "21c24252fb2f7416a042eb1489e17b5d4733b80165be779ef4f15e4d241f3058",
+      "js": "632250c02051db7a6427ef3fc05673d69ffb355515c8c0d4dffe8eebdd3052a4",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+      "changed": 325,
+      "first": [
+        410,
+        10,
+        2,
+        16,
+        17
+      ]
+    }
+  ],
+  "native": {
+    "new": 0,
+    "reused": 73,
+    "priorReceiptLedger": "ledger158.json",
+    "priorStateAndOutputChecked": 59,
+    "stockReceiptMs": 11812.219833,
+    "receipts": [
+      {
+        "name": "disp130-grid",
+        "id": "a0",
+        "source": "3648d179f5e5facbfb8549773c9a95feeafbd99ae7865d68ce8abf67dd76941f",
+        "dimensions": [
+          480,
+          320
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "d7974f4606f15d2d015fa83e944ea8b9e325f6a58860c7f5bc88a99c5208dc37",
+        "state": "f1d190ca0a77f0a7f408b366be88f595add37611e17d5847877f9d555b0276a5",
+        "operator": 44,
+        "revision": 2,
+        "params": {
+          "Map": "Scan",
+          "Scale": 36,
+          "Seed": 5709,
+          "Amount": 0,
+          "Angle": 0,
+          "Scan": "stock:sha256:519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapCurve": [
+            [
+              0,
+              44.64
+            ],
+            [
+              100,
+              58.04
+            ]
+          ]
+        },
+        "stock": "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+        "field": "e6c8adfbfaac444170482d641442bf0d26da5f5fad3ee1ac2638c5cc42cf2092",
+        "rgba": "18aa82b7fb273e22a9528a7fa03f8a3830ac3c7e82d919052d43aa37ad7d2095",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "ROI_EXACT",
+        "mae": 0,
+        "flips": 0,
+        "paths": [
+          "WASM:44"
+        ],
+        "mapBytes": 153600
+      },
+      {
+        "name": "disp130-grid",
+        "id": "a36",
+        "source": "3648d179f5e5facbfb8549773c9a95feeafbd99ae7865d68ce8abf67dd76941f",
+        "dimensions": [
+          480,
+          320
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "af6135c6fb2c4652baa94f05d4923742f2ea3831edaf51fae80d10e56f74319c",
+        "state": "46ec41041f941742974989a1b5a252982b277eab1801e0cb853ac6474a9ff868",
+        "operator": 44,
+        "revision": 2,
+        "params": {
+          "Map": "Scan",
+          "Scale": 36,
+          "Seed": 5709,
+          "Amount": 0.36,
+          "Angle": 0,
+          "Scan": "stock:sha256:519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapCurve": [
+            [
+              0,
+              44.64
+            ],
+            [
+              100,
+              58.04
+            ]
+          ]
+        },
+        "stock": "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+        "field": "e6c8adfbfaac444170482d641442bf0d26da5f5fad3ee1ac2638c5cc42cf2092",
+        "rgba": "02c14c55fdc8daf592c40780f6a4d85f050388f72224a35a4e3b7c2a83755cf2",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.040142746913580246,
+        "flips": 0,
+        "paths": [
+          "WASM:44"
+        ],
+        "mapBytes": 153600
+      },
+      {
+        "name": "disp130-grid",
+        "id": "a108",
+        "source": "3648d179f5e5facbfb8549773c9a95feeafbd99ae7865d68ce8abf67dd76941f",
+        "dimensions": [
+          480,
+          320
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "01a91ff6ae9ba27005772ba55c01e06232281348a4720671bee92c74dd8ad66e",
+        "state": "a081c0721bf73645ee3c59fc950d7e005579081695162e43efb7fe9a2b60f7d9",
+        "operator": 44,
+        "revision": 2,
+        "params": {
+          "Map": "Scan",
+          "Scale": 36,
+          "Seed": 5709,
+          "Amount": 1.08,
+          "Angle": 0,
+          "Scan": "stock:sha256:519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapCurve": [
+            [
+              0,
+              44.64
+            ],
+            [
+              100,
+              58.04
+            ]
+          ]
+        },
+        "stock": "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+        "field": "e6c8adfbfaac444170482d641442bf0d26da5f5fad3ee1ac2638c5cc42cf2092",
+        "rgba": "081b3729262c596d3e7e8f2ad5f9950bbb10a8ad048eadab2d8a68f392b5adf3",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.060792824074074076,
+        "flips": 0,
+        "paths": [
+          "WASM:44"
+        ],
+        "mapBytes": 153600
+      },
+      {
+        "name": "disp130-small",
+        "id": "a36",
+        "source": "0234f3acfe5953b31bcedb8ca599f9d4014ddeb11461e4b82daf813283830b5e",
+        "dimensions": [
+          240,
+          160
+        ],
+        "validXYXY": [
+          0,
+          0,
+          240,
+          84
+        ],
+        "native": "dd82aaea7d4f48f6c94f417007e620e5119cb0d8b79e7ded3fc7522677444bad",
+        "state": "81f2ac12961036d2af51a4b6532e063972cc88cd06ebeba492a346a6508688b4",
+        "operator": 44,
+        "revision": 2,
+        "params": {
+          "Map": "Scan",
+          "Scale": 36,
+          "Seed": 5709,
+          "Amount": 0.36,
+          "Angle": 0,
+          "Scan": "stock:sha256:519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapCurve": [
+            [
+              0,
+              44.64
+            ],
+            [
+              100,
+              58.04
+            ]
+          ]
+        },
+        "stock": "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+        "field": "2088387529ed769a833d59232b72035d530986dc12ca7bbcacd4f19a53cac7a9",
+        "rgba": "dba42e33437c65adef732b6a8319c7621f83101dc44af603fe430ee429bc718f",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.04523809523809524,
+        "flips": 0,
+        "paths": [
+          "WASM:44"
+        ],
+        "mapBytes": 38400
+      },
+      {
+        "name": "disp130-portrait",
+        "id": "a0",
+        "source": "4b459a742feb4f79ff9cab96190ff11b3c2a90664cbb4ca166a86e202db488d8",
+        "dimensions": [
+          400,
+          640
+        ],
+        "validXYXY": [
+          0,
+          0,
+          400,
+          500
+        ],
+        "native": "db681cfbf69be182c870ba124cea4575cfbc484af5965c046032854992b14cad",
+        "state": "62e266d24b08405d433f6a8d3f5511401ee24ef4395a97d7b5e849125d8428b1",
+        "operator": 44,
+        "revision": 2,
+        "params": {
+          "Map": "Scan",
+          "Scale": 36,
+          "Seed": 5709,
+          "Amount": 0,
+          "Angle": 0,
+          "Scan": "stock:sha256:519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapCurve": [
+            [
+              0,
+              44.64
+            ],
+            [
+              100,
+              58.04
+            ]
+          ]
+        },
+        "stock": "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+        "field": "e3c03ed210b080e63350d4cf8ff94ec3116d25d88fbe2823c1d102a07a734834",
+        "rgba": "67976fdc15493b70f3f7f3e6b5983ad7553f473e1c4c7f306b2dbc3537f6a899",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "ROI_EXACT",
+        "mae": 0,
+        "flips": 0,
+        "paths": [
+          "WASM:44"
+        ],
+        "mapBytes": 256000
+      },
+      {
+        "name": "disp130-photo",
+        "id": "a36",
+        "source": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "dimensions": [
+          480,
+          640
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "native": "2110572325b83de611ffafe517b25d0096f323c6ae968821e2b91c8bb71b7f6d",
+        "state": "9b42a7c8ff7b4247384213e7570ffa713cc673039c878c143f74bfafb51ae315",
+        "operator": 44,
+        "revision": 2,
+        "params": {
+          "Map": "Scan",
+          "Scale": 36,
+          "Seed": 5709,
+          "Amount": 0.36,
+          "Angle": 0,
+          "Scan": "stock:sha256:519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapCurve": [
+            [
+              0,
+              44.64
+            ],
+            [
+              100,
+              58.04
+            ]
+          ]
+        },
+        "stock": "519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a",
+        "field": "53df4077e7ea0e2a3549f1ae5fbc9a07464a3f1171c0570e322c6fcb7a775d3b",
+        "rgba": "a88884fe19cde5a2c47c552015de4c547e517fc00a0f4a2af587aa1d6afa8d19",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.029254166666666668,
+        "flips": 0,
+        "paths": [
+          "WASM:44"
+        ],
+        "mapBytes": 307200
+      },
+      {
+        "name": "crumpled134",
+        "id": "chartA",
+        "source": "3648d179f5e5facbfb8549773c9a95feeafbd99ae7865d68ce8abf67dd76941f",
+        "dimensions": [
+          480,
+          320
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "fb9fe670926733ce0aea808ff9ab32fa268361fe962c99c649883b271f1e173f",
+        "state": "ef152314334159cc83bd25099792564d3a20403a8c069f79ffaf970d26711c23",
+        "operator": 44,
+        "revision": 3,
+        "params": {
+          "Map": "Scan",
+          "Scale": 48,
+          "Seed": 27,
+          "Amount": 0.22,
+          "Angle": 0,
+          "Scan": "stock:sha256:9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapCurve": [
+            [
+              0,
+              75
+            ],
+            [
+              100,
+              0
+            ]
+          ],
+          "MapBlur": 3.8
+        },
+        "stock": "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+        "field": "21c24252fb2f7416a042eb1489e17b5d4733b80165be779ef4f15e4d241f3058",
+        "rgba": "632250c02051db7a6427ef3fc05673d69ffb355515c8c0d4dffe8eebdd3052a4",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.17862011316872428,
+        "flips": 0,
+        "paths": [
+          "WASM:44"
+        ],
+        "mapBytes": 153600
+      },
+      {
+        "name": "crumpled134",
+        "id": "chartB",
+        "source": "3648d179f5e5facbfb8549773c9a95feeafbd99ae7865d68ce8abf67dd76941f",
+        "dimensions": [
+          480,
+          320
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "ce62d6083a6a1250e21317a37739890e6455c62f1689aaf989ea887300327599",
+        "state": "46f8dd0df8bae57f68381189c81c7a34f70b8631f7423e67b25c86e912f307bd",
+        "operator": 44,
+        "revision": 3,
+        "params": {
+          "Map": "Scan",
+          "Scale": 48,
+          "Seed": 27,
+          "Amount": 0.22,
+          "Angle": 0,
+          "Scan": "stock:sha256:9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapCurve": [
+            [
+              0,
+              75
+            ],
+            [
+              100,
+              0
+            ]
+          ],
+          "MapBlur": 3.8
+        },
+        "stock": "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+        "field": "21c24252fb2f7416a042eb1489e17b5d4733b80165be779ef4f15e4d241f3058",
+        "rgba": "cb1e9fb8e0fe5010839eee8e9c996b18b66ca924276cbe9caa2161543e3af572",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.19514210390946501,
+        "flips": 0,
+        "paths": [
+          "WASM:44",
+          "CPU:75"
+        ],
+        "mapBytes": 153600
+      },
+      {
+        "name": "crumpled134",
+        "id": "photoA",
+        "source": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "dimensions": [
+          480,
+          640
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "native": "73ebe30e1ee363c7f444135390c70bec0433d81965782e570c47ebf49d9aebc2",
+        "state": "b5c29f03363e0f2a10351bb778ccbb605657ddd3502eddfeaa4d3de4c8347bba",
+        "operator": 44,
+        "revision": 3,
+        "params": {
+          "Map": "Scan",
+          "Scale": 48,
+          "Seed": 27,
+          "Amount": 0.22,
+          "Angle": 0,
+          "Scan": "stock:sha256:9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapCurve": [
+            [
+              0,
+              75
+            ],
+            [
+              100,
+              0
+            ]
+          ],
+          "MapBlur": 3.8
+        },
+        "stock": "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+        "field": "a0509b581024d40cfcae752fc379ecdaeda421918dd52e0d2505073f6b15ffdc",
+        "rgba": "9dc3a37dd56f5b30a08697cf5281b75368a40955bd7d86f939114bdfed1255e0",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.06271805555555555,
+        "flips": 0,
+        "paths": [
+          "WASM:44"
+        ],
+        "mapBytes": 307200
+      },
+      {
+        "name": "crumpled134",
+        "id": "photoB",
+        "source": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "dimensions": [
+          480,
+          640
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "native": "a20bcca81d05c602ff5ae23451d5ded4c9c93f221fa71841c523cf6a441e80f5",
+        "state": "cad9290e446d59e31c0754061af0baa93cb437234c80c45a8f4bf0d41abc05d7",
+        "operator": 44,
+        "revision": 3,
+        "params": {
+          "Map": "Scan",
+          "Scale": 48,
+          "Seed": 27,
+          "Amount": 0.22,
+          "Angle": 0,
+          "Scan": "stock:sha256:9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+          "Fit": "Fill",
+          "Zoom": 1,
+          "MapCurve": [
+            [
+              0,
+              75
+            ],
+            [
+              100,
+              0
+            ]
+          ],
+          "MapBlur": 3.8
+        },
+        "stock": "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d",
+        "field": "a0509b581024d40cfcae752fc379ecdaeda421918dd52e0d2505073f6b15ffdc",
+        "rgba": "28fe39645cf994085445dfcb61c0f0e72056262ad79df1690638c9919404a4a8",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.07366666666666667,
+        "flips": 0,
+        "paths": [
+          "WASM:44",
+          "CPU:75"
+        ],
+        "mapBytes": 307200
+      },
+      {
+        "name": "hard155-57",
+        "id": "57-ui5-chart",
+        "source": "e230ec0e8809f42358a2213f964526ee0484322188f7da854b5c5b257d34beaf",
+        "dimensions": [
+          480,
+          320
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "f4e04b95a7480cbf64551c67a9acc08a80f408626098f1d4d21ef2cea018e894",
+        "state": "ef96462260bce8289c3f28c7c19f99b2c7767614a801b828d2058005b1918afc",
+        "operator": 75,
+        "revision": 4,
+        "params": {
+          "Source": "Scan",
+          "Scale": 35,
+          "Mix": 1,
+          "Low": 0,
+          "High": 1,
+          "Seed": 27,
+          "Scan": "stock:sha256:1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+          "Fit": "Tile",
+          "Zoom": 1,
+          "BlendIf": "Luminance",
+          "UnderLow": 0,
+          "UnderHigh": 1,
+          "Shoulder": 0,
+          "InternalBlend": "Hard Mix",
+          "MixCurve": [
+            [
+              0,
+              0
+            ],
+            [
+              100,
+              100
+            ]
+          ],
+          "Rotation": 0,
+          "Channel": "RGB",
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false,
+          "InvertMatte": false
+        },
+        "stock": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+        "field": "57a0c22b5068260f39447db04456ef6ba7085530e09f9f328099632a911a5cdc",
+        "lut": "6c0e1462c9f2af92508753ebb12a9d11ea3e7d8b83bfd83bb1e0a87f1710d3a8",
+        "rgba": "ab3523a95125febdee8a7c506b3c1c4317bf9cde6a76d6f3dd3b35021bf4d6ea",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.003288966049382716,
+        "flips": 4,
+        "paths": [
+          "WebGL2:75"
+        ],
+        "mapBytes": 629760
+      },
+      {
+        "name": "hard155-57",
+        "id": "57-ui5-photo",
+        "source": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "dimensions": [
+          480,
+          640
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "native": "d8fa7fe08aa4296d5121ce2dd73c8f78122ad3d82b5046d765fa6a24161990fa",
+        "state": "e28bd86aa684ff99e4bd042c769f80ad06917b94aa15bd3082a63c02bbc5ae9c",
+        "operator": 75,
+        "revision": 4,
+        "params": {
+          "Source": "Scan",
+          "Scale": 35,
+          "Mix": 1,
+          "Low": 0,
+          "High": 1,
+          "Seed": 27,
+          "Scan": "stock:sha256:1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+          "Fit": "Tile",
+          "Zoom": 1,
+          "BlendIf": "Luminance",
+          "UnderLow": 0,
+          "UnderHigh": 1,
+          "Shoulder": 0,
+          "InternalBlend": "Hard Mix",
+          "MixCurve": [
+            [
+              0,
+              0
+            ],
+            [
+              100,
+              100
+            ]
+          ],
+          "Rotation": 0,
+          "Channel": "RGB",
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false,
+          "InvertMatte": false
+        },
+        "stock": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+        "field": "a59879efc0e14625e299633e7fe35cd9d6d398a8eb17f6d5c7530c4034f32ac5",
+        "lut": "ab1ae2fa502761a103339b1479bbc9fba9b59ed1d6a2ef32d2803b772eea7870",
+        "rgba": "27aa4e9220c9fd22505f26bc8ecf9710b92cc0c4b2e9c6d8f3af7831b4df0d9f",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.12289583333333333,
+        "flips": 340,
+        "paths": [
+          "WebGL2:75"
+        ],
+        "mapBytes": 1229824
+      },
+      {
+        "name": "hard155-91",
+        "id": "91-ui2-chart",
+        "source": "e230ec0e8809f42358a2213f964526ee0484322188f7da854b5c5b257d34beaf",
+        "dimensions": [
+          480,
+          320
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "native": "18928dc2f7750ba8a55e8d3f7aabfbf18c1b01ccb011dd1d874972cde580c336",
+        "state": "b27c062f06973a6033dc78614ca8142e0514530a68344aefb8fb58a298d24f39",
+        "operator": 75,
+        "revision": 4,
+        "params": {
+          "Source": "Scan",
+          "Scale": 35,
+          "Mix": 1,
+          "Low": 0,
+          "High": 1,
+          "Seed": 27,
+          "Scan": "stock:sha256:1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+          "Fit": "Fill",
+          "Zoom": 5,
+          "BlendIf": "Luminance",
+          "UnderLow": 0,
+          "UnderHigh": 1,
+          "Shoulder": 0,
+          "InternalBlend": "Hard Mix",
+          "MixCurve": [
+            [
+              0,
+              0
+            ],
+            [
+              100,
+              100
+            ]
+          ],
+          "Rotation": 0,
+          "Channel": "RGB",
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false,
+          "InvertMatte": false
+        },
+        "stock": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+        "field": "6b86f054db4eb41dbfadd476a25564c4eb30ae0f316ad1a3ed2861191bb1eaad",
+        "lut": "a07aac44b1f4ace45c1e2b70966ae29bc1489c03cfeb03e1ba84b541f291373b",
+        "rgba": "b93135e99f41cb89dc283f00b8581860d491a35e75537e45e5d928015329e48d",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.07794817386831275,
+        "flips": 90,
+        "paths": [
+          "WebGL2:75"
+        ],
+        "mapBytes": 622592
+      },
+      {
+        "name": "hard155-91",
+        "id": "91-ui2-photo",
+        "source": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "dimensions": [
+          480,
+          640
+        ],
+        "validXYXY": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "native": "8f552cf57ecc00c97d6c5f01863206af8ac808133e9465125a4c12e580818116",
+        "state": "6ee9f4d8c2e42231505ca867830cf26fa44f7adaaf793b81e1e1003cda360cc2",
+        "operator": 75,
+        "revision": 4,
+        "params": {
+          "Source": "Scan",
+          "Scale": 35,
+          "Mix": 1,
+          "Low": 0,
+          "High": 1,
+          "Seed": 27,
+          "Scan": "stock:sha256:1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+          "Fit": "Fill",
+          "Zoom": 5,
+          "BlendIf": "Luminance",
+          "UnderLow": 0,
+          "UnderHigh": 1,
+          "Shoulder": 0,
+          "InternalBlend": "Hard Mix",
+          "MixCurve": [
+            [
+              0,
+              0
+            ],
+            [
+              100,
+              100
+            ]
+          ],
+          "Rotation": 0,
+          "Channel": "RGB",
+          "KeyEnabled": false,
+          "Key": "#00c745",
+          "Tolerance": 0.05,
+          "Softness": 0.1,
+          "Despill": 1,
+          "Matte": false,
+          "InvertMatte": false
+        },
+        "stock": "1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175",
+        "field": "95aec8d67f7a8cdaf6a423902452eb479ff64ab0451655d3c3746b094668f7ac",
+        "lut": "607b811fa8fd12fa31839565de45b95c04868d5723b5c2dee17a5bf81d27d8eb",
+        "rgba": "1b1953af4dd5ec558524618c499b74676dfa0d8edd9603e0dac8fef1e17450e0",
+        "backend": "PASS_BACKEND_EXACT",
+        "nativeScope": "PASS_NATIVE_VISUAL (prior receipt ROI)",
+        "mae": 0.07622083333333333,
+        "flips": 211,
+        "paths": [
+          "WebGL2:75"
+        ],
+        "mapBytes": 1275904
+      }
+    ]
+  },
+  "checks": {
+    "rust": 7,
+    "unit": 321,
+    "priorNeighborhood": 152,
+    "scanChecks": {
+      "wasm": 81,
+      "webgl2": 87,
+      "trace": [
+        {
+          "id": "5/75/6",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 1,
+          "reads": 1,
+          "compiles": 2,
+          "paramsBytes": 49920,
+          "transferBytes": 6808,
+          "wasmFrameCopies": 0,
+          "textureBytes": 6808,
+          "initMs": 0,
+          "mapBytes": 4428,
+          "mapUploads": 2,
+          "mapUploadBytes": 4428,
+          "mapHit": false,
+          "preflightBytes": 13605892,
+          "stockBytes": 60,
+          "mapMs": 0.09999999403953552,
+          "ms": 4.799999997019768
+        },
+        {
+          "id": "44/4/72",
+          "backend": "WASM",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 0,
+          "reads": 0,
+          "compiles": 0,
+          "paramsBytes": 0,
+          "transferBytes": 6808,
+          "wasmFrameCopies": 2,
+          "textureBytes": 0,
+          "initMs": 0,
+          "mapBytes": 851,
+          "mapUploads": 0,
+          "mapUploadBytes": 0,
+          "mapHit": false,
+          "stockBytes": 60,
+          "mapMs": 0.20000000298023224,
+          "mapCopyBytes": 851,
+          "ms": 0.9000000059604645
+        },
+        {
+          "id": 71,
+          "ms": 0.09999999403953552,
+          "backend": "CPU"
+        },
+        {
+          "id": "6",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 1,
+          "reads": 1,
+          "compiles": 0,
+          "paramsBytes": 0,
+          "transferBytes": 6808,
+          "wasmFrameCopies": 0,
+          "textureBytes": 6808,
+          "initMs": 0,
+          "ms": 0.7999999970197678
+        }
+      ]
+    },
+    "previous": {
+      "probes": 235,
+      "admitted": 315,
+      "fallback": 347,
+      "ms": 36939.636416
+    },
+    "worker": {
+      "input": "3e985ab114997b25794c57704b9e05bffb5c4c95eb181daafdb1d6b9adc4084c",
+      "dimensions": [
+        88,
+        67
+      ],
+      "ms": 15235.685207999995,
+      "previous": 112,
+      "total": 121,
+      "summary": {
+        "js": {
+          "CPU": {
+            "chains": 724,
+            "layers": 724,
+            "xy": 14,
+            "mix": 63
+          }
+        },
+        "wasm": {
+          "CPU": {
+            "chains": 514,
+            "layers": 514,
+            "xy": 12,
+            "mix": 61
+          },
+          "WASM": {
+            "chains": 159,
+            "layers": 210,
+            "xy": 2,
+            "mix": 2
+          }
+        },
+        "webgl2": {
+          "CPU": {
+            "chains": 514,
+            "layers": 514,
+            "xy": 12,
+            "mix": 61
+          },
+          "WASM": {
+            "chains": 72,
+            "layers": 75,
+            "xy": 2,
+            "mix": 0
+          },
+          "WebGL2": {
+            "chains": 115,
+            "layers": 135,
+            "xy": 0,
+            "mix": 2
+          }
+        }
+      },
+      "hash": "bf0a91ebd9cf4a0b9364c92c0878d32873a869e00beff0a88a47613f69addf8d",
+      "affected": {
+        "js": {
+          "CPU": {
+            "chains": 264,
+            "layers": 264,
+            "xy": 14,
+            "mix": 63
+          }
+        },
+        "wasm": {
+          "CPU": {
+            "chains": 196,
+            "layers": 196,
+            "xy": 12,
+            "mix": 61
+          },
+          "WASM": {
+            "chains": 53,
+            "layers": 68,
+            "xy": 2,
+            "mix": 2
+          }
+        },
+        "webgl2": {
+          "CPU": {
+            "chains": 196,
+            "layers": 196,
+            "xy": 12,
+            "mix": 61
+          },
+          "WASM": {
+            "chains": 24,
+            "layers": 25,
+            "xy": 2,
+            "mix": 0
+          },
+          "WebGL2": {
+            "chains": 37,
+            "layers": 43,
+            "xy": 0,
+            "mix": 2
+          }
+        }
+      },
+      "affectedCount": 42,
+      "slots": 77,
+      "slotColumns": [
+        "ref",
+        "slot",
+        "operator",
+        "revision",
+        "stockIfUsed"
+      ],
+      "consumers": [
+        [
+          "preset:polaroid transfer",
+          "s2befc29a151f",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:polaroid transfer",
+          "s8d25244b4bae",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:paper towel print",
+          "se085599ffd45",
+          44,
+          2,
+          "stock:sha256:519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a"
+        ],
+        [
+          "preset:paper towel print",
+          "s35143f7801d4",
+          75,
+          4,
+          "stock:sha256:519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a"
+        ],
+        [
+          "preset:paper towel print",
+          "sea0e8c1c3f46",
+          75,
+          4,
+          "stock:sha256:519c6051b7a440b1513af5433c2c4ae7dc74647e4d22d6704d1860e63f7cbf8a"
+        ],
+        [
+          "preset:faded copy",
+          "s85490c7f2701",
+          75,
+          4,
+          "stock:sha256:1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175"
+        ],
+        [
+          "preset:faded copy",
+          "sc9ddd3d989c0",
+          75,
+          4,
+          "stock:sha256:45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c"
+        ],
+        [
+          "preset:receipt scans",
+          "s189308326316",
+          75,
+          6,
+          "stock:sha256:45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c"
+        ],
+        [
+          "preset:receipt scans",
+          "s4f5c52f94d06",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:receipt",
+          "s3a9ff7c68b9e",
+          75,
+          6,
+          "stock:sha256:45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c"
+        ],
+        [
+          "preset:receipt",
+          "s809230a0457d",
+          75,
+          4,
+          "stock:sha256:8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845"
+        ],
+        [
+          "preset:thin paper print",
+          "s38304f0343e4",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:thin paper print",
+          "se8a5d6a0c0b5",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:thin paper print",
+          "sc12ed8dd4336",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:riso print",
+          "sc69b80c4f877",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:riso print",
+          "sf390e396e38a",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:riso print",
+          "s43243017c5b4",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:riso print",
+          "sba209ad476d2",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:riso print",
+          "sfe8edd610211",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:cyanotype",
+          "s3e3b3838ce54",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:vintage poster",
+          "sc111ae7fb1cb",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:pink paint brush",
+          "s3207fa3e0702",
+          44,
+          3,
+          "stock:sha256:2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b"
+        ],
+        [
+          "preset:pink paint brush",
+          "s300d48466bd9",
+          75,
+          5,
+          "stock:sha256:2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b"
+        ],
+        [
+          "preset:pencil drawing",
+          "s8355f3b1b2fd",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:pencil drawing",
+          "s6850e65466bc",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:scribble",
+          "s2dadd61d5e41",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:scribble",
+          "sb044ed4a92ee",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:scribble",
+          "sda3843f191c6",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:pastel",
+          "s7f326426295c",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:pastel",
+          "s03bc3ff741c0",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:spray paint",
+          "s72d9574dd10e",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:old painting",
+          "s840c02ca8d26",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:emulsion lift",
+          "s859884de1cc6",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:emulsion lift",
+          "s00a15e5f7258",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:emulsion lift",
+          "sd27c55d9453c",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:gritty risograph",
+          "sf3ae420ea708",
+          75,
+          4,
+          "stock:sha256:1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175"
+        ],
+        [
+          "preset:smudged scan",
+          "s9a1bf33b0ea6",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:neon split",
+          "s810f8370a42d",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:neon split",
+          "s1e4c90fa61a6",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:polaroid 600",
+          "seb5bbc590072",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:bubble type",
+          "scfaf1030da55",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:bubble type",
+          "s1fbb66507630",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:liquid lines",
+          "s0b5a56615c10",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:damaged jpeg",
+          "sa8b6d05b4c48",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:contour lines",
+          "s772d96f3fae6",
+          75,
+          4,
+          "stock:sha256:45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c"
+        ],
+        [
+          "preset:contour lines",
+          "s97b0f3ed0421",
+          75,
+          4,
+          "stock:sha256:8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845"
+        ],
+        [
+          "preset:scribble frames",
+          "s07e3622ec22b",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:scribble frames",
+          "s7cabb76e4517",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:bvel wave",
+          "se429cbfc28c0",
+          75,
+          4,
+          "stock:sha256:45d1343de7d0945063a1e56336fd4b96d5a181968b3132ebb06d063b2c75f91c"
+        ],
+        [
+          "preset:dot matrix",
+          "s6f967e8e472f",
+          75,
+          4,
+          "stock:sha256:8b6557e2c4897ff90a744125f91c6e9e6afd9fa2e5de9996907fc9748790c845"
+        ],
+        [
+          "preset:dot matrix",
+          "s073191f6c9ff",
+          75,
+          4,
+          "stock:sha256:1775f6e2f8a8797b882c5ec35245de2cb2f878b478ebc0702d9c4ec7114ea175"
+        ],
+        [
+          "preset:tranquil",
+          "sbf3979b914cb",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:wet paper",
+          "s03386dcde637",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:grunge dither",
+          "sece3e156b5af",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:broken glass",
+          "sd81f51acc627",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:broken glass",
+          "sc4e19cc39b5d",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:ghosts",
+          "sdf4d545b3e7f",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:ghosts",
+          "s765921fef228",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:ghosts",
+          "s06d6717048f7",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:ghosts",
+          "sa419afba99a0",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:ghosts",
+          "s208db1fdd9e0",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:kodak gold 200",
+          "sb8f87cffed7f",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:bronze vessel",
+          "s2501b1f700aa",
+          75,
+          4,
+          "stock:sha256:af41349de4b49a36d0eb35dc45e65ba52c647e90ace155f769a11caa9f1025d5"
+        ],
+        [
+          "preset:bronze vessel",
+          "s6d2b20465e78",
+          75,
+          4,
+          "stock:sha256:70b4ef779ecd26794e00b8c6efc2df2b136749cb8f73034cec5ae9fbf309f976"
+        ],
+        [
+          "preset:bronze vessel",
+          "s2a033a8a88a6",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:interlacing",
+          "s5b268bc4bc17",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:crumpled paper",
+          "sa7e8409e4a14",
+          44,
+          3,
+          "stock:sha256:9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d"
+        ],
+        [
+          "preset:crumpled paper",
+          "sd21234c4be32",
+          75,
+          4,
+          "stock:sha256:9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d"
+        ],
+        [
+          "preset:folded paper",
+          "s295f26f0fde5",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:folded paper",
+          "sfe64fc39cff8",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:tracing paper",
+          "s7c7e6b51c85d",
+          75,
+          4,
+          "stock:sha256:af41349de4b49a36d0eb35dc45e65ba52c647e90ace155f769a11caa9f1025d5"
+        ],
+        [
+          "preset:tracing paper",
+          "s3bdfc5d0d269",
+          75,
+          4,
+          "stock:sha256:70b4ef779ecd26794e00b8c6efc2df2b136749cb8f73034cec5ae9fbf309f976"
+        ],
+        [
+          "preset:tv",
+          "s2c72d120eb22",
+          44,
+          1,
+          null
+        ],
+        [
+          "preset:type distreess ii",
+          "s660e20775ffe",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:type distreess ii",
+          "sc364eeba742e",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:type distress i",
+          "sed4a37ffd52e",
+          75,
+          2,
+          null
+        ],
+        [
+          "preset:dry brush",
+          "s010527e83523",
+          75,
+          2,
+          null
+        ]
+      ],
+      "profiles": [
+        {
+          "ref": "preset:polaroid transfer",
+          "hash": "ab37d77a3dd7021c0ac9f1c3ff112ce8d01b14555e9ceabb9c58be138823c67c",
+          "js": [
+            "CPU:16",
+            "CPU:0",
+            "CPU:72",
+            "CPU:49",
+            "CPU:75",
+            "CPU:75",
+            "CPU:55"
+          ],
+          "wasm": [
+            "CPU:16",
+            "CPU:0",
+            "WASM:72",
+            "CPU:49",
+            "CPU:75",
+            "CPU:75",
+            "CPU:55"
+          ],
+          "webgl2": [
+            "CPU:16",
+            "CPU:0",
+            "WASM:72",
+            "CPU:49",
+            "CPU:75",
+            "CPU:75",
+            "CPU:55"
+          ]
+        },
+        {
+          "ref": "preset:paper towel print",
+          "hash": "37e884c469625f35e2e185a5f1efd65f8ca041179e135d4885dcd40557cf1817",
+          "js": [
+            "CPU:72",
+            "CPU:44",
+            "CPU:75",
+            "CPU:75",
+            "CPU:2"
+          ],
+          "wasm": [
+            "WASM:72/44",
+            "CPU:75",
+            "CPU:75",
+            "WASM:2"
+          ],
+          "webgl2": [
+            "WASM:72/44",
+            "CPU:75",
+            "CPU:75",
+            "WebGL2:2"
+          ]
+        },
+        {
+          "ref": "preset:faded copy",
+          "hash": "085e31694f9500f14c0a74d8d475d00e2d9e6ebe9e2aa02f5f9e4b57adcdb8f7",
+          "js": [
+            "CPU:72",
+            "CPU:75",
+            "CPU:30",
+            "CPU:75"
+          ],
+          "wasm": [
+            "WASM:72",
+            "CPU:75",
+            "CPU:30",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "WASM:72",
+            "CPU:75",
+            "CPU:30",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:receipt scans",
+          "hash": "1c46afe2843f209fd678aa141034f4739b4f55b521abfb6d2e22683c6b06583f",
+          "js": [
+            "CPU:2",
+            "CPU:7",
+            "CPU:68",
+            "CPU:75",
+            "CPU:75",
+            "CPU:76",
+            "CPU:30",
+            "CPU:61",
+            "CPU:71",
+            "CPU:57",
+            "CPU:49",
+            "CPU:2",
+            "CPU:63"
+          ],
+          "wasm": [
+            "WASM:2/7",
+            "CPU:68",
+            "CPU:75",
+            "CPU:75",
+            "CPU:76",
+            "CPU:30",
+            "CPU:61",
+            "CPU:71",
+            "CPU:57",
+            "CPU:49",
+            "WASM:2",
+            "CPU:63"
+          ],
+          "webgl2": [
+            "WebGL2:2/7",
+            "CPU:68",
+            "CPU:75",
+            "CPU:75",
+            "CPU:76",
+            "CPU:30",
+            "CPU:61",
+            "CPU:71",
+            "CPU:57",
+            "CPU:49",
+            "WebGL2:2",
+            "CPU:63"
+          ]
+        },
+        {
+          "ref": "preset:receipt",
+          "hash": "4def6499bb583a3defbab9ac26325dbcc92f31b252c4b110f902645ff7ce87c1",
+          "js": [
+            "CPU:68",
+            "CPU:73",
+            "CPU:75",
+            "CPU:75",
+            "CPU:30",
+            "CPU:61",
+            "CPU:71",
+            "CPU:57",
+            "CPU:2"
+          ],
+          "wasm": [
+            "CPU:68",
+            "CPU:73",
+            "CPU:75",
+            "CPU:75",
+            "CPU:30",
+            "CPU:61",
+            "CPU:71",
+            "CPU:57",
+            "WASM:2"
+          ],
+          "webgl2": [
+            "CPU:68",
+            "CPU:73",
+            "CPU:75",
+            "CPU:75",
+            "CPU:30",
+            "CPU:61",
+            "CPU:71",
+            "CPU:57",
+            "WebGL2:2"
+          ]
+        },
+        {
+          "ref": "preset:riso print",
+          "hash": "b19ceb81b2d92218a1030a0fd9e79fae9af1f53b6059a00d68e60105323ec290",
+          "js": [
+            "CPU:2",
+            "CPU:58",
+            "CPU:75",
+            "CPU:49",
+            "CPU:75",
+            "CPU:75",
+            "CPU:1",
+            "CPU:44",
+            "CPU:75",
+            "CPU:2"
+          ],
+          "wasm": [
+            "CPU:2",
+            "CPU:58",
+            "CPU:75",
+            "CPU:49",
+            "CPU:75",
+            "CPU:75",
+            "CPU:1",
+            "CPU:44",
+            "CPU:75",
+            "WASM:2"
+          ],
+          "webgl2": [
+            "CPU:2",
+            "CPU:58",
+            "CPU:75",
+            "CPU:49",
+            "CPU:75",
+            "CPU:75",
+            "CPU:1",
+            "CPU:44",
+            "CPU:75",
+            "WebGL2:2"
+          ]
+        },
+        {
+          "ref": "preset:cyanotype",
+          "hash": "773e93f2416b882382a50eb45dacc18884e3c6c1e777e5bfaf502d64f20280cc",
+          "js": [
+            "CPU:66",
+            "CPU:75",
+            "CPU:76",
+            "CPU:11"
+          ],
+          "wasm": [
+            "CPU:66",
+            "CPU:75",
+            "CPU:76",
+            "WASM:11"
+          ],
+          "webgl2": [
+            "CPU:66",
+            "CPU:75",
+            "CPU:76",
+            "WebGL2:11"
+          ]
+        },
+        {
+          "ref": "preset:vintage poster",
+          "hash": "3f52e22aaa451fb9b5f1a320d5d7de3fc18115704cc255133bb0512a6ab92ca1",
+          "js": [
+            "CPU:75",
+            "CPU:2",
+            "CPU:76",
+            "CPU:30",
+            "CPU:12",
+            "CPU:13"
+          ],
+          "wasm": [
+            "CPU:75",
+            "WASM:2",
+            "CPU:76",
+            "CPU:30",
+            "CPU:12",
+            "CPU:13"
+          ],
+          "webgl2": [
+            "CPU:75",
+            "WebGL2:2",
+            "CPU:76",
+            "CPU:30",
+            "CPU:12",
+            "CPU:13"
+          ]
+        },
+        {
+          "ref": "preset:pink paint brush",
+          "hash": "60aa958c61901f4720d25a1bc604d7d7e13bd31e513fcd9c56fea51ab881d833",
+          "js": [
+            "CPU:44",
+            "CPU:65",
+            "CPU:24",
+            "CPU:11",
+            "CPU:75",
+            "CPU:61"
+          ],
+          "wasm": [
+            "CPU:44",
+            "CPU:65",
+            "WASM:24/11",
+            "CPU:75",
+            "CPU:61"
+          ],
+          "webgl2": [
+            "CPU:44",
+            "CPU:65",
+            "WASM:24",
+            "WebGL2:11",
+            "CPU:75",
+            "CPU:61"
+          ]
+        },
+        {
+          "ref": "preset:pencil drawing",
+          "hash": "8d9754425df5687aa412a5289f4cade4c38c411245ed90a788caba0d45b0594b",
+          "js": [
+            "CPU:2",
+            "CPU:75",
+            "CPU:75",
+            "CPU:58"
+          ],
+          "wasm": [
+            "WASM:2",
+            "CPU:75",
+            "CPU:75",
+            "CPU:58"
+          ],
+          "webgl2": [
+            "WebGL2:2",
+            "CPU:75",
+            "CPU:75",
+            "CPU:58"
+          ]
+        },
+        {
+          "ref": "preset:pastel",
+          "hash": "c4f9a1640ec08ab1a5b524b7d23ffdfb813122eedc797107303c38dd0c19818f",
+          "js": [
+            "CPU:65",
+            "CPU:75",
+            "CPU:75",
+            "CPU:71"
+          ],
+          "wasm": [
+            "CPU:65",
+            "CPU:75",
+            "CPU:75",
+            "CPU:71"
+          ],
+          "webgl2": [
+            "CPU:65",
+            "CPU:75",
+            "CPU:75",
+            "CPU:71"
+          ]
+        },
+        {
+          "ref": "preset:spray paint",
+          "hash": "75541122990264725cc67813e23f4d1b21b9cbdc2570cd5c1bbc1cadf5e29cad",
+          "js": [
+            "CPU:72",
+            "CPU:75",
+            "CPU:11"
+          ],
+          "wasm": [
+            "WASM:72",
+            "CPU:75",
+            "WASM:11"
+          ],
+          "webgl2": [
+            "WASM:72",
+            "CPU:75",
+            "WebGL2:11"
+          ]
+        },
+        {
+          "ref": "preset:old painting",
+          "hash": "47eb5831939e95447284d79f7f05f7ba3333a66e053ea26531f258c6e3a64d8e",
+          "js": [
+            "CPU:66",
+            "CPU:75",
+            "CPU:76",
+            "CPU:11",
+            "CPU:2",
+            "CPU:4",
+            "CPU:59",
+            "CPU:7",
+            "CPU:24",
+            "CPU:7",
+            "CPU:3"
+          ],
+          "wasm": [
+            "CPU:66",
+            "CPU:75",
+            "CPU:76",
+            "WASM:11",
+            "CPU:2",
+            "WASM:4",
+            "CPU:59",
+            "WASM:7/24/7",
+            "WASM:3"
+          ],
+          "webgl2": [
+            "CPU:66",
+            "CPU:75",
+            "CPU:76",
+            "WebGL2:11",
+            "CPU:2",
+            "WASM:4",
+            "CPU:59",
+            "WebGL2:7",
+            "WASM:24",
+            "WebGL2:7",
+            "WebGL2:3"
+          ]
+        },
+        {
+          "ref": "preset:emulsion lift",
+          "hash": "817a074e8c3a54028593d9bf4c0d638010d61545dad6260eab26df91e0b7001c",
+          "js": [
+            "CPU:16",
+            "CPU:0",
+            "CPU:72",
+            "CPU:49",
+            "CPU:44",
+            "CPU:75",
+            "CPU:75",
+            "CPU:55"
+          ],
+          "wasm": [
+            "CPU:16",
+            "CPU:0",
+            "WASM:72",
+            "CPU:49",
+            "CPU:44",
+            "CPU:75",
+            "CPU:75",
+            "CPU:55"
+          ],
+          "webgl2": [
+            "CPU:16",
+            "CPU:0",
+            "WASM:72",
+            "CPU:49",
+            "CPU:44",
+            "CPU:75",
+            "CPU:75",
+            "CPU:55"
+          ]
+        },
+        {
+          "ref": "preset:gritty risograph",
+          "hash": "3e90716ffe54e30e23bb0216d7721749e756786be22a1675e2fd56c7dad8d80f",
+          "js": [
+            "CPU:75",
+            "CPU:11",
+            "CPU:61",
+            "CPU:58",
+            "CPU:55"
+          ],
+          "wasm": [
+            "WASM:75/11",
+            "CPU:61",
+            "CPU:58",
+            "CPU:55"
+          ],
+          "webgl2": [
+            "WebGL2:75/11",
+            "CPU:61",
+            "CPU:58",
+            "CPU:55"
+          ]
+        },
+        {
+          "ref": "preset:neon split",
+          "hash": "7f46dfb872ca513b8afa50b4aac8240ae61daaf28ece373ef57b947d901a42f4",
+          "js": [
+            "CPU:7",
+            "CPU:24",
+            "CPU:76",
+            "CPU:11",
+            "CPU:2",
+            "CPU:75",
+            "CPU:75"
+          ],
+          "wasm": [
+            "CPU:7",
+            "WASM:24",
+            "CPU:76",
+            "WASM:11",
+            "CPU:2",
+            "CPU:75",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "CPU:7",
+            "WASM:24",
+            "CPU:76",
+            "WebGL2:11",
+            "CPU:2",
+            "CPU:75",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:bubble type",
+          "hash": "c2002b2b4a0d15a6e1d4cf3b30b829f686a21383ef6a215011061e237649fa9a",
+          "js": [
+            "CPU:11",
+            "CPU:73",
+            "CPU:43",
+            "CPU:11",
+            "CPU:2",
+            "CPU:75",
+            "CPU:75",
+            "CPU:58"
+          ],
+          "wasm": [
+            "WASM:11",
+            "CPU:73",
+            "CPU:43",
+            "WASM:11/2",
+            "CPU:75",
+            "CPU:75",
+            "CPU:58"
+          ],
+          "webgl2": [
+            "WebGL2:11",
+            "CPU:73",
+            "CPU:43",
+            "WebGL2:11/2",
+            "CPU:75",
+            "CPU:75",
+            "CPU:58"
+          ]
+        },
+        {
+          "ref": "preset:liquid lines",
+          "hash": "8401ce0e9fd908c3c664c8a8246af6940a2101b5925ea6634e70289577d5f267",
+          "js": [
+            "CPU:72",
+            "CPU:13",
+            "CPU:11",
+            "CPU:56",
+            "CPU:75"
+          ],
+          "wasm": [
+            "WASM:72",
+            "CPU:13",
+            "WASM:11",
+            "CPU:56",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "WASM:72",
+            "CPU:13",
+            "WebGL2:11",
+            "CPU:56",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:damaged jpeg",
+          "hash": "6b58f0bf8e5f2f464ae9077b705739b3d2e315db6322aba50c65a35da8417e56",
+          "js": [
+            "CPU:39",
+            "CPU:44",
+            "CPU:2",
+            "CPU:36",
+            "CPU:71"
+          ],
+          "wasm": [
+            "CPU:39",
+            "CPU:44",
+            "WASM:2",
+            "CPU:36",
+            "CPU:71"
+          ],
+          "webgl2": [
+            "CPU:39",
+            "CPU:44",
+            "WebGL2:2",
+            "CPU:36",
+            "CPU:71"
+          ]
+        },
+        {
+          "ref": "preset:contour lines",
+          "hash": "a026b62fbf0605890703d10e7c6e59369cf57047319ef10b10b107c6ba4a0bed",
+          "js": [
+            "CPU:46",
+            "CPU:72",
+            "CPU:13",
+            "CPU:72",
+            "CPU:29",
+            "CPU:27",
+            "CPU:75",
+            "CPU:63",
+            "CPU:75",
+            "CPU:71"
+          ],
+          "wasm": [
+            "CPU:46",
+            "WASM:72",
+            "CPU:13",
+            "WASM:72",
+            "CPU:29",
+            "CPU:27",
+            "CPU:75",
+            "CPU:63",
+            "CPU:75",
+            "CPU:71"
+          ],
+          "webgl2": [
+            "CPU:46",
+            "WASM:72",
+            "CPU:13",
+            "WASM:72",
+            "CPU:29",
+            "CPU:27",
+            "CPU:75",
+            "CPU:63",
+            "CPU:75",
+            "CPU:71"
+          ]
+        },
+        {
+          "ref": "preset:bvel wave",
+          "hash": "b831ffdee94574437c04cbcdcdd3cc47ee9dad5fed0df63851a317d5b7839e48",
+          "js": [
+            "CPU:72",
+            "CPU:76",
+            "CPU:11",
+            "CPU:58",
+            "CPU:72",
+            "CPU:30",
+            "CPU:75",
+            "CPU:56"
+          ],
+          "wasm": [
+            "WASM:72",
+            "CPU:76",
+            "WASM:11",
+            "CPU:58",
+            "WASM:72",
+            "CPU:30",
+            "CPU:75",
+            "CPU:56"
+          ],
+          "webgl2": [
+            "WASM:72",
+            "CPU:76",
+            "WebGL2:11",
+            "CPU:58",
+            "WASM:72",
+            "CPU:30",
+            "CPU:75",
+            "CPU:56"
+          ]
+        },
+        {
+          "ref": "preset:tranquil",
+          "hash": "10ef06a2784cc388305c8502f3e3df84d9400ba5d3a68fc0362e0369bef67c33",
+          "js": [
+            "CPU:2",
+            "CPU:75"
+          ],
+          "wasm": [
+            "WASM:2",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "WebGL2:2",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:wet paper",
+          "hash": "62e1e330f2b24896f7c5ade25fcf2193a469ed02ad98c9587d6760058c5876e8",
+          "js": [
+            "CPU:14",
+            "CPU:2",
+            "CPU:76",
+            "CPU:59",
+            "CPU:75",
+            "CPU:2",
+            "CPU:71",
+            "CPU:58"
+          ],
+          "wasm": [
+            "WASM:14/2",
+            "CPU:76",
+            "CPU:59",
+            "CPU:75",
+            "WASM:2",
+            "CPU:71",
+            "CPU:58"
+          ],
+          "webgl2": [
+            "WebGL2:14/2",
+            "CPU:76",
+            "CPU:59",
+            "CPU:75",
+            "WebGL2:2",
+            "CPU:71",
+            "CPU:58"
+          ]
+        },
+        {
+          "ref": "preset:grunge dither",
+          "hash": "d296be100112c564ca487cade92604db511d59bc995af88cd52dd589e801cbaf",
+          "js": [
+            "CPU:2",
+            "CPU:72",
+            "CPU:75",
+            "CPU:30",
+            "CPU:61"
+          ],
+          "wasm": [
+            "WASM:2/72",
+            "CPU:75",
+            "CPU:30",
+            "CPU:61"
+          ],
+          "webgl2": [
+            "WebGL2:2",
+            "WASM:72",
+            "CPU:75",
+            "CPU:30",
+            "CPU:61"
+          ]
+        },
+        {
+          "ref": "preset:ghosts",
+          "hash": "ff991779d6cb7ac86253ec9280f44032f36cc717046c654e4eafb6be49414fc1",
+          "js": [
+            "CPU:2",
+            "CPU:49",
+            "CPU:25",
+            "CPU:72",
+            "CPU:76",
+            "CPU:75",
+            "CPU:75",
+            "CPU:75",
+            "CPU:75",
+            "CPU:75",
+            "CPU:2",
+            "CPU:72"
+          ],
+          "wasm": [
+            "CPU:2",
+            "CPU:49",
+            "CPU:25",
+            "WASM:72",
+            "CPU:76",
+            "CPU:75",
+            "CPU:75",
+            "CPU:75",
+            "CPU:75",
+            "CPU:75",
+            "WASM:2/72"
+          ],
+          "webgl2": [
+            "CPU:2",
+            "CPU:49",
+            "CPU:25",
+            "WASM:72",
+            "CPU:76",
+            "CPU:75",
+            "CPU:75",
+            "CPU:75",
+            "CPU:75",
+            "CPU:75",
+            "WebGL2:2",
+            "WASM:72"
+          ]
+        },
+        {
+          "ref": "preset:kodak gold 200",
+          "hash": "e4a913c42f0fc6f59265c4b2343c21c1cded5ef9d1b835ac224391eb6a202a8c",
+          "js": [
+            "CPU:25",
+            "CPU:18",
+            "CPU:2",
+            "CPU:20",
+            "CPU:75"
+          ],
+          "wasm": [
+            "CPU:25",
+            "CPU:18",
+            "WASM:2",
+            "CPU:20",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "CPU:25",
+            "CPU:18",
+            "WebGL2:2",
+            "CPU:20",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:bronze vessel",
+          "hash": "88b7da45337f3cee3ff29fcb41c70e8dfac52d89c1a7f8a1ad05cd70e6337c63",
+          "js": [
+            "CPU:59",
+            "CPU:75",
+            "CPU:2",
+            "CPU:75",
+            "CPU:66",
+            "CPU:75",
+            "CPU:11",
+            "CPU:2",
+            "CPU:4",
+            "CPU:7",
+            "CPU:24",
+            "CPU:7",
+            "CPU:2",
+            "CPU:2",
+            "CPU:3"
+          ],
+          "wasm": [
+            "CPU:59",
+            "CPU:75",
+            "CPU:2",
+            "CPU:75",
+            "CPU:66",
+            "CPU:75",
+            "WASM:11",
+            "CPU:2",
+            "WASM:4/7/24/7/2",
+            "CPU:2",
+            "WASM:3"
+          ],
+          "webgl2": [
+            "CPU:59",
+            "CPU:75",
+            "CPU:2",
+            "CPU:75",
+            "CPU:66",
+            "CPU:75",
+            "WebGL2:11",
+            "CPU:2",
+            "WASM:4",
+            "WebGL2:7",
+            "WASM:24",
+            "WebGL2:7/2",
+            "CPU:2",
+            "WebGL2:3"
+          ]
+        },
+        {
+          "ref": "preset:interlacing",
+          "hash": "4ff7e32073444e150167a7a912414fc5bcff46232b55b1ea66cd3e4a1e5beb5d",
+          "js": [
+            "CPU:44",
+            "CPU:71"
+          ],
+          "wasm": [
+            "CPU:44",
+            "CPU:71"
+          ],
+          "webgl2": [
+            "CPU:44",
+            "CPU:71"
+          ]
+        },
+        {
+          "ref": "preset:tracing paper",
+          "hash": "d175a525045d5c0cd3299fe805cf0d844914501d072111daa535642c26343187",
+          "js": [
+            "CPU:65",
+            "CPU:75",
+            "CPU:2",
+            "CPU:75"
+          ],
+          "wasm": [
+            "CPU:65",
+            "CPU:75",
+            "CPU:2",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "CPU:65",
+            "CPU:75",
+            "CPU:2",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:tv",
+          "hash": "addae95fddcf7ce7139f7fa1556f668a2ae3e78509e050cab24209f758bf5142",
+          "js": [
+            "CPU:44",
+            "CPU:39",
+            "CPU:68",
+            "CPU:76",
+            "CPU:31",
+            "CPU:32",
+            "CPU:2",
+            "CPU:71"
+          ],
+          "wasm": [
+            "CPU:44",
+            "CPU:39",
+            "CPU:68",
+            "CPU:76",
+            "CPU:31",
+            "CPU:32",
+            "WASM:2",
+            "CPU:71"
+          ],
+          "webgl2": [
+            "CPU:44",
+            "CPU:39",
+            "CPU:68",
+            "CPU:76",
+            "CPU:31",
+            "CPU:32",
+            "WebGL2:2",
+            "CPU:71"
+          ]
+        },
+        {
+          "ref": "preset:type distreess ii",
+          "hash": "bb3f66b4da62dd8f6dcad65348d87d7878b523f86e7d661997bcc99f6f2640a5",
+          "js": [
+            "CPU:13",
+            "CPU:72",
+            "CPU:75",
+            "CPU:7",
+            "CPU:72",
+            "CPU:2",
+            "CPU:75",
+            "CPU:7",
+            "CPU:14"
+          ],
+          "wasm": [
+            "CPU:13",
+            "WASM:72",
+            "CPU:75",
+            "WASM:7",
+            "CPU:72",
+            "CPU:2",
+            "CPU:75",
+            "WASM:7/14"
+          ],
+          "webgl2": [
+            "CPU:13",
+            "WASM:72",
+            "CPU:75",
+            "WebGL2:7",
+            "CPU:72",
+            "CPU:2",
+            "CPU:75",
+            "WebGL2:7/14"
+          ]
+        },
+        {
+          "ref": "preset:type distress i",
+          "hash": "bc58ad0c55a081a67cd83153c3c2ab6f6500f2115f80f4711bd95516d280f541",
+          "js": [
+            "CPU:13",
+            "CPU:72",
+            "CPU:65",
+            "CPU:2",
+            "CPU:75",
+            "CPU:14"
+          ],
+          "wasm": [
+            "CPU:13",
+            "WASM:72",
+            "CPU:65",
+            "CPU:2",
+            "CPU:75",
+            "WASM:14"
+          ],
+          "webgl2": [
+            "CPU:13",
+            "WASM:72",
+            "CPU:65",
+            "CPU:2",
+            "CPU:75",
+            "WebGL2:14"
+          ]
+        },
+        {
+          "ref": "preset:dry brush",
+          "hash": "d928409780d6c437568ae11c0f7425912c25e860575b2c1112fb6fa26335343d",
+          "js": [
+            "CPU:2",
+            "CPU:72",
+            "CPU:39",
+            "CPU:72",
+            "CPU:39",
+            "CPU:59",
+            "CPU:11",
+            "CPU:68",
+            "CPU:75",
+            "CPU:2",
+            "CPU:55"
+          ],
+          "wasm": [
+            "CPU:2",
+            "WASM:72",
+            "CPU:39",
+            "WASM:72",
+            "CPU:39",
+            "CPU:59",
+            "WASM:11",
+            "CPU:68",
+            "CPU:75",
+            "CPU:2",
+            "CPU:55"
+          ],
+          "webgl2": [
+            "CPU:2",
+            "WASM:72",
+            "CPU:39",
+            "WASM:72",
+            "CPU:39",
+            "CPU:59",
+            "WebGL2:11",
+            "CPU:68",
+            "CPU:75",
+            "CPU:2",
+            "CPU:55"
+          ]
+        },
+        {
+          "ref": "preset:thin paper print",
+          "hash": "8fadc9115e08cec2984ef54173e76674e08a4a45495ac2d88db8d1588f62fae7",
+          "js": [
+            "CPU:76",
+            "CPU:61",
+            "CPU:44",
+            "CPU:75",
+            "CPU:75"
+          ],
+          "wasm": [
+            "CPU:76",
+            "CPU:61",
+            "CPU:44",
+            "CPU:75",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "CPU:76",
+            "CPU:61",
+            "CPU:44",
+            "CPU:75",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:scribble",
+          "hash": "0f45803879e00e56f1ed396e08200804a7eaf6fe78821413bdea4a9071355b1c",
+          "js": [
+            "CPU:65",
+            "CPU:30",
+            "CPU:44",
+            "CPU:44",
+            "CPU:75"
+          ],
+          "wasm": [
+            "CPU:65",
+            "CPU:30",
+            "CPU:44",
+            "CPU:44",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "CPU:65",
+            "CPU:30",
+            "CPU:44",
+            "CPU:44",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:smudged scan",
+          "hash": "91d92820c74d7a9f46d733576b01da485429d6aa5c6874ae887af1af23eb7a84",
+          "js": [
+            "CPU:68",
+            "CPU:68",
+            "CPU:75"
+          ],
+          "wasm": [
+            "CPU:68",
+            "CPU:68",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "CPU:68",
+            "CPU:68",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:polaroid 600",
+          "hash": "62ba9261b58d8134d32891559c4f5cd123e285855d30e5ca6627a9d954cddbd2",
+          "js": [
+            "CPU:68",
+            "CPU:16",
+            "CPU:49",
+            "CPU:75"
+          ],
+          "wasm": [
+            "CPU:68",
+            "CPU:16",
+            "CPU:49",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "CPU:68",
+            "CPU:16",
+            "CPU:49",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:scribble frames",
+          "hash": "314a9ce7515070615ebcf9f4f1294630a47f5b0d84e4c28710f89f66cdf89fa3",
+          "js": [
+            "CPU:49",
+            "CPU:63",
+            "CPU:44",
+            "CPU:65",
+            "CPU:75",
+            "CPU:30"
+          ],
+          "wasm": [
+            "CPU:49",
+            "CPU:63",
+            "CPU:44",
+            "CPU:65",
+            "CPU:75",
+            "CPU:30"
+          ],
+          "webgl2": [
+            "CPU:49",
+            "CPU:63",
+            "CPU:44",
+            "CPU:65",
+            "CPU:75",
+            "CPU:30"
+          ]
+        },
+        {
+          "ref": "preset:dot matrix",
+          "hash": "f64265a5f3bcb438d240177ef3c2c17b2ef8067a73f4525e19415573e95779a1",
+          "js": [
+            "CPU:75",
+            "CPU:43",
+            "CPU:75",
+            "CPU:61"
+          ],
+          "wasm": [
+            "CPU:75",
+            "CPU:43",
+            "WASM:75",
+            "CPU:61"
+          ],
+          "webgl2": [
+            "CPU:75",
+            "CPU:43",
+            "WebGL2:75",
+            "CPU:61"
+          ]
+        },
+        {
+          "ref": "preset:broken glass",
+          "hash": "37598067a85eab6309727a37dfd48b0dabc045e87c644f814c50e83a04196eab",
+          "js": [
+            "CPU:65",
+            "CPU:44",
+            "CPU:75"
+          ],
+          "wasm": [
+            "CPU:65",
+            "CPU:44",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "CPU:65",
+            "CPU:44",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:crumpled paper",
+          "hash": "1d464268b6bc2143871f9353caa749c9dafb0a3d448314b400618fe2fb5cfc3e",
+          "js": [
+            "CPU:44",
+            "CPU:75"
+          ],
+          "wasm": [
+            "WASM:44",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "WASM:44",
+            "CPU:75"
+          ]
+        },
+        {
+          "ref": "preset:folded paper",
+          "hash": "913bf0bd9f1a2552391c2827d92acb7fe6e383a438f25ac661f7e70140e2873f",
+          "js": [
+            "CPU:44",
+            "CPU:61",
+            "CPU:75"
+          ],
+          "wasm": [
+            "CPU:44",
+            "CPU:61",
+            "CPU:75"
+          ],
+          "webgl2": [
+            "CPU:44",
+            "CPU:61",
+            "CPU:75"
+          ]
+        }
+      ]
+    },
+    "node": {
+      "ms": 29369.603291,
+      "count": 121,
+      "oldSaved": [
+        "preset:echo",
+        "preset:pink paint brush",
+        "preset:crumpled paper",
+        "preset:paper towel print",
+        "preset:teal and peach",
+        "teal:original",
+        "raster:bridglanddamnman",
+        "preset:kitsch",
+        "preset:static grain",
+        "preset:faded copy"
+      ],
+      "hard": [
+        "preset:paper towel print",
+        "preset:faded copy",
+        "preset:receipt scans",
+        "preset:receipt",
+        "preset:pink paint brush",
+        "preset:gritty risograph",
+        "preset:contour lines",
+        "preset:bvel wave",
+        "preset:dot matrix",
+        "preset:bronze vessel",
+        "preset:crumpled paper",
+        "preset:tracing paper"
+      ],
+      "proof": "59e1fe9602eb7dde75f9d5a574c1db3842356fe258a1348a76d71f1705f83e09"
+    },
+    "downloads": {
+      "ms": 121341.15462500001,
+      "count": 60,
+      "hash": "b81810b86e15751492039632e88ef807f961f048276a12fb2bad3bfcdf2a040a",
+      "newCases": [
+        [
+          "web",
+          8,
+          "09028c7532aba6291981c5afdd8ced3c2f61164a8d61ce4e313aec797733d2dc",
+          [
+            "WebGL2:5/75/6",
+            "WASM:44/4",
+            "WebGL2:6"
+          ]
+        ],
+        [
+          "web",
+          9,
+          "d88b3ff4679a33612697a57fb3ee973ed0762a1a4dd4646286e2c58d9db8350a",
+          [
+            "WebGL2:5/75",
+            "WASM:44",
+            "WebGL2:6"
+          ]
+        ],
+        [
+          "web",
+          8,
+          "09028c7532aba6291981c5afdd8ced3c2f61164a8d61ce4e313aec797733d2dc",
+          [
+            "WASM:5/75/6",
+            "WASM:44/4",
+            "WASM:6"
+          ]
+        ],
+        [
+          "web",
+          9,
+          "d88b3ff4679a33612697a57fb3ee973ed0762a1a4dd4646286e2c58d9db8350a",
+          [
+            "WASM:5/75",
+            "WASM:44",
+            "WASM:6"
+          ]
+        ],
+        [
+          "web",
+          8,
+          "09028c7532aba6291981c5afdd8ced3c2f61164a8d61ce4e313aec797733d2dc",
+          [
+            "CPU:5",
+            "CPU:75",
+            "CPU:6",
+            "CPU:44",
+            "CPU:4",
+            "CPU:6"
+          ]
+        ],
+        [
+          "web",
+          9,
+          "d88b3ff4679a33612697a57fb3ee973ed0762a1a4dd4646286e2c58d9db8350a",
+          [
+            "CPU:5",
+            "CPU:75",
+            "CPU:44",
+            "CPU:6"
+          ]
+        ],
+        [
+          "offline",
+          8,
+          "09028c7532aba6291981c5afdd8ced3c2f61164a8d61ce4e313aec797733d2dc",
+          [
+            "WebGL2:5/75/6",
+            "WASM:44/4",
+            "WebGL2:6"
+          ]
+        ],
+        [
+          "offline",
+          9,
+          "d88b3ff4679a33612697a57fb3ee973ed0762a1a4dd4646286e2c58d9db8350a",
+          [
+            "WebGL2:5/75",
+            "WASM:44",
+            "WebGL2:6"
+          ]
+        ],
+        [
+          "offline",
+          8,
+          "09028c7532aba6291981c5afdd8ced3c2f61164a8d61ce4e313aec797733d2dc",
+          [
+            "WASM:5/75/6",
+            "WASM:44/4",
+            "WASM:6"
+          ]
+        ],
+        [
+          "offline",
+          9,
+          "d88b3ff4679a33612697a57fb3ee973ed0762a1a4dd4646286e2c58d9db8350a",
+          [
+            "WASM:5/75",
+            "WASM:44",
+            "WASM:6"
+          ]
+        ],
+        [
+          "offline",
+          8,
+          "09028c7532aba6291981c5afdd8ced3c2f61164a8d61ce4e313aec797733d2dc",
+          [
+            "CPU:5",
+            "CPU:75",
+            "CPU:6",
+            "CPU:44",
+            "CPU:4",
+            "CPU:6"
+          ]
+        ],
+        [
+          "offline",
+          9,
+          "d88b3ff4679a33612697a57fb3ee973ed0762a1a4dd4646286e2c58d9db8350a",
+          [
+            "CPU:5",
+            "CPU:75",
+            "CPU:44",
+            "CPU:6"
+          ]
+        ]
+      ]
+    }
+  },
+  "extra": [
+    [
+      "stock 12"
+    ],
+    [
+      "result 38"
+    ],
+    [
+      "export-mime 121"
+    ],
+    [
+      "union 29"
+    ],
+    [
+      "xy 167"
+    ],
+    [
+      "hard 142"
+    ]
+  ],
+  "timings": [
+    [
+      "1",
+      "cargo test --locked -p raster-core",
+      "0",
+      "1.27"
+    ],
+    [
+      "2",
+      "npm ci",
+      "0",
+      "1.0"
+    ],
+    [
+      "3",
+      "npm test",
+      "0",
+      "89.69"
+    ],
+    [
+      "4",
+      "npm run build",
+      "0",
+      "15.3"
+    ],
+    [
+      "5",
+      "node tests/wasm156.js",
+      "0",
+      "1.2"
+    ],
+    [
+      "6",
+      "google-chrome --version",
+      "0",
+      "0.04"
+    ],
+    [
+      "7",
+      "npm run e2e",
+      "0",
+      "22.66"
+    ],
+    [
+      "8",
+      "npm run offline",
+      "0",
+      "21.49"
+    ],
+    [
+      "9",
+      "node tests/editor.js --offline --keys",
+      "0",
+      "5.05"
+    ],
+    [
+      "10",
+      "node tests/editor.js --offline",
+      "0",
+      "15.02"
+    ],
+    [
+      "11",
+      "npm run flows",
+      "0",
+      "3.71"
+    ],
+    [
+      "12",
+      "node tests/flows5.js",
+      "0",
+      "6.63"
+    ],
+    [
+      "13",
+      "node tests/boundaries.js",
+      "0",
+      "4.15"
+    ],
+    [
+      "14",
+      "node tests/watch101.js",
+      "0",
+      "8.17"
+    ],
+    [
+      "15",
+      "node tests/reopen101.js",
+      "0",
+      "9.97"
+    ],
+    [
+      "16",
+      "node tests/crop10.js",
+      "0",
+      "1.65"
+    ],
+    [
+      "17",
+      "node tests/panels5.js",
+      "0",
+      "7.16"
+    ],
+    [
+      "18",
+      "node tests/interactions6.js",
+      "0",
+      "10.92"
+    ],
+    [
+      "19",
+      "node tests/state6.js",
+      "0",
+      "5.04"
+    ],
+    [
+      "20",
+      "npm run qa:full",
+      "0",
+      "934.58"
+    ],
+    [
+      "21",
+      "node scripts/core101.js",
+      "0",
+      "0.14"
+    ],
+    [
+      "22",
+      "node tests/profile8.js",
+      "0",
+      "7.48"
+    ],
+    [
+      "23",
+      "node tests/polish7.js",
+      "0",
+      "3.71"
+    ],
+    [
+      "24",
+      "node tests/night7.js",
+      "0",
+      "7.45"
+    ],
+    [
+      "25",
+      "node tests/scan7.js",
+      "0",
+      "1.66"
+    ],
+    [
+      "26",
+      "node tests/latency7.js",
+      "0",
+      "17.5"
+    ],
+    [
+      "27",
+      "node tests/profile6.js",
+      "0",
+      "70.85"
+    ]
+  ],
+  "bench": [
+    {
+      "k": "xy",
+      "width": 1920,
+      "height": 1080,
+      "backend": "js",
+      "browser": "159.0.8154.113",
+      "source": "f82c1a8278c71c71ab15d999d52a989502953869608f2d94db65c9313ec3b1e8",
+      "graph": "de72ba5a6ac857837831646918ba6e4c4301166dd8760973bbab18fd0570ded7",
+      "rgba": "03f5eadaa3e8365317ea15d1712faecfb3c37323364693abe820e1da5d17acfc",
+      "cold": 962.895583,
+      "first": {
+        "ms": 720.7999999970198,
+        "p": [
+          {
+            "id": 5,
+            "ms": 18.5,
+            "backend": "CPU"
+          },
+          {
+            "id": 44,
+            "ms": 300.5,
+            "backend": "CPU"
+          },
+          {
+            "id": 6,
+            "ms": 200.30000001192093,
+            "backend": "CPU"
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 521.2,
+            "p95": 535.5,
+            "max": 569.6
+          },
+          "worker": {
+            "n": 20,
+            "p50": 511.5,
+            "p95": 527,
+            "max": 561
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 5,
+              "ms": 26.69999998807907,
+              "backend": "CPU"
+            },
+            {
+              "id": 44,
+              "ms": 296.40000000596046,
+              "backend": "CPU"
+            },
+            {
+              "id": 6,
+              "ms": 195.59999999403954,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 206.1,
+            "p95": 211.3,
+            "max": 211.5
+          },
+          "worker": {
+            "n": 20,
+            "p50": 197,
+            "p95": 202.4,
+            "max": 202.4
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 44,
+              "hit": true,
+              "depth": 2
+            },
+            {
+              "id": 6,
+              "ms": 193.09999999403954,
+              "backend": "CPU"
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 851.7,
+        "p95": 859.3,
+        "max": 859.3
+      },
+      "download": {
+        "n": 5,
+        "p50": 250,
+        "p95": 258.16,
+        "max": 258.16
+      },
+      "baselineKiB": 1196208,
+      "peakKiB": 1680848
+    },
+    {
+      "k": "xy",
+      "width": 1920,
+      "height": 1080,
+      "backend": "wasm",
+      "browser": "159.0.8154.113",
+      "source": "f82c1a8278c71c71ab15d999d52a989502953869608f2d94db65c9313ec3b1e8",
+      "graph": "de72ba5a6ac857837831646918ba6e4c4301166dd8760973bbab18fd0570ded7",
+      "rgba": "03f5eadaa3e8365317ea15d1712faecfb3c37323364693abe820e1da5d17acfc",
+      "cold": 697.1728330000005,
+      "first": {
+        "ms": 456.30000001192093,
+        "p": [
+          {
+            "id": "5/44",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 16588800,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 3,
+            "mapBytes": 2073600,
+            "mapUploads": 0,
+            "mapUploadBytes": 0,
+            "mapHit": false,
+            "stockBytes": 16777216,
+            "mapMs": 144.59999999403954,
+            "mapCopyBytes": 2073600,
+            "ms": 248.5
+          },
+          {
+            "id": "6",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 16588800,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 0,
+            "ms": 15
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 88.5,
+            "p95": 91.2,
+            "max": 93.7
+          },
+          "worker": {
+            "n": 20,
+            "p50": 80,
+            "p95": 83.1,
+            "max": 84.8
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": "5/44/6",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "mapBytes": 2073600,
+              "mapUploads": 0,
+              "mapUploadBytes": 0,
+              "mapHit": true,
+              "stockBytes": 16777216,
+              "mapMs": 0,
+              "mapCopyBytes": 2073600,
+              "ms": 79.29999999701977
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 20.1,
+            "p95": 21.5,
+            "max": 27.8
+          },
+          "worker": {
+            "n": 20,
+            "p50": 12,
+            "p95": 13.6,
+            "max": 19.5
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 44,
+              "hit": true,
+              "depth": 2
+            },
+            {
+              "id": "6",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "ms": 10.699999988079071
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 613.9,
+        "p95": 616.8,
+        "max": 616.8
+      },
+      "download": {
+        "n": 5,
+        "p50": 251.31,
+        "p95": 271.91,
+        "max": 271.91
+      },
+      "baselineKiB": 1196192,
+      "peakKiB": 1754704
+    },
+    {
+      "k": "xy",
+      "width": 1920,
+      "height": 1080,
+      "backend": "webgl2",
+      "browser": "159.0.8154.113",
+      "source": "f82c1a8278c71c71ab15d999d52a989502953869608f2d94db65c9313ec3b1e8",
+      "graph": "de72ba5a6ac857837831646918ba6e4c4301166dd8760973bbab18fd0570ded7",
+      "rgba": "03f5eadaa3e8365317ea15d1712faecfb3c37323364693abe820e1da5d17acfc",
+      "cold": 713.4596660000025,
+      "first": {
+        "ms": 471.09999999403954,
+        "p": [
+          {
+            "id": "5",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 1,
+            "paramsBytes": 768,
+            "transferBytes": 16588800,
+            "wasmFrameCopies": 0,
+            "textureBytes": 16588800,
+            "initMs": 6.100000008940697,
+            "ms": 18.399999991059303,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          },
+          {
+            "id": "44",
+            "backend": "WASM",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 16588800,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 0,
+            "mapBytes": 2073600,
+            "mapUploads": 0,
+            "mapUploadBytes": 0,
+            "mapHit": false,
+            "stockBytes": 16777216,
+            "mapMs": 143.20000000298023,
+            "mapCopyBytes": 2073600,
+            "ms": 234.79999999701977
+          },
+          {
+            "id": "6",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 1,
+            "paramsBytes": 49152,
+            "transferBytes": 16588800,
+            "wasmFrameCopies": 0,
+            "textureBytes": 16588800,
+            "initMs": 0,
+            "ms": 18.700000002980232
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 90.9,
+            "p95": 96.4,
+            "max": 96.4
+          },
+          "worker": {
+            "n": 20,
+            "p50": 82.4,
+            "p95": 85.4,
+            "max": 88.8
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": "5",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 768,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "initMs": 0,
+              "ms": 8.400000005960464,
+              "gpuTimer": {
+                "supported": true,
+                "ms": [
+                  0.235833,
+                  0.8085
+                ]
+              }
+            },
+            {
+              "id": "44",
+              "backend": "WASM",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "mapBytes": 2073600,
+              "mapUploads": 0,
+              "mapUploadBytes": 0,
+              "mapHit": true,
+              "stockBytes": 16777216,
+              "mapMs": 0.09999999403953552,
+              "mapCopyBytes": 2073600,
+              "ms": 65.09999999403954
+            },
+            {
+              "id": "6",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "initMs": 0,
+              "ms": 9
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 18.5,
+            "p95": 25.3,
+            "max": 26.3
+          },
+          "worker": {
+            "n": 20,
+            "p50": 9.8,
+            "p95": 16.6,
+            "max": 18.2
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 44,
+              "hit": true,
+              "depth": 2,
+              "gpuTimer": {
+                "supported": true,
+                "ms": [
+                  0.811166
+                ]
+              }
+            },
+            {
+              "id": "6",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 49152,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "initMs": 0,
+              "ms": 7.700000002980232
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 630.1,
+        "p95": 631,
+        "max": 631
+      },
+      "download": {
+        "n": 5,
+        "p50": 248.93,
+        "p95": 258.76,
+        "max": 258.76
+      },
+      "baselineKiB": 1224400,
+      "peakKiB": 1871360
+    },
+    {
+      "k": "xy",
+      "width": 3840,
+      "height": 2160,
+      "backend": "js",
+      "browser": "159.0.8154.113",
+      "source": "04c7568ce1a9b8b47c6fc8c8fbc70e99873fbce883985d2ea343f7f795122a88",
+      "graph": "de72ba5a6ac857837831646918ba6e4c4301166dd8760973bbab18fd0570ded7",
+      "rgba": "beb4f65c642b8b10d9d2f84c2c15850898ae2b29d24e1658f041b6d702c22741",
+      "cold": 2578.142082999999,
+      "first": {
+        "ms": 2082.2999999970198,
+        "p": [
+          {
+            "id": 5,
+            "ms": 70.5,
+            "backend": "CPU"
+          },
+          {
+            "id": 44,
+            "ms": 867.9000000059605,
+            "backend": "CPU"
+          },
+          {
+            "id": 6,
+            "ms": 794.1999999880791,
+            "backend": "CPU"
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 1746.8,
+            "p95": 2042.4,
+            "max": 2054.6
+          },
+          "worker": {
+            "n": 20,
+            "p50": 1737.9,
+            "p95": 2033.6,
+            "max": 2042.3
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 5,
+              "ms": 106.20000000298023,
+              "backend": "CPU"
+            },
+            {
+              "id": 44,
+              "ms": 849.7000000029802,
+              "backend": "CPU"
+            },
+            {
+              "id": 6,
+              "ms": 764.9000000059605,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 789.2,
+            "p95": 822.8,
+            "max": 918.9
+          },
+          "worker": {
+            "n": 20,
+            "p50": 779.6,
+            "p95": 811.4,
+            "max": 908.5
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 44,
+              "hit": true,
+              "depth": 2
+            },
+            {
+              "id": 6,
+              "ms": 808.4000000059605,
+              "backend": "CPU"
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 2618.2,
+        "p95": 2625.8,
+        "max": 2625.8
+      },
+      "download": {
+        "n": 5,
+        "p50": 802.76,
+        "p95": 814.98,
+        "max": 814.98
+      },
+      "baselineKiB": 1193808,
+      "peakKiB": 2114032
+    },
+    {
+      "k": "xy",
+      "width": 3840,
+      "height": 2160,
+      "backend": "wasm",
+      "browser": "159.0.8154.113",
+      "source": "04c7568ce1a9b8b47c6fc8c8fbc70e99873fbce883985d2ea343f7f795122a88",
+      "graph": "de72ba5a6ac857837831646918ba6e4c4301166dd8760973bbab18fd0570ded7",
+      "rgba": "beb4f65c642b8b10d9d2f84c2c15850898ae2b29d24e1658f041b6d702c22741",
+      "cold": 1529.104124999998,
+      "first": {
+        "ms": 1045.2999999970198,
+        "p": [
+          {
+            "id": "5/44",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 3.2000000029802322,
+            "mapBytes": 8294400,
+            "mapUploads": 0,
+            "mapUploadBytes": 0,
+            "mapHit": false,
+            "stockBytes": 16777216,
+            "mapMs": 295.40000000596046,
+            "mapCopyBytes": 8294400,
+            "ms": 638.9000000059605
+          },
+          {
+            "id": "6",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 0,
+            "ms": 49.599999994039536
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 266.9,
+            "p95": 271.5,
+            "max": 292.2
+          },
+          "worker": {
+            "n": 20,
+            "p50": 256.9,
+            "p95": 259.9,
+            "max": 282.9
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": "5/44/6",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "mapBytes": 8294400,
+              "mapUploads": 0,
+              "mapUploadBytes": 0,
+              "mapHit": true,
+              "stockBytes": 16777216,
+              "mapMs": 0,
+              "mapCopyBytes": 8294400,
+              "ms": 253
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 57,
+            "p95": 69.1,
+            "max": 69.5
+          },
+          "worker": {
+            "n": 20,
+            "p50": 46.5,
+            "p95": 56.1,
+            "max": 56.4
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 44,
+              "hit": true,
+              "depth": 2
+            },
+            {
+              "id": "6",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "ms": 46.5
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 1527.6,
+        "p95": 1538.4,
+        "max": 1538.4
+      },
+      "download": {
+        "n": 5,
+        "p50": 779,
+        "p95": 779.92,
+        "max": 779.92
+      },
+      "baselineKiB": 1196048,
+      "peakKiB": 2153424
+    },
+    {
+      "k": "xy",
+      "width": 3840,
+      "height": 2160,
+      "backend": "webgl2",
+      "browser": "159.0.8154.113",
+      "source": "04c7568ce1a9b8b47c6fc8c8fbc70e99873fbce883985d2ea343f7f795122a88",
+      "graph": "de72ba5a6ac857837831646918ba6e4c4301166dd8760973bbab18fd0570ded7",
+      "rgba": "beb4f65c642b8b10d9d2f84c2c15850898ae2b29d24e1658f041b6d702c22741",
+      "cold": 1480.5388340000063,
+      "first": {
+        "ms": 994.7999999970198,
+        "p": [
+          {
+            "id": "5",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 1,
+            "paramsBytes": 768,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 0,
+            "textureBytes": 66355200,
+            "initMs": 5.899999991059303,
+            "ms": 35.1000000089407,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          },
+          {
+            "id": "44",
+            "backend": "WASM",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 0,
+            "mapBytes": 8294400,
+            "mapUploads": 0,
+            "mapUploadBytes": 0,
+            "mapHit": false,
+            "stockBytes": 16777216,
+            "mapMs": 286.5,
+            "mapCopyBytes": 8294400,
+            "ms": 585.4000000059605
+          },
+          {
+            "id": "6",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 1,
+            "paramsBytes": 49152,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 0,
+            "textureBytes": 66355200,
+            "initMs": 0,
+            "ms": 36.599999994039536
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 266.7,
+            "p95": 273.7,
+            "max": 277.3
+          },
+          "worker": {
+            "n": 20,
+            "p50": 255.3,
+            "p95": 262.9,
+            "max": 267.6
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": "5",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 768,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "initMs": 0,
+              "ms": 25,
+              "gpuTimer": {
+                "supported": true,
+                "ms": [
+                  0.910999,
+                  3.608125
+                ]
+              }
+            },
+            {
+              "id": "44",
+              "backend": "WASM",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "mapBytes": 8294400,
+              "mapUploads": 0,
+              "mapUploadBytes": 0,
+              "mapHit": true,
+              "stockBytes": 16777216,
+              "mapMs": 0.09999999403953552,
+              "mapCopyBytes": 8294400,
+              "ms": 201
+            },
+            {
+              "id": "6",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "initMs": 0,
+              "ms": 26.5
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 42.3,
+            "p95": 52.9,
+            "max": 53.6
+          },
+          "worker": {
+            "n": 20,
+            "p50": 32.1,
+            "p95": 41.5,
+            "max": 42
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 44,
+              "hit": true,
+              "depth": 2,
+              "gpuTimer": {
+                "supported": true,
+                "ms": [
+                  3.650791
+                ]
+              }
+            },
+            {
+              "id": "6",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 49152,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "initMs": 0,
+              "ms": 38.19999998807907
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 1555.4,
+        "p95": 1580.7,
+        "max": 1580.7
+      },
+      "download": {
+        "n": 5,
+        "p50": 778.41,
+        "p95": 789.03,
+        "max": 789.03
+      },
+      "baselineKiB": 1223392,
+      "peakKiB": 2526432
+    },
+    {
+      "k": "hard",
+      "width": 1920,
+      "height": 1080,
+      "backend": "js",
+      "browser": "159.0.8154.113",
+      "source": "f82c1a8278c71c71ab15d999d52a989502953869608f2d94db65c9313ec3b1e8",
+      "graph": "c00cb09377e638eede0a61139811d04b24c12c8efe5fea78efe9cf05c59df6b4",
+      "rgba": "3da4514ad50e87af0543d6d923c740b15acc7f98f4c29f02e910ac526ecc6fed",
+      "cold": 896.1619999999998,
+      "first": {
+        "ms": 665.5,
+        "p": [
+          {
+            "id": 5,
+            "ms": 18.69999998807907,
+            "backend": "CPU"
+          },
+          {
+            "id": 75,
+            "ms": 198.29999999701977,
+            "backend": "CPU"
+          },
+          {
+            "id": 6,
+            "ms": 195.40000000596046,
+            "backend": "CPU"
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 432.2,
+            "p95": 441.6,
+            "max": 443.8
+          },
+          "worker": {
+            "n": 20,
+            "p50": 423.5,
+            "p95": 431.6,
+            "max": 434.2
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 5,
+              "ms": 28.299999997019768,
+              "backend": "CPU"
+            },
+            {
+              "id": 75,
+              "ms": 207.29999999701977,
+              "backend": "CPU"
+            },
+            {
+              "id": 6,
+              "ms": 192.40000000596046,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 203.4,
+            "p95": 205.7,
+            "max": 221.5
+          },
+          "worker": {
+            "n": 20,
+            "p50": 194.4,
+            "p95": 195.9,
+            "max": 212.7
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 75,
+              "hit": true,
+              "depth": 2
+            },
+            {
+              "id": 6,
+              "ms": 193,
+              "backend": "CPU"
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 757.6,
+        "p95": 764.4,
+        "max": 764.4
+      },
+      "download": {
+        "n": 5,
+        "p50": 176,
+        "p95": 181.35,
+        "max": 181.35
+      },
+      "baselineKiB": 1199072,
+      "peakKiB": 1785744
+    },
+    {
+      "k": "hard",
+      "width": 1920,
+      "height": 1080,
+      "backend": "wasm",
+      "browser": "159.0.8154.113",
+      "source": "f82c1a8278c71c71ab15d999d52a989502953869608f2d94db65c9313ec3b1e8",
+      "graph": "c00cb09377e638eede0a61139811d04b24c12c8efe5fea78efe9cf05c59df6b4",
+      "rgba": "3da4514ad50e87af0543d6d923c740b15acc7f98f4c29f02e910ac526ecc6fed",
+      "cold": 625.2562499999985,
+      "first": {
+        "ms": 386.80000001192093,
+        "p": [
+          {
+            "id": "5/75",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 16588800,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 3.2000000029802322,
+            "mapBytes": 8469504,
+            "mapUploads": 0,
+            "mapUploadBytes": 0,
+            "mapHit": false,
+            "preflightBytes": 73197568,
+            "stockBytes": 9845760,
+            "mapMs": 81.5,
+            "mapCopyBytes": 8469504,
+            "ms": 112
+          },
+          {
+            "id": "6",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 16588800,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 0,
+            "ms": 21.899999991059303
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 35.1,
+            "p95": 36.7,
+            "max": 42.2
+          },
+          "worker": {
+            "n": 20,
+            "p50": 27.7,
+            "p95": 28.6,
+            "max": 34.2
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": "5/75/6",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "mapBytes": 8469504,
+              "mapUploads": 0,
+              "mapUploadBytes": 0,
+              "mapHit": true,
+              "preflightBytes": 73197568,
+              "stockBytes": 9845760,
+              "mapMs": 0,
+              "mapCopyBytes": 8469504,
+              "ms": 27
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 27.4,
+            "p95": 29.5,
+            "max": 35.4
+          },
+          "worker": {
+            "n": 20,
+            "p50": 19.4,
+            "p95": 20.3,
+            "max": 27.6
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 75,
+              "hit": true,
+              "depth": 2
+            },
+            {
+              "id": "6",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "ms": 17.799999997019768
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 471.8,
+        "p95": 477,
+        "max": 477
+      },
+      "download": {
+        "n": 5,
+        "p50": 175.96,
+        "p95": 183.47,
+        "max": 183.47
+      },
+      "baselineKiB": 1194832,
+      "peakKiB": 1870048
+    },
+    {
+      "k": "hard",
+      "width": 1920,
+      "height": 1080,
+      "backend": "webgl2",
+      "browser": "159.0.8154.113",
+      "source": "f82c1a8278c71c71ab15d999d52a989502953869608f2d94db65c9313ec3b1e8",
+      "graph": "c00cb09377e638eede0a61139811d04b24c12c8efe5fea78efe9cf05c59df6b4",
+      "rgba": "3da4514ad50e87af0543d6d923c740b15acc7f98f4c29f02e910ac526ecc6fed",
+      "cold": 580.3417499999996,
+      "first": {
+        "ms": 344.40000000596046,
+        "p": [
+          {
+            "id": "5/75/6",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 3,
+            "paramsBytes": 49920,
+            "transferBytes": 16588800,
+            "wasmFrameCopies": 0,
+            "textureBytes": 16588800,
+            "initMs": 5.800000011920929,
+            "mapBytes": 8469504,
+            "mapUploads": 2,
+            "mapUploadBytes": 8469504,
+            "mapHit": false,
+            "preflightBytes": 73197568,
+            "stockBytes": 9845760,
+            "mapMs": 81.80000001192093,
+            "ms": 102.29999999701977,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 18.3,
+            "p95": 20.4,
+            "max": 22.2
+          },
+          "worker": {
+            "n": 20,
+            "p50": 10.7,
+            "p95": 12.5,
+            "max": 12.8
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": "5/75/6",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 768,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "initMs": 0,
+              "mapBytes": 8469504,
+              "mapUploads": 0,
+              "mapUploadBytes": 0,
+              "mapHit": true,
+              "preflightBytes": 73197568,
+              "stockBytes": 9845760,
+              "mapMs": 0,
+              "ms": 10.599999994039536,
+              "gpuTimer": {
+                "supported": true,
+                "ms": [
+                  1.182166
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 18.6,
+            "p95": 20.8,
+            "max": 22.6
+          },
+          "worker": {
+            "n": 20,
+            "p50": 10.4,
+            "p95": 13.5,
+            "max": 13.8
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": "5/75/6",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 49152,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "initMs": 0,
+              "mapBytes": 8469504,
+              "mapUploads": 0,
+              "mapUploadBytes": 0,
+              "mapHit": true,
+              "preflightBytes": 73197568,
+              "stockBytes": 9845760,
+              "mapMs": 0,
+              "ms": 8,
+              "gpuTimer": {
+                "supported": true,
+                "ms": [
+                  1.147958
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 451.8,
+        "p95": 455.6,
+        "max": 455.6
+      },
+      "download": {
+        "n": 5,
+        "p50": 174.81,
+        "p95": 203.35,
+        "max": 203.35
+      },
+      "baselineKiB": 1220704,
+      "peakKiB": 1805728
+    },
+    {
+      "k": "hard",
+      "width": 3840,
+      "height": 2160,
+      "backend": "js",
+      "browser": "159.0.8154.113",
+      "source": "04c7568ce1a9b8b47c6fc8c8fbc70e99873fbce883985d2ea343f7f795122a88",
+      "graph": "c00cb09377e638eede0a61139811d04b24c12c8efe5fea78efe9cf05c59df6b4",
+      "rgba": "d46e44cdf8876b0cb5dfb3b0f3d365140798a653429f9fdef3ed1e75e9f3cea3",
+      "cold": 2466.3562079999974,
+      "first": {
+        "ms": 2001.699999988079,
+        "p": [
+          {
+            "id": 5,
+            "ms": 66.70000000298023,
+            "backend": "CPU"
+          },
+          {
+            "id": 75,
+            "ms": 778.2999999970198,
+            "backend": "CPU"
+          },
+          {
+            "id": 6,
+            "ms": 774.2000000029802,
+            "backend": "CPU"
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 1742.3,
+            "p95": 1775.7,
+            "max": 1788.5
+          },
+          "worker": {
+            "n": 20,
+            "p50": 1732.4,
+            "p95": 1766.3,
+            "max": 1778.9
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 5,
+              "ms": 104.80000001192093,
+              "backend": "CPU"
+            },
+            {
+              "id": 75,
+              "ms": 834.5,
+              "backend": "CPU"
+            },
+            {
+              "id": 6,
+              "ms": 785.0999999940395,
+              "backend": "CPU"
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 764.1,
+            "p95": 801.2,
+            "max": 893.8
+          },
+          "worker": {
+            "n": 20,
+            "p50": 755,
+            "p95": 791.9,
+            "max": 884.9
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 75,
+              "hit": true,
+              "depth": 2
+            },
+            {
+              "id": 6,
+              "ms": 768.5,
+              "backend": "CPU"
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 2354.9,
+        "p95": 2377.4,
+        "max": 2377.4
+      },
+      "download": {
+        "n": 5,
+        "p50": 501.32,
+        "p95": 507.35,
+        "max": 507.35
+      },
+      "baselineKiB": 1196320,
+      "peakKiB": 2131840
+    },
+    {
+      "k": "hard",
+      "width": 3840,
+      "height": 2160,
+      "backend": "wasm",
+      "browser": "159.0.8154.113",
+      "source": "04c7568ce1a9b8b47c6fc8c8fbc70e99873fbce883985d2ea343f7f795122a88",
+      "graph": "c00cb09377e638eede0a61139811d04b24c12c8efe5fea78efe9cf05c59df6b4",
+      "rgba": "d46e44cdf8876b0cb5dfb3b0f3d365140798a653429f9fdef3ed1e75e9f3cea3",
+      "cold": 1314.066875000004,
+      "first": {
+        "ms": 859.0999999940395,
+        "p": [
+          {
+            "id": "5/75",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 3,
+            "mapBytes": 33902592,
+            "mapUploads": 0,
+            "mapUploadBytes": 0,
+            "mapHit": false,
+            "preflightBytes": 222496768,
+            "stockBytes": 9845760,
+            "mapMs": 299.6000000089407,
+            "mapCopyBytes": 33902592,
+            "ms": 417.8999999910593
+          },
+          {
+            "id": "6",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 0,
+            "ms": 67.5
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 107.1,
+            "p95": 112.1,
+            "max": 116.1
+          },
+          "worker": {
+            "n": 20,
+            "p50": 98.2,
+            "p95": 103.1,
+            "max": 108.2
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": "5/75/6",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "mapBytes": 33902592,
+              "mapUploads": 0,
+              "mapUploadBytes": 0,
+              "mapHit": true,
+              "preflightBytes": 222496768,
+              "stockBytes": 9845760,
+              "mapMs": 0,
+              "mapCopyBytes": 33902592,
+              "ms": 94.40000000596046
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 73.7,
+            "p95": 81.5,
+            "max": 83.2
+          },
+          "worker": {
+            "n": 20,
+            "p50": 65,
+            "p95": 73.7,
+            "max": 74.3
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 75,
+              "hit": true,
+              "depth": 2
+            },
+            {
+              "id": "6",
+              "backend": "WASM",
+              "renderer": "",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "ms": 61.3999999910593
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 1232.7,
+        "p95": 1234.9,
+        "max": 1234.9
+      },
+      "download": {
+        "n": 5,
+        "p50": 497.38,
+        "p95": 505.3,
+        "max": 505.3
+      },
+      "baselineKiB": 1197648,
+      "peakKiB": 2408176
+    },
+    {
+      "k": "hard",
+      "width": 3840,
+      "height": 2160,
+      "backend": "webgl2",
+      "browser": "159.0.8154.113",
+      "source": "04c7568ce1a9b8b47c6fc8c8fbc70e99873fbce883985d2ea343f7f795122a88",
+      "graph": "c00cb09377e638eede0a61139811d04b24c12c8efe5fea78efe9cf05c59df6b4",
+      "rgba": "d46e44cdf8876b0cb5dfb3b0f3d365140798a653429f9fdef3ed1e75e9f3cea3",
+      "cold": 1297.03125,
+      "first": {
+        "ms": 825.8999999910593,
+        "p": [
+          {
+            "id": "5",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 1,
+            "paramsBytes": 768,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 0,
+            "textureBytes": 66355200,
+            "initMs": 5.700000002980232,
+            "ms": 32.1000000089407,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          },
+          {
+            "id": "75",
+            "backend": "WASM",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 0,
+            "mapBytes": 33902592,
+            "mapUploads": 0,
+            "mapUploadBytes": 0,
+            "mapHit": false,
+            "preflightBytes": 222496768,
+            "stockBytes": 9845760,
+            "mapMs": 302.29999999701977,
+            "mapCopyBytes": 33902592,
+            "ms": 375.3999999910593
+          },
+          {
+            "id": "6",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 1,
+            "paramsBytes": 49152,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 0,
+            "textureBytes": 66355200,
+            "initMs": 0,
+            "ms": 36.400000005960464
+          }
+        ],
+        "draft": false
+      },
+      "edits": [
+        {
+          "field": "Red",
+          "frame": {
+            "n": 20,
+            "p50": 95.8,
+            "p95": 100.1,
+            "max": 101.5
+          },
+          "worker": {
+            "n": 20,
+            "p50": 86.5,
+            "p95": 89.6,
+            "max": 92.1
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": "5",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 768,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "initMs": 0,
+              "ms": 23.5,
+              "gpuTimer": {
+                "supported": true,
+                "ms": [
+                  0.903458,
+                  3.204124
+                ]
+              }
+            },
+            {
+              "id": "75",
+              "backend": "WASM",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "mapBytes": 33902592,
+              "mapUploads": 0,
+              "mapUploadBytes": 0,
+              "mapHit": true,
+              "preflightBytes": 222496768,
+              "stockBytes": 9845760,
+              "mapMs": 0.10000000894069672,
+              "mapCopyBytes": 33902592,
+              "ms": 33.400000005960464
+            },
+            {
+              "id": "6",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "initMs": 0,
+              "ms": 25.899999991059303
+            }
+          ]
+        },
+        {
+          "field": "RR",
+          "frame": {
+            "n": 20,
+            "p50": 39.4,
+            "p95": 48.3,
+            "max": 51.7
+          },
+          "worker": {
+            "n": 20,
+            "p50": 30.4,
+            "p95": 38.9,
+            "max": 41.4
+          },
+          "cacheHits": 0,
+          "samplePath": [
+            {
+              "id": 75,
+              "hit": true,
+              "depth": 2,
+              "gpuTimer": {
+                "supported": true,
+                "ms": [
+                  3.194166
+                ]
+              }
+            },
+            {
+              "id": "6",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 49152,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "initMs": 0,
+              "ms": 29.099999994039536
+            }
+          ]
+        }
+      ],
+      "uncached": {
+        "n": 3,
+        "p50": 1217.7,
+        "p95": 1222,
+        "max": 1222
+      },
+      "download": {
+        "n": 5,
+        "p50": 500.28,
+        "p95": 507.18,
+        "max": 507.18
+      },
+      "baselineKiB": 1222576,
+      "peakKiB": 2705360
+    }
+  ]
+}

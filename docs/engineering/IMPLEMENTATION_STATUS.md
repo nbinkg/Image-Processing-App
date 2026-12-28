@@ -205,3 +205,7 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP158 · Neighborhood kernels
 
 [Báo cáo](../../qa/v101/capture158.md) · [Ledger](../../qa/v101/ledger158.json). JS mặc định. Opt-in WASM #72 v2, #71 v2 âm và #24 v4 có giới hạn theo nhánh. WebGL2 chỉ thêm #71 đục ở −1/1/2 (Strength/Threshold/Radius). Worker khớp JS trên 112 graph, gồm 74 preset thuộc wave. Đã kiểm 48 PNG và 27/27 lệnh local. Cache trước lớp đang chỉnh giảm p50 sửa cuối WASM ở graph CAP157 UHD từ 145,3 xuống 26,9 ms. Mở lạnh graph mới chậm hơn JS. GPU Gaussian HOLD, chưa kiểm thiết bị thứ hai.
+
+## CAP159 · Stock Scan
+
+[Report](../../qa/v101/capture159.md) · [Ledger](../../qa/v101/ledger159.json). M3 Max, Chrome 159. Truyền cùng bitmap đã resolve cho executor. #44 XY v2/v3 có WASM, GPU HOLD. #75 v4 Hard Mix có WASM và WebGL2 giới hạn theo stock và UV. 1080p chạy GPU liền đoạn, 4K chuyển riêng #75 sang WASM theo trần 96 MiB. JS mặc định. 121 graph Worker khớp RGBA gồm 42 preset liên quan, 60 PNG web/offline và 30 kết quả lịch sử. Checkout sạch qua 27/27 lệnh local. 14 đối chứng stock và 59 đối chứng cũ được replay ngoài checkout. Không đổi golden.

@@ -7,6 +7,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import { sha } from "../scripts/capture/paper.js";
 import { layer, graph, mask } from "../app/src/graph.js";
+import { scanChecks } from "./scans159.js";
 import { catalog } from "../app/src/recipes.js";
 import { supports, pilot, wasmChain } from "../app/src/pilot.js";
 import { blur } from "../app/src/blur.js";
@@ -522,9 +523,12 @@ try {
   }
   if (process.argv.includes("--union")) {
     const at = performance.now();
-    report.union = await workerUnion(page, [
-      ...new Set(report.consumers.map((c) => c.ref)),
-    ]);
+    report.scans = await page.evaluate(scanChecks, "webgl2");
+    const refs = new Set(report.consumers.map((c) => c.ref));
+    for (const { ref, node } of catalog)
+      if (node.layers.some((l) => l.enabled && (l.id === 44 || l.id === 75)))
+        refs.add(ref);
+    report.union = await workerUnion(page, [...refs]);
     report.union.ms = performance.now() - at;
   }
   report.ms = performance.now() - start;

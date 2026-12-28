@@ -331,3 +331,7 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP158 · Gaussian, Blur/Sharp và Bloom
 
 [Bằng chứng](../../../../qa/v101/capture158.md). Đã kiểm backend tùy chọn trên 74 preset liên quan và 112 preset khi gộp CAP157, 48 PNG web/offline, 27/27 bước local. Gaussian v2 và Bloom v4 dùng WASM theo nhánh. Blur/Sharp v2 có shader cho Strength −1, Threshold 1, Radius 2 trên ảnh đục. GPU Gaussian HOLD do sai 3 byte trên M3 Max. Không đổi mặc định hoặc nâng mức nghiệm thu native của preset.
+
+## CAP159 · Displacement và Layer Mix với stock
+
+[Đối chứng](../../../../qa/v101/capture159.md) · [Ledger](../../../../qa/v101/ledger159.json). Từ `5b7f534`, giữ JS mặc định. WASM chạy #44 XY v2/v3 ở hai stock đã kiểm. Hard Mix #75 v4 Tile ×1 và Fill ×5 có WASM và WebGL2 trong ngân sách bộ nhớ. Không đổi preset, revision hay tệp stock. GPU #44 HOLD do lệch 13 và 325 byte trên hai chart. Không mở phạm vi nghiệm thu native. Đã kiểm 42 preset bị ảnh hưởng trong 121 đồ thị Worker, 60 lượt tải PNG, 27/27 bước local và 73 PNG tham chiếu cũ. CI #65 thành công trên baseline.

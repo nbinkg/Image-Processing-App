@@ -1,4 +1,5 @@
 // Opt-in only. No backend state in serialized layers or in the recipe resolver.
+import { scanPass, fieldCache } from "./scanPass.js";
 import { gradient } from "./tone.js";
 import { operatorFlags } from "./graph.js";
 import { Device, cpu, initSync } from "./generated/raster_web.js";
@@ -21,7 +22,7 @@ const matrix = [
 const limit = 12 * 1024 * 1024;
 export function supports(
   l,
-  { width, height, max, format = "RGBA8", opaque = true, ratio = 1 },
+  { width, height, max, format = "RGBA8", opaque = true, ratio = 1, assets },
 ) {
   if (
     !opaque ||
@@ -45,6 +46,8 @@ export function supports(
   const p = l.params,
     id = l.id,
     revision = l.operatorVersion ?? 1;
+  if (ratio === 1 && typeof WeakRef === "function" && (id === 44 || id === 75))
+    return scanPass(l, width, height, assets, max);
   if (
     ratio === 1 &&
     id === 71 &&
@@ -286,7 +289,15 @@ export function wasmChain(data, passes) {
     at += values.length;
   }
   const out = data.slice();
-  cpu(new Uint8Array(out.buffer, out.byteOffset, out.byteLength), chain);
+  const fields = passes.filter((p) => p.field);
+  if (fields.length > 1) throw Error("one field per WASM segment");
+  const scan = fields[0];
+  cpu(
+    new Uint8Array(out.buffer, out.byteOffset, out.byteLength),
+    chain,
+    scan?.field ?? new Uint8Array(),
+    scan?.gates ?? new Uint8Array(),
+  );
   return out;
 }
 let moduleReady;
@@ -302,8 +313,49 @@ export function pilot(mode) {
     failed = false,
     pending = [],
     max = 16384;
-  const times = [];
+  const times = [],
+    prepare = fieldCache();
+  // Units 2 and 3 are private to this executor. The device only flips
+  // the image pair on unit 0 and owns the point tables on unit 1.
+  let resident;
+  function releaseScan() {
+    if (!resident) return;
+    for (const texture of resident.textures) gl.deleteTexture(texture);
+    resident = null;
+  }
+  function bindScan(p, width, height, stats) {
+    if (resident?.key.deref() === p.field) return;
+    releaseScan();
+    resident = { key: new WeakRef(p.field), width, height, textures: [] };
+    for (const [unit, w, h, bytes] of [
+      [2, width, height, p.field],
+      [3, 256, p.gates.length / 1024, p.gates],
+    ]) {
+      const tex = gl.createTexture();
+      if (!tex) throw Error("scan allocation");
+      resident.textures.push(tex);
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      for (const key of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER])
+        gl.texParameteri(gl.TEXTURE_2D, key, gl.NEAREST);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA8UI,
+        w,
+        h,
+        0,
+        gl.RGBA_INTEGER,
+        gl.UNSIGNED_BYTE,
+        bytes,
+      );
+      stats.mapUploads++;
+      stats.mapUploadBytes += bytes.byteLength;
+    }
+    gl.activeTexture(gl.TEXTURE0);
+  }
   function invalidate() {
+    releaseScan();
     device?.free();
     device = null;
     epoch++;
@@ -336,33 +388,52 @@ export function pilot(mode) {
       poll();
       return { supported: !!timer, ms: times.splice(0) };
     },
-    begin() {
+    begin(assets) {
+      if (!assets || !Object.keys(assets).length) {
+        prepare.release();
+        releaseScan();
+      }
       failed = false;
       if (gl?.isContextLost()) invalidate();
       poll();
     },
-    run(list, index, data, width, height, profile, ratio, active) {
+    run(list, index, data, width, height, profile, ratio, active, assets) {
       if (failed) return null;
+      if (resident && (resident.width !== width || resident.height !== height))
+        releaseScan();
       const passes = [];
-      let useGL;
+      let useGL,
+        hasField = false,
+        fieldBytes = 0;
+      const t = performance.now();
       for (let i = index; i < list.length; i++) {
-        const op = supports(list[i], { width, height, max, ratio });
+        const op = supports(list[i], { width, height, max, ratio, assets });
         if (!op) break;
-        const eligible = gpu && !op.wasmOnly;
+        const eligible =
+          gpu &&
+          !op.wasmOnly &&
+          (!op.scan || op.budget + fieldBytes <= 96 * 1024 * 1024);
         // Keep the preceding result for tail edits, without splitting GPU runs.
         if (
           passes.length &&
           (useGL !== eligible || (!useGL && active && list[i].uid === active))
         )
           break;
+        if (op.scan) {
+          if (!eligible && hasField) break;
+          hasField = true;
+          if (eligible) {
+            op.preflight = op.budget + fieldBytes;
+            fieldBytes += op.fieldBudget;
+          }
+        }
         useGL = eligible;
         passes.push(op);
       }
       if (!passes.length) return null;
       for (let i = 3; i < data.length; i += 4) if (data[i] !== 255) return null;
       let q;
-      const t = performance.now(),
-        n = data.byteLength;
+      const n = data.byteLength;
       const stats = {
         id: passes.map((p) => p.id).join("/"),
         backend: useGL ? "WebGL2" : "WASM",
@@ -379,6 +450,26 @@ export function pilot(mode) {
       api.initMs = 0;
       try {
         if (api.error) throw Error(api.error);
+        if (hasField) {
+          Object.assign(stats, {
+            mapBytes: 0,
+            mapUploads: 0,
+            mapUploadBytes: 0,
+            mapHit: true,
+          });
+          const start = performance.now();
+          for (const op of passes)
+            if (op.scan) {
+              if (!prepare(op)) return null;
+              if (resident && resident.key.deref() !== op.field) releaseScan();
+              stats.mapHit &&= op.mapHit;
+              stats.preflightBytes = op.preflight ?? op.budget;
+              stats.stockBytes = op.scan.data.byteLength;
+              stats.mapBytes +=
+                op.field.byteLength + (op.gates?.byteLength ?? 0);
+            }
+          stats.mapMs = performance.now() - start;
+        }
         let result;
         if (useGL) {
           if (gl.isContextLost()) throw Error("context lost");
@@ -396,6 +487,7 @@ export function pilot(mode) {
           stats.transferBytes += n;
           stats.textureBytes = n * 2;
           for (const p of passes) {
+            if (p.field) bindScan(p, width, height, stats);
             const flags = device.draw(
               p.id,
               p.revision,
@@ -426,6 +518,7 @@ export function pilot(mode) {
         } else {
           result = wasmChain(data, passes);
           stats.wasmFrameCopies = 2;
+          if (hasField) stats.mapCopyBytes = stats.mapBytes;
           stats.transferBytes = n * 2;
         }
         stats.ms = performance.now() - t;

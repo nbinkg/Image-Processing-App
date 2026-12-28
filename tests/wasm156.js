@@ -1,5 +1,6 @@
 // Render the same graph with the freshly built bindgen module in a clean
 // checkout. This step is CPU-only. Hardware admission lives in pilot156.js.
+import { scanChecks } from "./scans159.js";
 import assert from "node:assert/strict";
 import { nested, mixed, chains } from "./tone157.js";
 import { pilot, supports } from "../app/src/pilot.js";
@@ -238,3 +239,5 @@ console.log(
   probes,
   "+ scoped fallback and warm tail",
 );
+
+console.log("PASS scan checks", (await scanChecks("wasm")).checks);

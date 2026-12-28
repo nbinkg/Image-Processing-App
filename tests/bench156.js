@@ -8,6 +8,32 @@ import { encode } from "fast-png";
 import { layer, graph, pack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 import { png, sha } from "../scripts/capture/paper.js";
+import { catalog } from "../app/src/recipes.js";
+import { decodeMix } from "../scripts/capture/mixStock.js";
+import { mixFile, mixMime } from "../app/src/mixStock.js";
+const slot = process.argv.includes("--xy")
+  ? "se085599ffd45"
+  : process.argv.includes("--hard")
+    ? "sf3ae420ea708"
+    : null;
+const stock =
+  slot && catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot);
+const decoded = {},
+  assets = {};
+if (slot) {
+  const key = stock.params.Scan,
+    hash = key.slice(13),
+    name = mixFile(hash);
+  decoded[key] = await decodeMix(hash);
+  assets[key] = {
+    name,
+    data:
+      "data:" +
+      mixMime(hash) +
+      ";base64," +
+      fs.readFileSync("app/src/mix/" + name, "base64"),
+  };
+}
 const srv = await preview({
   root: "app",
   build: { outDir: "../dist" },
@@ -54,32 +80,36 @@ try {
         data: "data:image/png;base64," + bytes.toString("base64"),
       };
     const g = graph(
-      blur
-        ? [
-            layer(5, {}, { uid: "start" }),
-            layer(71, { Strength: -1 }),
-            layer(72, { Radius: 2.97 }),
-            layer(24),
-            layer(6, {}, { uid: "end" }),
-          ]
-        : family
+      stock
+        ? [layer(5, {}, { uid: "start" }), stock, layer(6, {}, { uid: "end" })]
+        : blur
           ? [
-              layer(14, {}, { uid: "start" }),
-              layer(2, {
-                Master: [
-                  [0, 0],
-                  [50, 43],
-                  [100, 100],
-                ],
-              }),
-              layer(4, { Hue: 27, Saturation: 1.09 }),
-              layer(11),
-              layer(5, {}, { uid: "end" }),
+              layer(5, {}, { uid: "start" }),
+              layer(71, { Strength: -1 }),
+              layer(72, { Radius: 2.97 }),
+              layer(24),
+              layer(6, {}, { uid: "end" }),
             ]
-          : [layer(5, {}, { uid: "start" }), layer(6, {}, { uid: "end" })],
+          : family
+            ? [
+                layer(14, {}, { uid: "start" }),
+                layer(2, {
+                  Master: [
+                    [0, 0],
+                    [50, 43],
+                    [100, 100],
+                  ],
+                }),
+                layer(4, { Hue: 27, Saturation: 1.09 }),
+                layer(11),
+                layer(5, {}, { uid: "end" }),
+              ]
+            : [layer(5, {}, { uid: "start" }), layer(6, {}, { uid: "end" })],
     );
     const doc = Buffer.from(JSON.stringify(pack(g, source)));
-    const expected = sha(render({ width, height, data }, g).data);
+    const expected = sha(
+      render({ width, height, data }, g, null, decoded).data,
+    );
     for (const backend of ["js", "wasm", "webgl2"]) {
       const server = await chromium.launchServer({ channel: "chrome" }),
         browser = await chromium.connect(server.wsEndpoint()),
@@ -159,6 +189,13 @@ try {
             first.p.map((p) => p.backend + ":" + p.id),
             ["WebGL2:5/71", "WASM:72/24", "WebGL2:6"],
           );
+        if (stock && backend === "webgl2")
+          assert.deepEqual(
+            first.p.map((p) => p.backend + ":" + p.id),
+            stock.id === 75 && width === 1920
+              ? ["WebGL2:5/75/6"]
+              : ["WebGL2:5", "WASM:" + stock.id, "WebGL2:6"],
+          );
         const sets = [];
         for (const [uid, field, b] of [
           ["start", "Red", family ? 0.3 : 0.4],
@@ -213,7 +250,7 @@ try {
           );
           for (const r of samples) {
             assert.ok(!r.worker.draft);
-            if (family || blur) {
+            if (family || blur || stock) {
               assert.equal(r.worker.p.at(-1).backend, expectedBackend);
               assert.ok(!r.worker.p.some((p) => p.backend === "fallback"));
             }
@@ -233,7 +270,7 @@ try {
         }
         // Uncached encode in a separate worker, including source decode and transfer.
         const recompute = await page.evaluate(
-          async ({ graph, source, backend, url }) => {
+          async ({ graph, source, backend, url, assets }) => {
             const rows = [];
             for (let i = 0; i < 3; i++) {
               const start = performance.now(),
@@ -245,6 +282,7 @@ try {
                   worker.onerror = bad;
                   worker.postMessage({
                     graph,
+                    assets,
                     backend,
                     source,
                     options: { format: "png" },
@@ -266,6 +304,7 @@ try {
           },
           {
             graph: g,
+            assets,
             source,
             backend,
             url:
@@ -304,6 +343,7 @@ try {
           height,
           backend,
           browser: browser.version(),
+          slot,
           source: sha(bytes),
           graph: sha(JSON.stringify(g)),
           rgba: expected,

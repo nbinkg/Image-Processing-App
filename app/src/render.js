@@ -429,7 +429,7 @@ export function render(
       : null;
   // Backend identity belongs to the execution, never to a saved graph.
   const executor = !debug && !show && !ctx.onOperator && !pilot && ctx.executor;
-  if (executor) executor.begin();
+  if (executor) executor.begin(assets);
   const space = executor ? executor.namespace + ":" : "";
   let missingPalette = false;
   if (cache) {
@@ -510,6 +510,7 @@ export function render(
           ctx.profile,
           ctx.ratio,
           cache && ctx.active,
+          assets,
         );
         if (batch) {
           j += batch.count - 1;
