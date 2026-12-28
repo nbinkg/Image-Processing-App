@@ -335,3 +335,9 @@ QA local chuẩn CAP118 qua 663 cặp worker, PNG và A/B/A 221 graph. [Log](../
 ## CAP159 · Displacement và Layer Mix với stock
 
 [Đối chứng](../../../../qa/v101/capture159.md) · [Ledger](../../../../qa/v101/ledger159.json). Từ `5b7f534`, giữ JS mặc định. WASM chạy #44 XY v2/v3 ở hai stock đã kiểm. Hard Mix #75 v4 Tile ×1 và Fill ×5 có WASM và WebGL2 trong ngân sách bộ nhớ. Không đổi preset, revision hay tệp stock. GPU #44 HOLD do lệch 13 và 325 byte trên hai chart. Không mở phạm vi nghiệm thu native. Đã kiểm 42 preset bị ảnh hưởng trong 121 đồ thị Worker, 60 lượt tải PNG, 27/27 bước local và 73 PNG tham chiếu cũ. CI #65 thành công trên baseline.
+
+## CAP160 · Noise và Dither cố định
+
+[Đối chứng](../../../../qa/v101/capture160.md) · [Ledger](../../../../qa/v101/ledger160.json). Giữ JS mặc định. Noise v4 có WASM. Shader Noise bị loại vì sai một byte tại (131,23). Dither v5 Custom 4, Bayer 5, pitch 4, Perceptual, Invert tắt có WASM và WebGL2 theo ngân sách. Chỉ công bố palette của đoạn tăng tốc sau khi nhận kết quả. Đã kiểm 51 preset liên quan, 78 PNG tải từ web/offline, 30 ảnh khóa và 21 phép so graph revision cũ. Tái dùng 14 PNG gồm một ảnh Base, không thu mới. Hai ca Gameboy solo khớp ROI. Giữ CAP114 làm mốc thị giác Noise. [CI #66](https://github.com/nbinkg/Image-Processing-App/actions/runs/52209563767) thành công trên baseline `55ad3cc`.
+
+Kiểm cuối từ checkout tách biệt đạt 27/27 lệnh local, 10 test Rust, 321 test Node, 894 trường CORE ổn định. Hai báo cáo active6/options6 giữ nguyên 60/24 khác biệt Node. Build xác minh 441 đầu vào, 368 file web và HTML `6258f75f`.

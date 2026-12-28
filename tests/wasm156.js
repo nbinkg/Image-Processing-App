@@ -1,5 +1,6 @@
 // Render the same graph with the freshly built bindgen module in a clean
 // checkout. This step is CPU-only. Hardware admission lives in pilot156.js.
+import { checks160 } from "./noise160.js";
 import { scanChecks } from "./scans159.js";
 import assert from "node:assert/strict";
 import { nested, mixed, chains } from "./tone157.js";
@@ -241,3 +242,5 @@ console.log(
 );
 
 console.log("PASS scan checks", (await scanChecks("wasm")).checks);
+
+console.log("PASS Noise / ordered checks", (await checks160("wasm")).total);

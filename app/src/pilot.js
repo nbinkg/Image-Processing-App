@@ -1,6 +1,7 @@
 // Opt-in only. No backend state in serialized layers or in the recipe resolver.
 import { scanPass, fieldCache } from "./scanPass.js";
-import { gradient } from "./tone.js";
+import { gradient, noiseParameters } from "./tone.js";
+import { orderedParameters } from "./draw.js";
 import { operatorFlags } from "./graph.js";
 import { Device, cpu, initSync } from "./generated/raster_web.js";
 import { binary, build } from "./generated/bytes.js";
@@ -19,6 +20,10 @@ const matrix = [
   "OffsetG",
   "OffsetB",
 ];
+// Two binary64 terms per RGBA32I texel, plus one palette row.
+const orderedBytes = 385 * 256 * 16;
+const orderedWorkingSet = 3 * orderedBytes; // Rust table, JS upload, resident texture
+const budgetLimit = 96 * 1024 * 1024;
 const limit = 12 * 1024 * 1024;
 export function supports(
   l,
@@ -46,6 +51,57 @@ export function supports(
   const p = l.params,
     id = l.id,
     revision = l.operatorVersion ?? 1;
+  if (
+    ratio === 1 &&
+    id === 30 &&
+    revision === 5 &&
+    operatorFlags(l)?.dither5 &&
+    p.Palette === "Custom" &&
+    p.Colors === 4 &&
+    p.Swatches?.length === 4 &&
+    p.Pattern === "Bayer" &&
+    p.Distance === "Perceptual" &&
+    !p.Invert &&
+    p.Scale === 4 &&
+    p.Strength >= 0 &&
+    p.Strength <= 2 &&
+    p.Gamma >= 0.1 &&
+    p.Gamma <= 5
+  ) {
+    const budget = 16 * width * height + orderedWorkingSet + 1024 * 1024;
+    return {
+      id,
+      revision,
+      variant: "ordered4",
+      ...orderedParameters(p, width, height),
+      budget,
+      wasmOnly: budget > budgetLimit || max < 385,
+    };
+  }
+  if (
+    ratio === 1 &&
+    id === 76 &&
+    revision === 4 &&
+    operatorFlags(l)?.noiseTransfer &&
+    Number.isInteger(p.Seed) &&
+    p.Seed >= 0 &&
+    p.Seed <= 9999 &&
+    p.Size >= 0.5 &&
+    p.Size <= 3 &&
+    p.Floor >= 0 &&
+    p.Floor <= 0.3 &&
+    p.Chroma >= 0 &&
+    p.Chroma <= 1 &&
+    [p.Shadows, p.Mids, p.Highlights, p.Amount].every((n) => n >= 0 && n <= 3)
+  ) {
+    return {
+      id,
+      revision,
+      values: noiseParameters(p, width, height),
+      variant: "noise-transfer",
+      wasmOnly: true,
+    };
+  }
   if (ratio === 1 && typeof WeakRef === "function" && (id === 44 || id === 75))
     return scanPass(l, width, height, assets, max);
   if (
@@ -317,7 +373,8 @@ export function pilot(mode) {
     prepare = fieldCache();
   // Units 2 and 3 are private to this executor. The device only flips
   // the image pair on unit 0 and owns the point tables on unit 1.
-  let resident;
+  let resident,
+    orderedResident = false;
   function releaseScan() {
     if (!resident) return;
     for (const texture of resident.textures) gl.deleteTexture(texture);
@@ -358,6 +415,7 @@ export function pilot(mode) {
     releaseScan();
     device?.free();
     device = null;
+    orderedResident = false;
     epoch++;
     for (const q of pending) gl.deleteQuery(q);
     pending = [];
@@ -404,15 +462,26 @@ export function pilot(mode) {
       const passes = [];
       let useGL,
         hasField = false,
-        fieldBytes = 0;
+        fieldBytes = 0,
+        scanPeak = 0,
+        orderedBudget = 0;
       const t = performance.now();
       for (let i = index; i < list.length; i++) {
         const op = supports(list[i], { width, height, max, ratio, assets });
         if (!op) break;
+        // One reusable ordered table per device. Reserve the table when
+        // a stock pass and a Dither pass share this segment in either order.
+        const withOrdered = op.id === 30 || orderedBudget > 0;
+        const peak = op.scan
+          ? Math.max(scanPeak, (op.budget ?? 0) + fieldBytes)
+          : scanPeak;
+        const reservation = withOrdered
+          ? orderedWorkingSet
+          : orderedResident
+            ? orderedBytes
+            : 0;
         const eligible =
-          gpu &&
-          !op.wasmOnly &&
-          (!op.scan || op.budget + fieldBytes <= 96 * 1024 * 1024);
+          gpu && !op.wasmOnly && peak + reservation <= budgetLimit;
         // Keep the preceding result for tail edits, without splitting GPU runs.
         if (
           passes.length &&
@@ -423,10 +492,12 @@ export function pilot(mode) {
           if (!eligible && hasField) break;
           hasField = true;
           if (eligible) {
-            op.preflight = op.budget + fieldBytes;
+            scanPeak = peak;
+            op.preflight = scanPeak;
             fieldBytes += op.fieldBudget;
           }
         }
+        if (op.id === 30) orderedBudget = op.budget;
         useGL = eligible;
         passes.push(op);
       }
@@ -470,6 +541,16 @@ export function pilot(mode) {
             }
           stats.mapMs = performance.now() - start;
         }
+        if (orderedBudget)
+          stats.preflightBytes =
+            hasField && useGL ? scanPeak + orderedWorkingSet : orderedBudget;
+        else if (useGL && hasField && orderedResident)
+          stats.preflightBytes += orderedBytes;
+        if (passes.some((p) => p.id === 30 || p.id === 76))
+          stats.descriptorBytes = passes.reduce(
+            (sum, p) => sum + 8 * (p.values.length + (useGL ? 0 : 2)),
+            0,
+          );
         let result;
         if (useGL) {
           if (gl.isContextLost()) throw Error("context lost");
@@ -493,18 +574,21 @@ export function pilot(mode) {
               p.revision,
               new Float64Array(p.values),
             );
+            if (p.id === 30) orderedResident = true;
             stats.compiles += flags & 1;
             if (flags & 2)
               stats.paramsBytes +=
-                p.id === 11
-                  ? 16384
-                  : p.id === 14
-                    ? 24576
-                    : p.id === 6
-                      ? 49152
-                      : p.variant === "luma"
-                        ? 261376
-                        : 768;
+                p.id === 30
+                  ? orderedBytes
+                  : p.id === 11
+                    ? 16384
+                    : p.id === 14
+                      ? 24576
+                      : p.id === 6
+                        ? 49152
+                        : p.variant === "luma"
+                          ? 261376
+                          : 768;
           }
           if (q) {
             gl.endQuery(timer.TIME_ELAPSED_EXT);
@@ -523,7 +607,11 @@ export function pilot(mode) {
         }
         stats.ms = performance.now() - t;
         profile?.push(stats);
-        return { data: result, count: passes.length };
+        // Publish inspector metadata atomically with the final image.
+        const palettes = orderedBudget
+          ? passes.flatMap((p, i) => (p.palette ? [[i, p.palette]] : []))
+          : undefined;
+        return { data: result, count: passes.length, palettes };
       } catch (err) {
         if (q && !gl.isContextLost()) {
           gl.endQuery(timer.TIME_ELAPSED_EXT);

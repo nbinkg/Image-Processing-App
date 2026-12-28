@@ -452,6 +452,14 @@ export function render(
     }
     plan(g.layers, pilot ? "curve-blur-pilot:" : space);
   }
+  function publishPalette(l,prev,key,colors){
+    if(!ctx.palettes||!l.uid)return;
+    ctx.palettes[l.uid]=colors;
+    if(cache){
+      if(cache.palettes.size>=128)cache.palettes.delete(cache.palettes.keys().next().value);
+      cache.palettes.set(paletteKey(prev,l,key),colors);
+    }
+  }
   function compose(list, d, path = "", prefix = "") {
     let first = 0;
     if (cache)
@@ -513,6 +521,11 @@ export function render(
           assets,
         );
         if (batch) {
+          for(const [offset,colors] of batch.palettes??[]){
+            const node=list[j+offset];
+            const prev=offset>0?keys.get(list[j+offset-1]):prefix;
+            publishPalette(node,prev,keys.get(node),colors);
+          }
           j += batch.count - 1;
           d = batch.data;
           if (cache) {
@@ -586,14 +599,7 @@ export function render(
             safeBase,
             assets,
             l.id === 30 && ctx.palettes && l.uid
-              ? (colors) => {
-                  ctx.palettes[l.uid] = colors;
-                  if (cache) {
-                    if (cache.palettes.size >= 128)
-                      cache.palettes.delete(cache.palettes.keys().next().value);
-                    cache.palettes.set(paletteKey(oldPrefix, l, key), colors);
-                  }
-                }
+              ? (colors) => publishPalette(l,oldPrefix,key,colors)
               : undefined,
             ctx.progress,
             ctx.onOperator,

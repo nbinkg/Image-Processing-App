@@ -7,6 +7,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import { sha } from "../scripts/capture/paper.js";
 import { layer, graph, mask } from "../app/src/graph.js";
+import { checks160 } from "./noise160.js";
 import { scanChecks } from "./scans159.js";
 import { catalog } from "../app/src/recipes.js";
 import { supports, pilot, wasmChain } from "../app/src/pilot.js";
@@ -520,6 +521,17 @@ try {
     assert.equal(paths.other.profile[0].backend, "WASM");
     assert.equal(paths.a.hash, sha(expected(s, graph(layers))));
     report[key] = paths;
+  }
+  if (process.argv.includes("--fields")) {
+    report.fields = await page.evaluate(checks160, "webgl2");
+    const at = performance.now();
+    const refs = catalog
+      .filter(({ node }) =>
+        node.layers.some((l) => l.enabled && [30, 76].includes(l.id)),
+      )
+      .map((c) => c.ref);
+    report.fields.union = await workerUnion(page, refs);
+    report.fields.union.ms = performance.now() - at;
   }
   if (process.argv.includes("--union")) {
     const at = performance.now();

@@ -23,6 +23,22 @@ pub fn cpu(data: &mut [u8], chain: &[f64], field: &[u8], gates: &[u8]) -> Result
         let n = header[1] as usize;
         rest = &rest[2..];
         let (args, next) = rest.split_at_checked(n).ok_or("descriptor length")?;
+        if header[0] == 30. {
+            let op =
+                raster_core::ordered::Ordered::parse(args).ok_or("invalid dither descriptor")?;
+            if !op.apply(data) {
+                return Err("dither dimensions".into());
+            }
+            rest = next;
+            continue;
+        }
+        if header[0] == 76. {
+            if !raster_core::noise::transfer(data, args) {
+                return Err("invalid noise parameters".into());
+            }
+            rest = next;
+            continue;
+        }
         if header[0] == 75. {
             if !matches!(args, [w,h] if *w>0. && *h>0. && w.fract()==0. && h.fract()==0. && w*h*4.==data.len() as f64)
                 || !raster_core::scan::hard_mix(data, field, gates)
@@ -220,6 +236,9 @@ impl Device {
         }
         gl.active_texture(Gl::TEXTURE1);
         let (shader, format, rows) = match (id, revision) {
+            (30, 5) if p.starts_with(&[self.width as f64, self.height as f64]) => {
+                (include_str!("ordered.glsl"), Gl::RGBA32I, 385)
+            }
             (75, 4) if p == [self.width as f64, self.height as f64] => {
                 (include_str!("hard_mix.glsl"), Gl::R8UI, 0)
             }
@@ -254,47 +273,64 @@ impl Device {
         gl.use_program(Some(&pass.program));
         gl.bind_texture(TEX, pass.lookup.as_ref());
         if rows != 0 && (pass.last != p || p.is_empty()) {
-            match compile(id, p).ok_or("invalid params")? {
-                Op::Table(t) => gl
-                    .tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_u8_array(
-                        TEX,
-                        0,
-                        0,
-                        0,
-                        256,
-                        3,
-                        Gl::RED_INTEGER,
-                        Gl::UNSIGNED_BYTE,
-                        Some(&t[..]),
-                    )?,
-                Op::Levels(t) => gl
-                    .tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_u8_array(
-                        TEX,
-                        0,
-                        0,
-                        0,
-                        256,
-                        1021,
-                        Gl::RED_INTEGER,
-                        Gl::UNSIGNED_BYTE,
-                        Some(&t),
-                    )?,
-                Op::Neighborhood(_) | Op::Hue(_) => return Err("CPU pass".into()),
-                op => {
-                    let v = match op {
-                        Op::Gradient(colors, _, _) => {
-                            let mut v = products([0.2126, 0.7152, 0.0722]);
-                            for rgb in colors.chunks_exact(3) {
-                                v.extend([rgb[0] as i32, rgb[1] as i32, rgb[2] as i32, 0])
+            if id == 30 {
+                let op = raster_core::ordered::Ordered::parse(p).ok_or("invalid ordered params")?;
+                let v = op.gpu_table();
+                let a = Int32Array::from(&v[..]);
+                gl.tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_array_buffer_view(
+                    TEX,
+                    0,
+                    0,
+                    0,
+                    256,
+                    rows,
+                    Gl::RGBA_INTEGER,
+                    Gl::INT,
+                    Some(&a),
+                )?;
+            } else {
+                match compile(id, p).ok_or("invalid params")? {
+                    Op::Table(t) => gl
+                        .tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_u8_array(
+                            TEX,
+                            0,
+                            0,
+                            0,
+                            256,
+                            3,
+                            Gl::RED_INTEGER,
+                            Gl::UNSIGNED_BYTE,
+                            Some(&t[..]),
+                        )?,
+                    Op::Levels(t) => gl
+                        .tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_u8_array(
+                            TEX,
+                            0,
+                            0,
+                            0,
+                            256,
+                            1021,
+                            Gl::RED_INTEGER,
+                            Gl::UNSIGNED_BYTE,
+                            Some(&t),
+                        )?,
+                    Op::Neighborhood(_) | Op::Hue(_) => return Err("CPU pass".into()),
+                    op => {
+                        let v = match op {
+                            Op::Gradient(colors, _, _) => {
+                                let mut v = products([0.2126, 0.7152, 0.0722]);
+                                for rgb in colors.chunks_exact(3) {
+                                    v.extend([rgb[0] as i32, rgb[1] as i32, rgb[2] as i32, 0])
+                                }
+                                v
                             }
-                            v
-                        }
-                        Op::Matrix(m) => products(m),
-                        Op::Mono(m) => mono_table(m),
-                        _ => unreachable!(),
-                    };
-                    let a = Int32Array::from(&v[..]);
-                    gl.tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_array_buffer_view(TEX,0,0,0,256,rows,Gl::RGBA_INTEGER,Gl::INT,Some(&a))?;
+                            Op::Matrix(m) => products(m),
+                            Op::Mono(m) => mono_table(m),
+                            _ => unreachable!(),
+                        };
+                        let a = Int32Array::from(&v[..]);
+                        gl.tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_array_buffer_view(TEX,0,0,0,256,rows,Gl::RGBA_INTEGER,Gl::INT,Some(&a))?;
+                    }
                 }
             }
             pass.last = p.to_vec();

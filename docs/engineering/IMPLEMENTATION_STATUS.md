@@ -209,3 +209,9 @@ Bảo trì trên 6c76480, graph 11. [Hồ sơ](../../qa/v101/README.md) · [221 
 ## CAP159 · Stock Scan
 
 [Report](../../qa/v101/capture159.md) · [Ledger](../../qa/v101/ledger159.json). M3 Max, Chrome 159. Truyền cùng bitmap đã resolve cho executor. #44 XY v2/v3 có WASM, GPU HOLD. #75 v4 Hard Mix có WASM và WebGL2 giới hạn theo stock và UV. 1080p chạy GPU liền đoạn, 4K chuyển riêng #75 sang WASM theo trần 96 MiB. JS mặc định. 121 graph Worker khớp RGBA gồm 42 preset liên quan, 60 PNG web/offline và 30 kết quả lịch sử. Checkout sạch qua 27/27 lệnh local. 14 đối chứng stock và 59 đối chứng cũ được replay ngoài checkout. Không đổi golden.
+
+## CAP160 · Noise và Dither cố định
+
+[Báo cáo](../../qa/v101/capture160.md) · [Ledger](../../qa/v101/ledger160.json). Trên M3 Max, Chrome 159, 38/40 slot Noise bật chạy WASM. Hai slot giảm opacity chạy JS. Gameboy Camera dùng Dither v5 tăng tốc ở 1/16 slot Dither, một đoạn GL cho #5→#30→#6 ở 1080p và WASM cho #30 ở 4K. FP32 Noise HOLD. Đã đối chiếu 92 ca số với baseline và 78 PNG thực. Không đổi mặc định JS, marker lưu, stock hoặc recipe.
+
+Tích hợp local đạt 27/27 lệnh trên snapshot CAP160. 441 đầu vào khớp với bản build tách biệt, WASM `38d5884a`, HTML `6258f75f`. Native local dùng lại 14 PNG. Checkout sạch thiếu reference riêng, giữ BLOCKED_REFERENCE tại gate native.

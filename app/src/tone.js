@@ -292,13 +292,18 @@ function fineNoise(d, w, p) {
 // CAP111 statistical candidate, not the default. Filter a stationary field
 // in pixel coordinates. L2 normalization separates pitch from grain energy.
 // Only keep enough horizontally filtered rows for the next vertical pass.
-function grainRows(w, sigma, seed, fast = false) {
+function noiseKernel(sigma) {
   const radius = Math.ceil(2.5 * sigma);
   const kernel = Float64Array.from({ length: 2 * radius + 1 }, (_, i) =>
     Math.exp(-0.5 * ((i - radius) / sigma) ** 2),
   );
   const norm = Math.hypot(...kernel);
   for (let i = 0; i < kernel.length; i++) kernel[i] /= norm;
+  return kernel;
+}
+function grainRows(w, sigma, seed, fast = false) {
+  const kernel = noiseKernel(sigma);
+  const radius = kernel.length >> 1;
   const rows = Array.from(kernel, () => new Float32Array(w));
   const pad = new Float32Array(w + 2 * radius),
     result = new Float32Array(w);
@@ -373,7 +378,7 @@ function noiseByte(x) {
 // Residual fourth moments on unclipped patches are ~2 (mono) and
 // ~2.6 (independent). Shape marginal tails only, without new field
 // samples. Taper as the v3 filter broadens beyond the calibration size.
-function noiseTransfer(d, w, p, common, colors, mono, rgb) {
+function noiseTables(p) {
   const taper = (0.5 / p.Size) ** 3;
   const shape = (a) => {
     const k = a * taper;
@@ -382,7 +387,7 @@ function noiseTransfer(d, w, p, common, colors, mono, rgb) {
     const scale = 1 / Math.sqrt(1 + k * k * (27 / 7 - 1.8 ** 2));
     const b = (1 - k * 1.8) * scale,
       c = 12 * k * scale;
-    return (x) => x * (b + c * x * x);
+    return [b, c];
   };
   const neutral = shape(0.07),
     independent = shape(0.24);
@@ -403,6 +408,17 @@ function noiseTransfer(d, w, p, common, colors, mono, rgb) {
       (p.Highlights - p.Mids) * shoulder(1 - t);
     return Math.max(0, z) ** 0.63;
   });
+  return { neutral, independent, gain, zones };
+}
+function noiseTransfer(d, w, p, common, colors, mono, rgb) {
+  const {
+    neutral: [b0, c0],
+    independent: [b1, c1],
+    gain,
+    zones,
+  } = noiseTables(p);
+  const neutral = (x) => x * (b0 + c0 * x * x),
+    independent = (x) => x * (b1 + c1 * x * x);
   const out = new Uint8ClampedArray(d.length);
   for (let y = 0, i = 0; i < d.length; y++) {
     const shared = common?.(y),
@@ -435,10 +451,32 @@ function noiseTransfer(d, w, p, common, colors, mono, rgb) {
   return out;
 }
 
+const noiseSigma = (size) => 0.36 + 0.66 * (Math.sqrt(2 * size) - 1);
+const noiseMono = (p) =>
+  (1 - p.Chroma) * (0.6 + 0.4 * Math.exp(-6 * (p.Size - 0.5)));
+// Keep pow, exp and Math.hypot in the same runtime as the JS reference.
+// Only small coefficient tables cross the ABI, never image-sized noise.
+export function noiseParameters(p, w, h) {
+  const { neutral, independent, gain, zones } = noiseTables(p);
+  return [
+    w,
+    h,
+    p.Seed,
+    noiseMono(p),
+    0.67 * p.Chroma,
+    ...neutral,
+    ...independent,
+    ...noiseLight,
+    ...noiseBoundary,
+    ...gain,
+    ...zones,
+    ...noiseKernel(noiseSigma(p.Size)),
+  ];
+}
 function correlatedNoise(d, w, p) {
   if (!p.Amount) return d;
   // Approximate lag-1/2 at sizes 0.5, 1 and 2. Larger sizes are extrapolated.
-  const sigma = 0.36 + 0.66 * (Math.sqrt(2 * p.Size) - 1);
+  const sigma = noiseSigma(p.Size);
   // At full chroma the shared field has zero weight. Its independent
   // row generator has no state in common with the RGB channels.
   const common =
@@ -448,7 +486,7 @@ function correlatedNoise(d, w, p) {
   const colors = p.Chroma
     ? [1, 2, 3].map((k) => grainRows(w, sigma, p.Seed + k, p.noiseTransfer))
     : [];
-  const mono = (1 - p.Chroma) * (0.6 + 0.4 * Math.exp(-6 * (p.Size - 0.5)));
+  const mono = noiseMono(p);
   const rgb = 0.67 * p.Chroma;
   if (p.noiseTransfer) return noiseTransfer(d, w, p, common, colors, mono, rgb);
   const out = d.slice();
@@ -625,10 +663,13 @@ function normalizedTint(d, p) {
 function axisHue(d, p) {
   const out = d.slice();
   const angle = (p.Hue % 360) * rad;
-  const cos = Math.cos(angle), sin = Math.sin(angle) / Math.sqrt(3);
+  const cos = Math.cos(angle),
+    sin = Math.sin(angle) / Math.sqrt(3);
   const scale = p.PreserveLightness ? p.Saturation : -p.Saturation;
   for (let i = 0; i < d.length; i += 4) {
-    const r = d[i], g = d[i + 1], b = d[i + 2];
+    const r = d[i],
+      g = d[i + 1],
+      b = d[i + 2];
     const y = 0.299 * r + 0.587 * g + 0.114 * b;
     const m = (r + g + b) / 3;
     const anchor = p.InvertColors ? 255 - y : y;

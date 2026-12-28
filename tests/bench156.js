@@ -4,13 +4,31 @@ import { preview } from "vite";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { encode } from "fast-png";
+import { decode, encode } from "fast-png";
 import { layer, graph, pack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
 import { png, sha } from "../scripts/capture/paper.js";
 import { catalog } from "../app/src/recipes.js";
 import { decodeMix } from "../scripts/capture/mixStock.js";
 import { mixFile, mixMime } from "../app/src/mixStock.js";
+// Native capture receipts retain their 8 MiB guard. A local, high-entropy
+// UHD PNG may exceed it. Validate its geometry before decoding, then check
+// CRC, bit depth, channel count and every byte against the opaque JS oracle.
+function downloadedRGBA(blob, width, height) {
+  if (blob.length <= 8 * 1024 * 1024) return png(blob, width, height).data;
+  assert.ok(blob.length < width * height * 5, "oversized PNG");
+  assert.equal(blob.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.deepEqual(
+    [blob.readUInt32BE(16), blob.readUInt32BE(20)],
+    [width, height],
+  );
+  const image = decode(blob, { checkCrc: true });
+  assert.deepEqual(
+    [image.depth, image.channels, image.data.length],
+    [8, 4, width * height * 4],
+  );
+  return image.data;
+}
 const slot = process.argv.includes("--xy")
   ? "se085599ffd45"
   : process.argv.includes("--hard")
@@ -18,6 +36,13 @@ const slot = process.argv.includes("--xy")
     : null;
 const stock =
   slot && catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot);
+const migrated = process.argv.includes("--noise")
+  ? layer(76)
+  : process.argv.includes("--ordered")
+    ? catalog
+        .flatMap((p) => p.node.layers)
+        .find((l) => l.slot === "s6cf12846455e")
+    : null;
 const decoded = {},
   assets = {};
 if (slot) {
@@ -65,6 +90,7 @@ try {
     [1920, 1080],
     [3840, 2160],
   ]) {
+    if (process.argv.includes("--uhd") && width !== 3840) continue;
     const data = new Uint8ClampedArray(width * height * 4);
     for (let j = 0; j < data.length; j += 4) {
       const x = (j / 4) % width,
@@ -80,8 +106,12 @@ try {
         data: "data:image/png;base64," + bytes.toString("base64"),
       };
     const g = graph(
-      stock
-        ? [layer(5, {}, { uid: "start" }), stock, layer(6, {}, { uid: "end" })]
+      stock || migrated
+        ? [
+            layer(5, {}, { uid: "start" }),
+            stock ?? migrated,
+            layer(6, {}, { uid: "end" }),
+          ]
         : blur
           ? [
               layer(5, {}, { uid: "start" }),
@@ -196,6 +226,17 @@ try {
               ? ["WebGL2:5/75/6"]
               : ["WebGL2:5", "WASM:" + stock.id, "WebGL2:6"],
           );
+        if (migrated && backend === "webgl2") {
+          const ordered = migrated.id === 30 && width === 1920;
+          assert.deepEqual(
+            first.p.map((p) => p.backend + ":" + p.id),
+            ordered
+              ? ["WebGL2:5/30/6"]
+              : ["WebGL2:5", "WASM:" + migrated.id, "WebGL2:6"],
+          );
+          for (const p of first.p.filter((x) => x.backend === "WebGL2"))
+            assert.deepEqual([p.uploads, p.reads], [1, 1]);
+        }
         const sets = [];
         for (const [uid, field, b] of [
           ["start", "Red", family ? 0.3 : 0.4],
@@ -250,7 +291,7 @@ try {
           );
           for (const r of samples) {
             assert.ok(!r.worker.draft);
-            if (family || blur || stock) {
+            if (family || blur || stock || migrated) {
               assert.equal(r.worker.p.at(-1).backend, expectedBackend);
               assert.ok(!r.worker.p.some((p) => p.backend === "fallback"));
             }
@@ -330,9 +371,10 @@ try {
             parts.push(buf);
           const blob = Buffer.concat(parts),
             ms = performance.now() - t;
-          assert.equal(sha(png(blob, width, height).data), expected);
+          assert.equal(sha(downloadedRGBA(blob, width, height)), expected);
           for (const r of recompute) assert.equal(r.hash, sha(blob));
           exports.push({
+            bytes: blob.length,
             ms,
             ...(await page.evaluate(() => ({ worker: receipts.at(-1) }))),
           });
@@ -344,6 +386,7 @@ try {
           backend,
           browser: browser.version(),
           slot,
+          ...(migrated && { operator: migrated.id, params: migrated.params }),
           source: sha(bytes),
           graph: sha(JSON.stringify(g)),
           rgba: expected,

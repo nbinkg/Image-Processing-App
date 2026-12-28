@@ -33,6 +33,9 @@ for (const {
   params: { Scan },
 } of [ptp, crease, tile, fill])
   assets[Scan] ??= await decodeMix(Scan.slice(13));
+const game = () => scan("s6cf12846455e");
+const second = game();
+second.params.Swatches[1] = "#128d48";
 const cases = [
   [layer(5), layer(6)],
   [layer(6), layer(5)],
@@ -70,6 +73,15 @@ const cases = [
     layer(6),
   ],
   [layer(5), fill, crease, layer(6)],
+  [layer(5), game(), layer(6)],
+  [layer(5), layer(76), layer(6)],
+  [
+    layer(5),
+    game(),
+    second,
+    layer(76, { Size: 0.57, Seed: 9999, Chroma: 0.46 }),
+    layer(6),
+  ],
 ];
 const rows = [];
 try {
@@ -182,8 +194,34 @@ try {
               ["WebGL2:3/71/5", "WASM:72/4/24", "CPU:71", "WebGL2:6"],
               ["WebGL2:5/75/6", "WASM:44/4", "WebGL2:6"],
               ["WebGL2:5/75", "WASM:44", "WebGL2:6"],
+              ["WebGL2:5/30/6"],
+              ["WebGL2:5", "WASM:76", "WebGL2:6"],
+              ["WebGL2:5/30/30", "WASM:76", "WebGL2:6"],
             ][i - 4],
           );
+        }
+        if (i >= 10) {
+          const palette = () =>
+            page
+              .locator("[data-swatch]")
+              .evaluateAll((a) => a.map((x) => x.value));
+          for (const [index, l] of layers.entries())
+            if (l.id === 30) {
+              await click('.layer[data-path="' + index + '"] [data-op=select]');
+              assert.deepEqual(await palette(), l.params.Swatches);
+              if (i === 10) {
+                await page.locator("[data-swatch]").nth(1).fill("#128d48");
+                await ready();
+                assert.deepEqual(await palette(), second.params.Swatches);
+                assert.deepEqual(
+                  (await read()).layers[index].params.Swatches,
+                  second.params.Swatches,
+                );
+                await click("#undo");
+                await ready();
+                assert.deepEqual(await palette(), l.params.Swatches);
+              }
+            }
         }
         const saved = JSON.parse(await dl("#save"));
         saved.source.name = "saved" + i + ".png";
@@ -225,6 +263,8 @@ try {
         [24, "Intensity", 1.08],
         [44, "Amount", 7],
         [75, "Mix", 0.65],
+        [30, "Strength", 1.57],
+        [76, "Amount", 1.91],
       ]) {
         console.log({ web, backend, id });
         await click("[data-key=e" + id + "]");

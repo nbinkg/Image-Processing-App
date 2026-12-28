@@ -283,6 +283,33 @@ function screenValue(pattern, u, v, q, seed) {
       return threshold(pattern, u, v, q);
   }
 }
+function quarterGamma(p) {
+  return Float64Array.from(
+    { length: 1021 },
+    (_, i) => (p.Invert ? 1 - i / 1020 : i / 1020) ** (1 / p.Gamma),
+  );
+}
+
+// v5 fixed palette only. Keep the same palette order and transfer functions
+// for the inspector, JS cells and both opt-in backends.
+export function orderedParameters(p, w, h) {
+  const palette = staticPalette(p);
+  const phase = bayer.map((rank) => {
+    const f = screenValue(p.Pattern, 0, 0, (rank + 0.5) / 16, p.Seed);
+    return ((f - 0.5) * p.Strength) / 10;
+  });
+  return {
+    palette,
+    values: [
+      w,
+      h,
+      ...palette.flatMap((c) => Array.from(rgb(c))),
+      ...phase,
+      ...quarterGamma(p),
+    ],
+  };
+}
+
 export function bitmap(id, d, w, h, p, onPalette) {
   let o = d.slice(),
     n = p.Scale,
@@ -360,13 +387,7 @@ export function bitmap(id, d, w, h, p, onPalette) {
       : null;
   // Equal coverage gives quarter-byte increments. Keep fractional samples
   // through gamma. The unequal-alpha case below uses the full ratio.
-  const quarters =
-    centered && n % 2 === 0
-      ? Float64Array.from(
-          { length: 1021 },
-          (_, i) => (p.Invert ? 1 - i / 1020 : i / 1020) ** (1 / p.Gamma),
-        )
-      : null;
+  const quarters = centered && n % 2 === 0 ? quarterGamma(p) : null;
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
       // Dither is constant over the cell, including its threshold and seed.
