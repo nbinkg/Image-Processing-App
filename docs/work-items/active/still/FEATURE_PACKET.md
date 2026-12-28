@@ -349,3 +349,9 @@ Kiểm cuối từ checkout tách biệt đạt 27/27 lệnh local, 10 test Rust
 12 PNG cũ và 6 PNG mới. Ba fixture trên 66 graph cho thấy chỉ Smudged áp mới đổi ảnh. Kiểm 30 render đã duyệt, 8 PNG chart/ảnh web và offline của v2/v7 và 84 PNG phối hợp ba đường thực thi. Chưa nghiệm thu toàn preset.
 
 Lượt tích hợp CAP161 hoàn tất 27 bước local, 32 tác vụ qa:full, 894 trường phản ứng. So với CAP160 có 660/663 hash worker giữ nguyên, ba ảnh khác thuộc Smudged mới. Lỗi gián đoạn Scatter #43 MinSize ở lần đầu vẫn HOLD. Replay active6 và options6 trùng báo cáo CAP160. Giữ trace lần lỗi, chưa kết luận nguyên nhân.
+
+## CAP162 · Đối chứng chéo phiên bản
+
+Trên HEAD `802a3b8`, [đối chứng](../../../../qa/v101/capture162.md) xác nhận Dither riêng khớp ROI khi đưa cùng ảnh vào cùng kích thước làm việc. Gameboy Camera cả stack còn 41 ô khác trên ảnh 480×640. Echo còn lệch ở Zoom trước mask và hạt sau thay đổi kích thước. Giữ nguyên các revision, backend mặc định và artifact. 20 PNG native cũ được kiểm lại, 4 mới từ Gameboy. Giữ bằng chứng Scatter #43 ở CAP161 và đúng một trace hoàn tất tại token 1444. Không tái hiện lỗi, chưa khép nguyên nhân.
+
+Gate catalog trên ba ảnh và ba phiên bản kiểm đủ 143 preset, 142 bản Original và BridglandDamnman. 285 graph giữ RGBA, chỉ Smudged Scan fresh thay #75 theo bằng chứng CAP161. Chuỗi Edit/Undo và Save/Open được kiểm riêng. 8/8 PNG tải thật web/offline khớp, 19 test scoped qua. Không có thay đổi production để build hay chạy lại release local.

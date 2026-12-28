@@ -54,6 +54,11 @@ try {
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   p.on("pageerror", (e) => errors.push(e.message));
   await p.context().setOffline(true);
+  const trace =
+    process.env.RASTER_TRACE_SCATTER === "1" && !modes
+      ? await import("./scatter162.js")
+      : null;
+  if (trace) await trace.install(p);
   await p.addInitScript(() => {
     const W = window.Worker;
     window.Worker = class extends W {
@@ -475,6 +480,7 @@ try {
     rows.push(...outcomes);
     console.log(id, outcomes.length);
   }
+  if (trace) trace.verify(rows);
   const counts = Object.fromEntries(
     [...new Set(rows.map((r) => r.status))].map((key) => [
       key,

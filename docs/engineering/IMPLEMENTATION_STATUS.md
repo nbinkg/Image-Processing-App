@@ -223,3 +223,7 @@ Tích hợp local đạt 27/27 lệnh trên snapshot CAP160. 441 đầu vào kh�
 Đã kiểm trên M3 Max với Chrome 159. Nhánh #5 → #75 → #6 dùng CPU riêng ở #75 rồi trở lại WebGL2 hoặc WASM. Cả sáu PNG của graph này khớp JS, web và offline. WASM `38d5884a…` giữ nguyên, HTML `282a01d5…`. 324 test Node và 10 test Rust đã qua.
 
 Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy lại riêng active6. CORE 894 trường, 663/663 preview và PNG khớp trong bộ worker. Ghi nhận riêng Scatter #43 ở lượt active6 đầu, MinSize 2,34, PNG tính mới lệch 88 pixel. Không tái hiện khi phát lại cô lập cả hai bản. HOLD, giữ bằng chứng tại `.private/cap161/first-failure/`. Báo cáo active6 và options6 cuối bằng CAP160. CI #67 chỉ cho baseline.
+
+## CAP162 · Kiểm hồi quy bằng graph lưu và graph mới
+
+[Ledger](../../qa/v101/ledger162.json) · [Cách chạy và ảnh đối chứng](../../qa/v101/capture162.md). 110 cặp ưu tiên trên sáu bản và 8 PNG tải thật web/offline qua Save/Open. CAP159–161 có 2.577 cặp preview/PNG khớp. Trong 286 graph, 285 không đổi và chỉ Smudged Scan fresh đổi từ #75 v7. Xác minh ảnh và 143 graph lưu từ 1.0 trên Portrait7. Chỉ thay QA. Gameboy solo đạt ROI_EXACT ở hai ca mới cùng kích thước. Gameboy full và Echo NEAR. Không hạ kích thước export, không tự đổi graph, không cập nhật golden. Scatter HOLD.
