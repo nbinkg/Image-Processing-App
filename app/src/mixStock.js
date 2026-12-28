@@ -62,6 +62,20 @@ const stock23296f43 =
   "23296f43c24fd64a2b57702b8d78f0c9046cffcb32a7a9b25cc20c5eaff4e7d1";
 const stockb2a6c431 =
   "b2a6c43138f15c9d751e39a9ea13779c90c528ffc85fab23feade5157b5840a4";
+const stock7e03d33b =
+  "7e03d33b507701342925f0b2db5de2ef31c41e88a1a4aa0b399d74703be5d125";
+const stock4bde089e =
+  "4bde089eb052168d5ea617767acf2630f00b5462e352b31f92567dd00417acff";
+const stock29642753 =
+  "29642753cbe887d4ffaaffb0fc9098fbf9c5bec76257aa0af664ced1a1ecd5b2";
+const stock28bb8118 =
+  "28bb8118167334e4a1c819858b96d907aae58d129204f49e288a0ea7ca9d0a05";
+const stocke7e06d5d =
+  "e7e06d5da52e1a4e89ddbd1071e1ee8f64cf2083020bd232f81de20969bb80b2";
+const stocka3ec61fc =
+  "a3ec61fcfe9bcc3a60a8358fdaec2550eef693874b62f881a2d0cb2a11e30c88";
+const stocka19cc8cf =
+  "a19cc8cf9f2fdede08a59845d13e8c8b1be5052b3a286ae497203eedcc0a1f76";
 const prefix = "stock:sha256:";
 export const crumpledScan = prefix + crumpled;
 export const fibreScan = prefix + fibres;
@@ -73,6 +87,23 @@ export const scanHashes = Object.freeze({ paper, crumpled, flecks });
 export const isStock = (key) =>
   typeof key === "string" && key.startsWith("stock:");
 export const mixFiles = Object.freeze({
+  [stock7e03d33b]: Object.freeze({
+    width: 2048,
+    height: 2048,
+    ext: "png",
+    straightRGBA: true,
+  }),
+  [stock4bde089e]: Object.freeze({ width: 1920, height: 1545 }),
+  [stock29642753]: Object.freeze({
+    width: 2048,
+    height: 2048,
+    ext: "png",
+    straightRGBA: true,
+  }),
+  [stock28bb8118]: Object.freeze({ width: 1398, height: 1920 }),
+  [stocke7e06d5d]: Object.freeze({ width: 1920, height: 1281 }),
+  [stocka3ec61fc]: Object.freeze({ width: 4240, height: 2828 }),
+  [stocka19cc8cf]: Object.freeze({ width: 1184, height: 792, ext: "webp" }),
   [speckled]: Object.freeze({ width: 4240, height: 3096 }),
   [thinPaper]: Object.freeze({ width: 1920, height: 1386 }),
   [paperGrain]: Object.freeze({ width: 4240, height: 3301 }),
@@ -111,8 +142,12 @@ export const mixFile = (sha) =>
   mixFiles[sha].paper
     ? "../paper/black-paper-texture.jpg"
     : sha + "." + (mixFiles[sha].ext ?? "jpg");
+export function stockFormat(key) {
+  if (!knownMix(key)) return null;
+  return mixFiles[key.slice(prefix.length)];
+}
 export const mixMime = (sha) =>
-  mixFiles[sha].ext === "png" ? "image/png" : "image/jpeg";
+  mixFiles[sha].ext ? "image/" + mixFiles[sha].ext : "image/jpeg";
 // Bind observed instances, never a material family or a filename.
 // Low is the image gate, not the texture gate. Shoulder is an approximation
 // of the softened lower handle, tested separately on the RGB wedge.
@@ -131,6 +166,13 @@ export const pairedScans = Object.freeze({
   s3bdfc5d0d269: Object.freeze({ sha: grain }),
 });
 export const mixSlots = Object.freeze({
+  s8d25244b4bae: Object.freeze({ sha: stock7e03d33b }),
+  sd27c55d9453c: Object.freeze({ sha: stock29642753 }),
+  s0b5a56615c10: Object.freeze({ sha: stock28bb8118 }),
+  s06d6717048f7: Object.freeze({ sha: stocke7e06d5d }),
+  sa419afba99a0: Object.freeze({ sha: stocka3ec61fc }),
+  s208db1fdd9e0: Object.freeze({ sha: stock57856f2b }),
+  s010527e83523: Object.freeze({ sha: stocka19cc8cf }),
   s3e3b3838ce54: Object.freeze({ sha: speckled }),
   se8a5d6a0c0b5: Object.freeze({ sha: thinPaper }),
   sc12ed8dd4336: Object.freeze({ sha: paperGrain }),
@@ -200,8 +242,28 @@ const upperScans = new Set([
 ]);
 export const measuredMap = (id, key) =>
   (id === 44 && scanXY.has(key)) || (id === 65 && scanDisc.has(key));
+const heightScans = new Set([prefix + stock4bde089e, prefix + stockb2a6c431]);
+const independentScans = new Set([
+  prefix + stock28bb8118,
+  prefix + stocke7e06d5d,
+  prefix + stocka3ec61fc,
+  prefix + stock57856f2b,
+  prefix + stocka19cc8cf,
+]);
+export const heightDisc = (key) => heightScans.has(key);
 export const stockRevision = 4;
 export function stockVersion(p) {
+  if (
+    independentScans.has(p.Scan) &&
+    p.SourceHighSoftness != null &&
+    p.TextureHighSoftness != null
+  )
+    return 8;
+  if (
+    p.Scan === prefix + stock29642753 &&
+    p.MixCurve?.some(([x, y]) => x !== y)
+  )
+    return 5;
   if (
     curveScans.has(p.Scan) &&
     p.Fit !== "Stretch" &&

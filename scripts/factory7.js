@@ -136,7 +136,8 @@ for (const { ref, id } of [...specs, ...recipes]) {
         const internal = {
           24: ["ToneIndex", "UnresolvedTone"],
           44: ["MapBlur", "MapAxis"],
-          65: ["TextureInfluence"],
+          49: ["Sampling"],
+          65: ["TextureInfluence", "RadiusBasis"],
           75: [
             "UnderShoulder",
             "SourceLowSoftness",
@@ -150,9 +151,20 @@ for (const { ref, id } of [...specs, ...recipes]) {
           const high = k.endsWith("HighSoftness");
           const side = k.startsWith("Texture") ? "Under" : "";
           assert.equal(l.params.Source, "Scan");
-          assert.ok([4, 5, 6, 7].includes(l.operatorVersion));
-          assert.equal(l.params[side + (high ? "High" : "Low")], high ? 1 : 0);
+          assert.ok([4, 5, 6, 7, 8].includes(l.operatorVersion));
+          const position = l.params[side + (high ? "High" : "Low")];
+          if (l.operatorVersion === 8) assert.ok(position >= 0 && position <= 1);
+          else assert.equal(position, high ? 1 : 0);
           assert.ok(Number.isFinite(f.value) && f.value >= 0 && f.value <= 0.5);
+        }
+        if (k === "Sampling") {
+          assert.ok(l.archived && l.operatorVersion === 2);
+          assert.equal(f.value, "Bilinear");
+        }
+        if (k === "RadiusBasis") {
+          assert.equal(l.operatorVersion, 4);
+          assert.equal(l.params.Map, "Scan");
+          assert.equal(f.value, "Height");
         }
         if (k === "MapAxis") {
           assert.equal(l.operatorVersion, 3);

@@ -9,11 +9,28 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
-const stock167 = process.argv.includes("--stock167");
+const stock168 = process.argv.includes("--stock168");
+const stock167 = stock168 || process.argv.includes("--stock167");
 const stock166 = stock167 || process.argv.includes("--stock166");
 const stock165 = process.argv.includes("--stock165");
 const stock = stock166 || stock165 || process.argv.includes("--stock164");
-const solo = (stock167 ? [
+const solo = (stock168 ? [
+  "s8d25244b4bae",
+  "s433fcbadf01b",
+  "sd27c55d9453c",
+  "s0c38aa6de9a1",
+  "sfa8e12882c14",
+  "s0b5a56615c10",
+  "s0b520bc0c6e7",
+  "s06d6717048f7",
+  "sa419afba99a0",
+  "s208db1fdd9e0",
+  "s4b448c1b1d06",
+  "s1b485d6522b3",
+  "s59344c9ee887",
+  "s010527e83523",
+  "s82b5b87dcae3"
+] :stock167 ? [
   "s2befc29a151f",
   "sf390e396e38a",
   "s43243017c5b4",
@@ -64,7 +81,21 @@ const solo = (stock167 ? [
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
-const consumers = stock167 ? [
+const consumers = stock168 ? [
+  "riso print",
+  "polaroid transfer",
+  "scribble",
+  "emulsion lift",
+  "washed green",
+  "kitsch",
+  "liquid lines",
+  "scribble frames",
+  "ghosts",
+  "tracing paper",
+  "marathon",
+  "high-tech low-life",
+  "dry brush"
+] : stock167 ? [
   "polaroid transfer",
   "riso print",
   "vintage poster",
@@ -97,11 +128,11 @@ const consumers = stock167 ? [
     ]
   : ["pencil drawing", stock165 ? "pastel" : "scribble"];
 const firstMixed = solo.length + consumers.length;
-const mixed = stock167 ? ["sba209ad476d2","sfe8edd610211","s43243017c5b4"].map(id=>solo.find(l=>l.slot===id)) : stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
+const mixed = stock168 ? ["s433fcbadf01b","sd27c55d9453c","s010527e83523"].map(id=>solo.find(l=>l.slot===id)) : stock167 ? ["sba209ad476d2","sfe8edd610211","s43243017c5b4"].map(id=>solo.find(l=>l.slot===id)) : stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = stock167 ? ".private/cap167/" : stock166
+  dir = stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -172,7 +203,7 @@ try {
         await page.goto(url + "?rasterBackend=" + backend);
         await ready();
       }
-      const f = stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
+      const f = stock168 ? ".private/capture/stock168-29/raster-photo118.png" : stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
         ? ".private/capture/stock166-17/raster-photo118.png"
         : stock165
           ? ".private/capture/stock165-25/raster-photo118.png"
@@ -263,7 +294,7 @@ try {
         transfers(trace);
         assert.deepEqual(chains(trace), [
           name + ":5",
-          ...(stock166
+          ...(stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
             ? ["CPU:44", "CPU:75", "CPU:75"]
             : stock165
               ? ["CPU:75", "CPU:75", "CPU:75"]

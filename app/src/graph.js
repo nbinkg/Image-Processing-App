@@ -1,6 +1,7 @@
 import {
   brushScan,
   measuredMap,
+  heightDisc,
   crumpledScan,
   fibreScan,
   thinPaperScan,
@@ -168,7 +169,8 @@ const revisions = {
     readable: [2],
     feature: (_, p) => p.Samples === 3 && !p.Box && "centeredZoom",
   },
-  65: { readable: [2, 3] },
+  49: { readable: [2] },
+  65: { readable: [2, 3, 4] },
   44: {
     readable: [2, 3],
     feature: (v, p) => v === 2 && p.Map === "Scan" && "scanXY",
@@ -181,7 +183,7 @@ const revisions = {
   72: { standard: 2, readable: [2], feature: () => "gaussianSigma" },
   75: {
     standard: 2,
-    readable: [2, 3, stockRevision, 5, 6, 7],
+    readable: [2, 3, stockRevision, 5, 6, 7, 8],
     feature: (_, p) =>
       ["Scan", "Base"].includes(p.Source) &&
       p.Rotation % 90 === 0 &&
@@ -198,8 +200,16 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
-  if (wrapper.archived && [2, 4, 5, 7, 14, 25, 71, 72].includes(id))
-    return {};
+  if (wrapper.archived && [2, 4, 5, 7, 14, 25, 71, 72].includes(id)) return {};
+  if (id === 49 && wrapper.archived && params?.Sampling === "Bilinear")
+    return { operatorVersion: 2 };
+  if (
+    id === 65 &&
+    params?.Map === "Scan" &&
+    heightDisc(params.Scan) &&
+    params.RadiusBasis === "Height"
+  )
+    return { operatorVersion: 4 };
   const brush = params?.Scan === brushScan;
   const version =
     (brush ||
@@ -211,7 +221,9 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
     id === 44 &&
     params.Map === "Scan"
       ? 3
-      : id === 65 && (brush || measuredMap(65, params?.Scan)) && params.Map === "Scan"
+      : id === 65 &&
+          (brush || measuredMap(65, params?.Scan)) &&
+          params.Map === "Scan"
         ? 3
         : brush && id === 75 && params.Source === "Scan"
           ? 5
@@ -233,9 +245,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   return version ? { operatorVersion: version } : {};
 }
 // Pending licensed material replay. A new slot cannot inherit this hold.
-const pendingMaterials = new Map([
-  ["sf093818192a0", "m83c8d0230212"],
-]);
+const pendingMaterials = new Map([["sf093818192a0", "m83c8d0230212"]]);
 // Check factory metadata before instantiation, not during project load.
 // Archived describes the source panel, and is NOT an algorithm selector.
 export function checkFactoryRevision({
@@ -272,8 +282,7 @@ export function operatorFlags({
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
   if (id === 20 && !archived) return null;
-  if (archived && [0, 4, 5, 14, 25, 58, 60, 71, 72].includes(id))
-    return null;
+  if (archived && [0, 4, 5, 14, 25, 58, 60, 71, 72].includes(id)) return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   if (id === 24 && operatorVersion === 4)
@@ -290,14 +299,30 @@ export function operatorFlags({
   // file's name or from a procedural material with a similar name.
   if (id === 44 && operatorVersion === 3 && params.Map === "Scan")
     return { scanXY: true, filteredScan: true, mapBlur: params.MapBlur ?? 0 };
-  if (id === 65 && operatorVersion === 3 && params.Map === "Scan")
+  if (
+    id === 49 &&
+    archived &&
+    operatorVersion === 2 &&
+    params.Sampling === "Bilinear"
+  )
+    return { filteredArchive: true };
+  if (id === 65 && [3, 4].includes(operatorVersion) && params.Map === "Scan")
     return {
       discScan: true,
       channelHighlights: true,
+      ...(operatorVersion === 4 && { heightTravel: true }),
       textureInfluence: params.TextureInfluence ?? 1,
     };
   if (id === 65 && operatorVersion === 2 && params.Map === "Scan")
     return { discScan: true, textureInfluence: params.TextureInfluence ?? 1 };
+  if (id === 75 && operatorVersion === 8 && params.Source === "Scan")
+    return {
+      stockScan: true,
+      exactRotation: true,
+      mipUnorm: true,
+      independentGates: true,
+      textureCurve: params.MixCurve.some(([x, y]) => x !== y),
+    };
   if (id === 75 && [6, 7].includes(operatorVersion) && params.Source === "Scan")
     return {
       stockScan: true,
@@ -341,7 +366,10 @@ export const scanTravel = {
   value: 1,
 };
 const scanDefaults = { Amount: scanTravel.value, Angle: 0 };
-const historicalDefaults = { 5: priorBalanceDefaults, 25: priorVignetteDefaults };
+const historicalDefaults = {
+  5: priorBalanceDefaults,
+  25: priorVignetteDefaults,
+};
 export function resetOperator(node) {
   // An explicit reset on a reviewed archive keeps its stock identity.
   // Never infer a stock from a name or a slot in an unmarked saved graph.
@@ -351,7 +379,7 @@ export function resetOperator(node) {
     node.id === 65 && operatorFlags(node)?.discScan && node.params.Scan;
   const scan =
     node.id === 75 &&
-    [3, stockRevision, 5, 6, 7].includes(prior) &&
+    [3, stockRevision, 5, 6, 7, 8].includes(prior) &&
     node.params.Source === "Scan" &&
     node.params.Scan;
   const portra = node.id === 20 && node.archived && node.operatorVersion === 2;
@@ -363,11 +391,14 @@ export function resetOperator(node) {
       ? { ...historicalDefaults[node.id] }
       : defaults(node.id);
   if (node.id === 72 && node.archived) node.params.Radius = 2;
+  if (node.id === 49 && node.archived && prior === 2)
+    node.params.Sampling = "Bilinear";
   if (portra)
     Object.assign(node.params, { GrainStock: portra800, RelativeScale: false });
   Object.assign(node, operatorRevision(node.id, node));
   if (disc) {
     node.operatorVersion = prior;
+    if (prior === 4) node.params.RadiusBasis = "Height";
     Object.assign(node.params, { Map: "Scan", Scan: disc, Radius: 0 });
   }
   if (xy) {
@@ -650,7 +681,7 @@ export function validate(g) {
         );
       const independentWidths =
         l.id === 75 &&
-        ([stockRevision, 6, 7].includes(l.operatorVersion) ||
+        ([stockRevision, 6, 7, 8].includes(l.operatorVersion) ||
           (l.operatorVersion === 5 &&
             (l.params.SourceHighSoftness != null ||
               l.params.MixCurve.some(([x, y]) => x !== y))));
@@ -658,7 +689,7 @@ export function validate(g) {
         check(
           Object.hasOwn(c, k) ||
             (l.id === 75 &&
-              [stockRevision, 5, 6, 7].includes(l.operatorVersion) &&
+              [stockRevision, 5, 6, 7, 8].includes(l.operatorVersion) &&
               k === "UnderShoulder" &&
               num(l.params[k])) ||
             (independentWidths &&
@@ -682,8 +713,17 @@ export function validate(g) {
               l.operatorVersion === 3 &&
               k === "MapBlur" &&
               num(l.params[k], 0, 50)) ||
+            (l.id === 49 &&
+              l.archived &&
+              l.operatorVersion === 2 &&
+              k === "Sampling" &&
+              l.params[k] === "Bilinear") ||
             (l.id === 65 &&
-              [2, 3].includes(l.operatorVersion) &&
+              l.operatorVersion === 4 &&
+              k === "RadiusBasis" &&
+              l.params[k] === "Height") ||
+            (l.id === 65 &&
+              [2, 3, 4].includes(l.operatorVersion) &&
               k === "TextureInfluence" &&
               num(l.params[k])),
           "control " + k,

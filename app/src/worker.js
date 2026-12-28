@@ -41,11 +41,11 @@ async function bundle({ entry, end, limit = 512 * 1024 * 1024 }) {
 }
 import { preparePaper } from "./paperStock.js";
 import { prepareRiso } from "./risoStock.js";
-import { blackPaperSHA, resolveStock } from "./mixStock.js";
+import { blackPaperSHA, resolveStock, stockFormat } from "./mixStock.js";
 const paperKey = "stock:sha256:" + blackPaperSHA;
 let paperAsset;
 import { blackPaper, loadStock } from "./loadStock.js";
-import { pixels, output } from "./io.js";
+import { pixels, output, stockPixels } from "./io.js";
 import { render, crop, alignDraftPalettes } from "./render.js";
 import { operatorFlags } from "./graph.js";
 import { specs } from "./spec.js";
@@ -166,7 +166,10 @@ const processJob = async ({
     let decoded = {};
     for (let [k, s] of Object.entries(assets)) {
       if (!scans.has(k))
-        scans.set(k, { ...(await pixels(s)), dataURL: s.data });
+        scans.set(k, {
+          ...(await stockPixels(s, stockFormat(k))),
+          dataURL: s.data,
+        });
       decoded[k] = scans.get(k);
       scans.delete(k);
       scans.set(k, decoded[k]);
@@ -225,12 +228,13 @@ const processJob = async ({
             gpu: proxyMode && !executor ? gpu : null,
           },
     );
-    if (executor && backend==="webgl2") {
-      const times=executor.timing;
-      if(profile.length)profile[0].gpuTimer=times;
+    if (executor && backend === "webgl2") {
+      const times = executor.timing;
+      if (profile.length) profile[0].gpuTimer = times;
     }
     if (options && heartbeat) self.postMessage({ token, progress: 100 });
-    if (options) self.postMessage({ blob: await output(img, options), token, profile });
+    if (options)
+      self.postMessage({ blob: await output(img, options), token, profile });
     else {
       img.data = img.data.slice();
       self.postMessage({ img, token, draft: !!draft, profile, palettes }, [

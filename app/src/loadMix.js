@@ -1,7 +1,7 @@
 // Main bundle only. Web and single-file builds both pass these bytes through
 // the existing scan resolver. Workers receive only the requested textures.
 import { mixFiles, mixFile } from "./mixStock.js";
-const sources = import.meta.glob("./mix/*.{jpg,png}", {
+const sources = import.meta.glob("./mix/*.{jpg,png,webp}", {
   eager: true,
   query: "?inline",
   import: "default",

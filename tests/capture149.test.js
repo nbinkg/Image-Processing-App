@@ -62,7 +62,7 @@ test("CAP149 explicit source width at x=0 softens black and near-black without c
     }
   }
 });
-test("CAP149 through CAP167 only measured slots opt in, older graphs retain their gate and material", () => {
+test("CAP149 through CAP168 only measured slots opt in, older graphs retain their gate and material", () => {
   const op = contour(),
     p = op.params;
   assert.equal(op.operatorVersion, 4);
@@ -99,7 +99,12 @@ test("CAP149 through CAP167 only measured slots opt in, older graphs retain thei
     ["s43243017c5b4", 6, 0.5],
     ["s72d9574dd10e", 4, 0.5],
     ["s810f8370a42d", 5, 0.5],
+    ["s0b5a56615c10", 8, 0.5],
     [op.slot, 4, 0.4815],
+    ["s06d6717048f7", 8, 0.125],
+    ["sa419afba99a0", 8, 0],
+    ["s208db1fdd9e0", 8, 0.36605],
+    ["s010527e83523", 8, 0],
   ]);
   assert.deepEqual(layer(75, p).params, p);
   const reset = resetOperator(structuredClone(op));

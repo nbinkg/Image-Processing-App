@@ -1,4 +1,4 @@
-import { withMixStock } from "./mixStock.js";
+import { withMixStock, stockFormat } from "./mixStock.js";
 import { draftParams } from "./proxy.js";
 import { mappedGrid, fastGrid } from "./accelerate.js";
 import { core, rgb, lum, clamp, rad } from "./core.js";
@@ -400,6 +400,9 @@ export function render(
       enumerable: true,
       get() {
         const a = bitmaps[key];
+        // Frame mips interpolate straight RGBA, including RGB under zero
+        // alpha. Never expose hidden source or user-scan RGB this way.
+        if (stockFormat(key)?.straightRGBA) return a;
         if (!normalized.has(a))
           normalized.set(a, { ...a, data: visibleData(a.data) });
         return normalized.get(a);

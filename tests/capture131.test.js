@@ -9,7 +9,7 @@ import {
 import { render } from "../app/src/render.js";
 import { fixture, reopen } from "./operators/contract.js";
 import { scanMap } from "../app/src/blur.js";
-import { resolveStock, mixFiles } from "../app/src/mixStock.js";
+import { resolveStock, mixFiles, mixMime } from "../app/src/mixStock.js";
 import { scaleDraftLength } from "../app/src/proxy.js";
 const scan = (id, p = {}) =>
   layer(
@@ -37,7 +37,7 @@ test("131 worker dependency resolution rejects missing and corrupt stock", async
     key = "stock:sha256:" + sha;
   await assert.rejects(resolveStock(key, null, {}), /Missing stock/);
   await assert.rejects(
-    resolveStock(key, null, { [sha]: { data: "data:image/jpeg;base64,AA==" } }),
+    resolveStock(key, null, { [sha]: { data: "data:" + mixMime(sha) + ";base64,AA==" } }),
     /SHA mismatch/,
   );
 });

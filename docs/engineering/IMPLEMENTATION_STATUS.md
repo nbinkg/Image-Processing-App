@@ -247,3 +247,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP167 · Stock đã kiểm theo slot
 
 [Đối chứng](../../qa/v101/capture167.md) · [Ledger](../../qa/v101/ledger167.json) · [Inventory](../../qa/v101/assets167.csv). Thêm 23 Layer Mix, 7 Displacement và 2 Texture Blur cho 22 preset áp mới. Cộng dồn 72/89 slot. 17 file gốc mới, tái dùng giấy đen qua alias. Tách độ mềm ngưỡng Blend If nguồn và texture ở các endpoint đã đo. 70 graph cũ × 3 ảnh không đổi, 114 PNG tải thật khớp web/offline, 663 ca worker có delta 0. Hai preset giấy đạt đối chứng riêng trên cả hai nguồn. Riso Print NEAR. 17 slot còn BLOCKED. Gate local đã chạy hết sau sửa fixture và kiểm factory, CI #73 chỉ cho CAP166.
+
+## CAP168 · Texture, Blend If và Transform Archived
+
+[Đối chứng](../../qa/v101/capture168.md) · [Ledger](../../qa/v101/ledger168.json) · [Inventory](../../qa/v101/assets168.csv). Thêm 7 Texture Blur và 7 Layer Mix, nâng lên 86/89 slot. Pastel, Type Distress I và Polaroid 600 còn HOLD. Transform Archived được xác minh riêng ở 15-ui7. Full Scribble đạt trên ảnh thật, Ghosts và Riso Print NEAR. 219 so sánh graph lưu cũ không đổi. Rust 10/10, Node 337/337, 31 cặp PNG web/offline khớp. Đã chạy hết các bước tích hợp local sau khi tiếp tục từ bài options. Lần lỗi đầu Scatter #43 khác 12 pixel, chưa xác định nguyên nhân. CI #74 xác nhận baseline CAP167.

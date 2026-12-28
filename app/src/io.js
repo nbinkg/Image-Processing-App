@@ -66,6 +66,9 @@ export async function pixels(source) {
       }
     }
   }
+  return bitmapPixels(bytes);
+}
+async function bitmapPixels(bytes) {
   const bitmap = await createImageBitmap(new Blob([bytes]), {
     imageOrientation: "from-image",
     colorSpaceConversion: "default",
@@ -82,6 +85,27 @@ export async function pixels(source) {
   } finally {
     bitmap.close();
   }
+}
+// Only the worker passes a verified, registry-bound frame or WebP here.
+// User imports and project sources retain the PNG/JPEG contract above.
+export async function stockPixels(asset, format) {
+  if (!format?.straightRGBA && format?.ext !== "webp") return pixels(asset);
+  const bytes = Uint8Array.from(atob(asset.data.split(",")[1]), (c) =>
+    c.charCodeAt(0),
+  );
+  let image;
+  if (format.straightRGBA) {
+    const { width, height, channels, depth, data } = decode(bytes, {
+      checkCrc: true,
+    });
+    if (channels !== 4 || depth !== 8) throw Error("Invalid frame format");
+    image = { width, height, data: new Uint8ClampedArray(data) };
+  } else {
+    image = await bitmapPixels(bytes);
+  }
+  if (image.width !== format.width || image.height !== format.height)
+    throw Error("Invalid stock dimensions");
+  return image;
 }
 export function flatten(data, matte) {
   let d = data.slice(),

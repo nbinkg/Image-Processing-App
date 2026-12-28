@@ -217,7 +217,7 @@ export function check(s, t) {
       ["motion blur", 1, "Show layer"],
       ["motion blur", 1, "Show layer"],
     ]);
-  } else if (batch.startsWith("stock167-")) {
+  } else if (batch.startsWith("stock167-") || batch.startsWith("stock168-")) {
     // A solo may retain dormant masks on hidden siblings in the UI tree.
     // Compare the complete tree to the receipt below, never allow active masks.
     assert.equal(s.maskCount, s.layerState.reduce((n, l) => n + l.masks, 0));
@@ -364,6 +364,16 @@ export async function captureCase(
   }
   const state = await read();
   check(state, target);
+  // CAP168 Polaroid 600 only. The alpha matte is itself a measured output.
+  // All other captures must still reject unexpected transparency.
+  if (batch === "stock168-75" && /^75-ui1-(chart|photo|keyoff)$/.test(id)) {
+    assert.deepEqual(ids, [1]);
+    assert.equal(state.assets[1].sha, "2658abebb5e6be236745897c4ebce88fc6821eaad166d1f11ffe736cc5a7dc59");
+    assert.deepEqual(state.panels[1].toggles, [id !== "75-ui1-keyoff", false]);
+    assert.match(state.panels[1].details[3], /MatteAlpha/);
+    assert.equal(state.maskCount, 0);
+    size.allowAlpha = true;
+  }
   const attempt = {
     stem: input.file.slice(0, -4),
     started: new Date().toISOString(),

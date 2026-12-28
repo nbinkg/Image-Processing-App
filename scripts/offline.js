@@ -6,7 +6,7 @@ import { sha } from "./lock.js";
 assert.deepEqual(
   fs
     .readdirSync("app/src/mix")
-    .filter((f) => /\.(jpg|png)$/.test(f))
+    .filter((f) => /\.(jpg|png|webp)$/.test(f))
     .sort(),
   Object.keys(mixFiles)
     .filter((h) => !mixFiles[h].paper)

@@ -1,4 +1,4 @@
-import { approved167, mix167 } from "./operators/approved167.js";
+import { approved168, mix168 } from "./operators/approved168.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -79,7 +79,7 @@ test("75 verified stock bindings, project roundtrip, reset and nested visibility
   const scratches =
     "d0328a92cba2820c79ec091e91068a8123f28020e4b3b477984dc9e1432fa4e0";
   const approved = [
-    ...mix167.map(([slot, , rev, sha]) => [rev, sha, [slot]]),
+    ...mix168.map(([slot, , rev, sha]) => [rev, sha, [slot]]),
     [
       4,
       "2cab74c81610de2b24eab7c811db3d225a424e558c22a27a82d41afd85ff3082",
@@ -161,7 +161,7 @@ test("75 verified stock bindings, project roundtrip, reset and nested visibility
   const hashes = [...new Set(approved.map(([, sha]) => sha))].sort();
   assert.deepEqual(
     Object.keys(mixFiles).sort(),
-    [...new Set([...hashes, ...approved167.map((r) => r[3])])].sort(),
+    [...new Set([...hashes, ...approved168.map((r) => r[3])])].sort(),
   );
   assert.deepEqual(
     Object.keys(mixSlots).sort(),

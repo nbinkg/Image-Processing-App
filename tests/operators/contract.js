@@ -211,9 +211,10 @@ export function checkCatalog(onlyId) {
           p.Scale !== material.scale)
           ? "MATERIAL_ID_CONFLICT"
           : "OK";
-      // Only an archive can add this stock. Current Add has no Portra enum.
+      // Match the historical Add context for archived stock and transform sampling.
       const archivedStock =
-        id === 20 && l.archived && p.GrainStock === "Kodak Portra 800";
+        l.archived && ((id === 20 && p.GrainStock === "Kodak Portra 800") ||
+        (id === 49 && p.Sampling === "Bilinear"));
       const factory = isolation(l, l),
         add = isolation(
           archivedStock

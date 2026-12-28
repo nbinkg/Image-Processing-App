@@ -1,4 +1,4 @@
-import { mix167, revisions167 } from "./operators/approved167.js";
+import { mix168, revisions168 } from "./operators/approved168.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { layer, graph, pack, unpack, resetOperator } from "../app/src/graph.js";
@@ -50,8 +50,8 @@ test("75 mip ties affect coverage, v3 remains saved and v4 keeps the sampler geo
 });
 test("75 built-in identity is independent of HTML globals, host and project IO", async () => {
   const mapped = slots.filter((l) => mixSlots[l.slot]);
-  assert.equal(mapped.length, 31 + mix167.length);
-  assert.equal(slots.filter((l) => l.material).length, 34 - mix167.length);
+  assert.equal(mapped.length, 31 + mix168.length);
+  assert.equal(slots.filter((l) => l.material).length, 34 - mix168.length);
   const ref = "preset:receipt",
     expected = resolveFactory(ref).node;
   try {
@@ -64,7 +64,7 @@ test("75 built-in identity is independent of HTML globals, host and project IO",
     const key = n.params.Scan;
     assert.equal(key, "stock:sha256:" + mixSlots[n.slot].sha);
     const expectedVersion =
-      revisions167.get(n.slot) ??
+      revisions168.get(n.slot) ??
       (n.slot === "s9a1bf33b0ea6"
         ? 7
         : [
@@ -138,12 +138,12 @@ test("75 isolated contract and prefix for all 66 instances and 41 consumers", as
   assert.equal(groups.length, 41);
   assert.equal(slots.filter((s) => s.enabled).length, 63);
   const stock = slots.filter((s) => s.role === "Scan");
-  assert.equal(stock.length, 32 + mix167.length);
+  assert.equal(stock.length, 32 + mix168.length);
   for (const s of stock) {
     assert.equal(
       s.marker,
-      revisions167.has(s.slot)
-        ? String(revisions167.get(s.slot))
+      revisions168.has(s.slot)
+        ? String(revisions168.get(s.slot))
         : s.slot === "s9a1bf33b0ea6"
           ? "7"
           : s.slot === "s300d48466bd9"

@@ -326,7 +326,10 @@ function textureDisc(d, w, h, p, assets, progress) {
         return 1 + strength * x4 * x4 * x;
       })
     : null;
-  const cap = (p.Radius || Math.hypot(w, h) * 0.1) * p.Strength;
+  // Equal-strength line probes at 320 and 640 rows scale with height.
+  // 100 px at 720 rows is the calibrated full-strength travel, not a tap count.
+  const basis = p.heightTravel ? (h * 100) / 720 : Math.hypot(w, h) * 0.1;
+  const cap = (p.Radius || basis) * p.Strength;
   for (let y = 0, i = 0; y < h; y++) {
     if (!(y % 16)) progress?.(y, h, 65);
     for (let x = 0; x < w; x++, i += 4) {

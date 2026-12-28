@@ -1,4 +1,4 @@
-import { approved167, mix167, revisions167 } from "./operators/approved167.js";
+import { approved168, mix168, revisions168 } from "./operators/approved168.js";
 import { priorPortra } from "./operators/contract.js";
 import { historicalEcho } from "../scripts/capture/historicalEcho.js";
 import "../scripts/capture/preload.js";
@@ -33,13 +33,13 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   }
   const materials = slots.filter((s) => s.material);
   const stock = slots.filter((s) => s.id === 75 && s.role === "Scan");
-  assert.equal(stock.length, 32 + mix167.length);
+  assert.equal(stock.length, 32 + mix168.length);
   assert.ok(
     stock.every(
       (s) =>
         s.marker ===
-          (revisions167.has(s.slot)
-            ? String(revisions167.get(s.slot))
+          (revisions168.has(s.slot)
+            ? String(revisions168.get(s.slot))
             : s.slot === "s9a1bf33b0ea6"
               ? "7"
               : s.slot === "s300d48466bd9"
@@ -60,7 +60,7 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
     ),
   );
   const addedMaps = new Map(
-    approved167
+    approved168
       .filter(([, id]) => id !== 75)
       .map(([slot, id, v]) => [slot, [id, String(v)]]),
   );
@@ -108,7 +108,10 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
     "preset:receipt scans",
   ])
     assert.ok(!materials.some((s) => s.ref === ref));
-  assert.equal(new Set(materials.map((s) => s.ref)).size, 20);
+  assert.deepEqual(materials.map(s => s.slot).sort(), [
+    "sf093818192a0","s108252eb76d4","s6e8393160db1","seb5bbc590072",
+    "s426381075428","s4fe4428ccb2e","s6ca682d859dc","s15ae2f177e0b","sa3ac21c67c9d"
+  ].sort());
   assert.equal(
     new Set([...materials, ...stock, ...maps, ...textures].map((s) => s.ref)).size,
     50,

@@ -808,7 +808,63 @@ function decodeLight(c) {
   return c <= 10.31475 ? c / 3294.6 : ((c + 14.025) / 269.025) ** 2.4;
 }
 
+// Centered, axis-aligned archived contraction. Interpolate encoded samples.
+// The coverage transition extends outwards by one pixel. At corners the
+// derivatives of the closest edge can involve both axes of the pixel quad.
+function filteredTransform(d, w, h, p) {
+  const out = d.slice(),
+    paper = rgb(p.Background),
+    z = p.Scale;
+  const distance = (x, y) =>
+    Math.min(
+      w / 2 - Math.abs(x + 0.5 - w / 2) / z,
+      h / 2 - Math.abs(y + 0.5 - h / 2) / z,
+    );
+  for (let y = 0, i = 0; y < h; y++) {
+    const v = (y + 0.5 - h / 2) / z + h / 2 - 0.5;
+    for (let x = 0; x < w; x++, i += 4) {
+      const edge = distance(x, y);
+      let coverage = 1;
+      if (edge < 0) {
+        const width =
+          Math.abs(distance(x ^ 1, y) - edge) +
+          Math.abs(distance(x, y ^ 1) - edge);
+        const t = clamp(1 + edge / (width || 1 / z));
+        coverage = t * t * (3 - 2 * t);
+      }
+      const u = (x + 0.5 - w / 2) / z + w / 2 - 0.5;
+      for (let k = 0; k < 3; k++)
+        out[i + k] = coverage
+          ? mix(paper[k], channelAt(d, w, h, u, v, k, 0), coverage)
+          : paper[k];
+    }
+  }
+  return out;
+}
 export function spatial(id, d, w, h, p, base, assets, blend, progress) {
+  if (
+    id === 49 &&
+    p.filteredArchive &&
+    p.Scale > 0 &&
+    p.Scale < 1 &&
+    !p.Axes &&
+    !p.Rotation &&
+    !p.Mirror &&
+    p.BackgroundAlpha === 1 &&
+    p.CenterX === 0.5 &&
+    p.CenterY === 0.5 &&
+    p.InputX === 0.5 &&
+    p.InputY === 0.5
+  ) {
+    let opaque = true;
+    for (let i = 3; i < d.length; i += 4) {
+      if (d[i] !== 255) {
+        opaque = false;
+        break;
+      }
+    }
+    if (opaque) return filteredTransform(d, w, h, p);
+  }
   if (id === 44 && p.scanXY) return scanXY(d, w, h, p, assets?.[p.Scan]);
   if (id === 28 && !p.legacy9) return tape(d, w, h, p);
   if (id === 42 && !p.legacy10) return glass(d, w, h, p, progress);
@@ -1307,6 +1363,25 @@ export function print(id, d, w, h, p, base, assets, blend) {
   ) {
     let k = blendChannel,
       v = (k < 0 ? lum(d, i) : d[i + k]) / 255;
+    if (p.independentGates && k !== 3) {
+      // The two handles overlap on soft ranges. Each applies its own
+      // smoothstep, even when the other handle is a hard cutoff.
+      const code =
+        k < 0 ? 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2] : d[i + k];
+      const smooth = (delta, width) => {
+        const u = clamp(0.5 + delta / width);
+        return u * u * (3 - 2 * u);
+      };
+      const lower = lowSoftness
+        ? smooth(code / 255 - lo, lowSoftness)
+        : lo === 0
+          ? 1
+          : clamp(code - Math.floor(lo * 255));
+      const upper = highSoftness
+        ? smooth(hi - code / 255, highSoftness)
+        : clamp(Math.ceil(hi * 255) - code);
+      return lower * upper;
+    }
     if (p.stockScan && k < 0) {
       // The source wedge spans one encoded gray interval at a hard cutoff.
       const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
