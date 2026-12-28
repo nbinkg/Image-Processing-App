@@ -13,7 +13,9 @@ import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { lock } from "../scripts/lock.js";
 const start = performance.now(),
-  root = ".private/cap162/",
+  root = process.argv.some((a) => a.startsWith("--baseline="))
+    ? ".private/cap163/"
+    : ".private/cap162/",
   get = (f) => fs.readFileSync(f),
   json = (f) => JSON.parse(get(f));
 const git = (...args) =>
@@ -29,7 +31,7 @@ const compareTo = process.argv
   .find((arg) => arg.startsWith("--baseline="))
   ?.slice(11);
 if (compareTo !== undefined) {
-  assert(!priority && /^[0-9a-f]{7,40}$/.test(compareTo));
+  assert(/^[0-9a-f]{7,40}$/.test(compareTo));
   assert.notEqual(git("rev-parse", compareTo), target);
 }
 const ids = compareTo
@@ -41,6 +43,9 @@ const inputs = priority
   ? {
       echo: file(0),
       game: ".private/capture/dither117-blind/raster-blind117.png",
+      ...(compareTo
+        ? { photo: ".private/capture/game162/raster-photo118.png" }
+        : {}),
       portrait: "samples/portrait7.png",
     }
   : Object.fromEntries(
@@ -106,6 +111,12 @@ for (const rev of ids) {
   const frozen =
     tag && !compareTo && json(".private/cap" + tag + "/frozen.json");
   if (frozen) assert.equal(html, frozen.html);
+  const binary =
+    compareTo &&
+    get(dir + "Raster.html")
+      .toString()
+      .match(/AGFzbQE[A-Za-z0-9+/=]+/);
+  const wasm = binary ? sha(Buffer.from(binary[0], "base64")) : frozen?.wasm;
   const mod = (n) =>
     import(pathToFileURL(path.resolve(dir + "app/src/" + n + ".js")));
   const { catalog, recipes } = await mod("recipes");
@@ -135,7 +146,7 @@ for (const rev of ids) {
   const meta = {
     commit,
     html,
-    wasm: frozen?.wasm,
+    wasm,
     tree: git("rev-parse", commit + ":app/src"),
     verifiedFiles: files.length,
     renderer: graph().renderer,
@@ -145,6 +156,7 @@ for (const rev of ids) {
         .filter((f) => f.endsWith(".js"))
         .map((f) => [path.basename(f), hashFile(dir + f)]),
     ),
+    ...(priority ? { states: graphs } : {}),
     graphs: Object.fromEntries(
       Object.entries(graphs).map(([k, g]) => [k, digest(g)]),
     ),
@@ -355,7 +367,7 @@ try {
   d.elapsed = performance.now() - start;
   fs.writeFileSync(
     root +
-      (originals ? "originals-" : "") +
+      (originals ? "originals-" : priority && compareTo ? "priority-" : "") +
       (compareTo
         ? "diff-" + ids[0] + "-" + target
         : priority
@@ -366,7 +378,41 @@ try {
   );
 }
 
-if (compareTo) {
+if (compareTo && priority) {
+  const [base, current] = d.versions;
+  assert.deepEqual(d.failures, []);
+  assert.deepEqual(current.graphs, base.graphs);
+  const rows = d.results.filter((r) => r.rev === ids[0].slice(0, 7));
+  assert.equal(rows.length, 8);
+  for (const a of rows) {
+    const matches = d.results.filter(
+      (r) =>
+        r.ref === a.ref &&
+        r.fixture === a.fixture &&
+        r.rev === target.slice(0, 7),
+    );
+    const modes =
+      current.wasm && a.fixture !== "portrait"
+        ? ["js", "wasm", "webgl2"]
+        : ["js"];
+    assert.deepEqual(
+      matches.map((r) => r.mode),
+      modes,
+    );
+    for (const b of matches) {
+      assert.deepEqual(
+        b.uses.map((u) => u.kind),
+        ["fresh", "saved:" + a.rev],
+      );
+      assert.equal(b.graph, a.graph);
+      assert.equal(b.rgba, a.rgba, a.ref + " " + a.fixture + " " + b.mode);
+    }
+  }
+} else if (compareTo && process.argv.includes("--reviewed163")) {
+  // Only the exact pre-migration and CAP162 artifacts. No general exception.
+  const { review163 } = await import("./compare163.js");
+  console.log("Verified against CAP162 ledger", review163(d).length);
+} else if (compareTo) {
   const failures = delta(d);
   console.log(
     "Differences requiring review",

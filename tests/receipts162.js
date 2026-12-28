@@ -23,7 +23,9 @@ import {
 import "../scripts/capture/preload.js";
 
 const start = performance.now(),
-  dir = ".private/cap162/",
+  dir = process.argv.includes("--cap163")
+    ? ".private/cap163/"
+    : ".private/cap162/",
   get = (f) => fs.readFileSync(f),
   json = (f) => JSON.parse(get(f));
 const group = (name) =>

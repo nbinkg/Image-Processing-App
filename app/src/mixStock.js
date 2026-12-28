@@ -50,6 +50,7 @@ export const pairedScans = Object.freeze({
   s3bdfc5d0d269: Object.freeze({ sha: grain }),
 });
 export const mixSlots = Object.freeze({
+  s4f5c52f94d06: Object.freeze({ sha: dust }),
   s97b0f3ed0421: Object.freeze({ sha: dust }),
   s85490c7f2701: Object.freeze({ sha: flecks }),
   sf3ae420ea708: Object.freeze({ sha: flecks }),
@@ -67,6 +68,21 @@ export const mixSlots = Object.freeze({
 });
 export const stockRevision = 4;
 export function stockVersion(p) {
+  // CAP163. The source high handle is a soft midpoint, not a cutoff.
+  // v6 retains the Tile sampler and separates the hard texture gate.
+  if (
+    p.Scan === prefix + dust &&
+    p.Fit === "Tile" &&
+    p.InternalBlend === "Screen" &&
+    p.BlendIf === "Luminance" &&
+    p.Low === 0 &&
+    p.High < 1 &&
+    p.Shoulder > 0 &&
+    p.UnderLow === 0 &&
+    p.UnderHigh === 1 &&
+    p.UnderShoulder === 0
+  )
+    return 6;
   if (p.Fit !== "Stretch" || (p.Zoom ?? 1) === 1) return stockRevision;
   // A non-neutral RGB curve transforms the scan before Blend If. Keep
   // saved v6 (Mix curve on opacity) and identity-curve Stretch unchanged.

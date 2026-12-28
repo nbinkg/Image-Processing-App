@@ -8,8 +8,10 @@ import { sha, png, digest } from "../scripts/capture/paper.js";
 import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
+const extended = process.argv.includes("--cap163");
 const t = performance.now(),
-  dir = ".private/cap162/",
+  count = extended ? 6 : 4,
+  dir = extended ? ".private/cap163/" : ".private/cap162/",
   rows = [];
 const b = await chromium.launch({ channel: "chrome" }),
   s = await preview({
@@ -65,7 +67,7 @@ try {
       }
       return fs.readFileSync(await f.path());
     };
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < count; i++) {
       const f =
         i === 0
           ? file(0)
@@ -77,7 +79,14 @@ try {
         name = "src" + i + ".png",
         n = structuredClone(
           catalog.find(
-            (x) => x.ref === "preset:" + (i === 0 ? "echo" : "gameboy camera"),
+            (x) =>
+              x.ref ===
+              "preset:" +
+                (i === 0
+                  ? "echo"
+                  : i >= 4
+                    ? "receipt scans"
+                    : "gameboy camera"),
           ).node,
         );
       let uid = 0;
@@ -86,6 +95,10 @@ try {
         l.layers?.forEach(ids);
         l.masks?.forEach(ids);
       };
+      if (i === 4) {
+        n.layers = n.layers.filter((l) => l.slot === "s4f5c52f94d06");
+        assert.equal(n.layers.length, 1);
+      }
       ids(n);
       if (i === 2) n.layers[0].enabled = false;
       const g = graph([n]),
@@ -110,6 +123,8 @@ try {
         png(Buffer.from(data.split(",")[1], "base64"), width, height).data,
       );
       assert.equal(visible, rgba);
+      if (!web)
+        assert.equal(rows.find((row) => row.web && row.i === i).rgba, rgba);
       fs.writeFileSync(dir + (web ? "web" : "offline") + i + ".png", buf);
       rows.push({
         web,
@@ -135,9 +150,9 @@ try {
     JSON.stringify({ rows, ms: performance.now() - t }, null, 2),
   );
 }
-assert.equal(rows.length, 8);
-for (const [i, web] of rows.slice(0, 4).entries()) {
-  const offline = rows[i + 4];
+assert.equal(rows.length, count * 2);
+for (const [i, web] of rows.slice(0, count).entries()) {
+  const offline = rows[i + count];
   for (const k of ["input", "width", "height", "graph", "rgba", "visible"])
     assert.equal(web[k], offline[k]);
 }

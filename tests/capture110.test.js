@@ -184,6 +184,29 @@ test("White consumers and original Teal retain saved pixels under matching font 
     prior.layers = prior.layers.map((l) => {
       if (l.id !== 75 || ![4, 6].includes(l.operatorVersion)) return l;
       const s = book.presets[ref].slots[l.slot];
+      // 9c9d1d9 saved Receipt Scans as Dust. Reading the new recipe here
+      // would replay the stock scan instead of the historical project.
+      if (l.slot === "s4f5c52f94d06")
+        return layer(
+          75,
+          {
+            InternalBlend: "Screen",
+            Source: "Dust",
+            Scale: 36,
+            Seed: 9794,
+            Mix: 0.52,
+            Fit: "Tile",
+            Zoom: 1.46,
+            Rotation: 0,
+            KeyEnabled: false,
+            Key: "#00c745",
+            Tolerance: 0.05,
+            Softness: 0.1,
+            Despill: 1,
+            Matte: false,
+          },
+          { ...s.wrapper, slot: l.slot, material: "mdc68b5c20b98" },
+        );
       // CAP110 (9c9d1d9) predates the two CAP155 flecks bindings.
       // Reconstruct the stored procedural inputs independently of fresh stock.
       if (["sf3ae420ea708", "s073191f6c9ff"].includes(l.slot)) {

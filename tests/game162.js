@@ -9,7 +9,9 @@ import { catalog } from "../app/src/recipes.js";
 import { render } from "../app/src/render.js";
 import { read, resize, file } from "./echo/fixtures.js";
 const start = performance.now(),
-  dir = ".private/cap162/",
+  dir = process.argv.includes("--cap163")
+    ? ".private/cap163/"
+    : ".private/cap162/",
   get = (f) => fs.readFileSync(f);
 const batch = async (name) => {
   const { dir: path, check } = await import(

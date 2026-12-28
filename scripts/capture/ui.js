@@ -111,6 +111,12 @@ export async function snapshot(page) {
     }),
   );
   const frame = await page.locator(".tl-time__current:visible").allInnerTexts();
+  // Newer UI puts the current time and duration in a single visible label.
+  if (!frame[0]) {
+    const labels = await page.locator(".tl-time__duration:visible").allInnerTexts();
+    if (labels.length === 1)
+      frame[0] = labels[0].match(/^\s*(\d+:\d{2}\.\d+)\s*\/\s*\d+:\d{2}\.\d+\s*$/)?.[1];
+  }
   return {
     layerState,
     controls,

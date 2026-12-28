@@ -227,3 +227,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP162 · Kiểm hồi quy bằng graph lưu và graph mới
 
 [Ledger](../../qa/v101/ledger162.json) · [Cách chạy và ảnh đối chứng](../../qa/v101/capture162.md). 110 cặp ưu tiên trên sáu bản và 8 PNG tải thật web/offline qua Save/Open. CAP159–161 có 2.577 cặp preview/PNG khớp. Trong 286 graph, 285 không đổi và chỉ Smudged Scan fresh đổi từ #75 v7. Xác minh ảnh và 143 graph lưu từ 1.0 trên Portrait7. Chỉ thay QA. Gameboy solo đạt ROI_EXACT ở hai ca mới cùng kích thước. Gameboy full và Echo NEAR. Không hạ kích thước export, không tự đổi graph, không cập nhật golden. Scatter HOLD.
+
+## CAP163 · Baseline CAP155 và Receipt Scans
+
+[Gate](../../qa/v101/capture163.md) · [Ledger](../../qa/v101/ledger163.json) · [Asset queue](../../qa/v101/assets163.csv). CAP155 → CAP162 giữ 858/858 lượt mở lại và 285/286 graph fresh trên ba fixture. Smudged Scan là thay đổi có chủ đích. CAP163 chỉ chuyển fresh Receipt Scans 12-ui10 sang Scan v6. Solo PASS thị giác ở 1,46 và 1,92, không tăng stock bytes. Còn 42 Layer Mix, 11 Displacement và 11 Texture Blur procedural. 327/327 unit, 12/12 PNG Save/Open, full gate local qua. CI #69 SUCCESS chỉ áp dụng CAP162.
