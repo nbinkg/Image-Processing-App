@@ -235,3 +235,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP164 · Scan dùng chung cho Pencil Drawing và Scribble
 
 [Đối chứng](../../qa/v101/capture164.md) · [Ledger](../../qa/v101/ledger164.json) · [Inventory](../../qa/v101/assets164.csv). Bốn slot fresh dùng một JPEG 23a2c73b… đúng hash, #75 v4/v6 và #44 v3 với trục X/Y tùy chọn. 8 PNG solo qua đánh giá 1:1, chưa có đối chứng full preset. 195/195 lượt graph cũ giữ RGBA, 18 PNG web/offline khớp. 329 test Node, 10 Rust và 27 bước local qua sau khi bổ sung MapAxis vào kiểm tra factory. CI #70 chỉ cho baseline CAP163. Còn 60 slot procedural, tách quyền phân phối đã xác nhận khỏi byte, state và outcome. Không đổi backend mặc định.
+
+## CAP165 · Layer Mix trên Pencil Drawing và Pastel
+
+[Đối chứng](../../qa/v101/capture165.md) · [Ledger](../../qa/v101/ledger165.json) · [Inventory](../../qa/v101/assets165.csv). Đã kiểm 25-ui2, 30-ui3 và 30-ui2 trên hai nguồn. Local 27/27, 195 lượt mở graph cũ giữ RGBA và 9 cặp web/offline khớp. Hai preset nguyên stack vẫn HOLD.

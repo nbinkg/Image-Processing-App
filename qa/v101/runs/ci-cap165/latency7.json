@@ -1,0 +1,229 @@
+{
+  "browser": "159.0.8154.113",
+  "input": "33dd6d4039fbb01568ff5426fa16b3a837f8fa917940081e393a69baf3c1c999",
+  "timing": [
+    {
+      "requestToBlobMs": 1080.3999999985099,
+      "blobToDiskAndReadMs": 15.300000000745058,
+      "cached": true,
+      "rgba": "8d038cd33a59b8612e09eff07e30ca0f84ac3ea75fff0cbfc68cb7dff6bdb90c"
+    },
+    {
+      "requestToBlobMs": 1056.5,
+      "blobToDiskAndReadMs": 17.5,
+      "cached": true,
+      "rgba": "8d038cd33a59b8612e09eff07e30ca0f84ac3ea75fff0cbfc68cb7dff6bdb90c"
+    },
+    {
+      "requestToBlobMs": 1076.5999999977648,
+      "blobToDiskAndReadMs": 19.800000000745058,
+      "cached": true,
+      "rgba": "8d038cd33a59b8612e09eff07e30ca0f84ac3ea75fff0cbfc68cb7dff6bdb90c"
+    }
+  ],
+  "draft": [
+    {
+      "ref": "effect:dither",
+      "i": 0,
+      "ms": 932.6999999992549,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 30,
+          "ms": 73.5,
+          "backend": "CPU"
+        }
+      ]
+    },
+    {
+      "ref": "effect:dither",
+      "i": 1,
+      "ms": 94.69999999925494,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 30,
+          "ms": 65.39999999850988,
+          "backend": "CPU"
+        }
+      ]
+    },
+    {
+      "ref": "effect:dither",
+      "i": 2,
+      "ms": 96.19999999925494,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 30,
+          "ms": 67.10000000149012,
+          "backend": "CPU"
+        }
+      ]
+    },
+    {
+      "ref": "effect:halftone screen",
+      "i": 0,
+      "ms": 942.4000000022352,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 60,
+          "ms": 95.5,
+          "backend": "CPU"
+        }
+      ]
+    },
+    {
+      "ref": "effect:halftone screen",
+      "i": 1,
+      "ms": 119,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 60,
+          "ms": 89.39999999850988,
+          "backend": "CPU"
+        }
+      ]
+    },
+    {
+      "ref": "effect:halftone screen",
+      "i": 2,
+      "ms": 112.80000000074506,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 60,
+          "ms": 83,
+          "backend": "CPU"
+        }
+      ]
+    },
+    {
+      "ref": "effect:depth of field",
+      "i": 0,
+      "ms": 887.8000000007451,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 66,
+          "ms": 13.800000000745058,
+          "backend": "WebGL2"
+        }
+      ]
+    },
+    {
+      "ref": "effect:depth of field",
+      "i": 1,
+      "ms": 33,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 66,
+          "ms": 2.300000000745058,
+          "backend": "WebGL2"
+        }
+      ]
+    },
+    {
+      "ref": "effect:depth of field",
+      "i": 2,
+      "ms": 33,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 66,
+          "ms": 2.100000001490116,
+          "backend": "WebGL2"
+        }
+      ]
+    },
+    {
+      "ref": "preset:abstract comics",
+      "i": 0,
+      "ms": 1329.800000000745,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 72,
+          "ms": 17.199999999254942,
+          "backend": "CPU"
+        },
+        {
+          "id": 2,
+          "ms": 10.099999997764826,
+          "backend": "CPU"
+        },
+        {
+          "id": 13,
+          "ms": 10.300000000745058,
+          "backend": "CPU"
+        },
+        {
+          "id": 35,
+          "ms": 15.100000001490116,
+          "backend": "WebGL2"
+        },
+        {
+          "id": 72,
+          "ms": 49,
+          "backend": "CPU"
+        },
+        {
+          "id": 55,
+          "ms": 292.1000000014901,
+          "backend": "CPU"
+        }
+      ]
+    },
+    {
+      "ref": "preset:abstract comics",
+      "i": 1,
+      "ms": 314.29999999701977,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 72,
+          "hit": true,
+          "depth": 5
+        },
+        {
+          "id": 55,
+          "ms": 283.29999999701977,
+          "backend": "CPU"
+        }
+      ]
+    },
+    {
+      "ref": "preset:abstract comics",
+      "i": 2,
+      "ms": 314,
+      "width": 960,
+      "height": 540,
+      "passes": [
+        {
+          "id": 72,
+          "hit": true,
+          "depth": 5
+        },
+        {
+          "id": 55,
+          "ms": 284.9000000022352,
+          "backend": "CPU"
+        }
+      ]
+    }
+  ]
+}

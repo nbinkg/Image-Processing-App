@@ -49,8 +49,8 @@ test("75 mip ties affect coverage, v3 remains saved and v4 keeps the sampler geo
 });
 test("75 built-in identity is independent of HTML globals, host and project IO", async () => {
   const mapped = slots.filter((l) => mixSlots[l.slot]);
-  assert.equal(mapped.length, 22);
-  assert.equal(slots.filter((l) => l.material).length, 43);
+  assert.equal(mapped.length, 25);
+  assert.equal(slots.filter((l) => l.material).length, 40);
   const ref = "preset:receipt",
     expected = resolveFactory(ref).node;
   try {
@@ -70,6 +70,8 @@ test("75 built-in identity is independent of HTML globals, host and project IO",
               "s189308326316",
               "s4f5c52f94d06",
               "sda3843f191c6",
+              "s7f326426295c",
+              "s03bc3ff741c0",
             ].includes(n.slot)
           ? 6
           : 4;
@@ -128,7 +130,7 @@ test("75 isolated contract and prefix for all 66 instances and 41 consumers", as
   assert.equal(groups.length, 41);
   assert.equal(slots.filter((s) => s.enabled).length, 63);
   const stock = slots.filter((s) => s.role === "Scan");
-  assert.equal(stock.length, 23);
+  assert.equal(stock.length, 26);
   for (const s of stock) {
     assert.equal(
       s.marker,
@@ -141,6 +143,8 @@ test("75 isolated contract and prefix for all 66 instances and 41 consumers", as
                 "s189308326316",
                 "s4f5c52f94d06",
                 "sda3843f191c6",
+                "s7f326426295c",
+                "s03bc3ff741c0",
               ].includes(s.slot)
             ? "6"
             : "4",

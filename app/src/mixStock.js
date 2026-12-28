@@ -9,6 +9,8 @@ const brush =
   "2e4197884d001d847afd32346a4fe219ba6ed9efb5668c3e1b14ad4a16ca237b";
 const crumpled =
   "9eb7d4f16b39938c2545dc892960419ba57463359615889e965b8f8c64929e7d";
+const scratches =
+  "d0328a92cba2820c79ec091e91068a8123f28020e4b3b477984dc9e1432fa4e0";
 const fibres =
   "23a2c73bdf10b1d0b0cac948d925bbc5f85577f3724d1b15caf1d63bcde99562";
 const creases =
@@ -30,6 +32,7 @@ export const mixFiles = Object.freeze({
   [creases]: Object.freeze({ width: 4240, height: 3083 }),
   [grain]: Object.freeze({ width: 4240, height: 2770 }),
   [crumpled]: Object.freeze({ width: 4240, height: 2832 }),
+  [scratches]: Object.freeze({ width: 1920, height: 1420 }),
   [fibres]: Object.freeze({ width: 4240, height: 3480 }),
   [brush]: Object.freeze({ width: 1254, height: 1254, ext: "png" }),
 });
@@ -54,6 +57,9 @@ export const pairedScans = Object.freeze({
   s3bdfc5d0d269: Object.freeze({ sha: grain }),
 });
 export const mixSlots = Object.freeze({
+  s6850e65466bc: Object.freeze({ sha: scratches }),
+  s7f326426295c: Object.freeze({ sha: scratches }),
+  s03bc3ff741c0: Object.freeze({ sha: scratches }),
   s8355f3b1b2fd: Object.freeze({ sha: fibres }),
   sda3843f191c6: Object.freeze({ sha: fibres }),
   s4f5c52f94d06: Object.freeze({ sha: dust }),
@@ -74,6 +80,16 @@ export const mixSlots = Object.freeze({
 });
 export const stockRevision = 4;
 export function stockVersion(p) {
+  // CAP165. The two soft high gates have different texture ramps.
+  if (
+    p.Scan === prefix + scratches &&
+    p.BlendIf === "Luminance" &&
+    p.High < 1 &&
+    p.Shoulder > 0 &&
+    ((p.Fit === "Fill" && p.InternalBlend === "Overlay" && p.UnderShoulder === 0) ||
+      (p.Fit === "Tile" && p.InternalBlend === "Hard Light" && p.UnderShoulder > 0))
+  )
+    return 6;
   // The softened upper source gate continues beyond its midpoint.
   // Keep the texture's independently measured low ramp on this Tile path.
   if (

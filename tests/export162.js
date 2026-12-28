@@ -9,23 +9,25 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
-const stock = process.argv.includes("--stock164");
-const solo = [
-  "s8355f3b1b2fd",
-  "sda3843f191c6",
-  "s2dadd61d5e41",
-  "sb044ed4a92ee",
-].map((slot) =>
+const stock165 = process.argv.includes("--stock165");
+const stock = stock165 || process.argv.includes("--stock164");
+const solo = (
+  stock165
+    ? ["s8355f3b1b2fd", "s6850e65466bc", "s7f326426295c", "s03bc3ff741c0"]
+    : ["s8355f3b1b2fd", "sda3843f191c6", "s2dadd61d5e41", "sb044ed4a92ee"]
+).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? 9 : extended ? 6 : 4,
-  dir = stock
-    ? ".private/cap164/"
-    : extended
-      ? ".private/cap163/"
-      : ".private/cap162/",
+  dir = stock165
+    ? ".private/cap165/"
+    : stock
+      ? ".private/cap164/"
+      : extended
+        ? ".private/cap163/"
+        : ".private/cap162/",
   rows = [];
 const b = await chromium.launch({ channel: "chrome" }),
   s = await preview({
@@ -88,13 +90,15 @@ try {
         await page.goto(url + "?rasterBackend=" + backend);
         await ready();
       }
-      const f = stock
-        ? ".private/capture/stock164-25/raster-photo118.png"
-        : i === 0
-          ? file(0)
-          : i === 3
-            ? ".private/capture/dither117-blind/raster-blind117.png"
-            : ".private/capture/game162/raster-photo118.png";
+      const f = stock165
+        ? ".private/capture/stock165-25/raster-photo118.png"
+        : stock
+          ? ".private/capture/stock164-25/raster-photo118.png"
+          : i === 0
+            ? file(0)
+            : i === 3
+              ? ".private/capture/dither117-blind/raster-blind117.png"
+              : ".private/capture/game162/raster-photo118.png";
       const { width, height } = read(f),
         bytes = fs.readFileSync(f),
         name = "src" + i + ".png",
@@ -106,7 +110,12 @@ try {
                 ? catalog.find(
                     (r) =>
                       r.ref ===
-                      "preset:" + (i === 4 ? "pencil drawing" : "scribble"),
+                      "preset:" +
+                        (i === 4
+                          ? "pencil drawing"
+                          : stock165
+                            ? "pastel"
+                            : "scribble"),
                   ).node
                 : null
             : catalog.find(
@@ -179,8 +188,8 @@ try {
         transfers(trace);
         assert.deepEqual(chains(trace), [
           name + ":5",
-          "CPU:44",
-          "CPU:44",
+          stock165 ? "CPU:75" : "CPU:44",
+          stock165 ? "CPU:75" : "CPU:44",
           "CPU:75",
           name + ":6",
         ]);

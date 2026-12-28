@@ -32,7 +32,7 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   }
   const materials = slots.filter((s) => s.material);
   const stock = slots.filter((s) => s.id === 75 && s.role === "Scan");
-  assert.equal(stock.length, 23);
+  assert.equal(stock.length, 26);
   assert.ok(
     stock.every(
       (s) =>
@@ -46,6 +46,8 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
                     "s189308326316",
                     "s4f5c52f94d06",
                     "sda3843f191c6",
+                    "s7f326426295c",
+                    "s03bc3ff741c0",
                   ].includes(s.slot)
                 ? "6"
                 : "4") && !s.material,
@@ -71,15 +73,16 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
     materials.length + stock.length + maps.length + textures.length,
     95,
   );
-  // CAP155, CAP161 and CAP163 replaced the last substitutes in these presets.
+  // CAP155, CAP161, CAP163 and CAP165 replaced the last substitutes in these presets.
   for (const ref of [
+    "preset:pencil drawing",
     "preset:gritty risograph",
     "preset:dot matrix",
     "preset:smudged scan",
     "preset:receipt scans",
   ])
     assert.ok(!materials.some((s) => s.ref === ref));
-  assert.equal(new Set(materials.map((s) => s.ref)).size, 40);
+  assert.equal(new Set(materials.map((s) => s.ref)).size, 39);
   assert.equal(
     new Set([...materials, ...stock, ...maps].map((s) => s.ref)).size,
     50,

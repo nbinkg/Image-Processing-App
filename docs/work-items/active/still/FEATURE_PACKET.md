@@ -363,3 +363,7 @@ Trên baseline 6abac9c, đối chiếu HTML thật của CAP155 3fa1386 cho 286 
 ### CAP164 · Tích hợp một stock đã xác minh
 
 Đã đối chiếu 25-ui3 và 29-ui1/2/3 trên chart và ảnh thật. Bản mới chỉ thay các slot fresh trên. Một JPEG trong mỗi build, kiểm SHA file và bitmap. 195 lượt mở graph cũ không đổi, kiểm 18 PNG tải thật, fallback CPU giữa hai đoạn tăng tốc và 27 bước workflow local. Quyền phân phối được Nam xác nhận cho 30 nhóm SHA. Thiếu đối chứng toàn preset, 77-ui4 và 87-ui3/5 chờ frame ổn định. [Bằng chứng và cách tái lập](../../../../qa/v101/capture164.md). Không phát hành.
+
+### CAP165 · Pencil Drawing và Pastel
+
+Đã kiểm ba slot #75 trên chart và ảnh độc lập. Một JPEG dùng chung trong mỗi build, v4 cho 25-ui2, v6 cho 30-ui3 và 30-ui2. Giữ 195/195 lượt mở lại graph cũ. 27/27 bước local và 18/18 PNG web/offline đạt. Pencil Drawing nguyên stack vẫn ám vàng sau #58, Pastel còn thiếu asset #65. [Kết quả và giới hạn](../../../../qa/v101/capture165.md).
