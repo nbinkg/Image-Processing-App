@@ -57,7 +57,7 @@ for (const g of [
   mixed(),
   graph([
     layer(14),
-    layer(4, { Saturation: 1.4 }),
+    layer(4, { Hue: 0, Saturation: 1.4 }),
     layer(11, { Repeat: 3, Shift: 0.28 }),
   ]),
 ]) {
@@ -75,8 +75,8 @@ for (const g of [
   );
 }
 for (const [l, x, expected] of [
-  [layer(4, { Saturation: 1.4 }), [211, 61, 161], [248, 39, 178]],
-  [layer(14), [200, 55, 255], [120, 120, 120]],
+  [layer(4, { Hue: 0, Saturation: 1.4 }), [211, 61, 161], [248, 39, 178]],
+  [layer(14, { Red: 0.3, Green: 0.59, Blue: 0.11 }), [200, 55, 255], [120, 120, 120]],
 ]) {
   const src = { width: 1, height: 1, data: new Uint8ClampedArray([...x, 255]) };
   const profile = [];

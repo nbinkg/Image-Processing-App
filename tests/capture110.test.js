@@ -357,9 +357,13 @@ test("White consumers and original Teal retain saved pixels under matching font 
         l.params = { Warmth: warmth[l.slot], Tint: 0, DarkKelvin: 6500, HighlightKelvin: 6500, Gamma: 1 };
       }
       // 9c9d1d9 also predates the four CAP174 tone markers.
-      if ([2, 3, 4, 8, 10, 14, 15, 71, 72].includes(l.id)) delete l.operatorVersion;
+      if ([0, 2, 3, 4, 8, 10, 14, 15, 71, 72].includes(l.id)) delete l.operatorVersion;
       if (l.id === 11 || l.id === 13) delete l.operatorVersion;
-      if (l.id === 13) l.params.Mode = "Fill";
+      if (l.id === 13) {
+        delete l.params.InkBlend;
+        delete l.params.BlendStrength;
+        l.params.Mode = "Fill";
+      }
     }
     // CAP110 graphs used Dither v3 and the stored, unconverted slot params.
     for (const l of prior.layers)

@@ -70,10 +70,11 @@ test("CAP148 unmarked, archived and unsupported switch combination retain HSV", 
     assert.deepEqual(apply(saved), apply(old));
     assert.equal(
       resetOperator(saved).operatorVersion,
-      wrapper.archived ? undefined : 2,
+      wrapper.archived ? undefined : 3,
     );
   }
   assert.deepEqual(apply({ ...blue, archived: true }), apply(old));
+  blue.operatorVersion = 2; // CAP148 saved fallback before the fourth switch combination was measured.
   blue.params.PreserveLightness = false;
   assert.ok(!operatorFlags(blue)?.hueAxis);
   assert.deepEqual(apply(blue), apply(historical(blue)));
@@ -87,12 +88,12 @@ test("CAP148 current factories, Add and explicit Reset agree across all active h
   assert.equal(new Set(active.map((x) => x.ref)).size, 7);
   const add = layer(4),
     reset = resetOperator(historical(slot("bronze vessel")));
-  assert.equal(add.operatorVersion, 2);
+  assert.equal(add.operatorVersion, 3);
   assert.deepEqual(add.params, reset.params);
   assert.deepEqual(apply(add), apply(reset));
   assert.deepEqual(apply(slot("cute fungus")), apply(slot("a kind of blue")));
   for (const { l } of active) {
-    assert.equal(l.operatorVersion, 2);
+    assert.equal(l.operatorVersion, 3);
     assert.ok(operatorFlags(l)?.hueAxis);
     const data = apply(l);
     assert.deepEqual(data, apply(layer(4, l.params)));

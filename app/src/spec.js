@@ -1625,6 +1625,10 @@ initial(0, { Strength: 1, Falloff: 1 });
 initial(1, { Shift: 0, Light: 0, HueSoftness: 0.025, LumaSoftness: 0.08 });
 specs[1].controls.HueSoftness.step = 0.001;
 initial(14, { Normalize: true, Tint: "#ffffff" });
+export const priorHueDefaults = Object.freeze(defaults(4));
+export const priorMonoDefaults = Object.freeze(defaults(14));
+initial(4, { Hue: 262 });
+initial(14, { Red: 0.683, Green: 1.155, Blue: 0.199 });
 for (const k of ["Red", "Green", "Blue"]) specs[14].controls[k].step = 0.001;
 extend(24, { Tonemapper: opt("Clip|Soft shoulder") }, 10);
 extend(
@@ -1880,6 +1884,16 @@ for (const k of ["Distance", "Offset"])
   thresholdControls[k].any = [["Mode", "Edge", "Contour", "Source Edge"]];
 for (const k of ["Outline", "OutlineType", "OutlineStrength"])
   delete thresholdControls[k].any;
+export const priorThresholdDefaults = Object.freeze(defaults(13));
+export const priorThresholdControls = { ...thresholdControls };
+extend(13, {
+  InkBlend: opt("5 · Ink|1 · Multiply|2 · Screen|3 · Overlay|4 · Soft light|6 · Divide"),
+  BlendStrength: n(1),
+}, 11);
+thresholdControls.Mode.hint = "Fill and Edge use paper (0). Source Fill and Source Edge enable ink blend modes 1–6.";
+thresholdControls.InkBlend.label = "Blend mode";
+thresholdControls.InkBlend.any = [["Mode", "Source Fill", "Source Edge"]];
+thresholdControls.BlendStrength.any = [["Mode", "Source Fill", "Source Edge", "Fill", "Edge"]];
 
 // Range inputs quantize relative to min. Both steps must reach the signed
 // EV and half-percent softness values stored in factory graphs.

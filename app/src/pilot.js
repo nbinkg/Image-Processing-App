@@ -230,14 +230,15 @@ export function supports(
   }
   if (
     id === 4 &&
-    revision === 2 &&
+    (revision === 2 || revision === 3) &&
     operatorFlags(l)?.hueAxis &&
+    (p.PreserveLightness || !p.InvertColors) &&
     [p.Hue, p.Saturation].every(Number.isFinite)
   ) {
     const a = (p.Hue % 360) * (Math.PI / 180);
     return {
       id,
-      revision,
+      revision: 2, // Only the unchanged v2 axis paths use WASM.
       values: [
         Math.cos(a),
         Math.sin(a) / Math.sqrt(3),
@@ -309,7 +310,7 @@ export function supports(
     };
   if (
     id === 5 &&
-    revision === 2 &&
+    (revision === 2 || revision === 3) &&
     operatorFlags(l)?.balanceGain &&
     p.Gamma <= 5
   ) {
@@ -318,7 +319,7 @@ export function supports(
       values.every(Number.isFinite) &&
       values.slice(0, 3).every((v) => Math.abs(v) <= 1)
     )
-      return { id, revision, values, variant: "gain" };
+      return { id, revision: 2, values, variant: "gain" };
   }
   if (id === 6 && l.operatorVersion === undefined) {
     const values = matrix.map((key) => p[key]);

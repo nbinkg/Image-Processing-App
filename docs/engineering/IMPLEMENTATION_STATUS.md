@@ -282,3 +282,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP176 · QA_PENDING
 
 [Đối chứng](../../qa/v101/capture176.md) · [Ledger](../../qa/v101/ledger176.json). Thermal v2 bổ sung 7 loại, giữ RGBA ở 17 ca cũ. Temperature v2 được kiểm trên 4 dự báo khóa trước, gồm ảnh Kitsch. Hai slot Temperature hiện hành đổi kết quả, graph đã lưu giữ phiên bản cũ. Chưa nghiệm thu full preset hay full QA.
+
+## CAP177 · QA_PENDING
+
+[Report](../../qa/v101/capture177.md) · [Ledger](../../qa/v101/ledger177.json). Revision 3 cho #0/#4/#5/#13 và mặc định mới của #4/#14. 8 preset mới đổi pixel do Strength trung gian. 89 slot texture giữ nguyên và 210/210 ca lưu cũ khớp. Scoped QA đạt, còn giới hạn gamut #1, wheel #0 và timeout Save Project khi tải dồn. Chưa nghiệm thu full QA.

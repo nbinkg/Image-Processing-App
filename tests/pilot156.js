@@ -328,7 +328,7 @@ try {
     }
   }
   for (const [i, [l, rgb]] of [
-    [layer(4, { Saturation: 1.4 }), [211, 61, 161]],
+    [layer(4, { Hue: 0, Saturation: 1.4 }), [211, 61, 161]],
     [
       layer(14, {
         Red: 0.3,

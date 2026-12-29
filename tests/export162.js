@@ -10,10 +10,16 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
+const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
-const adjust174 = tone176 || tone175 || process.argv.includes("--adjust174");
-const tones = tone176 ? [
+const adjust174 = tone177 || tone176 || tone175 || process.argv.includes("--adjust174");
+const tones = tone177 ? [
+  layer(0,{Exposure:1,Strength:.5}),
+  layer(4,{Hue:27,Saturation:1.09,PreserveLightness:false,InvertColors:true}),
+  layer(5,{KeepLuma:true}),
+  layer(13,{InkBlend:"4 · Soft light",Ink:"#b73484",BlendStrength:.72}),
+] : tone176 ? [
   layer(9,{DarkKelvin:9270,HighlightKelvin:4210,Gamma:1}),
   layer(12,{Gradient:"6",Reverse:false,ShadowOffset:.17,MidtoneOffset:-.08,HighlightOffset:.1,Phase:.11,Repeat:1.6,EdgeRange:.38}),
   layer(12,{Gradient:"0"}),
@@ -102,7 +108,7 @@ const solo = adjust174 ? tones : (stock173 ? ["s108252eb76d4"] : stock172 ? ["se
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
-const consumers = tone176 ? ["y2k street","kitsch","thermal camera"] : tone175 ? ["thermal camera","cyberpunk","emboss dirt"] : adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
+const consumers = tone177 ? ["twilight","a kind of blue","washed green"] : tone176 ? ["y2k street","kitsch","thermal camera"] : tone175 ? ["thermal camera","cyberpunk","emboss dirt"] : adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
   "riso print",
   "polaroid transfer",
   "scribble",
@@ -153,7 +159,7 @@ const mixed = stock169 ? solo : stock168 ? ["s433fcbadf01b","sd27c55d9453c","s01
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -318,7 +324,7 @@ try {
         transfers(trace);
         assert.deepEqual(chains(trace), [
           name + ":5",
-          ...(tone176 ? ["CPU:9","CPU:12","CPU:12"] : tone175 ? ["CPU:10","CPU:12","CPU:12"] : adjust174 ? ["CPU:3","CPU:8","CPU:10","CPU:15"] : stock173 ? ["CPU:65"] : stock172 ? ["CPU:75"] : stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
+          ...(tone177 ? ["CPU:0","CPU:4","CPU:5","CPU:13"] : tone176 ? ["CPU:9","CPU:12","CPU:12"] : tone175 ? ["CPU:10","CPU:12","CPU:12"] : adjust174 ? ["CPU:3","CPU:8","CPU:10","CPU:15"] : stock173 ? ["CPU:65"] : stock172 ? ["CPU:75"] : stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
             ? ["CPU:44", "CPU:75", "CPU:75"]
             : stock165
               ? ["CPU:75", "CPU:75", "CPU:75"]
@@ -354,7 +360,7 @@ try {
       await page.click("#clear");
       await page.click("[data-tool=explore]");
       await page.click("#effects");
-      for (const id of tone176 ? [9,12] : tone175 ? [10,12] : adjust174 ? Array.from({length:16},(_,i)=>i) : stock167 ? [44, 65, 75] : [44, 75]) {
+      for (const id of tone177 ? [0,1,4,5,13,14] : tone176 ? [9,12] : tone175 ? [10,12] : adjust174 ? Array.from({length:16},(_,i)=>i) : stock167 ? [44, 65, 75] : [44, 75]) {
         await page.fill("#query", "");
         await page
           .locator("[data-key=e" + id + "]")

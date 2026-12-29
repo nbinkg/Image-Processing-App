@@ -19,6 +19,10 @@ import {
   priorBalanceDefaults,
   priorDuotoneDefaults,
   priorTemperatureDefaults,
+  priorHueDefaults,
+  priorMonoDefaults,
+  priorThresholdControls,
+  priorThresholdDefaults,
   priorThermalDefaults,
   priorThermalControls,
   thermalMap,
@@ -65,10 +69,10 @@ const common = (name) => ({
 // shorthand for "latest". A readable revision need not be the Add default.
 // These policies are also used to resolve the actual CPU feature switches.
 const revisions = {
-  // CAP139: read explicit trial graphs only. Wheel transfer is still open.
+  // v3 changes only the outer Strength mix. The v2 wheel trial stays opt-in.
   0: {
-    readable: [2],
-    feature: (_, p) => p.Model === "Oklab" && "saturateGrade",
+    standard: 3, readable: [2, 3],
+    feature: (v, p) => p.Model === "Oklab" && (v === 3 ? "linearStrength" : "saturateGrade"),
   },
   2: {
     standard: 2,
@@ -85,17 +89,14 @@ const revisions = {
       (p.Exposure === -1 || p.Exposure === -2) && "halfUpExposure",
   },
   4: {
-    standard: 2,
-    readable: [2],
-    // Preserve off combined with Invert on has no matched reference.
-    feature: (_, p) => (p.PreserveLightness || !p.InvertColors) && "hueAxis",
+    standard: 3, readable: [2, 3],
+    feature: (v, p) => (v === 3 || p.PreserveLightness || !p.InvertColors) && "hueAxis",
   },
   5: {
-    standard: 2,
-    readable: [2],
-    // Local zones, luma preservation and sub-native gamma keep the original transfer.
-    feature: (_, p) =>
-      p.Zone === "All" && !p.KeepLuma && p.Gamma >= 0.2 && "balanceGain",
+    standard: 3, readable: [2, 3],
+    feature: (v, p) =>
+      p.Zone === "All" && p.Gamma >= 0.2 &&
+      (!p.KeepLuma ? "balanceGain" : v === 3 && "balanceLuma"),
   },
   7: { standard: 2, readable: [2], feature: () => "levelsLuma" },
   8: { standard: 2, readable: [2], feature: () => "signedGain" },
@@ -111,8 +112,7 @@ const revisions = {
     feature: (_, p) => p.Interpolation === "OKLCH" && "gradientTable",
   },
   13: {
-    standard: 2,
-    readable: [2],
+    standard: 3, readable: [2, 3],
     feature: (_, p) => p.Mode !== "Contour" && "thresholdInk",
   },
   14: {
@@ -223,7 +223,8 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
-  if (wrapper.archived && [2, 3, 4, 5, 7, 8, 9, 10, 12, 14, 15, 25, 71, 72].includes(id)) return {};
+  if (id === 13 && wrapper.archived) return { operatorVersion: 2 };
+  if (wrapper.archived && [0, 2, 3, 4, 5, 7, 8, 9, 10, 12, 14, 15, 25, 71, 72].includes(id)) return {};
   if (id === 49 && wrapper.archived && params?.Sampling === "Bilinear")
     return { operatorVersion: 2 };
   if (
@@ -414,6 +415,9 @@ export const scanTravel = {
 };
 const scanDefaults = { Amount: scanTravel.value, Angle: 0 };
 const historicalDefaults = {
+  4: priorHueDefaults,
+  13: priorThresholdDefaults,
+  14: priorMonoDefaults,
   5: priorBalanceDefaults,
   9: priorTemperatureDefaults,
   12: priorThermalDefaults,
@@ -466,7 +470,9 @@ export const layer = (id, params = {}, wrapper = {}) => ({
   ...operatorRevision(id, wrapper, params),
   id,
   params: {
-    ...(historicalDefaults[id] &&
+    ...([4, 13].includes(id) && wrapper.operatorVersion === 2
+      ? historicalDefaults[id]
+      : historicalDefaults[id] &&
     (wrapper.archived ||
       wrapper.legacy9 ||
       wrapper.legacy10 ||
@@ -699,7 +705,8 @@ export function validate(g) {
       }
       check(Number.isInteger(l.id) && specs[l.id], "effect " + l.id);
       let c = l.id === 12 && !l.operatorVersion
-        ? priorThermalControls : specs[l.id].controls;
+        ? priorThermalControls
+        : l.id === 13 && l.operatorVersion !== 3 ? priorThresholdControls : specs[l.id].controls;
       if (l.id === 35)
         check(
           typeof l.params.Offsets === "string" &&
@@ -818,7 +825,8 @@ export function unpack(data) {
           }
           for (let [k, v] of Object.entries(specs[l.id].controls))
             if (v.since > version && !Object.hasOwn(l.params, k) &&
-                (l.id !== 12 || Object.hasOwn(priorThermalControls, k)))
+                (l.id !== 12 || Object.hasOwn(priorThermalControls, k)) &&
+                (l.id !== 13 || Object.hasOwn(priorThresholdControls, k)))
               l.params[k] = structuredClone(
                 {
                   0: { Model: "Classic" },

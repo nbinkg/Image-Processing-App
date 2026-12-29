@@ -411,3 +411,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP176 · QA_PENDING
 
 [Đối chứng](../../../../qa/v101/capture176.md) · [Ledger](../../../../qa/v101/ledger176.json). Đã kiểm 10 gradient Thermal, 3 palette tùy chỉnh và Temperature v2 trên 4 dự báo độc lập. 7 slot dựng lại bằng Inspector, 54 ca graph cũ và 9 cặp PNG web/offline khớp. Giữ HOLD cho Grading và Hue Curves. Còn gate tích hợp trước nghiệm thu.
+
+## CAP177 · QA_PENDING
+
+[Đối chứng](../../../../qa/v101/capture177.md) · [Ledger](../../../../qa/v101/ledger177.json). Đã kiểm Strength #0 sau clamp, #4 Preserve OFF + Invert ON, #5 Keep Luma ON, năm Blend #13 và Add #4/#14. 94 test đạt, 210 ca lịch sử khớp, 10 cặp PNG web/offline khớp. #1 tăng chroma ngoài gamut còn lệch. Chờ tích hợp và điều tra tải JSON dồn.

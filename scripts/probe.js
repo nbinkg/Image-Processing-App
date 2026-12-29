@@ -50,9 +50,11 @@ const bright = { ...small, data: small.data.slice() };
 for (let j = 0; j < bright.data.length / 4; j++)
   bright.data.set([128 + (j % 128), 2 * (j >> 7), 64, 255], j * 4);
 const diff = (a, b) => a.reduce((n, x, j) => n + (x !== b[j]), 0);
+const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
 for (let s of specs) {
+  if (tone177 && ![0, 1, 4, 5, 13, 14].includes(s.id)) continue;
   if (tone176 && ![9, 12].includes(s.id)) continue;
   if (tone175 && ![10, 12].includes(s.id)) continue;
   if (process.argv.includes("--matrix-threshold") && ![6, 13].includes(s.id))
@@ -135,6 +137,8 @@ for (let s of specs) {
     )
       a.params.MergeCutoff = 0.58;
     if (c.when) a.params[c.when[0]] = c.when[1];
+    // Black ink and white outside make Multiply identical to Ink.
+    if (s.id === 13 && key === "InkBlend") a.params.Ink = "#1465b2";
     if (s.id === 13 && key === "Paper") a.params.Mode = "Fill";
     if (s.id === 25 && key === "Composite") a.params.Color = "#804020";
     if (s.id === 13 && key === "Outline") a.params.Mode = "Edge";
@@ -446,7 +450,7 @@ for (let s of specs) {
   }
   rows.push(row);
 }
-const filename = tone176 ? "tone176.json" : tone175 ? "tone175.json" : process.argv.includes("--matrix-threshold")
+const filename = tone177 ? "tone177.json" : tone176 ? "tone176.json" : tone175 ? "tone175.json" : process.argv.includes("--matrix-threshold")
   ? "matrix-threshold.json"
   : "controls.json";
 fs.writeFileSync(resultsRoot + filename, JSON.stringify(rows, null, 2));

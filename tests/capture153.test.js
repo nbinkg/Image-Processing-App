@@ -33,7 +33,7 @@ const historical = {
 
 test("CAP153 Color Balance native Add and Reset, mixed signs and clip", () => {
   const add = layer(5);
-  assert.equal(add.operatorVersion, 2);
+  assert.equal(add.operatorVersion, 3);
   assert.deepEqual(add.params, {
     Zone: "All",
     Red: 0.4,
@@ -124,7 +124,7 @@ test("CAP153 old unmarked and archived balance keep their original defaults and 
     { Gamma: 0.19 },
     ...["Shadows", "Highlights", "Mids"].map((Zone) => ({ Zone })),
   ]) {
-    const n = layer(5, params);
+    const n = layer(5, params, { operatorVersion: 2 }); // Historical Keep Luma uses the old path.
     assert.ok(!operatorFlags(n)?.balanceGain);
     assert.deepEqual(
       pixels(n, inputs[0]),

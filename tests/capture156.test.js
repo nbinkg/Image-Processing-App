@@ -57,7 +57,7 @@ test("CAP156 disk cache separates execution host, quality, backend, binary and d
 });
 test("CAP156 one-pixel regressions retain the JS rounding contract", () => {
   for (const [l, input, expected] of [
-    [layer(4, { Saturation: 1.4 }), [211, 61, 161], [248, 39, 178]],
+    [layer(4, { Hue: 0, Saturation: 1.4 }), [211, 61, 161], [248, 39, 178]],
     [
       layer(14, {
         Red: 0.3,

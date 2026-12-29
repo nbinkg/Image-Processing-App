@@ -243,7 +243,15 @@ export function tone(id, d, w, h, p, ...args) {
     return composeTone(id, d, w, h, p, ...args);
   if (!p.Strength) return d;
   const out = composeTone(id, d, w, h, { ...p, Strength: 1 }, ...args);
-  for (let i = 0; i < out.length; i++) out[i] = mix(d[i], out[i], p.Strength);
+  // Blend against the bounded endpoint, never against negative or HDR
+  // intermediates. Strength 0/1 and historical encoded blends stay literal.
+  if (p.linearStrength) {
+    for (let i = 0; i < out.length; i += 4)
+      for (let j = i; j < i + 3; j++)
+        out[j] = encode(mix(linear[d[j]], linear[out[j]], p.Strength));
+  } else {
+    for (let i = 0; i < out.length; i++) out[i] = mix(d[i], out[i], p.Strength);
+  }
   return out;
 }
 // Stationary subpixel grain with a short correlation tail. These are
@@ -680,6 +688,24 @@ function axisHue(d, p) {
   }
   return out;
 }
+// Normalize luminance in the same power domain as the channel gains.
+// Y weights are 1:2:1 here, not the Rec.601 axis used by Hue/Saturation.
+function balanceLuma(d, { Red, Green, Blue, Gamma }) {
+  const out = d.slice();
+  const lut = Float64Array.from({ length: 256 }, (_, i) => (i / 255) ** Gamma);
+  const inv = 1 / Gamma;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = lut[d[i]], g = lut[d[i + 1]], b = lut[d[i + 2]];
+    const R = r * (1 + Red), G = g * (1 + Green), B = b * (1 + Blue);
+    const y = R + 2 * G + B;
+    const k = y ? (r + 2 * g + b) / y : 0;
+    out[i] = Math.round(255 * (R * k) ** inv);
+    out[i + 1] = Math.round(255 * (G * k) ** inv);
+    out[i + 2] = Math.round(255 * (B * k) ** inv);
+  }
+  return out;
+}
+
 // Planckian locus in xy. Use the chromaticity triplet directly: scaling it
 // to unit Y changes exposure as well as the measured blue response.
 function coneWhite(kelvin) {
@@ -916,6 +942,7 @@ function pivotContrast(
   return o;
 }
 function composeTone(id, d, w, h, p, base, assets, blend) {
+  if (id === 5 && p.balanceLuma) return balanceLuma(d, p);
   if (id === 9 && p.coneAdaptation) return temperature(d, p);
   if (id === 12 && p.thermalMap) return thermal(d, w, h, p);
   if (id === 10 && (p.pivotContrast || p.normalizedContrast)) return pivotContrast(d, p);

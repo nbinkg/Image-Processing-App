@@ -91,11 +91,25 @@ const thresholdRGB = [0.299, 0.587, 0.114].map((weight) =>
 const thresholdByte = Math.fround(1 / 255);
 // CAP119. Compare encoded luma before rounding. A crossing inks both
 // adjacent pixels. Outline then expands that mask, including in Fill.
+// Threshold blends the complete ink/white mask against the source.
+// Mode 4 uses sqrt even in deep shadows, unlike the outer Soft light.
+function thresholdBlend(a, b, id) {
+  switch (id) {
+    case 1: return a * b;
+    case 2: return a + b - a * b;
+    case 3: return a < 0.5 ? 2 * a * b : 1 - 2 * (1 - a) * (1 - b);
+    case 4: return a + (2 * b - 1) * (b < 0.5 ? a * (1 - a) : Math.sqrt(a) - a);
+    case 6: return b === 0 ? 1 : Math.min(1, a / b);
+    default: return b;
+  }
+}
 function thresholdInk(src, out, w, h, p) {
   const paper = rgb(p.Paper),
     ink = rgb(p.Ink);
   const edge = p.Mode === "Edge" || p.Mode === "Source Edge";
   const preserve = p.Mode.startsWith("Source ");
+  const blendId = preserve ? Number(p.InkBlend?.[0] ?? 5) : 0;
+  const amount = p.BlendStrength ?? 1;
   const radius = Math.min(8, p.Outline);
   const n = w * h,
     mask = new Uint8Array(n);
@@ -168,11 +182,19 @@ function thresholdInk(src, out, w, h, p) {
         (p.OutlineType === "Outside" && mask[j]))
     )
       color = null;
-    if (!color && preserve) continue;
+    if (!color && blendId === 5) continue;
     const c = color || paper;
-    out[i] = c[0];
-    out[i + 1] = c[1];
-    out[i + 2] = c[2];
+    if ((blendId === 0 || blendId === 5) && amount === 1) {
+      out[i] = c[0];
+      out[i + 1] = c[1];
+      out[i + 2] = c[2];
+      continue;
+    }
+    for (let k = 0; k < 3; k++) {
+      const x = src[i + k] / 255;
+      const y = thresholdBlend(x, !color && preserve ? 1 : c[k] / 255, blendId);
+      out[i + k] = Math.round(255 * (x + (y - x) * amount));
+    }
   }
   return out;
 }

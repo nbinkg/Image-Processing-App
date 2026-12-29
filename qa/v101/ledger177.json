@@ -1,0 +1,1208 @@
+{
+  "baseline": "2849fb3dd641373761bdf73298d4ec1900890c2c",
+  "status": "QA_PENDING",
+  "ci83": {
+    "url": "https://github.com/nbinkg/Image-Processing-App/actions/runs/52610467497",
+    "state": "in_progress",
+    "conclusion": null,
+    "scope": "baseline only"
+  },
+  "sourceLock": "ca30f4fb9bdb4b7a54d8ba731f01b793ff82f4e4f3aca01f0fae64d3f145400c",
+  "html": {
+    "sha256": "ac9f6934e159fa398d5709521b5d26829c494e1a75e2d891aa96cddfcb59c6ad",
+    "bytes": 98097280
+  },
+  "webBytes": 96208542,
+  "native": {
+    "new": 14,
+    "reused": 7,
+    "fullPreset": "NOT_TESTED",
+    "solo": {
+      "0": "PASS_TRANSFER_ONLY linear interpolation after clipping, measured Shadow endpoint. HOLD wheel and zone mapping",
+      "1": "PASS chart Sat35. NEAR in gamut Sat65. FAIL beyond gamut. HOLD positive transfer, no new revision",
+      "4": "ROI_EXACT native Add and off/on chart + photo. Prior switch cases max 1",
+      "5": "ROI_EXACT Keep Luma All chart + photo. Off reference exact. Local zones unchanged",
+      "9": "NEAR prior equal-K gamma 2.2. No new discriminator",
+      "12": "Unchanged CAP176, no native replay",
+      "13": "ROI_EXACT 1/2/3/4 Source Fill chart + 4 photo. 6 NEAR (max 1). Edge combinations not measured",
+      "14": "PASS Add readback, matching Cotton solo ROI_EXACT. No change to engine"
+    },
+    "predictionHashes": [
+      "b1cb5d66893d0d4e490597f07d13dd2cc3e5de2e5d4fda39c622cc744eaea994",
+      "68e1b712a5dacf2fa294429846fa04969759b2a74f0369e9fb9fabce204b06db",
+      "dda5675cd2b59bb933ed17721c528fcc72bc45289af1921f2f117aafa4e87518"
+    ],
+    "statsUnit": "n = RGB channel count, sum = absolute byte errors. Grade post/encoded use measured endpoint. Pre/half and clip split use approximate wheel.",
+    "stats": {
+      "interior linear post": {
+        "n": 117444,
+        "sum": 24453,
+        "max": 1
+      },
+      "interior encoded": {
+        "n": 117444,
+        "sum": 56731,
+        "max": 11
+      },
+      "interior pre": {
+        "n": 117444,
+        "sum": 29284,
+        "max": 1
+      },
+      "interior half": {
+        "n": 117444,
+        "sum": 29914,
+        "max": 1
+      },
+      "clip linear post": {
+        "n": 28080,
+        "sum": 6706,
+        "max": 1
+      },
+      "clip encoded": {
+        "n": 28080,
+        "sum": 54534,
+        "max": 11
+      },
+      "clip pre": {
+        "n": 28080,
+        "sum": 81816,
+        "max": 17
+      },
+      "clip half": {
+        "n": 28080,
+        "sum": 86622,
+        "max": 18
+      },
+      "hue177-oklab100 inside": {
+        "n": 311040,
+        "sum": 89053,
+        "max": 2
+      },
+      "hue177-oklab100 current": {
+        "n": 311040,
+        "sum": 89053,
+        "max": 2
+      },
+      "hue169-D inside": {
+        "n": 160110,
+        "sum": 50923,
+        "max": 2
+      },
+      "hue169-D current": {
+        "n": 311040,
+        "sum": 1849838,
+        "max": 68
+      },
+      "hue169-D outside": {
+        "n": 150930,
+        "sum": 1798915,
+        "max": 68
+      }
+    },
+    "comparison": [
+      {
+        "tag": "control177-4-add",
+        "params": {
+          "Hue": 262,
+          "Saturation": 1,
+          "InvertColors": false,
+          "PreserveLightness": true
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "93446ccbf60c0cee729fece992c604c96258bb225f476e2d807b64eab9cb1af8"
+      },
+      {
+        "tag": "control177-4-both",
+        "params": {
+          "Hue": 262,
+          "Saturation": 1,
+          "InvertColors": true,
+          "PreserveLightness": false
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 60.86990097736626,
+          "max": 255,
+          "changed": 71040,
+          "overTwo": 67200
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "8d7cad6da3b4f0b2e6cac0e2ec72ea745a8865b42a2f5dd98cc2d0a998178790"
+      },
+      {
+        "tag": "control177-4-photo",
+        "params": {
+          "Hue": 27,
+          "Saturation": 1.09,
+          "InvertColors": true,
+          "PreserveLightness": false
+        },
+        "cut": 500,
+        "previous": {
+          "mae": 10.3102125,
+          "max": 97,
+          "changed": 239187,
+          "overTwo": 230401
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "89b0ee48febd16cff685a302c9fd479c02760d9f5d1ba92d90a0b5729842cff3"
+      },
+      {
+        "tag": "hue148-blue",
+        "params": {
+          "Hue": 0,
+          "Saturation": 0.86,
+          "InvertColors": false,
+          "PreserveLightness": true
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 0.000006430041152263374,
+          "max": 1,
+          "changed": 2,
+          "overTwo": 0
+        },
+        "current": {
+          "mae": 0.000006430041152263374,
+          "max": 1,
+          "changed": 2,
+          "overTwo": 0
+        },
+        "rgba": "42bf42837877b5ec53c11866bf2ba2a56e9da6dd6b24704d05424177cd5b1237"
+      },
+      {
+        "tag": "tone147-blue",
+        "params": {
+          "Hue": 0,
+          "Saturation": 0.86,
+          "InvertColors": true,
+          "PreserveLightness": true
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 0.000006430041152263374,
+          "max": 1,
+          "changed": 2,
+          "overTwo": 0
+        },
+        "current": {
+          "mae": 0.000006430041152263374,
+          "max": 1,
+          "changed": 2,
+          "overTwo": 0
+        },
+        "rgba": "ea85e29159fe72569e60f33afdabd4a596b6a63e7df19ce7faf2c2d911020f44"
+      },
+      {
+        "tag": "hue148-bronze",
+        "params": {
+          "Hue": 20,
+          "Saturation": 1,
+          "InvertColors": false,
+          "PreserveLightness": false
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "a1bbbb6b7b0f737d1e0c61502cc62e57768d00bd923f94e6eec4eaa35d45f4b4"
+      },
+      {
+        "tag": "control177-5-keep",
+        "params": {
+          "Red": 0.4,
+          "Green": -0.7,
+          "Blue": -1,
+          "Gamma": 2,
+          "KeepLuma": true,
+          "Zone": "All"
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 38.94018775720165,
+          "max": 201,
+          "changed": 101760,
+          "overTwo": 101760
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "fbb75962b0077bb663f80e41baad1a6590c23383de7c3001caf14ec2c233468b"
+      },
+      {
+        "tag": "control177-5-photo",
+        "params": {
+          "Red": -0.14,
+          "Green": -0.87,
+          "Blue": -0.69,
+          "Gamma": 3.06,
+          "KeepLuma": true,
+          "Zone": "All"
+        },
+        "cut": 500,
+        "previous": {
+          "mae": 21.259731944444443,
+          "max": 79,
+          "changed": 239998,
+          "overTwo": 239991
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "bdab5fb834bb4db0530638245fb56f23103caf6853f6609c4bfbb1643c5df8ba"
+      },
+      {
+        "tag": "balance153-add",
+        "params": {
+          "Red": 0.4,
+          "Green": -0.7,
+          "Blue": -1,
+          "Gamma": 2,
+          "KeepLuma": false,
+          "Zone": "All"
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "892074a998fdba75ec6afd5d300237e5280bd5d39ddf08ea51923e3da56e3668"
+      },
+      {
+        "tag": "control177-13-1",
+        "params": {
+          "InkBlend": "1 · Multiply",
+          "Ink": "#1465b2",
+          "Threshold": 128,
+          "BlendStrength": 1,
+          "Mode": "Source Fill"
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 44.68690843621399,
+          "max": 178,
+          "changed": 63808,
+          "overTwo": 63808
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "c7a1e28c352f0d913f47be704300f83c0544d80538a940cdda063ac38838e128"
+      },
+      {
+        "tag": "control177-13-2",
+        "params": {
+          "InkBlend": "2 · Screen",
+          "Ink": "#1465b2",
+          "Threshold": 128,
+          "BlendStrength": 1,
+          "Mode": "Source Fill"
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 59.75933641975308,
+          "max": 255,
+          "changed": 99756,
+          "overTwo": 99588
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "8ea1f29cbfae9a1f1f445b5e3bd1f2c079b3e3f71d3891502ed76fd34ac66955"
+      },
+      {
+        "tag": "control177-13-3",
+        "params": {
+          "InkBlend": "3 · Overlay",
+          "Ink": "#1465b2",
+          "Threshold": 128,
+          "BlendStrength": 1,
+          "Mode": "Source Fill"
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 64.2491512345679,
+          "max": 235,
+          "changed": 95972,
+          "overTwo": 94460
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "87ee4fe77aea4488f192dcc3d79b9a29dc087d6341aba55deea1de227320f38b"
+      },
+      {
+        "tag": "control177-13-4",
+        "params": {
+          "InkBlend": "4 · Soft light",
+          "Ink": "#1465b2",
+          "Threshold": 128,
+          "BlendStrength": 1,
+          "Mode": "Source Fill"
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 52.04904835390946,
+          "max": 235,
+          "changed": 95944,
+          "overTwo": 95832
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "198602d173e616fb9e36022dd8179cfddbea1d5d948233b9ddd75e649f569376"
+      },
+      {
+        "tag": "control177-13-6",
+        "params": {
+          "InkBlend": "6 · Divide",
+          "Ink": "#1465b2",
+          "Threshold": 128,
+          "BlendStrength": 1,
+          "Mode": "Source Fill"
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 79.45537551440329,
+          "max": 235,
+          "changed": 63808,
+          "overTwo": 63808
+        },
+        "current": {
+          "mae": 0.0001800411522633745,
+          "max": 1,
+          "changed": 56,
+          "overTwo": 0
+        },
+        "rgba": "eaf4904f33d297c409e35c60e6b10d0236a6a8e16443546277ec5e63f521208c"
+      },
+      {
+        "tag": "control177-13-zero",
+        "params": {
+          "InkBlend": "6 · Divide",
+          "Ink": "#0062ff",
+          "Threshold": 128,
+          "BlendStrength": 0.5,
+          "Mode": "Source Fill"
+        },
+        "cut": 216,
+        "previous": {
+          "mae": 84.09938271604938,
+          "max": 255,
+          "changed": 63808,
+          "overTwo": 63808
+        },
+        "current": {
+          "mae": 0.16373456790123456,
+          "max": 1,
+          "changed": 44304,
+          "overTwo": 0
+        },
+        "rgba": "4680012b2499ce09c027865408a1c8ade6326c12577a1d69620e13d934f0465d"
+      },
+      {
+        "tag": "control177-13-photo",
+        "params": {
+          "InkBlend": "4 · Soft light",
+          "Ink": "#b73484",
+          "Threshold": 128,
+          "BlendStrength": 0.72,
+          "Mode": "Source Fill"
+        },
+        "cut": 500,
+        "previous": {
+          "mae": 46.35851527777778,
+          "max": 183,
+          "changed": 240000,
+          "overTwo": 240000
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "616426d8085fc0175d5af47359fe14c7884cc3eabf9408fb8ee81710f9306e38"
+      },
+      {
+        "tag": "tone146-cotton",
+        "params": {},
+        "cut": 216,
+        "previous": {
+          "mae": 1.4560185185185186,
+          "max": 10,
+          "changed": 30160,
+          "overTwo": 27400
+        },
+        "current": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "rgba": "a9590ea975e49b5b9a57c230bbe21ebc2647e9936c1b54ae7f5991aca2adb505"
+      }
+    ],
+    "refs": [
+      {
+        "batch": "grade174-shadow",
+        "id": "shadow",
+        "input": "3d96475061588273e817b6df3c06c57cd825cfd2a84c1fd081d0a4f6a480893e",
+        "output": "f107fd100fb864e1fef8e6cb2f08b52ac0fc85c7f48f51bf6256e436e3e438cd",
+        "manifest": "02897c1b1dc22cedfd9c702e38a5b107215997217259e0010fe63540ce4aa9c9",
+        "state": "1280f07ab2a807bde44780fddf18cbd94368155b901c20bad3f26a2b2829e1d0",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "8945c8444fe159061d42f9db0e8acdd66c56af07737c7008377f347aa3ac159a"
+      },
+      {
+        "batch": "grade177-shadow",
+        "id": "shadow",
+        "input": "3d96475061588273e817b6df3c06c57cd825cfd2a84c1fd081d0a4f6a480893e",
+        "output": "0a33a4d5a15bfc8a5671788e6c1b47f55780cb383b7790acc33d1a0a0b486213",
+        "manifest": "0612f19b8564ff8ede174fd5a59c275cd9911294b155e5db8cb6584615b35d0b",
+        "state": "bebb61d3279911d7a1eaba6d507504b12d5af3cd4dcb60f8eb91d6e8142d03b8",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "75d60b8b4c95db03479c869ecd9e2add56561141be6a591a6dd441267f1434db"
+      },
+      {
+        "batch": "hue177-oklab100",
+        "id": "solo",
+        "input": "2e1e362cb8f8c8c0343b6cdf41ed440c64b0014110555355a7cea8ca5694054f",
+        "output": "662f3bb4d14eab206ba13ab7430b14ce7f485e84c0b0681c3d50770cac236bee",
+        "manifest": "a0ee4d77185cb69f7ea7200d753bcd85988e8e8edcc20c5d8213b01542585ad2",
+        "state": "89211ce464c20cab270535849635234ce6c80ddeb829c1fa790a57c419a39482",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "83eca53e6d06c1088ab3cfd85449042115f086e33a36ab540e20157691aeb145"
+      },
+      {
+        "batch": "hue169-D",
+        "id": "D",
+        "input": "2e1e362cb8f8c8c0343b6cdf41ed440c64b0014110555355a7cea8ca5694054f",
+        "output": "228d3c09d2edee726dd0d45205b116c728a4e2c3cb14bb89b53446a18e9d1fdc",
+        "manifest": "6d94428ee7e57f636f94942a3ea29b516578519a5ed953746d244b94519cce7a",
+        "state": "48bc91fa63388ec1a3d4da87508cfd4e2ec4ca3eeebbe7d8322818e30ea184ce",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "0eaf71a7ef644f9f4163a0d1e4bb60e7cb3672179cb19b6f5a8273680bd8bd01"
+      },
+      {
+        "batch": "control177-4-add",
+        "id": "solo",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "output": "e5af357584a59c75a5f9577e48d06e2786ac94988d22b3c99991875336621427",
+        "manifest": "1b5020891e3836bded63e01b6aa0ea28a5c97e5ccb0c405a4fea687cd27cc4d5",
+        "state": "88f0f0571d2bfbbc92fc33f7ad7f3526c6137bc851257931ac7f462d2068140a",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "3ec15e2dba2d41c59b346fbb2084c119630348cbb970123074d710700317267b"
+      },
+      {
+        "batch": "control177-4-both",
+        "id": "solo",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "output": "4c02507fdb64edba2358d15614d1744cf2e5f7d4d29c41462afddf91b0e63005",
+        "manifest": "1bafe8ccc6177bc3483634f86ef40022881e64876c250ab55ec1b9d8d8e86d2e",
+        "state": "11f0314b08a49e5f8053b6d322827a9035c3c4654eaf0374bc3b0e90583d36c0",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "d8fe9389ce8992c44e5e7d1e6f4e5c1ea6886a45f4818941ad90640b62728efb"
+      },
+      {
+        "batch": "control177-4-photo",
+        "id": "solo",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "b7c438687e8a66b69ada3a961787adce8d5ce087b3fde21758e839cbf68ae309",
+        "manifest": "c53ef1de2c0ac809cb04ebe7860e15ce0787bbc5719a78c4a0695ed194c73860",
+        "state": "e773fe47731a2302a3b6e119e5a38a820a2bff636ee553dc5d54d786d119ad6e",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "c33f30bb465a2ad02b91c41931236f7eb75bf2b3b2d50ca543c2d57d4fd1f06c"
+      },
+      {
+        "batch": "hue148-blue",
+        "id": "solo",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "output": "328380906cb5565906b005e20cbe98038762dcfe815b956a0a25c05bd8085bcf",
+        "manifest": "aa9fa3569659cd3e62ec9679a39c87e705e794e59d8449a7d45ace61cc66a3e0",
+        "state": "4dcefd10ff3a24b59091ade303ac566f5eceb4039e9eeacfad94926d4b1919b6",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "b24d78828dbd638ab8cb8b04c9e7546ff9774da992de06b8f1cb0d5cc6d54130"
+      },
+      {
+        "batch": "tone147-blue",
+        "id": "solo",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "output": "4c35c82146a31604749fa7dcc9789e2927e81ae27c1c63447eaad8e06b1b005c",
+        "manifest": "4d6bb22239ec15af86b7c8a4f408c8a398b3c5c4adce101938a72fa46b9bb69a",
+        "state": "d86cbee415271be00b699ffbc6ce18a61e5bc2cb5f8c07f13007d60a22ad039d",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "12200ea37fb649165013742a5badb5379e436d798b249ea4d5c41020ec3343aa"
+      },
+      {
+        "batch": "hue148-bronze",
+        "id": "solo",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "output": "43bf33dcd11983956607032f5b3675e272fe9178d7b2e22d7f3079fc06ab5c33",
+        "manifest": "7d728d92490f1d1bd97a04cb1c075c5111382884e10a21c1b9a6e42c140b72d0",
+        "state": "106865517b0b823e2c943b124405d796492246d9f11e66584d23444162938872",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "9873ad66b8bfb1c9c145a704cce028e0149080aeac1225f0863a9d5f4a629704"
+      },
+      {
+        "batch": "control177-5-keep",
+        "id": "solo",
+        "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+        "output": "26d50a6d4cf88e275ef02d73abe8f10e4bf662f30fa38f972a278cb8486a8acb",
+        "manifest": "bc1adaefa568c4189b03151d527c92c126b7be8e9bd804240fac40fc8b45999f",
+        "state": "b1d169adddcc1d79f7b2e58909acca2b20f195be5b8f3702a59dae59b60440df",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "15c08290e2e01e75f559e2caf03da1cf9c69e8ed45b1f6f7d2c3e172e767bdc5"
+      },
+      {
+        "batch": "control177-5-photo",
+        "id": "solo",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "8784d21e9237d99c50178632df34d42e0c6b1ef6afa9db6ba95491e3f68b73cf",
+        "manifest": "e7d8cc2a9c104fb9c1bd34becede4da0d95c11867bc7f3a9553ade264d284f14",
+        "state": "371aecde7e6f90fbfece350b703455b37dda6600aefc8c7c5e2153211c54ecfb",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "a2dadc98aa60b92337155ff7c00833a549749e4b5784c0aa3bdcc2eec1cceac1"
+      },
+      {
+        "batch": "balance153-add",
+        "id": "solo",
+        "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+        "output": "ac085a284654db225224ad166bc9a906bf1b06114d7697399f585b423862e9a7",
+        "manifest": "0718e06e835cfbe93b7ab61c36c21ccd450dc46fafecc4ac7c4b007587b4df84",
+        "state": "ecdf83526327379120a66ebb695a6dd99c98552cdafb66227c62df30bbf370bd",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "2cbba8c728c972e134b43e3c2a06b4e08783fdb951e06a2302c28517cee3bebb"
+      },
+      {
+        "batch": "control177-13-1",
+        "id": "solo",
+        "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+        "output": "801ce2bf935663fc41102f3c489741f64318f49128af36bd54f5740776f369c0",
+        "manifest": "5e2ba88219a4ed49f7195d6687136aa6b52793a0618c553bb7a763ea2e2aae52",
+        "state": "7aa00fb50dcfafc140e8459731d611e9c15f58fad0166f0e37978d06f011d103",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "9255d9a001bfa258d0b56236d781b6810b5c2241280fff79567ee63e21f6a65d"
+      },
+      {
+        "batch": "control177-13-2",
+        "id": "solo",
+        "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+        "output": "dbc2010bffb8e2988d7233c11ade6840559a2b55ddfb023e97d95a5c3e710ce1",
+        "manifest": "cd0a4e5f6e38aaa71eee8fb94b57af39ebd5fd8ad0540c02426c0daab736ed4d",
+        "state": "82b765da66ae20ffa08e536d90101083ac0d55627c5f4b971249bf77b8f85546",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "750bc615bc1f50d03dad921ad57084b4b537b5b0d2579ab2643df04f7a89ed77"
+      },
+      {
+        "batch": "control177-13-3",
+        "id": "solo",
+        "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+        "output": "31e4d152da3d4af7e7a19d337b41085bdf2e2035acc08af6b5a49aaf259cd42d",
+        "manifest": "0d841d26375cdbd59e798a6abcf5679d6b53f15e951cc06525be2c2022aa9e7d",
+        "state": "9120a5465fec49f318ae5c4c8dedf46d50e1642a28ef921610302ec29024fc66",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "999f84482cb80f6a2792252f7bd054cecf60a7afaec91cfc45d527f7346434bf"
+      },
+      {
+        "batch": "control177-13-4",
+        "id": "solo",
+        "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+        "output": "3a0c7c35affaaf920b236509996ccf8ebf4a5178b70070ab089a3d886b62e4d0",
+        "manifest": "5bcdd28df76e83957aa849ab69a88280e009e0751334a7b1a6d9bf8a25c79ee1",
+        "state": "a9b674816dfcf95cbb0b73314bbdd27c12d2e9abdd534bc8ce174e1d01e675f7",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "aa3af3713604637a4be4871ad05fe33491a8f86d21dd699f13f16a2d2d1c1d20"
+      },
+      {
+        "batch": "control177-13-6",
+        "id": "solo",
+        "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+        "output": "c90710353768e2299491e3a25f4af07ffa24a6020c5240ceb797ef9657952483",
+        "manifest": "9e9a3352d57b74a50193226f9bd44298c136f77b2b65aa9e214a4db3f20d3fb2",
+        "state": "f195a219ea86839c7e7ffbcd456ba9dfd31d2273bba674866548d491cba46943",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "208132f7ad9a982709efe5890e9495bd2f3e20c30fbb063a907ff6509960625a"
+      },
+      {
+        "batch": "control177-13-zero",
+        "id": "solo",
+        "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+        "output": "93072d78c294e93d5076b2127b628226d217130fbf06cb4b5bf9c01eaaeb31cd",
+        "manifest": "fa9926552b91835a885bfa750c5f8aff5a4ca663425b58b2f9f89ae832e5e580",
+        "state": "9f331d0149ceb89f2cbd467a232802f75b4622d96f78aa1a0d4752cf1f29a16b",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "68fb68806aa7ce168891a07dc01d1e091d1adf27e5bdc151df51acc3e1a59d00"
+      },
+      {
+        "batch": "control177-13-photo",
+        "id": "solo",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "7ff31c5da380bb450bd29beafe3001d1d4302ab3b9a11a5c8313fbf41c07c55f",
+        "manifest": "8434f60feb5fe59ce154fa6f5c95b63853daa104158f145e854acd423e15a473",
+        "state": "3423ed205a9d1e1f9c1cfcf45c3c58f63c23e6f742a86fae1e97437d4a09ef69",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "97051813df4cad61aaf2ad51da8701a31b8485d94d8e56af0c775f06f5090af6"
+      },
+      {
+        "batch": "tone146-cotton",
+        "id": "solo",
+        "input": "65ad0778a81b36bad68143332b204534a2a701f7cbe22508267fdbaa9e31ffd9",
+        "output": "01d3dd8e811fd6ba01fb7c49a9f8dfa3f19a2ae78967c0e15b3aad8b286efc89",
+        "manifest": "89ef6d22be8b9c399507eb1a71f68fe32bbb112d589f6541f9677111c871e251",
+        "state": "8d388f11b842936cc03e55bd21c12fef1295f5c196f668bbf9db6b434e98db8b",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "0deb1ca7f6701f50440283e7c275be9b840211a52097598dc5db9ff7030be597"
+      }
+    ]
+  },
+  "regression": {
+    "tests": 94,
+    "stocks": 89,
+    "affected": 59,
+    "slots": 70,
+    "enabled": 66,
+    "rows": 70,
+    "savedRGBA": 210,
+    "affectedRefs": [
+      "preset:abstract frames",
+      "preset:polaroid transfer",
+      "preset:abstract comics",
+      "preset:solarized print",
+      "preset:vintage poster",
+      "preset:vintage print",
+      "preset:print stamp",
+      "preset:xerox",
+      "preset:old painting",
+      "preset:y2k flash",
+      "preset:y2k ghost glow",
+      "preset:photo booth",
+      "preset:y2k street",
+      "preset:y2k summer",
+      "preset:y2k blue",
+      "preset:euphoria",
+      "preset:fight club",
+      "preset:kill bill",
+      "preset:twin peaks",
+      "preset:backrooms",
+      "preset:fallen angels",
+      "preset:night vision",
+      "preset:printed ink",
+      "preset:twilight",
+      "preset:emulsion lift",
+      "preset:cotton halftone",
+      "preset:old tape",
+      "preset:cyberpunk",
+      "preset:infrared pink",
+      "preset:acid dream",
+      "preset:washed green",
+      "preset:heatwave",
+      "preset:a kind of blue",
+      "preset:handheld portra",
+      "preset:kitsch",
+      "preset:liquid lines",
+      "preset:contour lines",
+      "preset:old editorial",
+      "preset:cute fungus",
+      "preset:bvel wave",
+      "preset:blue steel",
+      "preset:bad signal",
+      "preset:slow shutter",
+      "preset:wet paper",
+      "preset:light streaks",
+      "preset:sepia",
+      "preset:icy tones",
+      "preset:red lights",
+      "preset:nokia 3310",
+      "preset:angelic",
+      "preset:bronze vessel",
+      "preset:marathon",
+      "preset:modulation dither",
+      "preset:type distreess ii",
+      "preset:type distress i",
+      "preset:rgb hatch",
+      "preset:grunge",
+      "preset:static grain",
+      "preset:pinkish off-white"
+    ],
+    "freshDelta": [
+      "preset:y2k flash",
+      "preset:y2k summer",
+      "preset:backrooms",
+      "preset:fallen angels",
+      "preset:twilight",
+      "preset:emulsion lift",
+      "preset:handheld portra",
+      "preset:slow shutter"
+    ],
+    "reports": {
+      "consumer": "3f3f075fc87d86bae6315aab40295c2426b7459786045bebe84afbdf515bb81b",
+      "browser": "f32fada57890d139909499e5d8adbeff7131184f8fe4a62677e27fb75b4b0d92"
+    }
+  },
+  "inspector": {
+    "panels": 160,
+    "descriptors": 895,
+    "probe": [
+      [
+        0,
+        29
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        14,
+        5
+      ]
+    ],
+    "edits": [
+      {
+        "id": 0,
+        "key": "Strength",
+        "v": 0.5,
+        "step": 0.01,
+        "restored": true
+      },
+      {
+        "id": 1,
+        "key": "Amount",
+        "v": 0.7,
+        "step": 0.01,
+        "restored": true
+      },
+      {
+        "id": 4,
+        "key": "Hue",
+        "v": 27,
+        "step": 1,
+        "restored": true
+      },
+      {
+        "id": 5,
+        "key": "Gamma",
+        "v": 3.06,
+        "step": 0.01,
+        "restored": true
+      },
+      {
+        "id": 13,
+        "key": "BlendStrength",
+        "v": 0.72,
+        "step": 0.01,
+        "restored": true
+      },
+      {
+        "id": 14,
+        "key": "Red",
+        "v": 0.524,
+        "step": 0.001,
+        "restored": true
+      }
+    ],
+    "manual": [
+      {
+        "slot": "tone177-0",
+        "ref": "controls177",
+        "id": 0,
+        "edits": 2,
+        "rgba": "2d6190a0b1c92d11e23b7da5e36c3cf866eb97df8d2b79b6a538e1a9780eb4b2"
+      },
+      {
+        "slot": "tone177-1",
+        "ref": "controls177",
+        "id": 4,
+        "edits": 4,
+        "rgba": "7878cf05681deae83096210d959fda37486a67a1b999b3d2532ef78fca0367c0"
+      },
+      {
+        "slot": "tone177-2",
+        "ref": "controls177",
+        "id": 5,
+        "edits": 1,
+        "rgba": "8cfeaab1c96c9acf75700dd4009a66ea919a2c33446a7feecd03dae8d274acf8"
+      },
+      {
+        "slot": "tone177-3",
+        "ref": "controls177",
+        "id": 13,
+        "edits": 3,
+        "rgba": "6bc6fe23935e957c5a18a361e6174e960e46e094fdb28e18bb18b705b2486fc3"
+      },
+      {
+        "slot": "tone177-4",
+        "ref": "controls177",
+        "id": 14,
+        "edits": 1,
+        "rgba": "a8f538ff38fa61b4dbf6a453dc23ce63ce4e7126f8bb1b53461b045816767b0d"
+      }
+    ]
+  },
+  "backend": {
+    "actualPNGs": 20,
+    "matchedPairs": 10,
+    "mixed": [
+      [
+        "5",
+        "WebGL2"
+      ],
+      [
+        0,
+        "CPU"
+      ],
+      [
+        4,
+        "CPU"
+      ],
+      [
+        5,
+        "CPU"
+      ],
+      [
+        13,
+        "CPU"
+      ],
+      [
+        "6",
+        "WebGL2"
+      ]
+    ],
+    "newBranches": "JS CPU",
+    "defaultChanged": false
+  },
+  "rapid": {
+    "project": "11 anchor clicks in 998.2ms. 10 JSON downloads, timeout on 11. Cause unresolved",
+    "png": "13/13 decoded, 1516.8ms first to last anchor click"
+  },
+  "timingsSeconds": {
+    "captureAndReadback": {
+      "grade": 11.201,
+      "hue": 12.41,
+      "read": 13.934,
+      "c4": 17.566,
+      "c5": 10.525,
+      "c13": 38.065,
+      "c13zero": 10.346,
+      "c13photo": 11.708,
+      "c4photo": 11.862,
+      "c5photo": 13.71
+    },
+    "totalCaptureAndReadback": 151.32700000000003,
+    "replay": 1.6164104160000001,
+    "build": 7.735,
+    "tests": [
+      5.53,
+      6.87
+    ],
+    "wasm": 1.324,
+    "panels": 8.052,
+    "inspector": 9.089,
+    "consumers": 40.998,
+    "webOffline": 34.532,
+    "burstSave": 8.8,
+    "burstPNG": 4.522,
+    "elapsedAtLedger": 938.7920000553131
+  }
+}

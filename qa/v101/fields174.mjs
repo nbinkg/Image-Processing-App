@@ -11,6 +11,7 @@ import { specs } from "../../app/src/spec.js";
 import { catalog } from "../../app/src/recipes.js";
 import { render } from "../../app/src/render.js";
 import { fixture, sha } from "../../tests/operators/contract.js";
+const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
 const b = await chromium.launch({ channel: "chrome" }),
@@ -22,7 +23,7 @@ try {
   const p = await b.newPage({ viewport: { width: 1440, height: 920 } });
   await p.context().setOffline(true);
   p.setDefaultTimeout(7000);
-  if (tone176) await recordPaint(p);
+  if (tone177 || tone176) await recordPaint(p);
   p.on("dialog", (d) => d.accept());
   const ready = (name) =>
     p.waitForFunction(
@@ -53,7 +54,10 @@ try {
     ]);
     return JSON.parse(fs.readFileSync(await f.path()));
   }
-  for (const [id, key, v, base] of tone176 ? [
+  for (const [id, key, v, base] of tone177 ? [
+    [0,"Strength",.5,{Exposure:1}], [1,"Amount",.7,{Shift:40}], [4,"Hue",27],
+    [5,"Gamma",3.06,{KeepLuma:true}], [13,"BlendStrength",.72,{InkBlend:"4 · Soft light"}], [14,"Red",.524]
+  ] : tone176 ? [
     [9,"DarkKelvin",9270], [9,"HighlightKelvin",4210], [9,"Gamma",2.35],
     [12,"ShadowOffset",.17], [12,"MidtoneOffset",-.08], [12,"HighlightOffset",.1],
     [12,"Phase",.11], [12,"Repeat",1.6], [12,"EdgeRange",.38]
@@ -128,9 +132,16 @@ try {
   // Color inputs get the same change event as a committed native picker.
   // The only project passed to Open in this loop has no effects.
   const raw = fixture(96, 64, 2);
-  for (const recipe of catalog)
+  const targets = tone177 ? [{ref:"controls177",node:{layers: [
+  layer(0,{Exposure:1,Strength:.5}),
+  layer(4,{Hue:27,Saturation:1.09,PreserveLightness:false,InvertColors:true}),
+  layer(5,{KeepLuma:true}),
+  layer(13,{InkBlend:"4 · Soft light",Ink:"#b73484",BlendStrength:.72}),
+  layer(14,{Red:.524}),
+  ].map((l,i)=>({...l,slot:"tone177-"+i}))}}] : catalog;
+  for (const recipe of targets)
     for (const target of recipe.node.layers.filter(
-      (l) => l.enabled && (tone176 ? [9, 12] : tone175 ? [10, 12] : [3, 8, 10, 15]).includes(l.id),
+      (l) => l.enabled && (tone177 ? [0,4,5,13,14] : tone176 ? [9, 12] : tone175 ? [10, 12] : [3, 8, 10, 15]).includes(l.id),
     )) {
       const { id, slot } = target;
       await open(
@@ -151,6 +162,13 @@ try {
       await ready();
       const initial = unpack(await save()).g.layers[0];
       assert.deepEqual(initial.params, layer(id).params);
+      if (tone177 && id === 13) {
+        for (const v of specs[13].controls.InkBlend.options) {
+          await p.selectOption('select[data-field="params.InkBlend"]',v);
+          await ready();
+          assert.equal((await previewProof(p)).raw,sha(render(raw,graph([layer(13,{InkBlend:v})])).data), v);
+        }
+      }
       if (tone176 && id === 12 && !manual.some(x => x.id === 12)) {
         const menu = p.locator('select[data-field="params.Gradient"]');
         for (const type of [..."0123456789", "Heat", "Smooth", "Linear", "3"]) {
@@ -218,11 +236,11 @@ try {
       manual.push({ slot, ref: recipe.ref, id, edits, rgba });
       console.log("PASS", slot, recipe.ref);
     }
-  assert.equal(manual.length, tone176 ? 7 : tone175 ? 8 : 21);
+  assert.equal(manual.length, tone177 ? 5 : tone176 ? 7 : tone175 ? 8 : 21);
 } finally {
   await b.close();
   fs.writeFileSync(
-    tone176 ? ".private/cap176/fields.json" : tone175 ? ".private/cap175/fields.json" : ".private/cap174/fields.json",
+    tone177 ? ".private/cap177/fields.json" : tone176 ? ".private/cap176/fields.json" : tone175 ? ".private/cap175/fields.json" : ".private/cap174/fields.json",
     JSON.stringify({ out, manual, ms: performance.now() - start }, null, 2),
   );
 }

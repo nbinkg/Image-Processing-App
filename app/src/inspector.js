@@ -349,7 +349,7 @@ export const contracts = specs.map(describe);
 export function randomize(l) {
   const p = l.params;
   for (const [key, c] of Object.entries(specs[l.id].controls)) {
-    if (debugKeys.has(key) || (l.id === 12 && !included(l, { key, control: c })) || !visible(c, p) || inactive(l.id, key, p))
+    if (debugKeys.has(key) || ([12, 13].includes(l.id) && !included(l, { key, control: c })) || !visible(c, p) || inactive(l.id, key, p))
       continue;
     if (c.type === "number")
       p[key] = Math.min(
@@ -415,6 +415,7 @@ export const toolTabs = (id) =>
   })[id];
 export function included({ id, params: p }, { key, control }) {
   if (!visible(control, p)) return false;
+  if (id === 13 && !Object.hasOwn(p, key)) return false;
   if (id === 12) {
     if (["ShadowOffset", "MidtoneOffset", "HighlightOffset", "EdgeRange"].includes(key))
       return thermalMap(p);
