@@ -121,7 +121,7 @@ test("CAP174 canonical factory reachability via Add and Reset, every active tone
 test("CAP174 genuine revisions, alpha, masked wrappers, signed and extended controls", () => {
   for (let id of current) {
     const add = layer(id);
-    assert.equal(add.operatorVersion, 2);
+    assert.equal(add.operatorVersion, id === 10 ? 3 : 2);
     const old = { ...add };
     delete old.operatorVersion;
     for (let wrapper of [

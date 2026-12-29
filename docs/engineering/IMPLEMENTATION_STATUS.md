@@ -275,3 +275,6 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP174 · Adjust và Color
 
 [Report](../../qa/v101/capture174.md) · [Hợp đồng 16 effect](../../qa/v101/contracts174.json). Đã kiểm local trên ea8092b cộng patch. Thêm pretest cho WASM, giới hạn thời gian và biên nhận có khóa cho QA tuần tự. Bản sao sạch 352/352 test, 0 skip. HTML và 368 file web tái lập đúng SHA. 10/10 cặp PNG tải thật trùng web/offline. Bốn nhánh v2 giữ đường lịch sử. 21/21 slot hiện hành của bốn nhánh nhập lại qua panel cho PNG đúng factory. #10 còn sai nhẹ ở vùng sáng, #12 thiếu control tương đương, #0/#1/#9 chưa đủ bằng chứng. CI #80 lỗi trên baseline, patch chưa chạy từ xa.
+
+## CAP175 · QA_PENDING
+[Report](../../qa/v101/capture175.md) · [Ledger](../../qa/v101/ledger175.json). Build local trên 2227ac2. Thermal v2 đạt thị giác trên ba state ảnh thật, Contrast v3 ROI_EXACT ở chín state solo. Inspector dựng lại 8/8 slot, 57/57 ca lịch sử khớp RGBA, 9 cặp PNG web/offline khớp. Không thay #9, #0, #1 hoặc backend. Chưa nghiệm thu full preset native và full QA cuối batch.

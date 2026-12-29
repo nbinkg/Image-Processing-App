@@ -21,6 +21,9 @@ for (const s of specs) {
         variants.set(JSON.stringify(params), params);
       }
   }
+  // HEX colors and Edge Strength belong to Raster palettes, including
+  // reopened projects. Numeric thermal modes have separate controls.
+  if (s.id === 12) variants.set("hex", { Gradient: "Linear", Edges: true });
   if (s.id === 34) variants.set("patch", { PatchAmount: 1 });
   for (const [key, params] of variants)
     scenarios.push({

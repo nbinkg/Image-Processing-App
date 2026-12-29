@@ -1,4 +1,4 @@
-import { specs, zones, visible, inactive } from "./spec.js";
+import { specs, zones, visible, inactive, thermalMap } from "./spec.js";
 // Groups declare semantic ownership. Their display order may change without
 // changing the module, canonical parameter key or group-qualified field ID.
 const sections = {
@@ -43,8 +43,8 @@ const sections = {
   },
   12: {
     "Heat map":
-      "Gradient Strength Shadows Middle Highlights Repeat Phase Reverse",
-    Edges: "Edges EdgeStrength",
+      "Reverse ShadowOffset MidtoneOffset HighlightOffset Gradient Shadows Middle Highlights Phase Repeat Strength",
+    Edges: "Edges EdgeRange EdgeStrength",
     Range: "Range Low High",
   },
   20: {
@@ -349,7 +349,7 @@ export const contracts = specs.map(describe);
 export function randomize(l) {
   const p = l.params;
   for (const [key, c] of Object.entries(specs[l.id].controls)) {
-    if (debugKeys.has(key) || !visible(c, p) || inactive(l.id, key, p))
+    if (debugKeys.has(key) || (l.id === 12 && !included(l, { key, control: c })) || !visible(c, p) || inactive(l.id, key, p))
       continue;
     if (c.type === "number")
       p[key] = Math.min(
@@ -415,6 +415,12 @@ export const toolTabs = (id) =>
   })[id];
 export function included({ id, params: p }, { key, control }) {
   if (!visible(control, p)) return false;
+  if (id === 12) {
+    if (["ShadowOffset", "MidtoneOffset", "HighlightOffset", "EdgeRange"].includes(key))
+      return thermalMap(p);
+    if (["Shadows", "Middle", "Highlights", "EdgeStrength"].includes(key))
+      return !thermalMap(p);
+  }
   if (
     id === 11 &&
     ["Middle", "Shadows", "Highlights", "Pivot", "Mode"].includes(key)

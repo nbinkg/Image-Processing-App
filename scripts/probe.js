@@ -50,7 +50,9 @@ const bright = { ...small, data: small.data.slice() };
 for (let j = 0; j < bright.data.length / 4; j++)
   bright.data.set([128 + (j % 128), 2 * (j >> 7), 64, 255], j * 4);
 const diff = (a, b) => a.reduce((n, x, j) => n + (x !== b[j]), 0);
+const tone175 = process.argv.includes("--tone175");
 for (let s of specs) {
+  if (tone175 && ![10, 12].includes(s.id)) continue;
   if (process.argv.includes("--matrix-threshold") && ![6, 13].includes(s.id))
     continue;
   let l = layer(s.id),
@@ -257,7 +259,7 @@ for (let s of specs) {
         Tolerance: 0.35,
         Softness: 0.5,
       });
-    if (s.id === 12 && ["Shadows", "Middle", "Highlights"].includes(key))
+    if (s.id === 12 && ["Shadows", "Middle", "Highlights", "EdgeStrength"].includes(key))
       a.params.Gradient = "Linear";
     if (s.id === 27 && ["EdgeWidth", "EdgeThreshold"].includes(key))
       a.params.Edges = "Ink";
@@ -442,7 +444,7 @@ for (let s of specs) {
   }
   rows.push(row);
 }
-const filename = process.argv.includes("--matrix-threshold")
+const filename = tone175 ? "tone175.json" : process.argv.includes("--matrix-threshold")
   ? "matrix-threshold.json"
   : "controls.json";
 fs.writeFileSync(resultsRoot + filename, JSON.stringify(rows, null, 2));

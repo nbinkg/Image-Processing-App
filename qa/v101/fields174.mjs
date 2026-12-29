@@ -10,6 +10,7 @@ import { specs } from "../../app/src/spec.js";
 import { catalog } from "../../app/src/recipes.js";
 import { render } from "../../app/src/render.js";
 import { fixture, sha } from "../../tests/operators/contract.js";
+const tone175 = process.argv.includes("--tone175");
 const b = await chromium.launch({ channel: "chrome" }),
   out = [],
   manual = [],
@@ -49,7 +50,11 @@ try {
     ]);
     return JSON.parse(fs.readFileSync(await f.path()));
   }
-  for (const [id, key, v, base] of [
+  for (const [id, key, v, base] of tone175 ? [
+    [12,"ShadowOffset",-.24], [12,"MidtoneOffset",.03], [12,"HighlightOffset",.07],
+    [12,"Phase",.14], [12,"Repeat",2.3], [12,"EdgeRange",.22],
+    [10,"OutputMapping",.48,{Contrast:2,Pivot:.22,Gamma:2.24}]
+  ] : [
     [0, "Exposure", 0.17],
     [1, "LumaSoftness", 0.015, { Shift: 40 }],
     [3, "Exposure", -1, { Gamma: 1 }],
@@ -118,7 +123,7 @@ try {
   const raw = fixture(96, 64, 2);
   for (const recipe of catalog)
     for (const target of recipe.node.layers.filter(
-      (l) => l.enabled && [3, 8, 10, 15].includes(l.id),
+      (l) => l.enabled && (tone175 ? [10, 12] : [3, 8, 10, 15]).includes(l.id),
     )) {
       const { id, slot } = target;
       await open(
@@ -143,7 +148,7 @@ try {
       for (const [k, v] of Object.entries(target.params)) {
         if (initial.params[k] === v) continue;
         const t = specs[id].controls[k].type;
-        const input = p.locator(
+        const input = t === "select" ? p.locator('select[data-field="params.' + k + '"]') : p.locator(
           'input[type="' +
             (t === "boolean" ? "checkbox" : t) +
             '"][data-field="params.' +
@@ -156,7 +161,9 @@ try {
             .first()
             .locator(":scope > summary")
             .click();
-        if (t === "number") {
+        if (t === "select") {
+          await input.selectOption(v);
+        } else if (t === "number") {
           await input.fill(String(v));
           await input.press("Tab");
         } else if (t === "boolean") {
@@ -191,11 +198,11 @@ try {
       manual.push({ slot, ref: recipe.ref, id, edits, rgba });
       console.log("PASS", slot, recipe.ref);
     }
-  assert.equal(manual.length, 21);
+  assert.equal(manual.length, tone175 ? 8 : 21);
 } finally {
   await b.close();
   fs.writeFileSync(
-    ".private/cap174/fields.json",
+    tone175 ? ".private/cap175/fields.json" : ".private/cap174/fields.json",
     JSON.stringify({ out, manual, ms: performance.now() - start }, null, 2),
   );
 }

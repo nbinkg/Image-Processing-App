@@ -1,0 +1,130 @@
+// Put the git archive of 2227ac2 app/src in .private/cap175 before running.
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { catalog } from "../../app/src/recipes.js";
+import { render } from "../../app/src/render.js";
+import { graph } from "../../app/src/graph.js";
+import {
+  inputs,
+  fixture,
+  reopen,
+  sha,
+} from "../../tests/operators/contract.js";
+import { decodeStock } from "../../scripts/capture/stock121.js";
+import { decodeMix } from "../../scripts/capture/mixStock.js";
+import "../../scripts/capture/preload.js";
+const t = performance.now(),
+  dir = ".private/cap175/";
+const baseline = "2227ac264d969123a3c80b0bdab9506a8f04a097";
+for (const f of [
+  "graph.js",
+  "render.js",
+  "spec.js",
+  "tone.js",
+  "recipes.js",
+  "recipe-settings.json",
+  "originals.json",
+  "mixStock.js",
+]) {
+  const path = "app/src/" + f;
+  assert.equal(
+    sha(fs.readFileSync(dir + path)),
+    sha(
+      execFileSync("git", ["show", baseline + ":" + path], {
+        maxBuffer: 4 * 1024 * 1024,
+      }),
+    ),
+    path,
+  );
+}
+const prior = (mod) => import("../../" + dir + "app/src/" + mod + ".js");
+const { catalog: old } = await prior("recipes"),
+  { render: before } = await prior("render");
+const texture = (cat) =>
+  cat.flatMap((r) =>
+    r.node.layers.filter((l) => l.enabled && [44, 65, 75].includes(l.id)),
+  );
+assert.deepEqual(texture(catalog), texture(old));
+const stocks = texture(old);
+assert.equal(stocks.length, 89);
+const approved = fs
+  .readFileSync("qa/v101/assets173.csv", "utf8")
+  .trim()
+  .split("\n")
+  .slice(1);
+assert.equal(approved.length, 89);
+for (const row of approved) {
+  const [id, slot, , , , rev, , , , stock] = row.split(","),
+    l = stocks.find((x) => x.slot === slot);
+  assert.deepEqual(
+    [l.id, l.operatorVersion, l.params.Scan],
+    [+id, +rev, "stock:sha256:" + stock],
+    slot,
+  );
+}
+const affected = (l) => [10, 12].includes(l.id);
+const rows = old.filter(
+  (r) =>
+    r.node.layers.some(affected) ||
+    [
+      "teal and peach",
+      "echo",
+      "bridglanddamnman",
+      "pink paint brush",
+      "crumpled paper",
+      "paper towel print",
+      "faded copy",
+      "gameboy camera",
+      "pastel",
+      "polaroid 600",
+    ].includes(r.ref.split(":").at(-1)),
+);
+rows.push({
+  ref: "teal:original",
+  node: JSON.parse(fs.readFileSync(dir + "app/src/originals.json")).port[
+    "preset:teal and peach"
+  ],
+});
+const nodes = rows.map((r) => r.node);
+await (await prior("mixStock")).prepareMix(decodeMix);
+await (await prior("paperStock")).preparePaper(nodes, decodeStock);
+await (await prior("risoStock")).prepareRiso(nodes, decodeStock);
+const output = [];
+for (const { ref, node } of rows) {
+  const current = catalog.find((x) => x.ref === ref)?.node ?? node;
+  const v = structuredClone(current);
+  const slots = [];
+  v.layers.forEach((l, i) => {
+    if (!affected(l)) return;
+    assert.equal(l.slot, node.layers[i].slot);
+    slots.push(l.slot);
+    v.layers[i] = node.layers[i];
+  });
+  assert.deepEqual(v, node, ref);
+  const saved = graph([node]),
+    fresh = graph([current]),
+    opened = reopen(saved),
+    loaded = reopen(fresh);
+  assert.deepEqual(opened, saved);
+  assert.deepEqual(loaded, fresh);
+  const cases = [...inputs, fixture(96, 81, 2)].map((src) => {
+    const a = sha(before(src, saved).data),
+      b = sha(render(src, fresh).data);
+    assert.equal(sha(render(src, opened).data), a, ref);
+    assert.equal(sha(render(src, loaded).data), b, ref);
+    if (!slots.length) assert.equal(a, b, ref);
+    return { old: a, fresh: b };
+  });
+  console.log(ref, slots.length, cases.filter((x) => x.old !== x.fresh).length);
+  output.push({ ref, slots, cases });
+}
+assert.equal(output.flatMap((x) => x.slots).length, 8);
+fs.writeFileSync(
+  dir + "consumers.json",
+  JSON.stringify(
+    { baseline, stocks: stocks.length, output, ms: performance.now() - t },
+    null,
+    2,
+  ),
+);

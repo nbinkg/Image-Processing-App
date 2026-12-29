@@ -5323,12 +5323,26 @@
      "instance": "18-ui2",
      "frame": "UNKNOWN",
      "params": {
+      "Reverse": false,
+      "ShadowOffset": 0.06,
+      "MidtoneOffset": 0.02,
+      "HighlightOffset": -0.01,
+      "Gradient": "1",
       "Phase": 0.1,
-      "Repeat": 1
+      "Repeat": 1,
+      "Edges": false,
+      "EdgeRange": 0.5
      },
      "origin": {
-      "Phase": "V3_PANEL_VALUE_APPROX",
-      "Repeat": "V3_PANEL_VALUE_APPROX"
+      "Reverse": "CAP175_PANEL",
+      "ShadowOffset": "CAP175_PANEL",
+      "MidtoneOffset": "CAP175_PANEL",
+      "HighlightOffset": "CAP175_PANEL",
+      "Gradient": "CAP175_PANEL",
+      "Phase": "CAP175_PANEL",
+      "Repeat": "CAP175_PANEL",
+      "Edges": "CAP175_PANEL",
+      "EdgeRange": "CAP175_PANEL"
      },
      "wrapper": {
       "enabled": true,
@@ -13406,12 +13420,26 @@
      "instance": "53-ui4",
      "frame": "0:01.2",
      "params": {
+      "Reverse": true,
+      "ShadowOffset": -0.5,
+      "MidtoneOffset": -0.43,
+      "HighlightOffset": -0.22,
+      "Gradient": "8",
       "Phase": 0,
-      "Repeat": 0.9
+      "Repeat": 0.9,
+      "Edges": true,
+      "EdgeRange": 0.15
      },
      "origin": {
-      "Phase": "V3_PANEL_VALUE_APPROX",
-      "Repeat": "V3_PANEL_VALUE_APPROX"
+      "Reverse": "CAP175_PANEL",
+      "ShadowOffset": "CAP175_PANEL",
+      "MidtoneOffset": "CAP175_PANEL",
+      "HighlightOffset": "V3_PANEL_VALUE_APPROX",
+      "Gradient": "CAP175_PANEL",
+      "Phase": "CAP175_PANEL",
+      "Repeat": "CAP175_PANEL",
+      "Edges": "CAP175_PANEL",
+      "EdgeRange": "CAP175_PANEL"
      },
      "wrapper": {
       "enabled": true,
@@ -17103,12 +17131,26 @@
      "instance": "69-ui10",
      "frame": "0:02.5",
      "params": {
+      "Reverse": false,
+      "ShadowOffset": -0.5,
+      "MidtoneOffset": -0.16,
+      "HighlightOffset": 0.1,
+      "Gradient": "3",
       "Phase": 0,
-      "Repeat": 0.9
+      "Repeat": 0.9,
+      "Edges": true,
+      "EdgeRange": 0.51
      },
      "origin": {
-      "Phase": "V3_PANEL_VALUE_APPROX",
-      "Repeat": "V3_PANEL_VALUE_APPROX"
+      "Reverse": "CAP175_PANEL",
+      "ShadowOffset": "CAP175_PANEL",
+      "MidtoneOffset": "CAP175_PANEL",
+      "HighlightOffset": "CAP175_PANEL",
+      "Gradient": "CAP175_PANEL",
+      "Phase": "CAP175_PANEL",
+      "Repeat": "CAP175_PANEL",
+      "Edges": "CAP175_PANEL",
+      "EdgeRange": "CAP175_PANEL"
      },
      "wrapper": {
       "enabled": true,
@@ -17679,12 +17721,26 @@
      "instance": "71-ui3",
      "frame": "UNKNOWN",
      "params": {
+      "Reverse": false,
+      "ShadowOffset": -0.18,
+      "MidtoneOffset": -0.25,
+      "HighlightOffset": -0.05,
+      "Gradient": "3",
       "Phase": 0,
-      "Repeat": 0.8
+      "Repeat": 0.8,
+      "Edges": true,
+      "EdgeRange": 0.5
      },
      "origin": {
-      "Phase": "V3_PANEL_VALUE_APPROX",
-      "Repeat": "V3_PANEL_VALUE_APPROX"
+      "Reverse": "CAP175_PANEL",
+      "ShadowOffset": "CAP175_PANEL",
+      "MidtoneOffset": "CAP175_PANEL",
+      "HighlightOffset": "CAP175_PANEL",
+      "Gradient": "CAP175_PANEL",
+      "Phase": "CAP175_PANEL",
+      "Repeat": "CAP175_PANEL",
+      "Edges": "CAP175_PANEL",
+      "EdgeRange": "CAP175_PANEL"
      },
      "wrapper": {
       "enabled": true,
@@ -18861,7 +18917,20 @@
      "params": {
       "Source": "Scan",
       "Scan": "stock:sha256:2658abebb5e6be236745897c4ebce88fc6821eaad166d1f11ffe736cc5a7dc59",
-      "MixCurve": [[0, 0], [58.88, 45.79], [100, 100]],
+      "MixCurve": [
+       [
+        0,
+        0
+       ],
+       [
+        58.88,
+        45.79
+       ],
+       [
+        100,
+        100
+       ]
+      ],
       "Mix": 1,
       "InternalBlend": "Normal",
       "Fit": "Fill",
@@ -30229,12 +30298,26 @@
      "instance": "116-ui2",
      "frame": "UNKNOWN",
      "params": {
+      "Reverse": true,
+      "ShadowOffset": -0.3,
+      "MidtoneOffset": -0.02,
+      "HighlightOffset": 0,
+      "Gradient": "1",
       "Phase": 0,
-      "Repeat": 1
+      "Repeat": 1,
+      "Edges": true,
+      "EdgeRange": 0.23
      },
      "origin": {
-      "Phase": "V3_PANEL_VALUE_APPROX",
-      "Repeat": "V3_PANEL_VALUE_APPROX"
+      "Reverse": "CAP175_PANEL",
+      "ShadowOffset": "CAP175_PANEL",
+      "MidtoneOffset": "CAP175_PANEL",
+      "HighlightOffset": "CAP175_PANEL",
+      "Gradient": "CAP175_PANEL",
+      "Phase": "CAP175_PANEL",
+      "Repeat": "CAP175_PANEL",
+      "Edges": "CAP175_PANEL",
+      "EdgeRange": "CAP175_PANEL"
      },
      "wrapper": {
       "enabled": true,

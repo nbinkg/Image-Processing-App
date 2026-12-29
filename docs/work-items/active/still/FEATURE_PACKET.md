@@ -403,3 +403,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP174 · Adjust và Color
 
 [Đối chứng](../../../../qa/v101/capture174.md) · [Ledger](../../../../qa/v101/ledger174.json) · [Hợp đồng](../../../../qa/v101/contracts174.json). V2 cho #3 ở nhánh Gamma 1 đã đo, #8, #10 và #15. Chrome offline kiểm 21 slot qua Add, Reset và 86 lần nhập từ project trống. PNG trùng với slot cô lập. 246/246 ca graph cũ giữ RGBA. Kiểm sạch 352/352, web và HTML tái lập. CORE qua sau khi thay fixture Output Mapping bằng ramp vượt dải. #10 còn NEAR ở vùng sáng. #0, #1, #9 HOLD, #12 thiếu mapping. Không có chứng nhận mới cho nguyên preset, backend hoặc GitHub CI.
+
+## CAP175 · Thermal và Contrast · QA_PENDING
+
+[Đối chứng](../../../../qa/v101/capture175.md) · [Ledger](../../../../qa/v101/ledger175.json). Bản local trên 2227ac2 dùng Thermal v2 ở mode 1/3/8 và Contrast v3 cho layer mới. Đã kiểm 8 slot từ Inspector, 9 cặp PNG web/offline và 57 ca lịch sử. Giữ 89 slot texture. Color Temperature chỉ có dự báo QA, chưa thay engine. Full QA chờ batch tích hợp.

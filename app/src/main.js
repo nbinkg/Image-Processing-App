@@ -41,7 +41,7 @@ import {
 } from "lucide";
 import { commands, shortcut, binding } from "./commands.js";
 
-import { specs, defaults, visible, inactive, grainControl } from "./spec.js";
+import { specs, defaults, visible, inactive, grainControl, priorThermalControls } from "./spec.js";
 import {
   graph,
   layer,
@@ -2656,6 +2656,7 @@ import { toolTabs, included } from "./inspector.js";
 // Keep the broad storage contract for saved Raster controls. A fresh
 // instrument uses the observed panel travel, including normalized dispersion.
 function panelControl(l, key, c) {
+  if (l.id === 12 && !l.operatorVersion) return priorThermalControls[key];
   if (l.id === 44 && key === "Amount" && operatorFlags(l)?.scanXY)
     return scanTravel;
   if (l.id === 13) {

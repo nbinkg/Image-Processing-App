@@ -680,35 +680,137 @@ function axisHue(d, p) {
   }
   return out;
 }
+// Encoded RGB stops reconstructed from neutral ramps at measured breakpoints.
+const thermalStops = {
+  1: [
+    [0, 0, 0, 0],
+    [0.5, 255, 0, 0],
+    [0.75, 255, 127.5, 0],
+    [1, 255, 255, 255],
+  ],
+  3: [
+    [0, 0, 0, 127.5],
+    [0.33, 0, 127.5, 255],
+    [0.66, 0, 255, 127.5],
+    [1, 255, 255, 0],
+  ],
+  8: [
+    [0, 6, 0, 10],
+    [0.16, 228, 5, 226],
+    [0.26, 17, 0, 160],
+    [0.37, 5, 217, 212],
+    [0.51, 7, 83, 7],
+    [0.64, 229, 223, 7],
+    [0.76, 132, 5, 7],
+    [0.87, 212, 51, 49],
+    [1, 251, 238, 238],
+  ],
+};
+function thermal(d, w, h, p) {
+  const stops = thermalStops[p.Gradient],
+    lut = new Float64Array(768);
+  for (let j = 0; j < 256; j++) {
+    const phase = (j / 255) * p.Repeat + p.Phase;
+    const u = p.Repeat > 1 ? phase % 1 : clamp(phase);
+    let k = 1;
+    while (stops[k][0] < u) k++;
+    const a = stops[k - 1],
+      b = stops[k];
+    for (let c = 0; c < 3; c++)
+      lut[3 * j + c] = mix(a[c + 1], b[c + 1], (u - a[0]) / (b[0] - a[0]));
+  }
+  // Cubic with duplicated endpoint offsets, applied before the byte lookup.
+  const { ShadowOffset: a, MidtoneOffset: b, HighlightOffset: c } = p;
+  const out = d.slice();
+  for (let i = 0; i < d.length; i += 4) {
+    let x = lum(d, i) / 255;
+    if (p.Range && (x < p.Low || x > p.High)) continue;
+    if (p.Reverse) x = 1 - x;
+    const t = x < 0.5 ? 2 * x : 2 * x - 1;
+    const u = x < 0.5 ? a : b,
+      v = x < 0.5 ? b : c,
+      m = x < 0.5 ? b - a : c - a,
+      l = x < 0.5 ? c - a : c - b;
+    const z =
+      x +
+      u +
+      (v - u) * t * t * (3 - 2 * t) +
+      0.5 * t * (1 - t) * (m * (1 - t) - l * t);
+    const index = 3 * Math.round(255 * clamp(z));
+    let edge = 0;
+    // Strongest channel derivative, perpendicular weights 1:6:1.
+    if (p.Edges) {
+      const left = (i / 4) % w ? -4 : 0,
+        right = (i / 4 + 1) % w ? 4 : 0,
+        top = i >= 4 * w ? -4 * w : 0,
+        bottom = i < d.length - 4 * w ? 4 * w : 0;
+      for (let j = i; j < i + 3; j++) {
+        const ul = d[j + left + top],
+          ur = d[j + right + top],
+          dl = d[j + left + bottom],
+          dr = d[j + right + bottom];
+        const dx = ur + dr - ul - dl + 6 * (d[j + right] - d[j + left]),
+          dy = ul + ur - dl - dr + 6 * (d[j + top] - d[j + bottom]);
+        edge = Math.max(edge, dx * dx + dy * dy);
+      }
+      edge = 0.2 * clamp(Math.sqrt(edge) / (255 * p.EdgeRange * 4));
+    }
+    for (let j = 0; j < 3; j++)
+      out[i + j] = mix(d[i + j], mix(lut[index + j], 255, edge), p.Strength);
+  }
+  return out;
+}
+
 // Contrast acts on a power-domain 1:2:1 projection. Compress over-range
 // chroma toward its minimum before encoding. The pivot endpoints each
 // have only one nonempty interval.
-function pivotContrast(d, { Contrast, Gamma, Pivot, OutputMapping }) {
+function pivotContrast(
+  d,
+  { Contrast, Gamma, Pivot, OutputMapping, normalizedContrast },
+) {
   if (!Contrast) return d.slice();
   const o = d.slice();
   const power = 2 ** Contrast;
-  const decode = Float64Array.from({ length: 256 }, (_, j) => (j / 255) ** Gamma);
+  // In pivot-normalized coordinates the two power branches meet at .5.
+  // The lower segment simplifies exactly. Keep the old endpoint behavior.
+  const exponent =
+    normalizedContrast && Pivot > 0 && Pivot < 1
+      ? Math.log(0.5) / Math.log(Pivot)
+      : null;
+  const decode = Float64Array.from(
+    { length: 256 },
+    (_, j) => (j / 255) ** Gamma,
+  );
   for (let i = 0; i < d.length; i += 4) {
-    const r = decode[d[i]], g = decode[d[i + 1]], b = decode[d[i + 2]];
+    const r = decode[d[i]],
+      g = decode[d[i + 1]],
+      b = decode[d[i + 2]];
     const y = (r + 2 * g + b) / 4;
     if (!y || y === 1) continue;
-    const target = y < Pivot
-      ? Pivot * (y / Pivot) ** power
-      : 1 - (1 - Pivot) * ((1 - y) / (1 - Pivot)) ** power;
+    const target =
+      y < Pivot
+        ? Pivot * (y / Pivot) ** power
+        : exponent
+          ? (1 - 0.5 * (2 * (1 - y ** exponent)) ** power) ** (1 / exponent)
+          : 1 - (1 - Pivot) * ((1 - y) / (1 - Pivot)) ** power;
     const gain = target / y;
-    const low = Math.min(r, g, b) * gain, high = Math.max(r, g, b) * gain;
-    const chroma = high > 1 && high > low
-      ? mix(1, (1 - low) / (high - low), OutputMapping)
-      : 1;
+    const low = Math.min(r, g, b) * gain,
+      high = Math.max(r, g, b) * gain;
+    const chroma =
+      high > 1 && high > low
+        ? mix(1, (1 - low) / (high - low), OutputMapping)
+        : 1;
     for (let k = i; k < i + 3; k++) {
       const v = decode[d[k]] * gain;
-      o[k] = 255 * clamp(chroma === 1 ? v : low + (v - low) * chroma) ** (1 / Gamma);
+      o[k] =
+        255 * clamp(chroma === 1 ? v : low + (v - low) * chroma) ** (1 / Gamma);
     }
   }
   return o;
 }
 function composeTone(id, d, w, h, p, base, assets, blend) {
-  if (id === 10 && p.pivotContrast) return pivotContrast(d, p);
+  if (id === 12 && p.thermalMap) return thermal(d, w, h, p);
+  if (id === 10 && (p.pivotContrast || p.normalizedContrast)) return pivotContrast(d, p);
   if (id === 4 && p.hueAxis) return axisHue(d, p);
   if (id === 14 && p.monoTintPower && p.Tint.toLowerCase() !== "#ffffff")
     return normalizedTint(d, p);

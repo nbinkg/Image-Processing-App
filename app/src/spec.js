@@ -1557,6 +1557,26 @@ function initial(id, values) {
   for (const [key, value] of Object.entries(values))
     specs[id].controls[key].value = value;
 }
+// v1 projects store HEX inks. Their schema and defaults must not acquire
+// tonal offsets when opened, randomized, or rendered as an archived layer.
+export const priorThermalDefaults = Object.freeze(defaults(12));
+export const priorThermalControls = structuredClone(specs[12].controls);
+extend(12, {
+  ShadowOffset: { ...n(-0.5, -0.5, 0.5), label: "Shadows" },
+  MidtoneOffset: { ...n(-0.22, -0.5, 0.5), label: "Midtones" },
+  HighlightOffset: { ...n(-0.05, -0.5, 0.5), label: "Highlights" },
+  EdgeRange: when(n(0.5, 0.15, 2), "Edges", true),
+}, 11);
+const thermal = specs[12].controls;
+thermal.Gradient.options = ["1", "3", "8", ...thermal.Gradient.options];
+thermal.Gradient.label = "Gradient type";
+thermal.Gradient.hint = "Types 1, 3, 8 · Raster palettes Heat, Smooth, Linear";
+thermal.Phase.label = "Gradient shift";
+thermal.Repeat.label = "Gradient repeat";
+thermal.Reverse.label = "Invert";
+thermal.Edges.label = "Show edges";
+initial(12, { Gradient: "3", Reverse: true, Repeat: 0.7, Edges: true });
+export const thermalMap = (p) => ["1", "3", "8"].includes(p.Gradient);
 // CAP174. These colors seed new layers only. Saved colors are literal inks.
 export const priorDuotoneDefaults = Object.freeze(defaults(15));
 initial(15, { Shadows: "#e63217", Highlights: "#f4b642" });
@@ -1863,7 +1883,7 @@ for (const [id, keys, hint] of [
   [9, ["Gamma"], "Native 0.5–10 · Raster extends to 0.1"],
   [11, ["Repeat"], "Native 1–8 · Raster extends to 12"],
   [12, ["Repeat"], "Native 0.1–10 · Raster extends to 16"],
-  [12, ["Shadows", "Middle", "Highlights"], "Raster palette colors. Native tonal offsets are unmapped."],
+  [12, ["Shadows", "Middle", "Highlights"], "Raster palette colors. Select type 1, 3 or 8 for numeric tonal offsets."],
   [13, ["Offset"], "Native 0–10 · Raster extends to −10"],
   [13, ["Outline"], "Native 0–10 · Raster extends to 12"],
   [14, ["Red","Green","Blue"], "Native −1 to 2 · Raster extends to −2"],
