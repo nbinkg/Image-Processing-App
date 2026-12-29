@@ -204,6 +204,10 @@ if (
   if (process.argv[2] === "--open") await inPage((p) => start(p), true);
 }
 export function check(s, t) {
+  if (/^key172-(d0|d1|photo)$/.test(batch)) {
+    assert.equal(s.keyHex, batch === "key172-photo" ? "#73ff00" : "#00ffff");
+    assert.equal(s.preview, json("towel.json").verifiedPreview);
+  }
   assert.deepEqual(s.dimensions, [t.input.width, t.input.height]);
   assert.equal(s.format, "PNG");
   // Smudged has two Gradient rows under the two muted Motion Blur
@@ -328,6 +332,14 @@ export async function captureCase(
   const read = async () => {
     const panels = {};
     for (const i of ids) panels[i] = await panel(p, i);
+    const key = {};
+    if (/^key172-(d0|d1|photo)$/.test(batch)) {
+      const section = p.locator(".aside_controls details").nth(2);
+      await section.locator("summary").click();
+      key.keyHex = await section.locator("input[type=color]:visible").inputValue();
+      await section.locator("summary").click();
+      await p.mouse.move(1, 1);
+    }
     const { dimensions, layerState, format, canvas, maskCount, frame, seed } =
       await adapter.read(p);
     const time = await settle(p);
@@ -342,6 +354,7 @@ export async function captureCase(
       panels,
       assets: m.assets,
       preview: time.preview,
+      ...key,
     };
   };
   if (selected != null) {
@@ -372,10 +385,15 @@ export async function captureCase(
     ["half170/half", [.27, .09, .50]],
     ["blind170-75/photo", [.27, .09, 1]],
     ["key171-75/despill0", [.27, .09, 0]],
+    ["key172-d0/cyan0", [.27, .09, 0]],
+    ["key172-d1/cyan1", [.27, .09, 1]],
+    ["key172-photo/factory1", [.27, .09, 1]],
   ]).get(batch + "/" + id);
   if (controls || (batch === "stock168-75" && /^75-ui1-(chart|photo|keyoff)$/.test(id))) {
     if (controls) {
-      assert.equal(input.sha256, (batch === "blind170-75" || batch === "key171-75")
+      assert.equal(input.sha256, batch === "key172-photo"
+        ? "df416e179d60f1119d624a8826e8f56143691cd577c686093dadad1ee050f9fd"
+        : (batch === "blind170-75" || batch === "key171-75")
         ? "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31"
         : "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307");
       assert.deepEqual(state.panels[1].numbers, [100, 1, .78, 0, ...controls, 0, 0]);

@@ -153,6 +153,11 @@ test("75 verified stock bindings, project roundtrip, reset and nested visibility
       ["s85490c7f2701", "sf3ae420ea708", "s073191f6c9ff"],
     ],
   ];
+  approved.push([
+    9,
+    "2658abebb5e6be236745897c4ebce88fc6821eaad166d1f11ffe736cc5a7dc59",
+    ["seb5bbc590072"],
+  ]);
   const expected = new Map(
     approved.flatMap(([rev, sha, slots]) =>
       slots.map((slot) => [slot, { rev, sha }]),

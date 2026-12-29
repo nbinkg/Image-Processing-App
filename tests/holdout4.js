@@ -1,5 +1,6 @@
 // Visible, opaque post-freeze artwork. Compare full canvas and real downloads.
 // Also report differences between the native Canvas implementation and Chrome.
+import { recordPaint, previewProof } from "./preview172.js";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -24,6 +25,7 @@ try {
     viewport: { width: 1440, height: 900 },
   });
   const click = (s) => p.locator(s).first().click();
+  await recordPaint(p);
   await p.context().setOffline(true);
   await p.goto(new URL("../Raster.html", import.meta.url).href);
   const ready = () =>
@@ -51,14 +53,7 @@ try {
     await click("[data-key=p" + r.number + "]");
     await p.waitForSelector('[data-path="0.0"]');
     await ready();
-    const canvas = await p.locator("#result").evaluate(async (c) => {
-      const rgba = c
-        .getContext("2d")
-        .getImageData(0, 0, c.width, c.height).data;
-      return [...new Uint8Array(await crypto.subtle.digest("SHA-256", rgba))]
-        .map((x) => x.toString(16).padStart(2, "0"))
-        .join("");
-    });
+    const proof = await previewProof(p);
     await click("#export");
     const wait = p.waitForEvent("download");
     await click("#go");
@@ -67,16 +62,16 @@ try {
     assert.deepEqual([png.width, png.height, png.channels], [320, 480, 4]);
     const rgba = hash(png.data);
     artifact(meta, "offline", bytes);
-    const same = rgba === canvas;
+    const same = rgba === proof.raw;
     rows.push({
       ...meta,
       rgba,
-      canvas,
+      ...proof,
       previewEqual: same,
       nodeEqual: row.hash === rgba,
       reference: "BLOCKED_REFERENCE",
     });
-    console.log(r.ref, "full canvas", same, "Node", row.hash === rgba);
+    console.log(r.ref, "raw paint + canvas", same, "Node", row.hash === rgba);
   }
   report(fresh ? "kite-ui.json" : "tidal-ui.json", {
     browser: browser.version(),

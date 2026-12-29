@@ -138,7 +138,7 @@ export function resolveFactory(ref, book = contract, action = "add") {
       }),
     );
     const stock =
-      node.id === 75 && [stockRevision, 6, 7, 8].includes(node.operatorVersion);
+      node.id === 75 && [stockRevision, 6, 7, 8, 9].includes(node.operatorVersion);
     const fields = Object.fromEntries(
       Object.entries(node.params).map(([k, value]) => [
         k,

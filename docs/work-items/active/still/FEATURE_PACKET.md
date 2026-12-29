@@ -391,3 +391,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP171 · Key trước curve và độ chính xác Exposure
 
 [Đối chứng](../../../../qa/v101/capture171.md) · [Ledger](../../../../qa/v101/ledger171.json). 2 PNG mới và 7 dùng lại. Sai lệch Polaroid đã có ở D0. Thử đo độ phủ trên mẫu trước curve đưa max D0/D1 về 2/3 trên cả hai nền. Chưa có holdout độc lập mới hoặc PNG key khác nên giữ HOLD. Chuỗi −1/+1 EV Gamma 1 khớp dự đoán half-up trên 103.680 pixel, JS có 23.760 pixel lệch. 11/11 kiểm thử scoped đạt, không đổi production.
+
+## CAP172 · Layer Mix với Matte Alpha
+
+[Report](../../../../qa/v101/capture172.md) · [Ledger](../../../../qa/v101/ledger172.json). Fresh factory 75-ui1 dùng v9. Đã kiểm pre-Curve coverage, Despill theo màu key và viền trên hai nền bằng 10 receipt solo. 219/219 ca lưu cũ giữ nguyên. Gate local hoàn tất sau khi sửa fixture và phép so Canvas. 5/5 cặp PNG web/offline khớp. 88/89 slot, Pastel HOLD. Chưa có đối chứng nguyên preset Polaroid 600.

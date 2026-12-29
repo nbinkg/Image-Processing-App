@@ -33,12 +33,12 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   }
   const materials = slots.filter((s) => s.material);
   const stock = slots.filter((s) => s.id === 75 && s.role === "Scan");
-  assert.equal(stock.length, 32 + mix168.length);
+  assert.equal(stock.length, 33 + mix168.length);
   assert.ok(
     stock.every(
       (s) =>
         s.marker ===
-          (revisions168.has(s.slot)
+          (s.slot === "seb5bbc590072" ? "9" : revisions168.has(s.slot)
             ? String(revisions168.get(s.slot))
             : s.slot === "s9a1bf33b0ea6"
               ? "7"
@@ -109,7 +109,7 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
   ])
     assert.ok(!materials.some((s) => s.ref === ref));
   assert.deepEqual(materials.map(s => s.slot).sort(), [
-    "sf093818192a0","s108252eb76d4","s6e8393160db1","seb5bbc590072",
+    "sf093818192a0","s108252eb76d4","s6e8393160db1",
     "s426381075428","s4fe4428ccb2e","s6ca682d859dc","s15ae2f177e0b"
   ].sort());
   assert.equal(

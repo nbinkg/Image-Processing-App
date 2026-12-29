@@ -1360,6 +1360,28 @@ export function spatial(id, d, w, h, p, base, assets, blend, progress) {
     }
   return o;
 }
+// Straight scan RGB, before the texture curve. Coverage measures distance
+// in encoded 601 chroma. Despill removes only the positive projection
+// along the key, leaving Y unchanged until gamut clipping.
+function scanKey(key, { Tolerance, Softness, Despill }) {
+  const Y = 0.299 * key[0] + 0.587 * key[1] + 0.114 * key[2];
+  const u = 0.564 * (key[2] - Y), v = 0.713 * (key[0] - Y);
+  const norm = u * u + v * v;
+  return (t) => {
+    const y = 0.299 * t[0] + 0.587 * t[1] + 0.114 * t[2];
+    const b = 0.564 * (t[2] - y), r = 0.713 * (t[0] - y);
+    const distance = Math.hypot(b - u, r - v) / 255;
+    const f = Softness
+      ? clamp((distance - Tolerance) / Softness)
+      : Number(distance > Tolerance);
+    if (Despill && norm > 1e-12) {
+      const spill = Despill * Math.max(0, b * u + r * v) / norm;
+      for (let j = 0; j < 3; j++)
+        t[j] = clamp(t[j] - spill * (key[j] - Y), 255);
+    }
+    return f * f * (3 - 2 * f);
+  };
+}
 export function print(id, d, w, h, p, base, assets, blend) {
   if (
     id === 61 &&
@@ -1383,6 +1405,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
   ) {
     let k = blendChannel,
       v = (k < 0 ? lum(d, i) : d[i + k]) / 255;
+    if (p.keyBeforeCurve && lo === 0 && hi === 1) return 1;
     if (p.independentGates && k !== 3) {
       // The two handles overlap on soft ranges. Each applies its own
       // smoothstep, even when the other handle is a hard cutoff.
@@ -1700,6 +1723,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
       cos = cardinal ? Math.round(Math.cos(angle)) : Math.cos(angle),
       sin = cardinal ? Math.round(Math.sin(angle)) : Math.sin(angle),
       c = p.KeyEnabled && rgb(p.Key),
+      keyGate = p.keyBeforeCurve && c && scanKey(c, p),
       channel = ["Red", "Green", "Blue", "Alpha"].indexOf(p.Channel),
       strength = textureLut
         ? p.Mix
@@ -1730,13 +1754,21 @@ export function print(id, d, w, h, p, base, assets, blend) {
           } else if (xx < 0 || xx >= sx || yy < 0 || yy >= sy) continue;
         }
         const texel = sample?.(xx, yy);
+        if (sample && !texel) {
+          if (p.keyBeforeCurve) o[i + 3] = d[i + 3] * (1 - strength);
+          continue;
+        }
+        const coverage = keyGate ? keyGate(texel) : 1;
+        // Matte Alpha clips the finished layer, including keyed-through
+        // source pixels. Do not apply the straight scan alpha twice.
+        if (p.keyBeforeCurve)
+          o[i + 3] = d[i + 3] * mix(1, texel[3] / 255, strength);
         // The RGB editor changes texture colours before Blend If. It
         // does not remap the opacity slider on this revision.
         if (texel && textureLut)
           for (let k = 0; k < 3; k++)
             texel[k] =
               textureLut[Math.min(255, Math.floor((texel[k] * 256) / 255))];
-        if (sample && !texel) continue;
         let z = texel
           ? 0
           : bitmap || p.Source === "Scan"
@@ -1828,7 +1860,8 @@ export function print(id, d, w, h, p, base, assets, blend) {
           );
 
         let gate = 1;
-        if (c) {
+        if (keyGate) factor *= coverage;
+        else if (c) {
           const distance =
             Math.hypot(
               under[z] - c[0],
@@ -1848,7 +1881,8 @@ export function print(id, d, w, h, p, base, assets, blend) {
         const amount =
           strength *
           factor *
-          ((!p.legacy9 && p.Source === "Base") ||
+          (p.keyBeforeCurve ? 1 :
+          (!p.legacy9 && p.Source === "Base") ||
           p.Source === "Scan" ||
           p.Source === "Relief" ||
           materials.has(p.Source)
@@ -1861,7 +1895,7 @@ export function print(id, d, w, h, p, base, assets, blend) {
               : p.Channel === "Luma"
                 ? brightness
                 : under[z + k];
-          if (c)
+          if (c && !keyGate)
             value -= p.Despill * (1 - gate) * Math.max(0, c[k] - lum(c, 0));
           o[i + k] = mix(
             d[i + k],

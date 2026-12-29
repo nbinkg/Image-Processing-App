@@ -7,7 +7,7 @@ export function listing(dir) {
     .sort();
 }
 export function expectedDownload(file) {
-  return /^(?:raster-(?:chart-(?:512|256)|holdout|ramp167|screen137|(?:permute|photo)118|(?:ramp|atlas)119|(?:print|atlas)120|vig-(?:chart|photo|alpha)|odd116|portrait116|bands116|(?:alpha|quant|blind|detail|steps)117)|astro114)-effectapp(?: \(\d+\)| - \d{4}-\d{2}-\d{2}T\d{6}\.\d{3})?\.png$/.test(
+  return /^(?:raster-(?:earth172|chart-(?:512|256)|holdout|ramp167|screen137|(?:permute|photo)118|(?:ramp|atlas)119|(?:print|atlas)120|vig-(?:chart|photo|alpha)|odd116|portrait116|bands116|(?:alpha|quant|blind|detail|steps)117)|astro114)-effectapp(?: \(\d+\)| - \d{4}-\d{2}-\d{2}T\d{6}\.\d{3})?\.png$/.test(
     file,
   );
 }

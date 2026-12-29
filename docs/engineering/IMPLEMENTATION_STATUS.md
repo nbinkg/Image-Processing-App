@@ -263,3 +263,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP171 · Kiểm chứng QA
 
 [Report](../../qa/v101/capture171.md) · [Ledger](../../qa/v101/ledger171.json). D0 xác nhận sai lệch #75 xuất hiện trước Despill. Đo Key trước RGB curve khớp thị giác trên hai state solo đã kiểm, chưa đủ chứng cứ thay factory. Với hai Exposure Gamma 1 đối xứng, native khớp mô hình half-up, JS giữ ties-to-even. Chưa suy rộng ra các operator hoặc backend khác. Không thay 87 slot đã nghiệm thu.
+
+## CAP172 · Layer Mix v9
+
+[Report](../../qa/v101/capture172.md) · [88/89 slot](../../qa/v101/assets172.csv). Chỉ 75-ui1 mới dùng scan 2658abeb… và key trước curve. 7 PNG cũ + 3 mới xác minh solo. 73 graph × 3 fixture giữ RGBA project cũ, 10 PNG Chrome và 3 đường mixed đã kiểm. 27 bước local hoàn tất qua tiếp tục có mục tiêu, không đổi backend hay golden. CI #78 chỉ cho 3f6547f. Pastel 30-ui4 và Hue Curves vẫn HOLD.

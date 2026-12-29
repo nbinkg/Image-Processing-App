@@ -76,6 +76,8 @@ const stocka3ec61fc =
   "a3ec61fcfe9bcc3a60a8358fdaec2550eef693874b62f881a2d0cb2a11e30c88";
 const stocka19cc8cf =
   "a19cc8cf9f2fdede08a59845d13e8c8b1be5052b3a286ae497203eedcc0a1f76";
+const alphaFrame =
+  "2658abebb5e6be236745897c4ebce88fc6821eaad166d1f11ffe736cc5a7dc59";
 const prefix = "stock:sha256:";
 export const crumpledScan = prefix + crumpled;
 export const fibreScan = prefix + fibres;
@@ -87,6 +89,13 @@ export const scanHashes = Object.freeze({ paper, crumpled, flecks });
 export const isStock = (key) =>
   typeof key === "string" && key.startsWith("stock:");
 export const mixFiles = Object.freeze({
+  [alphaFrame]: Object.freeze({
+    width: 1137,
+    height: 1383,
+    ext: "png",
+    straightRGBA: true,
+    alphaMatte: true,
+  }),
   [stock7e03d33b]: Object.freeze({
     width: 2048,
     height: 2048,
@@ -166,6 +175,7 @@ export const pairedScans = Object.freeze({
   s3bdfc5d0d269: Object.freeze({ sha: grain }),
 });
 export const mixSlots = Object.freeze({
+  seb5bbc590072: Object.freeze({ sha: alphaFrame }),
   s8d25244b4bae: Object.freeze({ sha: stock7e03d33b }),
   sd27c55d9453c: Object.freeze({ sha: stock29642753 }),
   s0b5a56615c10: Object.freeze({ sha: stock28bb8118 }),
@@ -255,6 +265,7 @@ export const wrappedDisc = (key) => key === prefix + stockb2a6c431;
 export const heightDisc = (key) => heightScans.has(key);
 export const stockRevision = 4;
 export function stockVersion(p) {
+  if (stockFormat(p.Scan)?.alphaMatte) return 9;
   if (
     independentScans.has(p.Scan) &&
     p.SourceHighSoftness != null &&

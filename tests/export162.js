@@ -1,3 +1,4 @@
+import { recordPaint, previewProof } from "./preview172.js";
 import fs from "node:fs";
 import { chromium } from "playwright";
 import { preview } from "vite";
@@ -9,13 +10,14 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
-const stock169 = process.argv.includes("--stock169");
+const stock172 = process.argv.includes("--stock172");
+const stock169 = stock172 || process.argv.includes("--stock169");
 const stock168 = stock169 || process.argv.includes("--stock168");
 const stock167 = stock168 || process.argv.includes("--stock167");
 const stock166 = stock167 || process.argv.includes("--stock166");
 const stock165 = process.argv.includes("--stock165");
 const stock = stock166 || stock165 || process.argv.includes("--stock164");
-const solo = (stock169 ? ["sa3ac21c67c9d", "sd27c55d9453c", "s010527e83523"] : stock168 ? [
+const solo = (stock172 ? ["seb5bbc590072"] : stock169 ? ["sa3ac21c67c9d", "sd27c55d9453c", "s010527e83523"] : stock168 ? [
   "s8d25244b4bae",
   "s433fcbadf01b",
   "sd27c55d9453c",
@@ -82,7 +84,7 @@ const solo = (stock169 ? ["sa3ac21c67c9d", "sd27c55d9453c", "s010527e83523"] : s
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
-const consumers = stock169 ? ["type distress i", "scribble"] : stock168 ? [
+const consumers = stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
   "riso print",
   "polaroid transfer",
   "scribble",
@@ -133,7 +135,7 @@ const mixed = stock169 ? solo : stock168 ? ["s433fcbadf01b","sd27c55d9453c","s01
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -152,6 +154,7 @@ const b = await chromium.launch({ channel: "chrome" }),
 try {
   for (const web of [true, false]) {
     const page = await b.newPage({ viewport: { width: 1440, height: 920 } });
+    await recordPaint(page);
     page.on("dialog", (d) => d.accept());
     await page.context().setOffline(!web);
     const url = web
@@ -204,7 +207,7 @@ try {
         await page.goto(url + "?rasterBackend=" + backend);
         await ready();
       }
-      const f = stock169 ? ".private/capture/blind169-133/raster-holdout.png" : stock168 ? ".private/capture/stock168-29/raster-photo118.png" : stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
+      const f = stock172 ? ".private/capture/key172-photo/raster-earth172.png" : stock169 ? ".private/capture/blind169-133/raster-holdout.png" : stock168 ? ".private/capture/stock168-29/raster-photo118.png" : stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
         ? ".private/capture/stock166-17/raster-photo118.png"
         : stock165
           ? ".private/capture/stock165-25/raster-photo118.png"
@@ -277,30 +280,33 @@ try {
       }
       saved.source.name = "reopened" + name;
       await open(Buffer.from(JSON.stringify(saved)));
-      const data = await page.locator("#result").evaluate((c) => c.toDataURL());
+      const proof = await previewProof(page);
       const paths = await page
         .locator("#frame")
         .evaluate((c) => c.dataset.passes);
       await page.selectOption("#quickFormat", "png");
       await page.click("#export");
       const buf = await dl("#go"),
-        rgba = sha(png(buf, width, height).data);
-      const visible = sha(
-        png(Buffer.from(data.split(",")[1], "base64"), width, height).data,
-      );
-      assert.equal(visible, rgba);
+        decoded = png(buf, width, height, stock172).data,
+        rgba = sha(decoded);
+      if (stock172) {
+        assert.ok(decoded.some((v, j) => j % 4 === 3 && v > 0 && v < 255));
+        assert.ok(decoded.some((v, j) => j % 4 === 3 && v === 0));
+      }
+      assert.equal(proof.raw, rgba);
       if (stock && i >= firstMixed) {
         const trace = JSON.parse(paths),
           name = { webgl2: "WebGL2", wasm: "WASM", js: "CPU" }[backend];
         transfers(trace);
         assert.deepEqual(chains(trace), [
           name + ":5",
-          ...(stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
+          ...(stock172 ? ["CPU:75"] : stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
             ? ["CPU:44", "CPU:75", "CPU:75"]
             : stock165
               ? ["CPU:75", "CPU:75", "CPU:75"]
               : ["CPU:44", "CPU:44", "CPU:75"]),
-          name + ":6",
+          // Matte Alpha makes the next input ineligible for the opaque pilot.
+          (stock172 ? "CPU" : name) + ":6",
         ]);
         if (i > firstMixed)
           assert.equal(
@@ -321,7 +327,8 @@ try {
         paths: JSON.parse(paths),
         png: sha(buf),
         rgba,
-        visible,
+        visible: proof.raw,
+        canvasProof: proof,
       });
       console.log(web, i, rgba.slice(0, 12));
     }

@@ -18840,10 +18840,10 @@
      "instance": "75-ui1",
      "frame": "UNKNOWN",
      "params": {
-      "Source": "Deckle",
+      "Source": "Scan",
+      "Scan": "stock:sha256:2658abebb5e6be236745897c4ebce88fc6821eaad166d1f11ffe736cc5a7dc59",
+      "MixCurve": [[0, 0], [58.88, 45.79], [100, 100]],
       "Mix": 1,
-      "Scale": 36,
-      "Seed": 13,
       "InternalBlend": "Normal",
       "Fit": "Fill",
       "Zoom": 0.78,
@@ -18856,9 +18856,9 @@
       "Matte": false
      },
      "origin": {
-      "Source": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE",
+      "Source": "CAP172_STOCK_SCAN",
+      "Scan": "CAP172_STOCK_SCAN",
+      "MixCurve": "CAP172_RGB_CURVE",
       "InternalBlend": "OBSERVED",
       "Mix": "LIVE_UI_APPROX",
       "Fit": "LIVE_UI_APPROX",
@@ -18877,10 +18877,7 @@
       "blend": "Normal",
       "masks": []
      },
-     "material": "m083e988da238",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     "warnings": []
     }
    }
   },

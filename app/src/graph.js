@@ -184,7 +184,7 @@ const revisions = {
   72: { standard: 2, readable: [2], feature: () => "gaussianSigma" },
   75: {
     standard: 2,
-    readable: [2, 3, stockRevision, 5, 6, 7, 8],
+    readable: [2, 3, stockRevision, 5, 6, 7, 8, 9],
     feature: (_, p) =>
       ["Scan", "Base"].includes(p.Source) &&
       p.Rotation % 90 === 0 &&
@@ -322,6 +322,14 @@ export function operatorFlags({
     };
   if (id === 65 && operatorVersion === 2 && params.Map === "Scan")
     return { discScan: true, textureInfluence: params.TextureInfluence ?? 1 };
+  if (id === 75 && operatorVersion === 9 && params.Source === "Scan")
+    return {
+      stockScan: true,
+      exactRotation: true,
+      mipUnorm: true,
+      keyBeforeCurve: true,
+      textureCurve: true,
+    };
   if (id === 75 && operatorVersion === 8 && params.Source === "Scan")
     return {
       stockScan: true,
@@ -386,7 +394,7 @@ export function resetOperator(node) {
     node.id === 65 && operatorFlags(node)?.discScan && node.params.Scan;
   const scan =
     node.id === 75 &&
-    [3, stockRevision, 5, 6, 7, 8].includes(prior) &&
+    [3, stockRevision, 5, 6, 7, 8, 9].includes(prior) &&
     node.params.Source === "Scan" &&
     node.params.Scan;
   const portra = node.id === 20 && node.archived && node.operatorVersion === 2;
