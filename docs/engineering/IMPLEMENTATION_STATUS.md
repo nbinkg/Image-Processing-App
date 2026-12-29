@@ -255,3 +255,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP169 · Texture Blur Tile
 
 [Report](../../qa/v101/capture169.md) · [Ledger](../../qa/v101/ledger169.json) · [Inventory](../../qa/v101/assets169.csv). #65 v5 lấy mẫu tại đường nối Tile cho stock đã đo. Type Distress I 133-ui5 đạt thị giác solo trên chart và ảnh độc lập. Giữ 86 slot trước, graph cũ khớp 219/219. PNG web/offline khớp 8/8 cặp gồm mixed CPU/WASM/WebGL2. Tích hợp local 27 bước hoàn tất sau resume. Hai slot texture HOLD, không đổi #9/#1/#0, Key hoặc Scatter.
+
+## CAP170 · QA sau CAP169
+
+[Đối chứng](../../qa/v101/capture170.md) · [Ledger](../../qa/v101/ledger170.json). Không đổi engine. Kiểm chứng phản ứng Falloff của Shadow trong gamut và Sharpening .72 của VHS xám ở 0:00.2. Hai nhánh còn thiếu bằng chứng để thay thuật toán chung. Pastel và Polaroid 600 giữ HOLD. Kiểm lại 12 graph cũ và hiện hành trên 3 nguồn cùng 16 PNG web/offline, giữ RGBA CAP169.

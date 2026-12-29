@@ -366,11 +366,18 @@ export async function captureCase(
   check(state, target);
   // Polaroid 600 only. The alpha matte is itself a measured output.
   // All other captures must still reject unexpected transparency.
-  const despillProbe = batch === "key169" && id === "despill0";
-  if (despillProbe || (batch === "stock168-75" && /^75-ui1-(chart|photo|keyoff)$/.test(id))) {
-    if (despillProbe) {
-      assert.equal(input.sha256, "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307");
-      assert.deepEqual(state.panels[1].numbers, [100, 1, .78, 0, .27, .09, 0, 0, 0]);
+  const controls = new Map([
+    ["key169/despill0", [.27, .09, 0]],
+    ["key170/cross", [.17, .50, 0]],
+    ["half170/half", [.27, .09, .50]],
+    ["blind170-75/photo", [.27, .09, 1]],
+  ]).get(batch + "/" + id);
+  if (controls || (batch === "stock168-75" && /^75-ui1-(chart|photo|keyoff)$/.test(id))) {
+    if (controls) {
+      assert.equal(input.sha256, batch === "blind170-75"
+        ? "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31"
+        : "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307");
+      assert.deepEqual(state.panels[1].numbers, [100, 1, .78, 0, ...controls, 0, 0]);
     }
     assert.deepEqual(ids, [1]);
     assert.equal(state.assets[1].sha, "2658abebb5e6be236745897c4ebce88fc6821eaad166d1f11ffe736cc5a7dc59");

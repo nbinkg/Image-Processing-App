@@ -383,3 +383,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP169 · Shared operator closure
 
 [Đối chứng và nghiệm thu](../../../../qa/v101/capture169.md) · [Ledger](../../../../qa/v101/ledger169.json). Đã kiểm và dùng Texture Blur v5 cho Type Distress I 133-ui5 mới. 87/89 slot có bằng chứng solo, giữ HOLD Pastel và Polaroid 600. 219/219 lượt mở graph cũ giữ nguyên RGBA, 8/8 cặp PNG web/offline khớp. 10 Rust, 339 Node và đủ 27 bước local qua các lần tiếp tục trên cùng source. #9, #1 OKLab, #0 và Scatter chưa đủ bằng chứng đổi engine. Không xác nhận native toàn stack từ solo.
+
+## CAP170 · Đối chứng sau CAP169
+
+[Report](../../../../qa/v101/capture170.md) · [Ledger](../../../../qa/v101/ledger170.json). 7 PNG mới và 9 dùng lại. Pastel còn lệch hai vai vạch, Polaroid 600 còn lỗi tại mép trong, Shadow có bằng chứng cho bề rộng gấp đôi trên wheel đã đo, VHS khớp phản ứng midpoint native nhưng sai profile Raster. Giữ production và cả 87 slot đã duyệt. 9 test scoped, 72 lần mở graph và 8 cặp PNG tải thật qua kiểm tra. Chưa xác nhận full preset mới.
