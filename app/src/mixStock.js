@@ -260,6 +260,8 @@ const independentScans = new Set([
   prefix + stock57856f2b,
   prefix + stocka19cc8cf,
 ]);
+// The spiral path is verified only on this scan with Tile mapping.
+export const spiralScan = (key) => key === prefix + scratches;
 // Tile wrap measured independently on the 3840×2613 disc scan.
 export const wrappedDisc = (key) => key === prefix + stockb2a6c431;
 export const heightDisc = (key) => heightScans.has(key);

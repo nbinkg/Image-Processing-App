@@ -8101,27 +8101,46 @@
      "id": 65,
      "operator": "effect:texture blur",
      "instance": "30-ui4",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Map": "Scratches",
-      "Scale": 36,
-      "Seed": 8028
+      "Map": "Scan",
+      "Scan": "stock:sha256:d0328a92cba2820c79ec091e91068a8123f28020e4b3b477984dc9e1432fa4e0",
+      "Fit": "Tile",
+      "Zoom": 1,
+      "MapCurve": [
+       [
+        59.38,
+        1.79
+       ],
+       [
+        67.41,
+        100
+       ]
+      ],
+      "Radius": 0,
+      "Strength": 0.054,
+      "HighlightBoost": 0.6,
+      "TextureInfluence": 0.9,
+      "RadiusBasis": "Height"
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP173_PANEL",
+      "Scan": "CAP173_PANEL",
+      "Fit": "CAP173_PANEL",
+      "Zoom": "CAP173_PANEL",
+      "MapCurve": "CAP173_PANEL",
+      "Radius": "CAP173_IMPULSE",
+      "Strength": "CAP173_PANEL",
+      "HighlightBoost": "CAP173_PANEL",
+      "TextureInfluence": "CAP173_PANEL",
+      "RadiusBasis": "CAP173_IMPULSE"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "ma9d80abc5712",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s7f326426295c": {
      "slot": "s7f326426295c",
@@ -37782,14 +37801,6 @@
    "seed": 4840,
    "version": 2,
    "role": "Fibres",
-   "origin": "top left",
-   "sampling": "procedural",
-   "scale": 36
-  },
-  "ma9d80abc5712": {
-   "seed": 8028,
-   "version": 2,
-   "role": "Scratches",
    "origin": "top left",
    "sampling": "procedural",
    "scale": 36

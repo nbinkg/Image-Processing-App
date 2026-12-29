@@ -69,5 +69,18 @@ test("CAP165 three scan bindings keep independent source and texture ramps", asy
       bubble.params.Fit, bubble.params.Zoom, bubble.params.InternalBlend, bubble.params.Mix],
     ["s1fbb66507630", 4, undefined, key, "Tile", 1, "Screen", 1],
   );
-  assert.ok(pastel.layers.at(-4).material);
+  // CAP173 now shares this JPEG with the blur. A saved CAP165 graph
+  // still refers to the old procedural plate, even with the same slot.
+  const blur = pastel.layers.at(-4);
+  assert.deepEqual(
+    [blur.slot, blur.id, blur.operatorVersion, blur.material, blur.params.Scan,
+      blur.params.Fit, blur.params.Zoom],
+    ["s108252eb76d4", 65, 6, undefined, key, "Tile", 1],
+  );
+  const prior = layer(65, { Map: "Scratches", Scale: 36, Seed: 8028 },
+    { slot: blur.slot, material: "ma9d80abc5712" });
+  const saved = reopen(graph([prior]));
+  assert.deepEqual(saved.layers[0], prior);
+  assert.equal(saved.layers[0].material, "ma9d80abc5712");
+  assert.deepEqual(scanKeys(saved), []);
 });

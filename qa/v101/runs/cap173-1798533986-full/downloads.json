@@ -1,0 +1,343 @@
+{
+  "run": "cap173-1798533986-full",
+  "status": "APPEARANCE_ONLY",
+  "cases": {
+    "preset:shift|33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|5ad9924dae2154994a4ffc34eb231c9a2f570c64503109b87758d00faa926192|b4bbb48318f7a777ededddf1a857ac3679c54daed7017fbe269dddd4f4c77ce2|0,0,1,1|512x512|cap173-1798533986-full|0,27,155|UNKNOWN|1|c2253667a4eae5cad837507e4859ef2a77c30d6be4ebb0c39b0135a0389cb917": {
+      "id": "preset:shift",
+      "input": "33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46",
+      "assetDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "graph": "5ad9924dae2154994a4ffc34eb231c9a2f570c64503109b87758d00faa926192",
+      "rendererLock": "b4bbb48318f7a777ededddf1a857ac3679c54daed7017fbe269dddd4f4c77ce2",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "size": "512x512",
+      "run": "cap173-1798533986-full",
+      "seed": "0,27,155",
+      "frame": "UNKNOWN",
+      "repeat": 1,
+      "key": "preset:shift|33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|5ad9924dae2154994a4ffc34eb231c9a2f570c64503109b87758d00faa926192|b4bbb48318f7a777ededddf1a857ac3679c54daed7017fbe269dddd4f4c77ce2|0,0,1,1|512x512|cap173-1798533986-full|0,27,155|UNKNOWN|1",
+      "file": "preset_shift/33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945/5ad9924dae2154994a4ffc34eb231c9a2f57/b4bbb48318f7a777ededddf1a857ac3679c5/0_0_1_1/512x512/cap173-1798533986-full/0_27_155/UNKNOWN/1-5c579975e5530e5a",
+      "excluded": [
+        148,
+        463,
+        365,
+        489
+      ],
+      "region": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "count": 256502,
+      "pixels": 248408,
+      "visible": 248408,
+      "changed": [
+        244784,
+        245730,
+        244761,
+        0
+      ],
+      "peak": [
+        226,
+        188,
+        233,
+        0
+      ],
+      "mae": [
+        27.681452776196675,
+        34.35629741678427,
+        32.761374180318285,
+        0
+      ],
+      "features": [
+        {
+          "meanRGB": [
+            123.27309338718607,
+            93.92968086018823,
+            87.7226025528066
+          ],
+          "alphaMass": 256502,
+          "cx": 249.01454435165851,
+          "cy": 242.2928902372365,
+          "edgeMass": 3160723.2147918628,
+          "energyX": 288.6932253932947,
+          "energyY": 291.70765429075686,
+          "texture": 10.3459387841029
+        },
+        {
+          "meanRGB": [
+            128.92419162423684,
+            116.039625422024,
+            106.89765771806847
+          ],
+          "alphaMass": 256502,
+          "cx": 256.96673297248867,
+          "cy": 252.2599923896492,
+          "edgeMass": 4943565.482684056,
+          "energyX": 389.1577339679362,
+          "energyY": 411.6498868256837,
+          "texture": 17.287949809358633
+        }
+      ],
+      "verdict": "APPEARANCE_ONLY",
+      "native": {
+        "w": 512,
+        "h": 512,
+        "n": 256502,
+        "black": 48806,
+        "colored": 131534,
+        "mean": 101.64179226672493,
+        "runs": 5642,
+        "medianGuide": 2,
+        "greenPeakSpacing": 3.6666666666666665,
+        "textureSD": 4.6145977468202,
+        "landmarks": [
+          {
+            "hits": 24,
+            "centroid": [
+              5.5,
+              63.666666666666664
+            ]
+          },
+          {
+            "hits": 23,
+            "centroid": [
+              69.6086956521739,
+              64
+            ]
+          },
+          {
+            "hits": 42,
+            "centroid": [
+              133,
+              155.16666666666666
+            ]
+          },
+          {
+            "hits": 33,
+            "centroid": [
+              260.42424242424244,
+              292.1515151515151
+            ]
+          }
+        ]
+      },
+      "local": {
+        "w": 512,
+        "h": 512,
+        "n": 256502,
+        "black": 49880,
+        "colored": 132278,
+        "mean": 117.28715825477383,
+        "runs": 2230,
+        "medianGuide": 2,
+        "greenPeakSpacing": 4.090909090909091,
+        "textureSD": 7.765558108226743,
+        "landmarks": [
+          {
+            "hits": 46,
+            "centroid": [
+              5.239130434782608,
+              63.26086956521739
+            ]
+          },
+          {
+            "hits": 46,
+            "centroid": [
+              69.23913043478261,
+              63.26086956521739
+            ]
+          },
+          {
+            "hits": 46,
+            "centroid": [
+              132.2391304347826,
+              155.2608695652174
+            ]
+          },
+          {
+            "hits": 31,
+            "centroid": [
+              261.3225806451613,
+              293.35483870967744
+            ]
+          }
+        ]
+      },
+      "localHash": "10e55042aba86d4868d6e34991254dfde6e9a699cedb64277d6eb85dac5be555",
+      "measurement": "BROWSER_DOWNLOAD",
+      "reference": "c2253667a4eae5cad837507e4859ef2a77c30d6be4ebb0c39b0135a0389cb917",
+      "recordHash": "96ae388f73d8992b512d03fb4dd7df0b9a9f8c64931aa23da532e6213483d263",
+      "referenceState": "UNKNOWN",
+      "synthetic": false,
+      "path": "Chrome PNG download"
+    },
+    "preset:abstract comics|33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|5304b43b457aecfab7385eea2522713514be7ef6c17cf781488bb4d9e72208ca|b4bbb48318f7a777ededddf1a857ac3679c54daed7017fbe269dddd4f4c77ce2|0,0,1,1|512x512|cap173-1798533986-full|352,5779,27|UNKNOWN|1|8cb50c47602c398a86414eb58d470c3a232959763a862b3b97ffda0b648772fd": {
+      "id": "preset:abstract comics",
+      "input": "33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46",
+      "assetDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "graph": "5304b43b457aecfab7385eea2522713514be7ef6c17cf781488bb4d9e72208ca",
+      "rendererLock": "b4bbb48318f7a777ededddf1a857ac3679c54daed7017fbe269dddd4f4c77ce2",
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "size": "512x512",
+      "run": "cap173-1798533986-full",
+      "seed": "352,5779,27",
+      "frame": "UNKNOWN",
+      "repeat": 1,
+      "key": "preset:abstract comics|33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46|4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945|5304b43b457aecfab7385eea2522713514be7ef6c17cf781488bb4d9e72208ca|b4bbb48318f7a777ededddf1a857ac3679c54daed7017fbe269dddd4f4c77ce2|0,0,1,1|512x512|cap173-1798533986-full|352,5779,27|UNKNOWN|1",
+      "file": "preset_abstract_comics/33301b8a24c0de4a9b5e267f41d4fad59cb536c9d8ed65e98e0ac4bef340ff46/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945/5304b43b457aecfab7385eea2522713514be/b4bbb48318f7a777ededddf1a857ac3679c5/0_0_1_1/512x512/cap173-1798533986-full/352_5779_27/UNKNOWN/1-4f029fddf8b1ed49",
+      "excluded": [
+        148,
+        463,
+        365,
+        489
+      ],
+      "region": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "count": 256502,
+      "pixels": 248479,
+      "visible": 248479,
+      "changed": [
+        243455,
+        243369,
+        243356,
+        0
+      ],
+      "peak": [
+        253,
+        248,
+        248,
+        0
+      ],
+      "mae": [
+        25.174680899174277,
+        24.743865544908033,
+        24.643538841802403,
+        0
+      ],
+      "features": [
+        {
+          "meanRGB": [
+            192.2765358554709,
+            188.19795557149652,
+            188.35616876281665
+          ],
+          "alphaMass": 256502,
+          "cx": 272.0092413423866,
+          "cy": 249.5013235097757,
+          "edgeMass": 3530184.9429146354,
+          "energyX": 604.2618025615558,
+          "energyY": 1045.6028193537477,
+          "texture": 9.494637636353268
+        },
+        {
+          "meanRGB": [
+            190.49164528931547,
+            186.5589547060062,
+            186.94170415825218
+          ],
+          "alphaMass": 256502,
+          "cx": 268.1040031771796,
+          "cy": 244.71161984974125,
+          "edgeMass": 4007789.281892753,
+          "energyX": 786.2172278193124,
+          "energyY": 1462.8995827031551,
+          "texture": 12.53016980374335
+        }
+      ],
+      "verdict": "APPEARANCE_ONLY",
+      "native": {
+        "w": 512,
+        "h": 512,
+        "n": 256502,
+        "black": 43622,
+        "colored": 0,
+        "mean": 189.61022006317603,
+        "runs": 2894,
+        "medianGuide": 4,
+        "greenPeakSpacing": null,
+        "textureSD": 3.768198816237656,
+        "landmarks": [
+          {
+            "hits": 142,
+            "centroid": [
+              312.09859154929575,
+              50.2887323943662
+            ]
+          },
+          {
+            "hits": 140,
+            "centroid": [
+              14.142857142857142,
+              176.18571428571428
+            ]
+          },
+          {
+            "hits": 142,
+            "centroid": [
+              279.1619718309859,
+              278.1267605633803
+            ]
+          }
+        ]
+      },
+      "local": {
+        "w": 512,
+        "h": 512,
+        "n": 256502,
+        "black": 45833,
+        "colored": 0,
+        "mean": 187.9974347178351,
+        "runs": 3191,
+        "medianGuide": 4,
+        "greenPeakSpacing": null,
+        "textureSD": 3.8115262993269448,
+        "landmarks": [
+          {
+            "hits": 157,
+            "centroid": [
+              310.5222929936306,
+              48.961783439490446
+            ]
+          },
+          {
+            "hits": 157,
+            "centroid": [
+              12.522292993630574,
+              176.96178343949043
+            ]
+          },
+          {
+            "hits": 153,
+            "centroid": [
+              279.30065359477123,
+              276.84313725490193
+            ]
+          }
+        ]
+      },
+      "localHash": "0bfb089c85262d04292efc3ebacb01ad7eb7e5cd118a31107d747611cda34776",
+      "measurement": "BROWSER_DOWNLOAD",
+      "reference": "8cb50c47602c398a86414eb58d470c3a232959763a862b3b97ffda0b648772fd",
+      "recordHash": "a28faa76b82c415ebfdc2fc40e42d0a2945fdf92977293a50ee7b3582ce4a447",
+      "referenceState": "UNKNOWN",
+      "synthetic": false,
+      "path": "Chrome PNG download"
+    }
+  },
+  "missing": []
+}

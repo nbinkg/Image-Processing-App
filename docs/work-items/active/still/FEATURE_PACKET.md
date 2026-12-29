@@ -395,3 +395,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP172 · Layer Mix với Matte Alpha
 
 [Report](../../../../qa/v101/capture172.md) · [Ledger](../../../../qa/v101/ledger172.json). Fresh factory 75-ui1 dùng v9. Đã kiểm pre-Curve coverage, Despill theo màu key và viền trên hai nền bằng 10 receipt solo. 219/219 ca lưu cũ giữ nguyên. Gate local hoàn tất sau khi sửa fixture và phép so Canvas. 5/5 cặp PNG web/offline khớp. 88/89 slot, Pastel HOLD. Chưa có đối chứng nguyên preset Polaroid 600.
+
+## CAP173 · Pastel 30-ui4
+
+[Report](../../../../qa/v101/capture173.md) · [Ledger](../../../../qa/v101/ledger173.json). Xung rộng xác định 300 đỉnh và phép thử vạch xác minh hai vai bất đối xứng. Solo v6 đạt thị giác trên chart và ảnh độc lập, không đổi 88 slot đã duyệt. Không xác nhận native full preset. 11 scoped tests, 73 graph × 3 fixture lịch sử, gate local 27 bước với một lần chạy nối sau khi cập nhật fixture CAP165. Đã kiểm web/offline và đường CPU giữa các đoạn WASM/WebGL2.

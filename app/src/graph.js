@@ -3,6 +3,7 @@ import {
   measuredMap,
   heightDisc,
   wrappedDisc,
+  spiralScan,
   crumpledScan,
   fibreScan,
   thinPaperScan,
@@ -171,7 +172,7 @@ const revisions = {
     feature: (_, p) => p.Samples === 3 && !p.Box && "centeredZoom",
   },
   49: { readable: [2] },
-  65: { readable: [2, 3, 4, 5] },
+  65: { readable: [2, 3, 4, 5, 6] },
   44: {
     readable: [2, 3],
     feature: (v, p) => v === 2 && p.Map === "Scan" && "scanXY",
@@ -204,6 +205,15 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.archived && [2, 4, 5, 7, 14, 25, 71, 72].includes(id)) return {};
   if (id === 49 && wrapper.archived && params?.Sampling === "Bilinear")
     return { operatorVersion: 2 };
+  if (
+    id === 65 &&
+    params?.Map === "Scan" &&
+    !wrapper.archived &&
+    params.Fit === "Tile" &&
+    spiralScan(params.Scan) &&
+    params.RadiusBasis === "Height"
+  )
+    return { operatorVersion: 6 };
   if (
     id === 65 &&
     params?.Map === "Scan" &&
@@ -312,12 +322,13 @@ export function operatorFlags({
     params.Sampling === "Bilinear"
   )
     return { filteredArchive: true };
-  if (id === 65 && [3, 4, 5].includes(operatorVersion) && params.Map === "Scan")
+  if (id === 65 && [3, 4, 5, 6].includes(operatorVersion) && params.Map === "Scan")
     return {
       discScan: true,
       channelHighlights: true,
       ...(operatorVersion >= 4 && { heightTravel: true }),
-      ...(operatorVersion === 5 && { quadWrap: true }),
+      ...(operatorVersion >= 5 && { quadWrap: true }),
+      ...(operatorVersion === 6 && { spiralDisc: true }),
       textureInfluence: params.TextureInfluence ?? 1,
     };
   if (id === 65 && operatorVersion === 2 && params.Map === "Scan")
@@ -413,7 +424,7 @@ export function resetOperator(node) {
   Object.assign(node, operatorRevision(node.id, node));
   if (disc) {
     node.operatorVersion = prior;
-    if (prior === 4 || prior === 5) node.params.RadiusBasis = "Height";
+    if ([4, 5, 6].includes(prior)) node.params.RadiusBasis = "Height";
     Object.assign(node.params, { Map: "Scan", Scan: disc, Radius: 0 });
   }
   if (xy) {
@@ -734,11 +745,11 @@ export function validate(g) {
               k === "Sampling" &&
               l.params[k] === "Bilinear") ||
             (l.id === 65 &&
-              [4, 5].includes(l.operatorVersion) &&
+              [4, 5, 6].includes(l.operatorVersion) &&
               k === "RadiusBasis" &&
               l.params[k] === "Height") ||
             (l.id === 65 &&
-              [2, 3, 4, 5].includes(l.operatorVersion) &&
+              [2, 3, 4, 5, 6].includes(l.operatorVersion) &&
               k === "TextureInfluence" &&
               num(l.params[k])),
           "control " + k,

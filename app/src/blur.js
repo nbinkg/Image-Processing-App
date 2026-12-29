@@ -302,6 +302,24 @@ function disk(n) {
   }
   return discs.get(n);
 }
+// v6. The isolated wide impulse resolves 300 distinct peaks. Their angle
+// advances by the golden angle. The reciprocal radial step also predicts
+// the two different boosted shoulders at small radii (CAP173).
+let spiral;
+function spiralDisc() {
+  if (spiral) return spiral;
+  const t = new Float64Array(600);
+  let z = 1;
+  for (let i = 0; i < 300; i++) {
+    z += 1 / z;
+    const a = i * Math.PI * (3 - Math.sqrt(5));
+    // Normalize against the existing height basis of 100 px / 720 rows.
+    const radius = (z - 1) * 0.006 * 7.2;
+    t[2 * i] = radius * Math.cos(a);
+    t[2 * i + 1] = radius * Math.sin(a);
+  }
+  return (spiral = t);
+}
 const light = Float32Array.from({ length: 4081 }, (_, i) =>
   i / 4080 <= 0.04045 ? i / 4080 / 12.92 : ((i / 4080 + 0.055) / 1.055) ** 2.4,
 );
@@ -312,7 +330,8 @@ function textureDisc(d, w, h, p, assets, progress) {
   if (!p.Strength) return d;
   const out = d.slice(),
     rgb = new Float64Array(3),
-    taps = [disk(48), disk(96), disk(256)];
+    fixed = p.spiralDisc ? spiralDisc() : null,
+    taps = fixed ? null : [disk(48), disk(96), disk(256)];
   // Radius 0 selects normalized travel. A positive explicit radius
   // remains an image-space length in pixels.
   // Weight bright components independently. A shared luma weight lifts
@@ -336,7 +355,7 @@ function textureDisc(d, w, h, p, assets, progress) {
       const v = field[i >> 2];
       const r = cap * mix(1, v / 255, p.textureInfluence);
       if (!r || !d[i + 3]) continue;
-      const t = taps[r < 1.5 ? 0 : r < 5 ? 1 : 2];
+      const t = fixed ?? taps[r < 1.5 ? 0 : r < 5 ? 1 : 2];
       rgb.fill(0);
       let norm = 0,
         normG = 0,

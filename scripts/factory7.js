@@ -163,7 +163,16 @@ for (const { ref, id } of [...specs, ...recipes]) {
         }
         if (k === "RadiusBasis") {
           const tileDisc = l.slot === "sa3ac21c67c9d";
-          assert.equal(l.operatorVersion, tileDisc ? 5 : 4);
+          const spiral = l.slot === "s108252eb76d4";
+          assert.equal(l.operatorVersion, spiral ? 6 : tileDisc ? 5 : 4);
+          if (spiral) {
+            assert.equal(l.params.Fit, "Tile");
+            assert.equal(l.params.Zoom, 1);
+            assert.equal(
+              l.params.Scan,
+              "stock:sha256:d0328a92cba2820c79ec091e91068a8123f28020e4b3b477984dc9e1432fa4e0",
+            );
+          }
           if (tileDisc) {
             assert.equal(l.params.Fit, "Tile");
             assert.equal(l.params.Zoom, 1.3);

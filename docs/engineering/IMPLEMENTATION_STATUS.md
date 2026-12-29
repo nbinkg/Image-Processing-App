@@ -267,3 +267,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP172 · Layer Mix v9
 
 [Report](../../qa/v101/capture172.md) · [88/89 slot](../../qa/v101/assets172.csv). Chỉ 75-ui1 mới dùng scan 2658abeb… và key trước curve. 7 PNG cũ + 3 mới xác minh solo. 73 graph × 3 fixture giữ RGBA project cũ, 10 PNG Chrome và 3 đường mixed đã kiểm. 27 bước local hoàn tất qua tiếp tục có mục tiêu, không đổi backend hay golden. CI #78 chỉ cho 3f6547f. Pastel 30-ui4 và Hue Curves vẫn HOLD.
+
+## CAP173 · Texture Blur v6
+
+[Đối chứng](../../qa/v101/capture173.md) · [89/89 slot trong phạm vi đo](../../qa/v101/assets173.csv). Chỉ Pastel 30-ui4 mới chọn scan Tile v6. 6 PNG cũ và 4 mới, max RGB 2 trên ảnh độc lập, sai số cục bộ còn ở chart nét mảnh. 219/219 ca lưu cũ khớp, 5 cặp PNG web/offline trùng file và RGBA. Gate local hoàn tất sau khi chạy lại đúng một test CAP165. CI #79 chỉ cho 77694a4. Chưa có kết luận native nguyên Pastel.
