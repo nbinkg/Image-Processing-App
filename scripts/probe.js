@@ -323,6 +323,10 @@ for (let s of specs) {
       ].includes(key)
     )
       a.params.Shift = 60;
+    // Softness smooths its own curve, so a flat curve is an inactive probe.
+    if (s.id === 1 && ["HueSoftness", "LumaSoftness"].includes(key))
+      a.params[key === "HueSoftness" ? "HueVsHue" : "HueVsLight"] =
+        [[0, 35], [50, 70], [100, 35]];
     if (s.id === 58 && key === "NormalizedRegistration") a.params.ShiftX = 0.01;
     if (s.id === 75 && ["Fit", "Zoom"].includes(key))
       Object.assign(a.params, { Source: "Scan", Scan: "probe", Zoom: 0.6 });

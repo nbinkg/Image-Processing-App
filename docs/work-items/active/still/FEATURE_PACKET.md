@@ -419,3 +419,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP178 · QA_PENDING
 
 [Đối chứng](../../../../qa/v101/capture178.md) · [Ledger](../../../../qa/v101/ledger178.json). #0 v4 và #1 v2 giới hạn ở các đường OKLab đã đo. Đã kiểm Add/Reset, Inspector, Undo, Save/Open, 8 cặp PNG web/offline, 120 ca graph cũ và 89 danh tính texture. Ảnh phối hợp Global + Highlight còn NEAR. Heatwave với pivot giao nhau vẫn HOLD. Cần chạy gate tích hợp sau sửa test lịch sử v6 trước nghiệm thu chính thức.
+
+## CAP179 · QA_PENDING
+
+[Đối chứng](../../../../qa/v101/capture179.md) · [Ledger](../../../../qa/v101/ledger179.json). Đã kiểm pivot giao nhau, phối hợp wheel và vùng, hai model Hue Curves, Amount và Softness. Inspector giữ góc chính xác và liên kết hai đầu curve đóng. 3 ca ảnh thật solo đạt thị giác, 120 ca lịch sử khớp, 89 slot texture và 9 cặp PNG web/offline đạt kiểm tra local. CAP174 đã bổ sung thao tác nhập số và chạy lại đạt 4/4. Còn chờ QA tích hợp trước nghiệm thu chính thức.

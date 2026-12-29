@@ -53,15 +53,15 @@ test("CAP139 experimental marker survives save, respects legacy and is not selec
   assert.equal(operatorFlags({ ...n, archived: true }), null);
   assert.ok(!operatorFlags({ ...n, legacy9: true }).saturateGrade);
   assert.deepEqual(reopen(graph([n])).layers[0], n);
-  assert.equal(resetOperator(n).operatorVersion, 4);
-  assert.equal(layer(0).operatorVersion, 4);
+  assert.equal(resetOperator(n).operatorVersion, 5);
+  assert.equal(layer(0).operatorVersion, 5);
   const rows = catalog.filter((r) =>
     r.node.layers.some((l) => l.id === 0 && l.enabled),
   );
   assert.equal(rows.length, 25);
   for (const r of rows)
     for (const l of r.node.layers)
-      if (l.id === 0) assert.equal(l.operatorVersion, 4);
+      if (l.id === 0) assert.equal(l.operatorVersion, 5);
 });
 test("CAP139 Chrome timestamp suffix stays restricted to QA stems and complete PNG", () => {
   const f = "raster-holdout-effectapp - 2026-12-27T142423.122.png";

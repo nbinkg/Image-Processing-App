@@ -49,7 +49,7 @@ export function wheelPolar(hex) {
 
 // Only the two measured OKLab operators use this projection. Removing
 // negative components must preserve linear luma. White clips at byte output.
-function writeLab(d, i, l, m, s, project) {
+function labRGB(l, m, s, project) {
   let r = 4.07674166 * l - 3.30771159 * m + 0.23096993 * s,
     g = -1.268438 * l + 2.6097574 * m - 0.3413194 * s,
     b = -0.00419609 * l - 0.70341861 * m + 1.7076147 * s;
@@ -61,9 +61,122 @@ function writeLab(d, i, l, m, s, project) {
     g = (g + k) * scale;
     b = (b + k) * scale;
   }
+  return [r, g, b];
+}
+function writeLab(d, i, l, m, s, project) {
+  const [r, g, b] = labRGB(l, m, s, project);
   d[i] = encode(r);
   d[i + 1] = encode(g);
   d[i + 2] = encode(b);
+}
+// A hue graph wraps at red. Slopes are harmonic on monotone runs and
+// horizontal at extrema. Keep unequal endpoints editable for Raster graphs.
+export function hueCurve(points, softness = 0) {
+  const last = points.length - 1;
+  const slope = (i) => (points[i + 1][1] - points[i][1]) /
+    (points[i + 1][0] - points[i][0]);
+  const closed = points[0][0] === 0 && points[last][0] === 100 &&
+    points[0][1] === points[last][1];
+  const tangents = points.map((_, i) => {
+    const a = slope(i ? i - 1 : last - 1), b = slope(i === last ? 0 : i);
+    if (!closed && (i === 0 || i === last)) return 0;
+    return a * b > 0 ? 2 * a * b / (a + b) : 0;
+  });
+  function value(x) {
+    if (x <= points[0][0]) return points[0][1];
+    let j = 1;
+    while (j < last && x > points[j][0]) j++;
+    const [l, a] = points[j - 1], [r, b] = points[j];
+    const t = clamp((x - l) / (r - l));
+    return a + (b - a) * t * t * (3 - 2 * t) +
+      (r - l) * t * (1 - t) * ((1 - t) * tangents[j - 1] - t * tangents[j]);
+  }
+  const table = new Float64Array(256);
+  if (points.every(([, y]) => y === points[0][1]))
+    return table.fill(points[0][1] * 2.55);
+  // Filter in hue coordinates once per edit, never across image pixels.
+  const taps = softness ? Math.max(3, Math.ceil(softness * 48)) : 0;
+  let sum = 0;
+  for (let i = -taps; i <= taps; i++) {
+    const z = taps ? 1.5 * i / taps : 0;
+    const weight = Math.exp(-0.5 * z * z);
+    sum += weight;
+    for (let j = 0; j < 256; j++) {
+      const u = j / 255 + softness * z;
+      table[j] += value(100 * (i ? u - Math.floor(u) : u)) * weight;
+    }
+  }
+  for (let j = 0; j < 256; j++) table[j] *= 2.55 / sum;
+  return table;
+}
+const redAxis = (() => {
+  const [, a, b] = lab(1, 0, 0);
+  return Math.atan2(b, a) / (2 * Math.PI);
+})();
+function hueLookup(table, u) {
+  const pos = u * 255, i = Math.floor(pos);
+  return mix(table[i], table[Math.min(255, i + 1)], pos - i) / 127.5 - 1;
+}
+function hueCurves(d, p) {
+  const ok = p.Model === "OKLab",
+    rotate = hueCurve(p.HueVsHue, p.HueSoftness),
+    saturate = hueCurve(p.HueVsSaturation, p.HueSoftness),
+    light = hueCurve(p.HueVsLight, p.LumaSoftness);
+  const o = d.slice();
+  const extra = p.Shift || p.Light || p.Saturation !== 1;
+  if (!p.Amount || (!extra && [rotate, saturate, light].every(t =>
+    t.every(v => Math.abs(v - 127.5) < 1e-10)))) return o;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = linear[d[i]], g = linear[d[i+1]], b = linear[d[i+2]];
+    if (r === g && g === b) continue;
+    const y = .2126 * r + .7152 * g + .0722 * b;
+    let u, c, L, h;
+    if (ok) {
+      const [l, a, z] = lab(r, g, b);
+      L = l;
+      h = Math.atan2(z, a) / (2 * Math.PI);
+      u = (h - redAxis + 1) % 1;
+      c = Math.hypot(a, z);
+    } else {
+      u = h = hue(r, g, b);
+      c = 1 - Math.min(r, g, b) / Math.max(r, g, b);
+    }
+    // Near-neutral hue is ill-conditioned. The measured transitions
+    // use chroma in OKLab and saturation in linear HSV respectively.
+    const t = clamp(ok ? (c - .005) / .03 : (c - .02) / .10);
+    const fade = t * t * (3 - 2 * t);
+    if (!fade && !extra) continue;
+    // Optional Raster controls operate in the same hue coordinates. A
+    // small manual band edit must not switch the whole curve algorithm.
+    const band = extra ? clamp(1 - Math.abs((u - p.Target / 360 + 1.5) % 1 - .5) * 360 / p.Width) : 0;
+    h += band * p.Shift / 360;
+    c *= mix(1, p.Saturation, band);
+    h += .5 * hueLookup(rotate, u) * fade;
+    c *= 1 + hueLookup(saturate, u) * fade;
+    const gain = (1 + hueLookup(light, u) * fade) * (1 + p.Light * band);
+    let R, G, B;
+    if (ok) {
+      const a = c * Math.cos(h * 2 * Math.PI), z = c * Math.sin(h * 2 * Math.PI);
+      const l = (L + .39633778*a + .21580376*z)**3,
+        m = (L - .10556135*a - .06385417*z)**3,
+        s = (L - .08948418*a - 1.29148555*z)**3;
+      [R, G, B] = labRGB(l, m, s, true);
+    } else {
+      const x = (h + 2) * 6;
+      c = clamp(c);
+      R = 1 - c * clamp(2 - Math.abs(x % 6 - 3));
+      G = 1 - c * clamp(2 - Math.abs((x + 4) % 6 - 3));
+      B = 1 - c * clamp(2 - Math.abs((x + 2) % 6 - 3));
+      const scale = y / (.2126 * R + .7152 * G + .0722 * B);
+      R *= scale;
+      G *= scale;
+      B *= scale;
+    }
+    o[i] = encode(mix(r, clamp(R * gain), p.Amount));
+    o[i+1] = encode(mix(g, clamp(G * gain), p.Amount));
+    o[i+2] = encode(mix(b, clamp(B * gain), p.Amount));
+  }
+  return o;
 }
 function labEdit(d, i, p, curves) {
   let r = linear[d[i]],
@@ -99,7 +212,12 @@ export function zoneWeights(ev, p) {
     p.ShadowLight,
     p.LightHighlight,
     p.HighlightSpecular,
-  ].sort((a, b) => a - b);
+  ];
+  // An earlier boundary takes precedence. Keep the raw sliders intact.
+  if (p.orderedZones) {
+    for (let i = 1; i < edges.length; i++)
+      edges[i] = Math.max(edges[i - 1], edges[i]);
+  } else edges.sort((a, b) => a - b);
   const s = edges.map((v) => {
     let f = clamp(0.5 + (ev - v) / p.Falloff);
     return f * f * (3 - 2 * f);
@@ -122,7 +240,7 @@ function grade(d, o, p, co, names) {
     .concat(["Tint"])
     .map((k) => {
       if (!p.polarGrade) return lab(...co[k].map((v) => linear[v]));
-      const [angle, radius] = wheelPolar(p[k]);
+      const [angle, radius] = (p.orderedZones && p.Wheels?.[k]) || wheelPolar(p[k]);
       const theta = angle * rad;
       return [0.6, 0.15 * radius * Math.cos(theta), 0.15 * radius * Math.sin(theta)];
     });
@@ -156,6 +274,12 @@ function grade(d, o, p, co, names) {
     }
     // Global saturation also scales the combined wheel chroma. The source
     // term already includes it below. Keep the old order for unmarked graphs.
+    if (p.orderedZones) {
+      // Exposure scales the source before tint. Regional saturation also
+      // acts on the global wheel, even when its own wheel is neutral.
+      const chroma = sat * p.Saturation;
+      return { ev: 2 ** (ev / 3), sat: chroma, a: a * chroma, b: b * chroma, lift, debug };
+    }
     if (p.saturateGrade) {
       a *= p.Saturation;
       b *= p.Saturation;
@@ -173,8 +297,13 @@ function grade(d, o, p, co, names) {
     }
     let [L, A, B] = lab(r, g, b);
     L = (L + (p.PreserveLightness ? 0 : zone.lift * p.Strength)) * zone.ev;
-    A = zone.ev * (A * zone.sat + zone.a * p.Strength);
-    B = zone.ev * (B * zone.sat + zone.b * p.Strength);
+    if (p.orderedZones) {
+      A = A * zone.ev * zone.sat + zone.a;
+      B = B * zone.ev * zone.sat + zone.b;
+    } else {
+      A = zone.ev * (A * zone.sat + zone.a * p.Strength);
+      B = zone.ev * (B * zone.sat + zone.b * p.Strength);
+    }
     const l = (L + 0.39633778 * A + 0.21580376 * B) ** 3,
       m = (L - 0.10556135 * A - 0.06385417 * B) ** 3,
       s = (L - 0.08948418 * A - 1.29148555 * B) ** 3;
@@ -991,6 +1120,7 @@ function pivotContrast(
   return o;
 }
 function composeTone(id, d, w, h, p, base, assets, blend) {
+  if (id === 1 && p.cyclicHue) return hueCurves(d, p);
   if (id === 5 && p.balanceLuma) return balanceLuma(d, p);
   if (id === 9 && p.coneAdaptation) return temperature(d, p);
   if (id === 12 && p.thermalMap) return thermal(d, w, h, p);

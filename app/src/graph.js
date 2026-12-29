@@ -71,11 +71,11 @@ const common = (name) => ({
 const revisions = {
   // v3 changes only the outer Strength mix. The v2 wheel trial stays opt-in.
   0: {
-    standard: 4, readable: [2, 3, 4],
+    standard: 5, readable: [2, 3, 4, 5],
     feature: (v, p) => p.Model === "Oklab" && (v === 2 ? "saturateGrade" : "linearStrength"),
   },
   1: {
-    standard: 2, readable: [2],
+    standard: 3, readable: [2, 3],
     feature: (_, p) => p.Model === "OKLab" && "projectHue",
   },
   2: {
@@ -399,6 +399,10 @@ export function operatorFlags({
   if (id === 75 && operatorVersion === 3 && params.Source === "Scan")
     return { stockScan: true, exactRotation: true };
   const feature = policy?.feature?.(operatorVersion, params);
+  if (feature === "linearStrength" && operatorVersion === 5 && params.PreserveLightness)
+    return { linearStrength: true, polarGrade: true, orderedZones: true };
+  if (id === 1 && operatorVersion === 3)
+    return { cyclicHue: true };
   // Keep the verified v3 Strength path for unmeasured wheel semantics.
   if (feature === "linearStrength" && operatorVersion === 4 &&
       params.PreserveLightness && params.BlackShadow <= params.ShadowLight &&
@@ -756,6 +760,13 @@ export function validate(g) {
       for (let k of Object.keys(l.params))
         check(
           Object.hasOwn(c, k) ||
+            (l.id === 0 && l.operatorVersion === 5 && k === "Wheels" &&
+              l.params.Wheels && typeof l.params.Wheels === "object" &&
+              !Array.isArray(l.params.Wheels) &&
+              Object.entries(l.params.Wheels).every(([name, pair]) =>
+                Object.hasOwn(c, name) && c[name].type === "color" &&
+                Array.isArray(pair) && pair.length === 2 &&
+                num(pair[0], 0, 360) && num(pair[1]))) ||
             (l.id === 75 &&
               [stockRevision, 5, 6, 7, 8].includes(l.operatorVersion) &&
               k === "UnderShoulder" &&

@@ -70,7 +70,7 @@ import {
   namesInk,
   debugKeys,
 } from "./inspector.js";
-import { gradient, wheelHex, wheelPolar } from "./tone.js";
+import { gradient, wheelHex, wheelPolar, hueCurve } from "./tone.js";
 import { crop } from "./render.js";
 import { clamp, transfer } from "./core.js";
 const $ = (id) => document.getElementById(id),
@@ -1714,6 +1714,23 @@ document.addEventListener(
   },
   true,
 );
+// The hex swatch alone cannot round-trip a low-radius wheel (or a hue
+// selected at radius zero). Preserve the exact edited coordinates.
+function setWheel(p, key, h, r) {
+  p[key] = wheelHex(h, r);
+  (p.Wheels ??= {})[key] = [h, r];
+}
+function closedHue(l, points) {
+  return operatorFlags(l ?? {})?.cyclicHue && points[0][0] === 0 &&
+    points.at(-1)[0] === 100 && points[0][1] === points.at(-1)[1];
+}
+function curvePlot(l, key, points) {
+  if (l?.id === 1 && operatorFlags(l)?.cyclicHue) {
+    return hueCurve(points, key === "params.HueVsLight"
+      ? l.params.LumaSoftness : l.params.HueSoftness);
+  }
+  return transfer(points, l?.params?.Interpolation);
+}
 function drag(element, e, fn) {
   if (e.button !== 0) return;
   e.preventDefault();
@@ -1846,8 +1863,12 @@ $("inspector").onpointerdown = (e) => {
         l.params[ykey] = quant(y, ykey);
       } else if (c[key].type === "color") {
         const measured = operatorFlags(l)?.polarGrade;
-        l.params[key] = measured ? wheelHex(h, s) : tint(h, s);
-        const [angle, radius] = measured ? wheelPolar(l.params[key]) : [h, s];
+        if (operatorFlags(l)?.orderedZones) {
+          setWheel(l.params, key, Math.round(h) % 360, Math.round(s * 100) / 100);
+          for (const el of pad.parentNode.querySelectorAll("[data-wheel]"))
+            el.value = l.params.Wheels[key][+el.dataset.axis];
+        } else l.params[key] = measured ? wheelHex(h, s) : tint(h, s);
+        const [angle, radius] = measured ? (l.params.Wheels?.[key] ?? wheelPolar(l.params[key])) : [h, s];
         pad.nextElementSibling.textContent =
           Math.round(angle) + "° · " + Math.round(100 * radius) + "%";
       } else {
@@ -1923,8 +1944,9 @@ $("inspector").onpointerdown = (e) => {
     drag(el, e, (l, x, y) => {
       let a = l.params[el.dataset.curve.split(".")[1]],
         i = +knot;
+      const linked = closedHue(l, a) && (i === 0 || i === a.length - 1);
       a[i] = [
-        Math.max(
+        linked ? a[i][0] : Math.max(
           (a[i - 1]?.[0] ?? -0.01) + 0.01,
           Math.min(
             (a[i + 1]?.[0] ?? 100.01) - 0.01,
@@ -1933,6 +1955,11 @@ $("inspector").onpointerdown = (e) => {
         ),
         Math.round((1 - y) * 10000) / 100,
       ];
+      if (linked) {
+        const other = i === 0 ? a.length - 1 : 0;
+        a[other][1] = a[i][1];
+        el.querySelector('[data-knot="' + other + '"]').setAttribute("cy", (100 - a[i][1]) * 2.55);
+      }
       e.target.setAttribute("cx", a[i][0] * 2.55);
       e.target.setAttribute("cy", (100 - a[i][1]) * 2.55);
       for (let z = 0; z < 2; z++)
@@ -1942,7 +1969,7 @@ $("inspector").onpointerdown = (e) => {
       el.querySelector("polyline").setAttribute(
         "points",
         Array.from(
-          transfer(a, get()?.params?.Interpolation),
+          curvePlot(l, el.dataset.curve, a),
           (v, j) => j + "," + (255 - v),
         ).join(" "),
       );
@@ -2336,8 +2363,9 @@ function field(key, c, v, label = c.label || key) {
     );
   if (c.type === "stops") return gradientUI(v);
   if (c.type === "curve") {
+    const linked = closedHue(get(), v);
     let points = Array.from(
-      transfer(v, get()?.params?.Interpolation),
+      curvePlot(get(), key, v),
       (y, x) => x + "," + (255 - y),
     ).join(" ");
     return (
@@ -2368,7 +2396,8 @@ function field(key, c, v, label = c.label || key) {
             '" r="6"/>',
         )
         .join("") +
-      "</svg><small>Input / Output · %</small>" +
+      "</svg><small>Input / Output · %" +
+      (linked ? " · 0° and 360° linked" : "") + "</small>" +
       v
         .map(
           ([x, y], i) =>
@@ -2388,12 +2417,13 @@ function field(key, c, v, label = c.label || key) {
                   i +
                   ":" +
                   j +
-                  '" type="number" step=".01" min="0" max="100" value="' +
+                  (linked && !j && (i === 0 || i === v.length - 1) ? '" readonly' : '"') +
+                  ' type="number" step=".01" min="0" max="100" value="' +
                   value +
                   '">',
               )
               .join("") +
-            (v.length > 2
+            (v.length > 2 && !(linked && (i === 0 || i === v.length - 1))
               ? btn("deletePoint:" + key + ":" + i, "Remove point", "minus")
               : "") +
             "</div>",
@@ -2560,7 +2590,7 @@ function tools(l, f) {
     (specs[l.id].controls[k].max - specs[l.id].controls[k].min);
   if (["wheel", "xy", "angle"].includes(f.widget)) {
     const [h, s] = f.widget === "wheel"
-        ? (operatorFlags(l)?.polarGrade ? wheelPolar(a) : polar(a))
+        ? (operatorFlags(l)?.polarGrade ? (p.Wheels?.[k] ?? wheelPolar(a)) : polar(a))
         : [a, 1],
       x = v ? fraction(k) : 0.5 + 0.48 * s * Math.cos((h * Math.PI) / 180),
       y = v ? fraction(v) : 0.5 + 0.48 * s * Math.sin((h * Math.PI) / 180);
@@ -2576,6 +2606,13 @@ function tools(l, f) {
       '%"></div>' +
       (f.widget === "wheel"
         ? "<small>" + Math.round(h) + "° · " + Math.round(s * 100) + "%</small>"
+        : "") +
+      (f.widget === "wheel" && operatorFlags(l)?.orderedZones
+        ? '<div class="row">' + ["Radius", "Hue °"].map((label, i) =>
+            '<label>' + label + '<input type="number" aria-label="' + k + ' ' + label +
+            '" data-wheel="' + k + '" data-axis="' + (1 - i) + '" min="0" max="' +
+            (i ? '360" step="1' : '1" step="0.01') + '" value="' + (i ? h : s) +
+            '"></label>').join("") + "</div>"
         : "")
     );
   }
@@ -2660,6 +2697,12 @@ import { toolTabs, included } from "./inspector.js";
 // Keep the broad storage contract for saved Raster controls. A fresh
 // instrument uses the observed panel travel, including normalized dispersion.
 function panelControl(l, key, c) {
+  if (l.id === 1 && operatorFlags(l)?.cyclicHue) {
+    const labels = { HueVsLight: "Hue vs Luminance", HueVsHue: "Hue vs Hue",
+      HueVsSaturation: "Hue vs Saturation", HueSoftness: "Hue softness",
+      LumaSoftness: "Luma softness" };
+    if (labels[key]) return { ...c, label: labels[key] };
+  }
   if (l.id === 12 && !l.operatorVersion) return priorThermalControls[key];
   if (l.id === 44 && key === "Amount" && operatorFlags(l)?.scanXY)
     return scanTravel;
@@ -3257,7 +3300,7 @@ function lKey(p) {
 function update(e, finish) {
   let el = e.target,
     key = el.dataset.field;
-  if (!key && !el.dataset.point) return;
+  if (!key && !el.dataset.point && !el.dataset.wheel) return;
   if (debugKeys.has(key?.split(".")[1])) {
     if (finish) {
       debug = el.checked ? { key: key.split(".")[1], uid: get().uid } : null;
@@ -3278,9 +3321,21 @@ function update(e, finish) {
   let g = structuredClone(state().g),
     l = get(selected, g);
   try {
-    if (el.dataset.point) {
+    if (el.dataset.wheel) {
+      if (!el.validity.valid || !Number.isFinite(el.valueAsNumber))
+        throw Error("Check wheel range and step.");
+      const k = el.dataset.wheel;
+      const pair = [...(l.params.Wheels?.[k] ?? wheelPolar(l.params[k]))];
+      pair[+el.dataset.axis] = el.valueAsNumber;
+      setWheel(l.params, k, ...pair);
+    } else if (el.dataset.point) {
       let [path, i, j] = el.dataset.point.split(":");
-      l.params[path.split(".")[1]][i][j] = el.valueAsNumber;
+      const points = l.params[path.split(".")[1]];
+      if (closedHue(l, points) && (+i === 0 || +i === points.length - 1)) {
+        if (+j === 0) return;
+        points[+i === 0 ? points.length - 1 : 0][1] = el.valueAsNumber;
+      }
+      points[i][j] = el.valueAsNumber;
     } else {
       let c = controls[key],
         v =
@@ -3310,6 +3365,10 @@ function update(e, finish) {
         l.params.Swatches = colors;
         l.params.Colors = Math.max(2, colors.length);
       }
+      if (l.id === 0 && l.params.Wheels?.[last] && c.type === "color") {
+        delete l.params.Wheels[last];
+        if (!Object.keys(l.params.Wheels).length) delete l.params.Wheels;
+      }
       path.reduce((a, k) => a[k], l)[last] = v;
       if (el.type === "range") {
         el.nextElementSibling.value = v;
@@ -3333,7 +3392,7 @@ function update(e, finish) {
   }
   transient = { ...history.value, g };
   settle(true);
-  const point = el.dataset.point,
+  const point = el.dataset.point || el.dataset.wheel,
     focusIndex = [
       ...$("inspector").querySelectorAll("input,select,textarea"),
     ].indexOf(el);
@@ -3376,7 +3435,7 @@ $("inspector").addEventListener("keydown", (e) => {
     }
     return;
   }
-  if (el.dataset.point && e.key === "Tab") {
+  if ((el.dataset.point || el.dataset.wheel) && e.key === "Tab") {
     e.preventDefault();
     const nodes = [
       ...$("inspector").querySelectorAll("input,select,textarea,button"),

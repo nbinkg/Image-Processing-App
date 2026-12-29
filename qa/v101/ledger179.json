@@ -1,0 +1,5319 @@
+{
+  "cap": 179,
+  "baseline": "4c1071b791af611965c426dab32e28779348312c",
+  "status": "QA_PENDING",
+  "production": {
+    "grading": 5,
+    "hueCurves": 3,
+    "defaultBackendChanged": false,
+    "sourceLockSHA": "d0956e0d0d524cccf6f155386b9c26a9af877000191c92164ee0367ccff48e9b",
+    "htmlSHA": "7ad68b1b7058470f445ae4f17c21e6d729299dd4ec5cc223a59aa1a0389a0541",
+    "htmlBytes": 98105965,
+    "webBytes": 96217227
+  },
+  "native": {
+    "solo": "PASS_VISUAL measured photo states only",
+    "fullPreset": "NOT_MEASURED",
+    "newPNG": 10,
+    "reused": 29,
+    "comparisons": 38,
+    "limitations": [
+      "Softness and near-neutral fade are empirical",
+      "Residuals on Heatwave and rotated HSV chart",
+      "No reference certification for Classic, Raster extras or zone preview",
+      "Geometry from old panel measurements remains approximate"
+    ],
+    "prediction": {
+      "time": "2026-12-29T22:07:17.843Z",
+      "rows": [
+        {
+          "batch": "grade179-photo",
+          "operator": 0,
+          "params": {
+            "Shadows": "#998d67",
+            "Mids": "#808080",
+            "Highlights": "#a2a957",
+            "Strength": 1,
+            "Exposure": 0.32,
+            "Saturation": 0.8,
+            "Blacks": "#808080",
+            "Specular": "#808080",
+            "ZoneMix": 0,
+            "Falloff": 1.8,
+            "ShowZones": false,
+            "BlacksEV": 0,
+            "BlacksSat": 1,
+            "ShadowsEV": -0.6,
+            "ShadowsSat": 0.4,
+            "MidsEV": 0,
+            "MidsSat": 1,
+            "HighlightsEV": 0.34,
+            "HighlightsSat": 1.3,
+            "SpecularEV": 0,
+            "SpecularSat": 1,
+            "Pivot": 0.5,
+            "Tint": "#477ab9",
+            "Model": "Oklab",
+            "PreserveLightness": true,
+            "BlackShadow": -4,
+            "ShadowLight": 1.25,
+            "LightHighlight": 0.5,
+            "HighlightSpecular": 2,
+            "Wheels": {
+              "Tint": [
+                213,
+                0.45
+              ],
+              "Blacks": [
+                0,
+                0
+              ],
+              "Shadows": [
+                45,
+                0.2
+              ],
+              "Mids": [
+                0,
+                0
+              ],
+              "Highlights": [
+                65,
+                0.32
+              ],
+              "Specular": [
+                0,
+                0
+              ]
+            }
+          },
+          "input": "3ab8877c1d3a27c24d4c6f719e7b0abc5aa2eb2e1115a317138839d731c9c571",
+          "rgba": "59aaf02aa60668b42773b0ce37931b8c527521763f3ddd1c54d2633ff8095697"
+        },
+        {
+          "batch": "hue179-HSVWheelPhoto",
+          "operator": 1,
+          "params": {
+            "Target": 0,
+            "Width": 105,
+            "Shift": 0,
+            "Saturation": 1,
+            "Light": 0,
+            "Model": "HSV",
+            "HueVsHue": [
+              [
+                0,
+                50
+              ],
+              [
+                20,
+                55
+              ],
+              [
+                36,
+                64
+              ],
+              [
+                55,
+                39
+              ],
+              [
+                80,
+                43
+              ],
+              [
+                100,
+                50
+              ]
+            ],
+            "HueVsSaturation": [
+              [
+                0,
+                50
+              ],
+              [
+                25,
+                32
+              ],
+              [
+                54,
+                70
+              ],
+              [
+                77,
+                58
+              ],
+              [
+                100,
+                50
+              ]
+            ],
+            "HueVsLight": [
+              [
+                0,
+                50
+              ],
+              [
+                100,
+                50
+              ]
+            ],
+            "HueSoftness": 0.07,
+            "LumaSoftness": 0,
+            "Amount": 0.65
+          },
+          "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+          "rgba": "3b049a0ed7d29a58677cfb215093268cb2885d9e6b1c173e1a8d35d5b0239384"
+        },
+        {
+          "batch": "hue179-OKLABPhoto",
+          "operator": 1,
+          "params": {
+            "Target": 0,
+            "Width": 105,
+            "Shift": 0,
+            "Saturation": 1,
+            "Light": 0,
+            "Model": "OKLab",
+            "HueVsHue": [
+              [
+                0,
+                50
+              ],
+              [
+                100,
+                50
+              ]
+            ],
+            "HueVsSaturation": [
+              [
+                0,
+                50
+              ],
+              [
+                31.22,
+                73.2
+              ],
+              [
+                59.6,
+                78.71
+              ],
+              [
+                100,
+                50
+              ]
+            ],
+            "HueVsLight": [
+              [
+                0,
+                50
+              ],
+              [
+                69.53,
+                63.16
+              ],
+              [
+                79.18,
+                56.04
+              ],
+              [
+                100,
+                50
+              ]
+            ],
+            "HueSoftness": 0.215,
+            "LumaSoftness": 0.35,
+            "Amount": 0.55
+          },
+          "input": "90ad680824f4dc940cac6259fe9640b384dee6291dbd6a32174f841232292bf6",
+          "rgba": "26598f98b9d21b9d5ccfe32da1470d90d6c552751ae39cc7ef94430010b22a58"
+        }
+      ]
+    },
+    "freezeSHA": [
+      "c4149702fbdcfbf98b17dce56b3f674acbc982471bb39135c390a257dd8f6ed0  app/src/graph.js",
+      "c6eca8fed92a1d71da4df4b131916d67ce629785736934dfd7a3b153da765f76  app/src/tone.js",
+      "90ab638da609abb1ca81bf2c4f27287068cacf091c8cc8abac162c44e20b14c9  .private/cap179/frozen.json"
+    ],
+    "risoPrefixCutY": 400,
+    "rows": [
+      {
+        "batch": "grade139-heat",
+        "params": {
+          "BlackShadow": -1.8,
+          "ShadowLight": 1.05,
+          "LightHighlight": 0.9,
+          "HighlightSpecular": 2.35,
+          "Falloff": 2.5,
+          "Strength": 1,
+          "Tint": "#01ffea",
+          "Wheels": {
+            "Tint": [
+              175,
+              1
+            ],
+            "Blacks": [
+              10,
+              0.01
+            ],
+            "Shadows": [
+              0,
+              0
+            ],
+            "Mids": [
+              342,
+              0.03
+            ],
+            "Highlights": [
+              12,
+              0.16
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0.57,
+          "Saturation": 1.1,
+          "Blacks": "#817f7f",
+          "BlacksEV": 0.06,
+          "BlacksSat": 1.04,
+          "Shadows": "#808080",
+          "ShadowsEV": -0.18,
+          "ShadowsSat": 0,
+          "Mids": "#847c7e",
+          "MidsEV": 0.44,
+          "MidsSat": 1,
+          "Highlights": "#94746c",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 25.85353,
+          "max": 187,
+          "over2": 101801,
+          "over5": 101448
+        },
+        "fresh": {
+          "mae": 0.34632,
+          "max": 7,
+          "over2": 1347,
+          "over5": 152
+        },
+        "hash": "18982be9c34da510023b6b96753eced97bf228f4c8b9920d6dc429785c1eddce"
+      },
+      {
+        "batch": "grade139-sat0",
+        "params": {
+          "BlackShadow": -1.8,
+          "ShadowLight": 1.05,
+          "LightHighlight": 0.9,
+          "HighlightSpecular": 2.35,
+          "Falloff": 2.5,
+          "Strength": 1,
+          "Tint": "#01ffea",
+          "Wheels": {
+            "Tint": [
+              175,
+              1
+            ],
+            "Blacks": [
+              10,
+              0.01
+            ],
+            "Shadows": [
+              0,
+              0
+            ],
+            "Mids": [
+              342,
+              0.03
+            ],
+            "Highlights": [
+              12,
+              0.16
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0.57,
+          "Saturation": 0,
+          "Blacks": "#817f7f",
+          "BlacksEV": 0.06,
+          "BlacksSat": 1.04,
+          "Shadows": "#808080",
+          "ShadowsEV": -0.18,
+          "ShadowsSat": 0,
+          "Mids": "#847c7e",
+          "MidsEV": 0.44,
+          "MidsSat": 1,
+          "Highlights": "#94746c",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 44.01157,
+          "max": 202,
+          "over2": 103616,
+          "over5": 103552
+        },
+        "fresh": {
+          "mae": 0.27425,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "37502242d8b167dfa77b0430211332d67d57562228d96952f0872ca10a436c91"
+      },
+      {
+        "batch": "grade139-satPhoto",
+        "params": {
+          "BlackShadow": -1.8,
+          "ShadowLight": 1.05,
+          "LightHighlight": 0.9,
+          "HighlightSpecular": 2.35,
+          "Falloff": 2.5,
+          "Strength": 1,
+          "Tint": "#01ffea",
+          "Wheels": {
+            "Tint": [
+              175,
+              1
+            ],
+            "Blacks": [
+              10,
+              0.01
+            ],
+            "Shadows": [
+              0,
+              0
+            ],
+            "Mids": [
+              342,
+              0.03
+            ],
+            "Highlights": [
+              12,
+              0.16
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0.57,
+          "Saturation": 0,
+          "Blacks": "#817f7f",
+          "BlacksEV": 0.06,
+          "BlacksSat": 1.04,
+          "Shadows": "#808080",
+          "ShadowsEV": -0.18,
+          "ShadowsSat": 0,
+          "Mids": "#847c7e",
+          "MidsEV": 0.44,
+          "MidsSat": 1,
+          "Highlights": "#94746c",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 47.88767,
+          "max": 205,
+          "over2": 239983,
+          "over5": 239836
+        },
+        "fresh": {
+          "mae": 0.28547,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "e0d651ac89d5918d23f14e72dacb68f2890d72d7bfd13ec821165b28419b8f96"
+      },
+      {
+        "batch": "grade139-fight",
+        "params": {
+          "BlackShadow": -4,
+          "ShadowLight": 0,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 1.76,
+          "Strength": 1,
+          "Tint": "#8c926e",
+          "Wheels": {
+            "Tint": [
+              69,
+              0.14
+            ],
+            "Blacks": [
+              142,
+              0.3
+            ],
+            "Shadows": [
+              221,
+              0.28
+            ],
+            "Mids": [
+              40,
+              0.1
+            ],
+            "Highlights": [
+              92,
+              0.3
+            ],
+            "Specular": [
+              186,
+              0.24
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#5aa676",
+          "BlacksEV": -1,
+          "BlacksSat": 0.73,
+          "Shadows": "#5c73a4",
+          "ShadowsEV": -0.36,
+          "ShadowsSat": 0.92,
+          "Mids": "#8d8473",
+          "MidsEV": -0.54,
+          "MidsSat": 0.95,
+          "Highlights": "#7da65a",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1.02,
+          "Specular": "#62989e",
+          "SpecularEV": -0.09,
+          "SpecularSat": 0.86
+        },
+        "previous": {
+          "mae": 0.31248,
+          "max": 3,
+          "over2": 9,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.26513,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "3dfa5bec1f9f4128e4ed6c3c3ad8d9af7a16ff86a922983aabef5fb5968b7517"
+      },
+      {
+        "batch": "grade140-full",
+        "params": {
+          "BlackShadow": -4,
+          "ShadowLight": 0,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 1,
+          "Strength": 1,
+          "Tint": "#01ffea",
+          "Wheels": {
+            "Tint": [
+              175,
+              1
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              0,
+              0
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#808080",
+          "ShadowsEV": 0,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 0.21528,
+          "max": 5,
+          "over2": 314,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.21528,
+          "max": 5,
+          "over2": 314,
+          "over5": 0
+        },
+        "hash": "1d6d9c083e4b68ff4015dac8a2e52d7a67c18bc98a945827956b256ac2cb7567"
+      },
+      {
+        "batch": "grade140-half",
+        "params": {
+          "BlackShadow": -4,
+          "ShadowLight": 0,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 1,
+          "Strength": 1,
+          "Tint": "#41c0b5",
+          "Wheels": {
+            "Tint": [
+              175,
+              0.5
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              0,
+              0
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#808080",
+          "ShadowsEV": 0,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 0.31556,
+          "max": 4,
+          "over2": 1079,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.31556,
+          "max": 4,
+          "over2": 1079,
+          "over5": 0
+        },
+        "hash": "a6310b1e55d73889fdc2e10e977d9236ab6df596e6ff081dd8ffd99b5ee34b0a"
+      },
+      {
+        "batch": "grade169-shadow",
+        "params": {
+          "BlackShadow": -4,
+          "ShadowLight": 0,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 1,
+          "Strength": 1,
+          "Tint": "#808080",
+          "Wheels": {
+            "Tint": [
+              0,
+              0
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              175,
+              0.3
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#5aa6a0",
+          "ShadowsEV": 0,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 0.17293,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.17293,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "6c7a317bf9b9f0075b0313c53a86b0f24d6480c615c29b6ae51cf3d0b330c703"
+      },
+      {
+        "batch": "grade170-shadow",
+        "params": {
+          "BlackShadow": -3,
+          "ShadowLight": 0.5,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 0.5,
+          "Strength": 1,
+          "Tint": "#808080",
+          "Wheels": {
+            "Tint": [
+              0,
+              0
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              175,
+              0.3
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#5aa6a0",
+          "ShadowsEV": 0,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 0.16105,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.16105,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "5ac6c848a4d87f5450095feb714726315561d069e3504246493c1a38a4692e3f"
+      },
+      {
+        "batch": "grade170-blind",
+        "params": {
+          "BlackShadow": -3,
+          "ShadowLight": 0.5,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 0.5,
+          "Strength": 1,
+          "Tint": "#808080",
+          "Wheels": {
+            "Tint": [
+              0,
+              0
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              175,
+              0.3
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#5aa6a0",
+          "ShadowsEV": 0,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 0.04362,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.04362,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "da58cb86aca4921c6439df6d90e3047b7b52c7d5e1515d50ba9cb98107ca32b8"
+      },
+      {
+        "batch": "grade174-shadow",
+        "params": {
+          "BlackShadow": -3,
+          "ShadowLight": -0.5,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 0.5,
+          "Strength": 1,
+          "Tint": "#808080",
+          "Wheels": {
+            "Tint": [
+              0,
+              0
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              175,
+              0.3
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#5aa6a0",
+          "ShadowsEV": 0,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 0.11184,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.11184,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "a6b7c2024946931e8a688ee8e0e217fc8e68799fcad623196d500f344651c279"
+      },
+      {
+        "batch": "grade177-shadow",
+        "params": {
+          "BlackShadow": -3,
+          "ShadowLight": -0.5,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 0.5,
+          "Strength": 0.5,
+          "Tint": "#808080",
+          "Wheels": {
+            "Tint": [
+              0,
+              0
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              175,
+              0.3
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#5aa6a0",
+          "ShadowsEV": 0,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 0.14129,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.14129,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "e6bb40d62ed36ce5eca311e9e1f63ab83557054df673fb42fe1047b7e2b4ac2e"
+      },
+      {
+        "batch": "grade178-global",
+        "params": {
+          "BlackShadow": -4,
+          "ShadowLight": 0,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 1,
+          "Strength": 1,
+          "Tint": "#cc8034",
+          "Wheels": {
+            "Tint": [
+              30,
+              0.6
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              0,
+              0
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#808080",
+          "ShadowsEV": 0,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 0.18222,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.18222,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "f3983021ff2ea08e8a0f1c05d623d140bf8a68999bbae9bcee6ef5dad5ceb592"
+      },
+      {
+        "batch": "grade178-highlight",
+        "params": {
+          "BlackShadow": -4,
+          "ShadowLight": 0,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 1,
+          "Strength": 1,
+          "Tint": "#808080",
+          "Wheels": {
+            "Tint": [
+              0,
+              0
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              0,
+              0
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#808080",
+          "ShadowsEV": 0,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": -1,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 0.16304,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.16304,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "8d4b75c356754049c808d3053c4a29c547d3fab4135394b63536d67f7b112b96"
+      },
+      {
+        "batch": "grade178-photo",
+        "params": {
+          "BlackShadow": -4,
+          "ShadowLight": 0,
+          "LightHighlight": 1.2,
+          "HighlightSpecular": 2,
+          "Falloff": 1,
+          "Strength": 1,
+          "Tint": "#cc8034",
+          "Wheels": {
+            "Tint": [
+              30,
+              0.6
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              0,
+              0
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#808080",
+          "ShadowsEV": 0,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": -1,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 1.20326,
+          "max": 7,
+          "over2": 64702,
+          "over5": 14971
+        },
+        "fresh": {
+          "mae": 0.23519,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "2250bd08fed0a3f63de82d02b4e84f40a992d2ea3aebb17a56224b728739d9d3"
+      },
+      {
+        "batch": "grade179-cross",
+        "params": {
+          "BlackShadow": -4,
+          "ShadowLight": 1.5,
+          "LightHighlight": 0,
+          "HighlightSpecular": 2,
+          "Falloff": 1,
+          "Strength": 1,
+          "Tint": "#808080",
+          "Wheels": {
+            "Tint": [
+              0,
+              0
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              0,
+              0
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              0,
+              0
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0,
+          "Saturation": 1,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#808080",
+          "ShadowsEV": -1,
+          "ShadowsSat": 1,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#808080",
+          "HighlightsEV": 0,
+          "HighlightsSat": 1,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 10.19737,
+          "max": 68,
+          "over2": 55705,
+          "over5": 48445
+        },
+        "fresh": {
+          "mae": 0.20633,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "77cc5a4eca389db4b5d626b3b8779678a7b6201dd2e94ca354ca9bff8441eeb1"
+      },
+      {
+        "batch": "hue151-A",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              60
+            ],
+            [
+              100,
+              60
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 31.12448,
+          "max": 124,
+          "over2": 103328,
+          "over5": 100582
+        },
+        "fresh": {
+          "mae": 0.11828,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "f4079dba69ad493842f1198ddb9a61ca5a9664b1e9db7c0b61bb919104cf455f"
+      },
+      {
+        "batch": "hue151-B",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              65
+            ],
+            [
+              50,
+              35
+            ],
+            [
+              100,
+              65
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 33.69227,
+          "max": 96,
+          "over2": 96910,
+          "over5": 92749
+        },
+        "fresh": {
+          "mae": 0.11502,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "c6b42984d1baa1e70b60bda6356a340f20bc2bbfc76633f6fb28425d5e7522df"
+      },
+      {
+        "batch": "hue161-C",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              60
+            ],
+            [
+              3.00001,
+              60
+            ],
+            [
+              6.00001,
+              50
+            ],
+            [
+              10,
+              50
+            ],
+            [
+              90,
+              50
+            ],
+            [
+              94,
+              50
+            ],
+            [
+              97,
+              60
+            ],
+            [
+              100,
+              60
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 8.43149,
+          "max": 100,
+          "over2": 58705,
+          "over5": 56063
+        },
+        "fresh": {
+          "mae": 0.08667,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "582e2b2cd5182dce88addd477beb3de18265f862a1b4840b9c2c918019cefcaf"
+      },
+      {
+        "batch": "hue161-D",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              65
+            ],
+            [
+              3.00001,
+              65
+            ],
+            [
+              6.00001,
+              50
+            ],
+            [
+              10,
+              50
+            ],
+            [
+              90,
+              50
+            ],
+            [
+              94,
+              50
+            ],
+            [
+              97,
+              65
+            ],
+            [
+              100,
+              65
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 4.73161,
+          "max": 43,
+          "over2": 55495,
+          "over5": 51600
+        },
+        "fresh": {
+          "mae": 0.08365,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "99d42f660f4f3e42b61bb44ab27eec729a3da674d60688d7c50d11fdc62f074b"
+      },
+      {
+        "batch": "hue169-C",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              60
+            ],
+            [
+              100,
+              60
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 0.29171,
+          "max": 4,
+          "over2": 1816,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.19848,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "c05534769635ae31859f9a6d7caa7032aa156d3421fd59c0f8afa7a4f2c8f0e5"
+      },
+      {
+        "batch": "hue169-D",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              65
+            ],
+            [
+              100,
+              65
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 0.24482,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.19504,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "f5ec531c88cdc918f2eeac3f74c18bdd21533891d1db11ec47848e3e9c490949"
+      },
+      {
+        "batch": "hue174-hsv100",
+        "params": {
+          "Model": "HSV",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              65
+            ],
+            [
+              100,
+              65
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 10.71994,
+          "max": 88,
+          "over2": 72614,
+          "over5": 67804
+        },
+        "fresh": {
+          "mae": 0.13079,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "06d71fdc79dc7ab45d7bf2d9769f98ba7df0c538ba97814bf0d7c9207a23d082"
+      },
+      {
+        "batch": "hue174-hsv50",
+        "params": {
+          "Model": "HSV",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 0.5,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              65
+            ],
+            [
+              100,
+              65
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 4.17102,
+          "max": 31,
+          "over2": 68222,
+          "over5": 57814
+        },
+        "fresh": {
+          "mae": 0.18305,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "7da24baced870ef906fa44baa2389828b79748f689eb3065bcd394303172f7b6"
+      },
+      {
+        "batch": "hue174-oklab50",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 0.5,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              65
+            ],
+            [
+              100,
+              65
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 1.36151,
+          "max": 17,
+          "over2": 41300,
+          "over5": 23181
+        },
+        "fresh": {
+          "mae": 0.22006,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "0e6564388da0ab787bac83c31dcc9835583af560f14d6b6fb306152c4ca84219"
+      },
+      {
+        "batch": "hue177-oklab100",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              35
+            ],
+            [
+              100,
+              35
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 0.28631,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.23599,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "6c78b9aedf34ea434956abeeaaafd216270e9b987f0020b80e9e029510380061"
+      },
+      {
+        "batch": "hue178-chart",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              65
+            ],
+            [
+              100,
+              65
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 0.15673,
+          "max": 3,
+          "over2": 352,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.1139,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "9edbee6234549580c860237db1f76257688bbcd659d687eeeb59b5e790375c6b"
+      },
+      {
+        "batch": "hue178-photo",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              65
+            ],
+            [
+              100,
+              65
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 0.42653,
+          "max": 3,
+          "over2": 3452,
+          "over5": 0
+        },
+        "fresh": {
+          "mae": 0.09036,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "973a7581971154cd367b9cc3a97a7ee7c3c39c21837b063d1303a87be0c02fee"
+      },
+      {
+        "batch": "gate149-torn",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0.025,
+          "LumaSoftness": 0.13,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              49.11
+            ],
+            [
+              7.14,
+              46.43
+            ],
+            [
+              12.95,
+              42.86
+            ],
+            [
+              28.13,
+              50
+            ],
+            [
+              86.61,
+              50
+            ],
+            [
+              93.75,
+              50.89
+            ],
+            [
+              100,
+              49.11
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              16.52,
+              47.32
+            ],
+            [
+              33.93,
+              32.14
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              42.86
+            ],
+            [
+              17.41,
+              39.29
+            ],
+            [
+              29.46,
+              50
+            ],
+            [
+              100,
+              42.86
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 9.38222,
+          "max": 57,
+          "over2": 71871,
+          "over5": 58117
+        },
+        "fresh": {
+          "mae": 0.18134,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "ce1221f6583ff77aa0adeb67df7838c8c51ed192fc8e3caa5af05b9bd617cbf2"
+      },
+      {
+        "batch": "hue179-base",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              35
+            ],
+            [
+              20,
+              68
+            ],
+            [
+              39,
+              45
+            ],
+            [
+              72,
+              60
+            ],
+            [
+              100,
+              35
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 17.83825,
+          "max": 103,
+          "over2": 96164,
+          "over5": 84259
+        },
+        "fresh": {
+          "mae": 0.2409,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "d5f2c5db4ae816bfee0e3c89c4a869ea02cdd853c1495e9c6e5a57bc6a8a4a2f"
+      },
+      {
+        "batch": "hue179-hsv",
+        "params": {
+          "Model": "HSV",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              35
+            ],
+            [
+              20,
+              68
+            ],
+            [
+              39,
+              45
+            ],
+            [
+              72,
+              60
+            ],
+            [
+              100,
+              35
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 9.63576,
+          "max": 77,
+          "over2": 79797,
+          "over5": 58538
+        },
+        "fresh": {
+          "mae": 0.24224,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "fb6f330ff75559eff5ea15905b60d06a77166910d034fb738decaa802c0816b5"
+      },
+      {
+        "batch": "hue179-lsoft",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0.18,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              35
+            ],
+            [
+              20,
+              68
+            ],
+            [
+              39,
+              45
+            ],
+            [
+              72,
+              60
+            ],
+            [
+              100,
+              35
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 18.14666,
+          "max": 97,
+          "over2": 96800,
+          "over5": 84850
+        },
+        "fresh": {
+          "mae": 0.25432,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "3e0a370050154e1b6e77281889dd59ecb790f6e53ac98a6670c41dd6111ad2b1"
+      },
+      {
+        "batch": "hue179-rotate",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              20,
+              55
+            ],
+            [
+              36,
+              64
+            ],
+            [
+              55,
+              39
+            ],
+            [
+              80,
+              43
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              54,
+              70
+            ],
+            [
+              77,
+              58
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 4.57015,
+          "max": 153,
+          "over2": 60134,
+          "over5": 37825
+        },
+        "fresh": {
+          "mae": 0.1768,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "200f50df772f974cacaaa797a996e6c70374089052b8b293178ce506edf7ae26"
+      },
+      {
+        "batch": "hue179-rotateSoft",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0.07,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              20,
+              55
+            ],
+            [
+              36,
+              64
+            ],
+            [
+              55,
+              39
+            ],
+            [
+              80,
+              43
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              54,
+              70
+            ],
+            [
+              77,
+              58
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 4.34083,
+          "max": 134,
+          "over2": 68620,
+          "over5": 42091
+        },
+        "fresh": {
+          "mae": 0.19709,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "0a97408dea33d513455c045624c237111adfdf5042f42c7d1f56577d74ff27ab"
+      },
+      {
+        "batch": "hue179-rotateHSV",
+        "params": {
+          "Model": "HSV",
+          "HueSoftness": 0.07,
+          "LumaSoftness": 0,
+          "Amount": 1,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              20,
+              55
+            ],
+            [
+              36,
+              64
+            ],
+            [
+              55,
+              39
+            ],
+            [
+              80,
+              43
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              54,
+              70
+            ],
+            [
+              77,
+              58
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 6.99348,
+          "max": 120,
+          "over2": 56003,
+          "over5": 43879
+        },
+        "fresh": {
+          "mae": 0.23774,
+          "max": 8,
+          "over2": 43,
+          "over5": 8
+        },
+        "hash": "9fd5c78c99a57e98e6759baf291553036118c2090edc1391ebe2155f1174bfd6"
+      },
+      {
+        "batch": "grade179-photo",
+        "params": {
+          "BlackShadow": -4,
+          "ShadowLight": 1.25,
+          "LightHighlight": 0.5,
+          "HighlightSpecular": 2,
+          "Falloff": 1.8,
+          "Strength": 1,
+          "Tint": "#477ab9",
+          "Wheels": {
+            "Tint": [
+              213,
+              0.45
+            ],
+            "Blacks": [
+              0,
+              0
+            ],
+            "Shadows": [
+              45,
+              0.2
+            ],
+            "Mids": [
+              0,
+              0
+            ],
+            "Highlights": [
+              65,
+              0.32
+            ],
+            "Specular": [
+              0,
+              0
+            ]
+          },
+          "Exposure": 0.32,
+          "Saturation": 0.8,
+          "Blacks": "#808080",
+          "BlacksEV": 0,
+          "BlacksSat": 1,
+          "Shadows": "#998d67",
+          "ShadowsEV": -0.6,
+          "ShadowsSat": 0.4,
+          "Mids": "#808080",
+          "MidsEV": 0,
+          "MidsSat": 1,
+          "Highlights": "#a2a957",
+          "HighlightsEV": 0.34,
+          "HighlightsSat": 1.3,
+          "Specular": "#808080",
+          "SpecularEV": 0,
+          "SpecularSat": 1
+        },
+        "previous": {
+          "mae": 16.3218,
+          "max": 65,
+          "over2": 240000,
+          "over5": 240000
+        },
+        "fresh": {
+          "mae": 0.26183,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "59aaf02aa60668b42773b0ce37931b8c527521763f3ddd1c54d2633ff8095697"
+      },
+      {
+        "batch": "hue179-HSVWheelPhoto",
+        "params": {
+          "Model": "HSV",
+          "HueSoftness": 0.07,
+          "LumaSoftness": 0,
+          "Amount": 0.65,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              20,
+              55
+            ],
+            [
+              36,
+              64
+            ],
+            [
+              55,
+              39
+            ],
+            [
+              80,
+              43
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              54,
+              70
+            ],
+            [
+              77,
+              58
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 1.75503,
+          "max": 20,
+          "over2": 86584,
+          "over5": 15336
+        },
+        "fresh": {
+          "mae": 0.23788,
+          "max": 1,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "3b049a0ed7d29a58677cfb215093268cb2885d9e6b1c173e1a8d35d5b0239384"
+      },
+      {
+        "batch": "hue179-OKLABPhoto",
+        "params": {
+          "Model": "OKLab",
+          "HueSoftness": 0.215,
+          "LumaSoftness": 0.35,
+          "Amount": 0.55,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              50
+            ],
+            [
+              31.22,
+              73.2
+            ],
+            [
+              59.6,
+              78.71
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              50
+            ],
+            [
+              69.53,
+              63.16
+            ],
+            [
+              79.18,
+              56.04
+            ],
+            [
+              100,
+              50
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 13.15313,
+          "max": 31,
+          "over2": 235973,
+          "over5": 229658
+        },
+        "fresh": {
+          "mae": 0.12843,
+          "max": 2,
+          "over2": 0,
+          "over5": 0
+        },
+        "hash": "26598f98b9d21b9d5ccfe32da1470d90d6c552751ae39cc7ef94430010b22a58"
+      },
+      {
+        "batch": "riso-prefix",
+        "params": {
+          "Model": "HSV",
+          "HueSoftness": 0.13,
+          "LumaSoftness": 0.015,
+          "Amount": 0.67,
+          "HueVsHue": [
+            [
+              0,
+              50
+            ],
+            [
+              19.64,
+              50
+            ],
+            [
+              46.43,
+              20.54
+            ],
+            [
+              66.96,
+              47.32
+            ],
+            [
+              100,
+              50
+            ]
+          ],
+          "HueVsSaturation": [
+            [
+              0,
+              58.04
+            ],
+            [
+              27.68,
+              61.61
+            ],
+            [
+              46.88,
+              55.36
+            ],
+            [
+              100,
+              58.04
+            ]
+          ],
+          "HueVsLight": [
+            [
+              0,
+              46.43
+            ],
+            [
+              15.63,
+              50
+            ],
+            [
+              100,
+              46.43
+            ]
+          ]
+        },
+        "previous": {
+          "mae": 1.91902,
+          "max": 34,
+          "over2": 59181,
+          "over5": 29543
+        },
+        "fresh": {
+          "mae": 0.26192,
+          "max": 3,
+          "over2": 16,
+          "over5": 0
+        },
+        "hash": "5a2f8f67462fa7dbc9009a974c887db95e6d92c98d0dc9124a08dc5c9734c649"
+      }
+    ],
+    "refs": [
+      {
+        "batch": "grade139-heat",
+        "id": "heat",
+        "manifest": "0a0ef80d157d47840d2a1904d71ef697e32a0e4a821282de0892ef4380e3cd46",
+        "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+        "output": "069dc6ab859c35c27f34e974af0c52bb133f6e9ac3f12843e235499bb99e5175",
+        "rgba": "592b7e6777f9eb3d5b0ba3a2021c87cda5bcbacc8a1a796d0fe9a470436425c6",
+        "state": "4b6fc0580f27e336fa887920e228a0b7a4273141d38aa036b359473322b658b9",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade139-sat0",
+        "id": "sat0",
+        "manifest": "0f9252eee2397bbc31812d2d0a4c009ead221cc20b8e70c9b3180ec035362b81",
+        "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+        "output": "8c969132b3855112801bdeceb7a148eec4eb7de6b217aef006a90622d489604c",
+        "rgba": "1a8947923ebe210e7295dc49ebd98418b1a583a519b5b898273aa09ab968322a",
+        "state": "ef2a34df59e43a4e174e034daaec599bdc4f3e7d4561fd7c2f84c5c44936d2ce",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade139-satPhoto",
+        "id": "satPhoto",
+        "manifest": "100f52a45ccbb0db4d5464fc6809f33c17b90b709cfaa66294da8625ae872441",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "34fcac18dc88877ecbbbb58ef8e626907f9e092753d686e9b6029c438f20f467",
+        "rgba": "0cf69b9ada833e3e9b517300d39343e6a4338773f45a76bfc2868666babe0e67",
+        "state": "e703585cca5e0bd0aff9d31a92116fc618468d15bb89f78431e8279028a71853",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          640
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ]
+      },
+      {
+        "batch": "grade139-fight",
+        "id": "fight",
+        "manifest": "6911e3264b8ebff882ef3d7e38cc39c9e14c8d1168b78df1fb7a569ebc094c17",
+        "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+        "output": "97f125b5cf3ed51837981c4d9ca1eee19f346ba039f84058b4de472ecf9d6029",
+        "rgba": "462889fc46a619954fe8b6ea074396eb565610d9c9fba32fa62aeaa006b45506",
+        "state": "a44aeb5e24bb6ac4123f85b62746ee495f687b5f95aee5d875ad2cfc4c77037d",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade140-full",
+        "id": "full",
+        "manifest": "b9f2ce4ec4c1bb0cfd5ffc18079c540e78f93e8652a0105b76d908eb4337a448",
+        "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+        "output": "bc429d350e6de057b766c88fc9f18665b00f04feec577b6f61981a88a81ebfae",
+        "rgba": "9ca35555dbf2f668b821b23e1880353db1caf2cd2b631c173eee194e01e090d0",
+        "state": "551171e4de192945d16c51f45c1f4be65b802283218bc11a4de35592c4b21d11",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade140-half",
+        "id": "half",
+        "manifest": "2bb257152d029ae9fda378a3ff22cb456f1cca3ba24a9d6e41d9b1ad1478c568",
+        "input": "16519915900411b6020e567977b477766ebd74d09f2614db94fadcf56771d670",
+        "output": "5f395e724bdbf52b8e01d327b8039375bda67a230cb60e40ad3ac5f151a4d17c",
+        "rgba": "3f717bd7fbc9d7e9a5c0e1b4168b5d32ab1ae07c0c1e313b1630fa6d5ac8ffe5",
+        "state": "4ebc7f70707a492ad30a03a3aa657ec1d72fa52af5bf40aed7e02e2ef3ea56b1",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade169-shadow",
+        "id": "shadow",
+        "manifest": "df6a09bb0f254d2c51eea49071622b74ca4125605e0ac5b6847e026006e4ae57",
+        "input": "3d96475061588273e817b6df3c06c57cd825cfd2a84c1fd081d0a4f6a480893e",
+        "output": "7f988c1cefe308f9891ca71022fed1dd995eae90419526053e921a96a8fc21b1",
+        "rgba": "13e1576b9384d0fe9955ec7558e16b642ca6ceb54e16d563a831778e8654080e",
+        "state": "9a570fc7b1e3059008b4014fc9a28ca763dc75e6e95cd8fedd7a37f80cec471f",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade170-shadow",
+        "id": "shadow",
+        "manifest": "8b87bb3f78698131541996f9a028c5d4662a19bb04bf41d651c41a507508aa40",
+        "input": "3d96475061588273e817b6df3c06c57cd825cfd2a84c1fd081d0a4f6a480893e",
+        "output": "2823e744cfa0f99fd58f4673d86f6822c005402d7b4e878330ecd5bbc32921a3",
+        "rgba": "c9e64d40af79041e864314066c13620afe99d4ce70459793dae962c1dd282ec9",
+        "state": "25eefe0a03602256392127123a424d1d06f0c9a85f15f9bb4b7a2eb5b344f7d7",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade170-blind",
+        "id": "shadow",
+        "manifest": "436d9dd3110273022bd3554ebcca698d38ffaae727d0a97eba653b509f8790d5",
+        "input": "4714a2f2db84748b13e8da30f5cd89e47daab66e61a0709ca13fc50231c43c30",
+        "output": "e81cad892d4d3db9d68a4af736f2746b5c55c7819411fcad3089fcd814862096",
+        "rgba": "aee8fbddbd173ee058284adc43226d51886885d3699f59d534b9dac412f87c62",
+        "state": "8de40f9fda8de09519b727675535d68dfb417177a0d3b454e18fa12be5a3c8ee",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          600
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ]
+      },
+      {
+        "batch": "grade174-shadow",
+        "id": "shadow",
+        "manifest": "02897c1b1dc22cedfd9c702e38a5b107215997217259e0010fe63540ce4aa9c9",
+        "input": "3d96475061588273e817b6df3c06c57cd825cfd2a84c1fd081d0a4f6a480893e",
+        "output": "f107fd100fb864e1fef8e6cb2f08b52ac0fc85c7f48f51bf6256e436e3e438cd",
+        "rgba": "8945c8444fe159061d42f9db0e8acdd66c56af07737c7008377f347aa3ac159a",
+        "state": "1280f07ab2a807bde44780fddf18cbd94368155b901c20bad3f26a2b2829e1d0",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade177-shadow",
+        "id": "shadow",
+        "manifest": "0612f19b8564ff8ede174fd5a59c275cd9911294b155e5db8cb6584615b35d0b",
+        "input": "3d96475061588273e817b6df3c06c57cd825cfd2a84c1fd081d0a4f6a480893e",
+        "output": "0a33a4d5a15bfc8a5671788e6c1b47f55780cb383b7790acc33d1a0a0b486213",
+        "rgba": "75d60b8b4c95db03479c869ecd9e2add56561141be6a591a6dd441267f1434db",
+        "state": "bebb61d3279911d7a1eaba6d507504b12d5af3cd4dcb60f8eb91d6e8142d03b8",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade178-global",
+        "id": "solo",
+        "manifest": "e91ba062f7bd70d3fb25d985e4e4ca2eea62b29bf2d68833b1330ffe5b8fc3f5",
+        "input": "bfab50e87899f3b9c83ea811e879c7552f3871735385f0955ab3e06aa564f100",
+        "output": "842ced05ed283751da355c98cb1d23ddb68bc9908f3e650b2a840eacdb6611c8",
+        "rgba": "10f2ab7d3d91ed9b066affb2fe2a2ff808219e862bd54939dc41bb51643a3439",
+        "state": "4c7eb96d546a43dce24607ce763dfc2db0df803bdcf5a93983ba14f100fa3212",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade178-highlight",
+        "id": "solo",
+        "manifest": "b847c3ad239bc687d7ab3bc70f0103f4f14f3a8b5afd04b267e81a204b45a505",
+        "input": "bfab50e87899f3b9c83ea811e879c7552f3871735385f0955ab3e06aa564f100",
+        "output": "65babe1e1bd9edd39a551326c6deb1821d350624e4163f02c22229acb9931958",
+        "rgba": "6cd52b42787f3418fb89d4bc87abac34491ff9a4571196c22493e7dd16ed294e",
+        "state": "e9e9118332a27aaed21ae5d03b0a05534b960ea32a26d93aabe98de1bfaf27be",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade178-photo",
+        "id": "solo",
+        "manifest": "4159509ed2e003dc74a868aa831bb73019f43415a69708f08681efdbe787e297",
+        "input": "df416e179d60f1119d624a8826e8f56143691cd577c686093dadad1ee050f9fd",
+        "output": "56dd05f3ba7432ea1d4da2985e3a7f6b72bb4d200359dc4b658857bcb537f42d",
+        "rgba": "1dc4ad2e89dfe0b3ab705e0b721b6cecae6c49921b1def259d2868c2d33b0f5f",
+        "state": "f77aef7754f857a98ef01caa121fb82cd12de8d3fd28d7b2b9f2aaca539fad28",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          640
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ]
+      },
+      {
+        "batch": "grade179-cross",
+        "id": "solo",
+        "manifest": "c755de1dfd42ffb41fff7338305cdb18b337ec39507f400d2ddaf14058e31035",
+        "input": "bfab50e87899f3b9c83ea811e879c7552f3871735385f0955ab3e06aa564f100",
+        "output": "597f54150950af043cf4054031af7e127634b635d63ebfb651e099e838abd7a5",
+        "rgba": "82db21ae20f0f100f4455ab5bd27604f4293c3337aad4059e81eb374c436cc6b",
+        "state": "ff164eafed9274069001761dd6638506004b69d9ea80afe32914fa005067b1fc",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue151-A",
+        "id": "A",
+        "manifest": "70aab2072e4d947bb252b8f00f31b77e368e9656d0350ebef5de4e39bce935fc",
+        "input": "51ca54b26212124d4a9081acd3284f63704bf8b162b4fe1852655617cf2310a0",
+        "output": "3aed062bd27fa9ecba25bf5e992fbf0a70c02f3a02d4778e55df5dd3b5af8e5e",
+        "rgba": "bbf4844ebc887e4679cd8e117640309d963b98d39e24b5d4bded91032cc22ee1",
+        "state": "e4491447b2a30fe15c29645faf4bff59f64cb45181b18ba86a324f6be14eb109",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue151-B",
+        "id": "B",
+        "manifest": "cb64f1e9826204741bebf7ce1c0ad8ea0be72cd63f5807a651ce552bfc955dd3",
+        "input": "51ca54b26212124d4a9081acd3284f63704bf8b162b4fe1852655617cf2310a0",
+        "output": "7dcc78ce684759caa91028fd94fbec2052b60d7a85d0bdb575b068a1c4157056",
+        "rgba": "4b11e9977e2c4b47c019eaba8aef0a501855b7ef6aae731d6156cb590a4926ca",
+        "state": "e9af73b790fb4b313f427b9072583d791c94952062f0a380df6925020f1835b4",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue161-C",
+        "id": "C",
+        "manifest": "acd09ed7ef3f7824944a3804527e457524b59947d5d9aca8d2970562f70f07be",
+        "input": "35ded9406870108ad344890ce231a732ae2211e2aba1a322f3664864883bd8d8",
+        "output": "9298f27436aa51409cbc8c2238997cfe9e87d31e63e750733e10e9babd77e21e",
+        "rgba": "86c16566e1ed99c9517e2489455a910a29d7ce05bedb7b5b05fa4f36b48814b3",
+        "state": "483a7f6ae7e39bd0d0878f55d9bedbeed4fbaa667fcc4d110138f02c478722dd",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue161-D",
+        "id": "D",
+        "manifest": "25b0079ab3f23e81ee7c46cef6bf8c4bb1e4c888d0601b819e2dba1ddbf19e23",
+        "input": "35ded9406870108ad344890ce231a732ae2211e2aba1a322f3664864883bd8d8",
+        "output": "065828a22541c1ddfbf10cbc7233a1829fe50a3e4129ca16092de02a9137adce",
+        "rgba": "d5b160c362cd758d77e73afd93f17fe27745ac1ae66b36e2f8c264fa723067b8",
+        "state": "70735fe86751633d8c13164f37e076a62f78d347b1fa67c08a5f10995cd5d56a",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue169-C",
+        "id": "C",
+        "manifest": "d8f84014738634e5a5221b6c4cab6f735cf2a38efb87639a0d3d3ab77ba1194c",
+        "input": "2e1e362cb8f8c8c0343b6cdf41ed440c64b0014110555355a7cea8ca5694054f",
+        "output": "0e47afff267e581755aab24a1590ba5c1a8c707cb9cfbbf25112d9c3895bd636",
+        "rgba": "8c4d30ac92fd35a47822ff34f74c2a836bb729e138ec4b8dda9f40f70a1338b7",
+        "state": "6cb665643da44c109896ecf36765c59b07c658d58fcc3f676f84020f263e6c7c",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue169-D",
+        "id": "D",
+        "manifest": "6d94428ee7e57f636f94942a3ea29b516578519a5ed953746d244b94519cce7a",
+        "input": "2e1e362cb8f8c8c0343b6cdf41ed440c64b0014110555355a7cea8ca5694054f",
+        "output": "228d3c09d2edee726dd0d45205b116c728a4e2c3cb14bb89b53446a18e9d1fdc",
+        "rgba": "0eaf71a7ef644f9f4163a0d1e4bb60e7cb3672179cb19b6f5a8273680bd8bd01",
+        "state": "48bc91fa63388ec1a3d4da87508cfd4e2ec4ca3eeebbe7d8322818e30ea184ce",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue174-hsv100",
+        "id": "solo",
+        "manifest": "5d48acd1a2e155f5ff3dd410d165828aa51c5275f97e0efac813cccd6120dd59",
+        "input": "2e1e362cb8f8c8c0343b6cdf41ed440c64b0014110555355a7cea8ca5694054f",
+        "output": "534d7ff4583376a980f680a1d2d25a205684a19efd3c32be20b135b7a1501382",
+        "rgba": "bc061b0cf49b0ab42eeb517855eacf8ec8200bc6cfb0235274034a7aeff6fc32",
+        "state": "20946f2fda69443e89897b6a0af25f3c555f0eab93c47084049ae4c24345898b",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue174-hsv50",
+        "id": "solo",
+        "manifest": "fbd0f48d605291b930c97db102845efb5e61e131db7ee935bdfce19724b2b573",
+        "input": "2e1e362cb8f8c8c0343b6cdf41ed440c64b0014110555355a7cea8ca5694054f",
+        "output": "e9899b4340e79d748f80df7377e8097b894b20f5ddf131b7e223be589eb0817c",
+        "rgba": "ef1b95b27ca45b7d4bc3f9cca0594e91d07ef164c38a7dacddba562e272860ce",
+        "state": "6b255af50f833ffe8aaeaa6fb51a6a74721c47ee5b4303e877abc618bcf0309c",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue174-oklab50",
+        "id": "solo",
+        "manifest": "68bbd0725ab2cc598a0d926b9d9c9a4eabcd3fafcb707bd951db1070c7df208d",
+        "input": "2e1e362cb8f8c8c0343b6cdf41ed440c64b0014110555355a7cea8ca5694054f",
+        "output": "9250ed898297adec9a6acf3da2754aa92b52f95b95c35f5b0016db293ada44d1",
+        "rgba": "17471adf1ba12ded6771396ed15f1001aa681067eb3f1718861888785d473dde",
+        "state": "85ed2649f8aabd7bb31b7852b541b7d44b6be375a6dde6ef56da40a034c03d18",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue177-oklab100",
+        "id": "solo",
+        "manifest": "a0ee4d77185cb69f7ea7200d753bcd85988e8e8edcc20c5d8213b01542585ad2",
+        "input": "2e1e362cb8f8c8c0343b6cdf41ed440c64b0014110555355a7cea8ca5694054f",
+        "output": "662f3bb4d14eab206ba13ab7430b14ce7f485e84c0b0681c3d50770cac236bee",
+        "rgba": "83eca53e6d06c1088ab3cfd85449042115f086e33a36ab540e20157691aeb145",
+        "state": "89211ce464c20cab270535849635234ce6c80ddeb829c1fa790a57c419a39482",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue178-chart",
+        "id": "solo",
+        "manifest": "a76b942eb9d7944b72dbcbf1af2be6f603d0654162f87be26700e01f435eec8d",
+        "input": "bfab50e87899f3b9c83ea811e879c7552f3871735385f0955ab3e06aa564f100",
+        "output": "be14e48ed2cf6d8bf3ee27a97879b491e6c91f665fd7a56b1b7ce659853866a3",
+        "rgba": "88c8a9baf9727ec44ed2b46261c6a02e864c34e2880721f17ed3cc8c681d7790",
+        "state": "43547b47d3387d6bfe2d4317b3e474b9107e078f5de7950041f3014d3596954a",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue178-photo",
+        "id": "solo",
+        "manifest": "949d7c15e9794c04f869903e1387c46663e4c5c21349a65bd277a1d6f44ab4dd",
+        "input": "90ad680824f4dc940cac6259fe9640b384dee6291dbd6a32174f841232292bf6",
+        "output": "b0a49f06f4c59f46401b20354ee76e044f65458f3bef477cabd12bfd181e5f29",
+        "rgba": "b729562a561a962c9695833ab3b485fe797d05a6a3362ea5022340355ae66383",
+        "state": "4c33f7cd8b08d21f6fcfe90880615d38dbc5c2ff9d2043c4358b1ea6aa18d87d",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          640
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ]
+      },
+      {
+        "batch": "gate149-torn",
+        "id": "solo",
+        "manifest": "1f666ba73da353567fb766a4a8a3b45f84c0fbed46a1d04f2dc80ffa02fcd87a",
+        "input": "713106b086675c15a4a5d229d63ff396b52e87348167945ab2e619867f169e4f",
+        "output": "26261f2c33369a60821255f17b35702c44bb3b53fa56f80d37b1ea32675b0949",
+        "rgba": "524f6f30a6a821e4469da648087f8e7e132cfec53ab59cacb977aa22be2fa383",
+        "state": "f26d14a7df9b9a3a7fabdce5c7a1cccf8954da68ab497b19cc3035fdb8ae4e1a",
+        "frame": "0:00.3",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue179-base",
+        "id": "solo",
+        "manifest": "ae55bce640f8fa837e22ca473e85aab509b3ae807a9374a973c8004b9b30dae1",
+        "input": "b7af0627766edae8c2a0ab7971aa7526b3d589bc0fb07016e62b615d2fa4de6d",
+        "output": "93fe0a6a1437a450b3f684ca89fd3f46cba6f0ef5ceb8a026da80e9b68734049",
+        "rgba": "baf5edc550c60f1aa2216e119336583e5b862a2e8decdbdb898171c8f34884d7",
+        "state": "ff4d93ca9ef29a63f745b88bc1495fb01856383ac29a619abc48aaf86b5769ae",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue179-hsv",
+        "id": "solo",
+        "manifest": "dc6a6dbb75c4c0a4429967ac9164f942cd8f32d51ae204420635936553466a20",
+        "input": "b7af0627766edae8c2a0ab7971aa7526b3d589bc0fb07016e62b615d2fa4de6d",
+        "output": "bf2c85ea631642f9bc22fe79ae0019c52f223245d56474cb2d0644f19ca8bf86",
+        "rgba": "74576526c6109d0cbce3d87518e3b8193fc3c02c8ddf0322cc9d6699155bb91a",
+        "state": "78dee560c6c331becdd0151d7f3ac3f4c8fad501dcec71dbd5cf82e98745e3db",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue179-lsoft",
+        "id": "solo",
+        "manifest": "bdf53a0e75c9cda7a2d83c63f9e8336f7eabf5626089231c8b85f05a5b28a7ca",
+        "input": "b7af0627766edae8c2a0ab7971aa7526b3d589bc0fb07016e62b615d2fa4de6d",
+        "output": "3ca8ed2bf5c764f813bf657dd540be57c89aa3cd44c5d979657d177cbf2c592d",
+        "rgba": "809b7bf6345f18bdaf1f3a0219b5c2c66d7c8f463abd85e9ffd872ccf48558c9",
+        "state": "e22bea2a74e880bae8e9e7699743d17634b938257dcd9377d95edbb136419bf6",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue179-rotate",
+        "id": "solo",
+        "manifest": "61536ef10e5f65d8d4bc879eda220769ff9d1a6ed5d24c44a82ae7f86890e64d",
+        "input": "b7af0627766edae8c2a0ab7971aa7526b3d589bc0fb07016e62b615d2fa4de6d",
+        "output": "c19a8e50298490103d2d0898b141b9f2325cf949a35b35557d0a0c8eb057f833",
+        "rgba": "e0d9a049d516b9c6a458bef29cf1e514ad929092660d387c38dad21f5859d460",
+        "state": "8b67a9826c32424454037266690ad908e836ccbad8a65aca4313f46a59db72ef",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue179-rotateSoft",
+        "id": "solo",
+        "manifest": "f7c0e0ccdef9b49a3007cd21707eaf10500258016f37ca8cd004a3b77fe252b5",
+        "input": "b7af0627766edae8c2a0ab7971aa7526b3d589bc0fb07016e62b615d2fa4de6d",
+        "output": "6417574ffe61132f91af44b1c855c252d03977238e09a14dcf29b50e4456d234",
+        "rgba": "f1d678e18ec043363a4a1b5ea63b8a4e9dbc758683496234957232694d032faa",
+        "state": "476f46f8747b995e3b7f27475b603368d57e5d00582bcb354995762f1356d5a0",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "hue179-rotateHSV",
+        "id": "solo",
+        "manifest": "e213f58c4df9d9743b91bffffb4f63f205e28bad5aba942edd04d9fa2a6c9d7d",
+        "input": "b7af0627766edae8c2a0ab7971aa7526b3d589bc0fb07016e62b615d2fa4de6d",
+        "output": "3a1560f30df1a9c5a6726f854fc4c97e76c1079e12dbaae03efffcf6062044c2",
+        "rgba": "73c8346a53c2d6c722535035c8cf9e763c8f1add0c710f8178280846bf3b4348",
+        "state": "1096afa37f22bbfbf8f57ac216ddaa128e982a159d9a5b43049a4048d17dc918",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          320
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ]
+      },
+      {
+        "batch": "grade179-photo",
+        "id": "solo",
+        "manifest": "6eb69d11b188f45b8aecea6175ab58d73ab307a63627985a40e1702d56e4905d",
+        "input": "3ab8877c1d3a27c24d4c6f719e7b0abc5aa2eb2e1115a317138839d731c9c571",
+        "output": "f8b5b8d41fe667010893841363fdaae748d825a702c7a94fb47a2de942178fb1",
+        "rgba": "162495ff421d0f3f6b21144155cf331d5c149e77a000883138ad60cb48e1a3be",
+        "state": "a606e856776f217516eafcf5e603673ed2f513ab4f3db0184918cf80fcbec266",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          640
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ]
+      },
+      {
+        "batch": "hue179-HSVWheelPhoto",
+        "id": "solo",
+        "manifest": "6e3272dc90fd058340277099fb9dd1df08e8ac269ac29739bf67b5041c273c8d",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "7cf592a9572b469ad6960fc46a245b9a73d7b0ccd06ecffb512ecc9f6d66a390",
+        "rgba": "d40126b48bb2f2a4d1cf9c37d74ed020843265dd89054b5d3f1d5cb51119cd0d",
+        "state": "6cb01b2badc2ef3da1c50d2335ab6c58566101a433a847c94a5d448205cb937a",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          640
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ]
+      },
+      {
+        "batch": "hue179-OKLABPhoto",
+        "id": "solo",
+        "manifest": "d857a76f50900b669b838173fd3f402ee660d23810274b8527b77e08768e4f35",
+        "input": "90ad680824f4dc940cac6259fe9640b384dee6291dbd6a32174f841232292bf6",
+        "output": "9cc35f5b89c4d7d2101ccb0c533b99bb72967e2db0f3e64c1ef26f05d4cb7582",
+        "rgba": "34f89dadd0bd995410296be83cf797ae8c477cd8a6d3e2ec540513fdb93cb92a",
+        "state": "eea8f58bcbfed24211ab9e50a83f71892bae42cf55fd07b00fd5189018a3d6ba",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "dimensions": [
+          480,
+          640
+        ],
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ]
+      },
+      {
+        "batch": "stock167-full-15",
+        "id": "15-prefix6-photo",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "de5ef16978deaacc5d03668c501b22d91b9f13330ee2b65d802e89b82bb71d5a",
+        "manifest": "3512f77e9757cc432929210d5b955bb4ee44eca1e2e3185d0e4475c5c4e7614a",
+        "state": "c2bbd620300a2fd1dda363de1b00b869a954367b796341da18fc2caeeebbb389",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "0f39816f65e9fdac57618486e8b6813309325e23126de133756c837c67c2058d"
+      },
+      {
+        "batch": "stock167-full-15",
+        "id": "15-prefix7-photo",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "615e3490cbaa99e93ca2612aef14f021dccbd6194b38ffc2431e07fe8f0219c5",
+        "manifest": "3512f77e9757cc432929210d5b955bb4ee44eca1e2e3185d0e4475c5c4e7614a",
+        "state": "8cb94cb452dab3ed62887125a24222f2a0fb49594b475a82ece678c0269cb73d",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "034b240c8ce29e9584e5d373f7836207bcbb4483f73aa6993bddce48557680a3"
+      }
+    ],
+    "ms": 4067.367375
+  },
+  "consumers": {
+    "freshChanges": [
+      "preset:polaroid transfer",
+      "preset:torn photo",
+      "preset:riso print",
+      "preset:y2k flash",
+      "preset:y2k ghost glow",
+      "preset:y2k summer",
+      "preset:euphoria",
+      "preset:fight club",
+      "preset:kill bill",
+      "preset:twin peaks",
+      "preset:backrooms",
+      "preset:fallen angels",
+      "preset:twilight",
+      "preset:emulsion lift",
+      "preset:old tape",
+      "preset:cyberpunk",
+      "preset:acid dream",
+      "preset:washed green",
+      "preset:heatwave",
+      "preset:handheld portra",
+      "preset:kitsch",
+      "preset:old editorial",
+      "preset:blue steel",
+      "preset:slow shutter",
+      "preset:light streaks",
+      "preset:sepia",
+      "preset:icy tones"
+    ],
+    "baseline": "4c1071b791af611965c426dab32e28779348312c",
+    "stocks": 89,
+    "output": [
+      {
+        "ref": "preset:polaroid transfer",
+        "slots": [
+          "s2d36ee9f0f1a"
+        ],
+        "cases": [
+          {
+            "old": "7ec73e7f8c928ab831e754ccc5d13a284bb9103ac72be1efb7f2daa9fc4cd0a6",
+            "fresh": "635f1c024f94239bb3e9ef6a36b703b13b9c79ecf79d2c5453f40cb51fde2154"
+          },
+          {
+            "old": "ff6932fb5b853ac255a4aeef34a2c7bef17e29708620add70179621cf9f5d723",
+            "fresh": "ca1fb25e0c3f638e5f848824d75ab4ad891d33883b48f48900f85cae8c2de099"
+          },
+          {
+            "old": "e17da97576020549684f48a7a5a0f9e5681a263e1fc5dc7e082a2440cf03e9d7",
+            "fresh": "1f13634cf1c37dd96f8d6c8fe167318e7409a8d6c0842ac432f8da2d48223945"
+          }
+        ]
+      },
+      {
+        "ref": "preset:echo",
+        "slots": [],
+        "cases": [
+          {
+            "old": "75f87e6338f4aba295137c1160ddaae72d705217b6b93b3dbaed57c77888099a",
+            "fresh": "75f87e6338f4aba295137c1160ddaae72d705217b6b93b3dbaed57c77888099a"
+          },
+          {
+            "old": "f162843df9973ae2021e5b0b7e1fbb4cc6c9ef22261e96dd0a5d0dfd622f8aec",
+            "fresh": "f162843df9973ae2021e5b0b7e1fbb4cc6c9ef22261e96dd0a5d0dfd622f8aec"
+          },
+          {
+            "old": "5550a167277a2bb88e875a4d28b356233efa70fe17222a5c046395c32e46431a",
+            "fresh": "5550a167277a2bb88e875a4d28b356233efa70fe17222a5c046395c32e46431a"
+          }
+        ]
+      },
+      {
+        "ref": "preset:paper towel print",
+        "slots": [],
+        "cases": [
+          {
+            "old": "47066080aa5670acc0a8c1e99d557a64068209ef2c4ae87408367fd52acebc69",
+            "fresh": "47066080aa5670acc0a8c1e99d557a64068209ef2c4ae87408367fd52acebc69"
+          },
+          {
+            "old": "4ff11415043e231bdd157921e576306ab90d9a594f8a7faac5f59f622550912b",
+            "fresh": "4ff11415043e231bdd157921e576306ab90d9a594f8a7faac5f59f622550912b"
+          },
+          {
+            "old": "c49e6f0f533fffbc2a972948d9ef9f24fdcd6ade56484fe3b667b9acf67403a7",
+            "fresh": "c49e6f0f533fffbc2a972948d9ef9f24fdcd6ade56484fe3b667b9acf67403a7"
+          }
+        ]
+      },
+      {
+        "ref": "preset:torn photo",
+        "slots": [
+          "s84c0522bba0e"
+        ],
+        "cases": [
+          {
+            "old": "4ed2a25e18c5547a55590a265622721adf4735ab5f8a791636e3b44f133b2dfe",
+            "fresh": "283125339547fde5519be48e2bc0827d9420503ae6d1c284109b3ef475592779"
+          },
+          {
+            "old": "e48ea228fbe7b7dd7b1e59ed07f98cb6cd06fa2669361e3ea84a4f3f63e686bd",
+            "fresh": "2a8e48c4b6a80de11d536e18a97c589110c387ed61a42028b01de2a38670d210"
+          },
+          {
+            "old": "cacf845115d4b12db3069c3db255d4ad7194daff974fa7b7b63dd22a666c8baf",
+            "fresh": "d9fcbe47f22da7bb3ee9789bf68d451dc14757b8dc3781dc68112a9c657ad424"
+          }
+        ]
+      },
+      {
+        "ref": "preset:faded copy",
+        "slots": [],
+        "cases": [
+          {
+            "old": "333e57319d13deeba302e6a04b0b0c6af1ffcae168cdc8a51e59463ba7f9bccf",
+            "fresh": "333e57319d13deeba302e6a04b0b0c6af1ffcae168cdc8a51e59463ba7f9bccf"
+          },
+          {
+            "old": "f307b28246c50226d259e34b8df02a042c076d65fdb2100bca8e8167134cfd15",
+            "fresh": "f307b28246c50226d259e34b8df02a042c076d65fdb2100bca8e8167134cfd15"
+          },
+          {
+            "old": "b2c957c9f07a27b8272d0bf415d98dd8724de9bed4127d8ba0286b160c853ba1",
+            "fresh": "b2c957c9f07a27b8272d0bf415d98dd8724de9bed4127d8ba0286b160c853ba1"
+          }
+        ]
+      },
+      {
+        "ref": "preset:riso print",
+        "slots": [
+          "s13b3b7ff5bcb"
+        ],
+        "cases": [
+          {
+            "old": "8b66537153fbbf6ef6d24d56992b0e83acf9e1983498a102ee8c005df9f7acea",
+            "fresh": "35e727e99d22215ec627804040dfb5d85e5f7ad9c3b7e8716ba54cd0a2fc2017"
+          },
+          {
+            "old": "a9453ff8334e71bf6fbbd2ad52f5fb184f6f9c02b2ba7020c35caf9b646c499a",
+            "fresh": "a0d456f36b388a7ecf11a06ec0c5aaf5c95946cda56336cf3476084571445fae"
+          },
+          {
+            "old": "3317f285381e21714d8ad703deac8d4bb1c547130363684862b583d2cfebbe8c",
+            "fresh": "37b4f08659b129b0e178433e70fd74a87f2c0035f0da9f8cdfe471d25c1625fb"
+          }
+        ]
+      },
+      {
+        "ref": "preset:pink paint brush",
+        "slots": [],
+        "cases": [
+          {
+            "old": "5fa663b248f1d245dc9dd1587e6e3d4804970c8e6ff865332e817fa690d70aee",
+            "fresh": "5fa663b248f1d245dc9dd1587e6e3d4804970c8e6ff865332e817fa690d70aee"
+          },
+          {
+            "old": "47017b57511ad2b857a681b6897041e637959b2127da19164df837228a99ee80",
+            "fresh": "47017b57511ad2b857a681b6897041e637959b2127da19164df837228a99ee80"
+          },
+          {
+            "old": "b4d07f899bea9c52dfafc59cf1ddade0e7a4f3ae2bfb35f5d78d3007855f4d6a",
+            "fresh": "b4d07f899bea9c52dfafc59cf1ddade0e7a4f3ae2bfb35f5d78d3007855f4d6a"
+          }
+        ]
+      },
+      {
+        "ref": "preset:pastel",
+        "slots": [],
+        "cases": [
+          {
+            "old": "b52e94488b3568a8b08c296a05ab7c37836546e0fb729f803d968e736b91286e",
+            "fresh": "b52e94488b3568a8b08c296a05ab7c37836546e0fb729f803d968e736b91286e"
+          },
+          {
+            "old": "9ee3d02dcc97e2ca37e85222ad3b41ef04cc087aba998a2d34fc8cf07fc448ea",
+            "fresh": "9ee3d02dcc97e2ca37e85222ad3b41ef04cc087aba998a2d34fc8cf07fc448ea"
+          },
+          {
+            "old": "9bdbef6a67bf0c55b5dc3fbbfe88ff769503983d860a8171a161fb764f4deda9",
+            "fresh": "9bdbef6a67bf0c55b5dc3fbbfe88ff769503983d860a8171a161fb764f4deda9"
+          }
+        ]
+      },
+      {
+        "ref": "preset:y2k flash",
+        "slots": [
+          "s610dbe2759a3",
+          "s38502995c197"
+        ],
+        "cases": [
+          {
+            "old": "fdeb7901be84937d2cf04a713c7e1205a3bfb45d81cba6bd12a3f5b237334afc",
+            "fresh": "b9c5a6230297b5f0a56d55dd8af39aa0b22d7ed5fde84f360ae66e087b6b486b"
+          },
+          {
+            "old": "2639d0fa93d2d085411815f97751b7ac699df6769894c4960b03fc85057236b5",
+            "fresh": "15291139c8e726f3c94df7dd8c39077eaf639c3512e834af2d837db4a74a1e3c"
+          },
+          {
+            "old": "e270954e8013a5fa5d4b1732ecfc6fe5e6290fe768c78446b7dcb9a1182b5d06",
+            "fresh": "9463974da7f456b9202cced93bcd60f7bf97d104948bbf5e6d615d8a878013de"
+          }
+        ]
+      },
+      {
+        "ref": "preset:y2k ghost glow",
+        "slots": [
+          "sb8802f5dab16"
+        ],
+        "cases": [
+          {
+            "old": "304f29d0b929ee7f97d9feb164423fe12270b8dbfa3f0add7a653f30f6a615c1",
+            "fresh": "b3684584cb9ddabcc70d118a971aaece6ab5cbfaee1d432d1e8c41e6a2cd7a0d"
+          },
+          {
+            "old": "7765e46565147680e2c063024f8c19dde2f1093e138f748241e78ed0800ca1c5",
+            "fresh": "094f2b1fdeb309d942cd4a79befe3d984e58ec475f7affd5d0689faf5f5db442"
+          },
+          {
+            "old": "5f0af87d40752a935ec49255d406bcd8ea3ee7935f52ae2421d69fcedafd892e",
+            "fresh": "6224685e048a29d13d3917ed2cf57320e1f8ffc9532a3b0e29a644e689b4d436"
+          }
+        ]
+      },
+      {
+        "ref": "preset:y2k street",
+        "slots": [
+          "sd20fbc2d11a1"
+        ],
+        "cases": [
+          {
+            "old": "8c60e92c193ae1db4d0a10010138ec0b99f8edddaa283a10ad75c86da5c1294b",
+            "fresh": "8c60e92c193ae1db4d0a10010138ec0b99f8edddaa283a10ad75c86da5c1294b"
+          },
+          {
+            "old": "529cda561a0adc88045fdd97ebf441661f98d390bf612464fe934d9fca3ba05a",
+            "fresh": "529cda561a0adc88045fdd97ebf441661f98d390bf612464fe934d9fca3ba05a"
+          },
+          {
+            "old": "d7d2cf5ded6b2e7d459496368498f558d7c11df2c03839f055db27cf9cf1c7a8",
+            "fresh": "d7d2cf5ded6b2e7d459496368498f558d7c11df2c03839f055db27cf9cf1c7a8"
+          }
+        ]
+      },
+      {
+        "ref": "preset:y2k summer",
+        "slots": [
+          "s3f4b2e6bbc82",
+          "s8a91ed9449cb"
+        ],
+        "cases": [
+          {
+            "old": "563be4ffcf4ea6724ff1db0162c8fb09ed999da65d5fed30823e060840e96085",
+            "fresh": "89392bdf8dc893af6a42c52cf84553a51a27275e335773e3a79eb088ad5141fa"
+          },
+          {
+            "old": "18911c2c591314b01669e6794ffe107565ae86c4e1c58ae263df44260950aa4c",
+            "fresh": "7093bab47146bdd4d616bcf8ee9f54c56025652c136c596f97b4cab1f8e8f3f9"
+          },
+          {
+            "old": "803a5611978d727ccd67ab98f5b197be57734b233b500bd3152c685efdb691de",
+            "fresh": "8db21756056ba67e8bc5284ecd68ab60de18068412f9539da82b40a315d0eb46"
+          }
+        ]
+      },
+      {
+        "ref": "preset:gameboy camera",
+        "slots": [],
+        "cases": [
+          {
+            "old": "b40cc3cf56c75f8e212865b5031b5ce3678859cc91939a741707e4119af9fa5f",
+            "fresh": "b40cc3cf56c75f8e212865b5031b5ce3678859cc91939a741707e4119af9fa5f"
+          },
+          {
+            "old": "9d3db1135a027bf3d9822d1407a2666246698a5cb64acb26bbc70d4ecca44968",
+            "fresh": "9d3db1135a027bf3d9822d1407a2666246698a5cb64acb26bbc70d4ecca44968"
+          },
+          {
+            "old": "1c0c180137c01585c1126cedefc632f263c12afcf1c126163ea0e09d540eaebb",
+            "fresh": "1c0c180137c01585c1126cedefc632f263c12afcf1c126163ea0e09d540eaebb"
+          }
+        ]
+      },
+      {
+        "ref": "preset:euphoria",
+        "slots": [
+          "s672de211f502"
+        ],
+        "cases": [
+          {
+            "old": "b24dc4d8908a81e6df03e395b44973080ef36705d2880d86f10143e7889f14a7",
+            "fresh": "44d3619467911bb2b7e4c02c88348031f202132abccc2bc7e014e5983d71d578"
+          },
+          {
+            "old": "f1ee1f05a3d99087e796740f7a9b740785ad515d087f0c94ececb8afac4d758e",
+            "fresh": "72b34f840b890dea66c5bd5d82f1f95793a91f10289bfcf0180b75d8297d9370"
+          },
+          {
+            "old": "c1c660ad51bdba3a1300e06924561d83df1b07945ebec9570dcdd2a05f35799c",
+            "fresh": "3213feb43a3e01c18b8021075ae6cb1eb6b6e2df454a9e07aeea92857bf0a4f8"
+          }
+        ]
+      },
+      {
+        "ref": "preset:fight club",
+        "slots": [
+          "s777067afae11"
+        ],
+        "cases": [
+          {
+            "old": "5f067998e755e91607399e5a0ec3ebfefa45617d269cfb8aa25b5da24f49087d",
+            "fresh": "08d79518b5fd70996783686a6a3615ce1c9d82db2448a26bbda3fe2a6ba34de4"
+          },
+          {
+            "old": "0a4c57c85e182f69eea26bcde46f65ab62a256c398f51bc25ddbc2c2a74cc64a",
+            "fresh": "c2d7f2c1458069fc6c4951dffc500532dd43dec45dcaa097c24074fa33ba2394"
+          },
+          {
+            "old": "d070e700f013088b6db5f54331bf15caab989decba363901d972f0e12515d0a0",
+            "fresh": "3245f3e60064767a28e6dd6bd2350213392570c7cfebf33092576f8d23b5340e"
+          }
+        ]
+      },
+      {
+        "ref": "preset:kill bill",
+        "slots": [
+          "sa615e5d575c5"
+        ],
+        "cases": [
+          {
+            "old": "42af18d280ec56457f97f81229f5bec4e0c0d425405c6097b570122c706962dc",
+            "fresh": "0968fb8eaa2ad63ea2510ef018ede441a2bc97492cf5a8576a07cd134331d667"
+          },
+          {
+            "old": "f492fa983d0feed99ef4d1801477356712e3adfc78c21166d5c2a29029a4c3fc",
+            "fresh": "9334c23d3f9c5595b9af50ae3420da60c73e670f040a3910900d208973ee3367"
+          },
+          {
+            "old": "f0c74390e7edcfab5ba3bbb1b380a9bd08518dc358e41c7abbedf0274827d213",
+            "fresh": "29ab95d7e94073930f9c816f2470dc9d70ea93de14a36ceb121fa92452f616cb"
+          }
+        ]
+      },
+      {
+        "ref": "preset:twin peaks",
+        "slots": [
+          "s94d9c3c723a2"
+        ],
+        "cases": [
+          {
+            "old": "5356edc3b9dee3fbcd5b6d72d726070a45ed105aa747148c5222f3d97acb33a5",
+            "fresh": "6f56ab889e4c1eeae0c3e92d2e703da420b1e06fdf323e6c94bf0e737e582bb4"
+          },
+          {
+            "old": "b72faa2d67c9a0ae76f0006fa262ff73e44ed5ea7de4a1462d07ed5540a1bd09",
+            "fresh": "a376e8caa6d97abea588b09bfaf80aa844adc1f07984c468fb1109b359351627"
+          },
+          {
+            "old": "1cff765628a6b618a9e0c13a5dbdebc44d2b1f6166590f4d783f070bd507c43b",
+            "fresh": "a2613373fb0d81f0a94081f9c76fcc5730d0a5b4a3148fd03d7ad0ff3d3ff09b"
+          }
+        ]
+      },
+      {
+        "ref": "preset:backrooms",
+        "slots": [
+          "s673799837880"
+        ],
+        "cases": [
+          {
+            "old": "b03ebd83d3f4ee5ba1c1a7c2f67b0f024dea4aec2fa376c1a39ed9bf9aefe7df",
+            "fresh": "90c616e9edf60f2c8a02346ef080551f902dee4a6123cd7f30ab18a4a8a7fe08"
+          },
+          {
+            "old": "e8dbdafe1e2489667dca91a17e471853560f80e26c892b8e06b13e351969ea4f",
+            "fresh": "e0bcf4f35d2fb85d5ff43621a82b4558d6734fd9f91341952c15ee2109d46de0"
+          },
+          {
+            "old": "74b97ca2ae632e243360db3bb363e0a9152e8e1f27a4b327cdd7d91f0df45a19",
+            "fresh": "5a1c1b6663b7c9cc12777ab6983f3acfdca28a60a85189f03e17a087f82c30ef"
+          }
+        ]
+      },
+      {
+        "ref": "preset:fallen angels",
+        "slots": [
+          "s02037d8994be"
+        ],
+        "cases": [
+          {
+            "old": "be373d3f30f1788c5b886e5d400ab365729fe4d1556b7165c8a00906ff583402",
+            "fresh": "87818ed80be5cb525d9f3e61c7f78e1eae15403c7c170e9264d87d6d6bb05a3c"
+          },
+          {
+            "old": "e80daf309459f436088071e72262f743db78b32e699e8dae02b674b144bfb5e6",
+            "fresh": "e75506a656d3fdf2355bd1b228cb995f3828b991bb663c31b8ad28e925da12ba"
+          },
+          {
+            "old": "69f3941cf4ed33e500eb0976886cf43401333d9399141a947b5ff7777ebb6fd7",
+            "fresh": "94bcedf4a578f6cd2920a15457d1f6a73f08bf19eb5774ae6349d47de4fc4a77"
+          }
+        ]
+      },
+      {
+        "ref": "preset:twilight",
+        "slots": [
+          "sf2a06650ea7d"
+        ],
+        "cases": [
+          {
+            "old": "c9fd8feb7fc18bc790c39ba208367da3c9b032d899f6ed46f92a042126abe19c",
+            "fresh": "e4a26c762d0a17d4a6662b8562f6b135e671987e0f0553aa32e2cc97802627ae"
+          },
+          {
+            "old": "cbc9c70fe84677bdc3495572521a3dfb0cf6507ee9cf50fc54faf2551ce1a37e",
+            "fresh": "9fab09765e18dfe83c4c7386f6dfd882a6367e218be3f1e2b452bdb6a291ab21"
+          },
+          {
+            "old": "cc048ea6e18a66d453b88057a58707bbafece17e96d18bef4dede87b3243cb49",
+            "fresh": "ce76286953e0589004db1324ecfb01b36ff46bafc13ea910a62cd447f598e00b"
+          }
+        ]
+      },
+      {
+        "ref": "preset:emulsion lift",
+        "slots": [
+          "sb4116d4b6f7f"
+        ],
+        "cases": [
+          {
+            "old": "60953c347ae7b0ca08531ff8fdf2d869ec80fec3b541a6bb739c7599eafde5e6",
+            "fresh": "b680bd9564166d3534bc2b12c821b6e89d64a1d482d2e47d95db2e084e7b42a3"
+          },
+          {
+            "old": "fb183b1f18e9fef9fa9fe1b3c4fbd2f7e914f75cf0453962230054e82a1922a7",
+            "fresh": "5f37816b913b23394b2f40c2eb7fe963a8a601b6d692e8a20afab71dbe562bef"
+          },
+          {
+            "old": "ec24d84235fd1a83a98a08a1068921712701f35d1c5ffb4088ba7d116a97dc5b",
+            "fresh": "693dfbdd46e0331fc067dde9ff52c27c18edd8bcccc2385c7ab21407f6fd7573"
+          }
+        ]
+      },
+      {
+        "ref": "preset:teal and peach",
+        "slots": [],
+        "cases": [
+          {
+            "old": "088946547831c878e9c6b787e0a67f3cdb90071e7e1028b652ce26ee3aa69972",
+            "fresh": "088946547831c878e9c6b787e0a67f3cdb90071e7e1028b652ce26ee3aa69972"
+          },
+          {
+            "old": "fbe7a1973bba3279fbcfc5c7973ac42ebdc8811beb6c64621e09211ba0d7542e",
+            "fresh": "fbe7a1973bba3279fbcfc5c7973ac42ebdc8811beb6c64621e09211ba0d7542e"
+          },
+          {
+            "old": "455fe6ef7e5f06240bf6103d583654a16353e35e5d00c35af4aeb957a065e29e",
+            "fresh": "455fe6ef7e5f06240bf6103d583654a16353e35e5d00c35af4aeb957a065e29e"
+          }
+        ]
+      },
+      {
+        "ref": "preset:old tape",
+        "slots": [
+          "s69f67ab7e491"
+        ],
+        "cases": [
+          {
+            "old": "7d09572ca6dce76b1e5c06c175cfa93a4b8c65bacfb991f9c2d2db5262327a26",
+            "fresh": "a780f6a60e8ff2c8db38dcf08677eee68a568ab74560090a01c2dcf3a5dbf1d7"
+          },
+          {
+            "old": "57b55a985ca1fa6c9f78f4812b1d9670b53ddd26b9cefd948ec9d25424fac307",
+            "fresh": "3444d607dc43845f57bf6a4a93268c4af2acea243597450aab0c1f78c3ff23b3"
+          },
+          {
+            "old": "cf5d2fef1344a7e3eedf32286d556699df96b108ad16d89bd97944ce45cea5d3",
+            "fresh": "575fe9363709a24618e5b0075cc8cfbe6100bf481b6b3901c30c1b6488f91331"
+          }
+        ]
+      },
+      {
+        "ref": "preset:cyberpunk",
+        "slots": [
+          "sfb5c9014cac7"
+        ],
+        "cases": [
+          {
+            "old": "0a975a2804232d6795431c4a9abe2089780914d4d41162761a7e87891d6d60cb",
+            "fresh": "9e1b515e902f3778c814e3fb9e6dd11880c7e85d350c0df6485831bc214670e1"
+          },
+          {
+            "old": "740a894dbb328d81a9c335c4859e332a6cb178ab24b7fad1e14b6588d02e5b38",
+            "fresh": "471b91161a7bce297147a4be74b96c8e1a04367ac21a33a5b460e3d8df83a0cc"
+          },
+          {
+            "old": "989ca0a081c26d2fb76201338e8c3b9833bffa161725397bd1bb7f83070d923b",
+            "fresh": "2772946e3416851f7dd52683a5af351c2db26f54bad79412ebb5aa8dcd072ad0"
+          }
+        ]
+      },
+      {
+        "ref": "preset:acid dream",
+        "slots": [
+          "s6654ba42bc2a"
+        ],
+        "cases": [
+          {
+            "old": "79456835450f0d5f25864bbe52ba06d3c8b0b3562e5cd441b120d6a93a5ebb77",
+            "fresh": "d2ff2118709c35fc9aae45057010115a652881c671a7abbabb7665b638431f5e"
+          },
+          {
+            "old": "79b7b44435d41f95996f1c701a30c1d43d7295c91bce62b9342357b96010c4b2",
+            "fresh": "6aeab0d14daf884d423cbf79af355fb3b3ceb4af71bf77d31f736aca92074323"
+          },
+          {
+            "old": "a33668467e36dfc3d3f15a2e965e262a83bca1c6a64e7eee0d1949ec33fce2da",
+            "fresh": "9c825bc8e29c2825e800625d3300f897466c0aa627419c72f5757107f3a25fe8"
+          }
+        ]
+      },
+      {
+        "ref": "preset:washed green",
+        "slots": [
+          "sa6ee6bc60aa9"
+        ],
+        "cases": [
+          {
+            "old": "4662ddeda90a7b033cf9b89713c1ff89e018f2fcd0dcfa0f89c93acf8955334d",
+            "fresh": "89cda6a4fb1925020b0d901a2aa00942255a4df837c2c3ba76edc3f3fced9499"
+          },
+          {
+            "old": "2fa6a9ef72382be38e060a9de2eb27e31782a3c875787945ae2cbb5f0563b8cd",
+            "fresh": "dd0ed26beb7b714184f502ada01717486897e954ee402d26da4142d01b8bd8c4"
+          },
+          {
+            "old": "431ab52fe1afbcc93059a4202cc81e3fa56fd17dd6900e10fef4bdf1639d1e24",
+            "fresh": "e19e5e92635eb64a0c80a6a6e27d8e379bce5254913828bdc0e46dab2a816436"
+          }
+        ]
+      },
+      {
+        "ref": "preset:heatwave",
+        "slots": [
+          "sfec818ed939c"
+        ],
+        "cases": [
+          {
+            "old": "92fdcb3a3e0b25b4327da1320fafe1ed1d40be9adbd8d84a6edaa53e308d291c",
+            "fresh": "d7eb782ef645b5189959d77837e38f354efb4e49a19dfee8185ba4486b330773"
+          },
+          {
+            "old": "4a62704018203748a124079ab844da7fc8c2aa2b0b88d326cd35ef5f24c5b434",
+            "fresh": "ecba85ce5d16933dda30ea87702a57f3fc0715ac6ac37f01b933317bad0a879e"
+          },
+          {
+            "old": "e0a3ce0e50e6af6e0fd9a26dff037007d2eb3a7b4e762d179b0b1ba35bde391e",
+            "fresh": "d4863665d6b51e1e34d222533a9758e22ba4ca9e11e71a67b3b9f9fd9091726d"
+          }
+        ]
+      },
+      {
+        "ref": "preset:polaroid 600",
+        "slots": [],
+        "cases": [
+          {
+            "old": "5e334a48bfd26e2c8d1abc4c240138beae0f42a42cd92186cd5680da0c9520d6",
+            "fresh": "5e334a48bfd26e2c8d1abc4c240138beae0f42a42cd92186cd5680da0c9520d6"
+          },
+          {
+            "old": "6dd76e03b7ad0fdd52bc5c917bd64018ca97e2e14fda27d6d777b76e17628fa1",
+            "fresh": "6dd76e03b7ad0fdd52bc5c917bd64018ca97e2e14fda27d6d777b76e17628fa1"
+          },
+          {
+            "old": "430b9124d486b1ab1bc0bd293beeee50f34d924f6a2c4ea3d52c55e9e5e9c3e2",
+            "fresh": "430b9124d486b1ab1bc0bd293beeee50f34d924f6a2c4ea3d52c55e9e5e9c3e2"
+          }
+        ]
+      },
+      {
+        "ref": "preset:handheld portra",
+        "slots": [
+          "sed2558094c69",
+          "s5df1bd3c7181"
+        ],
+        "cases": [
+          {
+            "old": "71092494e73b6d4d1f7e272a7eddbf8f338b6821853304053680d094c9814bae",
+            "fresh": "39a4cb7f1ed93e02b9870cc5252cc407e81579fec8a194d4c7508ceb413f861c"
+          },
+          {
+            "old": "80baea0e71ccfadde99c9968fcaa3c7b78067ee37ef70b9809f02daf11ea3d2e",
+            "fresh": "6214a0adb47caebfe6fcef07e21582a503c858532c2168eed4c4ef098bcbc59e"
+          },
+          {
+            "old": "48190f70baddccbdd37c29d070ee5040e18093945e7d0e17c93dec47f4670021",
+            "fresh": "8663bbefdeb33906e0970e1fe99d5e0fcbf4605895a70ac82cf04a58ff260b19"
+          }
+        ]
+      },
+      {
+        "ref": "preset:kitsch",
+        "slots": [
+          "sa38b4a7136a0",
+          "s779086dc46e9"
+        ],
+        "cases": [
+          {
+            "old": "870686955e853a3c1461d1fed318d8a9e37590a76f4701d07f7bc7494d1d098a",
+            "fresh": "4ecea0a675961027c0cf327c3eeeb4caf3dd15239551973b930395d2cbed72d3"
+          },
+          {
+            "old": "a835cb6085d9bf9bde3aa75387b4ab504e30185e10f343f1dab5b9b5ca987ae4",
+            "fresh": "e138de26b85d2926b0d22a04652bddfa26368cef25169b054a6764e995bc1920"
+          },
+          {
+            "old": "9c7ff65acc67024fdb9176e03ade206221e8d08ce9f33b52fd8938018c2afa7e",
+            "fresh": "68e3fa1220a927303f6dcb3e9813fec558a55c67287d0ca5f26c37aadf4938c1"
+          }
+        ]
+      },
+      {
+        "ref": "preset:old editorial",
+        "slots": [
+          "sed1ec4ffe7f2",
+          "s7b6f77b99370"
+        ],
+        "cases": [
+          {
+            "old": "e4418b7ff6c568a0cb6bc0e3da436e2e06a6bb3cc2e5635c1d06010c0968819c",
+            "fresh": "4d1fe7747488495aa7c6c06ac975a5a2a077279ac0e2f4167ecafaab182baea4"
+          },
+          {
+            "old": "98afcc16c8d74d6cbefd4468f7edd1f26a65e1ed97b7a8f939ea7d58b6791558",
+            "fresh": "5b4ade2008b8422a643e41cf2cb1851ff75099990fe7ec538183fa03c04db4d4"
+          },
+          {
+            "old": "0bccddeb7070b4f2e2b3fee89e4be5b43fcfd9a731711eb0dd6c1da8ae3cc8f7",
+            "fresh": "5fb2da6773d9c64379e04e9a6543c6c8fa6010496f32bc7cf413dcbba7d3abc6"
+          }
+        ]
+      },
+      {
+        "ref": "preset:bvel wave",
+        "slots": [
+          "s8f7551d279e7"
+        ],
+        "cases": [
+          {
+            "old": "a9854e578ddf749d6cd73d7c850a5ff954856d8b1d54a95a2d860b55e84c978d",
+            "fresh": "a9854e578ddf749d6cd73d7c850a5ff954856d8b1d54a95a2d860b55e84c978d"
+          },
+          {
+            "old": "2a282d9387f5a5c8871a5705f7b6ce07fda8a7ab1e4f9649c3eeefe04703d4af",
+            "fresh": "2a282d9387f5a5c8871a5705f7b6ce07fda8a7ab1e4f9649c3eeefe04703d4af"
+          },
+          {
+            "old": "f8fc5a2de63f76d313d8762e53b2b23ef384ba919f00c9394dc58e482dd81b99",
+            "fresh": "f8fc5a2de63f76d313d8762e53b2b23ef384ba919f00c9394dc58e482dd81b99"
+          }
+        ]
+      },
+      {
+        "ref": "preset:blue steel",
+        "slots": [
+          "s76fe39781585"
+        ],
+        "cases": [
+          {
+            "old": "43f3c2bb696c1eb51d7a48e2755d6a70d63c752cfc3c767a9221cd140c23ab32",
+            "fresh": "75fb01f898e4c9a3732f45d9cee7dab06ed60e44f5b64d23e5efd0a3887ff363"
+          },
+          {
+            "old": "faff1e49d3fdfb9f01c53d8da1515035a6ca13d0ee17dd8e0942277798b9d1b9",
+            "fresh": "70d0b8d498464666d0c41f7452f6f3a614a26be1f7ea23382c0d2d5aab31ebb6"
+          },
+          {
+            "old": "ba22993b930c715d68d09aaccf7ae756e9cb83f53bc50ecb045d8492d98e148c",
+            "fresh": "d317e20bdb4195b4f6ac9f9fd693b6a25c64dabec23015e2f8b4e7c48ad2336e"
+          }
+        ]
+      },
+      {
+        "ref": "preset:slow shutter",
+        "slots": [
+          "s9c4e259cde81"
+        ],
+        "cases": [
+          {
+            "old": "e559808325f9dd8de5c798ba77319b8600b18d67f859da887608bd2263c4ce0a",
+            "fresh": "706b0692d9167e2364a5bf363d353876b4845c26c0dbaed9c12c050f35562510"
+          },
+          {
+            "old": "3fb889e000a59e108c2d5e29a4e55cc30aab45b985bff64c8f2c8d1a04291b6e",
+            "fresh": "903590106f7503849734e14a120eea860ff21471efb002be9c16a7452cef9117"
+          },
+          {
+            "old": "da54af06c3890bfd06b38f7268e46cf367f98c05d0d87d5dfb86ba8d28e7f3fc",
+            "fresh": "c25b627831d040a9919c89d612bab1d166d599cfeefa35cc1707a0a33fdea6ab"
+          }
+        ]
+      },
+      {
+        "ref": "preset:light streaks",
+        "slots": [
+          "sed29fcbc4ebc",
+          "s826084d8c549"
+        ],
+        "cases": [
+          {
+            "old": "13ac45eb21590c5cbe063dec2f71ecdfb9f51d0c1b738d0a46a333cb898f6d1d",
+            "fresh": "648e1eebb3439e7a1db6f9f61bb99f748c82516f146233ed5f304e907f590c23"
+          },
+          {
+            "old": "f8ea0cb65e66ce6c7d527496c9ffb1d77541010a5834ec9882eb5f57cda6c8ce",
+            "fresh": "2d307bc77aca5ae78abe09df0c3c5bee6de9381314a86d7a660cbaa69af99b79"
+          },
+          {
+            "old": "b08674a514b0df292c2f288ee524e9c7e287f6a34afad6a3a3bd4cc8053d048a",
+            "fresh": "a51624063b23e6f273994f09e9939d643111fd7fd77675ca5cf468926c9a4281"
+          }
+        ]
+      },
+      {
+        "ref": "preset:sepia",
+        "slots": [
+          "sa68c2dde3631"
+        ],
+        "cases": [
+          {
+            "old": "1c84f7d33e72ab5e3f2cb5257833c952ba02d12cac4ad2672e4ff66f985df085",
+            "fresh": "4b05f371391ecfd1527de8fd44c1e14a5e2e7f23dfcdb6ea3c554cecc02e90ee"
+          },
+          {
+            "old": "9e1b914846df382569c93e9862574c3b991e2c40e3807b072359b1f429eb2b42",
+            "fresh": "933f5c7adb3a1be423d03c23a0e6b2365d54788eb1c0581583cc9b501cc17f2f"
+          },
+          {
+            "old": "f2905553d4cbce7ccfee38f68db28335c4e3d85eeb897eda30fa2060bff4a817",
+            "fresh": "0a10ccc76b1d9e96adc00a71b937eda7bef8ca292c8c9ff7617f6ab035e4d077"
+          }
+        ]
+      },
+      {
+        "ref": "preset:icy tones",
+        "slots": [
+          "s98666233be79"
+        ],
+        "cases": [
+          {
+            "old": "8b95f7d2921b481efb436aa94fb7243d87af69b1ad7c89d8aae515bd7abf0720",
+            "fresh": "ba2f6b74812d4ad75b3c4bfdf19d98feaf20049e131054c95f09bf96b2a0e38e"
+          },
+          {
+            "old": "8d5b2333d80920652ce7f2bf5990c1ebc93c271e9bdadb150f59ec6855c406a7",
+            "fresh": "a46fc01905f037ccb9b0fd02fce1ca7f85f4d5cdd2c746b4b0832d114e87cd48"
+          },
+          {
+            "old": "831a1f10ddea4d669a02cb750260809e741b29c9a1c2a9789239d3398022e766",
+            "fresh": "157c874b3acb075641cc84e5afad72caae855e673e870c341052d087651a4310"
+          }
+        ]
+      },
+      {
+        "ref": "preset:crumpled paper",
+        "slots": [],
+        "cases": [
+          {
+            "old": "c6e74b4ee221465a50846c7e7e4133822152663103049d51642654a780bc2df4",
+            "fresh": "c6e74b4ee221465a50846c7e7e4133822152663103049d51642654a780bc2df4"
+          },
+          {
+            "old": "6caaf301e00989cf66e7ea91d0c8bed3bbbc9bcc6c8cc6ff97a8cc88f4e5c737",
+            "fresh": "6caaf301e00989cf66e7ea91d0c8bed3bbbc9bcc6c8cc6ff97a8cc88f4e5c737"
+          },
+          {
+            "old": "f44eada144d2193e9679eb8d69ab8d07fae7cbbda02f0ff34b5119361fd75878",
+            "fresh": "f44eada144d2193e9679eb8d69ab8d07fae7cbbda02f0ff34b5119361fd75878"
+          }
+        ]
+      },
+      {
+        "ref": "raster:bridglanddamnman",
+        "slots": [],
+        "cases": [
+          {
+            "old": "f514467b40cb0d8a0a584bdab4ef7204b6cc5fceff54e8d2ead7e3d17803a9b2",
+            "fresh": "f514467b40cb0d8a0a584bdab4ef7204b6cc5fceff54e8d2ead7e3d17803a9b2"
+          },
+          {
+            "old": "e3017a4ede1cceb3b243a4cf1ebcb9e1901fc018bf50e81770df0876d8633886",
+            "fresh": "e3017a4ede1cceb3b243a4cf1ebcb9e1901fc018bf50e81770df0876d8633886"
+          },
+          {
+            "old": "f46e5c66e0465507d98eac59b4a1db507d1a9756e2c09822caecec95075bf654",
+            "fresh": "f46e5c66e0465507d98eac59b4a1db507d1a9756e2c09822caecec95075bf654"
+          }
+        ]
+      },
+      {
+        "ref": "teal:original",
+        "slots": [],
+        "cases": [
+          {
+            "old": "f514467b40cb0d8a0a584bdab4ef7204b6cc5fceff54e8d2ead7e3d17803a9b2",
+            "fresh": "f514467b40cb0d8a0a584bdab4ef7204b6cc5fceff54e8d2ead7e3d17803a9b2"
+          },
+          {
+            "old": "e3017a4ede1cceb3b243a4cf1ebcb9e1901fc018bf50e81770df0876d8633886",
+            "fresh": "e3017a4ede1cceb3b243a4cf1ebcb9e1901fc018bf50e81770df0876d8633886"
+          },
+          {
+            "old": "f46e5c66e0465507d98eac59b4a1db507d1a9756e2c09822caecec95075bf654",
+            "fresh": "f46e5c66e0465507d98eac59b4a1db507d1a9756e2c09822caecec95075bf654"
+          }
+        ]
+      }
+    ],
+    "ms": 32783.337833,
+    "factorySolo": [
+      {
+        "ref": "heatwave",
+        "slot": "sfec818ed939c",
+        "batch": "grade139-heat",
+        "cut": 216,
+        "wrapper": [
+          "Normal",
+          1,
+          0
+        ],
+        "differences": [
+          "Wheels"
+        ],
+        "rgba": "18982be9c34da510023b6b96753eced97bf228f4c8b9920d6dc429785c1eddce",
+        "sameAsReadbackRender": true,
+        "max": 7,
+        "mae": 0.34632
+      },
+      {
+        "ref": "fight club",
+        "slot": "s777067afae11",
+        "batch": "grade139-fight",
+        "cut": 216,
+        "wrapper": [
+          "Normal",
+          1,
+          0
+        ],
+        "differences": [
+          "Wheels"
+        ],
+        "rgba": "3dfa5bec1f9f4128e4ed6c3c3ad8d9af7a16ff86a922983aabef5fb5968b7517",
+        "sameAsReadbackRender": true,
+        "max": 2,
+        "mae": 0.26513
+      },
+      {
+        "ref": "torn photo",
+        "slot": "s84c0522bba0e",
+        "batch": "gate149-torn",
+        "cut": 216,
+        "wrapper": [
+          "Normal",
+          1,
+          0
+        ],
+        "differences": [
+          "HueVsHue",
+          "HueVsSaturation",
+          "HueVsLight"
+        ],
+        "rgba": "dcbcc5560709eb6648e9b35bf1b83d66e4192b47bc03c23f57b02c9cab51a521",
+        "sameAsReadbackRender": false,
+        "max": 1,
+        "mae": 0.18288
+      },
+      {
+        "ref": "y2k flash",
+        "slot": "s38502995c197",
+        "batch": "hue179-OKLABPhoto",
+        "cut": 500,
+        "wrapper": [
+          "Normal",
+          1,
+          0
+        ],
+        "differences": [
+          "HueVsSaturation",
+          "HueVsLight"
+        ],
+        "rgba": "cabbb9908b66d8ded459e1852b26758a29d249f0ea82c2d416a68824d5882e26",
+        "sameAsReadbackRender": false,
+        "max": 2,
+        "mae": 0.12849
+      }
+    ],
+    "active": {
+      "grade": 25,
+      "hue": 8,
+      "presets": 28
+    },
+    "mapping": {
+      "rawWheelPairs": 23,
+      "gradeSlots": 16,
+      "restoredRadio": 4
+    }
+  },
+  "inspector": {
+    "out": [
+      {
+        "id": 1,
+        "key": "HueSoftness",
+        "v": 0.07,
+        "step": 0.001,
+        "restored": true
+      },
+      {
+        "id": 1,
+        "key": "LumaSoftness",
+        "v": 0.18,
+        "step": 0.005,
+        "restored": true
+      },
+      {
+        "id": 0,
+        "key": "Strength",
+        "v": 0.5,
+        "step": 0.01,
+        "restored": true
+      },
+      {
+        "id": 1,
+        "key": "Amount",
+        "v": 0.7,
+        "step": 0.01,
+        "restored": true
+      }
+    ],
+    "manual": [
+      {
+        "slot": "tone178-0",
+        "ref": "controls178",
+        "id": 0,
+        "edits": 2,
+        "rgba": "178dfbc3d416602119ccd7823ae3921a032c7d66390dfc74ff330d30eee42b6e"
+      },
+      {
+        "slot": "tone178-1",
+        "ref": "controls178",
+        "id": 1,
+        "edits": 4,
+        "rgba": "e13e4ae29df33557ee1c32b40204a9d6651472cac34b0787cc1ac47f51212c8b"
+      }
+    ],
+    "ms": 6382.450917
+  },
+  "backend": {
+    "rows": [
+      {
+        "web": true,
+        "i": 0,
+        "input": "3ab8877c1d3a27c24d4c6f719e7b0abc5aa2eb2e1115a317138839d731c9c571",
+        "width": 480,
+        "height": 640,
+        "graph": "68ef0388c3fb4b05c1746af2ea1ea556aca78cff8a4af7fd7b0b68b823a7b63a",
+        "paths": [
+          {
+            "id": 0,
+            "ms": 40.59999999962747,
+            "backend": "CPU"
+          }
+        ],
+        "png": "f4f6caa125da43890da7ec6244d4d10c5d8c1676b7a846ba7b142a6f3efad89a",
+        "rgba": "59aaf02aa60668b42773b0ce37931b8c527521763f3ddd1c54d2633ff8095697",
+        "visible": "59aaf02aa60668b42773b0ce37931b8c527521763f3ddd1c54d2633ff8095697",
+        "canvasProof": {
+          "raw": "59aaf02aa60668b42773b0ce37931b8c527521763f3ddd1c54d2633ff8095697",
+          "canvas": "59aaf02aa60668b42773b0ce37931b8c527521763f3ddd1c54d2633ff8095697",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": true,
+        "i": 1,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "8d4162c2fddab84d6193d9ec1a92b99d239bde17e8262eae475864610b3257d9",
+        "paths": [
+          {
+            "id": 1,
+            "ms": 35.59999999962747,
+            "backend": "CPU"
+          }
+        ],
+        "png": "7d73449293f435a3dbbd553100747c1065e49e88a7f9f73bfa5dff7068a48ec7",
+        "rgba": "3b049a0ed7d29a58677cfb215093268cb2885d9e6b1c173e1a8d35d5b0239384",
+        "visible": "3b049a0ed7d29a58677cfb215093268cb2885d9e6b1c173e1a8d35d5b0239384",
+        "canvasProof": {
+          "raw": "3b049a0ed7d29a58677cfb215093268cb2885d9e6b1c173e1a8d35d5b0239384",
+          "canvas": "3b049a0ed7d29a58677cfb215093268cb2885d9e6b1c173e1a8d35d5b0239384",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": true,
+        "i": 2,
+        "input": "90ad680824f4dc940cac6259fe9640b384dee6291dbd6a32174f841232292bf6",
+        "width": 480,
+        "height": 640,
+        "graph": "63b74d770a7e68b7f2dd6e360e303984e0bd3bc1268d24a810f4b5e6b94aaf83",
+        "paths": [
+          {
+            "id": 1,
+            "ms": 51.19999999925494,
+            "backend": "CPU"
+          }
+        ],
+        "png": "9bdc5ea2e84f4024c9f38555afbaf9a34493d8cc151a99028af8d485f9a3393a",
+        "rgba": "26598f98b9d21b9d5ccfe32da1470d90d6c552751ae39cc7ef94430010b22a58",
+        "visible": "26598f98b9d21b9d5ccfe32da1470d90d6c552751ae39cc7ef94430010b22a58",
+        "canvasProof": {
+          "raw": "26598f98b9d21b9d5ccfe32da1470d90d6c552751ae39cc7ef94430010b22a58",
+          "canvas": "26598f98b9d21b9d5ccfe32da1470d90d6c552751ae39cc7ef94430010b22a58",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": true,
+        "i": 3,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "28e2f78266e927fda57eb3193983a14cf41fcb9e2798f44c74ce084e99dccd5e",
+        "paths": [
+          {
+            "id": 20,
+            "ms": 22.40000000037253,
+            "backend": "CPU"
+          },
+          {
+            "id": 0,
+            "ms": 39,
+            "backend": "CPU"
+          },
+          {
+            "id": 2,
+            "ms": 19,
+            "backend": "CPU"
+          }
+        ],
+        "png": "c5e34cbd396c3c6e06d446766dc44e39c86dd85430b7c90b703e4df64b1ca0ea",
+        "rgba": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+        "visible": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+        "canvasProof": {
+          "raw": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+          "canvas": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": true,
+        "i": 4,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "d4ee7e435fa042e180aa5cabfbda072b0202f226e90b1610d584247694aa4606",
+        "paths": [
+          {
+            "id": 18,
+            "ms": 17,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 60.30000000074506,
+            "backend": "CPU"
+          },
+          {
+            "id": 49,
+            "ms": 30.300000000745058,
+            "backend": "CPU"
+          },
+          {
+            "id": 2,
+            "ms": 4.599999999627471,
+            "backend": "CPU"
+          },
+          {
+            "id": 61,
+            "ms": 74.5,
+            "backend": "CPU"
+          },
+          {
+            "id": 57,
+            "ms": 13.699999999254942,
+            "backend": "CPU"
+          }
+        ],
+        "png": "46550d795cf2524f222b16d81e51b3dc12854d6e334c9a002e41dbe49e909bcf",
+        "rgba": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+        "visible": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+        "canvasProof": {
+          "raw": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+          "canvas": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": true,
+        "i": 5,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "cb81c93038d4b4dec1ad65cdae8f1c816b3f27b3ae7ca8ecdc8e92604828c9e0",
+        "paths": [
+          {
+            "id": 5,
+            "ms": 5.700000001117587,
+            "backend": "CPU"
+          },
+          {
+            "id": 0,
+            "ms": 38.59999999962747,
+            "backend": "CPU"
+          },
+          {
+            "id": 58,
+            "ms": 84,
+            "backend": "CPU"
+          },
+          {
+            "id": 2,
+            "ms": 4.700000001117587,
+            "backend": "CPU"
+          },
+          {
+            "id": 3,
+            "ms": 13.099999999627471,
+            "backend": "CPU"
+          },
+          {
+            "id": 68,
+            "ms": 47.5,
+            "backend": "CPU"
+          }
+        ],
+        "png": "08ba7923381ba68c0f5e521d4f7f0bbad3f5bbf95f7d451c7fa97c8d4816b873",
+        "rgba": "6a5c13937bbcc09fe77179080fcd5a604e143097dcb37dbc38b3a9c89f856e14",
+        "visible": "6a5c13937bbcc09fe77179080fcd5a604e143097dcb37dbc38b3a9c89f856e14",
+        "canvasProof": {
+          "raw": "6a5c13937bbcc09fe77179080fcd5a604e143097dcb37dbc38b3a9c89f856e14",
+          "canvas": "6a5c13937bbcc09fe77179080fcd5a604e143097dcb37dbc38b3a9c89f856e14",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": true,
+        "i": 6,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "30e4a96c7054cf8378847e15a45007ce306f08d4f2bda0120c9ffd2236c78881",
+        "paths": [
+          {
+            "id": 5,
+            "ms": 5,
+            "backend": "CPU"
+          },
+          {
+            "id": 0,
+            "ms": 39.100000001490116,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 34.19999999925494,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 64.30000000074506,
+            "backend": "CPU"
+          },
+          {
+            "id": 6,
+            "ms": 29.699999999254942,
+            "backend": "CPU"
+          }
+        ],
+        "png": "25651adb7b812ea872c387dcd56df7086ae7286ce7c94d89b3cb21d394a44724",
+        "rgba": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "visible": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "canvasProof": {
+          "raw": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "canvas": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": true,
+        "i": 7,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "30e4a96c7054cf8378847e15a45007ce306f08d4f2bda0120c9ffd2236c78881",
+        "paths": [
+          {
+            "id": "5",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 2457600,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 3.400000000372529,
+            "ms": 3.200000001117587
+          },
+          {
+            "id": 0,
+            "ms": 40.59999999962747,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 34.80000000074506,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 64.09999999962747,
+            "backend": "CPU"
+          },
+          {
+            "id": "6",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 2457600,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 0,
+            "ms": 1.599999999627471
+          }
+        ],
+        "png": "25651adb7b812ea872c387dcd56df7086ae7286ce7c94d89b3cb21d394a44724",
+        "rgba": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "visible": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "canvasProof": {
+          "raw": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "canvas": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": true,
+        "i": 8,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "30e4a96c7054cf8378847e15a45007ce306f08d4f2bda0120c9ffd2236c78881",
+        "paths": [
+          {
+            "id": "5",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 1,
+            "paramsBytes": 768,
+            "transferBytes": 2457600,
+            "wasmFrameCopies": 0,
+            "textureBytes": 2457600,
+            "initMs": 7.099999999627471,
+            "ms": 5.799999998882413,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          },
+          {
+            "id": 0,
+            "ms": 40.70000000111759,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 34.5,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 64.5,
+            "backend": "CPU"
+          },
+          {
+            "id": "6",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 1,
+            "paramsBytes": 49152,
+            "transferBytes": 2457600,
+            "wasmFrameCopies": 0,
+            "textureBytes": 2457600,
+            "initMs": 0,
+            "ms": 3.900000000372529
+          }
+        ],
+        "png": "25651adb7b812ea872c387dcd56df7086ae7286ce7c94d89b3cb21d394a44724",
+        "rgba": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "visible": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "canvasProof": {
+          "raw": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "canvas": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": false,
+        "i": 0,
+        "input": "3ab8877c1d3a27c24d4c6f719e7b0abc5aa2eb2e1115a317138839d731c9c571",
+        "width": 480,
+        "height": 640,
+        "graph": "68ef0388c3fb4b05c1746af2ea1ea556aca78cff8a4af7fd7b0b68b823a7b63a",
+        "paths": [
+          {
+            "id": 0,
+            "ms": 40.80000000074506,
+            "backend": "CPU"
+          }
+        ],
+        "png": "f4f6caa125da43890da7ec6244d4d10c5d8c1676b7a846ba7b142a6f3efad89a",
+        "rgba": "59aaf02aa60668b42773b0ce37931b8c527521763f3ddd1c54d2633ff8095697",
+        "visible": "59aaf02aa60668b42773b0ce37931b8c527521763f3ddd1c54d2633ff8095697",
+        "canvasProof": {
+          "raw": "59aaf02aa60668b42773b0ce37931b8c527521763f3ddd1c54d2633ff8095697",
+          "canvas": "59aaf02aa60668b42773b0ce37931b8c527521763f3ddd1c54d2633ff8095697",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": false,
+        "i": 1,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "8d4162c2fddab84d6193d9ec1a92b99d239bde17e8262eae475864610b3257d9",
+        "paths": [
+          {
+            "id": 1,
+            "ms": 36.20000000111759,
+            "backend": "CPU"
+          }
+        ],
+        "png": "7d73449293f435a3dbbd553100747c1065e49e88a7f9f73bfa5dff7068a48ec7",
+        "rgba": "3b049a0ed7d29a58677cfb215093268cb2885d9e6b1c173e1a8d35d5b0239384",
+        "visible": "3b049a0ed7d29a58677cfb215093268cb2885d9e6b1c173e1a8d35d5b0239384",
+        "canvasProof": {
+          "raw": "3b049a0ed7d29a58677cfb215093268cb2885d9e6b1c173e1a8d35d5b0239384",
+          "canvas": "3b049a0ed7d29a58677cfb215093268cb2885d9e6b1c173e1a8d35d5b0239384",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": false,
+        "i": 2,
+        "input": "90ad680824f4dc940cac6259fe9640b384dee6291dbd6a32174f841232292bf6",
+        "width": 480,
+        "height": 640,
+        "graph": "63b74d770a7e68b7f2dd6e360e303984e0bd3bc1268d24a810f4b5e6b94aaf83",
+        "paths": [
+          {
+            "id": 1,
+            "ms": 51.30000000074506,
+            "backend": "CPU"
+          }
+        ],
+        "png": "9bdc5ea2e84f4024c9f38555afbaf9a34493d8cc151a99028af8d485f9a3393a",
+        "rgba": "26598f98b9d21b9d5ccfe32da1470d90d6c552751ae39cc7ef94430010b22a58",
+        "visible": "26598f98b9d21b9d5ccfe32da1470d90d6c552751ae39cc7ef94430010b22a58",
+        "canvasProof": {
+          "raw": "26598f98b9d21b9d5ccfe32da1470d90d6c552751ae39cc7ef94430010b22a58",
+          "canvas": "26598f98b9d21b9d5ccfe32da1470d90d6c552751ae39cc7ef94430010b22a58",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": false,
+        "i": 3,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "28e2f78266e927fda57eb3193983a14cf41fcb9e2798f44c74ce084e99dccd5e",
+        "paths": [
+          {
+            "id": 20,
+            "ms": 22.5,
+            "backend": "CPU"
+          },
+          {
+            "id": 0,
+            "ms": 39,
+            "backend": "CPU"
+          },
+          {
+            "id": 2,
+            "ms": 19,
+            "backend": "CPU"
+          }
+        ],
+        "png": "c5e34cbd396c3c6e06d446766dc44e39c86dd85430b7c90b703e4df64b1ca0ea",
+        "rgba": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+        "visible": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+        "canvasProof": {
+          "raw": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+          "canvas": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": false,
+        "i": 4,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "d4ee7e435fa042e180aa5cabfbda072b0202f226e90b1610d584247694aa4606",
+        "paths": [
+          {
+            "id": 18,
+            "ms": 17.09999999962747,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 60.79999999888241,
+            "backend": "CPU"
+          },
+          {
+            "id": 49,
+            "ms": 26.09999999962747,
+            "backend": "CPU"
+          },
+          {
+            "id": 2,
+            "ms": 4.700000001117587,
+            "backend": "CPU"
+          },
+          {
+            "id": 61,
+            "ms": 72.09999999962747,
+            "backend": "CPU"
+          },
+          {
+            "id": 57,
+            "ms": 13.800000000745058,
+            "backend": "CPU"
+          }
+        ],
+        "png": "46550d795cf2524f222b16d81e51b3dc12854d6e334c9a002e41dbe49e909bcf",
+        "rgba": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+        "visible": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+        "canvasProof": {
+          "raw": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+          "canvas": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": false,
+        "i": 5,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "cb81c93038d4b4dec1ad65cdae8f1c816b3f27b3ae7ca8ecdc8e92604828c9e0",
+        "paths": [
+          {
+            "id": 5,
+            "ms": 5.699999999254942,
+            "backend": "CPU"
+          },
+          {
+            "id": 0,
+            "ms": 39,
+            "backend": "CPU"
+          },
+          {
+            "id": 58,
+            "ms": 85.19999999925494,
+            "backend": "CPU"
+          },
+          {
+            "id": 2,
+            "ms": 4.5,
+            "backend": "CPU"
+          },
+          {
+            "id": 3,
+            "ms": 12.900000000372529,
+            "backend": "CPU"
+          },
+          {
+            "id": 68,
+            "ms": 47.80000000074506,
+            "backend": "CPU"
+          }
+        ],
+        "png": "08ba7923381ba68c0f5e521d4f7f0bbad3f5bbf95f7d451c7fa97c8d4816b873",
+        "rgba": "6a5c13937bbcc09fe77179080fcd5a604e143097dcb37dbc38b3a9c89f856e14",
+        "visible": "6a5c13937bbcc09fe77179080fcd5a604e143097dcb37dbc38b3a9c89f856e14",
+        "canvasProof": {
+          "raw": "6a5c13937bbcc09fe77179080fcd5a604e143097dcb37dbc38b3a9c89f856e14",
+          "canvas": "6a5c13937bbcc09fe77179080fcd5a604e143097dcb37dbc38b3a9c89f856e14",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": false,
+        "i": 6,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "30e4a96c7054cf8378847e15a45007ce306f08d4f2bda0120c9ffd2236c78881",
+        "paths": [
+          {
+            "id": 5,
+            "ms": 4.800000000745058,
+            "backend": "CPU"
+          },
+          {
+            "id": 0,
+            "ms": 39.90000000037253,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 33.899999998509884,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 63.79999999888241,
+            "backend": "CPU"
+          },
+          {
+            "id": 6,
+            "ms": 30.200000001117587,
+            "backend": "CPU"
+          }
+        ],
+        "png": "25651adb7b812ea872c387dcd56df7086ae7286ce7c94d89b3cb21d394a44724",
+        "rgba": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "visible": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "canvasProof": {
+          "raw": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "canvas": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": false,
+        "i": 7,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "30e4a96c7054cf8378847e15a45007ce306f08d4f2bda0120c9ffd2236c78881",
+        "paths": [
+          {
+            "id": "5",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 2457600,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 3.299999998882413,
+            "ms": 3.300000000745058
+          },
+          {
+            "id": 0,
+            "ms": 39.69999999925494,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 34.30000000074506,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 64.80000000074506,
+            "backend": "CPU"
+          },
+          {
+            "id": "6",
+            "backend": "WASM",
+            "renderer": "",
+            "uploads": 0,
+            "reads": 0,
+            "compiles": 0,
+            "paramsBytes": 0,
+            "transferBytes": 2457600,
+            "wasmFrameCopies": 2,
+            "textureBytes": 0,
+            "initMs": 0,
+            "ms": 1.599999999627471
+          }
+        ],
+        "png": "25651adb7b812ea872c387dcd56df7086ae7286ce7c94d89b3cb21d394a44724",
+        "rgba": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "visible": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "canvasProof": {
+          "raw": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "canvas": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "partial": 0,
+          "hidden": 0
+        }
+      },
+      {
+        "web": false,
+        "i": 8,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "width": 480,
+        "height": 640,
+        "graph": "30e4a96c7054cf8378847e15a45007ce306f08d4f2bda0120c9ffd2236c78881",
+        "paths": [
+          {
+            "id": "5",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 1,
+            "paramsBytes": 768,
+            "transferBytes": 2457600,
+            "wasmFrameCopies": 0,
+            "textureBytes": 2457600,
+            "initMs": 6.5,
+            "ms": 6,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          },
+          {
+            "id": 0,
+            "ms": 39.90000000037253,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 34.80000000074506,
+            "backend": "CPU"
+          },
+          {
+            "id": 1,
+            "ms": 63.90000000037253,
+            "backend": "CPU"
+          },
+          {
+            "id": "6",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 1,
+            "paramsBytes": 49152,
+            "transferBytes": 2457600,
+            "wasmFrameCopies": 0,
+            "textureBytes": 2457600,
+            "initMs": 0,
+            "ms": 5.699999999254942
+          }
+        ],
+        "png": "25651adb7b812ea872c387dcd56df7086ae7286ce7c94d89b3cb21d394a44724",
+        "rgba": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "visible": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+        "canvasProof": {
+          "raw": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "canvas": "6321523cdd24f9dd705d7fa97b4b37199bd532a8100ae840d700995f31f880dd",
+          "partial": 0,
+          "hidden": 0
+        }
+      }
+    ],
+    "ms": 31722.151416,
+    "paths": "0 and 1 CPU only, adjacent 5/6 CPU, WASM or WebGL2",
+    "pairs": 9
+  },
+  "seconds": {
+    "cross": 9.875,
+    "hue2": 32.175,
+    "rotate": 27.527,
+    "grade-photo": 10.673,
+    "hsv-photo": 15.556,
+    "lab-photo": 6.988,
+    "replay": 4.299,
+    "build": 7.713,
+    "fields": 7.242,
+    "consumers": 34.51,
+    "export": 31.976,
+    "tests": 122.52,
+    "reachability": 0.586,
+    "slots": 0.454,
+    "abortedReadback": 7.444
+  },
+  "scoped": {
+    "initial": {
+      "tests": 94,
+      "pass": 93,
+      "fail": 1,
+      "reason": "CAP174 reconstructed only HEX, missing polar controls"
+    },
+    "rerun": {
+      "file": "tests/capture174.test.js",
+      "pass": 4,
+      "fail": 0
+    },
+    "remainingFailures": 0,
+    "skipped": 0,
+    "fullQA": "PENDING"
+  }
+}

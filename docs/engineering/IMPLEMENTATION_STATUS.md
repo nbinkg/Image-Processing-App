@@ -290,3 +290,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP178 · QA_PENDING
 
 [Report](../../qa/v101/capture178.md) · [Ledger](../../qa/v101/ledger178.json). Đã kiểm xử lý kênh âm và cắt vùng sáng OKLab, tọa độ wheel và bề rộng chuyển vùng trên 14 PNG cũ và 5 PNG mới. 22 preset áp mới đổi qua #0. Không đổi graph đã lưu, HSV, renderer hay backend. 120/120 đối chứng RGBA cũ, 8/8 cặp PNG web/offline và cả hai thao tác Inspector đạt. npm test 365/366, lỗi giả định Strength cũng tái hiện trên 860c0f2. Sau sửa test chạy riêng v6 đạt 15/15. Chưa xác minh lại toàn suite hoặc CI.
+
+## CAP179 · QA_PENDING
+
+[Report](../../qa/v101/capture179.md) · [Ledger](../../qa/v101/ledger179.json). Color Grading v5 và Hue Curves v3 dùng cho layer mới. Đã đo 38 ca từ 39 PNG, gồm 3 holdout sau khi khóa dự báo. 27 preset áp mới đổi pixel. 120/120 graph × input cũ giữ đúng RGBA, 89/89 slot texture giữ danh tính, 9 cặp PNG web/offline trùng RGBA. Còn sai số cục bộ trên Heatwave và HSV. Chưa xác minh toàn bộ preset hoặc full gate.

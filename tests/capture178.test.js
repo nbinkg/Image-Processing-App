@@ -27,13 +27,13 @@ const pixel = (l, x) =>
     ).data,
   ].slice(0, 3);
 test("CAP178 OKLab negative channels projected, highlights clipped, mix at original stage", () => {
-  const n = layer(1, sat);
+  const n = layer(1, sat, { operatorVersion: 2 });
   assert.equal(n.operatorVersion, 2);
   assert.deepEqual(pixel(n, [255, 0, 0]), [247, 0, 52]);
   assert.deepEqual(pixel(n, [255, 220, 128]), [255, 218, 87]);
   assert.deepEqual(pixel(n, [0, 0, 0]), [0, 0, 0]);
   for (let Amount of [0, 0.25, 0.5, 1]) {
-    const x = pixel(layer(1, { ...sat, Amount }), [255, 0, 0]);
+    const x = pixel(layer(1, { ...sat, Amount }, { operatorVersion: 2 }), [255, 0, 0]);
     assert.deepEqual(x, [255 - 8 * Amount, 0, 52 * Amount]);
   }
   for (const wrapper of [
@@ -66,13 +66,13 @@ test("CAP178 grading wheel path, pivot width, clipped light and historical versi
   );
   const v3 = layer(0, p, { operatorVersion: 3 });
   assert.deepEqual(pixel(v3, [128, 128, 128]), [182, 108, 25]);
-  assert.equal(resetOperator(v3).operatorVersion, 4);
+  assert.equal(resetOperator(v3).operatorVersion, 5);
   for (const setting of [
     { Model: "Classic" },
     { PreserveLightness: false },
     { ShadowLight: 1.05, LightHighlight: 0.9 },
   ]) {
-    const n = layer(0, { ...p, ...setting });
+    const n = layer(0, { ...p, ...setting }, { operatorVersion: 4 });
     assert.ok(!operatorFlags(n)?.polarGrade);
     for (const src of inputs)
       assert.deepEqual(

@@ -140,12 +140,12 @@ test("CAP149 through CAP168 only measured slots opt in, older graphs retain thei
   );
   assert.deepEqual(reopen(graph([historical])).layers[0], historical);
 });
-test("CAP149 Hue Curves retains explicit model and historical factory geometry while mapping is on hold", () => {
+test("CAP149 historical HSV and OKLab keep geometry after CAP179 radio mapping", () => {
   const active = catalog.flatMap((r) =>
     r.node.layers.filter((l) => l.id === 1 && l.enabled),
   );
   assert.equal(active.length, 8);
-  assert.ok(active.every((l) => l.params.Model === "HSV"));
+  assert.equal(active.filter(l => l.params.Model === "HSV").length, 4);
   const torn = active.find((l) => l.slot === "s84c0522bba0e");
   const src = gray(0);
   src.data.set([200, 180, 50, 255]);
@@ -153,7 +153,7 @@ test("CAP149 Hue Curves retains explicit model and historical factory geometry w
     ["HSV", [159, 101, 44]],
     ["OKLab", [192, 178, 95]],
   ]) {
-    const n = layer(1, { ...torn.params, Model });
+    const n = layer(1, { ...torn.params, Model }, { operatorVersion: undefined });
     const saved = reopen(graph([n]));
     assert.equal(saved.layers[0].params.Model, Model);
     assert.deepEqual([...render(src, saved).data], [...color, 255]);

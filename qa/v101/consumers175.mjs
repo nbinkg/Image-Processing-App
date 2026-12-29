@@ -14,12 +14,13 @@ import {
 import { decodeStock } from "../../scripts/capture/stock121.js";
 import { decodeMix } from "../../scripts/capture/mixStock.js";
 import "../../scripts/capture/preload.js";
-const tone178 = process.argv.includes("--tone178");
+const tone179 = process.argv.includes("--tone179");
+const tone178 = tone179 || process.argv.includes("--tone178");
 const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const t = performance.now(),
-  dir = tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : ".private/cap175/";
-const baseline = tone178 ? "860c0f2e890f6fe5cfe2e26cb409198fd917177f" : tone177 ? "2849fb3dd641373761bdf73298d4ec1900890c2c" : tone176 ? "48cd76d1f7b354870cbbd2a7ee0341afb706a2f6" : "2227ac264d969123a3c80b0bdab9506a8f04a097";
+  dir = tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : ".private/cap175/";
+const baseline = tone179 ? "4c1071b791af611965c426dab32e28779348312c" : tone178 ? "860c0f2e890f6fe5cfe2e26cb409198fd917177f" : tone177 ? "2849fb3dd641373761bdf73298d4ec1900890c2c" : tone176 ? "48cd76d1f7b354870cbbd2a7ee0341afb706a2f6" : "2227ac264d969123a3c80b0bdab9506a8f04a097";
 for (const f of [
   "graph.js",
   "render.js",
@@ -93,6 +94,7 @@ const nodes = rows.map((r) => r.node);
 await (await prior("mixStock")).prepareMix(decodeMix);
 await (await prior("paperStock")).preparePaper(nodes, decodeStock);
 await (await prior("risoStock")).prepareRiso(nodes, decodeStock);
+const mapping = tone179 && JSON.parse(fs.readFileSync("qa/v101/mapping.json"));
 const output = [];
 for (const { ref, node } of rows) {
   const current = catalog.find((x) => x.ref === ref)?.node ?? node;
@@ -101,7 +103,22 @@ for (const { ref, node } of rows) {
   v.layers.forEach((l, i) => {
     if (!affected(l)) return;
     assert.equal(l.slot, node.layers[i].slot);
-    if (tone178) {
+    if (tone179) {
+      const expected = structuredClone(node.layers[i].params);
+      const row = mapping.find(m => m.slot === l.slot);
+      if (l.enabled && l.id === 1)
+        expected.Model = row.fields.find(f => f.type === "radio").value ? "OKLab" : "HSV";
+      if (l.id === 0 && l.params.Wheels) {
+        const values = row.fields.map(f => f.value);
+        for (const [k,v] of Object.entries(l.params.Wheels)) {
+          const j = ["Tint","Blacks","Shadows","Mids","Highlights","Specular"].indexOf(k)*4+1;
+          assert.deepEqual(v, [values[j+1],values[j]]);
+        }
+        expected.Wheels = l.params.Wheels;
+      }
+      assert.deepEqual(l.params,expected);
+      assert.equal(l.operatorVersion, l.id === 0 ? 5 : 3);
+    } else if (tone178) {
       assert.deepEqual(l.params, node.layers[i].params);
       assert.equal(l.operatorVersion, l.id === 0 ? 4 : 2);
     }
@@ -120,7 +137,7 @@ for (const { ref, node } of rows) {
       b = sha(render(src, fresh).data);
     assert.equal(sha(render(src, opened).data), a, ref);
     assert.equal(sha(render(src, loaded).data), b, ref);
-    if (!slots.length || (tone178 && !current.layers.some(l=>l.enabled && l.id===0 && l.params.ShadowLight<=l.params.LightHighlight)) || (tone177 && !current.layers.some(l=>l.id===0&&l.enabled&&l.params.Strength>0&&l.params.Strength<1)) || (tone176 && !current.layers.some(l=>l.id===9))) assert.equal(a, b, ref);
+    if (!slots.length || (tone179 && !current.layers.some(l=>affected(l)&&l.enabled)) || (tone178 && !tone179 && !current.layers.some(l=>l.enabled && l.id===0 && l.params.ShadowLight<=l.params.LightHighlight)) || (tone177 && !current.layers.some(l=>l.id===0&&l.enabled&&l.params.Strength>0&&l.params.Strength<1)) || (tone176 && !current.layers.some(l=>l.id===9))) assert.equal(a, b, ref);
     return { old: a, fresh: b };
   });
   console.log(ref, slots.length, cases.filter((x) => x.old !== x.fresh).length);

@@ -11,6 +11,7 @@ import { specs } from "../app/src/spec.js";
 import { contracts } from "../app/src/inspector.js";
 import { catalog, resolveFactory } from "../app/src/recipes.js";
 import { render } from "../app/src/render.js";
+import { wheelHex } from "../app/src/tone.js";
 import { supports, pilot } from "../app/src/pilot.js";
 import { chains } from "./tone157.js";
 import { fixture, inputs, reopen } from "./operators/contract.js";
@@ -89,8 +90,18 @@ test("CAP174 canonical factory reachability via Add and Reset, every active tone
     counts.push(slots.length);
     for (let l of slots) {
       const edited = structuredClone(add);
-      for (let { key, control: c } of fields) {
+      for (let { key, widget, control: c } of fields) {
         let v = l.params[key];
+        // CAP179 numeric wheel edits retain the polar state alongside the swatch.
+        if (id === 0 && l.params.Wheels?.[key]) {
+          assert.equal(widget, "wheel");
+          const [h, r] = l.params.Wheels[key];
+          assert.ok(Number.isInteger(h) && h >= 0 && h <= 360);
+          assert.ok(r >= 0 && r <= 1 && Math.round(r * 100) / 100 === r);
+          (edited.params.Wheels ??= {})[key] = [h, r];
+          edited.params[key] = wheelHex(h, r);
+          continue;
+        }
         if (c.type === "number") {
           let n = (v - c.min) / c.step;
           assert.ok(
@@ -149,7 +160,7 @@ test("CAP174 genuine revisions, alpha, masked wrappers, signed and extended cont
   }
   for (let [id, key, extra, coupled] of [
     [0, "Exposure", 0.17],
-    [1, "LumaSoftness", 0.015, { Shift: 40 }],
+    [1, "LumaSoftness", 0.015, { HueVsLight: [[0,35],[50,70],[100,35]] }],
     [4, "Hue", -180],
     [5, "Gamma", 0.1],
     [8, "RedGamma", 0.1, { Red: 0.7 }],

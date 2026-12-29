@@ -11,7 +11,8 @@ import { specs } from "../../app/src/spec.js";
 import { catalog } from "../../app/src/recipes.js";
 import { render } from "../../app/src/render.js";
 import { fixture, sha } from "../../tests/operators/contract.js";
-const tone178 = process.argv.includes("--tone178");
+const tone179 = process.argv.includes("--tone179");
+const tone178 = tone179 || process.argv.includes("--tone178");
 const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
@@ -56,6 +57,10 @@ try {
     return JSON.parse(fs.readFileSync(await f.path()));
   }
   for (const [id, key, v, base] of tone178 ? [
+    ...(tone179 ? [
+      [1,"HueSoftness",.07,{HueVsHue:[[0,35],[50,62],[100,35]]}],
+      [1,"LumaSoftness",.18,{Model:"OKLab",HueVsLight:[[0,35],[50,62],[100,35]]}]
+    ] : []),
     [0,"Strength",.5,{Tint:"#cc8034"}],
     [1,"Amount",.7,{Model:"OKLab",HueSoftness:0,LumaSoftness:0,HueVsSaturation:[[0,65],[100,65]]}]
   ] : tone177 ? [
@@ -71,7 +76,7 @@ try {
     [10,"OutputMapping",.48,{Contrast:2,Pivot:.22,Gamma:2.24}]
   ] : [
     [0, "Exposure", 0.17],
-    [1, "LumaSoftness", 0.015, { Shift: 40 }],
+    [1, "LumaSoftness", 0.015, { HueVsLight: [[0,35],[50,70],[100,35]] }],
     [3, "Exposure", -1, { Gamma: 1 }],
     [8, "RedMidpoint", 0.38, { Red: 1.6 }],
     [9, "Gamma", 10],
@@ -194,7 +199,7 @@ try {
         if (tone178 && Array.isArray(v)) {
           if (JSON.stringify(initial.params[k]) === JSON.stringify(v)) continue;
           const svg=p.locator('[data-curve="params.'+k+'"]');
-          for (const j of [0,1]) {
+          for (const j of tone179 ? [0] : [0,1]) {
             for(let n=0;n<4 && !(await svg.isVisible());n++)
               await svg.locator("xpath=ancestor::details[not(@open)]").first().locator(":scope > summary").click();
             await svg.locator('[data-knot="'+j+'"]').focus();
@@ -245,6 +250,35 @@ try {
         await ready();
         edits++;
       }
+      if (tone179 && id === 0) {
+        const pair = async (axis,value) => {
+          const input = p.locator('[data-wheel="Tint"][data-axis="'+axis+'"]');
+          await input.fill(String(value)); await input.press("Tab"); await ready();
+        };
+        await pair(1,.01); await pair(0,175);
+        const doc = await save();
+        assert.deepEqual(unpack(doc).g.layers[0].params.Wheels.Tint,[175,.01]);
+        await pair(0,100);
+        await p.click("#undo"); await ready();
+        assert.deepEqual(unpack(await save()).g.layers[0].params.Wheels.Tint,[175,.01]);
+        doc.source.name = "roundtrip-wheel.png"; await open(doc);
+        assert.equal(await p.inputValue('[data-wheel="Tint"][data-axis="0"]'),"175");
+        const hex = p.locator('[data-field="params.Tint"][type=color]');
+        await hex.evaluate(el => {el.value="#cc8034";el.dispatchEvent(new Event("change",{bubbles:true}))});
+        await ready();
+        await p.click('[data-tab="Zones"]');
+        for (const [key,v] of [["ShadowLight",1.5],["LightHighlight",0]]) {
+          const input = p.locator('input[type=number][data-field="params.'+key+'"]');
+          if (!(await input.isVisible())) await input.locator('xpath=ancestor::details[not(@open)]').first().locator(':scope > summary').click();
+          await input.fill(String(v)); await input.press("Tab"); await ready();
+          target.params[key]=v;
+        }
+      }
+      if (tone179 && id === 1) {
+        const svg=p.locator('[data-curve="params.HueVsSaturation"]');
+        assert.equal(await svg.locator('[data-knot="1"]').getAttribute("cy"),String((100-65)*2.55));
+        assert.equal(await svg.locator('[data-knot="0"]').getAttribute("cy"),String((100-65)*2.55));
+      }
       const g = unpack(await save()).g;
       assert.equal(g.layers.length, 1);
       assert.deepEqual(g.layers[0].params, target.params);
@@ -269,7 +303,7 @@ try {
 } finally {
   await b.close();
   fs.writeFileSync(
-    tone178 ? ".private/cap178/fields.json" : tone177 ? ".private/cap177/fields.json" : tone176 ? ".private/cap176/fields.json" : tone175 ? ".private/cap175/fields.json" : ".private/cap174/fields.json",
+    tone179 ? ".private/cap179/fields.json" : tone178 ? ".private/cap178/fields.json" : tone177 ? ".private/cap177/fields.json" : tone176 ? ".private/cap176/fields.json" : tone175 ? ".private/cap175/fields.json" : ".private/cap174/fields.json",
     JSON.stringify({ out, manual, ms: performance.now() - start }, null, 2),
   );
 }
