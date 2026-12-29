@@ -18,6 +18,7 @@ import {
   specs,
   priorBalanceDefaults,
   priorDuotoneDefaults,
+  priorTemperatureDefaults,
   priorThermalDefaults,
   priorThermalControls,
   thermalMap,
@@ -98,6 +99,7 @@ const revisions = {
   },
   7: { standard: 2, readable: [2], feature: () => "levelsLuma" },
   8: { standard: 2, readable: [2], feature: () => "signedGain" },
+  9: { standard: 2, readable: [2], feature: () => "coneAdaptation" },
   10: {
     standard: 3, readable: [2, 3],
     feature: (v) => v === 3 ? "normalizedContrast" : "pivotContrast",
@@ -221,7 +223,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
-  if (wrapper.archived && [2, 3, 4, 5, 7, 8, 10, 12, 14, 15, 25, 71, 72].includes(id)) return {};
+  if (wrapper.archived && [2, 3, 4, 5, 7, 8, 9, 10, 12, 14, 15, 25, 71, 72].includes(id)) return {};
   if (id === 49 && wrapper.archived && params?.Sampling === "Bilinear")
     return { operatorVersion: 2 };
   if (
@@ -317,7 +319,7 @@ export function operatorFlags({
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
   if (id === 20 && !archived) return null;
-  if (archived && [0, 3, 4, 5, 8, 10, 12, 14, 15, 25, 58, 60, 71, 72].includes(id)) return null;
+  if (archived && [0, 3, 4, 5, 8, 9, 10, 12, 14, 15, 25, 58, 60, 71, 72].includes(id)) return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   if (id === 24 && operatorVersion === 4)
@@ -413,6 +415,7 @@ export const scanTravel = {
 const scanDefaults = { Amount: scanTravel.value, Angle: 0 };
 const historicalDefaults = {
   5: priorBalanceDefaults,
+  9: priorTemperatureDefaults,
   12: priorThermalDefaults,
   15: priorDuotoneDefaults,
   25: priorVignetteDefaults,
@@ -831,6 +834,7 @@ export function unpack(data) {
                   3: { Gamma: 1 },
                   4: { PreserveLightness: false },
                   5: priorBalanceDefaults,
+                  9: priorTemperatureDefaults,
                   10: { Gamma: 1, OutputMapping: 0 },
                   12: priorThermalDefaults,
                   70: { Samples: 17, Box: true },

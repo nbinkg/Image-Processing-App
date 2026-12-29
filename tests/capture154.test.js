@@ -61,17 +61,24 @@ test("CAP154 diagnostic preserves negative slopes, excludes clipped probes and c
   assert.ok(modelPixel([255, 0, 0], tiny, 2.2)[1] > 0);
 });
 
-test("CAP154 HOLD keeps both Color Temperature graphs and explicit reset intact", () => {
+test("CAP154 historical unmarked Temperature graphs survive until explicit reset", () => {
   const slots = catalog.flatMap((x) => x.node.layers.filter((l) => l.id === 9));
   assert.deepEqual(slots.map((l) => l.slot).sort(), [
     "s52975e0179d0",
     "s7818d05a082f",
   ]);
   for (const l of slots) {
-    assert.equal(l.operatorVersion, undefined);
-    const g = graph([l]),
+    assert.equal(l.operatorVersion, 2);
+    // CAP154 factory snapshots, before the CAP176 Kelvin mapping.
+    const historical = { ...l, params: {
+      Warmth: l.slot === "s7818d05a082f" ? -.52 : .4, Tint: 0,
+      DarkKelvin: 6500, HighlightKelvin: 6500, Gamma: 1,
+    }};
+    delete historical.operatorVersion;
+    const g = graph([historical]),
       saved = reopen(g);
     assert.deepEqual(saved, g);
+    assert.equal(saved.layers[0].operatorVersion, undefined);
     for (const source of inputs)
       assert.deepEqual(render(source, saved).data, render(source, g).data);
     assert.deepEqual(resetOperator(saved.layers[0]).params, layer(9).params);

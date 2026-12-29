@@ -50,8 +50,10 @@ const bright = { ...small, data: small.data.slice() };
 for (let j = 0; j < bright.data.length / 4; j++)
   bright.data.set([128 + (j % 128), 2 * (j >> 7), 64, 255], j * 4);
 const diff = (a, b) => a.reduce((n, x, j) => n + (x !== b[j]), 0);
+const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
 for (let s of specs) {
+  if (tone176 && ![9, 12].includes(s.id)) continue;
   if (tone175 && ![10, 12].includes(s.id)) continue;
   if (process.argv.includes("--matrix-threshold") && ![6, 13].includes(s.id))
     continue;
@@ -444,7 +446,7 @@ for (let s of specs) {
   }
   rows.push(row);
 }
-const filename = tone175 ? "tone175.json" : process.argv.includes("--matrix-threshold")
+const filename = tone176 ? "tone176.json" : tone175 ? "tone175.json" : process.argv.includes("--matrix-threshold")
   ? "matrix-threshold.json"
   : "controls.json";
 fs.writeFileSync(resultsRoot + filename, JSON.stringify(rows, null, 2));

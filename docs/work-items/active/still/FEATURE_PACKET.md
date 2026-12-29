@@ -407,3 +407,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP175 · Thermal và Contrast · QA_PENDING
 
 [Đối chứng](../../../../qa/v101/capture175.md) · [Ledger](../../../../qa/v101/ledger175.json). Bản local trên 2227ac2 dùng Thermal v2 ở mode 1/3/8 và Contrast v3 cho layer mới. Đã kiểm 8 slot từ Inspector, 9 cặp PNG web/offline và 57 ca lịch sử. Giữ 89 slot texture. Color Temperature chỉ có dự báo QA, chưa thay engine. Full QA chờ batch tích hợp.
+
+## CAP176 · QA_PENDING
+
+[Đối chứng](../../../../qa/v101/capture176.md) · [Ledger](../../../../qa/v101/ledger176.json). Đã kiểm 10 gradient Thermal, 3 palette tùy chỉnh và Temperature v2 trên 4 dự báo độc lập. 7 slot dựng lại bằng Inspector, 54 ca graph cũ và 9 cặp PNG web/offline khớp. Giữ HOLD cho Grading và Hue Curves. Còn gate tích hợp trước nghiệm thu.

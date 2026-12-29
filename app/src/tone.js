@@ -680,19 +680,122 @@ function axisHue(d, p) {
   }
   return out;
 }
+// Planckian locus in xy. Use the chromaticity triplet directly: scaling it
+// to unit Y changes exposure as well as the measured blue response.
+function coneWhite(kelvin) {
+  const t = 1000 / Math.max(1667, kelvin);
+  let x = kelvin <= 4000
+    ? -0.2661239 * t ** 3 - 0.234358 * t ** 2 + 0.8776956 * t + 0.17991
+    : -3.0258469 * t ** 3 + 2.1070379 * t ** 2 + 0.2226347 * t + 0.24039;
+  let y = kelvin <= 2222
+    ? -1.1063814 * x ** 3 - 1.3481102 * x ** 2 + 2.18555832 * x - 0.20219683
+    : kelvin <= 4000
+      ? -0.9549476 * x ** 3 - 1.37418593 * x ** 2 + 2.09137015 * x - 0.16748867
+      : 3.081758 * x ** 3 - 5.8733867 * x ** 2 + 3.75112997 * x - 0.37001483;
+  // Raster-only extension. Below the polynomial domain, interpolate
+  // toward the approximate 1000 K blackbody chromaticity in reciprocal K.
+  if (kelvin < 1667) {
+    const f = (1000 / kelvin - t) / (1 - t);
+    x = mix(x, 0.65275, f);
+    y = mix(y, 0.34446, f);
+  }
+  const z = 1 - x - y;
+  return [
+    0.8951 * x + 0.2664 * y - 0.1614 * z,
+    -0.7502 * x + 1.7135 * y + 0.0367 * z,
+    0.0389 * x - 0.0685 * y + 1.0296 * z,
+  ];
+}
+
+// Bradford × sRGB-to-XYZ and its inverse. The short-wave response
+// depends on input intensity so it cannot be folded into one RGB matrix.
+function temperature(d, { DarkKelvin, HighlightKelvin, Gamma, Warmth, Tint }) {
+  const same = DarkKelvin === HighlightKelvin;
+  const out = d.slice();
+  if (same && !Warmth && !Tint) return out;
+  const source = coneWhite(DarkKelvin), target = coneWhite(HighlightKelvin);
+  const ratioL = target[0] / source[0], ratioM = target[1] / source[1];
+  const power = (source[2] / target[2]) ** 0.0834;
+  const decode = Float64Array.from({ length: 256 }, (_, i) => (i / 255) ** Gamma);
+  const encode = v => 255 * clamp(v) ** (1 / Gamma);
+  for(let i=0;i<d.length;i+=4){
+    let r=d[i],g=d[i+1],b=d[i+2];
+    if (!same) {
+      const a = decode[r], u = decode[g], c = decode[b];
+      const L = (0.42272529274000004*a+0.49134532439000006*u+0.02735794451000001*c)*ratioL;
+      const M = (0.05569977699999999*a+0.96153405088*u+0.02318381047000001*c)*ratioM;
+      const s = 0.02138264375*a+0.08764186779000001*u+0.98050813261*c;
+      const S = target[2] * (s/source[2]) ** power;
+      r=encode(2.5380445167859116*L-1.2932769979260201*M-0.040236884261217735*S);
+      g=encode(-0.14600405760470672*L+1.116648305511828*M-0.022329026187849887*S);
+      b=encode(-0.04229851036551801*L-0.07160722028483206*M+1.0227526882958309*S);
+    }
+    out[i]=r+70*Warmth-20*Tint;
+    out[i+1]=g+48*Tint;
+    out[i+2]=b-70*Warmth-20*Tint;
+  }
+  return out;
+}
+
 // Encoded RGB stops reconstructed from neutral ramps at measured breakpoints.
 const thermalStops = {
+  0: [
+    [0, 0, 0, 0],
+    [0.16, 0, 0, 127.5],
+    [0.33, 127.5, 0, 127.5],
+    [0.5, 255, 0, 0],
+    [0.66, 255, 127.5, 0],
+    [0.83, 255, 255, 0],
+    [1, 255, 255, 255],
+  ],
   1: [
     [0, 0, 0, 0],
     [0.5, 255, 0, 0],
     [0.75, 255, 127.5, 0],
     [1, 255, 255, 255],
   ],
+  2: [
+    [0, 255, 0, 0],
+    [0.16, 255, 127.5, 0],
+    [0.33, 255, 255, 0],
+    [0.5, 0, 255, 0],
+    [0.66, 0, 255, 255],
+    [0.83, 0, 0, 255],
+    [1, 127.5, 0, 127.5],
+  ],
   3: [
     [0, 0, 0, 127.5],
     [0.33, 0, 127.5, 255],
     [0.66, 0, 255, 127.5],
     [1, 255, 255, 0],
+  ],
+  4: [
+    [0, 0, 0, 0],
+    [0.33, 255, 0, 0],
+    [0.66, 255, 255, 0],
+    [1, 255, 255, 255],
+  ],
+  5: [
+    [0, 0, 0, 0],
+    [0.25, 76.5, 0, 102],
+    [0.5, 204, 0, 76.5],
+    [0.75, 255, 127.5, 0],
+    [1, 255, 255, 127.5],
+  ],
+  6: [
+    [0, 68.85, 0, 84.15],
+    [0.25, 33.15, 51, 127.5],
+    [0.5, 0, 127.5, 127.5],
+    [0.75, 76.5, 178.5, 76.5],
+    [1, 229.5, 229.5, 0],
+  ],
+  7: [
+    [0, 0, 0, 0],
+    [0.2, 0, 51, 0],
+    [0.4, 0, 127.5, 0],
+    [0.6, 51, 204, 51],
+    [0.8, 153, 255, 102],
+    [1, 255, 255, 229.5],
   ],
   8: [
     [0, 6, 0, 10],
@@ -704,6 +807,10 @@ const thermalStops = {
     [0.76, 132, 5, 7],
     [0.87, 212, 51, 49],
     [1, 251, 238, 238],
+  ],
+  9: [
+    [0, 0, 0, 0],
+    [1, 255, 255, 255],
   ],
 };
 function thermal(d, w, h, p) {
@@ -809,6 +916,7 @@ function pivotContrast(
   return o;
 }
 function composeTone(id, d, w, h, p, base, assets, blend) {
+  if (id === 9 && p.coneAdaptation) return temperature(d, p);
   if (id === 12 && p.thermalMap) return thermal(d, w, h, p);
   if (id === 10 && (p.pivotContrast || p.normalizedContrast)) return pivotContrast(d, p);
   if (id === 4 && p.hueAxis) return axisHue(d, p);

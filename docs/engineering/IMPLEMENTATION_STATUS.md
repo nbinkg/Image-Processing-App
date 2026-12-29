@@ -278,3 +278,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 
 ## CAP175 · QA_PENDING
 [Report](../../qa/v101/capture175.md) · [Ledger](../../qa/v101/ledger175.json). Build local trên 2227ac2. Thermal v2 đạt thị giác trên ba state ảnh thật, Contrast v3 ROI_EXACT ở chín state solo. Inspector dựng lại 8/8 slot, 57/57 ca lịch sử khớp RGBA, 9 cặp PNG web/offline khớp. Không thay #9, #0, #1 hoặc backend. Chưa nghiệm thu full preset native và full QA cuối batch.
+
+## CAP176 · QA_PENDING
+
+[Đối chứng](../../qa/v101/capture176.md) · [Ledger](../../qa/v101/ledger176.json). Thermal v2 bổ sung 7 loại, giữ RGBA ở 17 ca cũ. Temperature v2 được kiểm trên 4 dự báo khóa trước, gồm ảnh Kitsch. Hai slot Temperature hiện hành đổi kết quả, graph đã lưu giữ phiên bản cũ. Chưa nghiệm thu full preset hay full QA.

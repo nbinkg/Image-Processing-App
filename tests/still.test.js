@@ -183,6 +183,10 @@ test("v1 catalog migration, per-channel curve points do not alias", () => {
         Object.entries(spec.controls).map(([k, v]) => [k, v.value]),
       ),
     };
+    // The 77 v1 Add descriptors predate operatorVersion. Borrow the
+    // wrapper only, never the live algorithm marker (e.g. Thermal v2).
+    // Keep all 142 serialized preset recipes exactly as recorded.
+    if (!recipe) delete l.operatorVersion;
     let { g } = unpack(
       JSON.parse(
         JSON.stringify({
@@ -195,6 +199,19 @@ test("v1 catalog migration, per-channel curve points do not alias", () => {
     );
     assert.equal(g.version, 11);
     assert.equal(g.layers[0].name, l.name);
+    if (!recipe && (spec.id === 9 || spec.id === 12)) {
+      const migrated = g.layers[0];
+      assert.equal(migrated.operatorVersion, undefined);
+      if (spec.id === 12) {
+        assert.equal(migrated.params.Gradient, "Heat");
+        assert.ok(!("ShadowOffset" in migrated.params));
+        assert.throws(() => unpack(pack(graph([{...migrated, operatorVersion:2}]))), /Thermal \/ ShadowOffset/);
+      } else {
+        assert.equal(migrated.params.DarkKelvin, 6500);
+        assert.equal(migrated.params.HighlightKelvin, 6500);
+        assert.equal(migrated.params.Gamma, 1);
+      }
+    }
   }
   const curves = layer(2).params;
   curves.Red[0][1] = 19;

@@ -194,7 +194,7 @@ const secondary = {
   3: "GamutMapping ShowClipping",
   4: "PreserveLightness",
   5: "KeepLuma Gamma",
-  9: "DarkKelvin HighlightKelvin Gamma",
+  9: "Warmth Tint",
   10: "OutputMapping",
   13: "EdgeCutoff Distance Offset OutlineType OutlineStrength",
   14: "Normalize",

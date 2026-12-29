@@ -348,6 +348,14 @@ test("White consumers and original Teal retain saved pixels under matching font 
     }
     // Pre-CAP119 White consumers had unmarked gradients and paper Fill.
     for (const l of prior.layers) {
+      // 9c9d1d9 predates CAP176. These unmarked projects stored literal
+      // Warmth and the old equal-K defaults, unlike today's factory slots.
+      if (l.id === 9) {
+        const warmth = { s7818d05a082f: -0.52, s52975e0179d0: 0.4 };
+        assert.ok(Object.hasOwn(warmth, l.slot));
+        delete l.operatorVersion;
+        l.params = { Warmth: warmth[l.slot], Tint: 0, DarkKelvin: 6500, HighlightKelvin: 6500, Gamma: 1 };
+      }
       // 9c9d1d9 also predates the four CAP174 tone markers.
       if ([2, 3, 4, 8, 10, 14, 15, 71, 72].includes(l.id)) delete l.operatorVersion;
       if (l.id === 11 || l.id === 13) delete l.operatorVersion;

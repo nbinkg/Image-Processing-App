@@ -10263,9 +10263,19 @@
      "instance": "37-ui5",
      "frame": "UNKNOWN",
      "params": {
-      "Warmth": -0.52
+      "DarkKelvin": 6153,
+      "HighlightKelvin": 6878,
+      "Gamma": 2.35,
+      "Warmth": 0,
+      "Tint": 0
      },
-     "origin": {},
+     "origin": {
+      "DarkKelvin": "CAP176_PANEL",
+      "HighlightKelvin": "CAP176_PANEL",
+      "Gamma": "CAP176_PANEL",
+      "Warmth": "RASTER_NEUTRAL",
+      "Tint": "RASTER_NEUTRAL"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
@@ -21086,8 +21096,20 @@
      "operator": "effect:color temperature",
      "instance": "79-ui16",
      "frame": "UNKNOWN",
-     "params": {},
-     "origin": {},
+     "params": {
+      "DarkKelvin": 8632,
+      "HighlightKelvin": 8156,
+      "Gamma": 2.2,
+      "Warmth": 0,
+      "Tint": 0
+     },
+     "origin": {
+      "DarkKelvin": "CAP176_PANEL",
+      "HighlightKelvin": "CAP176_PANEL",
+      "Gamma": "CAP176_PANEL",
+      "Warmth": "RASTER_NEUTRAL",
+      "Tint": "RASTER_NEUTRAL"
+     },
      "wrapper": {
       "enabled": true,
       "opacity": 1,

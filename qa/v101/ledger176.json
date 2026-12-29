@@ -1,0 +1,2408 @@
+{
+  "cap": 176,
+  "status": "QA_PENDING",
+  "baseline": "48cd76d1f7b354870cbbd2a7ee0341afb706a2f6",
+  "baselineCI": {
+    "url": "https://github.com/nbinkg/Image-Processing-App/actions/runs/52604976725",
+    "result": "failure",
+    "stage": "npm test",
+    "candidatePushed": false,
+    "logAccess": "403. Thermal v1 migration fixture independently reproduced on archived baseline source."
+  },
+  "frozenAt": "2026-12-29T20:34:01.179Z",
+  "sourceLock": "77e0c40c22582fc7b5ca80d0f96411bc8643be00489f2c8b9c6a0b7378708af2",
+  "html": {
+    "sha": "8f8d9003eb26dc5497f431468ba74fcad20eb67e38ef2b3b723068254e76674b",
+    "bytes": 98094848
+  },
+  "web": {
+    "entry": {
+      "sha": "c5378e1cfdd5a834640a7ead778c20571b8e052b1f9f7a66ee6dc843c7b79e24",
+      "bytes": 7779
+    },
+    "bytes": 96206110
+  },
+  "scope": {
+    "0": "NEAR neutral Global EV+1, Strength .5 residual max4. Linear-light strength after bounded exposure supported. HOLD colored zones. No production change.",
+    "1": "HOLD no decisive new test. No change.",
+    "9": "PASS_VISUAL v2 non-equal K pairs measured. Equal 8156 gamma 1 ROI_EXACT, gamma 2.2 NEAR dark leakage max5. No reference for extensions.",
+    "12": "PASS_VISUAL measured Thermal v2 0–9 charts. 1/3/6/8 photo. 17 pre-existing receipts unchanged. Custom HEX independent."
+  },
+  "native": {
+    "fresh": 16,
+    "reused": 26,
+    "fullPreset": 0,
+    "domain": "Opaque solo Normal 100 full crop no mask. Valid ROI excludes watermark. Grade grayMAE order encoded, linear post-clip, scaled EV, linear pre-clip.",
+    "thermalFreeze": [
+      "6700b7b290c1f648933aa28c47d61885a577b1f34a5bceffc950144a841230ca  app/src/spec.js",
+      "3fc39335b164b505ebe9982d79ba2db1cb47dc0ef0385122d77120cc9b0bf836  app/src/tone.js"
+    ],
+    "kelvinForecast": "09df031b5d3dcfe7c7bd6ad8f0cfcb24e5ee8cdaea0d03060152f67dcd922d9c",
+    "readbacks": [
+      {
+        "slot": "s7818d05a082f",
+        "sha": "ad20ec71b96782760d634936f75b5f6319072fa94d001da4b6e623da858ff10f"
+      },
+      {
+        "slot": "s52975e0179d0",
+        "sha": "58fc33dc64fcd2fa499e58c8ed6d521a54c9c1b8fb6f07e9dfb2516b78c55413"
+      }
+    ],
+    "proof": [
+      {
+        "batch": "adjust174-12-add",
+        "id": 12,
+        "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+        "output": "f5eeca7a2f858093c0844210aae47770a68b0691d325e12b1e3f3f9f3f309bfe",
+        "manifest": "785382ca45717b7e887caa543453ce3f49a1134bbd8b5b60de0faa64ea435b19",
+        "state": "e6c69c6b5e4b5d38d8e8830b6ed9b66cd42657a289e42fc84918b524ff37b70d",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "4fd24f459e30a3a2b6a34736fbc143a9edc1adb217067f74986f41fe747cd18e",
+        "params": {
+          "Reverse": true,
+          "Edges": true,
+          "ShadowOffset": -0.5,
+          "MidtoneOffset": -0.22,
+          "HighlightOffset": -0.05,
+          "Gradient": "3",
+          "Phase": 0,
+          "Repeat": 0.7,
+          "EdgeRange": 0.5
+        },
+        "hash": "61c712bb2e7ab3da6f8dc783455691ca331fb3db0cd11ef6fa927a4a08bf1e74",
+        "after": {
+          "mae": 0.04332561728395062,
+          "max": 1,
+          "changed": 12632,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.04332561728395062,
+          "max": 1,
+          "changed": 12632,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust174-12-shadow",
+        "id": 12,
+        "input": "8d3daea9b4657fa6cba01909a6190579f04846d4d7af48be17f71a4b4ff1cbae",
+        "output": "10f2b82f62ac5b47a58b637f8debfcca91c1acabf9cc95b6bb4a0156579bc1dc",
+        "manifest": "d7655ad822091c4aa19483ce505d54be6d1b145c3b86443afec094283d658622",
+        "state": "2c3cbb73d7a86c68e93811869cd5c26e182b9e119dd5b4f98dcc8cc4c3b641c1",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "7bdfd6228c42b01980afa523cab9cd6c00b3302e0a2dbec94d1e443d8e3c58ad",
+        "params": {
+          "Reverse": true,
+          "Edges": true,
+          "ShadowOffset": 0,
+          "MidtoneOffset": -0.22,
+          "HighlightOffset": -0.05,
+          "Gradient": "3",
+          "Phase": 0,
+          "Repeat": 0.7,
+          "EdgeRange": 0.5
+        },
+        "hash": "a3a152eec6c915c5fa8f3fd4e02f6eceff7bff5ca63e5f039cc31ee7eeec643f",
+        "after": {
+          "mae": 0.052051183127572016,
+          "max": 1,
+          "changed": 14635,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.052051183127572016,
+          "max": 1,
+          "changed": 14635,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-n1",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "134b5176d86de4e88ca9b053eacedba450a2af6cadc2e599c0d3b53a4af40f99",
+        "manifest": "15b0416d314d5f57bc352208561b003759169cc379d113b146a4520857f47d7c",
+        "state": "b80788bed3bca309fcd21fcb636e8fb298c9a9a404e2c95e896c7ab167957310",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "d9a7f399f68b3161465730617e61b5fef1c1c4848364bc5eabb424abfb2e039a",
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "1",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "8bb2652c23c3615c116fb4df5b1ac307144fc8e8fe7c05bc40a73725c62851de",
+        "after": {
+          "mae": 0.000051440329218106995,
+          "max": 2,
+          "changed": 8,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.000051440329218106995,
+          "max": 2,
+          "changed": 8,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-n3",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "ff5aa902f940e812eb196f2ffbf89962c777baa4ed83ae4ed1e4c6b0e1653c6d",
+        "manifest": "b4d97724aaa6c15c448857a5d5998223f6772d33c529ca0adaa58dde91631b08",
+        "state": "ebbec0f319c512369f563b7870b24eca320b1c165dc2c3d3a08be7b76dbd6496",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "cc82d5b667648a985107f4bb67afabe2980f8be8851115b685af3a23f5138a2a",
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "3",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "181084a84ff0a607d2ca602e47bf27d272218cb17e336f8a58f8a9ef39714ce0",
+        "after": {
+          "mae": 0.0020190329218106994,
+          "max": 3,
+          "changed": 606,
+          "overTwo": 2
+        },
+        "before": {
+          "mae": 0.0020190329218106994,
+          "max": 3,
+          "changed": 606,
+          "overTwo": 2
+        }
+      },
+      {
+        "batch": "adjust175-12-n8",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "785a3217ed6ddc665640043e495fe9b277b37d4e7d83516a11a1d63c427bbce8",
+        "manifest": "9ae4ccf944361e0bf9d404a552faa02f3efed320a685b1a777b5d5177e14a21e",
+        "state": "9d838b1e6e616d9aa434fee5a1b00c321d4e5a418b23c0b3797e8df684e081d2",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "3176f166fd4bd3be368f1bfdcbb4cb71b5b474986ab91a08b1d37c52d26b2387",
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "8",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "fa6ab51c1c9685da7820d4272f4416b0b27214813305d382dc5528886759cbf9",
+        "after": {
+          "mae": 0.0723315329218107,
+          "max": 9,
+          "changed": 22030,
+          "overTwo": 8
+        },
+        "before": {
+          "mae": 0.0723315329218107,
+          "max": 9,
+          "changed": 22030,
+          "overTwo": 8
+        }
+      },
+      {
+        "batch": "adjust175-12-shadow",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "f1edfdee3f7c20943b42b3f9c3a5d6f9edcdfb31cc9fd29a714b1a699d7bb26b",
+        "manifest": "ac3681ce57e27a8223c6a5f2baf00eeca43f3be36c581aff2af42f8d7ffbda01",
+        "state": "53f0b64f86425adf5cc482166fc07b6c29c9c995d71326156c0ef26965ce130d",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "7d1f28975fab8bab5232a264d99bc63d1ee21857c45cce706bb9882197141495",
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0.25,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "1",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "346050e3521ee120dfae32c74f5ef0aa3e858ceb5596334e009f30a05f289c06",
+        "after": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-mid",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "1323004fe3f3832dfd5cc87ae95dfbd881775d88b6841711567d787ee8db1ea0",
+        "manifest": "66a0c796aee370c690a6136a0b7f1b2e96a7a2d7bdc5f65b1026657844a2288f",
+        "state": "063e7a2f643880a02afbf2de039908699fc473dedda3cc5c90a2aa01fa995380",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "2102e15f218928585a0e1d4ba2be5f8d1d937611fd57353574eda756381a5a7e",
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": -0.25,
+          "HighlightOffset": 0,
+          "Gradient": "1",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "b12b7538b585a0eb87885a21a5003a8e74ad64f221289e78a8f4900eb5812128",
+        "after": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-high",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "f756ca79a6c3314453ee63dd1208b6968fafaf8249cddb120746c885d75ee50d",
+        "manifest": "8eb1d2d4e6ed9d8f2f1f7d7cd6a6f83cd55a72f1d793a5eec74b8833a6d895f8",
+        "state": "0ae5d81e56283f55eac63d700495044d95bfaf6be7d2d7c7e0260009ed2bb5c3",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "185d494a9a096c4788a168ff39b96a863d4847ba9a25305be4f8bc28e53e82da",
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": -0.25,
+          "Gradient": "1",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "4f7dc0632b198c03ec11b9d7add2bc4751199cbca5cb988764c1cb433d571f6a",
+        "after": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-edges",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "f865ab6624ec69cc1bea9564cb523449b4348fa431eae230a3afc2d21ecf017e",
+        "manifest": "9a5be8144affad2dc0b4b3f68f93505194646614bc3624d0cbf4b0a9bcbcc45e",
+        "state": "e553a4e62d7f8c84d1903cd2e27e76b567ed7aa25ff7231b802ac63415cd789e",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "a998604863f02d7d143add116fc104b50ce093c82fe739fa4ddebaefc6335620",
+        "params": {
+          "Reverse": false,
+          "Edges": true,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "1",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "371569f5c97beafe32686b175293ee9506f5678fc3ed901e6f1af836c57ce569",
+        "after": {
+          "mae": 0.000051440329218106995,
+          "max": 2,
+          "changed": 8,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.000051440329218106995,
+          "max": 2,
+          "changed": 8,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-repeat",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "f4614bb41971d7810644c44cf9b7de228e2d5edc447214880635b983ff50ad23",
+        "manifest": "e39ca0551cf5f164b5a89f1b34ca946ef584d6c4e39c11a0e5257e54cd790657",
+        "state": "483d947f20e435f6cf1d4c78584934ce5c06ece5246616e43565e131daa4c603",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "3cb07d7424e2af316687d42648d11e4f1f36588931fed2407274165a5e023f94",
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "1",
+          "Phase": 0.2,
+          "Repeat": 2,
+          "EdgeRange": 0.5
+        },
+        "hash": "9d0bbb4d0feac7fa0e796ea1eb4583451f1f3902e1e9f6e63247531456b16a46",
+        "after": {
+          "mae": 0.00015432098765432098,
+          "max": 8,
+          "changed": 8,
+          "overTwo": 8
+        },
+        "before": {
+          "mae": 0.00015432098765432098,
+          "max": 8,
+          "changed": 8,
+          "overTwo": 8
+        }
+      },
+      {
+        "batch": "adjust175-12-vintage",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "53a0db1f07d4454df1950581fcaebf42c7005b6db06431a166fa50260c365974",
+        "manifest": "be3a41ae86c32a079354bd0d315e4452a7e90e09f7a84e8240efae60a458f66c",
+        "state": "25c6165360b1e5e0e8e41975031d00d77ecc8a8064cf98725a2bdb086b93fe4e",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "763faa89077c20b6abea88e117210e0ec3b909c8c351cb0750a8db6a02c8faec",
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0.06,
+          "MidtoneOffset": 0.02,
+          "HighlightOffset": -0.01,
+          "Gradient": "1",
+          "Phase": 0.1,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "a4482029448b5e717d2875c886cafe3d473d3c3f0315dd1bca74731ea7e2b38a",
+        "after": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-camera",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "3b24d66e80dbb7bd852171e2d71023e87575245947972a94cc0d5ef3acd3a756",
+        "manifest": "30249bf3004233aabe9ea4c4de0592f71c97cd12b025aa6bbaf51cc5772bfe01",
+        "state": "803e76bf5b28801ca1e50cd3725d6820f4ad3ab8577f88bf3ab2bb747cde6a1f",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "eee69ec1898760a812fbbaf0c8e6cc827b6ad52d72af826d04471cf47bd53aa5",
+        "params": {
+          "Reverse": true,
+          "Edges": true,
+          "ShadowOffset": -0.3,
+          "MidtoneOffset": -0.02,
+          "HighlightOffset": 0,
+          "Gradient": "1",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.23
+        },
+        "hash": "589a3a93d6506213a41a5813214171ca272c76fb30e642862780735d91cf9304",
+        "after": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-acid",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "f500ecfdb1eaff95513c0afe550abeba4086011b20cd1fbfce4c4d89ffca918c",
+        "manifest": "1068d275c5896d2c3f19720eab87a1563a21135480053bda8a3ec9d47e5ee8c3",
+        "state": "daea6905db74eb8815cd68742381fc9796806358bbc88a6545f4a62829f19685",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "1f8eda031a7fb543c797e007b1441de0516e80f652ccfe379ea7fc2505684daf",
+        "params": {
+          "Reverse": false,
+          "Edges": true,
+          "ShadowOffset": -0.18,
+          "MidtoneOffset": -0.25,
+          "HighlightOffset": -0.05,
+          "Gradient": "3",
+          "Phase": 0,
+          "Repeat": 0.8,
+          "EdgeRange": 0.5
+        },
+        "hash": "723dd3b03814396f6e5147a91b2f760677675903929cc4a91eb41aab702003db",
+        "after": {
+          "mae": 0.10506687242798354,
+          "max": 1,
+          "changed": 30550,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.10506687242798354,
+          "max": 1,
+          "changed": 30550,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-scan",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "8d8765636aff51937bfba5139d2cc7d656c2aab5ea7d14d6767e10b8d528df98",
+        "manifest": "c113d5edc979f920f69ed8e014474870a0145a73579b459e11b11ec6d103b239",
+        "state": "9b4208d16a8146cc86bf6c99471cd39312f6c3e47a89266984b6abe7d0c539e6",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "955f2bbbf86b48cee6c677602045f35f072343cbc37408255f320f3c6999809c",
+        "params": {
+          "Reverse": true,
+          "Edges": true,
+          "ShadowOffset": -0.5,
+          "MidtoneOffset": -0.43,
+          "HighlightOffset": -0.22,
+          "Gradient": "8",
+          "Phase": 0,
+          "Repeat": 0.9,
+          "EdgeRange": 0.15
+        },
+        "hash": "5f304634a1bd9012ea4f3a7abe64a277ca668d34c1068164d0bab59b57a3d047",
+        "after": {
+          "mae": 0.06961805555555556,
+          "max": 1,
+          "changed": 18767,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.06961805555555556,
+          "max": 1,
+          "changed": 18767,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-photo3",
+        "id": 12,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "6499b6bc4a28d9df7e8a3d3dd2f2e0a5f1ec18d7c3f804965b5df93d55ad4049",
+        "manifest": "c0c38351120c93bda1f8891ccc5104819ea083ff6efd42a2d396aeeb096cd54e",
+        "state": "03695744596d86700b763f87eca4eb3d5e7cdd30c59ca1643a7d2a1654840567",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "e21b4421b89ce7a6ef2daa29d2803baf3ac6ce4325502a8257e5c19503bc8a20",
+        "params": {
+          "Reverse": false,
+          "Edges": true,
+          "ShadowOffset": -0.5,
+          "MidtoneOffset": -0.16,
+          "HighlightOffset": 0.1,
+          "Gradient": "3",
+          "Phase": 0,
+          "Repeat": 0.9,
+          "EdgeRange": 0.51
+        },
+        "hash": "0f557592822e27aa2fa89aac7b116760b9bc2cdda612ed700fa8e53ec9061204",
+        "after": {
+          "mae": 0.14996805555555556,
+          "max": 1,
+          "changed": 102238,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.14996805555555556,
+          "max": 1,
+          "changed": 102238,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-photo8",
+        "id": 12,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "61e4f48afe783f6d9fa271336a8978bc0942a0ca6b226a7d4e175c6e714775bd",
+        "manifest": "0477808412a6009c1a9a67d13cc1537a2a35dcefc20bfb156ace55eb35a256a2",
+        "state": "5f9067a5ce56cb46b0012afe9338ffd0fc9f3dc05794093b7f4cad6c49e37647",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "d1c6601ea37e84da5c9d29b990beef45ab7c96de04d39914258aaf858761d342",
+        "params": {
+          "Reverse": true,
+          "Edges": true,
+          "ShadowOffset": -0.5,
+          "MidtoneOffset": -0.43,
+          "HighlightOffset": -0.22,
+          "Gradient": "8",
+          "Phase": 0,
+          "Repeat": 0.9,
+          "EdgeRange": 0.15
+        },
+        "hash": "cc69ebea3cd07aa17dcdb1b30cbf99374f5fe08be423a883cd698538a4d79450",
+        "after": {
+          "mae": 0.10765,
+          "max": 1,
+          "changed": 62818,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.10765,
+          "max": 1,
+          "changed": 62818,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust175-12-photo1",
+        "id": 12,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "094821dae466169caa836b59a504be06afa93d9534ab633b906d93f72f556407",
+        "manifest": "32f58a919fe9f643c0d74e79dc91c0879d722e4aa8321882edbe03e4a564f2af",
+        "state": "99165c1bce004e7c199ccbf96c1480b220518bca17c00463fd7ee6649963f6e7",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "2675e217fb464ad23c3630404edcd7c21e344a6f2ca96a928aeac0a0667d9861",
+        "params": {
+          "Reverse": true,
+          "Edges": true,
+          "ShadowOffset": -0.3,
+          "MidtoneOffset": -0.02,
+          "HighlightOffset": 0,
+          "Gradient": "1",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.23
+        },
+        "hash": "0f7f6ac28c6a44cf5174533316bd3282ee41951d52f1d1f151253239d0abc0ec",
+        "after": {
+          "mae": 0.000018055555555555555,
+          "max": 2,
+          "changed": 6,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.000018055555555555555,
+          "max": 2,
+          "changed": 6,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust176-12-n0",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "a551f00cac8c9c5f702eea964ba06e8893b4b72593af70fa874580b1d571b003",
+        "manifest": "1c45908fbecd51a56a2a72ac5b185f345e5cd79d278c6f25ee146b9db9d83ee7",
+        "state": "a3d7427ab1af128134ec81b2e176831cabdd4e671a989abee439ffc0ce17e3b3",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "8bf7c4f89436416190170a99a71bc98423a15156fba959d671e871f663409afb",
+        "captureMs": 9924.501124999999,
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "0",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "65ef13b712fb711b38f14bcd430ef3dd0ac6b53dcb94f39c00bae172e1e62434",
+        "after": {
+          "mae": 0.03367412551440329,
+          "max": 3,
+          "changed": 10458,
+          "overTwo": 8
+        }
+      },
+      {
+        "batch": "adjust176-12-n2",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "03ab8750d2ea4cffca2c29082b2aca1731aaff463e3b0532ec9de84585035c79",
+        "manifest": "aa15dfd63e59be10465481001d2d00ce5f5a00361a835986655bcfee5817f6c7",
+        "state": "2e5be7f7eba6f31acae4cf02ae97f91e811861afd431a93a581e5542df271caf",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "7ae0fca655b5852ec6e006e50701e2fb5bd5b5116863693a8fc493fb943a4a9e",
+        "captureMs": 9323.756625,
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "2",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "523992949ee7eb2aefced6094ac88aaf6593528539cd20c6f57eab1674062210",
+        "after": {
+          "mae": 0.03852237654320988,
+          "max": 6,
+          "changed": 11960,
+          "overTwo": 8
+        }
+      },
+      {
+        "batch": "adjust176-12-n4",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "6ef28ee08341cc4708eefacdb975b93ee46e1eb699e6264cc4d50269155fc0c7",
+        "manifest": "61e522d7b11ea395eaf14fc73923b637707fc5ad6e224d87dabfb153724f4750",
+        "state": "c044aed0d0642bbfe1c07b87d8e21a059deae37c6bc41cf86dabd0ad2d88c532",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "a06de106596a096ce4fe24cc9d24912361ec498baea252113f4021c2324e1e0f",
+        "captureMs": 9110.178709,
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "4",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "b9d7cfe6fe0a0c6f2c0693cc51fb2cc211fbac77078712b964adb4080080d4c1",
+        "after": {
+          "mae": 0.00007716049382716049,
+          "max": 3,
+          "changed": 8,
+          "overTwo": 8
+        }
+      },
+      {
+        "batch": "adjust176-12-n5",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "ac0fd14b4626253410d9f01c8225776ce49d569a68054587bc450eb669f3295b",
+        "manifest": "0c44e75dbf3ad5eb6548926dc59cd473a167150c96169e4b69546c641aa3b7ad",
+        "state": "46867ec57d7da12641f3bf76dce5952134a783788e0c8a565e2ef7f8ba8837d5",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "adbd49c4304f60495a17540aaa3b052d8f65b91bbc5e4816fa58f5c99f5e1ade",
+        "captureMs": 9567.625000000004,
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "5",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "df29fe9275b0005c062f3889877efb7053f3e640dc0a2db66f59c21c98189b2f",
+        "after": {
+          "mae": 0.049321630658436214,
+          "max": 2,
+          "changed": 15327,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust176-12-n6",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "5bef760ee822afbe6b5ebfc762984e08d63faabb0c57d8d81c6b22b6b2a39a37",
+        "manifest": "de1352e65e02d6d8a006561f18837ac16e93a48f8be27cfbfc1d199edb7ef696",
+        "state": "68f922202f9959ce025dacd6f3b60b4279fadcc9a043d5f87b979d7622fbcfd7",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "bf7b4b9f71f16583e3339087c9b3abc4b78c0fc3097c605a9cc4275b8eccd3a9",
+        "captureMs": 9058.392666,
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "6",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "3c867b081cd478a58a8430ec6ab439a03bfd81c08223f3f9e81d5d3f82a3493f",
+        "after": {
+          "mae": 0.08775398662551441,
+          "max": 1,
+          "changed": 20419,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust176-12-n7",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "828774ca1077b59ff8634777020c521f754031bcba889655d8951bf0b23cf5f9",
+        "manifest": "ced31ad59f1e687ea57541de32b0e8faea45325fd6ae5f03252d2bccc5aef2a2",
+        "state": "bd57cc79fc0892a87f3b7fdabea632ebb2d5cc8f80f224e4f81a6999c2331c1e",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "48bf7cd64081283c5a353286da6abacf8783ed6b65b59d5c145e560823ce70cb",
+        "captureMs": 9088.54275,
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "7",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "6fd343da2abdb31ed6619ce5687a8f75456d58aa2a2fcac58cd94b7d35bcb3c2",
+        "after": {
+          "mae": 0.0416602366255144,
+          "max": 2,
+          "changed": 12948,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust176-12-n9",
+        "id": 12,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "abe97e9a06bc151277248aaf8a6ef4ede7ddfd70f3fe131e7e0889adff8e6243",
+        "manifest": "dd2b0f2b9d693c6a7b6b4f441ab160ec29a5411236288e7498225a355281fdd4",
+        "state": "e4aa94665f9b3b4e0a1d7385295c4845a978b2f5fb361d2b8c6545263d728a8a",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "bf88c1369a710551ce5aed783f97c4d05ff28e7eeeab368543b0b744cc8fc8b1",
+        "captureMs": 9147.282625,
+        "params": {
+          "Reverse": false,
+          "Edges": false,
+          "ShadowOffset": 0,
+          "MidtoneOffset": 0,
+          "HighlightOffset": 0,
+          "Gradient": "9",
+          "Phase": 0,
+          "Repeat": 1,
+          "EdgeRange": 0.5
+        },
+        "hash": "7d4dd90bacc83fc3acf4c7770caf484698ff605cd6af9233ea0a169b9537b098",
+        "after": {
+          "mae": 0.00007716049382716049,
+          "max": 1,
+          "changed": 8,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "adjust176-12-photo6",
+        "id": 12,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "cd14ac5d9a650a9f667fbd4556866664c92206d35a98d2a716518cc5a4b49f11",
+        "manifest": "9d39931c6d4c53c759ab73976a56fb8b2bdf8b854e2ebda643a388c4a4728cc7",
+        "state": "8e9fe8283aeb993cbb1aa26b51cb4f0e1fe4ac354fe2ba9596b6548dafd71c2d",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "42981e816bcf2c7d908be1db3296ebfb89970abb01744289bc566f2f5c90de64",
+        "captureMs": 11048.579875,
+        "params": {
+          "Reverse": false,
+          "Edges": true,
+          "ShadowOffset": 0.17,
+          "MidtoneOffset": -0.08,
+          "HighlightOffset": 0.1,
+          "Gradient": "6",
+          "Phase": 0.11,
+          "Repeat": 1.6,
+          "EdgeRange": 0.38
+        },
+        "hash": "eac1a98f279cf6e283b2d0a4c1bcbcb56a1414e320670df05dda34e9b88b930a",
+        "after": {
+          "mae": 0.26055972222222223,
+          "max": 1,
+          "changed": 140277,
+          "overTwo": 0
+        }
+      },
+      {
+        "batch": "temperature154-a",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "c40d4058c0b0dce020a487c53748ed185b6d26703e755a979720f91d8a3cba3b",
+        "manifest": "9f06f55df2376dabaa5f38e86d824e1479bb97a0fe395430853d7ccf6f66fe31",
+        "state": "58c3bf5a288f5ccf530857fc5ac9f7c51299f014fbbfcf18b382b6f3810d4134",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "306c52ae4f8d900a1769a07713e2b877fd6b6aa41b6c5435994fb8b8624ba933",
+        "params": {
+          "DarkKelvin": 8156,
+          "HighlightKelvin": 8156,
+          "Gamma": 1,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "bc00b9425d4940b49b284f27064fed799f675f4450fa49037e3496ec15a923bf",
+        "after": {
+          "mae": 0,
+          "max": 0,
+          "changed": 0,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 21.41141975308642,
+          "max": 36,
+          "changed": 101760,
+          "overTwo": 101760
+        }
+      },
+      {
+        "batch": "temperature154-b",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "1afa3731fd75d6be2639f10ab204c913dc9fc329a5b870f95ac4115c68f96376",
+        "manifest": "e60bf37d1084691bab7120e6958d87d30e41967298720fd417c52745b327ffd5",
+        "state": "6011ba056d44a6fd8d706f74ae8d725312a8953b1d7d03f8bfcfab38a81b5511",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "87e5c053e93b4ffbf3eb77ef0b5d102d29e84f105e31fdcd1b77ce5814e4396a",
+        "params": {
+          "DarkKelvin": 8156,
+          "HighlightKelvin": 8156,
+          "Gamma": 2.2,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "bc00b9425d4940b49b284f27064fed799f675f4450fa49037e3496ec15a923bf",
+        "after": {
+          "mae": 0.10747170781893003,
+          "max": 5,
+          "changed": 13258,
+          "overTwo": 5760
+        },
+        "before": {
+          "mae": 47.5022762345679,
+          "max": 108,
+          "changed": 102720,
+          "overTwo": 102720
+        }
+      },
+      {
+        "batch": "temperature161-a",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "410e5215a4ac500fdf2cb4c514863bc19090768eee89ae7e1468e5395ecb214c",
+        "manifest": "f724d08a00ced3debc91d73c18b2ad1e5bc87039af2d6587c4a910e9ecfe825e",
+        "state": "3380cb248349fec2038ad72bfa5c68aa29c4ef609cc4ad79f4219935eb9b60c0",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "33fbb053eb142e01bfc110c6e3870de92c1316c32e9157b915df812a5459d850",
+        "params": {
+          "DarkKelvin": 6153,
+          "HighlightKelvin": 6878,
+          "Gamma": 1,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "a339fcb19e6e94dde9f1c0a40a8c75bb284dec42fe6804085f63f340ccb8e5e7",
+        "after": {
+          "mae": 0.047839506172839504,
+          "max": 1,
+          "changed": 14556,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 6.789840534979424,
+          "max": 30,
+          "changed": 101760,
+          "overTwo": 94486
+        }
+      },
+      {
+        "batch": "temperature161-photo",
+        "id": 9,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "7823ea702fcc02f44cfe27360dc6cf82e044450da86313a0de2dd927e9de538d",
+        "manifest": "b84c7f14613e04f6927b0f9c33db18101831abea5b1aab29313b2ee8d991d025",
+        "state": "a7ed8840d479acdf9c5a526eefbb6de01dd81920cbaaa4aa17906c37207bca23",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "3016ba1332ff582513e04f4bbe9a5246da3d61002cbc12cbebc32c4dc78a1fbc",
+        "params": {
+          "DarkKelvin": 6153,
+          "HighlightKelvin": 6878,
+          "Gamma": 2.35,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "acb61ab3871da863baacf3a30f3b07c65fa3a19a5ee8aab399bca3de385ae3d7",
+        "after": {
+          "mae": 0.02856388888888889,
+          "max": 1,
+          "changed": 18955,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 50.753188888888886,
+          "max": 82,
+          "changed": 240000,
+          "overTwo": 240000
+        }
+      },
+      {
+        "batch": "temperature169-reverse",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "ec21b850ed07b2994cd98d870a13072c83783bcec6e5509a7fca7634ef9a5ad5",
+        "manifest": "01a33eb845adf66c20edc5a17f72ee8cf037a449fca27e1ccbf6641c628d853c",
+        "state": "9cd2ea3d307ed0ab305bf6ffab26cb2573ffdd76b242dc3333e3fb91bd7067ab",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "63dce01bae7ffdd06de118a51f0a256ca74298b7f104a37f6a0a05ba523d3cae",
+        "params": {
+          "DarkKelvin": 6878,
+          "HighlightKelvin": 6153,
+          "Gamma": 1,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "bf8b1d48d5ef492c284f889b112aa86cfe1cb30345430a248ab244e43c5c4fbd",
+        "after": {
+          "mae": 0.05968364197530864,
+          "max": 1,
+          "changed": 18138,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 6.664692644032922,
+          "max": 29,
+          "changed": 101760,
+          "overTwo": 93762
+        }
+      },
+      {
+        "batch": "temperature169-changed",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "219b6d5e754d75c307434deda1c0533888d6e4ee3424a8f723c333220cf029f2",
+        "manifest": "5b227519c34badb5f0f2f2087658833bce559a25a3ceacebb8c8486d3a61d353",
+        "state": "676f83bdc04af44b87d77470f5c1f579a1f205fcea5b4fe7bb764072c21fe816",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "85f270fde15d9df918e50c5c0e5487f3a20bc697f2db244e65561153db65abc8",
+        "params": {
+          "DarkKelvin": 8156,
+          "HighlightKelvin": 6878,
+          "Gamma": 1,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "225d35b6ade7d7e174c196d30b76012f3e32e157135a749b9e3604c0bf351ca7",
+        "after": {
+          "mae": 0.02789351851851852,
+          "max": 1,
+          "changed": 8596,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 10.39164737654321,
+          "max": 36,
+          "changed": 101760,
+          "overTwo": 101760
+        }
+      },
+      {
+        "batch": "temperature174-reverse",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "c6579da9052e161ff79fa7601fbd3497e604197d068f19c424ea4a3992a22a86",
+        "manifest": "c44253ac53cf840f0e99964676ebfcfe477d312649349ebc921e2902da3359c3",
+        "state": "64c23e29eeec6de635d469671a5d1d25806bcce21e23ecf486d29272bc4ae407",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "0f54aff10a252590ccf62b48ae5efdf5e38b8b13fcfb1a038c971c11515278cb",
+        "params": {
+          "DarkKelvin": 8156,
+          "HighlightKelvin": 6153,
+          "Gamma": 1,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "4d7ff2d8949b76519c4fb9921bcb54b5186df6dd5ed3b50e34c90afdf81c47a4",
+        "after": {
+          "mae": 0.04742798353909465,
+          "max": 1,
+          "changed": 14466,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 12.066203703703703,
+          "max": 52,
+          "changed": 102720,
+          "overTwo": 101740
+        }
+      },
+      {
+        "batch": "adjust175-9-bridge",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "0430d666db01181a14856bce8b03e26f17230ea396ce3a085e637f43f9f72228",
+        "manifest": "fc4562a8ddad9b29fa7d5dc93e47a9b31ceadd4834f8f80745c18b502cd8fa4b",
+        "state": "2b0126037bb8e8012ee8263a8f705faec92da64230eedc1ba089e16ed4bd3b7c",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "712a89409c036c7cc4bd24d8f60d0fc8adee2bcca131b6557ec63558e64a81dc",
+        "params": {
+          "DarkKelvin": 6153,
+          "HighlightKelvin": 5000,
+          "Gamma": 1,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "694165c16fff0a98c5ebf46897916227556d2620ea3ce57a6047fcaf0c53d7a1",
+        "after": {
+          "mae": 0.045640432098765435,
+          "max": 1,
+          "changed": 13894,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 27.06295653292181,
+          "max": 83,
+          "changed": 103680,
+          "overTwo": 103680
+        }
+      },
+      {
+        "batch": "adjust175-9-prediction",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "e3a426a2f12bd2b7bd600fe4a0f1ba2ab42e30b18ff0642b48721087ce489cda",
+        "manifest": "a7aa08b4bbb55b976884d31cde2e1f63b670a38979bae7815425421987ea02f6",
+        "state": "002d0009a2112441c8eef54a7d87c52471eba5ad016be7fc3c3e7e00bba3f403",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "2dffec74247d22501907cad6236c86f1405daa409934bf1056da4f03f63dcc73",
+        "params": {
+          "DarkKelvin": 8156,
+          "HighlightKelvin": 5000,
+          "Gamma": 1,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "227e898931b12dbf8169930412776a17174e7d0b4f71361f74e0419a0ff02ec8",
+        "after": {
+          "mae": 0.045762602880658435,
+          "max": 1,
+          "changed": 14008,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 27.253060699588477,
+          "max": 116,
+          "changed": 102720,
+          "overTwo": 102720
+        }
+      },
+      {
+        "batch": "adjust176-9-endpoint",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "73aa43b7a0abe4cda9186f4ebfc180074ae12b8142258399481b4b3938760352",
+        "manifest": "1c3d7b57998777734f9363b2ce60be9e30be67bb50d49b451cfe6c10de72fccd",
+        "state": "e1c16a3a45776fa98a3395407eec7c83a749641273dca8d5960d6fb982208c53",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "8c03ba922c89f56a8ab9c7fce9ef691aa332d67a69d463c10c6861419348d14a",
+        "captureMs": 9057.386583,
+        "params": {
+          "DarkKelvin": 9270,
+          "HighlightKelvin": 4210,
+          "Gamma": 1,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "e6f1c1799eaa7ed52c130434cc4e9eabbc7c052bb47c6217ee96295363246511",
+        "after": {
+          "mae": 0.03885673868312757,
+          "max": 1,
+          "changed": 11672,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 40.36591435185185,
+          "max": 177,
+          "changed": 102720,
+          "overTwo": 102720
+        }
+      },
+      {
+        "batch": "adjust176-9-limits",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "dc028a3a02f9dfac9ee000e2c2826a92638c56d53148dcc9c881e89f39ab8025",
+        "manifest": "7c61da64072920bfd096aad2e366791abe9adc9735d1a98b78f632da1bfc58f0",
+        "state": "b0212de3ac59aac54a410906af362e79cfa332553513fd8e44dca28cb432d9b5",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "b7e4febcbd3653e199e3c215d2fde004466ab829ee103e9764f6d6d59c49fcbe",
+        "captureMs": 8974.442417,
+        "params": {
+          "DarkKelvin": 2000,
+          "HighlightKelvin": 10000,
+          "Gamma": 1,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "f17369508a6406eb592ba02a2cc7a8f0c3c205ef7dd4a46806665aa55a558da6",
+        "after": {
+          "mae": 0.007786779835390946,
+          "max": 1,
+          "changed": 2422,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 60.511631944444446,
+          "max": 255,
+          "changed": 100800,
+          "overTwo": 100800
+        }
+      },
+      {
+        "batch": "adjust176-9-photo",
+        "id": 9,
+        "input": "90ad680824f4dc940cac6259fe9640b384dee6291dbd6a32174f841232292bf6",
+        "output": "c1ca2ea27f4f8bc9e90fbf511e44896cdb72da1407a09cd8c1e65c8cc62e5377",
+        "manifest": "6da0d6062e09d302b34559d67d644e980bc93195589a165f515c372265a6ab00",
+        "state": "44ea7f5b99ac59f3d552a30d61a7d84636f3bf7d80587d7130a1fe69243910bb",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "5142393977487e629a5b7006ec8060047536a46985b5c3816bb069994110594f",
+        "captureMs": 10504.816292000003,
+        "params": {
+          "DarkKelvin": 8632,
+          "HighlightKelvin": 8156,
+          "Gamma": 2.2,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "9f191b1b24970bd8426c2e7ed9cbdea9f07e07a86d6f28496bf914c0db4b8a5d",
+        "after": {
+          "mae": 0.01780277777777778,
+          "max": 1,
+          "changed": 12818,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 60.631909722222225,
+          "max": 114,
+          "changed": 240000,
+          "overTwo": 240000
+        }
+      },
+      {
+        "batch": "adjust176-9-add",
+        "id": 9,
+        "input": "14bc3c1b2a9413dadc581dfeb6b6cab309661a5b318927b9752e8a9583a062ba",
+        "output": "bd8c124a4eb35ed868df75f1b4066a50f4f9031719ef9acc099d5876abc4841e",
+        "manifest": "d14ee34bc4d45935242fd8bdf61005436971eae2ac1735a9ab751c8f8d71be2d",
+        "state": "03ea1ee6d55fcdbdf4ac6b2a8af3085b4682073bbb528e4c977ceca3a1ebefb4",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "4f065b43fc4a2c0c1325f1c1ab6cd0de165e2358d90d311e449611f825447e86",
+        "captureMs": 8812.654875,
+        "params": {
+          "DarkKelvin": 9249,
+          "HighlightKelvin": 8026,
+          "Gamma": 2.2,
+          "Warmth": 0,
+          "Tint": 0
+        },
+        "hash": "52f9a948b4a6d2dec9ee5f96c0b57c30b8b872100386e1b702d5613767455f07",
+        "after": {
+          "mae": 0.04845679012345679,
+          "max": 1,
+          "changed": 15032,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 46.245679012345676,
+          "max": 125,
+          "changed": 101760,
+          "overTwo": 101760
+        }
+      },
+      {
+        "batch": "grade176-0",
+        "id": 0,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "d6d5fa5b63eb12c72cee67bc93974216ad03b6caf0d1afba41b8e54671d92c0f",
+        "manifest": "67202da0a1d845523a8195db2f5897d275b81e72a3a4f3684befaa7d8464542c",
+        "state": "0b70cebdfcb247e085fe2c4ca8f0ab7d9f47809ad1d3ddfb9360d112b46f9564",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "5d73fdf0c32ca4952165c5499c67d906b9e8237dff3fd55c25946ff12e022dca",
+        "captureMs": 5402,
+        "params": {
+          "Exposure": 1,
+          "Strength": 0
+        },
+        "hash": "9cf5020a37eec666924102b38b15f94aced4c85258fb6559590fd47e9186b9e7",
+        "after": {
+          "mae": 0.0001511059670781893,
+          "max": 1,
+          "changed": 21,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.0001511059670781893,
+          "max": 1,
+          "changed": 21,
+          "overTwo": 0
+        },
+        "strength": {
+          "mid": {
+            "mean": 128,
+            "predictions": [
+              128,
+              128,
+              128,
+              128
+            ]
+          },
+          "grayMAE": [
+            0.00018310546875,
+            0.00018310546875242167,
+            0.00018310546875242167,
+            0.00018310546875242167
+          ]
+        }
+      },
+      {
+        "batch": "grade176-1",
+        "id": 0,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "f607b51ea5ddbbfd5e68ce35f34be7bf1990790f1dd818a873531d7a7ac3ffe4",
+        "manifest": "a330df667350e67faaa9dff3d9ab748ce727c1fe47c60615e21bb50e8c14cc38",
+        "state": "2b627f371c7ba98d6a1cdae390c4bac756c5bd0f7a14491c33424f763a519ee5",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "d510a7649249eea98f7eb9296100178d507ce42bada1793e4f637c61e9806b37",
+        "captureMs": 5797,
+        "params": {
+          "Exposure": 1,
+          "Strength": 0.01
+        },
+        "hash": "d89a45c4a8038fbc17be737e9004988d567b721e8711674bc2519638b96a3a4d",
+        "after": {
+          "mae": 0.24770447530864198,
+          "max": 1,
+          "changed": 34446,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.24770447530864198,
+          "max": 1,
+          "changed": 34446,
+          "overTwo": 0
+        },
+        "strength": {
+          "mid": {
+            "mean": 128.59375,
+            "predictions": [
+              128.475556302885,
+              128.5900538860914,
+              128.4107771846469,
+              128.5900538860914
+            ]
+          },
+          "grayMAE": [
+            0.08400732567353525,
+            0.041116272698053194,
+            0.19388864024401647,
+            0.18613552454538354
+          ]
+        }
+      },
+      {
+        "batch": "grade176-50",
+        "id": 0,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "2893ad14716e42374879b7d517dafab0fd7c16d8e2d6e75202034d4c5c26574b",
+        "manifest": "7cb5a5cced416b6a6b0088718ae8838f1562696c198514a42fe092e9a87c24e2",
+        "state": "8ba7e9b8996253ea37739d881d88bf6790764468edfabedc1897524cd299fd8f",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "875238f00b51ede89df4769546519ad8b99f6c8117285c888b245e672e89d364",
+        "captureMs": 5632,
+        "params": {
+          "Exposure": 1,
+          "Strength": 0.5
+        },
+        "hash": "fadf66925a4a6f601192003a78bd67d7640f952f199da35a424b63c4959e3aa9",
+        "after": {
+          "mae": 1.456735468106996,
+          "max": 4,
+          "changed": 84562,
+          "overTwo": 33508
+        },
+        "before": {
+          "mae": 1.456735468106996,
+          "max": 4,
+          "changed": 84562,
+          "overTwo": 33508
+        },
+        "strength": {
+          "mid": {
+            "mean": 154.078125,
+            "predictions": [
+              151.7778151442496,
+              154.140210746964,
+              150.0639667732846,
+              154.140210746964
+            ]
+          },
+          "grayMAE": [
+            1.5873667410580794,
+            0.04119942783681661,
+            4.376859281335028,
+            2.6702030612342917
+          ]
+        }
+      },
+      {
+        "batch": "grade176-100",
+        "id": 0,
+        "input": "888a993cfa2fd09c52dd0b1302c42912a1ac6b9917f2159b1c3e80c0ed033157",
+        "output": "38709b1b2acaf5c4a707bb4bafcf9ce29b16a1c4b78551be95efaaf8f242840d",
+        "manifest": "2bc587aa73f24d7e98d8c57c831df93c97eac52aa14f618e2580365ace732354",
+        "state": "f159a4a9cb6c87302837c8425a696b4f4200bef6d9df16affc48b1db0229fa5a",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "3ddc2a80338a3e74fed883002577f7d2e42ef1d238ad1fa62f9b03c66120a9ef",
+        "captureMs": 5435,
+        "params": {
+          "Exposure": 1,
+          "Strength": 1
+        },
+        "hash": "5165c8dd9ae0a6df4b3c2faf588ad2b863b131665e0014833de7da72c605289f",
+        "after": {
+          "mae": 0.15479038065843623,
+          "max": 1,
+          "changed": 22266,
+          "overTwo": 0
+        },
+        "before": {
+          "mae": 0.15479038065843623,
+          "max": 1,
+          "changed": 22266,
+          "overTwo": 0
+        },
+        "strength": {
+          "mid": {
+            "mean": 175.5625,
+            "predictions": [
+              175.55563028849915,
+              175.55563028849915,
+              175.55563028849915,
+              175.55563028849915
+            ]
+          },
+          "grayMAE": [
+            0.031048376922019054,
+            0.031048376922019054,
+            0.031048376922019054,
+            0.031048376922019054
+          ]
+        }
+      }
+    ]
+  },
+  "timingMs": {
+    "successfulCaptureSum": 135884.159542,
+    "replay": 2317.65825,
+    "build": 7433,
+    "consumerWall": 16899,
+    "panel": 8116,
+    "probe": 1961,
+    "inspectorWall": 12098,
+    "exportWall": 32542,
+    "scoped": 2039,
+    "unitBeforeFixtureFix": 314390,
+    "afterFixtureFix": 1840,
+    "pacedSave": 8925
+  },
+  "local": {
+    "stocksChecked": 89,
+    "consumers": [
+      {
+        "ref": "preset:echo",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:paper towel print",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:faded copy",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:vintage poster",
+        "slots": [
+          "sd82e81ac15b3"
+        ],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:pink paint brush",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:pastel",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:y2k street",
+        "slots": [
+          "s7818d05a082f"
+        ],
+        "oldReopenedExact": 3,
+        "freshChanged": 3
+      },
+      {
+        "ref": "preset:gameboy camera",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:thermal scan",
+        "slots": [
+          "s032df003a711"
+        ],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:teal and peach",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:cyberpunk",
+        "slots": [
+          "sc290a0fe82dc"
+        ],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:acid dream",
+        "slots": [
+          "seaada0bf8075"
+        ],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:polaroid 600",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:kitsch",
+        "slots": [
+          "s52975e0179d0"
+        ],
+        "oldReopenedExact": 3,
+        "freshChanged": 3
+      },
+      {
+        "ref": "preset:thermal camera",
+        "slots": [
+          "s45c8d2052800"
+        ],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "preset:crumpled paper",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "raster:bridglanddamnman",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      },
+      {
+        "ref": "teal:original",
+        "slots": [],
+        "oldReopenedExact": 3,
+        "freshChanged": 0
+      }
+    ],
+    "consumersSHA": "bc88da0a72cddb092534f1af63dc6b6a201339715637eeb469d38abe827ad511",
+    "fields": [
+      {
+        "id": 9,
+        "key": "DarkKelvin",
+        "v": 9270,
+        "step": 1,
+        "restored": true
+      },
+      {
+        "id": 9,
+        "key": "HighlightKelvin",
+        "v": 4210,
+        "step": 1,
+        "restored": true
+      },
+      {
+        "id": 9,
+        "key": "Gamma",
+        "v": 2.35,
+        "step": 0.01,
+        "restored": true
+      },
+      {
+        "id": 12,
+        "key": "ShadowOffset",
+        "v": 0.17,
+        "step": 0.01,
+        "restored": true
+      },
+      {
+        "id": 12,
+        "key": "MidtoneOffset",
+        "v": -0.08,
+        "step": 0.01,
+        "restored": true
+      },
+      {
+        "id": 12,
+        "key": "HighlightOffset",
+        "v": 0.1,
+        "step": 0.01,
+        "restored": true
+      },
+      {
+        "id": 12,
+        "key": "Phase",
+        "v": 0.11,
+        "step": 0.01,
+        "restored": true
+      },
+      {
+        "id": 12,
+        "key": "Repeat",
+        "v": 1.6,
+        "step": 0.1,
+        "restored": true
+      },
+      {
+        "id": 12,
+        "key": "EdgeRange",
+        "v": 0.38,
+        "step": 0.01,
+        "restored": true
+      }
+    ],
+    "manual": [
+      {
+        "slot": "sd82e81ac15b3",
+        "ref": "preset:vintage poster",
+        "id": 12,
+        "edits": 8,
+        "rgba": "212d0d8a799ece399dcf962776db730f26404b3dc7bdf0432a3b9f8b7b8ecf81"
+      },
+      {
+        "slot": "s7818d05a082f",
+        "ref": "preset:y2k street",
+        "id": 9,
+        "edits": 3,
+        "rgba": "5054a19ba6199bb73350382bf0ef17c98ad64eba6ef1d5aa65110dfbaf832cff"
+      },
+      {
+        "slot": "s032df003a711",
+        "ref": "preset:thermal scan",
+        "id": 12,
+        "edits": 5,
+        "rgba": "2584aed72ec34b219220649216c4a7cf20e16784818319ec65395255f74feaee"
+      },
+      {
+        "slot": "sc290a0fe82dc",
+        "ref": "preset:cyberpunk",
+        "id": 12,
+        "edits": 5,
+        "rgba": "1b157bcd09aab23231d4a49804c8e3f5b083d46294fd8e769f8d0fbd8d742da0"
+      },
+      {
+        "slot": "seaada0bf8075",
+        "ref": "preset:acid dream",
+        "id": 12,
+        "edits": 4,
+        "rgba": "d1759dc8c7dda88f627ac44ffe21146448950334a1f2854be3bfaa0d096d17d0"
+      },
+      {
+        "slot": "s52975e0179d0",
+        "ref": "preset:kitsch",
+        "id": 9,
+        "edits": 2,
+        "rgba": "35209c11dc81b705d38c866d38e0fde02ea79b7680b3d155ebef13235de14190"
+      },
+      {
+        "slot": "s45c8d2052800",
+        "ref": "preset:thermal camera",
+        "id": 12,
+        "edits": 6,
+        "rgba": "dfee3be2ea30de8f0050cc03bdffc26807e195a1931119adc7d1f1b118253498"
+      }
+    ],
+    "backend": "Local only. Fresh #9/#12 CPU inside CPU, WASM and WebGL2 chains. No new acceleration.",
+    "exports": [
+      {
+        "i": 0,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "9da9507aaf4b074862b96089911569945093df805c2cf8f683622227cf46d371",
+        "rgba": "1748d9a0c40b073658cc8b8053c4363cace62f48e3b60b57371a0fad58c1b0a1",
+        "paths": [
+          "CPU:9"
+        ]
+      },
+      {
+        "i": 1,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "eb081c6894be806fd306047bed57e7774d5c18bfb3fec90ea2bddb81afa7cc52",
+        "rgba": "eac1a98f279cf6e283b2d0a4c1bcbcb56a1414e320670df05dda34e9b88b930a",
+        "paths": [
+          "CPU:12"
+        ]
+      },
+      {
+        "i": 2,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "8576b994b5aeca5e73f0e9b50969e2de979bca1658139239054bc5fcd6305d4f",
+        "rgba": "4a9383e1af55ee1ef892564fa6486e9c776743ebffd3b3edd6fb35166a29f20c",
+        "paths": [
+          "CPU:12"
+        ]
+      },
+      {
+        "i": 3,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "3a1fb04e4af2a089f913808f2223cb367b7f7b97414b178b168416be3f78b93f",
+        "rgba": "336ce0a6a9ad2ae8f0c6df442c969e2036c24d23b09f780763e2a733eaefcd3b",
+        "paths": [
+          "CPU:2",
+          "CPU:7",
+          "CPU:8",
+          "CPU:9",
+          "CPU:23",
+          "CPU:10",
+          "CPU:61",
+          "CPU:0"
+        ]
+      },
+      {
+        "i": 4,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "08162a6c84ee8738d06a3a758af0fc9a543d8b0b5ed426a7069503c57ee0ad5f",
+        "rgba": "270b0f2f546f62bdf937c838a6092d200432d771c50f822cfd951b2c5cd73131",
+        "paths": [
+          "CPU:2",
+          "CPU:71",
+          "CPU:72",
+          "CPU:1",
+          "CPU:9",
+          "CPU:4",
+          "CPU:71",
+          "CPU:3",
+          "CPU:1",
+          "CPU:4",
+          "CPU:18",
+          "CPU:76",
+          "CPU:61",
+          "CPU:2",
+          "CPU:65"
+        ]
+      },
+      {
+        "i": 5,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "4b673971f56484ef7871d9d274d109bd78e9e4e4b115cd9eddc1410d60042196",
+        "rgba": "d4761b4d15b3fca5a403fb07884e598fb22279c417681a88b12a40d7f9778132",
+        "paths": [
+          "CPU:76",
+          "CPU:72",
+          "CPU:24",
+          "CPU:32",
+          "CPU:12",
+          "CPU:28"
+        ]
+      },
+      {
+        "i": 6,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "ea031ae220e2cd815b8d62bf942aad42bd5870f3ab7dc3415725e75d864e555c",
+        "rgba": "ddd7ba02997db48ad63b5fb2afde79909a945691b543095ca41a2221f9e7186e",
+        "paths": [
+          "CPU:5",
+          "CPU:9",
+          "CPU:12",
+          "CPU:12",
+          "CPU:6"
+        ]
+      },
+      {
+        "i": 7,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "ea031ae220e2cd815b8d62bf942aad42bd5870f3ab7dc3415725e75d864e555c",
+        "rgba": "ddd7ba02997db48ad63b5fb2afde79909a945691b543095ca41a2221f9e7186e",
+        "paths": [
+          "WASM:5",
+          "CPU:9",
+          "CPU:12",
+          "CPU:12",
+          "WASM:6"
+        ]
+      },
+      {
+        "i": 8,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "ea031ae220e2cd815b8d62bf942aad42bd5870f3ab7dc3415725e75d864e555c",
+        "rgba": "ddd7ba02997db48ad63b5fb2afde79909a945691b543095ca41a2221f9e7186e",
+        "paths": [
+          "WebGL2:5",
+          "CPU:9",
+          "CPU:12",
+          "CPU:12",
+          "WebGL2:6"
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "id": 9,
+        "controls": [
+          "Warmth",
+          "Tint",
+          "DarkKelvin",
+          "HighlightKelvin",
+          "Gamma"
+        ]
+      },
+      {
+        "id": 12,
+        "controls": [
+          "Strength",
+          "Phase",
+          "Reverse",
+          "Gradient",
+          "Shadows",
+          "Middle",
+          "Highlights",
+          "Repeat",
+          "Edges",
+          "EdgeStrength",
+          "Range",
+          "Low",
+          "High",
+          "ShadowOffset",
+          "MidtoneOffset",
+          "HighlightOffset",
+          "EdgeRange"
+        ],
+        "gradient": {
+          "0": {
+            "changedBytes": 41025,
+            "repeatDelta": 0
+          },
+          "1": {
+            "changedBytes": 44266,
+            "repeatDelta": 0
+          },
+          "2": {
+            "changedBytes": 43470,
+            "repeatDelta": 0
+          },
+          "3": {
+            "changedBytes": 0,
+            "repeatDelta": 0
+          },
+          "4": {
+            "changedBytes": 44016,
+            "repeatDelta": 0
+          },
+          "5": {
+            "changedBytes": 44266,
+            "repeatDelta": 0
+          },
+          "6": {
+            "changedBytes": 46665,
+            "repeatDelta": 0
+          },
+          "7": {
+            "changedBytes": 34998,
+            "repeatDelta": 0
+          },
+          "8": {
+            "changedBytes": 46709,
+            "repeatDelta": 0
+          },
+          "9": {
+            "changedBytes": 44222,
+            "repeatDelta": 0
+          },
+          "Heat": {
+            "changedBytes": 47107,
+            "repeatDelta": 0
+          },
+          "Smooth": {
+            "changedBytes": 49111,
+            "repeatDelta": 0
+          },
+          "Linear": {
+            "changedBytes": 49117,
+            "repeatDelta": 0
+          }
+        }
+      }
+    ],
+    "pending": "Full integration and remote candidate CI.",
+    "scoped": {
+      "passed": 21,
+      "failed": 0
+    },
+    "unitBeforeFixtureFix": {
+      "passed": 357,
+      "failed": 2,
+      "skipped": 0
+    },
+    "afterFixtureFix": {
+      "files": [
+        "capture110",
+        "still",
+        "capture176"
+      ],
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fullRerun": false,
+    "rapidSave": "Two timeouts in repeated Chrome download loop. Cause unknown.",
+    "pacedSave": {
+      "delayAfterReadyMs": 350,
+      "modes": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "Heat",
+        "Smooth",
+        "Linear"
+      ]
+    }
+  }
+}

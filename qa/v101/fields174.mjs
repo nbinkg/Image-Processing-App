@@ -1,3 +1,4 @@
+import {recordPaint,previewProof} from "../../tests/preview172.js";
 // Supplement tests/export162.js --adjust174 with real numeric edit paths.
 // Use a single small synthetic input and the built offline artifact.
 import { chromium } from "playwright";
@@ -10,6 +11,7 @@ import { specs } from "../../app/src/spec.js";
 import { catalog } from "../../app/src/recipes.js";
 import { render } from "../../app/src/render.js";
 import { fixture, sha } from "../../tests/operators/contract.js";
+const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
 const b = await chromium.launch({ channel: "chrome" }),
   out = [],
@@ -20,6 +22,7 @@ try {
   const p = await b.newPage({ viewport: { width: 1440, height: 920 } });
   await p.context().setOffline(true);
   p.setDefaultTimeout(7000);
+  if (tone176) await recordPaint(p);
   p.on("dialog", (d) => d.accept());
   const ready = (name) =>
     p.waitForFunction(
@@ -50,7 +53,11 @@ try {
     ]);
     return JSON.parse(fs.readFileSync(await f.path()));
   }
-  for (const [id, key, v, base] of tone175 ? [
+  for (const [id, key, v, base] of tone176 ? [
+    [9,"DarkKelvin",9270], [9,"HighlightKelvin",4210], [9,"Gamma",2.35],
+    [12,"ShadowOffset",.17], [12,"MidtoneOffset",-.08], [12,"HighlightOffset",.1],
+    [12,"Phase",.11], [12,"Repeat",1.6], [12,"EdgeRange",.38]
+  ] : tone175 ? [
     [12,"ShadowOffset",-.24], [12,"MidtoneOffset",.03], [12,"HighlightOffset",.07],
     [12,"Phase",.14], [12,"Repeat",2.3], [12,"EdgeRange",.22],
     [10,"OutputMapping",.48,{Contrast:2,Pivot:.22,Gamma:2.24}]
@@ -66,7 +73,7 @@ try {
     const l = layer(id, base);
     l.uid = "edit-" + id;
     const doc = pack(graph([l]), {
-      name: id + ".png",
+      name: id + "-" + key + ".png",
       data: "data:image/png;base64," + file,
     });
     await open(doc);
@@ -94,7 +101,7 @@ try {
     const check = (x) => unpack(x).g.layers[0].params;
     assert.deepEqual(check(edited), { ...l.params, [key]: v });
     assert.equal(+(await slider.inputValue()), v);
-    if (id === 9) {
+    if (id === 9 && key === "Gamma") {
       await ensureVisible();
       await number.fill("10.5");
       await number.press("Tab");
@@ -123,7 +130,7 @@ try {
   const raw = fixture(96, 64, 2);
   for (const recipe of catalog)
     for (const target of recipe.node.layers.filter(
-      (l) => l.enabled && (tone175 ? [10, 12] : [3, 8, 10, 15]).includes(l.id),
+      (l) => l.enabled && (tone176 ? [9, 12] : tone175 ? [10, 12] : [3, 8, 10, 15]).includes(l.id),
     )) {
       const { id, slot } = target;
       await open(
@@ -144,6 +151,19 @@ try {
       await ready();
       const initial = unpack(await save()).g.layers[0];
       assert.deepEqual(initial.params, layer(id).params);
+      if (tone176 && id === 12 && !manual.some(x => x.id === 12)) {
+        const menu = p.locator('select[data-field="params.Gradient"]');
+        for (const type of [..."0123456789", "Heat", "Smooth", "Linear", "3"]) {
+          console.log("type", type);
+          await menu.selectOption(type);
+          await ready();
+          const numeric = type.length === 1;
+          assert.equal(await p.locator('input[type=number][data-field="params.ShadowOffset"]').count(), Number(numeric));
+          assert.equal(await menu.inputValue(), type);
+          const expected = render(raw,graph([layer(12,{Gradient:type})]));
+          assert.equal((await previewProof(p)).raw,sha(expected.data),type);
+        }
+      }
       let edits = 0;
       for (const [k, v] of Object.entries(target.params)) {
         if (initial.params[k] === v) continue;
@@ -198,11 +218,11 @@ try {
       manual.push({ slot, ref: recipe.ref, id, edits, rgba });
       console.log("PASS", slot, recipe.ref);
     }
-  assert.equal(manual.length, tone175 ? 8 : 21);
+  assert.equal(manual.length, tone176 ? 7 : tone175 ? 8 : 21);
 } finally {
   await b.close();
   fs.writeFileSync(
-    tone175 ? ".private/cap175/fields.json" : ".private/cap174/fields.json",
+    tone176 ? ".private/cap176/fields.json" : tone175 ? ".private/cap175/fields.json" : ".private/cap174/fields.json",
     JSON.stringify({ out, manual, ms: performance.now() - start }, null, 2),
   );
 }

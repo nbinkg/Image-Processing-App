@@ -14,9 +14,10 @@ import {
 import { decodeStock } from "../../scripts/capture/stock121.js";
 import { decodeMix } from "../../scripts/capture/mixStock.js";
 import "../../scripts/capture/preload.js";
+const tone176 = process.argv.includes("--tone176");
 const t = performance.now(),
-  dir = ".private/cap175/";
-const baseline = "2227ac264d969123a3c80b0bdab9506a8f04a097";
+  dir = tone176 ? ".private/cap176/" : ".private/cap175/";
+const baseline = tone176 ? "48cd76d1f7b354870cbbd2a7ee0341afb706a2f6" : "2227ac264d969123a3c80b0bdab9506a8f04a097";
 for (const f of [
   "graph.js",
   "render.js",
@@ -63,7 +64,7 @@ for (const row of approved) {
     slot,
   );
 }
-const affected = (l) => [10, 12].includes(l.id);
+const affected = (l) => (tone176 ? [9, 12] : [10, 12]).includes(l.id);
 const rows = old.filter(
   (r) =>
     r.node.layers.some(affected) ||
@@ -113,13 +114,13 @@ for (const { ref, node } of rows) {
       b = sha(render(src, fresh).data);
     assert.equal(sha(render(src, opened).data), a, ref);
     assert.equal(sha(render(src, loaded).data), b, ref);
-    if (!slots.length) assert.equal(a, b, ref);
+    if (!slots.length || (tone176 && !current.layers.some(l=>l.id===9))) assert.equal(a, b, ref);
     return { old: a, fresh: b };
   });
   console.log(ref, slots.length, cases.filter((x) => x.old !== x.fresh).length);
   output.push({ ref, slots, cases });
 }
-assert.equal(output.flatMap((x) => x.slots).length, 8);
+assert.equal(output.flatMap((x) => x.slots).length, tone176 ? 7 : 8);
 fs.writeFileSync(
   dir + "consumers.json",
   JSON.stringify(
