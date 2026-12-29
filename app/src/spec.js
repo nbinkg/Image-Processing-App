@@ -1557,6 +1557,24 @@ function initial(id, values) {
   for (const [key, value] of Object.entries(values))
     specs[id].controls[key].value = value;
 }
+// CAP174. These colors seed new layers only. Saved colors are literal inks.
+export const priorDuotoneDefaults = Object.freeze(defaults(15));
+initial(15, { Shadows: "#e63217", Highlights: "#f4b642" });
+for (const id of [8, 15]) {
+  specs[id].controls.Gamma.label = "Master gamma · Raster";
+  for (const channel of ["Red", "Green", "Blue"]) {
+    const c = specs[id].controls;
+    c[channel + "Gamma"].hint = "Native " + (id === 8 ? "0.2–5" : "0.3–3") +
+      " · Raster extends to 0.1";
+    if (id === 8) {
+      c[channel].label = channel + " gain";
+      c[channel + "Midpoint"].hint = "Pivot for this channel. Neutral gain and channel gamma leave it inactive.";
+    }
+  }
+}
+specs[10].controls.Contrast.hint = "Native −2 to 2 · Raster extends to 3";
+specs[15].controls.Shadows.label = "Start color";
+specs[15].controls.Highlights.label = "End color";
 // CAP153. Preserve the previous defaults for unmarked and archived layers.
 export const priorBalanceDefaults = Object.freeze(defaults(5));
 initial(5, { Red: 0.4, Green: -0.7, Blue: -1, Gamma: 2 });
@@ -1829,3 +1847,26 @@ for (const k of ["Distance", "Offset"])
   thresholdControls[k].any = [["Mode", "Edge", "Contour", "Source Edge"]];
 for (const k of ["Outline", "OutlineType", "OutlineStrength"])
   delete thresholdControls[k].any;
+
+// Range inputs quantize relative to min. Both steps must reach the signed
+// EV and half-percent softness values stored in factory graphs.
+specs[0].controls.Exposure.step = 0.01;
+specs[1].controls.LumaSoftness.step = 0.005;
+specs[9].controls.Gamma.max = 10;
+for (const [id, keys, hint] of [
+  [0, ["Falloff"], "Native 0.25–2.5 · Raster extends to 0.05"],
+  [1, ["HueSoftness"], "Native 0–0.25 · Raster extends to 1"],
+  [1, ["LumaSoftness"], "Native 0–0.35 · Raster extends to 1"],
+  [4, ["Hue"], "Native 0–360° · Raster extends to −180°"],
+  [5, ["Gamma"], "Native 0.2–5 · Raster extends to 0.1"],
+  [9, ["DarkKelvin","HighlightKelvin"], "Native 2000–10000 K · Raster 1000–20000 K"],
+  [9, ["Gamma"], "Native 0.5–10 · Raster extends to 0.1"],
+  [11, ["Repeat"], "Native 1–8 · Raster extends to 12"],
+  [12, ["Repeat"], "Native 0.1–10 · Raster extends to 16"],
+  [12, ["Shadows", "Middle", "Highlights"], "Raster palette colors. Native tonal offsets are unmapped."],
+  [13, ["Offset"], "Native 0–10 · Raster extends to −10"],
+  [13, ["Outline"], "Native 0–10 · Raster extends to 12"],
+  [14, ["Red","Green","Blue"], "Native −1 to 2 · Raster extends to −2"],
+]) {
+  for(const key of keys)specs[id].controls[key].hint = hint;
+}

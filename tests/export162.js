@@ -10,15 +10,22 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
+const adjust174 = process.argv.includes("--adjust174");
+const tones = [
+  layer(3, { Exposure: -1, Gamma: 1 }),
+  layer(8, {RedMidpoint:.07,GreenMidpoint:1,BlueMidpoint:.76,Red:.52,Green:1.18,Blue:1.24,RedGamma:1.61,GreenGamma:1.1,BlueGamma:1.6}),
+  layer(10, {Contrast:.7, Pivot:.22, OutputMapping:.48, Gamma:2.24}),
+  layer(15, {RedGamma:1.64,GreenGamma:2.19,BlueGamma:3}),
+];
 const stock173 = process.argv.includes("--stock173");
 const stock172 = process.argv.includes("--stock172");
-const stock169 = stock173 || stock172 || process.argv.includes("--stock169");
+const stock169 = adjust174 || stock173 || stock172 || process.argv.includes("--stock169");
 const stock168 = stock169 || process.argv.includes("--stock168");
 const stock167 = stock168 || process.argv.includes("--stock167");
 const stock166 = stock167 || process.argv.includes("--stock166");
 const stock165 = process.argv.includes("--stock165");
 const stock = stock166 || stock165 || process.argv.includes("--stock164");
-const solo = (stock173 ? ["s108252eb76d4"] : stock172 ? ["seb5bbc590072"] : stock169 ? ["sa3ac21c67c9d", "sd27c55d9453c", "s010527e83523"] : stock168 ? [
+const solo = adjust174 ? tones : (stock173 ? ["s108252eb76d4"] : stock172 ? ["seb5bbc590072"] : stock169 ? ["sa3ac21c67c9d", "sd27c55d9453c", "s010527e83523"] : stock168 ? [
   "s8d25244b4bae",
   "s433fcbadf01b",
   "sd27c55d9453c",
@@ -85,7 +92,7 @@ const solo = (stock173 ? ["s108252eb76d4"] : stock172 ? ["seb5bbc590072"] : stoc
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
-const consumers = stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
+const consumers = adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
   "riso print",
   "polaroid transfer",
   "scribble",
@@ -136,7 +143,7 @@ const mixed = stock169 ? solo : stock168 ? ["s433fcbadf01b","sd27c55d9453c","s01
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -208,7 +215,7 @@ try {
         await page.goto(url + "?rasterBackend=" + backend);
         await ready();
       }
-      const f = stock173 ? ".private/capture/blind173-30/raster-holdout.png" : stock172 ? ".private/capture/key172-photo/raster-earth172.png" : stock169 ? ".private/capture/blind169-133/raster-holdout.png" : stock168 ? ".private/capture/stock168-29/raster-photo118.png" : stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
+      const f = adjust174 ? ".private/capture/disp130-photo/raster-holdout.png" : stock173 ? ".private/capture/blind173-30/raster-holdout.png" : stock172 ? ".private/capture/key172-photo/raster-earth172.png" : stock169 ? ".private/capture/blind169-133/raster-holdout.png" : stock168 ? ".private/capture/stock168-29/raster-photo118.png" : stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
         ? ".private/capture/stock166-17/raster-photo118.png"
         : stock165
           ? ".private/capture/stock165-25/raster-photo118.png"
@@ -301,7 +308,7 @@ try {
         transfers(trace);
         assert.deepEqual(chains(trace), [
           name + ":5",
-          ...(stock173 ? ["CPU:65"] : stock172 ? ["CPU:75"] : stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
+          ...(adjust174 ? ["CPU:3","CPU:8","CPU:10","CPU:15"] : stock173 ? ["CPU:65"] : stock172 ? ["CPU:75"] : stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
             ? ["CPU:44", "CPU:75", "CPU:75"]
             : stock165
               ? ["CPU:75", "CPU:75", "CPU:75"]
@@ -337,7 +344,7 @@ try {
       await page.click("#clear");
       await page.click("[data-tool=explore]");
       await page.click("#effects");
-      for (const id of stock167 ? [44, 65, 75] : [44, 75]) {
+      for (const id of adjust174 ? Array.from({length:16},(_,i)=>i) : stock167 ? [44, 65, 75] : [44, 75]) {
         await page.fill("#query", "");
         await page
           .locator("[data-key=e" + id + "]")
@@ -347,7 +354,8 @@ try {
         const n = unpack(JSON.parse(await dl("#save"))).g.layers.at(-1);
         assert.equal(n.id, id);
         assert.equal(n.operatorVersion, layer(id).operatorVersion);
-        assert.equal(n.params.Scan, "");
+        if (adjust174) assert.deepEqual(n.params, layer(id).params);
+        else assert.equal(n.params.Scan, "");
       }
     }
     await page.close();

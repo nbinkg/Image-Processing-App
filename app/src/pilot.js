@@ -271,7 +271,8 @@ export function supports(
   }
   if (
     id === 3 &&
-    l.operatorVersion === undefined &&
+    (l.operatorVersion === undefined ||
+      (revision === 2 && !operatorFlags(l)?.halfUpExposure)) &&
     !p.Reinhard &&
     !p.ShowClipping &&
     p.GamutMapping === 0 &&
@@ -281,7 +282,7 @@ export function supports(
   )
     return {
       id,
-      revision,
+      revision: 1, // Unchanged encoded-gain path only. Half-up stays on JS.
       values: [p.Exposure, p.Gamma],
       variant: "encoded-gain",
     };

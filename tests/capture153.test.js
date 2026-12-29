@@ -49,7 +49,15 @@ test("CAP153 Color Balance native Add and Reset, mixed signs and clip", () => {
   );
   const { min, max, step } = specs[5].controls.Gamma;
   assert.deepEqual([min, max, step], [0.1, 5, 0.01]);
-  assert.equal(specs[9].controls.Gamma.max, 3);
+  // CAP174: Temperature has its own 0.5–10 native domain, with a
+  // backwards-compatible Raster extension. Do not inherit Balance's max.
+  const temperature = specs[9].controls.Gamma;
+  assert.deepEqual(
+    [temperature.min, temperature.max, temperature.step],
+    [0.1, 10, 0.01],
+  );
+  for (const Gamma of [0.1, 3, 10])
+    assert.equal(reopen(graph([layer(9, { Gamma })])).layers[0].params.Gamma, Gamma);
   for (const Gamma of [0.1, 3.06, 5]) reopen(graph([layer(5, { Gamma })]));
 });
 test("CAP153 live factory fields use the same transfer as explicit Add", () => {

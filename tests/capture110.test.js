@@ -348,8 +348,8 @@ test("White consumers and original Teal retain saved pixels under matching font 
     }
     // Pre-CAP119 White consumers had unmarked gradients and paper Fill.
     for (const l of prior.layers) {
-      // 9c9d1d9 predates the #71, #14 and #4 v2 markers too.
-      if ([2, 4, 14, 71, 72].includes(l.id)) delete l.operatorVersion;
+      // 9c9d1d9 also predates the four CAP174 tone markers.
+      if ([2, 3, 4, 8, 10, 14, 15, 71, 72].includes(l.id)) delete l.operatorVersion;
       if (l.id === 11 || l.id === 13) delete l.operatorVersion;
       if (l.id === 13) l.params.Mode = "Fill";
     }

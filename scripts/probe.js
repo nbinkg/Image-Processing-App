@@ -44,6 +44,11 @@ for (let y = 0; y < 128; y++)
 const colors = { ...small, data: small.data.slice() };
 for (let j = 0; j < colors.data.length / 4; j++)
   colors.data.set([j % 128, (j >> 7) % 128, (j * 43) % 128, 255], j * 4);
+// Output mapping compresses only channels that would exceed the gamut.
+// Use independent ramps rather than relying on the chart to trigger clipping.
+const bright = { ...small, data: small.data.slice() };
+for (let j = 0; j < bright.data.length / 4; j++)
+  bright.data.set([128 + (j % 128), 2 * (j >> 7), 64, 255], j * 4);
 const diff = (a, b) => a.reduce((n, x, j) => n + (x !== b[j]), 0);
 for (let s of specs) {
   if (process.argv.includes("--matrix-threshold") && ![6, 13].includes(s.id))
@@ -90,6 +95,9 @@ for (let s of specs) {
     if (c.options && new Set(c.options).size !== c.options.length)
       throw Error(s.name + " duplicate " + key);
     let a = structuredClone(l);
+    const mapping = s.id === 10 && key === "OutputMapping";
+    if (mapping)
+      Object.assign(a.params, { Contrast: 2, Pivot: 0.22, Gamma: 2.24 });
     const redRow = s.id === 6 && ["RR", "RG", "RB"].includes(key);
     if (redRow)
       Object.assign(a.params, { RR: 0.2, RG: 0.2, RB: 0.2, OffsetR: 0.1 });
@@ -387,12 +395,12 @@ for (let s of specs) {
       distance ||
       (s.id === 27 && ["Edges", "EdgeThreshold"].includes(key));
     const sample = (node) =>
-      run(node, redRow ? colors : edgeProbe ? blocks : undefined);
+      run(node, mapping ? bright : redRow ? colors : edgeProbe ? blocks : undefined);
     let x = sample(a),
       y = sample(b),
       changed = diff(x, y),
       noise = diff(y, sample(b)) + diff(x, sample(a));
-    if ((redRow || outline || distance) && (!changed || noise))
+    if ((redRow || outline || distance || mapping) && (!changed || noise))
       throw Error("Unresponsive or unstable probe: " + s.name + " / " + key);
     let options;
     if (c.options)
@@ -412,7 +420,9 @@ for (let s of specs) {
         }),
       );
     row.controls[key] = {
-      fixture: redRow
+      fixture: mapping
+        ? "RGB ramps R128-255 G0-254 B64"
+        : redRow
         ? "RGB ramps 0-127"
         : edgeProbe
           ? "synthetic blocks"

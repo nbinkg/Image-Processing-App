@@ -1,24 +1,35 @@
-import { spawn } from "node:child_process";
+import { childStage, runLock, stages } from "./stage4.js";
 import fs from "node:fs";
-import { root, run } from "./case.js";
+import { root, run, scratch } from "./case.js";
 const all = process.argv.includes("--all"),
   editor = process.argv.includes("--editor");
-if (fs.existsSync(root)) throw Error("Use a fresh run ID. Existing " + root);
-fs.mkdirSync(root, { recursive: true });
+const resume = process.argv.includes("--resume"),
+  parallel = process.env.RASTER_PARALLEL === "1",
+  dir = ".private/stages/" + run;
+if (resume && (!process.env.RASTER_RUN || parallel))
+  throw Error("Resume requires an explicit serial RASTER_RUN");
+if (!resume && [root, scratch, dir].some((x) => fs.existsSync(x)))
+  throw Error("Use a fresh run ID. Existing " + root);
+if (!resume) {
+  fs.mkdirSync("qa/v101/runs", { recursive: true });
+  fs.mkdirSync(root);
+}
+const options = { env: { ...process.env, RASTER_RUN: run } };
+const verifyLock = () => runLock({ all, editor, run });
+const stage = parallel
+  ? (task) => childStage(task.split(" "), options)
+  : stages({
+      resume,
+      dir,
+      outputs: [root, scratch],
+      lock: verifyLock(),
+      verifyLock,
+    });
 console.log("RUN", run, root);
 async function series(...tasks) {
   for (const task of tasks) {
     console.log("BEGIN", task);
-    await new Promise((resolve, reject) => {
-      const p = spawn(process.execPath, task.split(" "), {
-        stdio: "inherit",
-        env: { ...process.env, RASTER_RUN: run },
-      });
-      p.on("error", reject);
-      p.on("exit", (code) =>
-        code === 0 ? resolve() : reject(Error(task + " exited " + code)),
-      );
-    });
+    await stage(task, options);
     console.log("PASS", task);
   }
 }

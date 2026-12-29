@@ -10,6 +10,7 @@
     "qa:pilot": "npm run wasm && cargo build --release --locked --example compare && node tests/pilot156.js",
     "dev": "vite app --host 127.0.0.1",
     "build": "vite build app --outDir ../dist --emptyOutDir && node scripts/offline.js",
+    "pretest": "npm run wasm",
     "test": "node --test --test-concurrency=1 tests/*.test.js",
     "qa": "node scripts/run4.js",
     "editor": "node scripts/run4.js --editor",

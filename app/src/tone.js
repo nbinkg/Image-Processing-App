@@ -680,7 +680,35 @@ function axisHue(d, p) {
   }
   return out;
 }
+// Contrast acts on a power-domain 1:2:1 projection. Compress over-range
+// chroma toward its minimum before encoding. The pivot endpoints each
+// have only one nonempty interval.
+function pivotContrast(d, { Contrast, Gamma, Pivot, OutputMapping }) {
+  if (!Contrast) return d.slice();
+  const o = d.slice();
+  const power = 2 ** Contrast;
+  const decode = Float64Array.from({ length: 256 }, (_, j) => (j / 255) ** Gamma);
+  for (let i = 0; i < d.length; i += 4) {
+    const r = decode[d[i]], g = decode[d[i + 1]], b = decode[d[i + 2]];
+    const y = (r + 2 * g + b) / 4;
+    if (!y || y === 1) continue;
+    const target = y < Pivot
+      ? Pivot * (y / Pivot) ** power
+      : 1 - (1 - Pivot) * ((1 - y) / (1 - Pivot)) ** power;
+    const gain = target / y;
+    const low = Math.min(r, g, b) * gain, high = Math.max(r, g, b) * gain;
+    const chroma = high > 1 && high > low
+      ? mix(1, (1 - low) / (high - low), OutputMapping)
+      : 1;
+    for (let k = i; k < i + 3; k++) {
+      const v = decode[d[k]] * gain;
+      o[k] = 255 * clamp(chroma === 1 ? v : low + (v - low) * chroma) ** (1 / Gamma);
+    }
+  }
+  return o;
+}
 function composeTone(id, d, w, h, p, base, assets, blend) {
+  if (id === 10 && p.pivotContrast) return pivotContrast(d, p);
   if (id === 4 && p.hueAxis) return axisHue(d, p);
   if (id === 14 && p.monoTintPower && p.Tint.toLowerCase() !== "#ffffff")
     return normalizedTint(d, p);
@@ -922,6 +950,7 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
           {
             let gain = 2 ** (p.Exposure / p.Gamma);
             v *= gain;
+            if (p.halfUpExposure) v = Math.round(v);
             let peak = Math.max(r, g, b) * gain;
             if (p.ShowClipping && (peak >= 255 || Math.min(r, g, b) === 0)) {
               v = k === (peak >= 255 ? 0 : 2) ? 255 : 0;
@@ -972,6 +1001,14 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
           {
             const q = ["Red", "Green", "Blue"][k],
               m = p[q + "Midpoint"];
+            if (p.signedGain) {
+              // Apply gain before the signed power. The pivot is fixed even
+              // for fractional gamma below the midpoint. Master is post-gain.
+              const delta = (u - m) * p[q];
+              const value = m + Math.sign(delta) * Math.abs(delta) ** (1 / p[q + "Gamma"]);
+              v = 255 * clamp(value) ** (1 / p.Gamma);
+              break;
+            }
             if (!p.legacy10) {
               v =
                 255 *
@@ -1051,7 +1088,9 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
           v = mix(
             co.Shadows[k],
             co.Highlights[k],
-            t ** (1 / p.Gamma / p[["RedGamma", "GreenGamma", "BlueGamma"][k]]),
+            p.channelInks
+              ? u ** (p[["RedGamma", "GreenGamma", "BlueGamma"][k]] / p.Gamma)
+              : t ** (1 / p.Gamma / p[["RedGamma", "GreenGamma", "BlueGamma"][k]]),
           );
           break;
         case 16:

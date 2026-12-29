@@ -17,6 +17,7 @@ import {
   defaults,
   specs,
   priorBalanceDefaults,
+  priorDuotoneDefaults,
   priorNoiseDefaults,
   grainControl,
   portra800,
@@ -71,6 +72,14 @@ const revisions = {
     feature: (_, p) =>
       p.Interpolation === "Natural" && p.ApplyMode !== "Normal" && "curve709",
   },
+  3: {
+    standard: 2,
+    readable: [2],
+    // Half-code ties are observable between layers at negative whole stops.
+    feature: (_, p) =>
+      p.Gamma === 1 && p.GamutMapping === 0 && !p.Reinhard && !p.ShowClipping &&
+      (p.Exposure === -1 || p.Exposure === -2) && "halfUpExposure",
+  },
   4: {
     standard: 2,
     readable: [2],
@@ -85,6 +94,8 @@ const revisions = {
       p.Zone === "All" && !p.KeepLuma && p.Gamma >= 0.2 && "balanceGain",
   },
   7: { standard: 2, readable: [2], feature: () => "levelsLuma" },
+  8: { standard: 2, readable: [2], feature: () => "signedGain" },
+  10: { standard: 2, readable: [2], feature: () => "pivotContrast" },
   11: {
     standard: 2,
     readable: [2],
@@ -101,6 +112,7 @@ const revisions = {
     feature: (_, p) =>
       p.Normalize && p.Red + p.Green + p.Blue !== 0 && "monoTintPower",
   },
+  15: { standard: 2, readable: [2], feature: () => "channelInks" },
   19: { standard: 3, readable: [3], feature: () => "nonnegativeScreen" },
   20: {
     standard: 2,
@@ -202,7 +214,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
-  if (wrapper.archived && [2, 4, 5, 7, 14, 25, 71, 72].includes(id)) return {};
+  if (wrapper.archived && [2, 3, 4, 5, 7, 8, 10, 14, 15, 25, 71, 72].includes(id)) return {};
   if (id === 49 && wrapper.archived && params?.Sampling === "Bilinear")
     return { operatorVersion: 2 };
   if (
@@ -298,7 +310,7 @@ export function operatorFlags({
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
   if (id === 20 && !archived) return null;
-  if (archived && [0, 4, 5, 14, 25, 58, 60, 71, 72].includes(id)) return null;
+  if (archived && [0, 3, 4, 5, 8, 10, 14, 15, 25, 58, 60, 71, 72].includes(id)) return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   if (id === 24 && operatorVersion === 4)
@@ -394,6 +406,7 @@ export const scanTravel = {
 const scanDefaults = { Amount: scanTravel.value, Angle: 0 };
 const historicalDefaults = {
   5: priorBalanceDefaults,
+  15: priorDuotoneDefaults,
   25: priorVignetteDefaults,
 };
 export function resetOperator(node) {

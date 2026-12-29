@@ -399,3 +399,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP173 · Pastel 30-ui4
 
 [Report](../../../../qa/v101/capture173.md) · [Ledger](../../../../qa/v101/ledger173.json). Xung rộng xác định 300 đỉnh và phép thử vạch xác minh hai vai bất đối xứng. Solo v6 đạt thị giác trên chart và ảnh độc lập, không đổi 88 slot đã duyệt. Không xác nhận native full preset. 11 scoped tests, 73 graph × 3 fixture lịch sử, gate local 27 bước với một lần chạy nối sau khi cập nhật fixture CAP165. Đã kiểm web/offline và đường CPU giữa các đoạn WASM/WebGL2.
+
+## CAP174 · Adjust và Color
+
+[Đối chứng](../../../../qa/v101/capture174.md) · [Ledger](../../../../qa/v101/ledger174.json) · [Hợp đồng](../../../../qa/v101/contracts174.json). V2 cho #3 ở nhánh Gamma 1 đã đo, #8, #10 và #15. Chrome offline kiểm 21 slot qua Add, Reset và 86 lần nhập từ project trống. PNG trùng với slot cô lập. 246/246 ca graph cũ giữ RGBA. Kiểm sạch 352/352, web và HTML tái lập. CORE qua sau khi thay fixture Output Mapping bằng ramp vượt dải. #10 còn NEAR ở vùng sáng. #0, #1, #9 HOLD, #12 thiếu mapping. Không có chứng nhận mới cho nguyên preset, backend hoặc GitHub CI.

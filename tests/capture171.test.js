@@ -41,13 +41,14 @@ test("CAP171 existing Exposure graphs use ties-to-even at the byte boundary", ()
   for (let i = 1; i <= 253; i++)
     src.data.set([i, 254 - i, 128, 255], 4 * (i - 1));
   const state = (ev) =>
+    // This receipt predates CAP174. An unmarked graph still rounds ties to even.
     layer(3, {
       Exposure: ev,
       Gamma: 1,
       GamutMapping: 0,
       Reinhard: false,
       ShowClipping: false,
-    });
+    }, { operatorVersion: undefined });
   const run = (...ev) => render(src, reopen(graph(ev.map(state)))).data;
   assert.deepEqual(run(0), src.data);
   const prefix = run(-1),

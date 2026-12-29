@@ -1,0 +1,201 @@
+// Supplement tests/export162.js --adjust174 with real numeric edit paths.
+// Use a single small synthetic input and the built offline artifact.
+import { chromium } from "playwright";
+import { encode, decode } from "fast-png";
+import { strict as assert } from "node:assert";
+import fs from "node:fs";
+import { pathToFileURL } from "node:url";
+import { layer, graph, pack, unpack } from "../../app/src/graph.js";
+import { specs } from "../../app/src/spec.js";
+import { catalog } from "../../app/src/recipes.js";
+import { render } from "../../app/src/render.js";
+import { fixture, sha } from "../../tests/operators/contract.js";
+const b = await chromium.launch({ channel: "chrome" }),
+  out = [],
+  manual = [],
+  start = performance.now();
+const file = Buffer.from(encode(fixture(96, 64, 2))).toString("base64");
+try {
+  const p = await b.newPage({ viewport: { width: 1440, height: 920 } });
+  await p.context().setOffline(true);
+  p.setDefaultTimeout(7000);
+  p.on("dialog", (d) => d.accept());
+  const ready = (name) =>
+    p.waitForFunction(
+      (n) =>
+        (!n || document.querySelector("#filename").textContent === n) &&
+        document.querySelector("#activity")?.hidden &&
+        document.querySelector("#frame")?.dataset.resolution === "full",
+      name,
+    );
+  await p.goto(pathToFileURL("Raster.html").href);
+  await ready();
+  async function open(doc) {
+    const [f] = await Promise.all([
+      p.waitForEvent("filechooser"),
+      p.click("#open"),
+    ]);
+    await f.setFiles({
+      name: "case.project.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(doc)),
+    });
+    await ready(doc.source.name);
+  }
+  async function save() {
+    const [f] = await Promise.all([
+      p.waitForEvent("download"),
+      p.click("#save"),
+    ]);
+    return JSON.parse(fs.readFileSync(await f.path()));
+  }
+  for (const [id, key, v, base] of [
+    [0, "Exposure", 0.17],
+    [1, "LumaSoftness", 0.015, { Shift: 40 }],
+    [3, "Exposure", -1, { Gamma: 1 }],
+    [8, "RedMidpoint", 0.38, { Red: 1.6 }],
+    [9, "Gamma", 10],
+    [10, "Contrast", -1.5],
+    [15, "BlueGamma", 2.19],
+  ]) {
+    const l = layer(id, base);
+    l.uid = "edit-" + id;
+    const doc = pack(graph([l]), {
+      name: id + ".png",
+      data: "data:image/png;base64," + file,
+    });
+    await open(doc);
+    const sel = '[data-field="params.' + key + '"]';
+    const number = p.locator("input[type=number]" + sel),
+      slider = p.locator("input[type=range]" + sel);
+    const c = specs[id].controls[key];
+    for (const k of ["min", "max", "step"]) {
+      assert.equal(+(await number.getAttribute(k)), c[k]);
+      assert.equal(+(await slider.getAttribute(k)), c[k]);
+    }
+    const ensureVisible = async () => {
+      for (let j = 0; j < 4 && !(await number.isVisible()); j++) {
+        const details = number
+          .locator("xpath=ancestor::details[not(@open)]")
+          .first();
+        await details.locator(":scope > summary").click();
+      }
+    };
+    await ensureVisible();
+    await number.fill(String(v));
+    await number.press("Tab");
+    await ready();
+    const edited = await save();
+    const check = (x) => unpack(x).g.layers[0].params;
+    assert.deepEqual(check(edited), { ...l.params, [key]: v });
+    assert.equal(+(await slider.inputValue()), v);
+    if (id === 9) {
+      await ensureVisible();
+      await number.fill("10.5");
+      await number.press("Tab");
+      await p.waitForFunction(() =>
+        document.querySelector("#toast")?.textContent.includes("0.1 to 10"),
+      );
+      assert.equal(check(await save())[key], v);
+    }
+    await p.click("#undo");
+    await ready();
+    assert.deepEqual(check(await save()), l.params);
+    edited.source.name = "open" + id + ".png";
+    await open(edited);
+    assert.equal(+(await number.inputValue()), v);
+    await ensureVisible();
+    const step = v === c.max ? -c.step : c.step;
+    await slider.press(step < 0 ? "ArrowLeft" : "ArrowRight");
+    await ready();
+    assert.equal(check(await save())[key], +(v + step).toFixed(6));
+    out.push({ id, key, v, step, restored: true });
+    console.log("PASS", id, key);
+  }
+  // Drive the visible numeric/range controls after a real Add and Reset.
+  // Color inputs get the same change event as a committed native picker.
+  // The only project passed to Open in this loop has no effects.
+  const raw = fixture(96, 64, 2);
+  for (const recipe of catalog)
+    for (const target of recipe.node.layers.filter(
+      (l) => l.enabled && [3, 8, 10, 15].includes(l.id),
+    )) {
+      const { id, slot } = target;
+      await open(
+        pack(graph(), {
+          name: slot + ".png",
+          data: "data:image/png;base64," + file,
+        }),
+      );
+      await p.click("[data-tool=explore]");
+      await p.click("#effects");
+      await p.fill("#query", "");
+      await p
+        .locator("[data-key=e" + id + "]")
+        .first()
+        .click();
+      await ready();
+      await p.click("[data-op=reset]");
+      await ready();
+      const initial = unpack(await save()).g.layers[0];
+      assert.deepEqual(initial.params, layer(id).params);
+      let edits = 0;
+      for (const [k, v] of Object.entries(target.params)) {
+        if (initial.params[k] === v) continue;
+        const t = specs[id].controls[k].type;
+        const input = p.locator(
+          'input[type="' +
+            (t === "boolean" ? "checkbox" : t) +
+            '"][data-field="params.' +
+            k +
+            '"]',
+        );
+        for (let j = 0; j < 4 && !(await input.isVisible()); j++)
+          await input
+            .locator("xpath=ancestor::details[not(@open)]")
+            .first()
+            .locator(":scope > summary")
+            .click();
+        if (t === "number") {
+          await input.fill(String(v));
+          await input.press("Tab");
+        } else if (t === "boolean") {
+          await input.setChecked(v);
+        } else {
+          assert.equal(t, "color");
+          await input.evaluate((el, v) => {
+            el.value = v;
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+          }, v);
+        }
+        await ready();
+        edits++;
+      }
+      const g = unpack(await save()).g;
+      assert.equal(g.layers.length, 1);
+      assert.deepEqual(g.layers[0].params, target.params);
+      assert.equal(g.layers[0].operatorVersion, target.operatorVersion);
+      await p.selectOption("#quickFormat", "png");
+      await p.click("#export");
+      const [d] = await Promise.all([
+        p.waitForEvent("download"),
+        p.click("#go"),
+      ]);
+      const png = decode(fs.readFileSync(await d.path()));
+      assert.deepEqual(
+        [png.width, png.height, png.channels],
+        [raw.width, raw.height, 4],
+      );
+      const rgba = sha(png.data);
+      assert.equal(rgba, sha(render(raw, graph([target])).data), slot);
+      manual.push({ slot, ref: recipe.ref, id, edits, rgba });
+      console.log("PASS", slot, recipe.ref);
+    }
+  assert.equal(manual.length, 21);
+} finally {
+  await b.close();
+  fs.writeFileSync(
+    ".private/cap174/fields.json",
+    JSON.stringify({ out, manual, ms: performance.now() - start }, null, 2),
+  );
+}

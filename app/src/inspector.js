@@ -337,7 +337,8 @@ export function describe(spec) {
               title +
               " · " +
               control.label +
-              (control.unit ? " (" + control.unit + ")" : ""),
+              (control.unit ? " (" + control.unit + ")" : "") +
+              (control.hint ? " · " + control.hint : ""),
           };
         });
       return fields.length ? [{ role, title, fields }] : [];

@@ -271,3 +271,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP173 · Texture Blur v6
 
 [Đối chứng](../../qa/v101/capture173.md) · [89/89 slot trong phạm vi đo](../../qa/v101/assets173.csv). Chỉ Pastel 30-ui4 mới chọn scan Tile v6. 6 PNG cũ và 4 mới, max RGB 2 trên ảnh độc lập, sai số cục bộ còn ở chart nét mảnh. 219/219 ca lưu cũ khớp, 5 cặp PNG web/offline trùng file và RGBA. Gate local hoàn tất sau khi chạy lại đúng một test CAP165. CI #79 chỉ cho 77694a4. Chưa có kết luận native nguyên Pastel.
+
+## CAP174 · Adjust và Color
+
+[Report](../../qa/v101/capture174.md) · [Hợp đồng 16 effect](../../qa/v101/contracts174.json). Đã kiểm local trên ea8092b cộng patch. Thêm pretest cho WASM, giới hạn thời gian và biên nhận có khóa cho QA tuần tự. Bản sao sạch 352/352 test, 0 skip. HTML và 368 file web tái lập đúng SHA. 10/10 cặp PNG tải thật trùng web/offline. Bốn nhánh v2 giữ đường lịch sử. 21/21 slot hiện hành của bốn nhánh nhập lại qua panel cho PNG đúng factory. #10 còn sai nhẹ ở vùng sáng, #12 thiếu control tương đương, #0/#1/#9 chưa đủ bằng chứng. CI #80 lỗi trên baseline, patch chưa chạy từ xa.

@@ -71,6 +71,18 @@ assert.equal(captured.length, 3);
 // in a temporary working directory with a link to private artifacts.
 const cwd = dir + "compare";
 fs.mkdirSync(cwd, { recursive: true });
+// Only comparator inputs need these links. Keep them out of the artifact
+// snapshot, including on a failed assertion. Never remove a preexisting path.
+const links = new Map();
+process.once("exit", () => {
+  for (const [link, target] of links) {
+    if (
+      fs.lstatSync(link, { throwIfNoEntry: false })?.isSymbolicLink() &&
+      fs.readlinkSync(link) === target
+    )
+      fs.unlinkSync(link);
+  }
+});
 for (const target of [
   "app",
   "scripts",
@@ -78,9 +90,16 @@ for (const target of [
   "Cargo.lock",
   "Cargo.toml",
   "rust-toolchain.toml",
-])
-  if (!fs.existsSync(cwd + "/" + target))
-    fs.symlinkSync(process.cwd() + "/" + target, cwd + "/" + target);
+]) {
+  const link = cwd + "/" + target;
+  const source = process.cwd() + "/" + target;
+  if (!fs.existsSync(link)) {
+    fs.symlinkSync(source, link);
+    links.set(link, source);
+  } else {
+    assert.equal(fs.readlinkSync(link), source);
+  }
+}
 for (const rec of Object.values(manifest.records)) {
   const file = artifact(rec.state, "download");
   fs.mkdirSync(cwd + "/" + file.slice(0, file.lastIndexOf("/")), {

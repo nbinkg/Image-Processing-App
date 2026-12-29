@@ -3287,6 +3287,9 @@ function update(e, finish) {
         path = key.split("."),
         last = path.pop();
       if (c.type === "number" && Number.isFinite(v)) {
+        if (l.id >= 0 && l.id <= 15 && key.startsWith("params.") &&
+          (v < c.min || v > c.max || (c.step === 1 && !Number.isInteger(v))))
+          throw Error("Enter " + (c.step === 1 ? "a whole number " : "a value ") + "from " + c.min + " to " + c.max + ".");
         v = Math.max(c.min, Math.min(c.max, v));
         if (c.step === 1) v = Math.round(v);
       }
