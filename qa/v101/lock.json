@@ -3,7 +3,7 @@
     "film": "2dbab011c78149b25f974b85ddf363a48460ef212e94cb922efd1de0bc44bec5",
     "jpeg": "a3c8fe30e915231c638ff2e1fbc6da07b2f6e741a1aa307774f412d837fa3d7f",
     "core": "cf86a21f3a0d47bc5a29904648131126962dca7be3ab400cb1d9270fb7a2ba96",
-    "tone": "44929ad4b1342c2621f1114df3b5d93d33ed78bfedf5ae1f499f71ce838834d8",
+    "tone": "43d6b402fcf36e9235c3b44ed9c64e322706298678b13a79500a05ad9eb13b93",
     "spatial": "b2e87185e36303e10b88e7d8064c551a0a9a6f8d94426efc2cded7f19d3a1b10",
     "paperStock": "84f78b55ba8aa24fac8f6056de96f1c9de9be904754a7a4739808c33917d90e5",
     "loadStock": "a8a6a3ee0a4cded84d57207e9e8ab6b585bfaebeccc6e754b3bbcb0a1e3247cc",
@@ -12,7 +12,7 @@
     "dither": "52c2529ba179efe0159fb991ee267890fc996db1e6a1adc79eb877e9201e2e75",
     "blur": "90d687eb3412ad770ce919671e53332c56e17621c09816ead6c0a8bd24f9f8a7",
     "spec": "bcc533822a6a70abc193db9205577690e8a091e0669809aa4c0df8efc917133f",
-    "graph": "d4440d15c382dce63e52968f119e5c48a671f35a04e7ecee643e34a41b5ca074",
+    "graph": "4abbbaa5363572d162e1779bcd087011015d4a21e4efe09d5b97867bcbfb44f2",
     "render": "82ab4e054ebe0f63bc774e2bdaee35c5092c558ae3f2e0feeef652fc1bbc7055",
     "recipes": "890c13a2c243231ef4f95027f054b01a7790ab5bca1026082edf543d75f97254",
     "mixStock": "4dfc49da3b2d513fe969bbb16b39966795c84fb397c77fb4b88ca4d4086e1697",
@@ -53,7 +53,7 @@
   },
   "observedKnots": "561c09534464409c2c02a6a64e6332d9767e6e59cfb758ebba243e58e20b9c75",
   "originals": "b94ab30e849b02da8df75df9baed6628a65d86857c010cb2af57f2474037b3c4",
-  "recipes": "2b4034ec2c6d3c4f93361bc6d8a033bcd1cbf18881197baa30a623327e5a200d",
+  "recipes": "98330eb1929d3737957c3f780e02600c27020fdfcef5676450124c3d9c74d0e1",
   "controls": "0fd9be3ae7e249510240d485365826759247d69cb5671a633301d4e12646d2af",
   "measure": "afee671e98691b9c55a64c1a127315d89d21b682d314aed82829205fa645910f",
   "comparator": "142efe75524b28dcfe6c0733897afe60a4afbe1ddfc2dfb7a390e4ffd2f977ac",
@@ -65,5 +65,5 @@
     "reference": "BLOCKED_REFERENCE",
     "holdout": "KITE 320x480. No retuning. Record changed pixels and decoded hashes without parity assertions. Empty response must be reviewed. Frame drop must be identical."
   },
-  "frozenAt": "2026-12-29T21:13:56.056Z"
+  "frozenAt": "2026-12-29T21:41:26.336Z"
 }

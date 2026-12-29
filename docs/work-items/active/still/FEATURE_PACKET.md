@@ -415,3 +415,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP177 · QA_PENDING
 
 [Đối chứng](../../../../qa/v101/capture177.md) · [Ledger](../../../../qa/v101/ledger177.json). Đã kiểm Strength #0 sau clamp, #4 Preserve OFF + Invert ON, #5 Keep Luma ON, năm Blend #13 và Add #4/#14. 94 test đạt, 210 ca lịch sử khớp, 10 cặp PNG web/offline khớp. #1 tăng chroma ngoài gamut còn lệch. Chờ tích hợp và điều tra tải JSON dồn.
+
+## CAP178 · QA_PENDING
+
+[Đối chứng](../../../../qa/v101/capture178.md) · [Ledger](../../../../qa/v101/ledger178.json). #0 v4 và #1 v2 giới hạn ở các đường OKLab đã đo. Đã kiểm Add/Reset, Inspector, Undo, Save/Open, 8 cặp PNG web/offline, 120 ca graph cũ và 89 danh tính texture. Ảnh phối hợp Global + Highlight còn NEAR. Heatwave với pivot giao nhau vẫn HOLD. Cần chạy gate tích hợp sau sửa test lịch sử v6 trước nghiệm thu chính thức.

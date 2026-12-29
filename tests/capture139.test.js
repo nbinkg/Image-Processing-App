@@ -10,6 +10,7 @@ import { render } from "../app/src/render.js";
 import { catalog } from "../app/src/recipes.js";
 import { fixture, reopen } from "./operators/contract.js";
 import { expectedDownload } from "../scripts/capture/download.js";
+const cap177 = (params) => layer(0, params, { operatorVersion: 3 });
 const trial = (params) => layer(0, params, { operatorVersion: 2 });
 const src = fixture(48, 32, 1);
 test("CAP139 saturation at zero neutralizes source and all six tints while preserving alpha", () => {
@@ -23,7 +24,7 @@ test("CAP139 saturation at zero neutralizes source and all six tints while prese
     Saturation: 0,
   };
   const a = render(src, graph([trial(p)])).data;
-  const b = render(src, graph([layer(0, p)])).data;
+  const b = render(src, graph([cap177(p)])).data;
   assert.notDeepEqual(a, b);
   for (let i = 0; i < a.length; i += 4) {
     assert.equal(a[i], a[i + 1]);
@@ -44,7 +45,7 @@ test("CAP139 scales the combined chroma continuously and preserves saturation on
     return Math.max(r, g, b) - Math.min(r, g, b);
   };
   assert.ok(spread(0) < spread(0.5) && spread(0.5) < spread(1));
-  assert.deepEqual(go(trial(p)), go(layer(0, p)));
+  assert.deepEqual(go(trial(p)), go(cap177(p)));
 });
 test("CAP139 experimental marker survives save, respects legacy and is not selected by Add, Reset or factory", () => {
   const n = trial({ Saturation: 0, Tint: "#01ffea" });
@@ -52,15 +53,15 @@ test("CAP139 experimental marker survives save, respects legacy and is not selec
   assert.equal(operatorFlags({ ...n, archived: true }), null);
   assert.ok(!operatorFlags({ ...n, legacy9: true }).saturateGrade);
   assert.deepEqual(reopen(graph([n])).layers[0], n);
-  assert.equal(resetOperator(n).operatorVersion, 3);
-  assert.equal(layer(0).operatorVersion, 3);
+  assert.equal(resetOperator(n).operatorVersion, 4);
+  assert.equal(layer(0).operatorVersion, 4);
   const rows = catalog.filter((r) =>
     r.node.layers.some((l) => l.id === 0 && l.enabled),
   );
   assert.equal(rows.length, 25);
   for (const r of rows)
     for (const l of r.node.layers)
-      if (l.id === 0) assert.equal(l.operatorVersion, 3);
+      if (l.id === 0) assert.equal(l.operatorVersion, 4);
 });
 test("CAP139 Chrome timestamp suffix stays restricted to QA stems and complete PNG", () => {
   const f = "raster-holdout-effectapp - 2026-12-27T142423.122.png";
@@ -75,7 +76,7 @@ test("CAP139 Chrome timestamp suffix stays restricted to QA stems and complete P
 
 test("CAP140 raw Global wheel stays out of saved graphs and Archived grading", () => {
   const params = { Tint: "#01ffea", Saturation: 0 };
-  const normal = layer(0, params);
+  const normal = cap177(params);
   const archived = { ...trial(params), archived: true };
   const pixels = (node) => render(src, reopen(graph([node]))).data;
   assert.deepEqual(pixels(archived), pixels(normal));

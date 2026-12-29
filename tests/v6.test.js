@@ -46,7 +46,16 @@ test("mask previews and group Range ignore transparent RGB", () => {
       assert.deepEqual(out(0), out(255));
     }
 });
+// CAP177 changed current Oklab Strength to a linear-light interpolation
+// of the bounded endpoint. V6 saved graphs still interpolate sRGB bytes.
 test("grade strength mixes global and zonal response", () => {
+  const linear = (code) => {
+    const v = code / 255;
+    // Evaluate the toe directly in byte units to preserve half-byte ties.
+    return v <= 0.04045 ? code / 3294.6 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const srgb = (v) =>
+    255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
   for (const p of [
     { Exposure: 1 },
     { Saturation: 0 },
@@ -56,10 +65,20 @@ test("grade strength mixes global and zonal response", () => {
     })),
   ]) {
     let [a, b, c] = [0, 0.5, 1].map((Strength) =>
-      fx(checker, 0, { ...p, Strength }),
+      fx(checker, 0, { ...p, Strength }, { operatorVersion: undefined }),
     );
     assert.deepEqual(a, checker.data);
     assert.ok(b.every((v, i) => Math.abs(v - (a[i] + c[i]) / 2) <= 0.51));
+    for (const wrapper of [{ operatorVersion: 3 }, {}]) {
+      const [src, half, end] = [0, 0.5, 1].map((Strength) =>
+        fx(checker, 0, { ...p, Strength }, wrapper),
+      );
+      assert.deepEqual(src, checker.data);
+      const expected = src.map((v, i) =>
+        i % 4 === 3 ? v : srgb(linear(v) + (linear(end[i]) - linear(v)) / 2),
+      );
+      assert.deepEqual(half, expected);
+    }
   }
 });
 test("Gradient map chromatic midpoint and achromatic path", () => {

@@ -71,8 +71,12 @@ const common = (name) => ({
 const revisions = {
   // v3 changes only the outer Strength mix. The v2 wheel trial stays opt-in.
   0: {
-    standard: 3, readable: [2, 3],
-    feature: (v, p) => p.Model === "Oklab" && (v === 3 ? "linearStrength" : "saturateGrade"),
+    standard: 4, readable: [2, 3, 4],
+    feature: (v, p) => p.Model === "Oklab" && (v === 2 ? "saturateGrade" : "linearStrength"),
+  },
+  1: {
+    standard: 2, readable: [2],
+    feature: (_, p) => p.Model === "OKLab" && "projectHue",
   },
   2: {
     standard: 2,
@@ -224,7 +228,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
   if (id === 13 && wrapper.archived) return { operatorVersion: 2 };
-  if (wrapper.archived && [0, 2, 3, 4, 5, 7, 8, 9, 10, 12, 14, 15, 25, 71, 72].includes(id)) return {};
+  if (wrapper.archived && [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 14, 15, 25, 71, 72].includes(id)) return {};
   if (id === 49 && wrapper.archived && params?.Sampling === "Bilinear")
     return { operatorVersion: 2 };
   if (
@@ -320,7 +324,7 @@ export function operatorFlags({
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
   if (id === 20 && !archived) return null;
-  if (archived && [0, 3, 4, 5, 8, 9, 10, 12, 14, 15, 25, 58, 60, 71, 72].includes(id)) return null;
+  if (archived && [0, 1, 3, 4, 5, 8, 9, 10, 12, 14, 15, 25, 58, 60, 71, 72].includes(id)) return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   if (id === 24 && operatorVersion === 4)
@@ -395,6 +399,12 @@ export function operatorFlags({
   if (id === 75 && operatorVersion === 3 && params.Source === "Scan")
     return { stockScan: true, exactRotation: true };
   const feature = policy?.feature?.(operatorVersion, params);
+  // Keep the verified v3 Strength path for unmeasured wheel semantics.
+  if (feature === "linearStrength" && operatorVersion === 4 &&
+      params.PreserveLightness && params.BlackShadow <= params.ShadowLight &&
+      params.ShadowLight <= params.LightHighlight &&
+      params.LightHighlight <= params.HighlightSpecular)
+    return { linearStrength: true, polarGrade: true, saturateGrade: true };
   if (feature === "keyScreen") return { areaScreen: true, keyScreen: true };
   if (feature === "spotTransfer" && operatorVersion === 4)
     return { spotTransfer: true, stockGrain: true, registeredGrain: true };

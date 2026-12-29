@@ -11,6 +11,7 @@ import { specs } from "../../app/src/spec.js";
 import { catalog } from "../../app/src/recipes.js";
 import { render } from "../../app/src/render.js";
 import { fixture, sha } from "../../tests/operators/contract.js";
+const tone178 = process.argv.includes("--tone178");
 const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
@@ -23,7 +24,7 @@ try {
   const p = await b.newPage({ viewport: { width: 1440, height: 920 } });
   await p.context().setOffline(true);
   p.setDefaultTimeout(7000);
-  if (tone177 || tone176) await recordPaint(p);
+  if (tone178 || tone177 || tone176) await recordPaint(p);
   p.on("dialog", (d) => d.accept());
   const ready = (name) =>
     p.waitForFunction(
@@ -54,7 +55,10 @@ try {
     ]);
     return JSON.parse(fs.readFileSync(await f.path()));
   }
-  for (const [id, key, v, base] of tone177 ? [
+  for (const [id, key, v, base] of tone178 ? [
+    [0,"Strength",.5,{Tint:"#cc8034"}],
+    [1,"Amount",.7,{Model:"OKLab",HueSoftness:0,LumaSoftness:0,HueVsSaturation:[[0,65],[100,65]]}]
+  ] : tone177 ? [
     [0,"Strength",.5,{Exposure:1}], [1,"Amount",.7,{Shift:40}], [4,"Hue",27],
     [5,"Gamma",3.06,{KeepLuma:true}], [13,"BlendStrength",.72,{InkBlend:"4 · Soft light"}], [14,"Red",.524]
   ] : tone176 ? [
@@ -132,7 +136,10 @@ try {
   // Color inputs get the same change event as a committed native picker.
   // The only project passed to Open in this loop has no effects.
   const raw = fixture(96, 64, 2);
-  const targets = tone177 ? [{ref:"controls177",node:{layers: [
+  const targets = tone178 ? [{ref:"controls178",node:{layers:[
+    layer(0,{Tint:"#cc8034",HighlightsEV:-1}),
+    layer(1,{Model:"OKLab",HueSoftness:0,LumaSoftness:0,HueVsSaturation:[[0,65],[100,65]]})
+  ].map((l,i)=>({...l,slot:"tone178-"+i}))}}] : tone177 ? [{ref:"controls177",node:{layers: [
   layer(0,{Exposure:1,Strength:.5}),
   layer(4,{Hue:27,Saturation:1.09,PreserveLightness:false,InvertColors:true}),
   layer(5,{KeepLuma:true}),
@@ -141,7 +148,7 @@ try {
   ].map((l,i)=>({...l,slot:"tone177-"+i}))}}] : catalog;
   for (const recipe of targets)
     for (const target of recipe.node.layers.filter(
-      (l) => l.enabled && (tone177 ? [0,4,5,13,14] : tone176 ? [9, 12] : tone175 ? [10, 12] : [3, 8, 10, 15]).includes(l.id),
+      (l) => l.enabled && (tone178 ? [0,1] : tone177 ? [0,4,5,13,14] : tone176 ? [9, 12] : tone175 ? [10, 12] : [3, 8, 10, 15]).includes(l.id),
     )) {
       const { id, slot } = target;
       await open(
@@ -184,7 +191,29 @@ try {
       }
       let edits = 0;
       for (const [k, v] of Object.entries(target.params)) {
+        if (tone178 && Array.isArray(v)) {
+          if (JSON.stringify(initial.params[k]) === JSON.stringify(v)) continue;
+          const svg=p.locator('[data-curve="params.'+k+'"]');
+          for (const j of [0,1]) {
+            for(let n=0;n<4 && !(await svg.isVisible());n++)
+              await svg.locator("xpath=ancestor::details[not(@open)]").first().locator(":scope > summary").click();
+            await svg.locator('[data-knot="'+j+'"]').focus();
+            const y=p.locator('[data-point="params.'+k+':'+j+':1"]');
+            await y.fill(String(v[j][1])); await y.press("Tab"); await ready(); edits++;
+          }
+          continue;
+        }
         if (initial.params[k] === v) continue;
+        if (tone178 && k === "Tint") {
+          const pad=p.locator('[data-pad="Tint"]');
+          await pad.scrollIntoViewIfNeeded();
+          const z=await pad.boundingBox();
+          await p.mouse.click(z.x+z.width*.75,z.y+z.height*.5);
+          await ready();
+          assert.match(await pad.evaluate(e=>e.nextElementSibling.textContent), /^(0|360)° · 5[01]%$/);
+          await p.click("#undo");await ready();
+        }
+        if (tone178 && k === "HighlightsEV") await p.click('[data-tab="Highlight"]');
         const t = specs[id].controls[k].type;
         const input = t === "select" ? p.locator('select[data-field="params.' + k + '"]') : p.locator(
           'input[type="' +
@@ -236,11 +265,11 @@ try {
       manual.push({ slot, ref: recipe.ref, id, edits, rgba });
       console.log("PASS", slot, recipe.ref);
     }
-  assert.equal(manual.length, tone177 ? 5 : tone176 ? 7 : tone175 ? 8 : 21);
+  assert.equal(manual.length, tone178 ? 2 : tone177 ? 5 : tone176 ? 7 : tone175 ? 8 : 21);
 } finally {
   await b.close();
   fs.writeFileSync(
-    tone177 ? ".private/cap177/fields.json" : tone176 ? ".private/cap176/fields.json" : tone175 ? ".private/cap175/fields.json" : ".private/cap174/fields.json",
+    tone178 ? ".private/cap178/fields.json" : tone177 ? ".private/cap177/fields.json" : tone176 ? ".private/cap176/fields.json" : tone175 ? ".private/cap175/fields.json" : ".private/cap174/fields.json",
     JSON.stringify({ out, manual, ms: performance.now() - start }, null, 2),
   );
 }

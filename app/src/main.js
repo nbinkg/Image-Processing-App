@@ -70,7 +70,7 @@ import {
   namesInk,
   debugKeys,
 } from "./inspector.js";
-import { gradient } from "./tone.js";
+import { gradient, wheelHex, wheelPolar } from "./tone.js";
 import { crop } from "./render.js";
 import { clamp, transfer } from "./core.js";
 const $ = (id) => document.getElementById(id),
@@ -1845,9 +1845,11 @@ $("inspector").onpointerdown = (e) => {
         l.params[key] = quant(x, key);
         l.params[ykey] = quant(y, ykey);
       } else if (c[key].type === "color") {
-        l.params[key] = tint(h, s);
+        const measured = operatorFlags(l)?.polarGrade;
+        l.params[key] = measured ? wheelHex(h, s) : tint(h, s);
+        const [angle, radius] = measured ? wheelPolar(l.params[key]) : [h, s];
         pad.nextElementSibling.textContent =
-          Math.round(h) + "° · " + Math.round(100 * s) + "%";
+          Math.round(angle) + "° · " + Math.round(100 * radius) + "%";
       } else {
         const { min, max, step } = c[key],
           angle = min < 0 && h > 180 ? h - 360 : h;
@@ -2557,7 +2559,9 @@ function tools(l, f) {
     (p[k] - specs[l.id].controls[k].min) /
     (specs[l.id].controls[k].max - specs[l.id].controls[k].min);
   if (["wheel", "xy", "angle"].includes(f.widget)) {
-    const [h, s] = f.widget === "wheel" ? polar(a) : [a, 1],
+    const [h, s] = f.widget === "wheel"
+        ? (operatorFlags(l)?.polarGrade ? wheelPolar(a) : polar(a))
+        : [a, 1],
       x = v ? fraction(k) : 0.5 + 0.48 * s * Math.cos((h * Math.PI) / 180),
       y = v ? fraction(v) : 0.5 + 0.48 * s * Math.sin((h * Math.PI) / 180);
     return (

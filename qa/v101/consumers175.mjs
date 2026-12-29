@@ -14,11 +14,12 @@ import {
 import { decodeStock } from "../../scripts/capture/stock121.js";
 import { decodeMix } from "../../scripts/capture/mixStock.js";
 import "../../scripts/capture/preload.js";
+const tone178 = process.argv.includes("--tone178");
 const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const t = performance.now(),
-  dir = tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : ".private/cap175/";
-const baseline = tone177 ? "2849fb3dd641373761bdf73298d4ec1900890c2c" : tone176 ? "48cd76d1f7b354870cbbd2a7ee0341afb706a2f6" : "2227ac264d969123a3c80b0bdab9506a8f04a097";
+  dir = tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : ".private/cap175/";
+const baseline = tone178 ? "860c0f2e890f6fe5cfe2e26cb409198fd917177f" : tone177 ? "2849fb3dd641373761bdf73298d4ec1900890c2c" : tone176 ? "48cd76d1f7b354870cbbd2a7ee0341afb706a2f6" : "2227ac264d969123a3c80b0bdab9506a8f04a097";
 for (const f of [
   "graph.js",
   "render.js",
@@ -65,7 +66,7 @@ for (const row of approved) {
     slot,
   );
 }
-const affected = (l) => (tone177 ? [0,4,5,13,14] : tone176 ? [9, 12] : [10, 12]).includes(l.id);
+const affected = (l) => (tone178 ? [0,1] : tone177 ? [0,4,5,13,14] : tone176 ? [9, 12] : [10, 12]).includes(l.id);
 const rows = old.filter(
   (r) =>
     r.node.layers.some(affected) ||
@@ -100,6 +101,10 @@ for (const { ref, node } of rows) {
   v.layers.forEach((l, i) => {
     if (!affected(l)) return;
     assert.equal(l.slot, node.layers[i].slot);
+    if (tone178) {
+      assert.deepEqual(l.params, node.layers[i].params);
+      assert.equal(l.operatorVersion, l.id === 0 ? 4 : 2);
+    }
     slots.push(l.slot);
     v.layers[i] = node.layers[i];
   });
@@ -115,13 +120,13 @@ for (const { ref, node } of rows) {
       b = sha(render(src, fresh).data);
     assert.equal(sha(render(src, opened).data), a, ref);
     assert.equal(sha(render(src, loaded).data), b, ref);
-    if (!slots.length || (tone177 && !current.layers.some(l=>l.id===0&&l.enabled&&l.params.Strength>0&&l.params.Strength<1)) || (tone176 && !current.layers.some(l=>l.id===9))) assert.equal(a, b, ref);
+    if (!slots.length || (tone178 && !current.layers.some(l=>l.enabled && l.id===0 && l.params.ShadowLight<=l.params.LightHighlight)) || (tone177 && !current.layers.some(l=>l.id===0&&l.enabled&&l.params.Strength>0&&l.params.Strength<1)) || (tone176 && !current.layers.some(l=>l.id===9))) assert.equal(a, b, ref);
     return { old: a, fresh: b };
   });
   console.log(ref, slots.length, cases.filter((x) => x.old !== x.fresh).length);
   output.push({ ref, slots, cases });
 }
-assert.equal(output.flatMap((x) => x.slots).length, tone177 ? 70 : tone176 ? 7 : 8);
+assert.equal(output.flatMap((x) => x.slots).length, tone178 ? 35 : tone177 ? 70 : tone176 ? 7 : 8);
 fs.writeFileSync(
   dir + "consumers.json",
   JSON.stringify(

@@ -10,11 +10,15 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
+const tone178 = process.argv.includes("--tone178");
 const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
-const adjust174 = tone177 || tone176 || tone175 || process.argv.includes("--adjust174");
-const tones = tone177 ? [
+const adjust174 = tone178 || tone177 || tone176 || tone175 || process.argv.includes("--adjust174");
+const tones = tone178 ? [
+  layer(0,{Tint:"#cc8034", HighlightsEV:-1}),
+  layer(1,{Model:"OKLab",HueSoftness:0,LumaSoftness:0,HueVsSaturation:[[0,65],[100,65]]}),
+] : tone177 ? [
   layer(0,{Exposure:1,Strength:.5}),
   layer(4,{Hue:27,Saturation:1.09,PreserveLightness:false,InvertColors:true}),
   layer(5,{KeepLuma:true}),
@@ -108,7 +112,7 @@ const solo = adjust174 ? tones : (stock173 ? ["s108252eb76d4"] : stock172 ? ["se
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
-const consumers = tone177 ? ["twilight","a kind of blue","washed green"] : tone176 ? ["y2k street","kitsch","thermal camera"] : tone175 ? ["thermal camera","cyberpunk","emboss dirt"] : adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
+const consumers = tone178 ? ["fight club","torn photo","heatwave"] : tone177 ? ["twilight","a kind of blue","washed green"] : tone176 ? ["y2k street","kitsch","thermal camera"] : tone175 ? ["thermal camera","cyberpunk","emboss dirt"] : adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
   "riso print",
   "polaroid transfer",
   "scribble",
@@ -159,7 +163,7 @@ const mixed = stock169 ? solo : stock168 ? ["s433fcbadf01b","sd27c55d9453c","s01
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -231,7 +235,9 @@ try {
         await page.goto(url + "?rasterBackend=" + backend);
         await ready();
       }
-      const f = adjust174 ? ".private/capture/disp130-photo/raster-holdout.png" : stock173 ? ".private/capture/blind173-30/raster-holdout.png" : stock172 ? ".private/capture/key172-photo/raster-earth172.png" : stock169 ? ".private/capture/blind169-133/raster-holdout.png" : stock168 ? ".private/capture/stock168-29/raster-photo118.png" : stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
+      const f = tone178 && i < 2
+        ? ".private/capture/" + (i === 0 ? "grade" : "hue") + "178-photo/raster-holdout.png"
+        : adjust174 ? ".private/capture/disp130-photo/raster-holdout.png" : stock173 ? ".private/capture/blind173-30/raster-holdout.png" : stock172 ? ".private/capture/key172-photo/raster-earth172.png" : stock169 ? ".private/capture/blind169-133/raster-holdout.png" : stock168 ? ".private/capture/stock168-29/raster-photo118.png" : stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
         ? ".private/capture/stock166-17/raster-photo118.png"
         : stock165
           ? ".private/capture/stock165-25/raster-photo118.png"
@@ -318,13 +324,18 @@ try {
         assert.ok(decoded.some((v, j) => j % 4 === 3 && v === 0));
       }
       assert.equal(proof.raw, rgba);
+      if (tone178 && i < 2) {
+        const frozen = JSON.parse(fs.readFileSync(dir+"frozen.json")).rows.find(r=>r.operator===i);
+        assert.equal(sha(bytes), frozen.input);
+        assert.equal(rgba, frozen.rgba);
+      }
       if (stock && i >= firstMixed) {
         const trace = JSON.parse(paths),
           name = { webgl2: "WebGL2", wasm: "WASM", js: "CPU" }[backend];
         transfers(trace);
         assert.deepEqual(chains(trace), [
           name + ":5",
-          ...(tone177 ? ["CPU:0","CPU:4","CPU:5","CPU:13"] : tone176 ? ["CPU:9","CPU:12","CPU:12"] : tone175 ? ["CPU:10","CPU:12","CPU:12"] : adjust174 ? ["CPU:3","CPU:8","CPU:10","CPU:15"] : stock173 ? ["CPU:65"] : stock172 ? ["CPU:75"] : stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
+          ...(tone178 ? ["CPU:0","CPU:1"] : tone177 ? ["CPU:0","CPU:4","CPU:5","CPU:13"] : tone176 ? ["CPU:9","CPU:12","CPU:12"] : tone175 ? ["CPU:10","CPU:12","CPU:12"] : adjust174 ? ["CPU:3","CPU:8","CPU:10","CPU:15"] : stock173 ? ["CPU:65"] : stock172 ? ["CPU:75"] : stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
             ? ["CPU:44", "CPU:75", "CPU:75"]
             : stock165
               ? ["CPU:75", "CPU:75", "CPU:75"]
@@ -360,7 +371,7 @@ try {
       await page.click("#clear");
       await page.click("[data-tool=explore]");
       await page.click("#effects");
-      for (const id of tone177 ? [0,1,4,5,13,14] : tone176 ? [9,12] : tone175 ? [10,12] : adjust174 ? Array.from({length:16},(_,i)=>i) : stock167 ? [44, 65, 75] : [44, 75]) {
+      for (const id of tone178 ? [0,1] : tone177 ? [0,1,4,5,13,14] : tone176 ? [9,12] : tone175 ? [10,12] : adjust174 ? Array.from({length:16},(_,i)=>i) : stock167 ? [44, 65, 75] : [44, 75]) {
         await page.fill("#query", "");
         await page
           .locator("[data-key=e" + id + "]")

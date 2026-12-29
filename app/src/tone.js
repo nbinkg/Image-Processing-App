@@ -19,6 +19,52 @@ const linear = Array.from({ length: 256 }, (_, i) =>
 );
 const encode = (v) =>
   255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+// Factory tints encode polar controls as a hue triangle around code 128.
+// Use the same conversion on the wheel pad and on imported HEX controls.
+export function wheelHex(h, m) {
+  return (
+    "#" +
+    [0, 4, 2]
+      .map((k) =>
+        Math.round(
+          128 +
+            127 *
+              m *
+              Math.max(
+                -1,
+                Math.min(1, 2 * Math.abs(((h / 60 + k) % 6) - 3) - 3),
+              ),
+        )
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")
+  );
+}
+export function wheelPolar(hex) {
+  const c = rgb(hex);
+  const radius = (Math.max(...c) - Math.min(...c)) / 254;
+  return [Math.round(hue(...c) * 360) % 360, clamp(Math.round(radius * 100) / 100)];
+}
+
+// Only the two measured OKLab operators use this projection. Removing
+// negative components must preserve linear luma. White clips at byte output.
+function writeLab(d, i, l, m, s, project) {
+  let r = 4.07674166 * l - 3.30771159 * m + 0.23096993 * s,
+    g = -1.268438 * l + 2.6097574 * m - 0.3413194 * s,
+    b = -0.00419609 * l - 0.70341861 * m + 1.7076147 * s;
+  if (project && Math.min(r, g, b) < 0) {
+    const k = -Math.min(r, g, b);
+    const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const scale = y > 0 && Number.isFinite(y + k) ? y / (y + k) : 0;
+    r = (r + k) * scale;
+    g = (g + k) * scale;
+    b = (b + k) * scale;
+  }
+  d[i] = encode(r);
+  d[i + 1] = encode(g);
+  d[i + 2] = encode(b);
+}
 function labEdit(d, i, p, curves) {
   let r = linear[d[i]],
     g = linear[d[i + 1]],
@@ -43,9 +89,7 @@ function labEdit(d, i, p, curves) {
   l = (L + 0.39633778 * A + 0.21580376 * B) ** 3;
   m = (L - 0.10556135 * A - 0.06385417 * B) ** 3;
   s = (L - 0.08948418 * A - 1.29148555 * B) ** 3;
-  d[i] = encode(4.07674166 * l - 3.30771159 * m + 0.23096993 * s);
-  d[i + 1] = encode(-1.268438 * l + 2.6097574 * m - 0.3413194 * s);
-  d[i + 2] = encode(-0.00419609 * l - 0.70341861 * m + 1.7076147 * s);
+  writeLab(d, i, l, m, s, p.projectHue);
 }
 // Zone boundaries are stops relative to 18% linear grey. Normalize crossing pivots
 // in evaluation only, leaving their editable values intact.
@@ -76,9 +120,16 @@ function grade(d, o, p, co, names) {
   if (!p.legacy9 && !p.Strength && !p.ShowZones) return d;
   const tint = names
     .concat(["Tint"])
-    .map((k) => lab(...co[k].map((v) => linear[v])));
+    .map((k) => {
+      if (!p.polarGrade) return lab(...co[k].map((v) => linear[v]));
+      const [angle, radius] = wheelPolar(p[k]);
+      const theta = angle * rad;
+      return [0.6, 0.15 * radius * Math.cos(theta), 0.15 * radius * Math.sin(theta)];
+    });
+  // Native Falloff describes either side of the pivot, not the full width.
+  const pivots = p.polarGrade ? { ...p, Falloff: 2 * p.Falloff } : p;
   const zones = Array.from({ length: 2049 }, (_, j) => {
-    const weights = zoneWeights(Math.log2(Math.max(1e-6, j / 2048) / 0.18), p);
+    const weights = zoneWeights(Math.log2(Math.max(1e-6, j / 2048) / 0.18), pivots);
     let ev = p.Exposure,
       sat = 0,
       a = tint[5][1],
@@ -127,9 +178,7 @@ function grade(d, o, p, co, names) {
     const l = (L + 0.39633778 * A + 0.21580376 * B) ** 3,
       m = (L - 0.10556135 * A - 0.06385417 * B) ** 3,
       s = (L - 0.08948418 * A - 1.29148555 * B) ** 3;
-    o[i] = encode(4.07674166 * l - 3.30771159 * m + 0.23096993 * s);
-    o[i + 1] = encode(-1.268438 * l + 2.6097574 * m - 0.3413194 * s);
-    o[i + 2] = encode(-0.00419609 * l - 0.70341861 * m + 1.7076147 * s);
+    writeLab(o, i, l, m, s, p.polarGrade);
   }
   return o;
 }
