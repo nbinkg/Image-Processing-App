@@ -379,3 +379,7 @@ Trên baseline 6abac9c, đối chiếu HTML thật của CAP155 3fa1386 cho 286 
 ### CAP168 · Khép 17 slot texture và kiểm Riso Print
 
 Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa/v101/capture168.md) · [Hồ sơ từng ca](../../../../qa/v101/ledger168.json). Đã xác minh độc lập 14 slot solo và nhánh co Transform Archived. Không đổi backend mặc định hay di trú graph cũ. 25 PNG dùng lại, 21 PNG mới. 73 graph × 3 fixture giữ RGBA cũ và 31 cặp tải thật khớp web/offline. Tích hợp local đã chạy hết, có một lần tiếp tục tại active6 --options. Giữ HOLD cho hai ca nét #65, Key/Matte của 75-ui1 và sai khác gián đoạn Scatter #43. Chưa chứng minh toàn preset Riso Print và Ghosts.
+
+## CAP169 · Shared operator closure
+
+[Đối chứng và nghiệm thu](../../../../qa/v101/capture169.md) · [Ledger](../../../../qa/v101/ledger169.json). Đã kiểm và dùng Texture Blur v5 cho Type Distress I 133-ui5 mới. 87/89 slot có bằng chứng solo, giữ HOLD Pastel và Polaroid 600. 219/219 lượt mở graph cũ giữ nguyên RGBA, 8/8 cặp PNG web/offline khớp. 10 Rust, 339 Node và đủ 27 bước local qua các lần tiếp tục trên cùng source. #9, #1 OKLab, #0 và Scatter chưa đủ bằng chứng đổi engine. Không xác nhận native toàn stack từ solo.

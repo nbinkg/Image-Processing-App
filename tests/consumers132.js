@@ -14,7 +14,8 @@ const bloomOnly = process.argv.includes("--bloom133");
 const scans = process.argv.includes("--scans134");
 const pairs = process.argv.includes("--pairs135");
 const apply = process.argv.includes("--apply136");
-const stock168 = process.argv.includes("--stock168");
+const stock169 = process.argv.includes("--stock169");
+const stock168 = stock169 || process.argv.includes("--stock168");
 const stock167 = stock168 || process.argv.includes("--stock167");
 const stock166 = stock167 || process.argv.includes("--stock166");
 const stock165 = stock166 || process.argv.includes("--stock165");
@@ -26,7 +27,7 @@ const wheel = process.argv.includes("--grade140");
 const grading = wheel || process.argv.includes("--grade139");
 const fineScreen = process.argv.includes("--screen138");
 const screen = fineScreen || process.argv.includes("--screen137");
-const dir = stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166 ? ".private/cap166/" : stock165 ? ".private/cap165/" : stock164 ? ".private/cap164/" : receipt ? ".private/cap163/" : faded ? ".private/cap142/" : signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading ? ".private/cap139/" : fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
+const dir = stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166 ? ".private/cap166/" : stock165 ? ".private/cap165/" : stock164 ? ".private/cap164/" : receipt ? ".private/cap163/" : faded ? ".private/cap142/" : signed ? ".private/cap141/" : wheel ? ".private/cap140/" : grading ? ".private/cap139/" : fineScreen ? ".private/cap138/" : screen ? ".private/cap137/" : apply
     ? ".private/cap136/"
     : pairs
       ? ".private/cap135/"
@@ -35,7 +36,7 @@ const dir = stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stoc
         : bloomOnly
           ? ".private/cap133/"
           : ".private/cap132/",
-  head = stock168 ? "a9139fd50f04da759bb31077f7cee17860453464" : stock167 ? "365d14d5fda15489ca9a48b5b73001ed6cf29ecb" : stock166 ? "4c85752372e187465535a330f09edb2972a4f7cf" : stock165 ? "c0b2b1e24b8cf21b959c18cc143824d5dcfe4bd0" : stock164 ? "80e297919374019d1d69f10cc0695613b0ca9be0" : receipt ? "6abac9ce042d109c8a0366d8db124c2bcfede8f8" : faded ? "30a633f03427deefcac03949f32ad21c96de54f5" : signed ? "9f423a06fd0e45d88f62226b544eaf3006c0a5e6" : wheel ? "f5ec09cc47e8ade76d1c93ab1227ed1e6ac0da9c" : grading ? "6068b5c01de42777414d6b8fe0d138a118dbadf0" : fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
+  head = stock169 ? "2cd3c1f294c7be90d188e244b5db6c940cae488c" : stock168 ? "a9139fd50f04da759bb31077f7cee17860453464" : stock167 ? "365d14d5fda15489ca9a48b5b73001ed6cf29ecb" : stock166 ? "4c85752372e187465535a330f09edb2972a4f7cf" : stock165 ? "c0b2b1e24b8cf21b959c18cc143824d5dcfe4bd0" : stock164 ? "80e297919374019d1d69f10cc0695613b0ca9be0" : receipt ? "6abac9ce042d109c8a0366d8db124c2bcfede8f8" : faded ? "30a633f03427deefcac03949f32ad21c96de54f5" : signed ? "9f423a06fd0e45d88f62226b544eaf3006c0a5e6" : wheel ? "f5ec09cc47e8ade76d1c93ab1227ed1e6ac0da9c" : grading ? "6068b5c01de42777414d6b8fe0d138a118dbadf0" : fineScreen ? "48513a4ccb60bdc98b93a4ed23ae9961f1213009" : screen ? "8fefab9bc285bc076596ccf2d25cd61167662567" : apply
     ? "6f382851f765095385922984407bd5741bddd257"
     : pairs
       ? "e09a7d7fed469978f3037ea4e357d19353bbdac5"
@@ -158,7 +159,7 @@ for (const { ref, node } of rows) {
     .filter((l, i) => sha(l) !== sha(node.layers[i]))
     .map((l) => l.slot);
   if (faded) {
-    const expected = stock168 ? ({
+    const expected = stock169 ? (ref === "preset:type distress i" ? ["sa3ac21c67c9d"] : []) : stock168 ? ({
   "preset:riso print": [
     "s82b5b87dcae3"
   ],

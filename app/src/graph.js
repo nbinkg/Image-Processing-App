@@ -2,6 +2,7 @@ import {
   brushScan,
   measuredMap,
   heightDisc,
+  wrappedDisc,
   crumpledScan,
   fibreScan,
   thinPaperScan,
@@ -170,7 +171,7 @@ const revisions = {
     feature: (_, p) => p.Samples === 3 && !p.Box && "centeredZoom",
   },
   49: { readable: [2] },
-  65: { readable: [2, 3, 4] },
+  65: { readable: [2, 3, 4, 5] },
   44: {
     readable: [2, 3],
     feature: (v, p) => v === 2 && p.Map === "Scan" && "scanXY",
@@ -209,7 +210,12 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
     heightDisc(params.Scan) &&
     params.RadiusBasis === "Height"
   )
-    return { operatorVersion: 4 };
+    return {
+      operatorVersion:
+        !wrapper.archived && params.Fit === "Tile" && wrappedDisc(params.Scan)
+          ? 5
+          : 4,
+    };
   const brush = params?.Scan === brushScan;
   const version =
     (brush ||
@@ -306,11 +312,12 @@ export function operatorFlags({
     params.Sampling === "Bilinear"
   )
     return { filteredArchive: true };
-  if (id === 65 && [3, 4].includes(operatorVersion) && params.Map === "Scan")
+  if (id === 65 && [3, 4, 5].includes(operatorVersion) && params.Map === "Scan")
     return {
       discScan: true,
       channelHighlights: true,
-      ...(operatorVersion === 4 && { heightTravel: true }),
+      ...(operatorVersion >= 4 && { heightTravel: true }),
+      ...(operatorVersion === 5 && { quadWrap: true }),
       textureInfluence: params.TextureInfluence ?? 1,
     };
   if (id === 65 && operatorVersion === 2 && params.Map === "Scan")
@@ -398,7 +405,7 @@ export function resetOperator(node) {
   Object.assign(node, operatorRevision(node.id, node));
   if (disc) {
     node.operatorVersion = prior;
-    if (prior === 4) node.params.RadiusBasis = "Height";
+    if (prior === 4 || prior === 5) node.params.RadiusBasis = "Height";
     Object.assign(node.params, { Map: "Scan", Scan: disc, Radius: 0 });
   }
   if (xy) {
@@ -719,11 +726,11 @@ export function validate(g) {
               k === "Sampling" &&
               l.params[k] === "Bilinear") ||
             (l.id === 65 &&
-              l.operatorVersion === 4 &&
+              [4, 5].includes(l.operatorVersion) &&
               k === "RadiusBasis" &&
               l.params[k] === "Height") ||
             (l.id === 65 &&
-              [2, 3, 4].includes(l.operatorVersion) &&
+              [2, 3, 4, 5].includes(l.operatorVersion) &&
               k === "TextureInfluence" &&
               num(l.params[k])),
           "control " + k,

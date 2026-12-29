@@ -250,6 +250,8 @@ const independentScans = new Set([
   prefix + stock57856f2b,
   prefix + stocka19cc8cf,
 ]);
+// Tile wrap measured independently on the 3840×2613 disc scan.
+export const wrappedDisc = (key) => key === prefix + stockb2a6c431;
 export const heightDisc = (key) => heightScans.has(key);
 export const stockRevision = 4;
 export function stockVersion(p) {

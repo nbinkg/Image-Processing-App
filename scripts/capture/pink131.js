@@ -364,9 +364,14 @@ export async function captureCase(
   }
   const state = await read();
   check(state, target);
-  // CAP168 Polaroid 600 only. The alpha matte is itself a measured output.
+  // Polaroid 600 only. The alpha matte is itself a measured output.
   // All other captures must still reject unexpected transparency.
-  if (batch === "stock168-75" && /^75-ui1-(chart|photo|keyoff)$/.test(id)) {
+  const despillProbe = batch === "key169" && id === "despill0";
+  if (despillProbe || (batch === "stock168-75" && /^75-ui1-(chart|photo|keyoff)$/.test(id))) {
+    if (despillProbe) {
+      assert.equal(input.sha256, "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307");
+      assert.deepEqual(state.panels[1].numbers, [100, 1, .78, 0, .27, .09, 0, 0, 0]);
+    }
     assert.deepEqual(ids, [1]);
     assert.equal(state.assets[1].sha, "2658abebb5e6be236745897c4ebce88fc6821eaad166d1f11ffe736cc5a7dc59");
     assert.deepEqual(state.panels[1].toggles, [id !== "75-ui1-keyoff", false]);

@@ -82,7 +82,7 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
     textures
       .filter((s) => !addedMaps.has(s.slot))
       .map((s) => [s.slot, s.marker]),
-    [["s96e88dbc3534", "3"]],
+    [["s96e88dbc3534", "3"], ["sa3ac21c67c9d", "5"]],
   );
   assert.deepEqual(
     new Map(
@@ -110,7 +110,7 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
     assert.ok(!materials.some((s) => s.ref === ref));
   assert.deepEqual(materials.map(s => s.slot).sort(), [
     "sf093818192a0","s108252eb76d4","s6e8393160db1","seb5bbc590072",
-    "s426381075428","s4fe4428ccb2e","s6ca682d859dc","s15ae2f177e0b","sa3ac21c67c9d"
+    "s426381075428","s4fe4428ccb2e","s6ca682d859dc","s15ae2f177e0b"
   ].sort());
   assert.equal(
     new Set([...materials, ...stock, ...maps, ...textures].map((s) => s.ref)).size,

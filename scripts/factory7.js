@@ -162,7 +162,16 @@ for (const { ref, id } of [...specs, ...recipes]) {
           assert.equal(f.value, "Bilinear");
         }
         if (k === "RadiusBasis") {
-          assert.equal(l.operatorVersion, 4);
+          const tileDisc = l.slot === "sa3ac21c67c9d";
+          assert.equal(l.operatorVersion, tileDisc ? 5 : 4);
+          if (tileDisc) {
+            assert.equal(l.params.Fit, "Tile");
+            assert.equal(l.params.Zoom, 1.3);
+            assert.equal(
+              l.params.Scan,
+              "stock:sha256:b2a6c43138f15c9d751e39a9ea13779c90c528ffc85fab23feade5157b5840a4",
+            );
+          }
           assert.equal(l.params.Map, "Scan");
           assert.equal(f.value, "Height");
         }

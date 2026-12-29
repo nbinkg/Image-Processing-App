@@ -355,9 +355,7 @@ export function mixSampler(scan, w, h, p) {
   let low = scan,
     high = scan,
     f = 0;
-  // Keep only the two required levels, not a persistent pyramid per scan.
-  for (let i = 0; i < lod && (high.width > 1 || high.height > 1); i++) {
-    low = high;
+  function nextMip(low) {
     const width = Math.max(1, low.width >> 1),
       height = Math.max(1, low.height >> 1);
     const data = new Uint8ClampedArray(width * height * 4);
@@ -390,7 +388,12 @@ export function mixSampler(scan, w, h, p) {
               : 255 - Math.round(255 - value);
         }
       }
-    high = { width, height, data };
+    return { width, height, data };
+  }
+  // Keep only the two required levels, not a persistent pyramid per scan.
+  for (let i = 0; i < lod && (high.width > 1 || high.height > 1); i++) {
+    low = high;
+    high = nextMip(low);
     f = Math.min(1, lod - i);
   }
   const out = new Float64Array(4);
@@ -414,6 +417,21 @@ export function mixSampler(scan, w, h, p) {
         weight *
         mix(mix(d[i + c], d[j + c], a), mix(d[i + s + c], d[j + s + c], a), b);
   }
+  // Disc v5 only. A wrapped UV jump inside a fragment pair covers
+  // nearly a whole tile. Build its last mip lazily from the existing high
+  // level. Boundaries between pairs keep their ordinary footprint.
+  const quadWrap = tile && p.quadWrap && p.filterTiles;
+  const crosses = (coord, step, length) =>
+    Math.floor((coord * step) / length) !==
+    Math.floor(((((coord | 0) ^ 1) + 0.5) * step) / length);
+  let last;
+  function terminal() {
+    if (!last) {
+      last = high;
+      while (last.width > 1 || last.height > 1) last = nextMip(last);
+    }
+    return last.data;
+  }
   return (x, y) => {
     let u = tile
       ? (x * dx) / scan.width
@@ -422,6 +440,8 @@ export function mixSampler(scan, w, h, p) {
       ? (y * dy) / scan.height
       : ((y - h / 2) * dy) / scan.height + 0.5;
     if (tile) {
+      if (quadWrap && (crosses(x, dx, scan.width) || crosses(y, dy, scan.height)))
+        return terminal();
       u -= Math.floor(u);
       v -= Math.floor(v);
     } else if (u < 0 || u >= 1 || v < 0 || v >= 1) return null;

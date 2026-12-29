@@ -35099,28 +35099,50 @@
      "id": 65,
      "operator": "effect:texture blur",
      "instance": "133-ui5",
-     "frame": "UNKNOWN",
+     "frame": "0:00.0",
      "params": {
-      "Radius": 4,
-      "Map": "Scratches",
-      "Scale": 36,
-      "Seed": 5779
+      "Map": "Scan",
+      "Scan": "stock:sha256:b2a6c43138f15c9d751e39a9ea13779c90c528ffc85fab23feade5157b5840a4",
+      "Fit": "Tile",
+      "Zoom": 1.3,
+      "MapCurve": [
+       [
+        19.2,
+        0
+       ],
+       [
+        62.05,
+        100
+       ],
+       [
+        100,
+        100
+       ]
+      ],
+      "Radius": 0,
+      "Strength": 0.126,
+      "HighlightBoost": 0,
+      "TextureInfluence": 1,
+      "RadiusBasis": "Height"
      },
      "origin": {
-      "Map": "SUBSTITUTE",
-      "Scale": "SUBSTITUTE",
-      "Seed": "SUBSTITUTE"
+      "Map": "CAP169_PANEL",
+      "Scan": "CAP169_PANEL",
+      "Fit": "CAP169_PANEL",
+      "Zoom": "CAP169_PANEL",
+      "MapCurve": "CAP169_PANEL",
+      "Radius": "CAP169_PANEL",
+      "Strength": "CAP169_PANEL",
+      "HighlightBoost": "CAP169_PANEL",
+      "TextureInfluence": "CAP169_PANEL",
+      "RadiusBasis": "CAP168_IMPULSE"
      },
      "wrapper": {
       "enabled": true,
       "opacity": 1,
       "blend": "Normal",
       "masks": []
-     },
-     "material": "m83c8d0230212",
-     "warnings": [
-      "Procedural plate replaces scan"
-     ]
+     }
     },
     "s035d9579be9e": {
      "slot": "s035d9579be9e",

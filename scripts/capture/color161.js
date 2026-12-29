@@ -1,5 +1,6 @@
 // CAP161 offline evaluation. Nothing here is imported by the editor.
 import fs from "node:fs";
+import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 import { encode } from "fast-png";
 import { sha, png } from "./paper.js";
@@ -308,4 +309,5 @@ async function grade() {
   sheet("grade", rows);
   save("grade", { ms: performance.now() - t, rows: result });
 }
-if (process.argv[2] === "grade") await grade();
+if (process.argv[2] === "grade" && import.meta.url === pathToFileURL(process.argv[1]).href)
+  await grade();

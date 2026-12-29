@@ -9,12 +9,13 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
-const stock168 = process.argv.includes("--stock168");
+const stock169 = process.argv.includes("--stock169");
+const stock168 = stock169 || process.argv.includes("--stock168");
 const stock167 = stock168 || process.argv.includes("--stock167");
 const stock166 = stock167 || process.argv.includes("--stock166");
 const stock165 = process.argv.includes("--stock165");
 const stock = stock166 || stock165 || process.argv.includes("--stock164");
-const solo = (stock168 ? [
+const solo = (stock169 ? ["sa3ac21c67c9d", "sd27c55d9453c", "s010527e83523"] : stock168 ? [
   "s8d25244b4bae",
   "s433fcbadf01b",
   "sd27c55d9453c",
@@ -81,7 +82,7 @@ const solo = (stock168 ? [
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
-const consumers = stock168 ? [
+const consumers = stock169 ? ["type distress i", "scribble"] : stock168 ? [
   "riso print",
   "polaroid transfer",
   "scribble",
@@ -128,11 +129,11 @@ const consumers = stock168 ? [
     ]
   : ["pencil drawing", stock165 ? "pastel" : "scribble"];
 const firstMixed = solo.length + consumers.length;
-const mixed = stock168 ? ["s433fcbadf01b","sd27c55d9453c","s010527e83523"].map(id=>solo.find(l=>l.slot===id)) : stock167 ? ["sba209ad476d2","sfe8edd610211","s43243017c5b4"].map(id=>solo.find(l=>l.slot===id)) : stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
+const mixed = stock169 ? solo : stock168 ? ["s433fcbadf01b","sd27c55d9453c","s010527e83523"].map(id=>solo.find(l=>l.slot===id)) : stock167 ? ["sba209ad476d2","sfe8edd610211","s43243017c5b4"].map(id=>solo.find(l=>l.slot===id)) : stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -203,7 +204,7 @@ try {
         await page.goto(url + "?rasterBackend=" + backend);
         await ready();
       }
-      const f = stock168 ? ".private/capture/stock168-29/raster-photo118.png" : stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
+      const f = stock169 ? ".private/capture/blind169-133/raster-holdout.png" : stock168 ? ".private/capture/stock168-29/raster-photo118.png" : stock167 ? ".private/capture/stock167-15/raster-photo118.png" : stock166
         ? ".private/capture/stock166-17/raster-photo118.png"
         : stock165
           ? ".private/capture/stock165-25/raster-photo118.png"
