@@ -371,10 +371,11 @@ export async function captureCase(
     ["key170/cross", [.17, .50, 0]],
     ["half170/half", [.27, .09, .50]],
     ["blind170-75/photo", [.27, .09, 1]],
+    ["key171-75/despill0", [.27, .09, 0]],
   ]).get(batch + "/" + id);
   if (controls || (batch === "stock168-75" && /^75-ui1-(chart|photo|keyoff)$/.test(id))) {
     if (controls) {
-      assert.equal(input.sha256, batch === "blind170-75"
+      assert.equal(input.sha256, (batch === "blind170-75" || batch === "key171-75")
         ? "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31"
         : "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307");
       assert.deepEqual(state.panels[1].numbers, [100, 1, .78, 0, ...controls, 0, 0]);

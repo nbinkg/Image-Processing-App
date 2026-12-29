@@ -1,5 +1,6 @@
 // Local CAP170 replay. No writes to prior receipts or to production.
 import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { createCanvas, ImageData } from "@napi-rs/canvas";
 import { sha, png } from "./paper.js";
@@ -28,9 +29,11 @@ const Q = ".private/cap170/",
   root = ".private/capture/",
   out = {},
   refs = [];
-fs.mkdirSync(Q, { recursive: true });
+const cli = process.argv[1] === fileURLToPath(import.meta.url);
+if (cli) fs.mkdirSync(Q, { recursive: true });
 const ms = {};
 const run = async (name, fn) => {
+  if (!cli) return;
   if (process.env.CAP170_ONLY && process.env.CAP170_ONLY !== name) return;
   const t = performance.now();
   out[name] = await fn();
@@ -66,7 +69,7 @@ const solo = async (batch, id) => {
   return r;
 };
 // Prefix, scan and alpha receipts need the original multi-layer readback rules.
-async function get(batch, id) {
+export async function get(batch, id, receipts = refs) {
   const { dir, check } = await import("./pink131.js?batch=" + batch);
   const m = read(dir + "/manifest.json"),
     r = JSON.parse(m).cases.find((c) => c.id === id);
@@ -88,7 +91,7 @@ async function get(batch, id) {
       [0, roi[1], 480, h],
     ],
   );
-  refs.push({
+  receipts.push({
     batch,
     id,
     input: sha(input),
@@ -103,7 +106,7 @@ async function get(batch, id) {
   });
   return { r, native, src: png(input, w, h), cut: roi[1] };
 }
-function aba(probes) {
+export function aba(probes) {
   assert.deepEqual(probes[0], probes[2]);
   if (probes.length === 4) assert.deepEqual(probes[1], probes[3]);
   const hashes = probes.map((p) => p.previews ?? p.hashes);
@@ -376,7 +379,9 @@ function keyInteraction() {
   }
   return stat;
 }
-function matte(src, scan, [T, S, D], model, prior, diagnostic) {
+// CAP169 green-key prior is only a diagnostic control. Never used by Raster.
+const greenPrior = [0.287071, -0.300099, 0.764376];
+export function matte(src, scan, [T, S, D], model, prior = greenPrior, diagnostic) {
   const { width: w, height: h } = src,
     sample = mixSampler(scan, w, h, {
       Fit: "Fill",
@@ -403,10 +408,12 @@ function matte(src, scan, [T, S, D], model, prior, diagnostic) {
         t.slice(0, 3),
         (n) => lut[Math.min(255, Math.floor((n * 256) / 255))],
       );
+      // The only CAP171 intervention is the input to the distance metric.
+      const keySample = model === "beforeCurve" ? t : rgb;
       const [r, g, b] = rgb,
-        dr = (r - 115) / 255,
-        dg = g / 255 - 1,
-        db = b / 255,
+        dr = (keySample[0] - 115) / 255,
+        dg = keySample[1] / 255 - 1,
+        db = keySample[2] / 255,
         Y = 0.299 * dr + 0.587 * dg + 0.114 * db;
       const k =
         model === "off"
@@ -435,7 +442,7 @@ function matte(src, scan, [T, S, D], model, prior, diagnostic) {
     }
   return out;
 }
-function matteStats(native, out, cut) {
+export function matteStats(native, out, cut) {
   const stats = { alphaMax: 0, alphaChanges: 0, opaque: 0, partial: 0 },
     black = new Uint8ClampedArray(out.length);
   for (const [label, bg] of [
@@ -529,7 +536,7 @@ await run("key", async () => {
     x = await get("key170", "cross"),
     h = await get("half170", "half");
   // Supplied CAP169 fit, a null hypothesis on this key only. No coefficient from the new holdout.
-  const prior = [0.287071, -0.300099, 0.764376];
+  const prior = greenPrior;
   const base = b.r.readback.panels[1];
   assert.deepEqual(base.numbers, [100, 1, 0.78, 0, 0.27, 0.09, 1, 0, 0]);
   assert.deepEqual(base.points.slice(0, 3), [
@@ -932,5 +939,7 @@ await run("vhs", async () => {
   ]);
   return u;
 });
-assert(Object.keys(out).length > 0, "Unknown CAP170 cohort");
-save();
+if (cli) {
+  assert(Object.keys(out).length > 0, "Unknown CAP170 cohort");
+  save();
+}

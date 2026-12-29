@@ -1,0 +1,1369 @@
+{
+  "cap": 171,
+  "head": "5214962bf018f4093d7dc54e080562a8da4bb7da",
+  "ci": {
+    "status": "in_progress",
+    "conclusion": null,
+    "run": 77,
+    "url": "https://github.com/nbinkg/Image-Processing-App/actions/runs/52464650050",
+    "head": "5214962bf018f4093d7dc54e080562a8da4bb7da",
+    "checked": "2026-12-29T06:47:13.962Z",
+    "scope": "HEAD only, async"
+  },
+  "production": {
+    "changed": false,
+    "admitted": 87,
+    "total": 89,
+    "promotions": [],
+    "sourceLock": "183d417cd42d59c7ee47bb2a943bc2ca83bd8aa795e69e5b69bfd7d5cc69c50b",
+    "html": "738e38bda3228dbf0daffa6660b1142ea947f525cbee6dd879dcf26d5640a3b6"
+  },
+  "capture": {
+    "new": 2,
+    "reused": 7,
+    "fullPresets": 0,
+    "receipts": [
+      {
+        "batch": "key171-75",
+        "id": "despill0",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "4a03efcbaca04f30a709f92b2841da37cc40b45a1135e19d252066a4b76edbde",
+        "manifest": "50bef83c9eb36fb7dbbe0ceb2d28f42cb8c25ac00e3320b40fe9f3651d18e957",
+        "state": "749078a0621628b3a1ce8a8c9c5c7493cf620462da0e1e45db32d6641c16d7c5",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "0174c0efdcf23947f0391e6fee91c4d86f01fe33ed4252b9822d183a9b0ac755",
+        "fresh": true
+      },
+      {
+        "batch": "blind170-75",
+        "id": "photo",
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "output": "76a6c829e6306eb9ffd99e46b2bde308a5a30968175bea1d20bccde9f6cb6cb2",
+        "manifest": "5a3d9ec1acc1510187cae825f30474268937bdcc23e70f5ef3045e9897647af5",
+        "state": "d19afab810ed9b78d7b943d5ed2f92d2b152a28df63ada122245095075cdf5d6",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          500
+        ],
+        "dimensions": [
+          480,
+          640
+        ],
+        "rgba": "e6544ca5ddef100816bc0c202c287d60f0fdcb7204ca4ab3abd36a70f003cc21",
+        "fresh": false
+      },
+      {
+        "batch": "stock168-75",
+        "id": "75-ui1-keyoff",
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "output": "19eeee3c8137639565f672fa26430863c4c6d08e6f17898bc135384527d5d94c",
+        "manifest": "ee16169e3900a50225b3a67bf38229c6aeee451be8ff9df5d673c742bd999291",
+        "state": "1f6bb6fa36aa1921a1316d0d68195ac1c1ac341869a53e5421632850104f2fce",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "79839f8895c9e074bf87afabbef3b973a464aaa5d66d70bfc65cdd3a60f3ac96",
+        "fresh": false
+      },
+      {
+        "batch": "key169",
+        "id": "despill0",
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "output": "8b0853c40c7a4dc95faf2eeca6f09053cdeaa4d10699b489b32199728025c54e",
+        "manifest": "2eb656b7fa4dc29b1f9fd15a602d3af4dfdd37e1ece72e4610813bec143bc1bb",
+        "state": "10795e3c3fcb8ba2e343dacf613865340af3bc69ae73db2face23882916a78b1",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "25d483c4c43b6133ab0c2ab9da967b5339232f4bf4675562d56e0f6d35ef9253",
+        "fresh": false
+      },
+      {
+        "batch": "key170",
+        "id": "cross",
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "output": "b60666bc75b7464ecc85ff1cd37355256159d765f2b1a3b35e0c21fa465c66eb",
+        "manifest": "e16a17bb09aebcfd0c7c553512ff65140d97d2e83d4bb2e371bc0810c2120a0f",
+        "state": "18bbf358dfc1507474a6b6844c39b5d14c0b2ab8791c68ead6840528b8f3448b",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "451d022a4632eecde3c17a29ffbb1e7a57150ce538874a4211434a1403c25414",
+        "fresh": false
+      },
+      {
+        "batch": "half170",
+        "id": "half",
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "output": "55dd2354585b8bab7074bc9cd43574f73e4332771f1c541467fd1e296bf97090",
+        "manifest": "c19263f8894903e2e1d690cfe043a1e0dfb40ab73a009f685ad6123571457271",
+        "state": "c7585b9b4481f1399a280107ae68b04a2242e1f496ed52b89cdec0db9ab102b2",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "6b52536d8b080c7da47efd2773fcf93334c7f2176d3682ce91c77ee1990b05b3",
+        "fresh": false
+      },
+      {
+        "batch": "stock168-75",
+        "id": "75-ui1-chart",
+        "input": "a1f78585624b48bcdd81d5406ee54c0ea59634ae614858505bdab4f5b292a307",
+        "output": "a733f8b569ee4d20e1af3f2027c627aca4194f93e5229110802c8094b0a4974c",
+        "manifest": "ee16169e3900a50225b3a67bf38229c6aeee451be8ff9df5d673c742bd999291",
+        "state": "9fd00b6d4abffaeb962ad5b9d9a4cc38b7b1ec13d0803ded458a162d3dfdfbc7",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "dc2bf054eff5aa941f256e7bce87a54367a45e73902858967f4321763c7ab3fd",
+        "fresh": false
+      },
+      {
+        "batch": "tone147-old",
+        "id": "B",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "output": "98728940a873e8f63700f96d580f54a4b40c71f791373420e93103fde1c57d8b",
+        "manifest": "ace62dbd30d074084ec35f0b024ff280f8982efdb93cb8cae00bd789f7ed7b67",
+        "state": "db3b14516071d9329a7ae5547cc9a117afe6fccbf2781f999191fa00fec2aa80",
+        "frame": "UNKNOWN",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "0b34891c8bf707e82352c627b8bf440b2e3c6726cb889b28205356f289ed9eec",
+        "fresh": false
+      },
+      {
+        "batch": "precision171",
+        "id": "pair",
+        "input": "5a82acccff624614c56e8db1ec318a76a12a353cc6bebb5ef8b47a9b32803bd0",
+        "output": "b1d06f89adb7633a4b16a2401b68cecdce11cf5fd9afc149861b3f60aa265675",
+        "manifest": "b76e131ba51c0e680741a899cd95ac146b4d93e225dbd9d9706dc2065fed9538",
+        "state": "3078915eb72fdd486a9a08ff717290f86490a54322df330caf92b7ae3f0db540",
+        "frame": "0:00.0",
+        "seed": "UNKNOWN",
+        "valid": [
+          0,
+          0,
+          480,
+          216
+        ],
+        "dimensions": [
+          480,
+          320
+        ],
+        "rgba": "c5e98fdaac9b8c671a2b2ea72de66a3879dd2239e9cb157b38c0badb894d4f47",
+        "fresh": true
+      }
+    ]
+  },
+  "states": {
+    "3": {
+      "scope": "Gamma 1, Normal 100%, opaque chart, EV -1 then +1",
+      "model": "ROI_EXACT_HALF_UP",
+      "raster": "FAIL_NUMERIC_NEAREST_EVEN",
+      "admission": "HOLD",
+      "limits": [
+        "EV0 native identity preview only",
+        "No global precision or framebuffer inference"
+      ],
+      "stats": {
+        "retained": {
+          "rampMismatch": 127,
+          "oddMismatch": 127,
+          "evenMismatch": 0,
+          "unclipped": 90016,
+          "bad": 33404,
+          "allBad": 33542,
+          "max": 1
+        },
+        "even": {
+          "rampMismatch": 64,
+          "oddMismatch": 64,
+          "evenMismatch": 0,
+          "unclipped": 90016,
+          "bad": 23649,
+          "allBad": 23760,
+          "max": 2
+        },
+        "up": {
+          "rampMismatch": 0,
+          "oddMismatch": 0,
+          "evenMismatch": 0,
+          "unclipped": 90016,
+          "bad": 0,
+          "allBad": 0,
+          "max": 0
+        },
+        "js": {
+          "rampMismatch": 64,
+          "oddMismatch": 64,
+          "evenMismatch": 0,
+          "unclipped": 90016,
+          "bad": 23649,
+          "allBad": 23760,
+          "max": 2
+        }
+      },
+      "sourcePreview": "1dbf59f7c5ab385be534d6560aa08ccec692b601c051d1204cf35c3944a2b3ac",
+      "zeroPreview": "1dbf59f7c5ab385be534d6560aa08ccec692b601c051d1204cf35c3944a2b3ac",
+      "jsSHA": "e94db54c4b1e3fdc026c6ade8fd78f0a56eb4814ad1cad974cc53bebf98ada7b",
+      "codes": [
+        0,
+        2,
+        2,
+        4,
+        4,
+        6,
+        6,
+        8,
+        8,
+        10,
+        10,
+        12,
+        12,
+        14,
+        14,
+        16,
+        16,
+        18,
+        18,
+        20,
+        20,
+        22,
+        22,
+        24,
+        24,
+        26,
+        26,
+        28,
+        28,
+        30,
+        30,
+        32,
+        32,
+        34,
+        34,
+        36,
+        36,
+        38,
+        38,
+        40,
+        40,
+        42,
+        42,
+        44,
+        44,
+        46,
+        46,
+        48,
+        48,
+        50,
+        50,
+        52,
+        52,
+        54,
+        54,
+        56,
+        56,
+        58,
+        58,
+        60,
+        60,
+        62,
+        62,
+        64,
+        64,
+        66,
+        66,
+        68,
+        68,
+        70,
+        70,
+        72,
+        72,
+        74,
+        74,
+        76,
+        76,
+        78,
+        78,
+        80,
+        80,
+        82,
+        82,
+        84,
+        84,
+        86,
+        86,
+        88,
+        88,
+        90,
+        90,
+        92,
+        92,
+        94,
+        94,
+        96,
+        96,
+        98,
+        98,
+        100,
+        100,
+        102,
+        102,
+        104,
+        104,
+        106,
+        106,
+        108,
+        108,
+        110,
+        110,
+        112,
+        112,
+        114,
+        114,
+        116,
+        116,
+        118,
+        118,
+        120,
+        120,
+        122,
+        122,
+        124,
+        124,
+        126,
+        126,
+        128,
+        128,
+        130,
+        130,
+        132,
+        132,
+        134,
+        134,
+        136,
+        136,
+        138,
+        138,
+        140,
+        140,
+        142,
+        142,
+        144,
+        144,
+        146,
+        146,
+        148,
+        148,
+        150,
+        150,
+        152,
+        152,
+        154,
+        154,
+        156,
+        156,
+        158,
+        158,
+        160,
+        160,
+        162,
+        162,
+        164,
+        164,
+        166,
+        166,
+        168,
+        168,
+        170,
+        170,
+        172,
+        172,
+        174,
+        174,
+        176,
+        176,
+        178,
+        178,
+        180,
+        180,
+        182,
+        182,
+        184,
+        184,
+        186,
+        186,
+        188,
+        188,
+        190,
+        190,
+        192,
+        192,
+        194,
+        194,
+        196,
+        196,
+        198,
+        198,
+        200,
+        200,
+        202,
+        202,
+        204,
+        204,
+        206,
+        206,
+        208,
+        208,
+        210,
+        210,
+        212,
+        212,
+        214,
+        214,
+        216,
+        216,
+        218,
+        218,
+        220,
+        220,
+        222,
+        222,
+        224,
+        224,
+        226,
+        226,
+        228,
+        228,
+        230,
+        230,
+        232,
+        232,
+        234,
+        234,
+        236,
+        236,
+        238,
+        238,
+        240,
+        240,
+        242,
+        242,
+        244,
+        244,
+        246,
+        246,
+        248,
+        248,
+        250,
+        250,
+        252,
+        252,
+        254,
+        254,
+        255
+      ]
+    },
+    "75-ui1": {
+      "scope": "solo, QA candidate only",
+      "status": "PASS_VISUAL_MEASURED_ONLY",
+      "admission": "HOLD",
+      "limits": [
+        "No independent unseen photo or alternate-key PNG. D1 retains diagnostic CAP169 green prior.",
+        "Photo OFF is preview + sampled control, not a matched OFF export. Raw factory key precision unknown."
+      ],
+      "hypothesis": "Compute chroma coverage from scan before RGB curve, keep mapped output color",
+      "scanSHA": "2658abebb5e6be236745897c4ebce88fc6821eaad166d1f11ffe736cc5a7dc59",
+      "offSHA": "9107d1ee677408363ae3d5ddaaa4b4cea566599bbcc545e28a2a7a30781264f4",
+      "stats": {
+        "photoD0": {
+          "before": {
+            "alphaMax": 1,
+            "alphaChanges": 437,
+            "opaque": 134668,
+            "partial": 3901,
+            "black": {
+              "sum": 52181,
+              "max": 61,
+              "partialMax": 2,
+              "over2": 617,
+              "over20": 169,
+              "xRange": [
+                85,
+                395
+              ],
+              "mae": 0.07247361111111111
+            },
+            "white": {
+              "sum": 51514,
+              "max": 61,
+              "partialMax": 2,
+              "over2": 617,
+              "over20": 169,
+              "xRange": [
+                85,
+                395
+              ],
+              "mae": 0.07154722222222222
+            }
+          },
+          "trial": {
+            "alphaMax": 1,
+            "alphaChanges": 437,
+            "opaque": 134668,
+            "partial": 3901,
+            "black": {
+              "sum": 32814,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.045575
+            },
+            "white": {
+              "sum": 32147,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.04464861111111111
+            }
+          },
+          "beforeSHA": "90ea0a9992ce2a649c810f06be16088e307b39403781ff5ca4f0021162421333",
+          "trialSHA": "fdc15b644b87a4ecfe1fe130e20bf00aab9e8612af38db5fd5d6655b13c6dd85"
+        },
+        "photoD1": {
+          "before": {
+            "alphaMax": 1,
+            "alphaChanges": 437,
+            "opaque": 134668,
+            "partial": 3901,
+            "black": {
+              "sum": 51947,
+              "max": 58,
+              "partialMax": 2,
+              "over2": 541,
+              "over20": 123,
+              "xRange": [
+                395,
+                395
+              ],
+              "mae": 0.07214861111111111
+            },
+            "white": {
+              "sum": 51298,
+              "max": 58,
+              "partialMax": 2,
+              "over2": 541,
+              "over20": 123,
+              "xRange": [
+                395,
+                395
+              ],
+              "mae": 0.07124722222222223
+            }
+          },
+          "trial": {
+            "alphaMax": 1,
+            "alphaChanges": 437,
+            "opaque": 134668,
+            "partial": 3901,
+            "black": {
+              "sum": 33834,
+              "max": 3,
+              "partialMax": 2,
+              "over2": 10,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.04699166666666667
+            },
+            "white": {
+              "sum": 33185,
+              "max": 3,
+              "partialMax": 2,
+              "over2": 10,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.04609027777777778
+            }
+          },
+          "beforeSHA": "7c7c6f855b246a4d6098505e0f85ee782dced4cf47bcbf186fbfe1558b76f436",
+          "trialSHA": "1977875ef62571bafb0906c86e5885f98cc80dd33750127109e43dd0f8b54208"
+        },
+        "off": {
+          "before": {
+            "alphaMax": 1,
+            "alphaChanges": 87,
+            "opaque": 68480,
+            "partial": 1039,
+            "black": {
+              "sum": 6447,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.02072723765432099
+            },
+            "white": {
+              "sum": 6298,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.020248199588477366
+            }
+          },
+          "trial": {
+            "alphaMax": 1,
+            "alphaChanges": 87,
+            "opaque": 68480,
+            "partial": 1039,
+            "black": {
+              "sum": 6447,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.02072723765432099
+            },
+            "white": {
+              "sum": 6298,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.020248199588477366
+            }
+          },
+          "beforeSHA": "5a48597c36913fc0f0bf30941337af348e4f8fd717c791ad31e53828ae046c91",
+          "trialSHA": "5a48597c36913fc0f0bf30941337af348e4f8fd717c791ad31e53828ae046c91"
+        },
+        "base": {
+          "before": {
+            "alphaMax": 1,
+            "alphaChanges": 87,
+            "opaque": 68480,
+            "partial": 1039,
+            "black": {
+              "sum": 6140,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.01974022633744856
+            },
+            "white": {
+              "sum": 5991,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.01926118827160494
+            }
+          },
+          "trial": {
+            "alphaMax": 1,
+            "alphaChanges": 87,
+            "opaque": 68480,
+            "partial": 1039,
+            "black": {
+              "sum": 6099,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.01960841049382716
+            },
+            "white": {
+              "sum": 5950,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.01912937242798354
+            }
+          },
+          "beforeSHA": "70b69b2bb5bd927e303aaa458a3789bd211844bbb1802d398103755017679fb8",
+          "trialSHA": "4078fba8cc3c7c1cc0277b260d1ce9e00de34ff2dcb9273528001d99ff8f7eb0"
+        },
+        "cross": {
+          "before": {
+            "alphaMax": 1,
+            "alphaChanges": 87,
+            "opaque": 68480,
+            "partial": 1039,
+            "black": {
+              "sum": 28437,
+              "max": 10,
+              "partialMax": 3,
+              "over2": 579,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.09142554012345679
+            },
+            "white": {
+              "sum": 28304,
+              "max": 10,
+              "partialMax": 3,
+              "over2": 579,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.09099794238683127
+            }
+          },
+          "trial": {
+            "alphaMax": 1,
+            "alphaChanges": 87,
+            "opaque": 68480,
+            "partial": 1039,
+            "black": {
+              "sum": 20108,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.06464763374485596
+            },
+            "white": {
+              "sum": 19975,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.06422003600823045
+            }
+          },
+          "beforeSHA": "78d585c9cf9311fb238784eb9e3127abe0afb5550e5636ea83188e8ed588cab2",
+          "trialSHA": "6f0fb149e7f996f45105e69caa276ae07480fc90af791abe009ffdb8b0a2729d"
+        },
+        "half": {
+          "before": {
+            "alphaMax": 1,
+            "alphaChanges": 87,
+            "opaque": 68480,
+            "partial": 1039,
+            "black": {
+              "sum": 6164,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.01981738683127572
+            },
+            "white": {
+              "sum": 6013,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.019331918724279834
+            }
+          },
+          "trial": {
+            "alphaMax": 1,
+            "alphaChanges": 87,
+            "opaque": 68480,
+            "partial": 1039,
+            "black": {
+              "sum": 6150,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.019772376543209878
+            },
+            "white": {
+              "sum": 5999,
+              "max": 2,
+              "partialMax": 2,
+              "over2": 0,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.01928690843621399
+            }
+          },
+          "beforeSHA": "f0f729f6b5cb1fff18c81c5de8239e8470ced28a16ac65d34dc5d94898f8ad06",
+          "trialSHA": "1ec4c2086de75c44d274d8463f3360c90dc3336a63c55f335890ae00b16339c2"
+        },
+        "fullDose": {
+          "before": {
+            "alphaMax": 1,
+            "alphaChanges": 87,
+            "opaque": 68480,
+            "partial": 1039,
+            "black": {
+              "sum": 6173,
+              "max": 3,
+              "partialMax": 2,
+              "over2": 2,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.019846322016460905
+            },
+            "white": {
+              "sum": 6022,
+              "max": 3,
+              "partialMax": 2,
+              "over2": 2,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.01936085390946502
+            }
+          },
+          "trial": {
+            "alphaMax": 1,
+            "alphaChanges": 87,
+            "opaque": 68480,
+            "partial": 1039,
+            "black": {
+              "sum": 6160,
+              "max": 3,
+              "partialMax": 2,
+              "over2": 2,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.019804526748971193
+            },
+            "white": {
+              "sum": 6009,
+              "max": 3,
+              "partialMax": 2,
+              "over2": 2,
+              "over20": 0,
+              "xRange": null,
+              "mae": 0.01931905864197531
+            }
+          },
+          "beforeSHA": "fd543f06c859bad49877aef5fe7791fc4497528483889dcff6ad9943d18e644c",
+          "trialSHA": "6c8f08efcaa7086b5683160e293491478e4ccc7d7aebb85632a08d6d9a70f1e9"
+        }
+      },
+      "alphaChanges": 0,
+      "columns": {
+        "84": {
+          "n": 388,
+          "post20": 0,
+          "pre20": 0,
+          "sameOff": 388,
+          "maxOff": 2,
+          "maxPost": 2,
+          "maxPre": 2
+        },
+        "85": {
+          "n": 388,
+          "post20": 1,
+          "pre20": 0,
+          "sameOff": 86,
+          "maxOff": 183,
+          "maxPost": 28,
+          "maxPre": 1
+        },
+        "200": {
+          "n": 388,
+          "post20": 0,
+          "pre20": 0,
+          "sameOff": 86,
+          "maxOff": 244,
+          "maxPost": 4,
+          "maxPre": 1
+        },
+        "393": {
+          "n": 388,
+          "post20": 0,
+          "pre20": 0,
+          "sameOff": 86,
+          "maxOff": 251,
+          "maxPost": 6,
+          "maxPre": 1
+        },
+        "394": {
+          "n": 388,
+          "post20": 0,
+          "pre20": 0,
+          "sameOff": 86,
+          "maxOff": 230,
+          "maxPost": 1,
+          "maxPre": 1
+        },
+        "395": {
+          "n": 388,
+          "post20": 168,
+          "pre20": 0,
+          "sameOff": 388,
+          "maxOff": 2,
+          "maxPost": 61,
+          "maxPre": 2
+        },
+        "396": {
+          "n": 388,
+          "post20": 0,
+          "pre20": 0,
+          "sameOff": 388,
+          "maxOff": 2,
+          "maxPost": 2,
+          "maxPre": 2
+        },
+        "397": {
+          "n": 388,
+          "post20": 0,
+          "pre20": 0,
+          "sameOff": 388,
+          "maxOff": 2,
+          "maxPost": 2,
+          "maxPre": 2
+        },
+        "401": {
+          "n": 388,
+          "post20": 0,
+          "pre20": 0,
+          "sameOff": 388,
+          "maxOff": 2,
+          "maxPost": 2,
+          "maxPre": 2
+        }
+      },
+      "samples": [
+        {
+          "x": 84,
+          "y": 172,
+          "source": [
+            64,
+            37,
+            16
+          ],
+          "control": [
+            231,
+            229,
+            229
+          ],
+          "d0": [
+            231,
+            230,
+            229
+          ],
+          "d1": [
+            231,
+            230,
+            229
+          ],
+          "post": [
+            231,
+            229,
+            229
+          ],
+          "pre": [
+            231,
+            229,
+            229
+          ],
+          "projected": 1.0017435208223606
+        },
+        {
+          "x": 85,
+          "y": 172,
+          "source": [
+            62,
+            35,
+            14
+          ],
+          "control": [
+            80,
+            198,
+            80
+          ],
+          "d0": [
+            62,
+            37,
+            15
+          ],
+          "d1": [
+            63,
+            37,
+            16
+          ],
+          "post": [
+            62,
+            35,
+            14
+          ],
+          "pre": [
+            62,
+            37,
+            15
+          ],
+          "projected": 0.012544401420845466
+        },
+        {
+          "x": 200,
+          "y": 172,
+          "source": [
+            33,
+            16,
+            9
+          ],
+          "control": [
+            0,
+            255,
+            0
+          ],
+          "d0": [
+            33,
+            16,
+            9
+          ],
+          "d1": [
+            33,
+            16,
+            9
+          ],
+          "post": [
+            33,
+            16,
+            9
+          ],
+          "pre": [
+            33,
+            16,
+            9
+          ],
+          "projected": 0
+        },
+        {
+          "x": 393,
+          "y": 172,
+          "source": [
+            26,
+            2,
+            0
+          ],
+          "control": [
+            0,
+            252,
+            0
+          ],
+          "d0": [
+            26,
+            2,
+            0
+          ],
+          "d1": [
+            26,
+            2,
+            0
+          ],
+          "post": [
+            26,
+            2,
+            0
+          ],
+          "pre": [
+            26,
+            2,
+            0
+          ],
+          "projected": 0
+        },
+        {
+          "x": 394,
+          "y": 172,
+          "source": [
+            24,
+            3,
+            0
+          ],
+          "control": [
+            28,
+            232,
+            28
+          ],
+          "d0": [
+            24,
+            3,
+            0
+          ],
+          "d1": [
+            24,
+            3,
+            0
+          ],
+          "post": [
+            24,
+            3,
+            0
+          ],
+          "pre": [
+            24,
+            3,
+            0
+          ],
+          "projected": 0
+        },
+        {
+          "x": 395,
+          "y": 172,
+          "source": [
+            23,
+            2,
+            0
+          ],
+          "control": [
+            157,
+            224,
+            156
+          ],
+          "d0": [
+            157,
+            224,
+            156
+          ],
+          "d1": [
+            175,
+            203,
+            208
+          ],
+          "post": [
+            120,
+            163,
+            113
+          ],
+          "pre": [
+            157,
+            224,
+            156
+          ],
+          "projected": 1
+        },
+        {
+          "x": 396,
+          "y": 172,
+          "source": [
+            22,
+            3,
+            0
+          ],
+          "control": [
+            224,
+            232,
+            222
+          ],
+          "d0": [
+            224,
+            232,
+            222
+          ],
+          "d1": [
+            226,
+            229,
+            230
+          ],
+          "post": [
+            224,
+            232,
+            222
+          ],
+          "pre": [
+            224,
+            232,
+            222
+          ],
+          "projected": 1
+        },
+        {
+          "x": 397,
+          "y": 172,
+          "source": [
+            20,
+            2,
+            0
+          ],
+          "control": [
+            234,
+            232,
+            234
+          ],
+          "d0": [
+            234,
+            232,
+            234
+          ],
+          "d1": [
+            234,
+            232,
+            234
+          ],
+          "post": [
+            234,
+            232,
+            234
+          ],
+          "pre": [
+            234,
+            232,
+            234
+          ],
+          "projected": 1
+        },
+        {
+          "x": 401,
+          "y": 172,
+          "source": [
+            16,
+            5,
+            3
+          ],
+          "control": [
+            234,
+            232,
+            234
+          ],
+          "d0": [
+            233,
+            232,
+            233
+          ],
+          "d1": [
+            233,
+            232,
+            233
+          ],
+          "post": [
+            234,
+            232,
+            234
+          ],
+          "pre": [
+            234,
+            232,
+            234
+          ],
+          "projected": 0.9970540763971814
+        }
+      ],
+      "disabledPreview": "db9254927a167e68b4caed5b24b019e897620d726e0842f50874dfca72335fae",
+      "relativePreview": {
+        "typedChanged": 17,
+        "sameZero": 103464,
+        "differentDeltas": 325,
+        "peak": 2
+      }
+    }
+  },
+  "backend": {
+    "status": "UNCHANGED_NOT_REQUALIFIED",
+    "fullIntegration": false,
+    "rebuilt": false
+  },
+  "proof": {
+    "location": ".private/cap171/",
+    "files": {
+      ".private/cap171/frozen.json": "78adc00bac740b133b7e518533074b1ba7e60071d1e250c7900031c25ed5bd4d",
+      ".private/cap171/lock": "2a8d0967594bdb6971efe37575f8092618785b6f77b44e53f354fdf18d29035e",
+      ".private/cap171/results.json": "d341cdf819afead2a573b1211b80e3a404815cee3a7c0c1e6fe15010525a8fdf",
+      ".private/cap171/tests.log": "47f0bde0bab26cc95eecc340b2966b613610e6ad217a2d2564c6a4ff7fb78a4d",
+      "scripts/capture/closure170.js": "02fb646134781778c589b4ff99b23aa069a4e2c3a62fcae00e3204aca07b70ea",
+      "scripts/capture/closure171.js": "28360f60353a863af59b0df289c3d55afe084f38339eaec21b436e4798618a4b",
+      "scripts/capture/pink131.js": "2ac9237e153b3448f94785a7a27ff7acf0d57d4eef09585b9e9a6e04c72fcc62",
+      "tests/capture171.test.js": "0f4d999f73e6c934c129ba7536f6de9f2f47b3a57252baa209b099dcf8c3595c"
+    }
+  },
+  "scoped": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "timingMs": {
+    "elapsedToLedger": 593409,
+    "keyCapture": 18024,
+    "exposureCapture": 13590,
+    "preflightKey": 2519,
+    "tests": 5695.163958,
+    "replay": {
+      "polaroid": 2864.238667,
+      "exposure": 189.41674999999987
+    }
+  }
+}

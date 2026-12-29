@@ -387,3 +387,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP170 · Đối chứng sau CAP169
 
 [Report](../../../../qa/v101/capture170.md) · [Ledger](../../../../qa/v101/ledger170.json). 7 PNG mới và 9 dùng lại. Pastel còn lệch hai vai vạch, Polaroid 600 còn lỗi tại mép trong, Shadow có bằng chứng cho bề rộng gấp đôi trên wheel đã đo, VHS khớp phản ứng midpoint native nhưng sai profile Raster. Giữ production và cả 87 slot đã duyệt. 9 test scoped, 72 lần mở graph và 8 cặp PNG tải thật qua kiểm tra. Chưa xác nhận full preset mới.
+
+## CAP171 · Key trước curve và độ chính xác Exposure
+
+[Đối chứng](../../../../qa/v101/capture171.md) · [Ledger](../../../../qa/v101/ledger171.json). 2 PNG mới và 7 dùng lại. Sai lệch Polaroid đã có ở D0. Thử đo độ phủ trên mẫu trước curve đưa max D0/D1 về 2/3 trên cả hai nền. Chưa có holdout độc lập mới hoặc PNG key khác nên giữ HOLD. Chuỗi −1/+1 EV Gamma 1 khớp dự đoán half-up trên 103.680 pixel, JS có 23.760 pixel lệch. 11/11 kiểm thử scoped đạt, không đổi production.
