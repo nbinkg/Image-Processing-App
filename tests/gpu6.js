@@ -30,7 +30,10 @@ try {
         i % 4 === 3 ? 255 : i % 254,
       ),
     };
-    const grid = layer(35, {
+    // This draft shader predates tile-space Grid Split and iris DOF.
+    // Exercise its historical defaults and check modern fallback separately.
+    const legacy = (id, params) => layer(id, params, { operatorVersion: undefined });
+    const gridParams = {
       Density: 12,
       Layout: "Mapped",
       Offsets: "5,0",
@@ -38,7 +41,8 @@ try {
       UVy: 0,
       Wrap: false,
       Stroke: 0,
-    });
+    };
+    const grid = legacy(35, gridParams);
     const check = (backend, l = grid) => {
       const profile = [],
         g = graph([l]),
@@ -52,6 +56,10 @@ try {
         throw Error("wrong fallback pixels");
       return profile.at(-1).backend;
     };
+    for (const current of [layer(35, gridParams), layer(66)]) {
+      if (check(gpu, current) !== "CPU")
+        throw Error("legacy draft shader admitted modern defaults " + current.id);
+    }
     const ctx = OffscreenCanvas.prototype.getContext;
     let captured;
     OffscreenCanvas.prototype.getContext = function (...args) {
@@ -59,9 +67,10 @@ try {
     };
     const isolated = draftGPU(),
       progress = [check(isolated)];
+    if (!captured) throw Error("mapped grid did not initialize WebGL2");
     const link = captured.getProgramParameter;
     captured.getProgramParameter = () => false;
-    progress.push(check(isolated, layer(66)));
+    progress.push(check(isolated, legacy(66)));
     captured.getProgramParameter = link;
     progress.push(check(isolated));
     const loss = captured.getExtension("WEBGL_lose_context");
@@ -88,11 +97,11 @@ try {
     let rows = [];
     for (const l of [
       recipes[0].node.layers[3],
-      layer(66),
+      legacy(66),
       ...[0.7, 0.71, 0.74, 0.75, 0.76, 0.94].map((Catadioptric) =>
-        layer(66, { Strength: 2, Catadioptric, Blades: 4 }),
+        legacy(66, { Strength: 2, Catadioptric, Blades: 4 }),
       ),
-      layer(66, { Catadioptric: 0.95, Strength: 4, Blades: 3 }),
+      legacy(66, { Catadioptric: 0.95, Strength: 4, Blades: 3 }),
     ]) {
       const w = 320,
         h = 240,

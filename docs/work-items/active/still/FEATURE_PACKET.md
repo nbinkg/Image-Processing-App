@@ -443,3 +443,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP184 · QA_PENDING
 
 [Migration evidence](../../../../qa/v101/capture184.md) · [Coverage by ID](../../../../qa/v101/ledger184.json). Opt-in GPU-first routing matched 144 Worker graphs, 145 frozen reopen checks and 89 stock slots across incremental checks. The final delta rechecked 54 affected graphs on each platform. The final artifact passed 10 real web/offline PNG pairs. Of 779 observed operator calls, 142 still used JS. Full release integration remains required before changing the default.
+
+## CAP185 · Local default · Hosted CI pending
+
+[Local acceptance and limitations](../../../../qa/v101/capture185.md) · [Per-effect counts, timings and hashes](../../../../qa/v101/ledger185.json). Web and Raster.html now request auto. Verified 145 CAP183 reopens, 89 texture slots, 144 Chrome Worker graphs and 16 decoded web/offline export pairs. The local release checks completed in linked batches after interruption. Updated factory checks and historical draft shader fixtures preserve the original pixel gates. No golden edits. Hosted CI is pending.

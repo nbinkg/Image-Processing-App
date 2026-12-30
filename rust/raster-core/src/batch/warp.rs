@@ -5,6 +5,7 @@ use std::f64::consts::{PI, TAU};
 // boundary so the saturating integer cast matches round + clamp.
 pub(super) fn apply(d: &mut [u8], w: usize, h: usize, id: u32, p: &[f64]) -> bool {
     let ok = match id {
+        49 | 63 => p.len() == 14 && p[4] > 0.,
         31 => p.len() == 4 + h,
         45 => p.len() == 8,
         46 => p.len() == 7 + w + h,
@@ -33,6 +34,33 @@ pub(super) fn apply(d: &mut [u8], w: usize, h: usize, id: u32, p: &[f64]) -> boo
         let (x, y) = ((i % w) as f64, (i / w) as f64);
         let (a, b) = (x - p[0], y - p[1]);
         let (u, v) = match id {
+            49 | 63 => {
+                let (cs, sn, z, mirror) = (p[2], p[3], p[4], p[5]);
+                let mut u = (a * cs + b * sn) * mirror / z + p[6];
+                let mut v = (b * cs - a * sn) / z + p[7];
+                if id == 63 {
+                    u += p[8];
+                    v += p[9];
+                    u += b * p[10];
+                    v += a * p[11];
+                    u += p[12];
+                    v += p[13];
+                    (u, v)
+                } else {
+                    u += 0.5 * (cs + sn) * mirror / z;
+                    v += 0.5 * (cs - sn) / z;
+                    if (p[11] > 0. || p[12] != 0.)
+                        && (u < 0. || v < 0. || u >= width || v >= height)
+                    {
+                        px[3] = byte(p[11] * 255.);
+                        for k in 0..3 {
+                            px[k] = if p[11] > 0. { byte(p[8 + k]) } else { 0 }
+                        }
+                        continue;
+                    }
+                    (u - 0.5, v - 0.5)
+                }
+            }
             31 => {
                 let (a, b) = (x - width / 2., y - height / 2.);
                 let k = p[0] * ((a / width).powi(2) + (b / height).powi(2));
@@ -283,4 +311,93 @@ pub(super) fn apply(d: &mut [u8], w: usize, h: usize, id: u32, p: &[f64]) -> boo
         px.copy_from_slice(&src[j..j + 4]);
     }
     true
+}
+
+// The camera uses paired fragment derivatives for edge coverage.
+// Source opacity is checked by the host before admission.
+pub(super) fn camera(d: &mut [u8], w: usize, h: usize, p: &[f64]) {
+    let src = d.to_vec();
+    let (width, height) = (w as f64, h as f64);
+    let origin = 1. - p[8] * p[3] - p[9] * p[2] / p[1];
+    let ray = |x: usize, y: usize| {
+        let (a, b) = (x as f64 + 0.5 - width / 2., y as f64 + 0.5 - height / 2.);
+        let z = origin / (1. + p[4] * (a * p[3] - b * p[2] / p[1]));
+        let b = b * p[4] * z - p[9];
+        let a = (a * p[4] * z + p[8]) / p[1] - b * p[2] * p[3];
+        let b = b / p[0];
+        let u = p[7] * (a * p[5] - b * p[6]);
+        let v = p[7] * (a * p[6] + b * p[5]);
+        let q = 1. + p[10] * u / width + p[11] * v / height;
+        let (u, v) = ((u + p[12] * v) / q, v / q);
+        let edge = if z <= 0. || !z.is_finite() || p[0] < 1e-8 || p[1] < 1e-8 || q <= 0. {
+            f64::NEG_INFINITY
+        } else {
+            (width / 2. - u.abs()).min(height / 2. - v.abs())
+        };
+        (edge, u + (width - 1.) / 2., v + (height - 1.) / 2., z - 1.)
+    };
+    let smooth = |x: f64| {
+        let x = x.clamp(0., 1.);
+        x * x * (3. - 2. * x)
+    };
+    for (i, o) in d.chunks_exact_mut(4).enumerate() {
+        let (x, y) = (i % w, i / w);
+        let (edge, u, v, z) = ray(x, y);
+        let coverage = if !edge.is_finite() {
+            0.
+        } else if edge < 0. {
+            let span = (ray(x ^ 1, y).0 - edge).abs() + (ray(x, y ^ 1).0 - edge).abs();
+            if span.is_finite() && span > 0. {
+                smooth(1. + edge / span)
+            } else {
+                0.
+            }
+        } else {
+            1.
+        };
+        let mut a = mix(p[13], 1., coverage);
+        let weight = coverage * (2. - a);
+        if p[17] != 0. && edge.is_finite() {
+            let distance = (z - p[18]).abs();
+            let s = if p[19] > 0. {
+                smooth(distance / p[19])
+            } else {
+                f64::from(distance > 0.)
+            };
+            a *= if p[20] != 0. { 1. - s } else { s };
+        }
+        o[3] = byte(255. * a);
+        for c in 0..3 {
+            o[c] = if o[3] == 0 {
+                0
+            } else if coverage == 0. {
+                byte(p[14 + c])
+            } else {
+                let value = bilinear(&src, w, h, u, v, c, 0.);
+                byte(if coverage == 1. {
+                    value
+                } else {
+                    mix(p[14 + c], value, weight)
+                })
+            };
+        }
+    }
+}
+pub(super) fn bilinear(
+    d: &[u8],
+    w: usize,
+    h: usize,
+    x: f64,
+    y: f64,
+    k: usize,
+    fallback: f64,
+) -> f64 {
+    let x = x.clamp(0., (w - 1) as f64);
+    let y = y.clamp(0., (h - 1) as f64);
+    let i = 4 * (y as usize * w + x as usize);
+    let dx = if x as usize + 1 < w { 4 } else { 0 };
+    let dy = if y as usize + 1 < h { 4 * w } else { 0 };
+    let get = |i: usize| mix(fallback, d[i + k] as f64, d[i + 3] as f64 / 255.);
+    let row = |i| mix(get(i), get(i + dx), x.fract());
+    mix(row(i), row(i + dy), y.fract())
 }

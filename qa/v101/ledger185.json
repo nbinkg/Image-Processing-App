@@ -1,0 +1,2508 @@
+{
+  "cap": 185,
+  "head": "5bf3ad3eeebcfc5c86266e35d2a6e5735ac98bd5",
+  "baseline": "8b3a00eeb1f9a6d36c627f595ee0f4af9cb72031",
+  "baselineHTML": "892bf4564b508d1027726bf1baff96c1cff43b844fcd956b691dd0502ac8b8bf",
+  "decision": "LOCAL_AUTO_DEFAULT_WITH_GUARDS",
+  "native": {
+    "fresh": 0,
+    "scope": "BACKEND_ONLY"
+  },
+  "coverage": {
+    "total": 779,
+    "webgl2": 161,
+    "wasm": 599,
+    "layoutCanvas": 17,
+    "textCanvas": 2,
+    "js": 0,
+    "observedIDs": 71,
+    "graphsWithGPU": 91,
+    "segments": 133,
+    "browserCalls": [
+      {
+        "ref": "preset:receipt",
+        "id": 73
+      },
+      {
+        "ref": "preset:pointillism",
+        "id": 43
+      },
+      {
+        "ref": "preset:stippling",
+        "id": 43
+      },
+      {
+        "ref": "preset:y2k brush",
+        "id": 43
+      },
+      {
+        "ref": "preset:star confetti",
+        "id": 43
+      },
+      {
+        "ref": "preset:pink led",
+        "id": 43
+      },
+      {
+        "ref": "preset:cyberpunk",
+        "id": 74
+      },
+      {
+        "ref": "preset:ascii cut",
+        "id": 29
+      },
+      {
+        "ref": "preset:bubble type",
+        "id": 73
+      },
+      {
+        "ref": "preset:bubble type",
+        "id": 43
+      },
+      {
+        "ref": "preset:contour lines",
+        "id": 29
+      },
+      {
+        "ref": "preset:messy desktop",
+        "id": 43
+      },
+      {
+        "ref": "preset:dot matrix",
+        "id": 43
+      },
+      {
+        "ref": "preset:face spin",
+        "id": 74
+      },
+      {
+        "ref": "preset:marathon",
+        "id": 29
+      },
+      {
+        "ref": "preset:marathon",
+        "id": 29
+      },
+      {
+        "ref": "preset:high-tech low-life",
+        "id": 29
+      },
+      {
+        "ref": "preset:high-tech low-life",
+        "id": 29
+      },
+      {
+        "ref": "preset:msx ascii",
+        "id": 29
+      }
+    ]
+  },
+  "ops": [
+    {
+      "id": 0,
+      "name": "Color grading",
+      "total": 25,
+      "webgl2": 0,
+      "wasm": 25,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 1,
+      "name": "Hue curves",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 2,
+      "name": "Curves",
+      "total": 103,
+      "webgl2": 68,
+      "wasm": 35,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 3,
+      "name": "Exposure",
+      "total": 9,
+      "webgl2": 7,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 4,
+      "name": "Hue/saturation",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 5,
+      "name": "Color balance",
+      "total": 2,
+      "webgl2": 2,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 6,
+      "name": "Color matrix",
+      "total": 2,
+      "webgl2": 2,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 7,
+      "name": "Levels",
+      "total": 24,
+      "webgl2": 24,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 8,
+      "name": "RGB Gain",
+      "total": 4,
+      "webgl2": 4,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 9,
+      "name": "Color temperature",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 10,
+      "name": "Contrast",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 11,
+      "name": "Gradient map",
+      "total": 20,
+      "webgl2": 19,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 12,
+      "name": "Thermal",
+      "total": 5,
+      "webgl2": 0,
+      "wasm": 5,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 13,
+      "name": "Threshold",
+      "total": 11,
+      "webgl2": 0,
+      "wasm": 11,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 14,
+      "name": "Monochrome",
+      "total": 20,
+      "webgl2": 19,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 15,
+      "name": "Duotone",
+      "total": 5,
+      "webgl2": 5,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 16,
+      "name": "Instant Film",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 17,
+      "name": "Infrared Film",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 18,
+      "name": "Classic Film",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 19,
+      "name": "Halation",
+      "total": 7,
+      "webgl2": 0,
+      "wasm": 7,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 20,
+      "name": "Film Grain",
+      "total": 21,
+      "webgl2": 0,
+      "wasm": 21,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 21,
+      "name": "Black & White",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 22,
+      "name": "Vintage Film",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 23,
+      "name": "Star glow",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 24,
+      "name": "Bloom",
+      "total": 15,
+      "webgl2": 0,
+      "wasm": 15,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 25,
+      "name": "Vignette",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 26,
+      "name": "Apple II",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 27,
+      "name": "MacPaint",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 28,
+      "name": "VHS",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 29,
+      "name": "ASCII",
+      "total": 7,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 7,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 30,
+      "name": "Dither",
+      "total": 16,
+      "webgl2": 1,
+      "wasm": 15,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 31,
+      "name": "CRT screen",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 32,
+      "name": "NTSC",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 33,
+      "name": "LED screen",
+      "total": 3,
+      "webgl2": 3,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 34,
+      "name": "Pixel sort",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 35,
+      "name": "Grid split",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 36,
+      "name": "JPEG glitch",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 37,
+      "name": "Frame drop",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 38,
+      "name": "Modulation",
+      "total": 4,
+      "webgl2": 0,
+      "wasm": 4,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 39,
+      "name": "Glitch",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 40,
+      "name": "RGB Shift",
+      "total": 10,
+      "webgl2": 0,
+      "wasm": 10,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 41,
+      "name": "Stripe",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 42,
+      "name": "Crystal prism",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 43,
+      "name": "Scatter",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 8,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 44,
+      "name": "Displacement",
+      "total": 14,
+      "webgl2": 0,
+      "wasm": 14,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 45,
+      "name": "Reeded glass",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 46,
+      "name": "Elastic grid",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 47,
+      "name": "Cubify",
+      "total": 4,
+      "webgl2": 4,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 48,
+      "name": "Ripple",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 49,
+      "name": "Transform",
+      "total": 14,
+      "webgl2": 0,
+      "wasm": 14,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 50,
+      "name": "Polar to rectangular",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 51,
+      "name": "Pinch",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 52,
+      "name": "Perspective",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 53,
+      "name": "Swirl",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 54,
+      "name": "Rectangular to polar",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 55,
+      "name": "Paper texture",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 56,
+      "name": "Bevel",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 57,
+      "name": "Paper cutout",
+      "total": 4,
+      "webgl2": 0,
+      "wasm": 4,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 58,
+      "name": "Risograph",
+      "total": 12,
+      "webgl2": 0,
+      "wasm": 12,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 59,
+      "name": "Ink bleed",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 60,
+      "name": "Halftone screen",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 61,
+      "name": "Paper scan",
+      "total": 31,
+      "webgl2": 0,
+      "wasm": 31,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 62,
+      "name": "Emboss",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 63,
+      "name": "Camera shake",
+      "total": 7,
+      "webgl2": 0,
+      "wasm": 7,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 64,
+      "name": "Motion trails",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 65,
+      "name": "Texture Blur",
+      "total": 12,
+      "webgl2": 0,
+      "wasm": 12,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 66,
+      "name": "Depth of field",
+      "total": 5,
+      "webgl2": 0,
+      "wasm": 5,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 67,
+      "name": "Circular blur",
+      "total": 4,
+      "webgl2": 0,
+      "wasm": 4,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 68,
+      "name": "Motion blur",
+      "total": 18,
+      "webgl2": 0,
+      "wasm": 18,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 69,
+      "name": "Radial blur",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 70,
+      "name": "Zoom blur",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 71,
+      "name": "Blur/sharp",
+      "total": 29,
+      "webgl2": 1,
+      "wasm": 28,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 72,
+      "name": "Gaussian blur",
+      "total": 63,
+      "webgl2": 0,
+      "wasm": 63,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 73,
+      "name": "Text",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 2,
+      "js": 0
+    },
+    {
+      "id": 74,
+      "name": "Blob Tracker",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 2,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 75,
+      "name": "Layer Mix",
+      "total": 63,
+      "webgl2": 2,
+      "wasm": 61,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 76,
+      "name": "Noise",
+      "total": 40,
+      "webgl2": 0,
+      "wasm": 40,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    }
+  ],
+  "measurements": {
+    "worker": {
+      "count": 144,
+      "ms": 36468.731833000005,
+      "input": "3e985ab114997b25794c57704b9e05bffb5c4c95eb181daafdb1d6b9adc4084c",
+      "digest": "4fa79a64b804798d44c86373a54950995551fca9cdb689c0595c0608144a1c47",
+      "changedProfiles": 111
+    },
+    "hardware": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+    "contextLoss": true,
+    "comparisons": 27,
+    "node": {
+      "count": 145,
+      "input": "2fc3e3a3c313b8d1f27095f9e3e1fc33d188fa647948d742463592e2768bd930",
+      "ms": 21731.322,
+      "digest": "8cd542993d7c3ca0d79ae3afd4d3b3736fac017189a2cf01e55493456378ff6a"
+    },
+    "textures": {
+      "count": 89,
+      "input": "2fc3e3a3c313b8d1f27095f9e3e1fc33d188fa647948d742463592e2768bd930",
+      "ms": 19108.959125,
+      "digest": "02fb738877db70687acc5474a297e9b3d11b8bb8931882a27639b8d303ef9017"
+    }
+  },
+  "benchmark": [
+    {
+      "name": "table-cell",
+      "backend": "js",
+      "first": 1223.7999999970198,
+      "p50": 1211.3999999985099,
+      "p95": 1246,
+      "times": [
+        1163.6000000014901,
+        1194.2000000029802,
+        1211.3999999985099,
+        1223,
+        1246
+      ],
+      "segments": [
+        "CPU:8",
+        "CPU:33",
+        "CPU:47",
+        "CPU:15"
+      ],
+      "transferBytes": 0
+    },
+    {
+      "name": "table-cell",
+      "backend": "cpu184",
+      "first": 53.399999998509884,
+      "p50": 44.399999998509884,
+      "p95": 44.600000001490116,
+      "times": [
+        42.399999998509884,
+        42.70000000298023,
+        44.399999998509884,
+        44.600000001490116,
+        44.600000001490116
+      ],
+      "segments": [
+        "WASM:8/33/47/15"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "table-cell",
+      "backend": "auto",
+      "first": 23.799999997019768,
+      "p50": 13.5,
+      "p95": 14.399999998509884,
+      "times": [
+        13.200000002980232,
+        13.299999997019768,
+        13.5,
+        13.5,
+        14.399999998509884
+      ],
+      "segments": [
+        "WebGL2:8/33/47/15"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "spatial",
+      "backend": "js",
+      "first": 672.5,
+      "p50": 679.1999999955297,
+      "p95": 688.8999999985099,
+      "times": [
+        661.6000000014901,
+        665.8000000044703,
+        679.1999999955297,
+        686.8999999985099,
+        688.8999999985099
+      ],
+      "segments": [
+        "CPU:40",
+        "CPU:28",
+        "CPU:13"
+      ],
+      "transferBytes": 0
+    },
+    {
+      "name": "spatial",
+      "backend": "cpu184",
+      "first": 274.5,
+      "p50": 270.5,
+      "p95": 274,
+      "times": [
+        267.3999999985099,
+        269.5,
+        270.5,
+        270.70000000298023,
+        274
+      ],
+      "segments": [
+        "WASM:40/28/13"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "spatial",
+      "backend": "auto",
+      "first": 270.3999999985099,
+      "p50": 273.5,
+      "p95": 276.20000000298023,
+      "times": [
+        269,
+        272.8999999985099,
+        273.5,
+        274.29999999701977,
+        276.20000000298023
+      ],
+      "segments": [
+        "WASM:40/28/13"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "projection",
+      "backend": "js",
+      "first": 1032.3999999985099,
+      "p50": 1037.3999999985099,
+      "p95": 1091.2000000029802,
+      "times": [
+        993.8000000044703,
+        1029.1999999955297,
+        1037.3999999985099,
+        1040.7999999970198,
+        1091.2000000029802
+      ],
+      "segments": [
+        "CPU:8",
+        "CPU:63",
+        "CPU:44",
+        "CPU:15"
+      ],
+      "transferBytes": 0
+    },
+    {
+      "name": "projection",
+      "backend": "cpu184",
+      "first": 138.80000000447035,
+      "p50": 139.10000000149012,
+      "p95": 140.20000000298023,
+      "times": [
+        138.79999999701977,
+        139,
+        139.10000000149012,
+        139.59999999403954,
+        140.20000000298023
+      ],
+      "segments": [
+        "WASM:8/63/44/15"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "projection",
+      "backend": "auto",
+      "first": 164.5,
+      "p50": 154.09999999403954,
+      "p95": 160.30000000447035,
+      "times": [
+        153.39999999850988,
+        153.70000000298023,
+        154.09999999403954,
+        154.70000000298023,
+        160.30000000447035
+      ],
+      "segments": [
+        "WebGL2:8",
+        "WASM:63/44",
+        "WebGL2:15"
+      ],
+      "transferBytes": 49766400
+    }
+  ],
+  "artifacts": {
+    "freeze": {
+      "bytes": 6073,
+      "sha256": "3034a01d00bf98aea3d72d62dd0f06582e53a5db85d12c0f47130f247acdd309"
+    },
+    "lock": {
+      "bytes": 6764,
+      "sha256": "5af8f586bd6841de57b9cd75ac60c5767b476c410880f0bd30e90f486e9cbe64"
+    },
+    "html": {
+      "bytes": 98332726,
+      "sha256": "c1f492ff91d32f265deeb86f02ad44a7f20d9590d3cbc1fa22465f21adc4832d"
+    },
+    "web": {
+      "index.html": {
+        "bytes": 7779,
+        "sha256": "cdf6dab0efbb38d650048726469a45d6df6970456e9c467e8f9388402f91246a"
+      },
+      "assets/index-D2HdISjX.js": {
+        "bytes": 86591941,
+        "sha256": "d15adb69e07243ed4c76a0a60ac617eb77257bc71bd3ba4874f0bc8a120bc7e4"
+      },
+      "assets/index-yl_JEVMM.css": {
+        "bytes": 20602,
+        "sha256": "fda4bcd8bf97d282fd3e46f6190bc1527c32974211a3ed583bc879cc85f2fa54"
+      },
+      "assets/worker-BPYFEjoA.js": {
+        "bytes": 4166121,
+        "sha256": "e7621b1a6022c6ca25aaf411afc7722a907fc9c22e3b01f5b2ca6e377c278c64"
+      }
+    },
+    "wasm": {
+      "bytes": 222169,
+      "sha256": "bb10a29f69b242f07987cacd472068215d89de0c21cd155ec85b3877cb0a4790"
+    }
+  },
+  "downloads": [
+    {
+      "index": 0,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "6ec27a557d7298d000447b376d1e47e93076822f2fd52140fd284662bbe5950f",
+      "rgba": "d4287fe2e489ebe27f8b616276cae2ba4cd2d2ea3d420c898692e2c3061adc4c",
+      "web": "84bd33589ac6110088f8ed0a9119c4880a10b1be00d4cddea9db248da88df05f",
+      "offline": "84bd33589ac6110088f8ed0a9119c4880a10b1be00d4cddea9db248da88df05f",
+      "prior": true
+    },
+    {
+      "index": 1,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "28e2f78266e927fda57eb3193983a14cf41fcb9e2798f44c74ce084e99dccd5e",
+      "rgba": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+      "web": "c5e34cbd396c3c6e06d446766dc44e39c86dd85430b7c90b703e4df64b1ca0ea",
+      "offline": "c5e34cbd396c3c6e06d446766dc44e39c86dd85430b7c90b703e4df64b1ca0ea",
+      "prior": true
+    },
+    {
+      "index": 2,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "d4ee7e435fa042e180aa5cabfbda072b0202f226e90b1610d584247694aa4606",
+      "rgba": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+      "web": "46550d795cf2524f222b16d81e51b3dc12854d6e334c9a002e41dbe49e909bcf",
+      "offline": "46550d795cf2524f222b16d81e51b3dc12854d6e334c9a002e41dbe49e909bcf",
+      "prior": true
+    },
+    {
+      "index": 3,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "b56d4473535f5776d26b8cfd413099c4616c047ad66e7daf93bcd1608c670566",
+      "rgba": "3e25cf570c2527b95dd3f1da378b6294d91f7f614cd7c71f1fb132ac34275413",
+      "web": "94aac2f1d73949b7cf851be0134dcc48818f07aafcc132910d55f6380cda33c9",
+      "offline": "94aac2f1d73949b7cf851be0134dcc48818f07aafcc132910d55f6380cda33c9",
+      "prior": true
+    },
+    {
+      "index": 4,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "6652367b75a32cbe43f34204585567bc61873281dff89afbb984f4e32c8b29f8",
+      "rgba": "5e5c7bea64c17f817719f0d8d67ee11c180d8514f514b7820bb1ff593747e2b6",
+      "web": "25374194bd541c3511808cb2ae41d4451c49abd43f5cb65d3d28383adab7af57",
+      "offline": "25374194bd541c3511808cb2ae41d4451c49abd43f5cb65d3d28383adab7af57",
+      "prior": true
+    },
+    {
+      "index": 5,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "08d0f5b6529eb7e37ddc44bacc342079255b6bd4fa0ff6d318d315441da8d38c",
+      "rgba": "b127f6f37479f71a7c2e35805ad31cef4437fadbe6a0be64f77ddd94da332cf4",
+      "web": "72f979ea2dfe47adbf8504ff388053472d6b4eeea163a1b40cb59458f8b3d7fe",
+      "offline": "72f979ea2dfe47adbf8504ff388053472d6b4eeea163a1b40cb59458f8b3d7fe",
+      "prior": true
+    },
+    {
+      "index": 6,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "8f579a30aba741101691c49c98f6dd3ef9ddd66b6b58b70b2c5d350e679adf28",
+      "rgba": "4011d6c317cac7394eeabbcc6cfe9a2ba93e8b1dbfee432352eab1b8af2117a3",
+      "web": "146948ca94ebdfeefab3dbfa51b9f22f6a36a4f23611630d36f264151330c2e1",
+      "offline": "146948ca94ebdfeefab3dbfa51b9f22f6a36a4f23611630d36f264151330c2e1",
+      "prior": true
+    },
+    {
+      "index": 7,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "09840feaa4926d55c9b62ecb2fcda2f993185b44870ccbdc563ee782683d41a4",
+      "rgba": "6664cf02bb40d341616215905e82b85a9370d976c6782c5365e9a35e2ffcf0c9",
+      "web": "9ba303df391e9950fa0f7b1a3f5377035b123aec148c09af6aff69ce0733bd09",
+      "offline": "9ba303df391e9950fa0f7b1a3f5377035b123aec148c09af6aff69ce0733bd09",
+      "prior": false
+    },
+    {
+      "index": 8,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "8cb34b0e367da6116e39bf28145e5edd92cc4ddacce48236ebac0de501096e4d",
+      "rgba": "0f7f61e6160539c7cacb7899df78e334c876a6feb4dd2666f1aa73497646b943",
+      "web": "07acc2f0e749c967e04f387b9f432cb033eff8eeb0ca6529303bac338a349a61",
+      "offline": "07acc2f0e749c967e04f387b9f432cb033eff8eeb0ca6529303bac338a349a61",
+      "prior": false
+    },
+    {
+      "index": 9,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "96459c2805f70cab92b20c37842d7b0dd181a911b8c13f526ad74b3ce071add0",
+      "rgba": "03067f7ff640b6818250717ff34da2c96c5910a84235963efdde56a3d24e4b49",
+      "web": "83ba92831358efde931f5a79e6a52f0ce9de2102cd320bd6914d8fbe56c22749",
+      "offline": "83ba92831358efde931f5a79e6a52f0ce9de2102cd320bd6914d8fbe56c22749",
+      "prior": false
+    },
+    {
+      "index": 10,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "7b02b091b616c79f89cd73a11bd16b153b6e6374582e2f1659571bfaecd77bd1",
+      "rgba": "59648f460aafe8c80a9b1466b78ce52c7f0715dc056241ced3f7c0cfeb6653fb",
+      "web": "576f7ea378ad6b38693d7d465a1297df804898b1f60956dcaabbded604d9e3fb",
+      "offline": "576f7ea378ad6b38693d7d465a1297df804898b1f60956dcaabbded604d9e3fb",
+      "prior": false
+    },
+    {
+      "index": 11,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "b0f776d4f1af7d42f2624503aefe9e67ff287072aae61d475e541fa33f9b41a0",
+      "rgba": "797d2d05fd3115ca36a310e2a8e695dc4911425ec6aec6dc46ad27457a7ecddb",
+      "web": "af7efa8e804729ebf1060b7e83c104b053dfb63d6e30a7667a3288bcbe810039",
+      "offline": "af7efa8e804729ebf1060b7e83c104b053dfb63d6e30a7667a3288bcbe810039",
+      "prior": false
+    },
+    {
+      "index": 12,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "daa9ce35936eed1545b60a8d1635b6a09675799a9ea3c9ca6e2915898e61140b",
+      "rgba": "50c3ee2de1aa358fbe75650ac22f3323feab764d7e7810c499163725eb605c79",
+      "web": "72e00300b3e9cd0b34aa18ebd2e82007d3b07e5b248b21a503f6a7fa915cf69d",
+      "offline": "72e00300b3e9cd0b34aa18ebd2e82007d3b07e5b248b21a503f6a7fa915cf69d",
+      "prior": false
+    },
+    {
+      "index": 13,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+      "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3",
+      "web": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "offline": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "prior": true
+    },
+    {
+      "index": 14,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+      "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3",
+      "web": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "offline": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "prior": true
+    },
+    {
+      "index": 15,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+      "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3",
+      "web": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "offline": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "prior": true
+    }
+  ],
+  "downloadMs": 115226.076792,
+  "scope": "Measured cohort only. GPU then WASM then reference. Text, path and glyph rasterization use Canvas. No universal arbitrary graph, device or native visual claim.",
+  "integration": {
+    "run": "c185-1798618752-full",
+    "locks": [
+      {
+        "source": "a4eb19937debf9e98671f7d63c25e0c1f1182a8e3bed3533dfdb7c2ed0bafbdd",
+        "input": "2f83275732875c6348f6d652b314455790848512619b238b5cfe97bd3195a18a",
+        "artifact": "8667b52ba2bfafdc4889393b1521e80618481acd21979c41f974585a76b5d8f5",
+        "config": "36b4f1a2137197aa0d5007c7c537b072386f8018637dcfed480a8b815440e499",
+        "environment": "6b85cf77e65c5b90ab99def24c79f242d127d36a27921cda19f4ad8e06648a11"
+      },
+      {
+        "source": "a4eb19937debf9e98671f7d63c25e0c1f1182a8e3bed3533dfdb7c2ed0bafbdd",
+        "input": "2f83275732875c6348f6d652b314455790848512619b238b5cfe97bd3195a18a",
+        "artifact": "8667b52ba2bfafdc4889393b1521e80618481acd21979c41f974585a76b5d8f5",
+        "config": "36b4f1a2137197aa0d5007c7c537b072386f8018637dcfed480a8b815440e499",
+        "environment": "298524ef18d3b9c63303193a20f01152dcdfc6b5842c53261b01f1e2a10b9b25",
+        "prior": "ecac8bdd19a7a4ac48ea8787b189662f56bd779fda7363a94f9ec37c038a90e3",
+        "continuation": "5211beb7c4861dd047e97364c496bb86a6f7e189fa4f2358e79a54768065ac2b"
+      },
+      {
+        "source": "beaceff4fa2f40198c446884ed2e1baad74cc659644a51ea7f6ec4b9a261db18",
+        "input": "2f83275732875c6348f6d652b314455790848512619b238b5cfe97bd3195a18a",
+        "artifact": "8667b52ba2bfafdc4889393b1521e80618481acd21979c41f974585a76b5d8f5",
+        "config": "36b4f1a2137197aa0d5007c7c537b072386f8018637dcfed480a8b815440e499",
+        "environment": "437c47aea24ef0ea888eb41b783ed5a85f1bdaf84885385903b715c4da9a9c1c",
+        "prior": "3b004ba1cfa2ca0b7bf55b21d38ede4f7f412d632eb163a7fec25bbdcf9c8bb7",
+        "continuation": "7544c73126a2e3d350a61ca0886a6a8f40e72f0d2cdbf340a5f8c73fadf88852"
+      }
+    ],
+    "records": [
+      {
+        "task": "tests/workers.js",
+        "durationMs": 190137,
+        "sha256": "0a81316109f5f4e5e08db9da44e8cf7bc86447cfa4dcd89b5bfdd45fc5420feb"
+      },
+      {
+        "task": "tests/catalog.js",
+        "durationMs": 156478,
+        "sha256": "aea45fc3e7fd8780ad5b5a6b3f6e5cecc06e1154ff60764dc106c49e5e0a6cc3"
+      },
+      {
+        "task": "tests/reset.js",
+        "durationMs": 16890,
+        "sha256": "95e28b14b377eacb4f39ac42b2822d9d7e8ee4cb0f84b06467ace401b5bae487"
+      },
+      {
+        "task": "tests/artwork.js",
+        "durationMs": 12525,
+        "sha256": "60c390a7b28a794d46028388ce9c007c444fb8bf284bcef227f529cb0a2fa18d"
+      },
+      {
+        "task": "scripts/probe.js",
+        "durationMs": 30317,
+        "sha256": "d8cbc32df7093e6154ea96fe251eaf8e8f7f5f3ede46d2530eca0abacfb38e2c"
+      },
+      {
+        "task": "scripts/audit.js",
+        "durationMs": 162134,
+        "sha256": "41e7dc525a4eb05c208048b3787915e66321bb96c25964c7b741c3537d35e1d6"
+      },
+      {
+        "task": "scripts/chart.js",
+        "durationMs": 2459,
+        "sha256": "34aa369bb03e4d934953dd318896a06d3dcb48ebcb93c99185bbd23bbfd08c88"
+      },
+      {
+        "task": "tests/active6.js",
+        "durationMs": 43474,
+        "sha256": "1849445e049a69b8f880ba200bb30162c9281d3b02e9bf922de6552eb812f771"
+      },
+      {
+        "task": "tests/active6.js --options",
+        "durationMs": 20742,
+        "sha256": "b1d109c297dea4ef169c75fd89c80bcb5807cb37249fde7e429927ee5dd420dd"
+      },
+      {
+        "task": "tests/stress4.js --batch",
+        "durationMs": 144187,
+        "sha256": "7fe6bf13ae3cbf7b522056be512587508b8efff3b170a0d78c016f224bb1def9"
+      },
+      {
+        "task": "tests/stress4.js",
+        "durationMs": 48390,
+        "sha256": "d670b7f242659c560b35cca6cecec500abaef1c46d924dbfe97dc32066d9aa2d"
+      },
+      {
+        "task": "tests/flows4.js",
+        "durationMs": 4739,
+        "sha256": "eea5b6f3e27e0ee61d613e830495cd392e7c642b544bb8e61a3fc21b835e24bf"
+      },
+      {
+        "task": "tests/flows5.js",
+        "durationMs": 8070,
+        "sha256": "cc46d190ae35e16dc0fa35e0dc2ac9dc8e91a0de7883feaec1ea98d40489dc46"
+      },
+      {
+        "task": "tests/limits5.js",
+        "durationMs": 4885,
+        "sha256": "7c0f60bb5b4ae2f0fa36891d398601d798dd72e5acdb88a0a5c2c5041cb9966f"
+      },
+      {
+        "task": "tests/panels5.js",
+        "durationMs": 8345,
+        "sha256": "782e8cfbae5f9b8effdd9f52a7def950e89ecf340042f7c5b488ca6ddc96997c"
+      },
+      {
+        "task": "tests/stress4.js --batch --multipart",
+        "durationMs": 188031,
+        "sha256": "11a4b1ebc205433ba72579c5a90c80aae0a509acdd725fcfdca045799536be3a"
+      },
+      {
+        "task": "tests/interactions6.js",
+        "durationMs": 11869,
+        "sha256": "3eb7cbbce110d9ea605c7b4f87d2986ced8e90df31f5202214c542620d2b7110"
+      },
+      {
+        "task": "tests/state6.js",
+        "durationMs": 10819,
+        "sha256": "7bdc63dab446e5e7de1c644f7b8fbf092007d6470afc69815769f91cb77b931a"
+      },
+      {
+        "task": "tests/assets7.js",
+        "durationMs": 3578,
+        "sha256": "6a38fc03ea7365b1e7c405112630bc19aa6edacebf1eada4d953edbc876e8fd9"
+      },
+      {
+        "task": "tests/transactions7.js",
+        "durationMs": 5239,
+        "sha256": "5d706b5f6c9b8ae7f54911f62b4f4d3a21e19e9d4fbf76f5a77625fd50caf9a6"
+      },
+      {
+        "task": "tests/viewports6.js",
+        "durationMs": 4851,
+        "sha256": "d2e07e94464ab49a23fcbaf34ee15ee155d4c1195772f4db92edd9d2d78d6377"
+      },
+      {
+        "task": "scripts/factory7.js",
+        "durationMs": 80500,
+        "sha256": "ecac8bdd19a7a4ac48ea8787b189662f56bd779fda7363a94f9ec37c038a90e3"
+      },
+      {
+        "task": "scripts/outcome4.js",
+        "durationMs": 218072,
+        "sha256": "15ade25c3e72cc69c784fda32a9e65ed43d159fe282e918f439bcd8224728858"
+      },
+      {
+        "task": "tests/holdout4.js",
+        "durationMs": 13281,
+        "sha256": "df896a15006a805e04b6ca23d33225164110206e0bf03e2045d18e25c7413da1"
+      },
+      {
+        "task": "tests/holdout4.js --new",
+        "durationMs": 12295,
+        "sha256": "3b004ba1cfa2ca0b7bf55b21d38ede4f7f412d632eb163a7fec25bbdcf9c8bb7"
+      },
+      {
+        "task": "tests/gpu6.js",
+        "durationMs": 3188,
+        "sha256": "927adea909af89a81cb0fca38a6ac1f575aab09997b3506f930c5af5a506a5a2"
+      },
+      {
+        "task": "tests/boundaries.js",
+        "durationMs": 5535,
+        "sha256": "626bed6e1b936f7661450e1ea2b6da49cf8ed231ab17f6827e58a73ff8e516aa"
+      },
+      {
+        "task": "tests/editor.js",
+        "durationMs": 27315,
+        "sha256": "ea1a015489418e2e2738e25cd6010e8f17bb49c8d4a1f39dcec376130a8acd52"
+      },
+      {
+        "task": "scripts/chart.js --downloads",
+        "durationMs": 2075,
+        "sha256": "071575925fafa1a0b62c5b6b9c6c6abb61a355505fe846982d681ee4c2290d24"
+      },
+      {
+        "task": "scripts/mechanisms.js",
+        "durationMs": 5532,
+        "sha256": "4bec8e9fd21264ccccde0d729d678fd2bfe62157bf83b6ccde51b407939c120b"
+      },
+      {
+        "task": "scripts/buildlock6.js",
+        "durationMs": 210,
+        "sha256": "efa2233f8be7b86fd1d28dfc7ca49d869f87749a7c3b1788128ef21b71bf5813"
+      },
+      {
+        "task": "scripts/round3.js",
+        "durationMs": 381,
+        "sha256": "48a07bea04b469639aef02a5dce8c0a542167420950d6421ae42909130a35f9c"
+      }
+    ],
+    "workflow": [
+      {
+        "i": 1,
+        "cmd": "cargo test --locked -p raster-core",
+        "secs": 2.3
+      },
+      {
+        "i": 2,
+        "cmd": "npm ci",
+        "secs": 1.44
+      },
+      {
+        "i": 3,
+        "cmd": "npm test",
+        "secs": 347.29
+      },
+      {
+        "i": 4,
+        "cmd": "npm run build",
+        "secs": 8.67
+      },
+      {
+        "i": 5,
+        "cmd": "node tests/wasm156.js",
+        "secs": 11.92
+      },
+      {
+        "i": 6,
+        "cmd": "google-chrome --version",
+        "secs": 0.04
+      },
+      {
+        "i": 7,
+        "cmd": "npm run e2e",
+        "secs": 31.1
+      },
+      {
+        "i": 8,
+        "cmd": "npm run offline",
+        "secs": 25.81
+      },
+      {
+        "i": 9,
+        "cmd": "node tests/editor.js --offline --keys",
+        "secs": 8.49
+      },
+      {
+        "i": 10,
+        "cmd": "node tests/editor.js --offline",
+        "secs": 20.33
+      },
+      {
+        "i": 11,
+        "cmd": "npm run flows",
+        "secs": 5.7
+      },
+      {
+        "i": 12,
+        "cmd": "node tests/flows5.js",
+        "secs": 9.17
+      },
+      {
+        "i": 13,
+        "cmd": "node tests/boundaries.js",
+        "secs": 6.7
+      },
+      {
+        "i": 14,
+        "cmd": "node tests/watch101.js",
+        "secs": 9.7
+      },
+      {
+        "i": 15,
+        "cmd": "node tests/reopen101.js",
+        "secs": 11.26
+      },
+      {
+        "i": 16,
+        "cmd": "node tests/crop10.js",
+        "secs": 2.6
+      },
+      {
+        "i": 17,
+        "cmd": "node tests/panels5.js",
+        "secs": 8.65
+      },
+      {
+        "i": 18,
+        "cmd": "node tests/interactions6.js",
+        "secs": 12.33
+      },
+      {
+        "i": 19,
+        "cmd": "node tests/state6.js",
+        "secs": 13.37
+      },
+      {
+        "i": 20,
+        "cmd": "node .private/cap185/end.mjs --all",
+        "secs": 50.07
+      },
+      {
+        "i": 21,
+        "cmd": "node scripts/core101.js",
+        "secs": 0.21
+      },
+      {
+        "i": 22,
+        "cmd": "node tests/profile8.js",
+        "secs": 11.09
+      },
+      {
+        "i": 23,
+        "cmd": "node tests/polish7.js",
+        "secs": 4.77
+      },
+      {
+        "i": 24,
+        "cmd": "node tests/night7.js",
+        "secs": 16.65
+      },
+      {
+        "i": 25,
+        "cmd": "node tests/scan7.js",
+        "secs": 2.43
+      },
+      {
+        "i": 26,
+        "cmd": "node tests/latency7.js",
+        "secs": 24.27
+      },
+      {
+        "i": 27,
+        "cmd": "node tests/profile6.js",
+        "secs": 128.79
+      }
+    ],
+    "notes": "Coordinator interrupted during outcome4. Prior contiguous receipts 0–21 and output tree snapshot matched. Shell env changed. Separate continuation with matching source/input/artifact/config and verified predecessor. Test-only historical GPU fixture corrected after holdouts. Separate tail from gpu6. No official --resume or remote CI success claimed.",
+    "totalSeconds": 2177.46,
+    "node": 392,
+    "rust": 10,
+    "scoped": {
+      "covered": {
+        "2": 312,
+        "3": 30,
+        "14": 63,
+        "19": 24,
+        "20": 66,
+        "25": 30,
+        "29": 24,
+        "30": 51,
+        "34": 6,
+        "35": 21,
+        "36": 12,
+        "40": 33,
+        "42": 9,
+        "43": 27,
+        "44": 3,
+        "48": 9,
+        "49": 45,
+        "51": 6,
+        "52": 6,
+        "54": 6,
+        "58": 39,
+        "60": 36,
+        "61": 96,
+        "63": 24,
+        "65": 3,
+        "66": 18,
+        "72": 192,
+        "74": 9,
+        "75": 3
+      },
+      "skipped": [],
+      "differences": 0,
+      "first": []
+    },
+    "proofTimings": [
+      "consumers 26",
+      "textures 23",
+      "worker 70",
+      "downloads 116"
+    ]
+  },
+  "ci": {
+    "baseline": 91,
+    "job": "https://github.com/nbinkg/Image-Processing-App/actions/runs/52700758861",
+    "status": "FAILED_BASELINE",
+    "local": "factory7.js passed",
+    "hostedCandidate": "NOT_SUBMITTED"
+  },
+  "add": {
+    "routes": [
+      {
+        "id": 0,
+        "profile": [
+          [
+            "WASM",
+            "0",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 1,
+        "profile": [
+          [
+            "WASM",
+            "1",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 2,
+        "profile": [
+          [
+            "WASM",
+            "2",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 3,
+        "profile": [
+          [
+            "WASM",
+            "3",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 4,
+        "profile": [
+          [
+            "WASM",
+            "4",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 5,
+        "profile": [
+          [
+            "WASM",
+            "5",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 6,
+        "profile": [
+          [
+            "WASM",
+            "6",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 7,
+        "profile": [
+          [
+            "WASM",
+            "7",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 8,
+        "profile": [
+          [
+            "WASM",
+            "8",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 9,
+        "profile": [
+          [
+            "WASM",
+            "9",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 10,
+        "profile": [
+          [
+            "WASM",
+            "10",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 11,
+        "profile": [
+          [
+            "WASM",
+            "11",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 12,
+        "profile": [
+          [
+            "WASM",
+            "12",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 13,
+        "profile": [
+          [
+            "WASM",
+            "13",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 14,
+        "profile": [
+          [
+            "WASM",
+            "14",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 15,
+        "profile": [
+          [
+            "WASM",
+            "15",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 16,
+        "profile": [
+          [
+            "WASM",
+            "16",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 17,
+        "profile": [
+          [
+            "WASM",
+            "17",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 18,
+        "profile": [
+          [
+            "WASM",
+            "18",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 19,
+        "profile": [
+          [
+            "WASM",
+            "19",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 20,
+        "profile": [
+          [
+            "WASM",
+            "20",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 21,
+        "profile": [
+          [
+            "WASM",
+            "21",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 22,
+        "profile": [
+          [
+            "WASM",
+            "22",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 23,
+        "profile": [
+          [
+            "WASM",
+            "23",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 24,
+        "profile": [
+          [
+            "WASM",
+            "24",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 25,
+        "profile": [
+          [
+            "WASM",
+            "25",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 26,
+        "profile": [
+          [
+            "WASM",
+            "26",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 27,
+        "profile": [
+          [
+            "WASM",
+            "27",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 28,
+        "profile": [
+          [
+            "WASM",
+            "28",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 29,
+        "profile": [
+          [
+            "WASM",
+            "29",
+            "canvas-layout"
+          ],
+          [
+            "CPU",
+            29,
+            null
+          ]
+        ]
+      },
+      {
+        "id": 30,
+        "profile": [
+          [
+            "WASM",
+            "30",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 31,
+        "profile": [
+          [
+            "WASM",
+            "31",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 32,
+        "profile": [
+          [
+            "WASM",
+            "32",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 33,
+        "profile": [
+          [
+            "WASM",
+            "33",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 34,
+        "profile": [
+          [
+            "WASM",
+            "34",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 35,
+        "profile": [
+          [
+            "WASM",
+            "35",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 36,
+        "profile": [
+          [
+            "WASM",
+            "36",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 37,
+        "profile": []
+      },
+      {
+        "id": 38,
+        "profile": [
+          [
+            "WASM",
+            "38",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 39,
+        "profile": [
+          [
+            "WASM",
+            "39",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 40,
+        "profile": [
+          [
+            "WASM",
+            "40",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 41,
+        "profile": [
+          [
+            "WASM",
+            "41",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 42,
+        "profile": [
+          [
+            "WASM",
+            "42",
+            "glass"
+          ]
+        ]
+      },
+      {
+        "id": 43,
+        "profile": [
+          [
+            "WASM",
+            "43",
+            "canvas-layout"
+          ],
+          [
+            "CPU",
+            43,
+            null
+          ]
+        ]
+      },
+      {
+        "id": 44,
+        "profile": [
+          [
+            "WASM",
+            "44",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 45,
+        "profile": [
+          [
+            "WASM",
+            "45",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 46,
+        "profile": [
+          [
+            "WASM",
+            "46",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 47,
+        "profile": [
+          [
+            "WASM",
+            "47",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 48,
+        "profile": [
+          [
+            "WASM",
+            "48",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 49,
+        "profile": [
+          [
+            "WASM",
+            "49",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 50,
+        "profile": [
+          [
+            "WASM",
+            "50",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 51,
+        "profile": [
+          [
+            "WASM",
+            "51",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 52,
+        "profile": [
+          [
+            "WASM",
+            "52",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 53,
+        "profile": [
+          [
+            "WASM",
+            "53",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 54,
+        "profile": [
+          [
+            "WASM",
+            "54",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 55,
+        "profile": [
+          [
+            "WASM",
+            "55",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 56,
+        "profile": [
+          [
+            "WASM",
+            "56",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 57,
+        "profile": [
+          [
+            "WASM",
+            "57",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 58,
+        "profile": [
+          [
+            "WASM",
+            "58",
+            "registered"
+          ]
+        ]
+      },
+      {
+        "id": 59,
+        "profile": [
+          [
+            "WASM",
+            "59",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 60,
+        "profile": [
+          [
+            "WASM",
+            "60",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 61,
+        "profile": [
+          [
+            "WASM",
+            "61",
+            "paper"
+          ]
+        ]
+      },
+      {
+        "id": 62,
+        "profile": [
+          [
+            "WASM",
+            "62",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 63,
+        "profile": [
+          [
+            "WASM",
+            "63",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 64,
+        "profile": [
+          [
+            "WASM",
+            "64",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 65,
+        "profile": [
+          [
+            "WASM",
+            "65",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 66,
+        "profile": [
+          [
+            "WASM",
+            "66",
+            "lens"
+          ]
+        ]
+      },
+      {
+        "id": 67,
+        "profile": [
+          [
+            "WASM",
+            "67",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 68,
+        "profile": [
+          [
+            "WASM",
+            "68",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 69,
+        "profile": [
+          [
+            "WASM",
+            "69",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 70,
+        "profile": [
+          [
+            "WASM",
+            "70",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 71,
+        "profile": [
+          [
+            "WASM",
+            "71",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 72,
+        "profile": [
+          [
+            "WASM",
+            "72",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 73,
+        "profile": [
+          [
+            "CPU",
+            73,
+            null
+          ],
+          [
+            "WASM",
+            73,
+            "composite"
+          ]
+        ]
+      },
+      {
+        "id": 74,
+        "profile": [
+          [
+            "WASM",
+            "74",
+            "canvas-layout"
+          ],
+          [
+            "CPU",
+            74,
+            null
+          ],
+          [
+            "WASM",
+            74,
+            "composite"
+          ]
+        ]
+      },
+      {
+        "id": 75,
+        "profile": [
+          [
+            "WASM",
+            "75",
+            null
+          ]
+        ]
+      },
+      {
+        "id": 76,
+        "profile": [
+          [
+            "WASM",
+            "76",
+            null
+          ]
+        ]
+      }
+    ],
+    "tested": 77,
+    "missing": [
+      37
+    ],
+    "fail": [],
+    "errors": []
+  },
+  "edgeCheck": {
+    "tested": 308,
+    "missing": [
+      37
+    ],
+    "fail": [],
+    "errors": [],
+    "sizes": [
+      [
+        93,
+        57
+      ],
+      [
+        37,
+        53
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        221,
+        197
+      ]
+    ],
+    "missingMeaning": "No WASM record in 93x57 profile. ID 37 is a still identity. Text 73 uses WASM composite only."
+  },
+  "receiptHoldouts": [
+    {
+      "input": "samples/tidal4.png",
+      "html183": "15bedad121f9291b7399fd3f9bb9ce27969b3721ecefdf694285bed9ae862853",
+      "html185": "15bedad121f9291b7399fd3f9bb9ce27969b3721ecefdf694285bed9ae862853",
+      "node185": "800b967c408ece4e8f65d6b2da0f66e2e8a0c69b9588f74a2990414b9f6a6924"
+    },
+    {
+      "input": "samples/kite6.png",
+      "html183": "54a38a6eedee973f78e587586060639cae5d6cedcf08667678710c6d3a754c50",
+      "html185": "54a38a6eedee973f78e587586060639cae5d6cedcf08667678710c6d3a754c50",
+      "node185": "06f80cf64f65611ba01344f6f50c3bf81bcb65b8a4e4aaf5767b7266ea742dd6"
+    }
+  ]
+}

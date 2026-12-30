@@ -124,3 +124,18 @@ export function grainSampler(
   const b = plane(lo + 1);
   return (x, y) => 0.5 - ((1 - frac) * a(x, y) + frac * b(x, y)) / 255;
 }
+
+// Borrow the same mip levels as the reference, including clamped-byte rounding.
+export function grainPlanes(scale) {
+  const lod = Math.max(0, Math.min(7, -Math.log2(scale))),
+    lo = Math.floor(lod),
+    frac = lod - lo;
+  const { n, ink } = level(lo);
+  return {
+    n,
+    step: 1 / (scale * 2 ** lo),
+    frac,
+    first: ink,
+    second: frac ? level(lo + 1).ink : new Uint8Array(),
+  };
+}

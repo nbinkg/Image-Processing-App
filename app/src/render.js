@@ -69,7 +69,7 @@ function run(l, d, w, h, base, assets, onPalette, progress, onOperator) {
   if ([2, 13, 35, 60].includes(id)) return core(...args);
   if ([19, 23, 24, 64, 65, 66, 67, 68, 69, 70, 71, 72].includes(id))
     return blur(...args);
-  if ([29, 43, 73, 74].includes(id)) return draw(...args);
+  if ([29, 43, 73, 74].includes(id)) return draw(id, d, w, h, params, base, assets);
   if ([26, 27, 30].includes(id)) return bitmap(id, d, w, h, params, onPalette);
   if (id === 34) return sort(d, w, h, l.params);
   if (id === 37) return d;
@@ -601,9 +601,10 @@ export function render(
         executor.run([{...l, blend:"Normal", opacity:1, masks:[]}],0,
           safe,w,h,ctx.profile,ctx.ratio,null,assets,ctx.progress);
       if (wrapped?.palettes?.length) publishPalette(l,oldPrefix,key,wrapped.palettes[0][1]);
+      const layout = !l.layers && [29,43,74].includes(l.id) && executor?.layout?.(active,safe,w,h,ctx.profile);
       let top = l.layers
         ? compose(l.layers, d, ref + ".", oldPrefix)
-        : wrapped?.data || gpu ||
+        : layout ? draw(l.id,safe,w,h,active.params,safeBase,assets,layout) : wrapped?.data || gpu ||
           run(
             active,
             safe,

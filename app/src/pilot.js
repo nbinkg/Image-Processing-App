@@ -1,12 +1,17 @@
-// Opt-in only. No backend state in serialized layers or in the recipe resolver.
+import { grainPlanes } from "./risoStock.js";
+import { glassSettings, risoPlates } from "./spatial.js";
+import { rgb as paperRGB } from "./core.js";
+// Backend choices are per render and never serialized in recipes or layers.
 import { scanPass, fieldCache } from "./scanPass.js";
 import { gradient, noiseParameters } from "./tone.js";
 import { orderedParameters, cellParameters } from "./draw.js";
 import { operatorFlags } from "./graph.js";
 import { stockSampler } from "./paperStock.js";
-import { discSettings, scanMap } from "./blur.js";
+import { discSettings, lensSettings, scanMap } from "./blur.js";
 import { modes, extension, stockRows } from "./migration.js";
 import {
+  prism,
+  layout,
   Device,
   cpu,
   initSync,
@@ -61,9 +66,31 @@ export function supports(
     width * height > limit ||
     !l.enabled ||
     l.layers ||
-    l.legacy9 ||
-    l.legacy10 ||
-    l.archived ||
+    (l.legacy9 &&
+      !(
+        modern &&
+        ratio === 1 &&
+        !l.operatorVersion &&
+        [2, 20, 61].includes(l.id)
+      )) ||
+    (l.legacy10 &&
+      !(
+        modern &&
+        ratio === 1 &&
+        l.legacy9 &&
+        !l.operatorVersion &&
+        [20, 61].includes(l.id)
+      )) ||
+    (l.archived &&
+      !(
+        modern &&
+        ratio === 1 &&
+        ((l.id === 20 && l.operatorVersion === 2) ||
+          (l.id === 49 && l.operatorVersion === 3) ||
+          (!l.operatorVersion &&
+            [20, 25, 40, 48, 49, 51, 54, 60].includes(l.id)) ||
+          (l.id === 30 && l.operatorVersion === 5))
+      )) ||
     l.blend !== "Normal" ||
     l.opacity !== 1 ||
     l.masks.length
@@ -480,6 +507,69 @@ export function pilot(mode) {
   }
   const api = {
     modern,
+    layout(l, d, w, h, profile) {
+      if (
+        !modern ||
+        failed ||
+        !moduleReady ||
+        l.legacy9 ||
+        l.legacy10 ||
+        l.operatorVersion !== undefined ||
+        l.archived ||
+        w * h > limit
+      )
+        return null;
+      const { id, params: p } = l;
+      const ranged = id === 43 && p.SizeMode === "Range";
+      const step =
+        id === 74
+          ? Math.max(2, Math.ceil(Math.max(w, h) / 512))
+          : ranged
+            ? Math.max(1, Math.round(Math.min(w, h) / p.Density))
+            : p.Pitch || p.Size;
+      if (!Number.isInteger(step) || step <= 0 || p.DebugMask) return null;
+      const sx = id === 29 ? Math.max(2, Math.round(step * p.Aspect)) : step;
+      const args =
+        id === 29
+          ? [+p.Invert, p.Contrast, p.Threshold, (p.Glyphs || " .#").length - 1]
+          : id === 43
+            ? [
+                p.Seed,
+                p.Spread,
+                p.Size,
+                p.Variation,
+                ranged ? p.MinSize : p.SizeMode === "Fixed" ? -1 : -2,
+                p.MaxSize ?? 1,
+                p.Threshold,
+                +!!p.ColorKey,
+                ...paperRGB(p.Key || "#000000"),
+                +(p.KeySpace === "Hue + lightness"),
+                p.Tolerance ?? 0,
+              ]
+            : [...paperRGB(p.Key), p.Tolerance, p.Minimum];
+      try {
+        const t = performance.now(),
+          a = Float64Array.of(id, w, h, step, sx, ...args);
+        const plan = layout(
+          new Uint8Array(d.buffer, d.byteOffset, d.byteLength),
+          a,
+        );
+        if (!plan.length) return null;
+        profile?.push({
+          id: String(id),
+          variant: "canvas-layout",
+          backend: "WASM",
+          uploads: 0,
+          reads: 0,
+          ms: performance.now() - t,
+          transferBytes: d.byteLength + plan.byteLength + a.byteLength,
+        });
+        return plan;
+      } catch (error) {
+        profile?.push({ backend: "fallback", reason: String(error) });
+        return null;
+      }
+    },
     compose(data, top, mask, opacity, blend, overlay, profile, id) {
       const mode = modes.indexOf(blend);
       if (
@@ -624,12 +714,19 @@ export function pilot(mode) {
         if (op.id === 30 && !op.code) orderedBudget = op.budget;
         useGL = eligible;
         passes.push(op);
+        // These projections can introduce transparent borders. Recheck
+        // opacity before admitting another opaque-only segment.
+        if (
+          op.id === 52 ||
+          (op.id === 49 && list[i].params.BackgroundAlpha !== 1)
+        )
+          break;
       }
       if (!passes.length) {
         const l = list[index];
         if (
           !modern ||
-          ![61, 65, 75].includes(l.id) ||
+          ![42, 58, 61, 65, 66, 75].includes(l.id) ||
           l.archived ||
           l.legacy9 ||
           l.legacy10 ||
@@ -648,6 +745,153 @@ export function pilot(mode) {
           for (let i = 3; i < data.length; i += 4)
             if (!data[i] && (data[i - 3] || data[i - 2] || data[i - 1]))
               return null;
+          if (l.id === 42) {
+            if (l.operatorVersion !== undefined || (ratio ?? 1) !== 1)
+              return null;
+            const p = l.params;
+            const stone = [
+              "Crystal",
+              "Prism",
+              "Diamond",
+              "Drop",
+              "Quartz",
+              "Kaleidoscope",
+              "Strips",
+              "Wedge",
+              "Ball",
+              "Rod",
+              "Lens",
+              "Melted glass",
+            ].indexOf(p.Stone);
+            if (stone < 0) return null;
+            const {
+              scale,
+              cx,
+              cy,
+              roll,
+              cs,
+              sn,
+              tx,
+              ty,
+              sx,
+              sy,
+              pitch,
+              refract,
+              spread,
+              taps,
+              aperture,
+              cut,
+            } = glassSettings(width, height, p);
+            const args = Float64Array.of(
+              width,
+              height,
+              stone,
+              scale,
+              cx,
+              cy,
+              roll,
+              cs,
+              sn,
+              Math.sin(tx),
+              Math.sin(ty),
+              sx,
+              sy,
+              pitch,
+              Math.cos(pitch / 2),
+              refract,
+              spread,
+              p.Roundness,
+              p.Irregularity,
+              p.Proximity,
+              p.Reflection,
+              p.Facets,
+              ...cut.flat(),
+              ...aperture.slice(0, taps).flat(),
+            );
+            const out = data.slice();
+            if (
+              !prism(
+                new Uint8Array(out.buffer, out.byteOffset, out.byteLength),
+                args,
+                progress ? (row) => progress(row, height, 42) : undefined,
+              )
+            )
+              return null;
+            profile?.push({
+              backend: "WASM",
+              id: "42",
+              variant: "glass",
+              uploads: 0,
+              reads: 0,
+              wasmFrameCopies: 2,
+              ms: performance.now() - t,
+              transferBytes: data.byteLength * 2 + args.byteLength,
+            });
+            return { data: out, count: 1 };
+          }
+          if (l.id === 58) {
+            if (!operatorFlags(l)?.registeredGrain || (ratio ?? 1) !== 1)
+              return null;
+            const p = l.params,
+              scale = p.GrainSize * p.GrainScale;
+            const { n, step, frac, first, second } = p.Grain
+              ? grainPlanes(scale)
+              : {
+                  n: 0,
+                  step: 0,
+                  frac: 0,
+                  first: new Uint8Array(),
+                  second: new Uint8Array(),
+                };
+            const values = [
+              width,
+              height,
+              scale,
+              p.Seed - 27,
+              p.Grain,
+              p.GrainContrast,
+              p.GrainSoftness,
+              p.Contrast,
+              p.InkScatter,
+              +p.Opaque,
+              ...paperRGB(p.Paper),
+              n,
+              step,
+              frac,
+              ...risoPlates(width, height, p).flatMap(
+                ({ q, dx, dy, ink, weights }) => [
+                  "ABCD".indexOf(q),
+                  dx,
+                  dy,
+                  ...ink,
+                  ...Object.values(weights),
+                ],
+              ),
+            ];
+            const out = data.slice();
+            cpu(
+              new Uint8Array(out.buffer, out.byteOffset, out.byteLength),
+              Float64Array.of(258, values.length, ...values),
+              first,
+              second,
+            );
+            profile?.push({
+              backend: "WASM",
+              id: "58",
+              variant: "registered",
+              uploads: 0,
+              reads: 0,
+              wasmFrameCopies: 2,
+              stockBytes: first.length + second.length,
+              ms: performance.now() - t,
+              transferBytes:
+                out.byteLength * 2 +
+                first.length +
+                second.length +
+                8 * (values.length + 2),
+            });
+            return { data: out, count: 1 };
+          }
           if (l.id === 61) {
             // Bound the host + Wasm f64 material planes to 96 MiB.
             if (
@@ -701,6 +945,41 @@ export function pilot(mode) {
             });
             return { data: out, count: 1 };
           }
+          if (l.id === 66) {
+            const p = l.params;
+            if (
+              (ratio !== 1 && ratio != null) ||
+              !operatorFlags(l)?.irisBlur ||
+              p.PreviewFocus ||
+              p.PreviewAperture ||
+              p.Radius <= 0 ||
+              p.Strength <= 0 ||
+              p.Samples > 2048
+            )
+              return null;
+            const settings = lensSettings(width, height, p);
+            const out = data.slice();
+            if (
+              !disc(
+                new Uint8Array(out.buffer, out.byteOffset, out.byteLength),
+                new Uint8Array(),
+                settings,
+                progress ? (row) => progress(row, height, 66) : undefined,
+              )
+            )
+              return null;
+            profile?.push({
+              backend: "WASM",
+              id: "66",
+              variant: "lens",
+              uploads: 0,
+              reads: 0,
+              wasmFrameCopies: 2,
+              ms: performance.now() - t,
+              transferBytes: data.length * 2 + settings.byteLength,
+            });
+            return { data: out, count: 1 };
+          }
           if (l.id === 65) {
             const flags = operatorFlags(l);
             if (!flags?.discScan || !assets?.[l.params.Scan]) return null;
@@ -748,7 +1027,35 @@ export function pilot(mode) {
           return null;
         }
       }
-      for (let i = 3; i < data.length; i += 4) if (data[i] !== 255) return null;
+      for (let i = 3; i < data.length; i += 4)
+        if (data[i] !== 255) {
+          // Only these two kernels preserve coverage on straight RGB. At
+          // each layer boundary hidden color must be cleared again.
+          const op = passes[0];
+          if (!modern || !moduleReady || op.code || ![2, 72].includes(op.id))
+            return null;
+          if (
+            op.id === 2 &&
+            ["Master", "Red", "Green", "Blue"].every((k) => {
+              const v = list[index].params[k];
+              return (
+                v.length === 2 &&
+                v[0][0] === 0 &&
+                v[0][1] === 0 &&
+                v[1][0] === 100 &&
+                v[1][1] === 100
+              );
+            })
+          )
+            return null;
+          passes.length = 1;
+          useGL = false;
+          hasField = false;
+          data = data.slice();
+          for (let j = i; j < data.length; j += 4)
+            if (!data[j]) data.fill(0, j - 3, j);
+          break;
+        }
       let q;
       const n = data.byteLength;
       const stats = {

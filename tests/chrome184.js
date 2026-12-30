@@ -158,6 +158,7 @@ async function run() {
       for (const [name, ls] of [
         ["table-cell", [layer(8), layer(33), layer(47), layer(15)]],
         ["spatial", [layer(40), layer(28), layer(13)]],
+        ["projection", [layer(8),layer(63),layer(44),layer(15)]],
       ]) {
         const g = graph(ls);
         exact(big, g);

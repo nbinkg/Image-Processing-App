@@ -79,7 +79,15 @@ impl Pass {
                 y,
                 opacity,
                 screen,
-            } => gaussian(d, self.w, self.h, x, y, *opacity, *screen),
+            } => gaussian(
+                d,
+                self.w,
+                self.h,
+                x,
+                y,
+                *opacity,
+                if *screen { 14 } else { 0 },
+            ),
         }
     }
 }
@@ -106,7 +114,19 @@ fn mix(a: f64, b: f64, t: f64) -> f64 {
     a + (b - a) * t
 }
 
-fn gaussian(d: &mut [u8], w: usize, h: usize, xk: &[f64], yk: &[f64], opacity: f64, screen: bool) {
+pub(crate) fn blended(d: &mut [u8], w: usize, h: usize, p: &[f64]) {
+    let axis = p[1].exp();
+    gaussian(
+        d,
+        w,
+        h,
+        &weights(p[0] * axis),
+        &weights(p[0] / axis),
+        p[2],
+        p[3] as u32,
+    )
+}
+fn gaussian(d: &mut [u8], w: usize, h: usize, xk: &[f64], yk: &[f64], opacity: f64, mode: u32) {
     if opacity == 0. {
         return;
     }
@@ -142,14 +162,10 @@ fn gaussian(d: &mut [u8], w: usize, h: usize, xk: &[f64], yk: &[f64], opacity: f
                 }
                 for (a, v) in dst.iter_mut().zip(rgb) {
                     let src = *a as f64;
-                    let value = if !screen && opacity == 1. {
+                    let value = if mode == 0 && opacity == 1. {
                         v
                     } else {
-                        let b = if screen {
-                            255. - ((255. - src) * (255. - v)) / 255.
-                        } else {
-                            v
-                        };
+                        let b = crate::batch::blend(src, v, mode);
                         mix(src, b, opacity)
                     };
                     *a = value.round_ties_even() as u8;

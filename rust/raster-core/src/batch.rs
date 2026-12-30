@@ -1,4 +1,5 @@
 //! RGBA8 layer boundaries. Host masks are unquantized coverage, not alpha bytes.
+mod finish;
 mod motion;
 mod polar_tone;
 mod warp;
@@ -8,7 +9,7 @@ fn byte(x: f64) -> u8 {
 fn mix(a: f64, b: f64, t: f64) -> f64 {
     a + (b - a) * t
 }
-fn blend(a: f64, b: f64, m: u32) -> f64 {
+pub(crate) fn blend(a: f64, b: f64, m: u32) -> f64 {
     let hard = || {
         if b < 128. {
             2. * a * b / 255.
@@ -168,6 +169,70 @@ pub fn apply(id: u32, d: &mut [u8], args: &[f64]) -> bool {
     }
     let (w, h) = (*width as usize, *height as usize);
     match (id, p.len()) {
+        (20, n) if n >= 267 && n % 2 == 1 && (n - 266) * w <= 5_592_405 => {
+            crate::noise::portra(d, w, h, p)
+        }
+        (60, 275 | 532)
+            if (-4096.0..=0.).contains(&p[0]) && p[9] > 0. && (p[18] == 0.) == (p.len() == 275) =>
+        {
+            if p[0] < 0. {
+                let b = boxes(d, w, h, -p[0]);
+                d.copy_from_slice(&b);
+            }
+            print::key_screen(d, w, p)
+        }
+        (60, n)
+            if (14..=50).contains(&n)
+                && (n - 14) % 9 == 0
+                && p[0] == 0.
+                && p[9] > 0.
+                && p[13] > 0.
+                && p[13] * p[13] * 16. + d.len() as f64 * 3. <= 100663296.
+                && p[14..].chunks_exact(9).all(|a| (0.0..=3.0).contains(&a[0])) =>
+        {
+            print::cells(d, w, h, p)
+        }
+        (14, 7) if p[6] != 0. => {
+            for px in d.chunks_exact_mut(4) {
+                let value = p[0] * px[0] as f64 + p[1] * px[1] as f64 + p[2] * px[2] as f64;
+                for k in 0..3 {
+                    px[k] = byte(value * p[3 + k] / 255. / p[6]);
+                }
+            }
+        }
+        (72, 1) if (0.0..=60.).contains(&p[0]) => {
+            let b = boxes(d, w, h, p[0]);
+            d.copy_from_slice(&b);
+        }
+        (61, 7) if p[1] > 0. => finish::legacy_paper(d, w, h, p),
+        (30, n)
+            if (25..=787).contains(&n) && (n - 19) % 3 == 0 && [1., 2., 4., 8.].contains(&p[0]) =>
+        {
+            print::luma_cells(d, w, h, p)
+        }
+        (35, 23)
+            if p[0] == -1.
+                && p[1..4].iter().all(|x| *x > 0.)
+                && p[9..12].iter().all(|x| *x > 0.) =>
+        {
+            grid::tiles(d, w, h, p)
+        }
+        (44 | 65, 262) if p[1] > 0. && (id == 44 || (0.0..=128.).contains(&p[3])) => {
+            finish::surface(d, w, h, id, p)
+        }
+        (75, 9) if p[0] > 0. && p[2] > 0. => finish::plate(d, w, h, p),
+        (52, 21) => warp::camera(d, w, h, p),
+        (49, 4) if p[0] > 0. => finish::plane(d, w, h, p),
+        (36, 270) if matches!(p[0], 1. | 2.) && p[1] > 0. => finish::jpeg(d, w, h, p),
+        (3, 3) => finish::exposure(d, p),
+        (34, 7) if p[1].abs() <= 1. => finish::sort(d, w, h, p),
+        (19, 14) if p[3].max(p[4]) <= 4096. => finish::halation(d, w, h, p),
+        (25, 12) => finish::vignette(d, w, h, p),
+        (72, 4)
+            if (0.0..=60.).contains(&p[0]) && p[1].abs() <= 2. && (0.0..=20.).contains(&p[3]) =>
+        {
+            crate::neighborhood::blended(d, w, h, p)
+        }
         (23, n) if n >= 9 && (n - 3) % 6 == 0 && w.saturating_mul((n - 3) / 6) <= 4194304 => {
             motion::star(d, w, h, p)
         }
@@ -200,6 +265,7 @@ pub fn apply(id: u32, d: &mut [u8], args: &[f64]) -> bool {
             retro(d, w, h, p)
         }
         (27, n) if n > 81 && p[0] > 0. => bitmap(d, w, h, p),
+        (35, n) if n >= 23 && n % 2 == 1 && p[0] == 0. => return grid::apply(d, w, h, p),
         (35, n) if n >= 7 && (n - 5) % 2 == 0 && p[0] >= 1. => mapped(d, w, h, p),
         (33, _) => {
             if let Some(table) = pixel_table(args) {
@@ -1289,3 +1355,10 @@ fn fibers(d: &mut [u8], w: usize, p: &[f64]) {
         }
     }
 }
+mod print;
+pub use print::riso;
+mod glass;
+mod grid;
+pub use glass::prism;
+mod canvas;
+pub use canvas::layout;

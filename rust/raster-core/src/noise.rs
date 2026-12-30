@@ -185,3 +185,28 @@ mod tests {
         }
     }
 }
+
+// Same f32 row store boundaries as Noise, different inter-channel coupling.
+pub(crate) fn portra(d:&mut[u8],w:usize,h:usize,p:&[f64]){
+    let weights=&p[266..];
+    let mut fields=[0,1,2].map(|j|Field::new(w,weights.len(),p[0] as u32+j));
+    let mut pad=vec![0.;w+weights.len()-1];
+    let unit=12f64.sqrt();
+    for y in 0..h {
+        for f in &mut fields{ f.row(y,weights,&mut pad); }
+        for x in 0..w{
+            let px=&mut d[(y*w+x)*4..][..3];
+            let [r,g,b]=[0,1,2].map(|k|px[k] as f64);
+            let z=p[10+(0.2126*r+0.7152*g+0.0722*b).round() as usize];
+            let [green,red,blue]=[0,1,2].map(|k|fields[k].value[x]as f64*unit);
+            let samples=[green*p[2]+red*p[4],green,green*p[3]+p[5]*(0.17*red+(1.-0.17f64.powi(2)).sqrt()*blue)];
+            for c in 0..3{
+                let a=px[c]as f64;
+                let gain=z*p[6+c]*if c==2{p[9]}else{1.};
+                let v=samples[c];
+                let dye=v+(v.signum()*(v.abs()*0.5).sqrt()-v)*p[1];
+                px[c]=(a+a.min(255.-a)*gain*(0.004+0.072*dye)).round_ties_even()as u8;
+            }
+        }
+    }
+}

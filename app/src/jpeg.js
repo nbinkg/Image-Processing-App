@@ -1,7 +1,7 @@
 // Independent spatial JPEG simulation. Orthonormal separable 8x8 DCT, optional subsampled chroma.
 // Frequency weights are Raster's, not an extracted encoder table or bitstream.
 import { rand, clamp } from "./core.js";
-const basis = Float64Array.from({ length: 64 }, (_, i) => {
+export const basis = Float64Array.from({ length: 64 }, (_, i) => {
   const u = i >> 3,
     x = i & 7;
   return (

@@ -1,3 +1,5 @@
+import { basis } from "./jpeg.js";
+import { portraDescriptor } from "./tone.js";
 import { starTaps } from "./blur.js";
 // Descriptors live outside the project format. 100 is the shared planar
 // R8UI table; 200+id is a coupled or neighbourhood WASM pass.
@@ -6,7 +8,15 @@ import { retroPalette, retroTile } from "./draw.js";
 import { mappedGrid } from "./accelerate.js";
 import { knownMix } from "./mixStock.js";
 import { mixSampler, scanKey } from "./spatial.js";
-import { rad, rgb, rand, transfer } from "./core.js";
+import {
+  screenTone,
+  keyRadius,
+  core,
+  rad,
+  rgb,
+  rand,
+  transfer,
+} from "./core.js";
 import {
   tone,
   mix,
@@ -57,6 +67,453 @@ export function extension(l, width, height) {
       : null;
   };
   const flags = operatorFlags(l);
+  if (
+    [44, 65].includes(id) &&
+    !l.operatorVersion &&
+    p.Scale > 0 &&
+    ["Fold", "Wave", "Lines", "Glass", "Luma"].includes(p.Map)
+  ) {
+    const mode = ["Fold", "Wave", "Lines", "Glass", "Luma"].indexOf(p.Map);
+    if (id === 65 && (p.Radius < 0 || p.Radius > 128 || p.PreviewTexture))
+      return null;
+    return cpu(
+      "surface",
+      mode,
+      p.Scale,
+      p.Seed,
+      ...(id === 44
+        ? [p.Amount, Math.cos(p.Angle * rad), Math.sin(p.Angle * rad)]
+        : [p.Radius, p.Strength, p.HighlightBoost]),
+      ...transfer(p.MapCurve),
+    );
+  }
+  if (
+    id === 75 &&
+    revision === 2 &&
+    p.Source === "Grain" &&
+    p.Scale > 0 &&
+    p.Zoom > 0 &&
+    p.Channel === "RGB" &&
+    !p.KeyEnabled &&
+    !p.Matte &&
+    p.Low === 0 &&
+    p.UnderLow === 0 &&
+    p.High === 1 &&
+    p.UnderHigh === 1 &&
+    !p.Shoulder
+  ) {
+    const table = transfer(p.MixCurve),
+      k = p.Mix * 255,
+      mode = modes.indexOf(p.InternalBlend);
+    if (mode >= 0 && mode <= 20)
+      return cpu(
+        "grain-plate",
+        p.Scale,
+        p.Seed,
+        p.Zoom,
+        Math.cos(p.Rotation * rad),
+        Math.sin(p.Rotation * rad),
+        +(p.Fit === "Tile"),
+        +(p.Fit === "Fill"),
+        mix(table[Math.floor(k)], table[Math.ceil(k)], k % 1) / 255,
+        mode,
+      );
+  }
+  if (
+    id === 35 &&
+    flags?.tileSignal &&
+    p.Layout === "Tiles" &&
+    !p.MergeCutoff &&
+    !p.Hidden &&
+    !p.HideInvert &&
+    p.Activation === 1 &&
+    !p.Irregularity &&
+    p.Guide !== "Frames" &&
+    [
+      "Plus",
+      "Off",
+      "Cross",
+      "Circle",
+      "Ring",
+      "Square",
+      "Diamond",
+      "Triangle",
+    ].includes(p.Marker) &&
+    (p.Variation === 0 ||
+      (p.TileNoise === 1 &&
+        ["Lightness", "Saturation", "Edges"].includes(p.TransformSource)))
+  ) {
+    const size = Math.min(width, height) / p.Density;
+    return cpu(
+      "uniform-grid",
+      -1,
+      width /
+        Math.max(1, Math.round((width / size) * (1 + Math.min(0, p.Aspect)))),
+      height /
+        Math.max(1, Math.round((height / size) * (1 - Math.max(0, p.Aspect)))),
+      p.TileNoiseSize * height,
+      p.Seed,
+      p.Variation,
+      p.Rotate * rad,
+      p.UVx,
+      p.UVy,
+      p.Scale,
+      p.StretchX,
+      p.StretchY,
+      +p.Wrap,
+      p.Guide === "Off" ? 0 : p.Stroke,
+      ...rgb(p.Color),
+      [
+        "Off",
+        "Plus",
+        "Cross",
+        "Circle",
+        "Ring",
+        "Square",
+        "Diamond",
+        "Triangle",
+      ].indexOf(p.Marker),
+      p.MarkerSize,
+      p.MarkerStroke / 2,
+      ...rgb(p.MarkerColor),
+    );
+  }
+  if (id === 14 && [1, 2].includes(revision) && !flags?.monoTintPower)
+    return cpu(
+      "weighted-gray",
+      p.Red,
+      p.Green,
+      p.Blue,
+      ...rgb(p.Tint),
+      p.Normalize ? p.Red + p.Green + p.Blue || 1 : 1,
+    );
+  if (
+    id === 72 &&
+    !l.operatorVersion &&
+    p.Aspect === 0 &&
+    p.Radius >= 0 &&
+    p.Radius <= 60 &&
+    p.BlurOpacity === 1 &&
+    p.InternalBlend === "Normal"
+  )
+    return cpu("box-gaussian", p.Radius);
+  if (id === 61 && !l.operatorVersion && l.legacy9 && p.Scale > 0)
+    return cpu(
+      "paper-legacy",
+      p.Seed,
+      p.Scale,
+      p.Distortion,
+      p.Contrast,
+      p.Brightness,
+      p.Mode === "White" ? 25 : -40,
+      p.Amount,
+    );
+  if (id === 60 && !flags?.keyScreen && p.Frequency > 0) {
+    const plate = (k) => [
+      Math.cos(rad * p[k + "Angle"]),
+      Math.sin(rad * p[k + "Angle"]),
+      p[k + "OffsetX"],
+      p[k + "OffsetY"],
+      ...rgb(p[k + "Ink"]),
+    ];
+    const settings = [
+      p.Seed,
+      +p.Opaque,
+      p.InkLimit,
+      p.InkMix,
+      p.Ragged,
+      ...rgb(p.Paper),
+    ];
+    if (flags?.screenedKey) {
+      const pitch = height / p.Frequency,
+        line = p.Shape === "Line";
+      const projected =
+        flags.projectedRank && p.Frequency > Math.round(0.15 * height);
+      const { m, table } = projected
+        ? { m: 0, table: [] }
+        : keyRadius(pitch, line);
+      return cpu(
+        "key-screen",
+        -Math.max(0, height / (5 * p.Frequency) - 0.5),
+        ...settings,
+        pitch,
+        +line,
+        ...plate("K"),
+        m,
+        ...screenTone(p, p.KCoverage),
+        ...table,
+      );
+    }
+    if (!flags?.areaScreen && [1, 5].includes(revision)) {
+      const shape = [
+        "Round",
+        "Line",
+        "Square",
+        "Diamond",
+        "Elliptical",
+        "Hatch",
+      ].indexOf(p.Shape);
+      const pitch = Math.min(width, height) / p.Frequency;
+      const stride = 2 * Math.ceil((width + height) / pitch) + 5;
+      if (
+        shape < 0 ||
+        stride * stride * 16 + width * height * 12 > 96 * 1024 * 1024
+      )
+        return null;
+      return cpu(
+        "cell-screen",
+        0,
+        ...settings,
+        pitch,
+        shape,
+        p.Black,
+        p.Gain,
+        stride,
+        ...["C", "M", "Y", "K"].flatMap((k, i) =>
+          p[k] ? [i, ...plate(k), p[k + "Coverage"]] : [],
+        ),
+      );
+    }
+  }
+  if (id === 20 && flags?.portraGrain && revision === 2 && p.Width > 0) {
+    const desc = portraDescriptor(width, height, p);
+    if ((desc.length - 266) * width * 12 > 64 * 1024 * 1024) return null;
+    return cpu("portra", ...desc);
+  }
+  if (
+    id === 52 &&
+    flags?.cameraPlane &&
+    p.TLX === 0 &&
+    p.TLY === 0 &&
+    p.TRX === 1 &&
+    p.TRY === 0 &&
+    p.BRX === 1 &&
+    p.BRY === 1 &&
+    p.BLX === 0 &&
+    p.BLY === 1
+  ) {
+    const unit = Math.min(width, height) / 2,
+      ax = p.RotateX * rad,
+      ay = p.RotateY * rad,
+      az = p.RotateZ * rad;
+    return cpu(
+      "camera-plane",
+      Math.cos(ax),
+      Math.cos(ay),
+      Math.tan(ax),
+      Math.tan(ay),
+      Math.tan((p.FOV * rad) / 2) / unit,
+      Math.cos(az),
+      Math.sin(az),
+      unit * Math.exp(-p.CameraZoom),
+      p.CameraX,
+      p.CameraY,
+      p.TiltX,
+      p.TiltY,
+      p.Shear,
+      p.BackgroundAlpha,
+      ...rgb(p.Background),
+      +p.DepthKey,
+      p.DepthValue,
+      p.DepthRange,
+      +p.DepthInvert,
+    );
+  }
+  if (
+    id === 49 &&
+    flags?.orientedArchive &&
+    p.Scale > 0 &&
+    p.Scale < 1 &&
+    !p.Axes &&
+    !p.Rotation &&
+    !p.Mirror &&
+    p.BackgroundAlpha === 1 &&
+    [p.CenterX, p.CenterY, p.InputX, p.InputY].every((x) => x === 0.5)
+  )
+    return cpu("archive-plane", p.Scale, ...rgb(p.Background));
+  if (id === 36 && !l.operatorVersion && p.Block > 0) {
+    const target = ["Both", "Luma", "Chroma"].indexOf(p.Target);
+    if (target < 0) return null;
+    return cpu(
+      "dct",
+      p.Sampling === "4:2:0" ? 2 : 1,
+      p.Block,
+      target,
+      p.QuantDamage,
+      p.QPosition,
+      p.QValue,
+      p.Mismatch,
+      +p.Dequantize,
+      p.ACGain,
+      p.Seed,
+      p.Corruption,
+      +p.InverseDCT,
+      p.DropBlocks,
+      +p.ToRGB,
+      ...basis,
+      ...Array.from(
+        { length: 64 },
+        (_, j) => +(Math.hypot(j & 7, j >> 3) > (1 - p.DetailLoss) * 10),
+      ),
+      ...[1.2, 2.3].flatMap((f) =>
+        Array.from(
+          { length: 64 },
+          (_, j) =>
+            1 +
+            Math.round(
+              p.Compression ** 2 * (5 + f * ((j & 7) ** 2 + (j >> 3) ** 2)),
+            ),
+        ),
+      ),
+    );
+  }
+  if (
+    id === 2 &&
+    [1, 2].includes(revision) &&
+    p.Interpolation === "Legacy" &&
+    p.ApplyMode === "Normal"
+  ) {
+    const bytes = core(id, ramp, 256, 1, p);
+    return {
+      id,
+      revision,
+      code: 100,
+      variant: "legacy-curve-table",
+      values: Float64Array.from(
+        { length: 768 },
+        (_, i) => bytes[4 * (i % 256) + (i >> 8)],
+      ),
+    };
+  }
+  if (
+    id === 3 &&
+    revision === 2 &&
+    !p.ShowClipping &&
+    !p.Reinhard &&
+    p.GamutMapping > 0
+  )
+    return cpu(
+      "mapped-exposure",
+      2 ** (p.Exposure / p.Gamma),
+      p.GamutMapping,
+      +!!flags?.halfUpExposure,
+    );
+  if (
+    id === 19 &&
+    revision === 3 &&
+    flags?.nonnegativeScreen &&
+    ["Screen", "Add", "Lighten"].includes(p.Composite) &&
+    p.Radius >= 0 &&
+    p.GlobalDiffusion >= 0
+  )
+    return cpu(
+      "halation",
+      p.Threshold,
+      p.Knee * 100,
+      p.Boost,
+      p.Radius,
+      p.GlobalDiffusion,
+      p.BackgroundGain,
+      p.Intensity,
+      p.Spread,
+      p.Compensation,
+      ["Screen", "Add", "Lighten"].indexOf(p.Composite),
+      +(p.Tonemapper === "Soft shoulder"),
+      ...rgb(p.Color),
+    );
+  if (
+    id === 72 &&
+    flags?.gaussianSigma &&
+    !["Normal", "Screen"].includes(p.InternalBlend)
+  ) {
+    const mode = modes.indexOf(p.InternalBlend);
+    const axis = Math.exp(p.Aspect);
+    if (
+      mode < 0 ||
+      mode > 20 ||
+      width * height * 2.75 * p.Radius * (axis + 1 / axis) > 1e9
+    )
+      return null;
+    return cpu("sigma-blend", p.Radius, p.Aspect, p.BlurOpacity, mode);
+  }
+  if (
+    id === 34 &&
+    l.operatorVersion === undefined &&
+    !p.PatchAmount &&
+    p.ColorMode === "Original" &&
+    !p.StripeMix &&
+    !p.Breaks &&
+    p.CellSize === 1 &&
+    p.CellWidth === 1 &&
+    p.MaskBy === "Brightness" &&
+    p.SortBy === "Brightness"
+  ) {
+    const c = Math.cos(p.Angle * rad),
+      s = Math.sin(p.Angle * rad),
+      row = Math.abs(c) >= Math.abs(s);
+    return cpu(
+      "sort",
+      +row,
+      row ? s / c : c / s,
+      p.Low,
+      p.High,
+      +p.Invert,
+      Math.sign(row ? c : s) * (p.Reverse ? -1 : 1),
+      p.Segment,
+    );
+  }
+  if (
+    (id === 63 || (id === 49 && !p.Axes)) &&
+    l.operatorVersion === undefined &&
+    p.Scale > 0
+  ) {
+    const a = p.Rotation * rad * (id === 63 ? 2 * rand(1, 1, p.Seed) - 1 : 1);
+    const dx =
+      id === 63
+        ? [
+            p.Pan * Math.sin(p.Phase * rad),
+            p.Pan * (Math.cos(p.Phase * rad) - 1),
+            p.TiltX,
+            p.TiltY,
+            p.Pan * (rand(2, 0, p.Seed) * 2 - 1),
+            p.Pan * (rand(3, 0, p.Seed) * 2 - 1),
+          ]
+        : [...rgb(p.Background), p.BackgroundAlpha, +p.Transparent, 0];
+    return cpu(
+      "affine",
+      (p.CenterX ?? 0.5) * width,
+      (p.CenterY ?? 0.5) * height,
+      Math.cos(a),
+      Math.sin(a),
+      p.Scale,
+      p.Mirror ? -1 : 1,
+      (p.InputX ?? 0.5) * width,
+      (p.InputY ?? 0.5) * height,
+      ...dx,
+    );
+  }
+  if (
+    id === 25 &&
+    l.archived &&
+    l.operatorVersion === undefined &&
+    !p.Transparent &&
+    p.Transparency === 0 &&
+    p.Shape === "Ellipse" &&
+    p.Composite === "Normal"
+  )
+    return cpu(
+      "archive-vignette",
+      p.CenterX,
+      p.CenterY,
+      Math.cos(p.Angle * rad),
+      Math.sin(p.Angle * rad),
+      p.Aspect,
+      p.Strength,
+      p.Radius,
+      p.Softness,
+      p.Dither,
+      ...rgb(p.Color),
+    );
   if (
     id === 0 &&
     revision === 5 &&
@@ -285,13 +742,13 @@ export function extension(l, width, height) {
       ...shape,
     );
   }
-  if (id === 40 && flags?.axisStretch) {
+  if (id === 40 && (flags?.axisStretch || (l.archived && !l.operatorVersion))) {
     const cx = width * p.CenterX - 0.5,
       cy = height * p.CenterY - 0.5;
     const x = p.Distance * Math.cos(p.Angle * rad),
       y = p.Distance * Math.sin(p.Angle * rad);
     const h = 0.1 * Math.exp(p.Stretch),
-      v = 0.1 * Math.exp(-p.Stretch);
+      v = flags?.axisStretch ? 0.1 * Math.exp(-p.Stretch) : h;
     return cpu(
       "axis-stretch",
       cx,
@@ -324,6 +781,62 @@ export function extension(l, width, height) {
         ...grid.ink,
         ...grid.shifts.flat(),
       );
+    if (
+      ["Random", "Mapped"].includes(p.Layout) &&
+      !p.Hidden &&
+      !p.HideInvert &&
+      p.Activation === 1 &&
+      !p.Rotate &&
+      !p.Variation &&
+      p.TransformSource === "Random" &&
+      p.NoiseSize === 1 &&
+      ["Cross", "Off"].includes(p.Marker) &&
+      (!p.MergeCutoff || p.MergeSource === "Lightness") &&
+      p.MergeDepth <= 12
+    ) {
+      const size = Math.min(width, height) / p.Density;
+      const dx = size * (1 + Math.max(0, -p.Aspect) * (width / size - 1));
+      const dy = size * (1 + Math.max(0, p.Aspect) * (height / size - 1));
+      if (
+        dx < 1 ||
+        dy < 1 ||
+        (p.MergeCutoff &&
+          (Math.ceil(width / dx) + 3) * (Math.ceil(height / dy) + 3) > 262144)
+      )
+        return null;
+      const offsets =
+        p.Layout === "Mapped"
+          ? p.Offsets.trim()
+              .split(/ +/)
+              .flatMap((pair) => pair.split(",").map(Number))
+          : [];
+      if (offsets.length % 2 || offsets.length > 8192) return null;
+      return cpu(
+        "grid-cells",
+        0,
+        dx,
+        dy,
+        p.Irregularity,
+        p.Seed,
+        p.Layout === "Mapped" ? 0 : p.Seed,
+        p.MergeCutoff,
+        +p.MergeInvert,
+        p.MergeDepth,
+        p.Scale,
+        p.StretchX,
+        p.StretchY,
+        p.UVx,
+        p.UVy,
+        +p.Wrap,
+        p.ShowVisible && p.Guide !== "Off"
+          ? p.Stroke + (p.Guide === "Frames" ? p.Gap : 0)
+          : -1,
+        p.ShowVisible && p.Marker === "Cross" ? p.MarkerSize : -1,
+        ...rgb(p.Color),
+        ...rgb(p.MarkerColor),
+        ...offsets,
+      );
+    }
   }
   if (id === 70 && revision === 2 && p.Samples <= 128)
     return cpu(
@@ -355,7 +868,7 @@ export function extension(l, width, height) {
       fine,
       p.Crystals,
       p.Amount,
-      p.RelativeScale ? Math.min(1, size) : 1,
+      !l.legacy9 && p.RelativeScale ? Math.min(1, size) : 1,
       p.Shadows,
       p.Mids,
       p.Highlights,

@@ -1524,6 +1524,27 @@ export function scanKey(key, { Tolerance, Softness, Despill }) {
     return f * f * (3 - 2 * f);
   };
 }
+export function risoPlates(w,h,p){const normalized=!p.legacy9 && p.NormalizedRegistration;
+    return ["A", "B", "C", "D"].flatMap((q, j) => {
+      if (!p["Enable" + q] || !(p.Solo === "All" || p.Solo === q)) return [];
+      const offset = q === "B" ? "" : q;
+      return [
+        {
+          q,
+          weights: Object.fromEntries(
+            ["Red", "Green", "Blue", "Yellow", "Cyan", "Magenta"].map((k) => [
+              k,
+              p[q + k],
+            ]),
+          ),
+          dx: p["Shift" + offset + "X"] * (normalized ? w : 1),
+          dy: p["Shift" + offset + "Y"] * (normalized ? h : 1),
+          ink: rgb(p["Ink"+q]),
+          seed: p.Seed + Math.max(0, j - 1),
+        },
+      ];
+    });
+}
 export function print(id, d, w, h, p, base, assets, blend) {
   if (
     id === 61 &&
@@ -1682,29 +1703,10 @@ export function print(id, d, w, h, p, base, assets, blend) {
   };
 
   if (id === 58) {
-    const normalized = !p.legacy9 && p.NormalizedRegistration;
     const pitch = p.legacy9
       ? p.GrainSize
       : (p.GrainSize * p.GrainScale * Math.min(w, h)) / 256;
-    const plates = ["A", "B", "C", "D"].flatMap((q, j) => {
-      if (!p["Enable" + q] || !(p.Solo === "All" || p.Solo === q)) return [];
-      const offset = q === "B" ? "" : q;
-      return [
-        {
-          q,
-          weights: Object.fromEntries(
-            ["Red", "Green", "Blue", "Yellow", "Cyan", "Magenta"].map((k) => [
-              k,
-              p[q + k],
-            ]),
-          ),
-          dx: p["Shift" + offset + "X"] * (normalized ? w : 1),
-          dy: p["Shift" + offset + "Y"] * (normalized ? h : 1),
-          ink: [ia, ib, ic, inkD][j],
-          seed: p.Seed + Math.max(0, j - 1),
-        },
-      ];
-    });
+    const plates=risoPlates(w,h,p);
     // CAP120. Registration moves the input sample before hue separation.
     // The grain-free ramp spans both ends of the ink scatter interval.
     // Lag on the same flat patch is invariant to the canvas dimensions.
@@ -2211,9 +2213,8 @@ export function print(id, d, w, h, p, base, assets, blend) {
 // A finite projected glass surface. The polygon support and its inward
 // normals share a local coordinate frame. Tilt changes path length as well
 // as the silhouette. This is an independent thin-lens approximation.
-function glass(d, w, h, p, progress) {
-  const out = d.slice(),
-    scale = Math.min(w, h) * p.Scale * 0.5,
+export function glassSettings(w,h,p){
+  const scale = Math.min(w, h) * p.Scale * 0.5,
     cx = (w - 1 + p.CenterX * w) / 2,
     cy = (h - 1 - p.CenterY * h) / 2,
     roll = rad * p.Spin,
@@ -2247,6 +2248,10 @@ function glass(d, w, h, p, progress) {
         1 - p.Irregularity * rand(j, 1, p.Seed) * 0.42,
       ];
     });
+  return {scale,cx,cy,roll,cs,sn,tx,ty,sx,sy,pitch,refract,spread,blurRadius,taps,aperture,cut};
+}
+function glass(d,w,h,p,progress){
+  const out=d.slice(),{scale,cx,cy,roll,cs,sn,tx,ty,sx,sy,pitch,refract,spread,blurRadius,taps,aperture,cut}=glassSettings(w,h,p);
   // Opaque neighbours reduce channelAt's alpha interpolation to the
   // original sample. Keep the same bilinear order and every aperture tap.
   let opaque = true;

@@ -730,16 +730,11 @@ function correlatedNoise(d, w, p) {
 // CAP125. Independent statistical approximation of the archived stock.
 // Adjacent luma correlation ~.66 at both 256 and 512. Use the existing
 // variance-normalized row filter with three correlated dye channels.
-function portraGrain(d, w, h, p) {
-  const out = d.slice();
-  if (!p.Amount) return out;
+export function portraParameters(w,h,p) {
   const format =
     { "8 mm": 2.4, "16 mm": 1.6, "35 mm": 0.75, 120: 0.45 }[p.Format] ?? 1;
   const size = p.Size * format * (p.RelativeScale ? Math.min(w, h) / 512 : 1);
   const sigma = Math.max(0.3, 0.8 * size);
-  const green = grainRows(w, sigma, p.Seed);
-  const red = p.Chroma ? grainRows(w, sigma, p.Seed + 1) : null;
-  const blue = p.Chroma ? grainRows(w, sigma, p.Seed + 2) : null;
   // At Chroma .2 the normalized RG, GB and RB correlations on
   // non-clipping color patches were .67, .70 and .56 respectively.
   const rg = 0.67 ** (p.Chroma / 0.2),
@@ -762,6 +757,20 @@ function portraGrain(d, w, h, p) {
       (1 - p.Midtones + p.Midtones * shape) / (0.3 + 0.7 * 4 * t * (1 - t));
     return p.Amount * zone * mid;
   });
+  return {sigma,rg,gb,rMix,bMix,gain};
+}
+export function portraDescriptor(w,h,p) {
+  const {sigma,rg,gb,rMix,bMix,gain}=portraParameters(w,h,p);
+  return [p.Seed,p.Crystals,rg,gb,rMix,bMix,p.Red,p.Green,p.Blue,Math.min(1,p.Chroma/.2)*.25+1,
+    ...gain,...noiseKernel(sigma)];
+}
+function portraGrain(d, w, h, p) {
+  const out = d.slice();
+  if (!p.Amount) return out;
+  const {sigma,rg,gb,rMix,bMix,gain}=portraParameters(w,h,p);
+  const green = grainRows(w, sigma, p.Seed);
+  const red = p.Chroma ? grainRows(w, sigma, p.Seed + 1) : null;
+  const blue = p.Chroma ? grainRows(w, sigma, p.Seed + 2) : null;
   // The residual is proportional to distance from the nearest clipping
   // endpoint per channel (an Overlay-like transfer in encoded values).
   const dye = (v, n, s) =>

@@ -604,9 +604,8 @@ function soften(d, w, h, p) {
 
 // The focal mask sets the travel of the samples, not the opacity of a
 // pre-blurred frame. Keep the image-space Y convention at this boundary.
-function lensDisc(d,w,h,p,progress) {
-  if (!p.Strength && !p.PreviewFocus && !p.PreviewAperture) return d;
-  const side=h, size=side*p.Radius, out=d.slice();
+function pupilGeometry(h,p) {
+  const side=h, size=side*p.Radius;
   const c=Math.cos(rad*p.Rotation), s=Math.sin(rad*p.Rotation), scale=Math.sqrt(1+p.Aspect);
   const arc=2*Math.PI/p.Blades, rot=rad*p.BladeRotation, stretch=p.Anamorphic;
   const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
@@ -625,6 +624,17 @@ function lensDisc(d,w,h,p,progress) {
     const weight=transmission(rho);
     if(weight)taps.push(Math.cos(angle-rot)*radius*stretch,Math.sin(angle-rot)*radius/stretch,weight);
   }
+  return {side,size,c,s,scale,rot,stretch,ease,boundary,taps};
+}
+export function lensSettings(w,h,p) {
+  const {size,c,s,scale,taps}=pupilGeometry(h,p);
+  return Float64Array.of(w,h,size,c,s,scale,w*p.CenterX,h*p.CenterY,p.Feather,+p.InvertMask,
+    p.Focus==="Band"?1:p.Focus==="Rectangle"?2:0,...light,...taps);
+}
+function lensDisc(d,w,h,p,progress) {
+  if (!p.Strength && !p.PreviewFocus && !p.PreviewAperture) return d;
+  const {side,size,c,s,scale,rot,stretch,ease,boundary,taps}=pupilGeometry(h,p);
+  const out=d.slice();
   const sum=new Float64Array(3), norm=new Float64Array(3);
   for(let y=0,i=0;y<h;y++){
     if(!(y%4))progress?.(y,h,66);

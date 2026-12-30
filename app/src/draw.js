@@ -711,7 +711,7 @@ function keyDistance(r, g, b, key, space) {
     510;
   return Math.hypot(2 * Math.min(h, 1 - h), light) / Math.SQRT2;
 }
-export function draw(id, d, w, h, p, base, assets) {
+export function draw(id, d, w, h, p, base, assets, plan = null) {
   const canvas = new OffscreenCanvas(w, h),
     c = canvas.getContext("2d");
   if (id !== 73 && id !== 74) {
@@ -748,7 +748,7 @@ export function draw(id, d, w, h, p, base, assets) {
     const stride = Math.max(2, Math.ceil(Math.max(w, h) / 512)),
       nx = Math.ceil(w / stride),
       ny = Math.ceil(h / stride),
-      bits = new Uint8Array(nx * ny),
+      bits = new Uint8Array(plan ? 0 : nx * ny),
       key = rgb(p.Key);
     for (let j = 0; j < bits.length; j++) {
       let i = ((j % nx) + ((j / nx) | 0) * w) * stride * 4;
@@ -767,13 +767,15 @@ export function draw(id, d, w, h, p, base, assets) {
     }
     c.lineWidth = p.Stroke;
     c.strokeStyle = c.fillStyle = p.Color;
-    for (let j = 0; j < bits.length; j++)
-      if (bits[j]) {
+    for (let j = 0; j < (plan?(plan.length-1)/4:bits.length); j++)
+      if (plan || bits[j]) {
         let list = [j],
           l = nx,
           t = ny,
           r = 0,
           b = 0;
+        if(plan)[l,t,r,b]=plan.subarray(1+j*4,5+j*4);
+        else {
         bits[j] = 0;
         for (let q of list) {
           let x = q % nx,
@@ -793,7 +795,8 @@ export function draw(id, d, w, h, p, base, assets) {
               list.push(z);
             }
         }
-        if (list.length >= p.Minimum) {
+        }
+        if (plan || list.length >= p.Minimum) {
           if (p.Box === "Circle") {
             c.beginPath();
             c.arc(
@@ -910,10 +913,11 @@ export function draw(id, d, w, h, p, base, assets) {
     c.font = "bold " + step + "px monospace";
     c.textBaseline = "middle";
     c.textAlign = "center";
+    let slot=0;
     for (let y = 0; y < h; y += step)
-      for (let x = 0; x < w; x += stepX) {
+      for (let x = 0; x < w; x += stepX,slot++) {
         let i = (y * w + x) * 4,
-          t = lum(d, i) / 255;
+          t = plan ? 0 : lum(d, i) / 255;
         c.fillStyle = p.Original
           ? "rgb(" + d[i] + "," + d[i + 1] + "," + d[i + 2] + ")"
           : p.Ink;
@@ -921,7 +925,7 @@ export function draw(id, d, w, h, p, base, assets) {
           let chars = p.Glyphs || " .#";
           c.fillText(
             chars[
-              Math.round(
+              plan ? plan[slot] : Math.round(
                 clamp(
                   mix(0.5, p.Invert ? 1 - t : t, p.Contrast) +
                     0.5 -
@@ -935,6 +939,10 @@ export function draw(id, d, w, h, p, base, assets) {
           );
           continue;
         }
+        let u,v,r;
+        if(plan){
+          u=plan[4*slot]; v=plan[4*slot+1]; r=plan[4*slot+2];
+        }else{
         if (
           !d[i + 3] ||
           (key
@@ -943,7 +951,7 @@ export function draw(id, d, w, h, p, base, assets) {
             : t > p.Threshold)
         )
           continue;
-        let u = x + step * (0.5 + (rand(x, y, p.Seed) - 0.5) * p.Spread),
+        u = x + step * (0.5 + (rand(x, y, p.Seed) - 0.5) * p.Spread),
           v = y + step * (0.5 + (rand(y, x, p.Seed + 1) - 0.5) * p.Spread),
           r =
             step *
@@ -955,6 +963,7 @@ export function draw(id, d, w, h, p, base, assets) {
               : p.SizeMode === "Fixed"
                 ? 1
                 : Math.sqrt(1 - t));
+        }
         if (!r) continue;
         c.beginPath();
         if (sprite) {
@@ -968,7 +977,7 @@ export function draw(id, d, w, h, p, base, assets) {
         const shape =
           p.Shape === "Mix"
             ? ["Circle", "Star", "Square", "Crescent"][
-                Math.floor(rand(x, y, p.Seed + 9) * 4)
+                plan ? plan[4*slot+3] : Math.floor(rand(x, y, p.Seed + 9) * 4)
               ]
             : p.Shape;
         if (shape === "Crescent") {
@@ -1080,6 +1089,12 @@ export function threshold(pattern, x, y, q) {
 // the same transfer/periodic coefficients as bitmap(), never a rendered field.
 export function cellParameters(p, data, w, h) {
   if (!p.dither5 || ![1,2,4,8].includes(p.Scale) || p.Raster43) return null;
+  if(p.Distance==="Luma"&&p.Palette==="Custom"&&p.Pattern==="Bayer"){
+    const palette=staticPalette(p);
+    const inks=palette.map(rgb).sort(byLuma);
+    const values=[w,h,p.Scale,1/p.Gamma,+p.Invert,...bayer.map(v=>(((v+.5)/16-.5)*p.Strength)/inks.length),...inks.flat()];
+    if(inks.length>=2&&values.every(Number.isFinite))return {values,palette,code:230,variant:"luma-bayer",wasmOnly:true};
+  }
   const metric=["RGB","Perceptual","OKLab"].indexOf(p.Distance);
   if(metric<0) return null;
   let palette;

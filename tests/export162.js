@@ -10,7 +10,8 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
-const finish184 = process.argv.includes("--finish184");
+const finish185 = process.argv.includes("--finish185");
+const finish184 = finish185 || process.argv.includes("--finish184");
 const migration184 = finish184 || process.argv.includes("--migration184");
 const group183 = migration184 || process.argv.includes("--group183");
 const group182 = group183 || process.argv.includes("--group182");
@@ -127,7 +128,7 @@ const solo = adjust174 ? tones : (stock173 ? ["s108252eb76d4"] : stock172 ? ["se
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
-const consumers = finish184 ? ["fight club","torn photo","chromatic light streaks","y2k flash","polaroid 600","echo"] : migration184 ? ["faded copy","pastel","polaroid 600","teal and peach","gameboy camera","echo"] : group181 ? ["faded copy","gameboy camera","riso print","line halftone","tile shift","screen dof"] : spatial180 ? ["chromatic light streaks","cyberpunk","y2k ghost glow","screen dof","riso print","torn photo"] : tone178 ? ["fight club","torn photo","heatwave"] : tone177 ? ["twilight","a kind of blue","washed green"] : tone176 ? ["y2k street","kitsch","thermal camera"] : tone175 ? ["thermal camera","cyberpunk","emboss dirt"] : adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
+const consumers = finish185 ? ["fight club","torn photo","chromatic light streaks","y2k flash","polaroid 600","echo","bridglanddamnman","screen dof","riso print","shift","grunge","thermal scan"] : finish184 ? ["fight club","torn photo","chromatic light streaks","y2k flash","polaroid 600","echo"] : migration184 ? ["faded copy","pastel","polaroid 600","teal and peach","gameboy camera","echo"] : group181 ? ["faded copy","gameboy camera","riso print","line halftone","tile shift","screen dof"] : spatial180 ? ["chromatic light streaks","cyberpunk","y2k ghost glow","screen dof","riso print","torn photo"] : tone178 ? ["fight club","torn photo","heatwave"] : tone177 ? ["twilight","a kind of blue","washed green"] : tone176 ? ["y2k street","kitsch","thermal camera"] : tone175 ? ["thermal camera","cyberpunk","emboss dirt"] : adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
   "riso print",
   "polaroid transfer",
   "scribble",
@@ -178,7 +179,7 @@ const mixed = finish184 ? [layer(8),layer(0,{Exposure:0.5,Strength:0.5}),layer(1
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = finish184 ? ".private/cap184/final/" : migration184 ? ".private/cap184/" : group183 ? ".private/cap183/" : group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = finish185 ? ".private/cap185/final/" : finish184 ? ".private/cap184/final/" : migration184 ? ".private/cap184/" : group183 ? ".private/cap183/" : group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -250,7 +251,7 @@ try {
         ? ["js", "wasm", "webgl2"][Math.max(i - firstMixed, 0)]
         : "js";
       if (migration184 || backend !== "js") {
-        await page.goto(url + "?rasterBackend=" + backend);
+        await page.goto(finish185 && backend === "auto" ? url : url + "?rasterBackend=" + backend);
         await ready();
       }
       const f = !migration184 && group181 && i === 4 ? ".private/capture/group181-lockPhoto/raster-holdout.png" : spatial180 && i < solo.length
@@ -279,7 +280,7 @@ try {
               ? solo[i]
               : i < firstMixed
                 ? catalog.find(
-                    (r) => r.ref === "preset:" + consumers[i - solo.length],
+                    (r) => r.ref === (consumers[i-solo.length]==="bridglanddamnman"?"raster:":"preset:") + consumers[i - solo.length],
                   ).node
                 : null
             : catalog.find(

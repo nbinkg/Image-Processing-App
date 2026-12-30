@@ -167,7 +167,9 @@ const catchIt =
     }
   };
 const offline = globalThis.__RASTER_OFFLINE__;
-const backend = new URLSearchParams(location.search).get("rasterBackend") || undefined;
+// Select the verified route per segment. The explicit js URL remains the
+// reference path and the project format never contains a backend choice.
+const backend = new URLSearchParams(location.search).get("rasterBackend") || "auto";
 const worker = () =>
   offline
     ? new Worker(offline.worker)

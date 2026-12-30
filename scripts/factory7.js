@@ -9,6 +9,7 @@ import { resolveFactory, recipes } from "../app/src/recipes.js";
 import { specs, inactive, visible } from "../app/src/spec.js";
 import { layer, graph, pack, unpack } from "../app/src/graph.js";
 import { render } from "../app/src/render.js";
+import { wheelHex } from "../app/src/tone.js";
 import { stocks } from "../app/src/film.js";
 import book from "../app/src/recipe-settings.json" with { type: "json" };
 globalThis.OffscreenCanvas = createCanvas;
@@ -134,6 +135,7 @@ for (const { ref, id } of [...specs, ...recipes]) {
         // resolveFactory already validated the revision and bounds. These
         // serialized parameters have no inspector visibility predicate.
         const internal = {
+          0: ["Wheels"],
           24: ["ToneIndex", "UnresolvedTone"],
           44: ["MapBlur", "MapAxis"],
           49: ["Sampling"],
@@ -157,8 +159,20 @@ for (const { ref, id } of [...specs, ...recipes]) {
           else assert.equal(position, high ? 1 : 0);
           assert.ok(Number.isFinite(f.value) && f.value >= 0 && f.value <= 0.5);
         }
+        if (k === "Wheels") {
+          assert.equal(l.operatorVersion, 5);
+          assert.equal(f.source, "CAP179_PANEL_POLAR");
+          assert.ok(f.value && !Array.isArray(f.value) && Object.keys(f.value).length);
+          for (const [name, pair] of Object.entries(f.value)) {
+            assert.equal(specs[0].controls[name]?.type, "color");
+            assert.ok(Array.isArray(pair) && pair.length === 2 && pair.every(Number.isFinite));
+            const [angle, radius] = pair;
+            assert.ok(angle >= 0 && angle <= 360 && radius >= 0 && radius <= 1);
+            assert.equal(wheelHex(angle, radius), l.params[name], t.slot + " / " + name);
+          }
+        }
         if (k === "Sampling") {
-          assert.ok(l.archived && l.operatorVersion === 2);
+          assert.ok(l.archived && [2, 3].includes(l.operatorVersion));
           assert.equal(f.value, "Bilinear");
         }
         if (k === "RadiusBasis") {

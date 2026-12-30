@@ -314,3 +314,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP184 · QA_PENDING
 
 [Measured backend coverage](../../qa/v101/capture184.md). Opt-in auto selects WebGL2, WASM, then JS. M3 Max Chrome Worker matched all 144 preset graphs on the measured fixture. 158 GPU, 479 WASM and 142 JS operator calls. Frozen CAP183 reopen comparison passed 145 cases. Verified 89 texture bindings, context loss recovery and 10 paired web/offline PNG downloads on the final build. CI 90 Dither dispatch reproduced and corrected locally. Hosted candidate and full release gate pending. JS remains default.
+
+## CAP185 · Local default · Hosted CI pending
+
+[Backend and integration proof](../../qa/v101/capture185.md). Auto is the web/offline default. The Chrome Worker cohort had 161 WebGL2 and 599 WASM calls, 17 WASM layout plus Canvas calls, and two Text calls on Canvas. Unknown revisions and unsupported inputs can still reach JS. 10 Rust tests, 392 Node tests and local workflow checks passed. The production source and artifacts stayed fixed across the resumed batches. The legacy draft test changed after the two holdouts. CI 91 failed on the prior commit. Hosted candidate pending.

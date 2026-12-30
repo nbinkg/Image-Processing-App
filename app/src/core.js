@@ -306,7 +306,7 @@ function keyScreen(src, out, w, h, p, q, paper, pitch, rank) {
 // CAP182. An isolated key plate is centred half a cell from the origin.
 // Invert the area of a distance ramp over the unit cell once per tone.
 // This keeps the dot footprint continuous at the white and solid endpoints.
-function keyRadius(pitch, line) {
+export function keyRadius(pitch, line) {
   const m = pitch / Math.SQRT2 / (line ? 2 : 1);
   const table = new Float32Array(257);
   const reach = line ? 1 : Math.SQRT1_2;
@@ -352,6 +352,14 @@ function projectedInk(d, line, footprint, area) {
   const lo = clamp(rank - spread), hi = clamp(rank + spread);
   return hi > lo ? clamp((area - lo) / (hi - lo)) : Number(area > rank);
 }
+export function screenTone(p,coverage){
+  return Array.from({length:256},(_,v)=>{
+    const g=1-v/255;
+    const k=g**(1.3-.7*p.Black+(.04-.12*p.Black**4)*(1-g));
+    const t=k*k*(3-2*k);
+    return clamp((t+4*p.Gain*t*(1-t))*coverage);
+  });
+}
 function screenedKey(src,out,w,h,p,q,paper,pitch) {
   const line = p.Shape === "Line";
   const projected = p.projectedRank && p.Frequency > Math.round(.15 * h);
@@ -362,12 +370,7 @@ function screenedKey(src,out,w,h,p,q,paper,pitch) {
   const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
   const encode=v=>255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055);
   const opacity=p.InkMix**2,grain=Math.max(1,pitch/8);
-  const tone=Array.from({length:256},(_,v)=>{
-    const g=1-v/255;
-    const k=g**(1.3-.7*p.Black+(.04-.12*p.Black**4)*(1-g));
-    const t=k*k*(3-2*k);
-    return clamp((t+4*p.Gain*t*(1-t))*q.coverage);
-  });
+  const tone=screenTone(p,q.coverage);
   for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){
     const X=x+.5-q.ox,Y=y+.5-q.oy;
     const u=(X*q.c+Y*q.s)/pitch, v=(Y*q.c-X*q.s)/pitch;

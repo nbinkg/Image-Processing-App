@@ -23,6 +23,13 @@ pub fn cpu(data: &mut [u8], chain: &[f64], field: &[u8], gates: &[u8]) -> Result
         let n = header[1] as usize;
         rest = &rest[2..];
         let (args, next) = rest.split_at_checked(n).ok_or("descriptor length")?;
+        if header[0] == 258. {
+            if !raster_core::batch::riso(data, args, field, gates) {
+                return Err("invalid registered plates".into());
+            }
+            rest = next;
+            continue;
+        }
         if header[0] >= 200. {
             if !raster_core::batch::apply(header[0] as u32 - 200, data, args) {
                 return Err("invalid batch descriptor".into());
@@ -450,4 +457,18 @@ pub fn disc(
 #[wasm_bindgen]
 pub fn paper(data: &mut [u8], field: &[f64], settings: &[f64]) -> bool {
     raster_core::batch::paper(data, field, settings)
+}
+
+#[wasm_bindgen]
+pub fn prism(data: &mut [u8], settings: &[f64], progress: Option<js_sys::Function>) -> bool {
+    raster_core::batch::prism(data, settings, |y| {
+        if let Some(f) = &progress {
+            let _ = f.call1(&JsValue::NULL, &JsValue::from_f64(y as f64));
+        }
+    })
+}
+
+#[wasm_bindgen]
+pub fn layout(data: &[u8], parameters: &[f64]) -> Vec<f64> {
+    raster_core::batch::layout(data, parameters)
 }
