@@ -5,7 +5,7 @@ title: Raster Still
 status: verification
 owner: Codex
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-30
 ---
 # Still · Editable render
 ## Outcome and authority
@@ -13,7 +13,7 @@ updated: 2026-12-23
 ## Scope, states and input
 [Flow](../../../design/FLOW_AND_SCREEN_SPEC.md) và [design](../../../design/DESIGN_SYSTEM.md). Không có UI cũ hoặc control tùy biến bắt buộc. Soi mask và ảnh 1:1, dùng số thay cho kéo. Hủy job cũ khi thay đổi. Mục tiêu 512² phản hồi trong 500 ms sau ngừng kéo với hai preset ưu tiên.
 ## Data
-[Architecture](../../../engineering/ARCHITECTURE.md). Chỉ app, scripts, tests, samples, qa, docs và cấu hình local. Không sửa handoff. Không có dependency production từ xa.
+[Architecture](../../../engineering/ARCHITECTURE.md). Chỉ app, scripts, tests, samples, qa, docs và cấu hình local. Đồng bộ handoff theo yêu cầu bảo trì. Không có dependency production từ xa.
 ## Execution gates and acceptance
 |Gate|Proof|State at admission|
 |---|---|---|
@@ -451,3 +451,10 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP186 · Adaptive execution · Local parity verified
 
 [Renderer evidence](../../../../qa/v101/capture186.md) · [Ledger](../../../../qa/v101/ledger186.json). CAP185 exact across 145 reopen graphs, 89 isolated texture slots and 144 Worker presets. Real web/offline exports matched the reference at 4K and 6000×4000 for point and masked mixed graphs. A forced second-slab failure recovered in WASM. The local workflow passed after correcting transparent Threshold classification. Some graph orchestration, preparation, drawing and compatibility remain in JS. Second-device and hosted validation remain open.
+
+
+## Engineering Hardening · 2026-12-30
+
+[Evidence](../../../../qa/v101/hardening.md). Baseline 28828d1 and CAP186. Crop during decode, repeated 4K/24 MP media changes, history, batch ZIP and cancellation verified. One candidate per workflow with checksum validation and separate regression, unit and release gates. Fixed-source M3 Max comparisons cover 1080p, 4K and 24 MP, unavailable WebGL2, tile failure, recovery and 144 Worker presets. Existing evidence retained. No new operator, migration, fidelity or publishing work.
+
+Final local verification passed 29 sequential commands including Rust 11/11, Node 394/394, qa:full 32/32, web/offline editor, 145 graph and 89 texture comparisons, and 16 decoded export pairs against CAP186. [Hashes and raw measurements](../../../../qa/v101/hardening.json). Hosted duration and other physical devices remain unverified. No release or merge.

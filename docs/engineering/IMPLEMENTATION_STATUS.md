@@ -1,5 +1,9 @@
 # Raster Still · Trạng thái đã kiểm
 
+**30/12/2026 · Engineering Hardening** — [Hồ sơ kiểm](../../qa/v101/hardening.md). Đã kiểm Crop sớm, Undo/Redo, chuyển 4 ảnh 4K/24 MP, ZIP và 12 lượt tải PNG trên hai build. 144 preset Worker khớp baseline CAP186. Bản mới chưa chạy trên GitHub.
+
+## Lịch sử kiểm thử
+
 Ngày kiểm 21/12/2026, macOS arm64. Trạng thái chung **verification**. [Packet](../work-items/active/still/FEATURE_PACKET.md) áp dụng cho mọi dòng. Chưa phát hành. Bảng chi tiết nguồn, graph, mức thử và khoảng trống tại [QA theo ID](../../qa/index.html).
 
 | Tính năng | Mức | Đã kiểm | Còn lại và bước tiếp | Bằng chứng | Ngày |
@@ -321,4 +325,8 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 
 ## CAP186 · Rust sessions and device-aware WebGL2
 
-[Report](../../qa/v101/capture186.md) · [Evidence](../../qa/v101/ledger186.json). Local workflow completed with one correction to transparent Threshold and zero golden edits. CAP185 digests matched on 145 reopened graphs, 144 browser graphs and 89 textures. The M3 Max used 168 WebGL2 calls and 592 WASM calls, plus 19 browser draws in the measured Worker cohort. Four large web/offline download pairs matched at 3840×2160 and 6000×4000. JS orchestration and compatibility paths remain. Hosted CI is pending for CAP186.
+[Report](../../qa/v101/capture186.md) · [Evidence](../../qa/v101/ledger186.json). Local workflow completed with one correction to transparent Threshold and zero golden edits. CAP185 digests matched on 145 reopened graphs, 144 browser graphs and 89 textures. The M3 Max used 168 WebGL2 calls and 592 WASM calls, plus 19 browser draws in the measured Worker cohort. Four large web/offline download pairs matched at 3840×2160 and 6000×4000. JS orchestration and compatibility paths remain. Hosted CI #94 succeeded at `28828d1` before hardening.
+
+## Engineering Hardening · 30/12/2026 · Local verified
+
+[Report](../../qa/v101/hardening.md) · [Measurements](../../qa/v101/hardening.json). Full local workflow and release comparisons completed in one pass. Rust 11, Node 394, 32 serial QA stages, 905 responsive stable controls. Exact CAP186 on the 145/144/89 cohorts and 16 export pairs. Offline HTML SHA-256 `1e93084916232e65093c9aa29452abf1a9926882209e2b8953b921cc661fca07`. Await hosted CI after authorized push. No other physical devices measured.

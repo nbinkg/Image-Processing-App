@@ -11,3 +11,8 @@ dist/
 
 /target/
 /app/src/generated/
+
+# New raw QA runs stay local. Already tracked reference runs remain versioned.
+/qa/v101/runs/*/
+/SHA256SUMS
+/Raster.sha256

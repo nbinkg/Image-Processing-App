@@ -133,6 +133,7 @@ const processJob = async ({
     backend,
     archive,
     full,
+    decodedSource,
     source,
     graph,
     mask,
@@ -153,10 +154,9 @@ const processJob = async ({
         token,
         reused: true,
       });
-    if (source) {
-      last = null;
-      last = await pixels(source);
-      small = null;
+    if (decodedSource || source) {
+      last = small = null;
+      last = decodedSource ?? (await pixels(source));
     }
     if (!last) throw Error("Missing decoded source");
     await preparePaper(graph.layers, loadStock);

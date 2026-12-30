@@ -180,7 +180,7 @@ const mixed = finish184 ? [layer(8),layer(0,{Exposure:0.5,Strength:0.5}),layer(1
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = finish186 ? ".private/cap186/final/" : finish185 ? ".private/cap185/final/" : finish184 ? ".private/cap184/final/" : migration184 ? ".private/cap184/" : group183 ? ".private/cap183/" : group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = finish186 && process.argv.includes("--hardening") ? ".private/harden/final/" : finish186 ? ".private/cap186/final/" : finish185 ? ".private/cap185/final/" : finish184 ? ".private/cap184/final/" : migration184 ? ".private/cap184/" : group183 ? ".private/cap183/" : group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"

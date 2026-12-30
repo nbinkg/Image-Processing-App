@@ -1,4 +1,42 @@
-# Bàn giao cục bộ
+# Bàn giao Raster Still · Engineering Hardening
+
+Baseline được khóa ở `28828d1`, CI #94 thành công. Bản bảo trì dùng cùng phiên bản project và giữ nguyên thuật toán xuất. Xem [kết quả và SHA](../../qa/v101/hardening.md), [kiến trúc](../engineering/ARCHITECTURE.md), [trạng thái](../engineering/IMPLEMENTATION_STATUS.md).
+
+Lượt cuối đã qua 29 lệnh local trong 35m45s. 32 bước qa:full, 394 unit Node và 11 Rust đều qua. 145 graph, 144 preset Worker, 89 slot texture và 16 cặp PNG web/offline giữ nguyên RGBA trên tập đo CAP186. Bước tiếp theo sau khi chủ dự án cho phép đẩy patch là kiểm lần chạy GitHub đúng SHA, tải artifact clean, đối chiếu Raster.sha256 và đo thời gian thực so với #94. Chưa merge hoặc phát hành.
+
+## Kiểm tại máy
+
+Sau khi cài theo [README](../../README.md), dùng Chrome desktop. Kiểm nhanh cùng bản vừa build bằng các lệnh sau.
+
+```sh
+npm run build
+node tests/wasm156.js
+npm run e2e
+npm run offline
+node tests/crop10.js
+node tests/watch101.js
+node tests/mediaHardening.js Raster.html "$(mktemp -d)"
+```
+
+`npm test` tạo WASM trước khi chạy unit. Chỉ dùng `npm run test:prepared` khi đã xác minh cùng bản WASM. Xem đầy đủ Rust, browser, profile và release trong [still.yml](../../.github/workflows/still.yml). Với full gate tuần tự, dùng một ID mới cho nhóm release, tối đa 24 ký tự.
+
+```sh
+export RASTER_RUN="local-$(date +%s)" RASTER_PARALLEL=0
+npm run qa:full
+node scripts/core101.js
+```
+
+Tiếp tục các bước sau core trong workflow với cùng ID. Khi ngắt giữa qa:full, chỉ dùng `npm run qa:full -- --resume` nếu giữ nguyên nguồn, môi trường, đầu vào, artifact và ID. Các bước có biên nhận hợp lệ được dùng lại. Đổi bất kỳ đầu vào nào thì dùng ID mới. Không ghi đè golden hoặc chép kết luận cũ cho revision mới.
+
+## Lưu trữ và phát hành
+
+- Giữ các bằng chứng cũ đã theo dõi, fixtures, mã nguồn và lockfile. Run thô mới ở `qa/v101/runs/<id>/` và scratch trong `.private/` nằm ngoài commit. Chọn báo cáo gọn, hash và proof cần thiết vào `qa/v101/`. Không xóa run duy nhất còn cần để tái lập.
+- Ba nhóm kiểm trên GitHub dùng cùng candidate. Mỗi nhóm kiểm lại hash trước và sau. Job `clean` chỉ đóng gói sau khi mọi nhóm thành công. Thư mục QA có artifact riêng. Sau khi giải nén bản phân phối, dùng `shasum -a 256 -c Raster.sha256` từ thư mục chứa file.
+- Tiếp tục giữ `Raster.html` trong checkout cho tới khi chủ dự án chọn kênh phân phối khác. Khuyến nghị GitHub Releases cho các bản đã duyệt sau này với HTML và checksum, web đóng gói riêng. Không gửi dữ liệu QA riêng. Workflow không publish. Cần chấp thuận riêng trước khi merge hoặc phát hành.
+
+## Ghi chú lịch sử
+
+### Bàn giao cục bộ
 
 Bắt đầu tại [trạng thái](../engineering/IMPLEMENTATION_STATUS.md) và [hướng dẫn](../../README.md). Người dùng có thể mở Raster.html độc lập hoặc chạy Vite loopback. Dùng Open để nạp project mẫu. Đối chiếu từng ID tại [bảng QA](../../qa/v2/index.html).
 

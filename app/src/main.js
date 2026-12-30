@@ -1,3 +1,4 @@
+import { mediaPixels } from "./media.js";
 import {
   createIcons,
   ImagePlus,
@@ -299,7 +300,7 @@ let job,
   timer,
   rev = 0,
   busy = false;
-const cache = new WeakMap();
+const media = mediaPixels(pixels, () => state().source);
 function paint(el, img) {
   el.width = img.width;
   el.height = img.height;
@@ -447,6 +448,7 @@ function stopRender() {
 }
 function preview(delay = 0) {
   const { source: input, g: doc } = state();
+  if (lastFull && lastFull.source !== input) lastFull = null;
   const signature = () =>
     JSON.stringify(
       [doc, debug, previewMask ? [selected, maskIndex] : null],
@@ -498,13 +500,9 @@ function preview(delay = 0) {
   draftPending = !!delay;
   draftAgain = false;
   if (!state().source) {
-    previewWatch?.stop();
-    rev++;
-    clearTimeout(timer);
-    job?.terminate();
-    job = null;
-    currentSource = null;
-    busy = false;
+    stopRender();
+    media.remember();
+    for (const id of ["before", "result"]) $(id).width = $(id).height = 0;
     $("activity").hidden = true;
     return;
   }
@@ -583,28 +581,41 @@ function preview(delay = 0) {
           };
         }
         let changed = currentSource !== source;
-        if (!cache.has(source)) cache.set(source, await pixels(source));
-        if (token !== rev) return;
+        const decoded = await media.current(source);
+        if (!decoded || token !== rev || state().source !== source) return;
         if (changed || $("before").dataset.crop !== String(g.crop)) {
-          paint($("before"), crop(cache.get(source), g.crop));
+          paint(
+            $("before"),
+            full.every((v, i) => g.crop[i] === v)
+              ? decoded
+              : crop(decoded, g.crop),
+          );
           $("before").dataset.crop = String(g.crop);
           $("size").textContent =
             $("before").width + " × " + $("before").height;
         }
         busy = true;
         pendingDraft = !!delay;
-        job.postMessage({
-          backend,
-          source: changed ? source : null,
-          graph: g,
-          active: get()?.uid,
-          debug: debug?.uid === get()?.uid ? debug : null,
-          assets: usedAssets(g),
-          mask: previewMask ? { path: selected, index: maskIndex } : null,
-          interactive: true,
-          draft: !!delay,
-          token,
-        });
+        // Give the worker its own buffer once per source. Crop and Before
+        // keep the original; subsequent edits send only graph and assets.
+        const frame = changed
+          ? { width: decoded.width, height: decoded.height, data: decoded.data.slice() }
+          : null;
+        job.postMessage(
+          {
+            backend,
+            decodedSource: frame,
+            graph: g,
+            active: get()?.uid,
+            debug: debug?.uid === get()?.uid ? debug : null,
+            assets: usedAssets(g),
+            mask: previewMask ? { path: selected, index: maskIndex } : null,
+            interactive: true,
+            draft: !!delay,
+            token,
+          },
+          frame ? [frame.data.buffer] : [],
+        );
         currentSource = source;
       } catch (e) {
         if (token === rev) {
@@ -763,7 +774,11 @@ function drawTray() {
   $("runSelected").textContent = "Export (" + picked.size + ")";
   $("selectAll").textContent =
     tray.length && picked.size === tray.length ? "Clear" : "Select all";
-  if ($("media").hidden) return;
+  if ($("media").hidden) {
+    lastTray = lastSource = lastPicked = null;
+    $("tray").replaceChildren();
+    return;
+  }
   lastSource = state().source;
   lastTray = tray.slice();
   lastPicked = new Set(picked);
@@ -782,7 +797,7 @@ function drawTray() {
           '" data-i="' +
           i +
           '"><button data-media="show"><img alt="" src="' +
-          s.data +
+          (media.thumbnail(s) ?? s.data) +
           '"><b>' +
           (picked.has(s) ? "#" + ([...picked].indexOf(s) + 1) + " · " : "") +
           esc(s.name) +
@@ -864,13 +879,15 @@ $("sourceRow").onclick = () => switchTool("media");
 async function ingest(files) {
   if (trial) endTrial(false);
   let token = ++loadVersion,
+    first,
     added = [],
     errors = [];
   for (let f of files) {
     try {
       let src = await sourceFile(f);
-      let decoded = await pixels(src);
-      if (!added.length) cache.set(src, decoded);
+      const decoded = await media.load(src, () => token === loadVersion);
+      if (!decoded) return;
+      first ??= decoded;
       added.push(src);
     } catch (e) {
       errors.push(f.name + " · " + e.message);
@@ -880,6 +897,7 @@ async function ingest(files) {
   if (added.length) {
     const demo = state().demo && !history.back;
     if (demo) tray = [];
+    media.remember(added[0], first);
     tray.push(...added);
     if (demo) restore(added[0], graph());
     else useMedia(added[0]);
@@ -904,6 +922,7 @@ $("new").onclick = () => {
     generation++;
     loadVersion++;
     tray = [];
+    anchor = null;
     picked.clear();
     history = timeline({ g: graph(), source: null });
     selected = "";
@@ -3768,7 +3787,9 @@ async function open(file, mode = "open") {
     }
     if (mode === "preset") throw Error("This file is a project.");
     try {
-      cache.set(source, await pixels(source));
+      const frame = await media.load(source, () => token === loadVersion);
+      if (!frame) return;
+      media.remember(source, frame);
     } catch {
       modal(
         "Relink source",
@@ -3779,7 +3800,9 @@ async function open(file, mode = "open") {
       $("relink").onclick = () =>
         pick(images, async ([f]) => {
           let s = await sourceFile(f);
-          cache.set(s, await pixels(s));
+          const frame = await media.load(s, () => token === loadVersion);
+          if (!frame) return;
+          media.remember(s, frame);
           dialog.close();
           await openWithSource(s);
         });
@@ -3806,7 +3829,9 @@ async function open(file, mode = "open") {
   } else {
     if (mode === "preset") throw Error("Expected a preset JSON.");
     let s = await sourceFile(file);
-    cache.set(s, await pixels(s));
+    const frame = await media.load(s, () => token === loadVersion);
+    if (!frame) return;
+    media.remember(s, frame);
     if (token !== loadVersion) return;
     if (mode === "demo") s.demo = true;
     restore(s, mode === "new" ? graph() : state().g, mode !== "new");
@@ -3819,7 +3844,6 @@ function restore(source, g, keep = false, assets = keep ? state().assets : {}) {
     crops = new Map(prev.crops);
   if (keep && prev.source) {
     crops.delete(prev.source);
-    cache.delete(prev.source);
   } else if (prev.source && tray.includes(prev.source))
     crops.set(prev.source, prev.g.crop);
   for (const src of crops.keys()) if (!tray.includes(src)) crops.delete(src);
@@ -3828,7 +3852,6 @@ function restore(source, g, keep = false, assets = keep ? state().assets : {}) {
       (item) => item.name === source.name && item.data === source.data,
     );
     if (same) {
-      cache.set(same, cache.get(source));
       source = same;
     }
   }
@@ -3932,9 +3955,13 @@ function save(project) {
 }
 $("save").onclick = catchIt(() => save(true));
 $("savepreset").onclick = catchIt(() => save(false));
-$("crop").onclick = () =>
+$("crop").onclick = catchIt(async () => {
+  const source = state().source;
+  if (!source) return;
+  const src = await media.current(source);
+  if (!src || state().source !== source || dialog.open || trial) return;
   cropEditor({
-    src: cache.get(state().source),
+    src,
     rect: state().g.crop,
     modal,
     dialog,
@@ -3943,6 +3970,7 @@ $("crop").onclick = () =>
       change((g) => (g.crop = a));
     },
   });
+});
 function exportWindow(batch = false) {
   if (optionPreview) cancelGesture();
   const snapshot = structuredClone(state().g),
@@ -4068,6 +4096,8 @@ function exportWindow(batch = false) {
     archive();
     runner?.terminate();
     links.forEach(URL.revokeObjectURL);
+    // Closed export controls otherwise keep their sources and retry handlers.
+    if (!dialog.open && dialog.contains(ledger)) dialog.replaceChildren();
   };
   function stopAfter() {
     finishCurrent = true;

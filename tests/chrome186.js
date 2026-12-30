@@ -133,7 +133,22 @@ try {
     const [spatial] = equal(s, [layer(47)], low, false);
     if (spatial.backend !== "WASM" || spatial.uploads)
       throw Error(JSON.stringify(spatial));
-    return { count, fused, tiles, failed, recover, whole, spatial };
+    // Fault injection only. Do not count this as a hardware benchmark.
+    const getContext = OffscreenCanvas.prototype.getContext;
+    let unavailable;
+    try {
+      OffscreenCanvas.prototype.getContext = function (type, ...args) {
+        if (type === "webgl2") return null;
+        return getContext.call(this, type, ...args);
+      };
+      unavailable = equal(make(257, 177), layers, pilot("auto"), false);
+      if (!unavailable.some((row) => row.backend === "WASM") ||
+          unavailable.some((row) => row.uploads || row.backend === "WebGL2"))
+        throw Error(JSON.stringify(unavailable));
+    } finally {
+      OffscreenCanvas.prototype.getContext = getContext;
+    }
+    return { count, fused, tiles, failed, recover, whole, spatial, unavailable };
   });
   console.log(JSON.stringify(result));
 } finally {

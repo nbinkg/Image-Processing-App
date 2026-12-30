@@ -160,8 +160,18 @@ export function cropEditor({ src, rect, modal, dialog, apply }) {
       $("applycrop").click();
     }
   };
-  dialog.addEventListener("close", () => (dialog.onkeydown = null), {
-    once: true,
-  });
+  dialog.addEventListener(
+    "close",
+    () => {
+      img.width = img.height = 0;
+      if (!dialog.open && dialog.contains(view)) {
+        dialog.onkeydown = null;
+        dialog.replaceChildren();
+      }
+    },
+    {
+      once: true,
+    },
+  );
   $("ratio").focus();
 }

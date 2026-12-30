@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { decode } from "fast-png";
+const lifecycle = process.argv.includes("--lifecycle");
 const out = process.env.CAP186_RUN;
 if (!out || fs.existsSync(out))
   throw Error("Provide a fresh CAP186_RUN directory");
@@ -53,11 +54,11 @@ for (const root of [prior, "app"].filter(Boolean)) {
       const timer = setInterval(sample, 180);
       try {
         const download =
-          !base && w >= 3840
+          lifecycle || (!base && w >= 3840)
             ? page.waitForEvent("download", { timeout: 180000 })
             : null;
         const r = await page.evaluate(
-          async ({ w, h, base }) => {
+          async ({ w, h, base, lifecycle }) => {
             const { layer, graph } = await import("/src/graph.js"),
               { render } = await import("/src/render.js"),
               { pilot } = await import("/src/pilot.js");
@@ -98,7 +99,7 @@ for (const root of [prior, "app"].filter(Boolean)) {
               const ms = performance.now() - start;
               return { ms, hash: await hash(rgba), profile };
             };
-            const first = await one(g, base && w === 6000);
+            const first = await one(g, !lifecycle && base && w === 6000);
             const ret = {
               w,
               h,
@@ -126,28 +127,74 @@ for (const root of [prior, "app"].filter(Boolean)) {
                   target.push(x.ms);
                 }
             }
-            if (!base && w >= 3840) {
-              const { output, sourceFile } = await import("/src/io.js");
+            if (lifecycle) {
+              const { PrefixCache } = await import("/src/accelerate.js");
+              const cache = new PrefixCache();
+              g.layers.forEach((l, i) => {
+                l.uid = "layer" + i;
+              });
+              ret.edits = [];
+              for (const [index, key] of [
+                [0, "Red"],
+                [2, "Gamma"],
+              ]) {
+                for (let i = 0; i < 6; i++) {
+                  const update = structuredClone(g),
+                    l = update.layers[index];
+                  if (i % 2 === 0) l.params[key] = 1.18;
+                  const profile = [],
+                    start = performance.now();
+                  const output = render(s, update, null, {}, null, {
+                    executor: exec,
+                    profile,
+                    cache,
+                    active: l.uid,
+                  });
+                  const ms = performance.now() - start;
+                  const digest = await hash(output.data);
+                  if ((digest === first.hash) !== !!(i % 2))
+                    throw Error("active edit stale");
+                  ret.edits.push({ index, ms, profile, hash: digest });
+                }
+              }
+              if (w !== 1920)
+                for (let j = 0; j < 5; j++) {
+                  const row = await one(g);
+                  if (row.hash !== first.hash) throw Error("warm mismatch");
+                  ret.warm.push(row.ms);
+                }
+            }
+            if (lifecycle || (!base && w >= 3840)) {
+              const { output, sourceFile, pixels } = await import("/src/io.js");
               const source = await sourceFile(
                 new File([await output(s, { format: "png" })], "test.png", {
                   type: "image/png",
                 }),
               );
               const worker = new Worker("/src/worker.js", { type: "module" });
+              let frame;
               const request = (options) =>
                 new Promise((resolve, reject) => {
                   worker.onerror = (e) => reject(Error(e.message));
                   worker.onmessage = ({ data }) =>
                     data.error ? reject(Error(data.error)) : resolve(data);
-                  worker.postMessage({
-                    token: options ? 2 : 1,
-                    backend: "auto",
-                    graph: g,
-                    options,
-                    source: options ? undefined : source,
-                  });
+                  worker.postMessage(
+                    {
+                      token: options ? 2 : 1,
+                      backend: "auto",
+                      graph: g,
+                      options,
+                      source: options || frame ? undefined : source,
+                      decodedSource: options ? undefined : frame,
+                    },
+                    !options && frame ? [frame.data.buffer] : [],
+                  );
                 });
               const start = performance.now();
+              if (lifecycle) {
+                const main = await pixels(source);
+                if (!base) frame = { ...main, data: main.data.slice() };
+              }
               const { img, profile } = await request();
               ret.previewMs = performance.now() - start;
               ret.preview = await hash(img.data);
@@ -171,7 +218,7 @@ for (const root of [prior, "app"].filter(Boolean)) {
             }
             return ret;
           },
-          { w, h, base },
+          { w, h, base, lifecycle },
         );
         if (download) {
           const file = await download,
@@ -185,6 +232,10 @@ for (const root of [prior, "app"].filter(Boolean)) {
         }
         if (!base && prior) {
           const prev = result.find((item) => item.w === w && item.base);
+          assert.deepEqual(
+            r.edits?.map((x) => x.hash),
+            prev.edits?.map((x) => x.hash),
+          );
           assert.equal(r.input, prev.input);
           assert.equal(r.first.hash, prev.first.hash);
           assert.equal(r.wrapped?.hash, prev.wrapped?.hash);

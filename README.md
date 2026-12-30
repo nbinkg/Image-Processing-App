@@ -1,15 +1,28 @@
 # Image-Processing-App
 
-## Raster 1.01 · Ảnh tĩnh
+## Raster · Trình sửa ảnh tĩnh offline
 
-Mở [Raster.html](Raster.html) bằng Chrome để dùng offline. Mọi phép tính chạy cục bộ. Nếu muốn sửa code, dùng Node 24 và npm trong thư mục này.
+Mở [Raster.html](Raster.html) trực tiếp bằng Chrome desktop. Tệp tự chứa Worker, WASM và stock, dùng được khi tắt mạng. Chỉ cần tệp này để dùng offline. Bản web nằm ở `dist/` sau khi build.
+
+**Mốc hiện hành** dùng package 1.0.1, graph 11 và renderer `raster-11`. CAP186 là baseline kỹ thuật. Các mục 1.01 trở về trước bên dưới là hồ sơ lịch sử. Chưa phát hành bản mới trong đợt bảo trì này.
+
+### Phát triển và dựng lại
+
+Dùng Node 24, npm, rustup và [toolchain đã khóa](rust-toolchain.toml). Cần wasm-bindgen CLI 0.2.100. Từ thư mục gốc chạy các bước dưới đây, bỏ qua cài công cụ nếu đã có đúng phiên bản.
 
 ```sh
+rustup toolchain install 1.88.0 --profile minimal --target wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.100 --locked
 npm ci
+npm run build
 npm run dev
 ```
 
-Vite in URL loopback. `npm run build` tạo lại `dist/` và `Raster.html` từ app và scripts. Không cần gói QA cho build.
+Vite in URL loopback. Prebuild, predev và pretest tự tạo WASM. Không cần dữ liệu QA riêng để build. Auto chọn WebGL2 khi phù hợp và hỗ trợ Rust/WASM, Canvas và JS tương thích. Không yêu cầu GPU để mở file.
+
+[Kiến trúc](docs/engineering/ARCHITECTURE.md) · [Cách kiểm và bàn giao](docs/operations/HANDOFF.md) · [Kết quả bảo trì](qa/v101/hardening.md) · [Cách dùng](#thử-một-vòng)
+
+### Các mốc trước · Raster 1.01
 
 [Báo cáo 1.01](qa/v101/README.md) · [Tra 221 ID](qa/v101/index.html) · [Bảng CSV](qa/v101/matrix.csv) · [Từng prefix](qa/v101/prefix.png) · [12 kiểu kính](qa/v101/stones.png)
 
@@ -45,6 +58,6 @@ Inspector có nhóm thu gọn và tab cho kênh, góc hoặc bản mực. Trên 
 - `npm run e2e` chạy Chrome qua Vite. `npm run offline` chạy cùng luồng với file HTML đã build và tắt mạng. Dùng Chrome desktop đã cài, hoặc đặt biến CHANNEL cho Playwright.
 - `npm run editor` chạy luồng nâng cao, 4K và so PNG tải về. `node tests/editor.js --offline` kiểm phần editor trên bản HTML.
 - `npm run qa` kiểm hash renderer đã khóa, probe, render, khôi phục, Worker và sinh bảng. `npm run workers` chỉ chạy so preview với PNG trên ba ảnh tự tạo. `tests/catalog.js` cần cùng RASTER_RUN với Worker. Dùng `npm run qa:full` để chạy cả catalog và stress cùng một run ID. Xem [chi tiết QA](qa/v8/README.md) trước khi chạy lại.
-- Các lệnh cần bằng chứng riêng đọc `effect-still-codex-handoff-v2-qa/` ở cạnh app. Thư mục này nằm ngoài Git, không phân phối. Không có API key hoặc máy chủ production. Giới hạn hiện hành là 16.777.216 pixel, cạnh tối đa 16.384 px và 64 MiB mỗi ảnh. Project có giới hạn 256 MiB cả khi lưu và mở, chỉ lưu nguồn hiện hành và scan cần dùng.
+- Các lệnh cần bằng chứng riêng đọc `effect-still-codex-handoff-v2-qa/` ở cạnh app. Thư mục này nằm ngoài Git, không phân phối. Không có API key hoặc máy chủ production. Giới hạn hiện hành là 24.000.000 pixel, cạnh tối đa 16.384 px và 64 MiB mỗi ảnh. Project có giới hạn 256 MiB cả khi lưu và mở, chỉ lưu nguồn hiện hành và scan cần dùng.
 
 Nguồn hình mẫu, texture thủ tục và thumbnail do dự án tự tạo bằng [art.js](scripts/art.js), [fixtures.js](scripts/fixtures.js), [holdout3.js](scripts/holdout3.js), [holdout4.js](scripts/holdout4.js), [holdout5.js](scripts/holdout5.js), [holdout6.js](scripts/holdout6.js), [stages8.js](scripts/stages8.js) và [thumbs.js](scripts/thumbs.js). Có thể dùng lại các ảnh tự tạo trong samples để kiểm Raster. Không đóng gói font, LUT, scan hay hình tham khảo của hãng. Thư viện runtime có [thông báo bản quyền](THIRD_PARTY.txt).
