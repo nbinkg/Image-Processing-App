@@ -14,9 +14,16 @@ export class PrefixCache {
   scopeKey(src, g, ratio = 1) {
     return JSON.stringify([g.renderer, ratio, g.crop, src.width, src.height]);
   }
-  begin(src, g, assets, ratio = 1) {
+  begin(src, g, assets, ratio = 1, compiled = false) {
     const scope = this.scopeKey(src, g, ratio);
-    if (this.src !== src || this.scope !== scope) {
+    if (
+      this.src !== src ||
+      this.scope !== scope ||
+      this.compiled !== compiled
+    ) {
+      this.compiled = compiled;
+      this.session?.free();
+      this.session = null;
       this.entries.clear();
       this.palettes.clear();
       this.refs.clear();

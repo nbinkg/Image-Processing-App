@@ -69,7 +69,7 @@ function half(im) {
     }
   return { width, height, data };
 }
-export function stockSampler(mode, w, h, zoom) {
+export function stockPlanes(mode, w, h, zoom) {
   const levels = sheets.get(mode);
   if (!levels) throw Error("Missing Paper Scan stock: " + mode);
   const { width, height } = levels[0];
@@ -83,8 +83,12 @@ export function stockSampler(mode, w, h, zoom) {
     hi = Math.ceil(lod),
     f = lod - lo;
   while (levels.length <= hi) levels.push(half(levels.at(-1)));
-  const a = plane(levels[lo], w, h, zoom);
+  return [levels[lo], f ? levels[hi] : null, f];
+}
+export function stockSampler(mode, w, h, zoom) {
+  const [low, high, f] = stockPlanes(mode, w, h, zoom);
+  const a = plane(low, w, h, zoom);
   if (!f) return a;
-  const b = plane(levels[hi], w, h, zoom);
+  const b = plane(high, w, h, zoom);
   return (x, y, k) => a(x, y, k) * (1 - f) + b(x, y, k) * f;
 }

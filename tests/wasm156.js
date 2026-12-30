@@ -249,3 +249,4 @@ console.log("PASS Noise / ordered checks", (await checks160("wasm")).total);
 await import("./migration184.js");
 await import("./polar184.js");
 await import("./routes185.js");
+await import("./graph186.js");

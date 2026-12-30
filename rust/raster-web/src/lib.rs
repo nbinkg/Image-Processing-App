@@ -1,4 +1,5 @@
 //! Browser-only bindings. The host owns the context and its loss/restart policy.
+mod session;
 use js_sys::{Int32Array, Uint8Array};
 use raster_core::{compile, Op};
 use wasm_bindgen::prelude::*;
@@ -121,7 +122,11 @@ fn texture(gl: &Gl, format: u32, w: i32, h: i32) -> Result<WebGlTexture> {
     Ok(t)
 }
 fn verify(gl: &Gl) -> Result<()> {
-    if gl.is_context_lost() || gl.get_error() != Gl::NO_ERROR {
+    let status = gl.get_error();
+    if status == Gl::OUT_OF_MEMORY {
+        return Err("WebGL out of memory".into());
+    }
+    if gl.is_context_lost() || status != Gl::NO_ERROR {
         return Err("lost context or GL error".into());
     }
     Ok(())
@@ -206,10 +211,19 @@ impl Device {
             passes: Default::default(),
         })
     }
-    pub fn begin(&mut self, w: i32, h: i32, src: &Uint8Array) -> Result<()> {
+    pub fn retire(&mut self, w: i32, h: i32) {
+        if self.width as i64 * self.height as i64 > 2 * w as i64 * h as i64 {
+            for t in self.images.drain(..) {
+                self.gl.delete_texture(Some(&t));
+            }
+            self.width = 0;
+            self.height = 0;
+        }
+    }
+    pub fn begin(&mut self, w: i32, h: i32, src: &Uint8Array) -> Result<u32> {
         if w < 1
             || h < 1
-            || (w as i64 * h as i64) > 12 * 1024 * 1024
+            || (w as i64 * h as i64) > 24_000_000
             || src.length() != (w * h * 4) as u32
         {
             return Err("frame budget".into());
@@ -217,7 +231,8 @@ impl Device {
         let gl = &self.gl;
         gl.active_texture(Gl::TEXTURE0);
         gl.bind_framebuffer(Gl::FRAMEBUFFER, Some(&self.fbo));
-        if self.width != w || self.height != h {
+        let allocate = self.width != w || self.height != h;
+        if allocate {
             for t in self.images.drain(..) {
                 gl.delete_texture(Some(&t));
             }
@@ -241,7 +256,8 @@ impl Device {
             Gl::UNSIGNED_BYTE,
             Some(src),
         )?;
-        verify(gl)
+        verify(gl)?;
+        Ok(if allocate { 2 } else { 0 })
     }
     pub fn draw(&mut self, id: u32, revision: u32, p: &[f64]) -> Result<u32> {
         let gl = &self.gl;
@@ -253,6 +269,8 @@ impl Device {
             (247, 1) if p.len() == 5 && p[2] >= 1. && (0.0..=100.0).contains(&p[3]) => {
                 (include_str!("cubify.glsl"), Gl::R8UI, 0)
             }
+            (213, 1) => (include_str!("fill.glsl"), Gl::R8UI, 518),
+            (235, 1) => (include_str!("mapped.glsl"), Gl::R8UI, 6),
             (233, 1) => (include_str!("cell.glsl"), Gl::R8UI, 1025),
             (30, 5) if p.starts_with(&[self.width as f64, self.height as f64]) => {
                 (include_str!("ordered.glsl"), Gl::RGBA32I, 385)
@@ -301,8 +319,13 @@ impl Device {
             changed |= 2;
         }
         if rows != 0 && (pass.last != p || p.is_empty()) {
-            if id == 233 {
-                let t = raster_core::batch::pixel_table(p).ok_or("invalid cell")?;
+            if matches!(id, 233 | 213 | 235) {
+                let t = match id {
+                    213 => raster_core::batch::fill_table(p),
+                    235 => raster_core::batch::grid_table(p),
+                    _ => raster_core::batch::pixel_table(p),
+                }
+                .ok_or("invalid table")?;
                 gl.tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_u8_array(
                     TEX,
                     0,
@@ -436,8 +459,8 @@ pub fn composite(
 }
 
 #[wasm_bindgen]
-pub fn stock(data: &mut [u8], texels: &[f64], settings: &[f64], matte: bool) -> bool {
-    raster_core::batch::stock(data, texels, settings, matte)
+pub fn stock(data: &mut [u8], texels: &[u8], settings: &[f64], matte: bool) -> bool {
+    raster_core::batch::stock::mapped(data, texels, settings, matte)
 }
 
 #[wasm_bindgen]
@@ -471,4 +494,9 @@ pub fn prism(data: &mut [u8], settings: &[f64], progress: Option<js_sys::Functio
 #[wasm_bindgen]
 pub fn layout(data: &[u8], parameters: &[f64]) -> Vec<f64> {
     raster_core::batch::layout(data, parameters)
+}
+
+#[wasm_bindgen]
+pub fn paper_levels(data: &mut [u8], lo: &[u8], hi: &[u8], args: &[f64]) -> bool {
+    raster_core::batch::paper_levels(data, lo, hi, args)
 }

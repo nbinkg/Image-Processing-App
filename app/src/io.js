@@ -1,9 +1,17 @@
 import { decode, encode } from "fast-png";
 import { rgb } from "./core.js";
-export const limit = 16777216;
+export const limit = 24_000_000;
 export function dimensions(w, h) {
-  if (!w || !h || w * h > limit || w > 16384 || h > 16384)
-    throw Error("Image exceeds 16 MP or 16,384 px per side.");
+  if (
+    !Number.isSafeInteger(w) ||
+    !Number.isSafeInteger(h) ||
+    w < 1 ||
+    h < 1 ||
+    w * h > limit ||
+    w > 16384 ||
+    h > 16384
+  )
+    throw Error("Image exceeds 24 MP or 16,384 px per side.");
 }
 export async function sourceFile(file) {
   if (!file || file.size > 64 * 1024 * 1024)
@@ -30,9 +38,14 @@ export async function sourceFile(file) {
 export async function pixels(source) {
   if (!/^data:image\/(png|jpeg);base64,/.test(source.data))
     throw Error("Missing or invalid image · " + source.name);
-  let bytes = Uint8Array.from(atob(source.data.split(",")[1]), (c) =>
-    c.charCodeAt(0),
-  );
+  const payload = source.data.slice(source.data.indexOf(",") + 1);
+  let bytes;
+  if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(payload);
+  else {
+    const raw = atob(payload);
+    bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  }
   if (source.data.startsWith("data:image/png")) {
     let view = new DataView(bytes.buffer);
     dimensions(view.getUint32(16), view.getUint32(20));
@@ -53,7 +66,15 @@ export async function pixels(source) {
       if (!managed && !png.iccEmbeddedProfile && !png.transparency) {
         let { width, height, data, channels } = png;
         if (channels === 4)
-          return { width, height, data: new Uint8ClampedArray(data) };
+          return {
+            width,
+            height,
+            data: new Uint8ClampedArray(
+              data.buffer,
+              data.byteOffset,
+              data.byteLength,
+            ),
+          };
         if (channels === 3) {
           let rgba = new Uint8ClampedArray(width * height * 4).fill(255);
           for (let i = 0, j = 0; i < data.length; i += 3, j += 4) {

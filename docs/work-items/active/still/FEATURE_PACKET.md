@@ -447,3 +447,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP185 · Local default · Hosted CI pending
 
 [Local acceptance and limitations](../../../../qa/v101/capture185.md) · [Per-effect counts, timings and hashes](../../../../qa/v101/ledger185.json). Web and Raster.html now request auto. Verified 145 CAP183 reopens, 89 texture slots, 144 Chrome Worker graphs and 16 decoded web/offline export pairs. The local release checks completed in linked batches after interruption. Updated factory checks and historical draft shader fixtures preserve the original pixel gates. No golden edits. Hosted CI is pending.
+
+## CAP186 · Adaptive execution · Local parity verified
+
+[Renderer evidence](../../../../qa/v101/capture186.md) · [Ledger](../../../../qa/v101/ledger186.json). CAP185 exact across 145 reopen graphs, 89 isolated texture slots and 144 Worker presets. Real web/offline exports matched the reference at 4K and 6000×4000 for point and masked mixed graphs. A forced second-slab failure recovered in WASM. The local workflow passed after correcting transparent Threshold classification. Some graph orchestration, preparation, drawing and compatibility remain in JS. Second-device and hosted validation remain open.

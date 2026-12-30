@@ -6,7 +6,15 @@ import { scanMap } from "./blur.js";
 import { transfer } from "./core.js";
 
 const maxRows = 1 + 16 * 255; // row 0 plus a nibble and a non-zero alpha byte
-export function scanPass(l, w, h, assets, max = 16384, modern = false) {
+export function scanPass(
+  l,
+  w,
+  h,
+  assets,
+  max = 16384,
+  modern = false,
+  budgetLimit = 64 * 1024 * 1024,
+) {
   const p = l.params,
     id = l.id,
     revision = l.operatorVersion;
@@ -71,7 +79,7 @@ export function scanPass(l, w, h, assets, max = 16384, modern = false) {
       revision,
       variant: "hard-mix",
       values: [w, h],
-      wasmOnly: budget > 96 * 1024 * 1024 || max < maxRows,
+      wasmOnly: budget > budgetLimit || max < maxRows,
       fieldBudget: 4 * w * h + maxRows * 1024,
       budget,
       scan,

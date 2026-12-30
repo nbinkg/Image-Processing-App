@@ -1,7 +1,9 @@
-//! RGBA8 layer boundaries. Host masks are unquantized coverage, not alpha bytes.
+//! RGBA8 boundaries. Keep mask coverage at f64 precision until composition.
 mod finish;
+pub mod mask;
 mod motion;
 mod polar_tone;
+pub mod stock;
 mod warp;
 fn byte(x: f64) -> u8 {
     x.round_ties_even() as u8
@@ -110,12 +112,24 @@ pub fn composite(
     {
         return false;
     }
+    composite_inner(data, top, opacity, mode, overlay, |i, _| {
+        coverage.get(i).copied().unwrap_or(1.)
+    })
+}
+fn composite_inner(
+    data: &mut [u8],
+    top: &[u8],
+    opacity: f64,
+    mode: u32,
+    overlay: bool,
+    weight: impl Fn(usize, &[u8]) -> f64,
+) -> bool {
     for (i, (d, t)) in data
         .chunks_exact_mut(4)
         .zip(top.chunks_exact(4))
         .enumerate()
     {
-        let f = opacity * coverage.get(i).copied().unwrap_or(1.);
+        let f = opacity * weight(i, d);
         let (a, b) = (d[3] as f64, t[3] as f64);
         if f == 0. || overlay && b == 0. {
             continue;
@@ -846,11 +860,19 @@ fn threshold(d: &mut [u8], w: usize, h: usize, p: &[f64]) {
         .map(|px| {
             let weights = [0.299f32, 0.587, 0.114];
             let c = [0, 1, 2].map(|i| ((px[i] as f32 / 255.) * weights[i]) as f64);
-            let y = (c[0] + c[1] + c[2]) as f32;
-            if count == 0 {
-                u8::from(y < cuts[0])
+            // Threshold classifies visible lightness over white, including
+            // neighbouring samples when constructing edges. Round luma to
+            // f32 before blending, but compare the matte at f64 precision.
+            let y = (c[0] + c[1] + c[2]) as f32 as f64;
+            let value = if px[3] == 255 {
+                y
             } else {
-                cuts.partition_point(|&v| y >= v) as u8
+                1. + (y - 1.) * px[3] as f64 / 255.
+            };
+            if count == 0 {
+                u8::from(value < cuts[0] as f64)
+            } else {
+                cuts.partition_point(|&v| value >= v as f64) as u8
             }
         })
         .collect();
@@ -899,39 +921,106 @@ fn threshold(d: &mut [u8], w: usize, h: usize, p: &[f64]) {
         if edge && ((p[5] == 1. && mask[i] == 0) || (p[5] == 2. && mask[i] != 0)) {
             start = 11
         }
-        if mode == 5 && start == 11 {
-            continue;
-        }
-        for k in 0..3 {
-            let a = px[k] as f64 / 255.;
-            let b = if mode != 0 && start == 11 {
-                1.
-            } else {
-                p[start + k] / 255.
-            };
-            let v = match mode {
-                1 => a * b,
-                2 => a + b - a * b,
-                3 => {
-                    if a < 0.5 {
-                        2. * a * b
-                    } else {
-                        1. - 2. * (1. - a) * (1. - b)
-                    }
+        fill_color(px, p, start, mode);
+    }
+}
+fn fill_color(px: &mut [u8], p: &[f64], start: usize, mode: usize) {
+    if mode == 5 && start == 11 {
+        return;
+    }
+    for k in 0..3 {
+        let a = px[k] as f64 / 255.;
+        let b = if mode != 0 && start == 11 {
+            1.
+        } else {
+            p[start + k] / 255.
+        };
+        let v = match mode {
+            1 => a * b,
+            2 => a + b - a * b,
+            3 => {
+                if a < 0.5 {
+                    2. * a * b
+                } else {
+                    1. - 2. * (1. - a) * (1. - b)
                 }
-                4 => a + (2. * b - 1.) * if b < 0.5 { a * (1. - a) } else { a.sqrt() - a },
-                6 => {
-                    if b == 0. {
-                        1.
-                    } else {
-                        (a / b).min(1.)
-                    }
+            }
+            4 => a + (2. * b - 1.) * if b < 0.5 { a * (1. - a) } else { a.sqrt() - a },
+            6 => {
+                if b == 0. {
+                    1.
+                } else {
+                    (a / b).min(1.)
                 }
-                _ => b,
-            };
-            px[k] = (255. * mix(a, v, p[7])).round() as u8;
+            }
+            _ => b,
+        };
+        px[k] = (255. * mix(a, v, p[7])).round() as u8;
+    }
+}
+// Integer-coordinate grid. At most one fractional stroke row per channel.
+pub fn grid_table(args: &[f64]) -> Option<Vec<u8>> {
+    let p = args.get(2..)?;
+    if !(7..=133).contains(&p.len())
+        || p.len() % 2 == 0
+        || !(1.0..=65535.).contains(&p[0])
+        || !(0.0..=510.).contains(&p[1])
+        || p[5..]
+            .iter()
+            .any(|v| !(-32768.0..=32767.).contains(v) || v.fract() != 0.)
+    {
+        return None;
+    }
+    let mut t = vec![0; 6 * 256];
+    for (i, v) in p[5..].iter().enumerate() {
+        let [a, b] = (*v as i16 as u16 ^ 0x8000).to_le_bytes();
+        t[i] = a;
+        t[256 + i] = b;
+    }
+    let [lo, hi] = (p[0] as u16).to_le_bytes();
+    let half = p[1] / 2.;
+    t[512..516].copy_from_slice(&[lo, hi, ((p.len() - 5) / 2) as u8, half as u8]);
+    for c in 0..3 {
+        t[516 + c] = p[2 + c] as u8;
+        for x in 0..256 {
+            t[(3 + c) * 256 + x] = byte(x as f64 * (1. - half.fract()) + p[2 + c] * half.fract());
         }
     }
+    Some(t)
+}
+// At fixed red and green, the Fill decision is monotone in blue. Encode
+// the first paper code (including 256) rather than rounding Y in GLSL.
+pub fn fill_table(args: &[f64]) -> Option<Vec<u8>> {
+    let p = args.get(2..)?;
+    if p.len() != 18 || p[0] != 0. || p[4] != 0. {
+        return None;
+    }
+    let mut t = vec![0; 518 * 256];
+    let cut = (p[2] * (1f32 / 255.) as f64) as f32;
+    let terms = [0.299f32, 0.587, 0.114]
+        .map(|w| std::array::from_fn::<_, 256, _>(|i| ((i as f32 / 255.) * w) as f64));
+    for g in 0..256 {
+        let mut b = 256;
+        for r in 0..256 {
+            let rg = terms[0][r] + terms[1][g];
+            while b > 0 && ((rg + terms[2][b - 1]) as f32) >= cut {
+                b -= 1;
+            }
+            let i = g * 256 + r;
+            t[i] = b as u8;
+            t[65536 + i] = (b >> 8) as u8;
+        }
+    }
+    for (index, start) in [8, 11].into_iter().enumerate() {
+        for x in 0..256 {
+            let mut pix = [x as u8; 3];
+            fill_color(&mut pix, p, start, p[6] as usize);
+            for c in 0..3 {
+                t[(512 + index * 3 + c) * 256 + x] = pix[c];
+            }
+        }
+    }
+    Some(t)
 }
 
 fn film(d: &mut [u8], id: u32, p: &[f64]) {
@@ -1147,16 +1236,26 @@ fn boxes(src: &[u8], w: usize, h: usize, r: f64) -> Vec<u8> {
     if r == 0. {
         return src.to_vec();
     }
-    // Opaque inputs. Keep the exact six Float32 boundaries, process one
-    // channel at a time to limit temporary storage to eight bytes per pixel.
+    // Six Float32 boundaries per channel. For translucent range masks keep
+    // the unrounded alpha plane until after unpremultiplication.
+    let translucent = src.chunks_exact(4).any(|px| px[3] != 255);
+    let mut alpha = if translucent {
+        vec![0f32; w * h]
+    } else {
+        vec![]
+    };
     let mut out = src.to_vec();
     let mut a = vec![0f32; w * h];
     let mut b = a.clone();
     let n = r.floor() as usize;
     let f = r.fract();
-    for c in 0..3 {
+    for c in (0..(if translucent { 4 } else { 3 })).rev() {
         for (i, px) in src.chunks_exact(4).enumerate() {
-            a[i] = px[c] as f32
+            a[i] = if translucent && c != 3 {
+                (px[c] as f64 * (px[3] as f64 / 255.)) as f32
+            } else {
+                px[c] as f32
+            }
         }
         for _ in 0..3 {
             for (count, len, step) in [(h, w, 1), (w, h, w)] {
@@ -1182,7 +1281,14 @@ fn boxes(src: &[u8], w: usize, h: usize, r: f64) -> Vec<u8> {
             }
         }
         for (i, v) in a.iter().enumerate() {
-            out[i * 4 + c] = byte((*v as f64 * 255.) / 255.)
+            out[i * 4 + c] = if c == 3 {
+                alpha[i] = *v;
+                byte(*v as f64)
+            } else if out[i * 4 + 3] == 0 {
+                0
+            } else {
+                byte((*v as f64 * 255.) / if translucent { alpha[i] as f64 } else { 255. })
+            }
         }
     }
     out
@@ -1210,18 +1316,102 @@ fn sharpen(d: &mut [u8], w: usize, h: usize, p: &[f64]) {
     }
 }
 
+struct Plane<'a> {
+    data: &'a [u8],
+    stride: usize,
+    x: Vec<(usize, f64)>,
+    y: Vec<(usize, f64)>,
+}
+impl<'a> Plane<'a> {
+    fn new(
+        data: &'a [u8],
+        width: usize,
+        height: usize,
+        w: usize,
+        h: usize,
+        zoom: f64,
+    ) -> Option<Self> {
+        if width < 2
+            || height < 2
+            || width > 16384
+            || height > 16384
+            || data.len() != width * height * 4
+        {
+            return None;
+        }
+        let axis = |n: usize, count: usize| {
+            (0..count)
+                .map(|i| {
+                    let u = ((((i as f64 + 0.5) / count as f64 - 0.5) / zoom + 0.5) * n as f64
+                        - 0.5)
+                        .clamp(0., (n - 1) as f64);
+                    let index = (u as usize).min(n - 2);
+                    (index, ((u - index as f64) as f32) as f64)
+                })
+                .collect()
+        };
+        Some(Self {
+            data,
+            stride: width * 4,
+            x: axis(width, w),
+            y: axis(height, h),
+        })
+    }
+    fn sample(&self, x: usize, y: usize, c: usize) -> f64 {
+        let (i, a) = self.x[x];
+        let (j, b) = self.y[y];
+        let t = i * 4 + j * self.stride + c;
+        let row = |i: usize| (1. - a) * self.data[i] as f64 + a * self.data[i + 4] as f64;
+        (1. - b) * row(t) + b * row(t + self.stride)
+    }
+}
+// The texture levels are immutable and shared with the reference decoder.
+// Only axis coordinates are allocated per render, independent of image area.
+pub fn paper_levels(data: &mut [u8], lo: &[u8], hi: &[u8], args: &[f64]) -> bool {
+    if args.len() != 15 || !args.iter().all(|v| v.is_finite()) {
+        return false;
+    }
+    let (p, d) = args.split_at(9);
+    let (w, h) = (p[0] as usize, p[1] as usize);
+    if !(1..=16384).contains(&w)
+        || !(1..=16384).contains(&h)
+        || data.len() != 4 * w * h
+        || d[4] <= 0.
+        || !(0.0..=1.).contains(&d[5])
+    {
+        return false;
+    }
+    let Some(a) = Plane::new(lo, d[0] as usize, d[1] as usize, w, h, d[4]) else {
+        return false;
+    };
+    let b = Plane::new(hi, d[2] as usize, d[3] as usize, w, h, d[4]);
+    if d[5] > 0. && b.is_none() {
+        return false;
+    }
+    paper_apply(data, p, |i, k| {
+        let x = i % w;
+        let y = i / w;
+        let v = a.sample(x, y, k);
+        if let Some(second) = &b {
+            v * (1. - d[5]) + second.sample(x, y, k) * d[5]
+        } else {
+            v
+        }
+    })
+}
+
 pub fn paper(data: &mut [u8], field: &[f64], p: &[f64]) -> bool {
+    if field.len() != data.len() / 4 * 3 {
+        return false;
+    }
+    paper_apply(data, p, |i, k| field[3 * i + k])
+}
+fn paper_apply(data: &mut [u8], p: &[f64], sample: impl Fn(usize, usize) -> f64) -> bool {
     let &[width, height, screen, contrast, brightness, amount, distort, scale, seed] = p else {
         return false;
     };
     let (w, h) = (width as usize, height as usize);
-    if w == 0
-        || h == 0
-        || w > 16384
-        || h > 16384
-        || field.len() != w * h * 3
-        || data.len() != w * h * 4
-    {
+    if w == 0 || h == 0 || w > 16384 || h > 16384 || data.len() != w * h * 4 {
         return false;
     }
     let src = data.to_vec();
@@ -1242,8 +1432,7 @@ pub fn paper(data: &mut [u8], field: &[f64], p: &[f64]) -> bool {
         );
         for k in 0..3 {
             let base = img.sample(sx, sy, k);
-            let tone =
-                (0.5 + contrast * (field[3 * i + k] / 255. + brightness - 0.5)).clamp(0., 1.);
+            let tone = (0.5 + contrast * (sample(i, k) / 255. + brightness - 0.5)).clamp(0., 1.);
             px[k] = byte(if screen == 1. {
                 base + (255. - base) * amount * tone
             } else {

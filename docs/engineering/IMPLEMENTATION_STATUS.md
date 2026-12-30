@@ -318,3 +318,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP185 · Local default · Hosted CI pending
 
 [Backend and integration proof](../../qa/v101/capture185.md). Auto is the web/offline default. The Chrome Worker cohort had 161 WebGL2 and 599 WASM calls, 17 WASM layout plus Canvas calls, and two Text calls on Canvas. Unknown revisions and unsupported inputs can still reach JS. 10 Rust tests, 392 Node tests and local workflow checks passed. The production source and artifacts stayed fixed across the resumed batches. The legacy draft test changed after the two holdouts. CI 91 failed on the prior commit. Hosted candidate pending.
+
+## CAP186 · Rust sessions and device-aware WebGL2
+
+[Report](../../qa/v101/capture186.md) · [Evidence](../../qa/v101/ledger186.json). Local workflow completed with one correction to transparent Threshold and zero golden edits. CAP185 digests matched on 145 reopened graphs, 144 browser graphs and 89 textures. The M3 Max used 168 WebGL2 calls and 592 WASM calls, plus 19 browser draws in the measured Worker cohort. Four large web/offline download pairs matched at 3840×2160 and 6000×4000. JS orchestration and compatibility paths remain. Hosted CI is pending for CAP186.

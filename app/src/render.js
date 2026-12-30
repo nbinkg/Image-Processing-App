@@ -69,7 +69,8 @@ function run(l, d, w, h, base, assets, onPalette, progress, onOperator) {
   if ([2, 13, 35, 60].includes(id)) return core(...args);
   if ([19, 23, 24, 64, 65, 66, 67, 68, 69, 70, 71, 72].includes(id))
     return blur(...args);
-  if ([29, 43, 73, 74].includes(id)) return draw(id, d, w, h, params, base, assets);
+  if ([29, 43, 73, 74].includes(id))
+    return draw(id, d, w, h, params, base, assets);
   if ([26, 27, 30].includes(id)) return bitmap(id, d, w, h, params, onPalette);
   if (id === 34) return sort(d, w, h, l.params);
   if (id === 37) return d;
@@ -321,7 +322,15 @@ function paletteKey(prefix, l, key) {
   const flags = operatorFlags(l);
   if (!flags?.dither5) return key;
   const sampler = flags.centeredTies ? 8 : flags.adaptiveCounts ? 7 : 5;
-  return prefix + "#adaptive" + sampler + ":" + l.params.Colors + ":" + l.params.Distance;
+  return (
+    prefix +
+    "#adaptive" +
+    sampler +
+    ":" +
+    l.params.Colors +
+    ":" +
+    l.params.Distance
+  );
 }
 // The worker owns this disposable draft graph. Resolve against the full
 // layer input before scaling any parameters. Never substitute raw source
@@ -348,6 +357,7 @@ export function alignDraftPalettes(
       (k) => cache.assets[k] === assets[k],
     );
   const base = (same && cache.base) || cropped;
+  const origin = same ? (cache.origin ?? "") : "";
   const resolved = [];
   function visit(list, prefix) {
     for (const l of list) {
@@ -359,9 +369,13 @@ export function alignDraftPalettes(
         if (p.dither5) {
           const pk = paletteKey(prefix, l, key);
           let colors =
-            (same && cache.palettes.get(pk)) || (prefix === "" && memo.get(pk));
+            (same && cache.palettes.get(pk)) ||
+            (prefix === origin && memo.get(pk));
           const data =
-            prefix === "" ? base?.data : same && cache.entries.get(prefix);
+            prefix === origin
+              ? base?.data
+              : same &&
+                (cache.session?.peek(prefix) ?? cache.entries.get(prefix));
           if (!colors && data && sampledAdaptive(p, base.width, base.height)) {
             const { palette } = resolvePalette(
               p,
@@ -370,7 +384,7 @@ export function alignDraftPalettes(
               base.height,
             );
             colors = paletteHex(p, palette);
-            if (prefix === "") memo.set(pk, colors);
+            if (prefix === origin) memo.set(pk, colors);
           }
           if (colors) resolved.push([l, colors]);
         }
@@ -378,7 +392,7 @@ export function alignDraftPalettes(
       prefix = key;
     }
   }
-  visit(g.layers, "");
+  visit(g.layers, origin);
   for (const [l, Swatches] of resolved)
     l.params = { ...l.params, Palette: "Custom", Swatches };
 }
@@ -392,7 +406,14 @@ export function render(
 ) {
   assets = withMixStock(g, assets);
   const cache = !debug && !show && ctx.cache;
-  if (cache) cache.begin(src, g, assets, ctx.ratio);
+  if (cache)
+    cache.begin(
+      src,
+      g,
+      assets,
+      ctx.ratio,
+      !!(ctx.executor?.modern && !ctx.onOperator),
+    );
 
   validate(g);
   // Decoded bitmaps are immutable. Resolve only scans actually read on a cache miss.
@@ -415,7 +436,13 @@ export function render(
       width: w,
       height: h,
       data: base,
-    } = cache ? (cache.base ??= crop(src, g.crop)) : crop(src, g.crop),
+    } = cache
+      ? (cache.base ??= crop(src, g.crop))
+      : ctx.executor?.modern &&
+          src.data instanceof Uint8ClampedArray &&
+          g.crop.join() === "0,0,1,1"
+        ? src
+        : crop(src, g.crop),
     maskPreview;
   const safeBase = cache
     ? (cache.safe ??= visibleData(base))
@@ -436,13 +463,14 @@ export function render(
   // Backend identity belongs to the execution, never to a saved graph.
   const executor = !debug && !show && !ctx.onOperator && !pilot && ctx.executor;
   if (executor) executor.begin(assets);
+  const frame = executor?.compile?.(g.layers, w, h, cache);
   const space = executor ? executor.namespace + ":" : "";
   let missingPalette = false;
   if (cache) {
     cache.pin = null;
     function plan(list, prefix = "") {
-      for (const l of list) {
-        if (!activeLayer(l)) continue;
+      for (const l of frame ? frame.order(list) : list) {
+        if (!frame && !activeLayer(l)) continue;
         if (ctx.active && l.uid === ctx.active) cache.pin = prefix;
         if (l.layers) plan(l.layers, prefix);
         const prev = prefix;
@@ -454,21 +482,34 @@ export function render(
           else missingPalette = true;
         }
         if (missingPalette) needsPalette.add(l);
+        frame?.bind(l, prefix, !missingPalette);
       }
     }
-    plan(g.layers, pilot ? "curve-blur-pilot:" : space);
+    cache.origin = pilot ? "curve-blur-pilot:" : space;
+    plan(g.layers, cache.origin);
+    if (cache.pin) frame?.pin(cache.pin);
   }
-  function publishPalette(l,prev,key,colors){
-    if(!ctx.palettes||!l.uid)return;
-    ctx.palettes[l.uid]=colors;
-    if(cache){
-      if(cache.palettes.size>=128)cache.palettes.delete(cache.palettes.keys().next().value);
-      cache.palettes.set(paletteKey(prev,l,key),colors);
+  function publishPalette(l, prev, key, colors) {
+    if (!ctx.palettes || !l.uid) return;
+    ctx.palettes[l.uid] = colors;
+    if (cache) {
+      if (cache.palettes.size >= 128)
+        cache.palettes.delete(cache.palettes.keys().next().value);
+      cache.palettes.set(paletteKey(prev, l, key), colors);
     }
   }
   function compose(list, d, path = "", prefix = "") {
     let first = 0;
-    if (cache)
+    if (frame) {
+      list = frame.order(list);
+      first = cache ? frame.depth(list) : 0;
+      if (first) {
+        const l = list[first - 1];
+        d = frame.hit(l);
+        prefix = keys.get(l);
+        ctx.profile?.push({ id: l.id, hit: true, depth: first });
+      }
+    } else if (cache)
       for (let j = list.length - 1; j >= 0; j--) {
         const key = keys.get(list[j]);
         if (!key || needsPalette.has(list[j])) continue;
@@ -513,7 +554,7 @@ export function render(
           maskPreview[i + 3] = 255;
         }
       }
-      if (!activeLayer(l)) continue;
+      if (!frame && !activeLayer(l)) continue;
       if (executor && !l.layers) {
         const batch = executor.run(
           list,
@@ -528,16 +569,17 @@ export function render(
           ctx.progress,
         );
         if (batch) {
-          for(const [offset,colors] of batch.palettes??[]){
-            const node=list[j+offset];
-            const prev=offset>0?keys.get(list[j+offset-1]):prefix;
-            publishPalette(node,prev,keys.get(node),colors);
+          for (const [offset, colors] of batch.palettes ?? []) {
+            const node = list[j + offset];
+            const prev = offset > 0 ? keys.get(list[j + offset - 1]) : prefix;
+            publishPalette(node, prev, keys.get(node), colors);
           }
           j += batch.count - 1;
           d = batch.data;
           if (cache) {
             prefix = keys.get(list[j]);
-            cache.set(prefix, d);
+            if (frame) frame.store(list[j], d);
+            else cache.set(prefix, d);
           }
           continue;
         }
@@ -573,7 +615,10 @@ export function render(
       const oldPrefix = prefix;
       prefix = key;
       const store = (value) => {
-        if (cache) cache.set(key, value);
+        if (cache) {
+          if (frame) frame.store(l, value);
+          else cache.set(key, value);
+        }
         return value;
       };
       const identityCurve =
@@ -596,28 +641,49 @@ export function render(
         [35, 66].includes(l.id) &&
         !(l.id === 66 && operatorFlags(l)?.irisBlur) &&
         ctx.gpu(safe, w, h, l.params, l.id);
-      const wrapped = executor?.modern && !l.layers && !overlay && !gpu &&
-        (l.blend!=="Normal" || l.opacity!==1 || l.masks.length) &&
-        executor.run([{...l, blend:"Normal", opacity:1, masks:[]}],0,
-          safe,w,h,ctx.profile,ctx.ratio,null,assets,ctx.progress);
-      if (wrapped?.palettes?.length) publishPalette(l,oldPrefix,key,wrapped.palettes[0][1]);
-      const layout = !l.layers && [29,43,74].includes(l.id) && executor?.layout?.(active,safe,w,h,ctx.profile);
+      const wrapped =
+        executor?.modern &&
+        !l.layers &&
+        !overlay &&
+        !gpu &&
+        (l.blend !== "Normal" || l.opacity !== 1 || l.masks.length) &&
+        executor.run(
+          [{ ...l, blend: "Normal", opacity: 1, masks: [] }],
+          0,
+          safe,
+          w,
+          h,
+          ctx.profile,
+          ctx.ratio,
+          null,
+          assets,
+          ctx.progress,
+        );
+      if (wrapped?.palettes?.length)
+        publishPalette(l, oldPrefix, key, wrapped.palettes[0][1]);
+      const layout =
+        !l.layers &&
+        [29, 43, 74].includes(l.id) &&
+        executor?.layout?.(active, safe, w, h, ctx.profile);
       let top = l.layers
         ? compose(l.layers, d, ref + ".", oldPrefix)
-        : layout ? draw(l.id,safe,w,h,active.params,safeBase,assets,layout) : wrapped?.data || gpu ||
-          run(
-            active,
-            safe,
-            w,
-            h,
-            safeBase,
-            assets,
-            l.id === 30 && ctx.palettes && l.uid
-              ? (colors) => publishPalette(l,oldPrefix,key,colors)
-              : undefined,
-            ctx.progress,
-            ctx.onOperator,
-          );
+        : layout
+          ? draw(l.id, safe, w, h, active.params, safeBase, assets, layout)
+          : wrapped?.data ||
+            gpu ||
+            run(
+              active,
+              safe,
+              w,
+              h,
+              safeBase,
+              assets,
+              l.id === 30 && ctx.palettes && l.uid
+                ? (colors) => publishPalette(l, oldPrefix, key, colors)
+                : undefined,
+              ctx.progress,
+              ctx.onOperator,
+            );
       if (!l.layers && !wrapped)
         ctx.profile?.push({
           id: l.id,
@@ -633,15 +699,41 @@ export function render(
         d = store(top);
         continue;
       }
-      const selections = prepareMasks(l.masks, d, w, h);
+
       const nonsep = ["Luminosity", "Hue", "Saturation", "Color"].includes(
         l.blend,
       );
-      if (executor?.modern && (!nonsep||!l.legacy9) && w*h<=12*1024*1024) {
-        const mask = new Float64Array(selections.length ? w*h : 0);
-        for(let j=0;j<mask.length;j++) mask[j]=coverage(selections,d,4*j,w,h);
-        const merged=executor.compose(d,top,mask,l.opacity,l.blend,overlay,ctx.profile,l.id);
-        if(merged){ d=store(merged); continue; }
+      if (frame && (!nonsep || !l.legacy9) && w * h <= 24000000) {
+        const merged = frame.merge(l, d, top, ctx.profile);
+        if (merged) {
+          d = store(merged);
+          continue;
+        }
+      }
+      const selections = prepareMasks(l.masks, d, w, h);
+      if (
+        !frame &&
+        executor?.modern &&
+        (!nonsep || !l.legacy9) &&
+        w * h <= 12 * 1024 * 1024
+      ) {
+        const mask = new Float64Array(selections.length ? w * h : 0);
+        for (let j = 0; j < mask.length; j++)
+          mask[j] = coverage(selections, d, 4 * j, w, h);
+        const merged = executor.compose(
+          d,
+          top,
+          mask,
+          l.opacity,
+          l.blend,
+          overlay,
+          ctx.profile,
+          l.id,
+        );
+        if (merged) {
+          d = store(merged);
+          continue;
+        }
       }
       let out = d.slice();
       for (let i = 0; i < d.length; i += 4) {
@@ -673,7 +765,7 @@ export function render(
     }
     return d;
   }
-  let result = compose(g.layers, base);
+  let result = compose(g.layers, base, "", cache?.origin ?? "");
   if (maskPreview && show?.path) {
     let overlay = result.slice();
     for (let i = 0; i < overlay.length; i += 4) {
@@ -688,5 +780,10 @@ export function render(
     }
     return { width: w, height: h, data: overlay };
   }
-  return { width: w, height: h, data: maskPreview || result };
+  return {
+    width: w,
+    height: h,
+    data:
+      maskPreview || (!cache && result === src.data ? result.slice() : result),
+  };
 }

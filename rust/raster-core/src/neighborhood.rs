@@ -23,7 +23,7 @@ impl Pass {
             || !(1.0..=16384.).contains(&h)
             || w.fract() != 0.
             || h.fract() != 0.
-            || w * h > 12. * 1024. * 1024.
+            || w * h > 24_000_000.
         {
             return None;
         }

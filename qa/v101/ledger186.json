@@ -1,0 +1,2863 @@
+{
+  "cap": 186,
+  "head": "171a05ed405da1014240eb1120a994252239eb37",
+  "baseline": "171a05ed405da1014240eb1120a994252239eb37",
+  "baselineHTML": "c1f492ff91d32f265deeb86f02ad44a7f20d9590d3cbc1fa22465f21adc4832d",
+  "decision": "LOCAL_PARITY_PASS / PARTIAL_RUST_OWNERSHIP",
+  "native": {
+    "fresh": 0,
+    "scope": "BACKEND_ONLY"
+  },
+  "coverage": {
+    "total": 779,
+    "webgl2": 168,
+    "wasm": 592,
+    "layoutCanvas": 17,
+    "textCanvas": 2,
+    "js": 0,
+    "observedIDs": 71,
+    "graphsWithGPU": 93,
+    "segments": 138
+  },
+  "ops": [
+    {
+      "id": 0,
+      "name": "Color grading",
+      "total": 25,
+      "webgl2": 0,
+      "wasm": 25,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 1,
+      "name": "Hue curves",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 2,
+      "name": "Curves",
+      "total": 103,
+      "webgl2": 68,
+      "wasm": 35,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 3,
+      "name": "Exposure",
+      "total": 9,
+      "webgl2": 7,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 4,
+      "name": "Hue/saturation",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 5,
+      "name": "Color balance",
+      "total": 2,
+      "webgl2": 2,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 6,
+      "name": "Color matrix",
+      "total": 2,
+      "webgl2": 2,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 7,
+      "name": "Levels",
+      "total": 24,
+      "webgl2": 24,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 8,
+      "name": "RGB Gain",
+      "total": 4,
+      "webgl2": 4,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 9,
+      "name": "Color temperature",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 10,
+      "name": "Contrast",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 11,
+      "name": "Gradient map",
+      "total": 20,
+      "webgl2": 19,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 12,
+      "name": "Thermal",
+      "total": 5,
+      "webgl2": 0,
+      "wasm": 5,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 13,
+      "name": "Threshold",
+      "total": 11,
+      "webgl2": 7,
+      "wasm": 4,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 14,
+      "name": "Monochrome",
+      "total": 20,
+      "webgl2": 19,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 15,
+      "name": "Duotone",
+      "total": 5,
+      "webgl2": 5,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 16,
+      "name": "Instant Film",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 17,
+      "name": "Infrared Film",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 18,
+      "name": "Classic Film",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 19,
+      "name": "Halation",
+      "total": 7,
+      "webgl2": 0,
+      "wasm": 7,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 20,
+      "name": "Film Grain",
+      "total": 21,
+      "webgl2": 0,
+      "wasm": 21,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 21,
+      "name": "Black & White",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 22,
+      "name": "Vintage Film",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 23,
+      "name": "Star glow",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 24,
+      "name": "Bloom",
+      "total": 15,
+      "webgl2": 0,
+      "wasm": 15,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 25,
+      "name": "Vignette",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 26,
+      "name": "Apple II",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 27,
+      "name": "MacPaint",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 28,
+      "name": "VHS",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 29,
+      "name": "ASCII",
+      "total": 7,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 7,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 30,
+      "name": "Dither",
+      "total": 16,
+      "webgl2": 1,
+      "wasm": 15,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 31,
+      "name": "CRT screen",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 32,
+      "name": "NTSC",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 33,
+      "name": "LED screen",
+      "total": 3,
+      "webgl2": 3,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 34,
+      "name": "Pixel sort",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 35,
+      "name": "Grid split",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 36,
+      "name": "JPEG glitch",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 37,
+      "name": "Frame drop",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 38,
+      "name": "Modulation",
+      "total": 4,
+      "webgl2": 0,
+      "wasm": 4,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 39,
+      "name": "Glitch",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 40,
+      "name": "RGB Shift",
+      "total": 10,
+      "webgl2": 0,
+      "wasm": 10,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 41,
+      "name": "Stripe",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 42,
+      "name": "Crystal prism",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 43,
+      "name": "Scatter",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 8,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 44,
+      "name": "Displacement",
+      "total": 14,
+      "webgl2": 0,
+      "wasm": 14,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 45,
+      "name": "Reeded glass",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 46,
+      "name": "Elastic grid",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 47,
+      "name": "Cubify",
+      "total": 4,
+      "webgl2": 4,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 48,
+      "name": "Ripple",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 49,
+      "name": "Transform",
+      "total": 14,
+      "webgl2": 0,
+      "wasm": 14,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 50,
+      "name": "Polar to rectangular",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 51,
+      "name": "Pinch",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 52,
+      "name": "Perspective",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 53,
+      "name": "Swirl",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 54,
+      "name": "Rectangular to polar",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 55,
+      "name": "Paper texture",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 56,
+      "name": "Bevel",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 57,
+      "name": "Paper cutout",
+      "total": 4,
+      "webgl2": 0,
+      "wasm": 4,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 58,
+      "name": "Risograph",
+      "total": 12,
+      "webgl2": 0,
+      "wasm": 12,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 59,
+      "name": "Ink bleed",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 60,
+      "name": "Halftone screen",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 61,
+      "name": "Paper scan",
+      "total": 31,
+      "webgl2": 0,
+      "wasm": 31,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 62,
+      "name": "Emboss",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 63,
+      "name": "Camera shake",
+      "total": 7,
+      "webgl2": 0,
+      "wasm": 7,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 64,
+      "name": "Motion trails",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 65,
+      "name": "Texture Blur",
+      "total": 12,
+      "webgl2": 0,
+      "wasm": 12,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 66,
+      "name": "Depth of field",
+      "total": 5,
+      "webgl2": 0,
+      "wasm": 5,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 67,
+      "name": "Circular blur",
+      "total": 4,
+      "webgl2": 0,
+      "wasm": 4,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 68,
+      "name": "Motion blur",
+      "total": 18,
+      "webgl2": 0,
+      "wasm": 18,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 69,
+      "name": "Radial blur",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 70,
+      "name": "Zoom blur",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 71,
+      "name": "Blur/sharp",
+      "total": 29,
+      "webgl2": 1,
+      "wasm": 28,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 72,
+      "name": "Gaussian blur",
+      "total": 63,
+      "webgl2": 0,
+      "wasm": 63,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 73,
+      "name": "Text",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 0,
+      "textCanvas": 2,
+      "js": 0
+    },
+    {
+      "id": 74,
+      "name": "Blob Tracker",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 0,
+      "layoutCanvas": 2,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 75,
+      "name": "Layer Mix",
+      "total": 63,
+      "webgl2": 2,
+      "wasm": 61,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    },
+    {
+      "id": 76,
+      "name": "Noise",
+      "total": 40,
+      "webgl2": 0,
+      "wasm": 40,
+      "layoutCanvas": 0,
+      "textCanvas": 0,
+      "js": 0
+    }
+  ],
+  "measurements": {
+    "worker": {
+      "count": 144,
+      "ms": 25035.440167,
+      "input": "3e985ab114997b25794c57704b9e05bffb5c4c95eb181daafdb1d6b9adc4084c",
+      "digest": "4fa79a64b804798d44c86373a54950995551fca9cdb689c0595c0608144a1c47",
+      "changedProfiles": 14
+    },
+    "hardware": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+    "contextLoss": true,
+    "comparisons": 27,
+    "node": {
+      "count": 145,
+      "input": "2fc3e3a3c313b8d1f27095f9e3e1fc33d188fa647948d742463592e2768bd930",
+      "ms": 20593.315749999998,
+      "digest": "8cd542993d7c3ca0d79ae3afd4d3b3736fac017189a2cf01e55493456378ff6a"
+    },
+    "textures": {
+      "count": 89,
+      "input": "2fc3e3a3c313b8d1f27095f9e3e1fc33d188fa647948d742463592e2768bd930",
+      "ms": 17116.676667,
+      "digest": "02fb738877db70687acc5474a297e9b3d11b8bb8931882a27639b8d303ef9017"
+    }
+  },
+  "benchmark": [
+    {
+      "name": "table-cell",
+      "backend": "js",
+      "first": 1225,
+      "p50": 1215.1999999955297,
+      "p95": 1229.7000000029802,
+      "times": [
+        1122.6999999955297,
+        1167.6000000014901,
+        1215.1999999955297,
+        1227.2000000029802,
+        1229.7000000029802
+      ],
+      "segments": [
+        "CPU:8",
+        "CPU:33",
+        "CPU:47",
+        "CPU:15"
+      ],
+      "transferBytes": 0
+    },
+    {
+      "name": "table-cell",
+      "backend": "cpu184",
+      "first": 47,
+      "p50": 37.80000000447035,
+      "p95": 39.100000001490116,
+      "times": [
+        37.399999998509884,
+        37.5,
+        37.80000000447035,
+        38.399999998509884,
+        39.100000001490116
+      ],
+      "segments": [
+        "WASM:8/33/47/15"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "table-cell",
+      "backend": "auto",
+      "first": 21.899999998509884,
+      "p50": 11.5,
+      "p95": 14.200000002980232,
+      "times": [
+        11.100000001490116,
+        11.199999995529652,
+        11.5,
+        11.600000001490116,
+        14.200000002980232
+      ],
+      "segments": [
+        "WebGL2:8/33/47/15"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "spatial",
+      "backend": "js",
+      "first": 601.5,
+      "p50": 617.7999999970198,
+      "p95": 668.8999999985099,
+      "times": [
+        593.2000000029802,
+        599.2999999970198,
+        617.7999999970198,
+        619.9000000059605,
+        668.8999999985099
+      ],
+      "segments": [
+        "CPU:40",
+        "CPU:28",
+        "CPU:13"
+      ],
+      "transferBytes": 0
+    },
+    {
+      "name": "spatial",
+      "backend": "cpu184",
+      "first": 247.89999999850988,
+      "p50": 250.79999999701977,
+      "p95": 275.1000000014901,
+      "times": [
+        246.79999999701977,
+        247.10000000149012,
+        250.79999999701977,
+        271.1000000014901,
+        275.1000000014901
+      ],
+      "segments": [
+        "WASM:40/28/13"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "spatial",
+      "backend": "auto",
+      "first": 260.79999999701977,
+      "p50": 256.1000000014901,
+      "p95": 260.70000000298023,
+      "times": [
+        255.69999999552965,
+        256.1000000014901,
+        256.1000000014901,
+        259,
+        260.70000000298023
+      ],
+      "segments": [
+        "WASM:40/28",
+        "WebGL2:13"
+      ],
+      "transferBytes": 33177600
+    },
+    {
+      "name": "projection",
+      "backend": "js",
+      "first": 935.8000000044703,
+      "p50": 947,
+      "p95": 999.5,
+      "times": [
+        935.3999999985099,
+        945.7000000029802,
+        947,
+        998.0999999940395,
+        999.5
+      ],
+      "segments": [
+        "CPU:8",
+        "CPU:63",
+        "CPU:44",
+        "CPU:15"
+      ],
+      "transferBytes": 0
+    },
+    {
+      "name": "projection",
+      "backend": "cpu184",
+      "first": 146.30000000447035,
+      "p50": 134.60000000149012,
+      "p95": 139.29999999701977,
+      "times": [
+        130.89999999850988,
+        131.29999999701977,
+        134.60000000149012,
+        138.10000000149012,
+        139.29999999701977
+      ],
+      "segments": [
+        "WASM:8/63/44/15"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "projection",
+      "backend": "auto",
+      "first": 162,
+      "p50": 142.60000000149012,
+      "p95": 155.70000000298023,
+      "times": [
+        138.70000000298023,
+        140,
+        142.60000000149012,
+        150.39999999850988,
+        155.70000000298023
+      ],
+      "segments": [
+        "WebGL2:8",
+        "WASM:63/44",
+        "WebGL2:15"
+      ],
+      "transferBytes": 49766400
+    }
+  ],
+  "artifacts": {
+    "freeze": {
+      "bytes": 6740,
+      "sha256": "cc9149e3fb114bc7fdeb420f97298a0e1d260972cb0cb1ee15527bfdaad78cf7"
+    },
+    "lock": {
+      "bytes": 7303,
+      "sha256": "895ef85a510cd59f056c5b990ef0efec1b56671f4e2d004e13aa5903c594c0aa"
+    },
+    "html": {
+      "bytes": 98385178,
+      "sha256": "826aaa875ec4c342f24165ff9126045ba8c0ccd93b0c8dd08a310bf8c8a147ed"
+    },
+    "web": {
+      "index.html": {
+        "bytes": 7779,
+        "sha256": "d4376f040e38e65a30262665c4fc7383aa446cf8fa9b7a278bc3abf6913ad209"
+      },
+      "assets/index-CXxXtory.js": {
+        "bytes": 86592145,
+        "sha256": "05c02499f23f566749bd012f8dfb0dd75e525b8f6b15dfdfc7fd915795573773"
+      },
+      "assets/index-yl_JEVMM.css": {
+        "bytes": 20602,
+        "sha256": "fda4bcd8bf97d282fd3e46f6190bc1527c32974211a3ed583bc879cc85f2fa54"
+      },
+      "assets/worker-BiUcfkEa.js": {
+        "bytes": 4218369,
+        "sha256": "b938112f8333b9c23fc208e4134ee57b9b29b849f38c112abe3f7ca4402a69f0"
+      }
+    },
+    "wasm": {
+      "bytes": 255111,
+      "sha256": "e3effd89c26e975793a34f7d6abed985baee1d3d0085e33b9119c403c507113f"
+    }
+  },
+  "downloads": [
+    {
+      "index": 0,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "6ec27a557d7298d000447b376d1e47e93076822f2fd52140fd284662bbe5950f",
+      "rgba": "d4287fe2e489ebe27f8b616276cae2ba4cd2d2ea3d420c898692e2c3061adc4c",
+      "web": "84bd33589ac6110088f8ed0a9119c4880a10b1be00d4cddea9db248da88df05f",
+      "offline": "84bd33589ac6110088f8ed0a9119c4880a10b1be00d4cddea9db248da88df05f",
+      "prior": true
+    },
+    {
+      "index": 1,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "28e2f78266e927fda57eb3193983a14cf41fcb9e2798f44c74ce084e99dccd5e",
+      "rgba": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+      "web": "c5e34cbd396c3c6e06d446766dc44e39c86dd85430b7c90b703e4df64b1ca0ea",
+      "offline": "c5e34cbd396c3c6e06d446766dc44e39c86dd85430b7c90b703e4df64b1ca0ea",
+      "prior": true
+    },
+    {
+      "index": 2,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "d4ee7e435fa042e180aa5cabfbda072b0202f226e90b1610d584247694aa4606",
+      "rgba": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+      "web": "46550d795cf2524f222b16d81e51b3dc12854d6e334c9a002e41dbe49e909bcf",
+      "offline": "46550d795cf2524f222b16d81e51b3dc12854d6e334c9a002e41dbe49e909bcf",
+      "prior": true
+    },
+    {
+      "index": 3,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "b56d4473535f5776d26b8cfd413099c4616c047ad66e7daf93bcd1608c670566",
+      "rgba": "3e25cf570c2527b95dd3f1da378b6294d91f7f614cd7c71f1fb132ac34275413",
+      "web": "94aac2f1d73949b7cf851be0134dcc48818f07aafcc132910d55f6380cda33c9",
+      "offline": "94aac2f1d73949b7cf851be0134dcc48818f07aafcc132910d55f6380cda33c9",
+      "prior": true
+    },
+    {
+      "index": 4,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "6652367b75a32cbe43f34204585567bc61873281dff89afbb984f4e32c8b29f8",
+      "rgba": "5e5c7bea64c17f817719f0d8d67ee11c180d8514f514b7820bb1ff593747e2b6",
+      "web": "25374194bd541c3511808cb2ae41d4451c49abd43f5cb65d3d28383adab7af57",
+      "offline": "25374194bd541c3511808cb2ae41d4451c49abd43f5cb65d3d28383adab7af57",
+      "prior": true
+    },
+    {
+      "index": 5,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "08d0f5b6529eb7e37ddc44bacc342079255b6bd4fa0ff6d318d315441da8d38c",
+      "rgba": "b127f6f37479f71a7c2e35805ad31cef4437fadbe6a0be64f77ddd94da332cf4",
+      "web": "72f979ea2dfe47adbf8504ff388053472d6b4eeea163a1b40cb59458f8b3d7fe",
+      "offline": "72f979ea2dfe47adbf8504ff388053472d6b4eeea163a1b40cb59458f8b3d7fe",
+      "prior": true
+    },
+    {
+      "index": 6,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "8f579a30aba741101691c49c98f6dd3ef9ddd66b6b58b70b2c5d350e679adf28",
+      "rgba": "4011d6c317cac7394eeabbcc6cfe9a2ba93e8b1dbfee432352eab1b8af2117a3",
+      "web": "146948ca94ebdfeefab3dbfa51b9f22f6a36a4f23611630d36f264151330c2e1",
+      "offline": "146948ca94ebdfeefab3dbfa51b9f22f6a36a4f23611630d36f264151330c2e1",
+      "prior": true
+    },
+    {
+      "index": 7,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "09840feaa4926d55c9b62ecb2fcda2f993185b44870ccbdc563ee782683d41a4",
+      "rgba": "6664cf02bb40d341616215905e82b85a9370d976c6782c5365e9a35e2ffcf0c9",
+      "web": "9ba303df391e9950fa0f7b1a3f5377035b123aec148c09af6aff69ce0733bd09",
+      "offline": "9ba303df391e9950fa0f7b1a3f5377035b123aec148c09af6aff69ce0733bd09",
+      "prior": true
+    },
+    {
+      "index": 8,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "8cb34b0e367da6116e39bf28145e5edd92cc4ddacce48236ebac0de501096e4d",
+      "rgba": "0f7f61e6160539c7cacb7899df78e334c876a6feb4dd2666f1aa73497646b943",
+      "web": "07acc2f0e749c967e04f387b9f432cb033eff8eeb0ca6529303bac338a349a61",
+      "offline": "07acc2f0e749c967e04f387b9f432cb033eff8eeb0ca6529303bac338a349a61",
+      "prior": true
+    },
+    {
+      "index": 9,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "96459c2805f70cab92b20c37842d7b0dd181a911b8c13f526ad74b3ce071add0",
+      "rgba": "03067f7ff640b6818250717ff34da2c96c5910a84235963efdde56a3d24e4b49",
+      "web": "83ba92831358efde931f5a79e6a52f0ce9de2102cd320bd6914d8fbe56c22749",
+      "offline": "83ba92831358efde931f5a79e6a52f0ce9de2102cd320bd6914d8fbe56c22749",
+      "prior": true
+    },
+    {
+      "index": 10,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "7b02b091b616c79f89cd73a11bd16b153b6e6374582e2f1659571bfaecd77bd1",
+      "rgba": "59648f460aafe8c80a9b1466b78ce52c7f0715dc056241ced3f7c0cfeb6653fb",
+      "web": "576f7ea378ad6b38693d7d465a1297df804898b1f60956dcaabbded604d9e3fb",
+      "offline": "576f7ea378ad6b38693d7d465a1297df804898b1f60956dcaabbded604d9e3fb",
+      "prior": true
+    },
+    {
+      "index": 11,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "b0f776d4f1af7d42f2624503aefe9e67ff287072aae61d475e541fa33f9b41a0",
+      "rgba": "797d2d05fd3115ca36a310e2a8e695dc4911425ec6aec6dc46ad27457a7ecddb",
+      "web": "af7efa8e804729ebf1060b7e83c104b053dfb63d6e30a7667a3288bcbe810039",
+      "offline": "af7efa8e804729ebf1060b7e83c104b053dfb63d6e30a7667a3288bcbe810039",
+      "prior": true
+    },
+    {
+      "index": 12,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "daa9ce35936eed1545b60a8d1635b6a09675799a9ea3c9ca6e2915898e61140b",
+      "rgba": "50c3ee2de1aa358fbe75650ac22f3323feab764d7e7810c499163725eb605c79",
+      "web": "72e00300b3e9cd0b34aa18ebd2e82007d3b07e5b248b21a503f6a7fa915cf69d",
+      "offline": "72e00300b3e9cd0b34aa18ebd2e82007d3b07e5b248b21a503f6a7fa915cf69d",
+      "prior": true
+    },
+    {
+      "index": 13,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+      "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3",
+      "web": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "offline": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "prior": true
+    },
+    {
+      "index": 14,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+      "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3",
+      "web": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "offline": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "prior": true
+    },
+    {
+      "index": 15,
+      "width": 480,
+      "height": 640,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+      "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3",
+      "web": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "offline": "ec62874b1139c604809a618f0e2aa19893fea91d8c76a0bb7552d2c28420becd",
+      "prior": true
+    }
+  ],
+  "downloadMs": 101585.27445900001,
+  "integration": {
+    "runs": [
+      {
+        "id": 1,
+        "cmd": "cargo test --locked -p raster-core",
+        "code": 0,
+        "s": 2.36
+      },
+      {
+        "id": 2,
+        "cmd": "npm ci",
+        "code": 0,
+        "s": 1.44
+      },
+      {
+        "id": 3,
+        "cmd": "npm test",
+        "code": 0,
+        "s": 346.37
+      },
+      {
+        "id": 4,
+        "cmd": "npm run build",
+        "code": 0,
+        "s": 8.71
+      },
+      {
+        "id": 5,
+        "cmd": "node tests/wasm156.js",
+        "code": 0,
+        "s": 12.13
+      },
+      {
+        "id": 6,
+        "cmd": "google-chrome --version",
+        "code": 0,
+        "s": 0.04
+      },
+      {
+        "id": 7,
+        "cmd": "npm run e2e",
+        "code": 1,
+        "s": 14.59
+      },
+      {
+        "id": 1,
+        "cmd": "cargo test --locked -p raster-core",
+        "code": 0,
+        "s": 1.01
+      },
+      {
+        "id": 4,
+        "cmd": "npm run build",
+        "code": 0,
+        "s": 7.72
+      },
+      {
+        "id": 5,
+        "cmd": "node tests/wasm156.js",
+        "code": 0,
+        "s": 11.96
+      },
+      {
+        "id": 7,
+        "cmd": "npm run e2e",
+        "code": 0,
+        "s": 21.28
+      },
+      {
+        "id": 8,
+        "cmd": "npm run offline",
+        "code": 0,
+        "s": 21.18
+      },
+      {
+        "id": 9,
+        "cmd": "node tests/editor.js --offline --keys",
+        "code": 0,
+        "s": 6.32
+      },
+      {
+        "id": 10,
+        "cmd": "node tests/editor.js --offline",
+        "code": 0,
+        "s": 16.09
+      },
+      {
+        "id": 11,
+        "cmd": "npm run flows",
+        "code": 0,
+        "s": 4.66
+      },
+      {
+        "id": 12,
+        "cmd": "node tests/flows5.js",
+        "code": 0,
+        "s": 7.91
+      },
+      {
+        "id": 13,
+        "cmd": "node tests/boundaries.js",
+        "code": 0,
+        "s": 4.88
+      },
+      {
+        "id": 14,
+        "cmd": "node tests/watch101.js",
+        "code": 0,
+        "s": 9.17
+      },
+      {
+        "id": 15,
+        "cmd": "node tests/reopen101.js",
+        "code": 0,
+        "s": 11.09
+      },
+      {
+        "id": 16,
+        "cmd": "node tests/crop10.js",
+        "code": 0,
+        "s": 2.32
+      },
+      {
+        "id": 17,
+        "cmd": "node tests/panels5.js",
+        "code": 0,
+        "s": 8.88
+      },
+      {
+        "id": 18,
+        "cmd": "node tests/interactions6.js",
+        "code": 0,
+        "s": 11.99
+      },
+      {
+        "id": 19,
+        "cmd": "node tests/state6.js",
+        "code": 0,
+        "s": 12.11
+      },
+      {
+        "id": 20,
+        "cmd": "npm run qa:full",
+        "code": 0,
+        "s": 1479.9
+      },
+      {
+        "id": 21,
+        "cmd": "node scripts/core101.js",
+        "code": 0,
+        "s": 0.2
+      },
+      {
+        "id": 22,
+        "cmd": "node tests/profile8.js",
+        "code": 0,
+        "s": 10.48
+      },
+      {
+        "id": 23,
+        "cmd": "node tests/polish7.js",
+        "code": 0,
+        "s": 4.47
+      },
+      {
+        "id": 24,
+        "cmd": "node tests/night7.js",
+        "code": 0,
+        "s": 15.86
+      },
+      {
+        "id": 25,
+        "cmd": "node tests/scan7.js",
+        "code": 0,
+        "s": 2.33
+      },
+      {
+        "id": 26,
+        "cmd": "node tests/latency7.js",
+        "code": 0,
+        "s": 22.12
+      },
+      {
+        "id": 27,
+        "cmd": "node tests/profile6.js",
+        "code": 0,
+        "s": 128.76
+      }
+    ],
+    "qaStages": [
+      {
+        "task": "tests/workers.js",
+        "ms": 181686,
+        "sha": "bd3306296913c964f2df3704d289ee8402b12c5fc5eeeda9af80ef0fdbe0dab5"
+      },
+      {
+        "task": "tests/catalog.js",
+        "ms": 156560,
+        "sha": "8fbc0e07678380478d6bda0b0c29a91ce12d4b951658ef11c85e248a0ebaee10"
+      },
+      {
+        "task": "tests/reset.js",
+        "ms": 17194,
+        "sha": "4594a34011043e91927f03f9ac77dc504a8a9b52d6b3b84460d58053b17c1b43"
+      },
+      {
+        "task": "tests/artwork.js",
+        "ms": 12151,
+        "sha": "d3fd0c6bbd2745d120689e4707ac721e609a72f3f966ebd650502d6b401c1a84"
+      },
+      {
+        "task": "scripts/probe.js",
+        "ms": 30964,
+        "sha": "2ba57fd760d1c15ba9f167473773d90001b6e02519c84997fe42ee06aca9fded"
+      },
+      {
+        "task": "scripts/audit.js",
+        "ms": 171127,
+        "sha": "da3fe1d7b650ad935a49251ff2efef53e3fc1529e85095626e206c0dd52555b6"
+      },
+      {
+        "task": "scripts/chart.js",
+        "ms": 2745,
+        "sha": "b299d6c6e4af18105768b34b2ce199de78eb0f08ca267766d3cdcf5138a9d0c4"
+      },
+      {
+        "task": "tests/active6.js",
+        "ms": 48250,
+        "sha": "0f462c9d60a8416309f9cc681757eba690426672fc8d74994df8a4525d3a9324"
+      },
+      {
+        "task": "tests/active6.js --options",
+        "ms": 22707,
+        "sha": "acc41617123d3b055678d05d698355b8e5c4a0db40b4b2f5df40ab7f7bba150e"
+      },
+      {
+        "task": "tests/stress4.js --batch",
+        "ms": 155105,
+        "sha": "148f634aac06029a67ee2f36105afb7122ccad3a486af1eeb492192e5ddf698b"
+      },
+      {
+        "task": "tests/stress4.js",
+        "ms": 46257,
+        "sha": "3df55e0aeed8238ef85109957cc08513ab27ee3176b278d66f20b8eeb8177643"
+      },
+      {
+        "task": "tests/flows4.js",
+        "ms": 4900,
+        "sha": "cdefdd36ac77fae394186cd556e78ff112766069e7ba8844d9c8dbc7178cd8c2"
+      },
+      {
+        "task": "tests/flows5.js",
+        "ms": 8361,
+        "sha": "0d742926a313d8104861de2bbcf0c6ecc8cc05f7a8f0f31cdfa3232456958816"
+      },
+      {
+        "task": "tests/limits5.js",
+        "ms": 5178,
+        "sha": "46595076d8788034119d7240aeff84e9296cf094b050d538e6ac05b31d77cd6c"
+      },
+      {
+        "task": "tests/panels5.js",
+        "ms": 9527,
+        "sha": "aac21c19ed5cfa76fd76b52870988c0c562a1a1456746684995f9f1db6fb0125"
+      },
+      {
+        "task": "tests/stress4.js --batch --multipart",
+        "ms": 189843,
+        "sha": "164fe106822ff02b31b65d1ca66c78ad974c50d1f7b56caeb84a10a81d45ae9e"
+      },
+      {
+        "task": "tests/interactions6.js",
+        "ms": 12198,
+        "sha": "b8af6de75dd2f3806f0888dd424602c3c636110cac754ccf5ada0a923e37beae"
+      },
+      {
+        "task": "tests/state6.js",
+        "ms": 12032,
+        "sha": "39a4250622bd6e1b6f54578d1dd2f49fbb948717c8f755927954b4d6b41509a9"
+      },
+      {
+        "task": "tests/assets7.js",
+        "ms": 3704,
+        "sha": "fbdfc70bd052dc90ace7b744a4565b42cc906c2d6e7ba8582cbeea285ba105c0"
+      },
+      {
+        "task": "tests/transactions7.js",
+        "ms": 5436,
+        "sha": "1d1ed1b79278fc173f5423069a2b54094d5fd03bc7d85d65f730141ca9d8fda9"
+      },
+      {
+        "task": "tests/viewports6.js",
+        "ms": 4974,
+        "sha": "b7bfb13207527f94a7b809be802fbcad7b7345ef45b7e0e3ce7e4b9aff96b0b3"
+      },
+      {
+        "task": "scripts/factory7.js",
+        "ms": 88991,
+        "sha": "244a9e30889c7d4008379bb8f57be052ca4d682d60def06414a98021bb466b90"
+      },
+      {
+        "task": "scripts/outcome4.js",
+        "ms": 208310,
+        "sha": "38a7ac60610d01593a5037701d1fa3836b8986d03f035778fd1c11216a7f1ef7"
+      },
+      {
+        "task": "tests/holdout4.js",
+        "ms": 12042,
+        "sha": "ec0657452ff0ed6e0d8dbf7950066f0bb1809675c08ebee480fbb4921bc5a31c"
+      },
+      {
+        "task": "tests/holdout4.js --new",
+        "ms": 11335,
+        "sha": "d0100d757960c7a1e9bdcca1ad7888c3ed16ed0812565b1b9e9b4c9bbab4439b"
+      },
+      {
+        "task": "tests/gpu6.js",
+        "ms": 2603,
+        "sha": "2bc928bd06b7fcd31a384627d84f0e8c6b2eb7d0f87cbdcf85f2cd324d01a7fe"
+      },
+      {
+        "task": "tests/boundaries.js",
+        "ms": 5121,
+        "sha": "a3e9f39ea31030d668ef8ea321ca8a007adab397dfe6103261046021e8d51060"
+      },
+      {
+        "task": "tests/editor.js",
+        "ms": 25813,
+        "sha": "df6e33b7a6f54c74271cad940047e7507097f4e5c36b4fdfe5427b89217724cb"
+      },
+      {
+        "task": "scripts/chart.js --downloads",
+        "ms": 2239,
+        "sha": "dff813c270f2347bc586d774da9aabfd9eb4b14d7e1253215bcfcefcc3f6b475"
+      },
+      {
+        "task": "scripts/mechanisms.js",
+        "ms": 5429,
+        "sha": "4f29440aec0f8f13ff10157c01c1d55d33be840498da7b5923630ba1e6e2a78b"
+      },
+      {
+        "task": "scripts/buildlock6.js",
+        "ms": 207,
+        "sha": "772b07342a92c1c8fa584b292169ba4478f8834a959ad962804da17a4f0b7d8c"
+      },
+      {
+        "task": "scripts/round3.js",
+        "ms": 375,
+        "sha": "0eba50f0984f11ecbe90dafd431a551e52c42e30fc3abb7c78e9e2d99005ff3d"
+      }
+    ],
+    "workflowSeconds": 2208.33,
+    "rust": 11,
+    "node": 392,
+    "skipped": 0,
+    "affectedRerun": 6,
+    "alpha": {
+      "firstDivergence": "Transparent Threshold edge over white. Use visible luma in f64 after f32 Y.",
+      "beforeDifferentBytes": 90441,
+      "afterDifferentBytes": 0,
+      "fixture": "1e56cee91eac92b4629ea0c5029f8edfa3be8a0485954ba53a2776ec26a3c890",
+      "additionalCases": 8
+    },
+    "edges": {
+      "tested": 308,
+      "missing": [
+        37
+      ],
+      "fail": [],
+      "errors": []
+    }
+  },
+  "gl": {
+    "count": 25,
+    "fused": {
+      "id": "8/15/7/3/8",
+      "backend": "WebGL2",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+      "uploads": 1,
+      "reads": 1,
+      "compiles": 0,
+      "paramsBytes": 768,
+      "transferBytes": 1052672,
+      "wasmFrameCopies": 0,
+      "textureBytes": 1052672,
+      "budgetBytes": 536870912,
+      "initMs": 0,
+      "draws": 1,
+      "surfaceAllocations": 2,
+      "tiles": 1,
+      "wasmBytes": 1376256,
+      "ms": 4.300000004470348
+    },
+    "tiles": {
+      "id": "8/13/15",
+      "backend": "WebGL2",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+      "uploads": 2,
+      "reads": 2,
+      "compiles": 2,
+      "paramsBytes": 135680,
+      "transferBytes": 17414576,
+      "wasmFrameCopies": 0,
+      "textureBytes": 8707288,
+      "budgetBytes": 33554432,
+      "initMs": 1.8999999985098839,
+      "draws": 6,
+      "surfaceAllocations": 2,
+      "tiles": 2,
+      "wasmBytes": 1376256,
+      "ms": 17.299999997019768
+    },
+    "failed": [
+      {
+        "id": "8/13/15",
+        "backend": "fallback",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+        "uploads": 2,
+        "reads": 1,
+        "compiles": 0,
+        "paramsBytes": 1536,
+        "transferBytes": 13060932,
+        "wasmFrameCopies": 0,
+        "textureBytes": 8707288,
+        "budgetBytes": 33554432,
+        "initMs": 0,
+        "draws": 4,
+        "surfaceAllocations": 0,
+        "tiles": 2,
+        "reason": "Error: second slab allocation"
+      },
+      {
+        "backend": "WASM",
+        "id": "8/13/15",
+        "retry": true,
+        "uploads": 0,
+        "reads": 0,
+        "wasmFrameCopies": 2,
+        "ms": 60,
+        "transferBytes": 17414576
+      }
+    ],
+    "recover": {
+      "id": "8/13/15",
+      "backend": "WebGL2",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+      "uploads": 2,
+      "reads": 2,
+      "compiles": 2,
+      "paramsBytes": 135680,
+      "transferBytes": 17414576,
+      "wasmFrameCopies": 0,
+      "textureBytes": 8707288,
+      "budgetBytes": 33554432,
+      "initMs": 0,
+      "draws": 6,
+      "surfaceAllocations": 2,
+      "tiles": 2,
+      "wasmBytes": 14548992,
+      "ms": 30.5
+    },
+    "whole": {
+      "id": "8/13/15",
+      "backend": "WebGL2",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+      "uploads": 1,
+      "reads": 1,
+      "compiles": 0,
+      "paramsBytes": 134144,
+      "transferBytes": 17414576,
+      "wasmFrameCopies": 0,
+      "textureBytes": 17414576,
+      "budgetBytes": 536870912,
+      "initMs": 0,
+      "draws": 3,
+      "surfaceAllocations": 2,
+      "tiles": 1,
+      "wasmBytes": 14548992,
+      "ms": 19.799999997019768
+    },
+    "spatial": {
+      "id": "47",
+      "backend": "WASM",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+      "uploads": 0,
+      "reads": 0,
+      "compiles": 0,
+      "paramsBytes": 0,
+      "transferBytes": 17414576,
+      "wasmFrameCopies": 2,
+      "textureBytes": 0,
+      "budgetBytes": 33554432,
+      "initMs": 0,
+      "wasmBytes": 23265280,
+      "ms": 45.100000001490116
+    }
+  },
+  "priorCoverage": {
+    "total": 779,
+    "webgl2": 161,
+    "wasm": 599,
+    "layoutCanvas": 17,
+    "textCanvas": 2,
+    "js": 0,
+    "observedIDs": 71,
+    "graphsWithGPU": 91,
+    "segments": 133
+  },
+  "large": [
+    {
+      "w": 1920,
+      "h": 1080,
+      "old": {
+        "w": 1920,
+        "h": 1080,
+        "base": true,
+        "input": "a6a21cd94ed8d2e037183b598ff519f0c776960fefca8637dafce2a1ba400d45",
+        "init": 21,
+        "first": {
+          "ms": 186.69999999552965,
+          "hash": "891c437afb08f4b218ef650e8e37d202200fac4dab1e9d68574f55165e541c10",
+          "profile": [
+            {
+              "id": "8",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 1,
+              "paramsBytes": 768,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "initMs": 20.900000005960464,
+              "ms": 32
+            },
+            {
+              "id": "13",
+              "backend": "WASM",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "ms": 119.69999999552965
+            },
+            {
+              "id": "15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 768,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "initMs": 0,
+              "ms": 27.5
+            }
+          ]
+        },
+        "warm": [
+          93.20000000298023,
+          85.80000000447035,
+          82.80000000447035,
+          93.60000000149012,
+          74.30000000447035
+        ],
+        "wrapped": {
+          "ms": 148.89999999850988,
+          "hash": "1d0286581469887811491eebe5f161188b5056aaf8f9bea442f41b6c2ae3ee4e",
+          "profile": [
+            {
+              "id": "8",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 768,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "initMs": 0,
+              "ms": 18
+            },
+            {
+              "backend": "WASM",
+              "stage": "composite",
+              "uploads": 0,
+              "reads": 0,
+              "wasmFrameCopies": 3,
+              "id": 8,
+              "ms": 76.5,
+              "transferBytes": 24883200
+            },
+            {
+              "id": "13",
+              "backend": "WASM",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "ms": 34.80000000447035
+            },
+            {
+              "id": "15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 768,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "initMs": 0,
+              "ms": 14.099999994039536
+            }
+          ]
+        },
+        "wrappedWarm": [
+          101.30000000447035,
+          104.39999999850988,
+          101.89999999850988,
+          95.60000000149012,
+          87.70000000298023
+        ],
+        "browserTreeRssKiB": 982272
+      },
+      "new": {
+        "w": 1920,
+        "h": 1080,
+        "base": false,
+        "input": "a6a21cd94ed8d2e037183b598ff519f0c776960fefca8637dafce2a1ba400d45",
+        "init": 13.700000002980232,
+        "first": {
+          "ms": 25.899999998509884,
+          "hash": "891c437afb08f4b218ef650e8e37d202200fac4dab1e9d68574f55165e541c10",
+          "profile": [
+            {
+              "id": "8/13/15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 2,
+              "paramsBytes": 134144,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "budgetBytes": 536870912,
+              "initMs": 13.700000002980232,
+              "draws": 3,
+              "surfaceAllocations": 2,
+              "tiles": 1,
+              "wasmBytes": 1376256,
+              "ms": 22
+            }
+          ]
+        },
+        "warm": [
+          17.399999998509884,
+          13.399999998509884,
+          13.399999998509884,
+          13.899999998509884,
+          13.600000001490116
+        ],
+        "wrapped": {
+          "ms": 19.700000002980232,
+          "hash": "1d0286581469887811491eebe5f161188b5056aaf8f9bea442f41b6c2ae3ee4e",
+          "profile": [
+            {
+              "id": "8/13/15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 134144,
+              "transferBytes": 16588800,
+              "wasmFrameCopies": 0,
+              "textureBytes": 16588800,
+              "budgetBytes": 536870912,
+              "initMs": 0,
+              "draws": 3,
+              "surfaceAllocations": 0,
+              "tiles": 1,
+              "wasmBytes": 1376256,
+              "ms": 17.30000000447035
+            }
+          ]
+        },
+        "wrappedWarm": [
+          12.200000002980232,
+          12.299999997019768,
+          12.099999994039536,
+          12.800000004470348,
+          23
+        ],
+        "browserTreeRssKiB": 820064
+      },
+      "medianWarm": [
+        85.8,
+        13.6
+      ],
+      "medianWrapped": [
+        101.3,
+        12.3
+      ],
+      "delivery": []
+    },
+    {
+      "w": 3840,
+      "h": 2160,
+      "old": {
+        "w": 3840,
+        "h": 2160,
+        "base": true,
+        "input": "0b18a1eab9637840ecf0aaf888319355d706a8bd2bb38a61e78d7d3ff04ae85a",
+        "init": 13.600000001490116,
+        "first": {
+          "ms": 518.7999999970198,
+          "hash": "91b841c0100de597045122dabd2681b113c4f91b661db5b4ee214e278eee3fca",
+          "profile": [
+            {
+              "id": "8",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 1,
+              "paramsBytes": 768,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "initMs": 13.5,
+              "ms": 52.5
+            },
+            {
+              "id": "13",
+              "backend": "WASM",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 0,
+              "reads": 0,
+              "compiles": 0,
+              "paramsBytes": 0,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 2,
+              "textureBytes": 0,
+              "initMs": 0,
+              "ms": 378.79999999701977
+            },
+            {
+              "id": "15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 0,
+              "paramsBytes": 768,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "initMs": 0,
+              "ms": 73.89999999850988
+            }
+          ]
+        },
+        "warm": [],
+        "browserTreeRssKiB": 1029456
+      },
+      "new": {
+        "w": 3840,
+        "h": 2160,
+        "base": false,
+        "input": "0b18a1eab9637840ecf0aaf888319355d706a8bd2bb38a61e78d7d3ff04ae85a",
+        "init": 12.5,
+        "first": {
+          "ms": 57.5,
+          "hash": "91b841c0100de597045122dabd2681b113c4f91b661db5b4ee214e278eee3fca",
+          "profile": [
+            {
+              "id": "8/13/15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 2,
+              "paramsBytes": 134144,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "budgetBytes": 536870912,
+              "initMs": 12.300000004470348,
+              "draws": 3,
+              "surfaceAllocations": 2,
+              "tiles": 1,
+              "wasmBytes": 1376256,
+              "ms": 48.900000005960464
+            }
+          ]
+        },
+        "warm": [],
+        "previewMs": 289.69999999552965,
+        "preview": "91b841c0100de597045122dabd2681b113c4f91b661db5b4ee214e278eee3fca",
+        "previewProfile": [
+          {
+            "id": "8/13/15",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 2,
+            "paramsBytes": 134144,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 0,
+            "textureBytes": 66355200,
+            "budgetBytes": 536870912,
+            "initMs": 12.299999997019768,
+            "draws": 3,
+            "surfaceAllocations": 2,
+            "tiles": 1,
+            "wasmBytes": 1376256,
+            "ms": 51.20000000298023,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          }
+        ],
+        "exportMs": 419.8999999985099,
+        "exportProfile": [
+          {
+            "id": "8/13/15",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 0,
+            "paramsBytes": 1536,
+            "transferBytes": 66355200,
+            "wasmFrameCopies": 0,
+            "textureBytes": 66355200,
+            "budgetBytes": 536870912,
+            "initMs": 0,
+            "draws": 3,
+            "surfaceAllocations": 0,
+            "tiles": 1,
+            "wasmBytes": 1376256,
+            "ms": 43.600000001490116,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          }
+        ],
+        "png": {
+          "bytes": 1029676,
+          "sha": "fbddce5070892b29bbe30a5ab363d2be9d76797058342ad4e2933bc2b977a99b",
+          "rgba": "91b841c0100de597045122dabd2681b113c4f91b661db5b4ee214e278eee3fca"
+        },
+        "browserTreeRssKiB": 1331888
+      },
+      "medianWarm": [
+        null,
+        null
+      ],
+      "medianWrapped": [
+        null,
+        null
+      ],
+      "delivery": [
+        {
+          "artifact": "d4376f040e38e65a30262665c4fc7383aa446cf8fa9b7a278bc3abf6913ad209",
+          "project": "6c1005d5f3645dada4c6684f01c817fed124e9501ffccef9f88d6f35ad7fc1c4",
+          "w": 3840,
+          "h": 2160,
+          "web": true,
+          "passes": [
+            {
+              "id": "8/13/15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 2,
+              "paramsBytes": 134144,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "budgetBytes": 536870912,
+              "initMs": 13.5,
+              "draws": 3,
+              "surfaceAllocations": 2,
+              "tiles": 1,
+              "wasmBytes": 1376256,
+              "ms": 66.5,
+              "gpuTimer": {
+                "supported": true,
+                "ms": []
+              }
+            }
+          ],
+          "openMs": 515.933833,
+          "downloadMs": 485.80445899999995,
+          "proof": {
+            "raw": "91b841c0100de597045122dabd2681b113c4f91b661db5b4ee214e278eee3fca",
+            "canvas": "91b841c0100de597045122dabd2681b113c4f91b661db5b4ee214e278eee3fca",
+            "partial": 0,
+            "hidden": 0
+          },
+          "rgba": "91b841c0100de597045122dabd2681b113c4f91b661db5b4ee214e278eee3fca",
+          "input": "0b18a1eab9637840ecf0aaf888319355d706a8bd2bb38a61e78d7d3ff04ae85a",
+          "bytes": 1029676,
+          "png": "fbddce5070892b29bbe30a5ab363d2be9d76797058342ad4e2933bc2b977a99b"
+        },
+        {
+          "artifact": "826aaa875ec4c342f24165ff9126045ba8c0ccd93b0c8dd08a310bf8c8a147ed",
+          "project": "6c1005d5f3645dada4c6684f01c817fed124e9501ffccef9f88d6f35ad7fc1c4",
+          "w": 3840,
+          "h": 2160,
+          "web": false,
+          "passes": [
+            {
+              "id": "8/13/15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 2,
+              "paramsBytes": 134144,
+              "transferBytes": 66355200,
+              "wasmFrameCopies": 0,
+              "textureBytes": 66355200,
+              "budgetBytes": 536870912,
+              "initMs": 12.600000001490116,
+              "draws": 3,
+              "surfaceAllocations": 2,
+              "tiles": 1,
+              "wasmBytes": 1376256,
+              "ms": 61.5,
+              "gpuTimer": {
+                "supported": true,
+                "ms": []
+              }
+            }
+          ],
+          "openMs": 479.9840000000004,
+          "downloadMs": 440.753917,
+          "proof": {
+            "raw": "91b841c0100de597045122dabd2681b113c4f91b661db5b4ee214e278eee3fca",
+            "canvas": "91b841c0100de597045122dabd2681b113c4f91b661db5b4ee214e278eee3fca",
+            "partial": 0,
+            "hidden": 0
+          },
+          "rgba": "91b841c0100de597045122dabd2681b113c4f91b661db5b4ee214e278eee3fca",
+          "input": "0b18a1eab9637840ecf0aaf888319355d706a8bd2bb38a61e78d7d3ff04ae85a",
+          "bytes": 1029676,
+          "png": "fbddce5070892b29bbe30a5ab363d2be9d76797058342ad4e2933bc2b977a99b"
+        }
+      ]
+    },
+    {
+      "w": 6000,
+      "h": 4000,
+      "old": {
+        "w": 6000,
+        "h": 4000,
+        "base": true,
+        "input": "fa26c35fe2aae3a62772e330ed22d215ad0b138856f7ad898d1839ade6321b1c",
+        "init": 12.200000002980232,
+        "first": {
+          "ms": 8587.20000000298,
+          "hash": "b9087cfac129cd8695125185e117085bef1f39b7eae7f59dd4374120e9596ccd",
+          "profile": [
+            {
+              "id": 8,
+              "ms": 6264.69999999553,
+              "backend": "CPU"
+            },
+            {
+              "id": 13,
+              "ms": 482.70000000298023,
+              "backend": "CPU"
+            },
+            {
+              "id": 15,
+              "ms": 1800.6000000014901,
+              "backend": "CPU"
+            }
+          ]
+        },
+        "warm": [],
+        "browserTreeRssKiB": 1146736
+      },
+      "new": {
+        "w": 6000,
+        "h": 4000,
+        "base": false,
+        "input": "fa26c35fe2aae3a62772e330ed22d215ad0b138856f7ad898d1839ade6321b1c",
+        "init": 12.699999995529652,
+        "first": {
+          "ms": 143.80000000447035,
+          "hash": "b9087cfac129cd8695125185e117085bef1f39b7eae7f59dd4374120e9596ccd",
+          "profile": [
+            {
+              "id": "8/13/15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 2,
+              "paramsBytes": 134144,
+              "transferBytes": 192000000,
+              "wasmFrameCopies": 0,
+              "textureBytes": 192000000,
+              "budgetBytes": 536870912,
+              "initMs": 12.699999995529652,
+              "draws": 3,
+              "surfaceAllocations": 2,
+              "tiles": 1,
+              "wasmBytes": 1376256,
+              "ms": 120.70000000298023
+            }
+          ]
+        },
+        "warm": [],
+        "previewMs": 576.1999999955297,
+        "preview": "b9087cfac129cd8695125185e117085bef1f39b7eae7f59dd4374120e9596ccd",
+        "previewProfile": [
+          {
+            "id": "8/13/15",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 2,
+            "paramsBytes": 134144,
+            "transferBytes": 192000000,
+            "wasmFrameCopies": 0,
+            "textureBytes": 192000000,
+            "budgetBytes": 536870912,
+            "initMs": 15.599999994039536,
+            "draws": 3,
+            "surfaceAllocations": 2,
+            "tiles": 1,
+            "wasmBytes": 1376256,
+            "ms": 116.59999999403954,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          }
+        ],
+        "exportMs": 1234.3999999985099,
+        "exportProfile": [
+          {
+            "id": "8/13/15",
+            "backend": "WebGL2",
+            "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+            "uploads": 1,
+            "reads": 1,
+            "compiles": 0,
+            "paramsBytes": 1536,
+            "transferBytes": 192000000,
+            "wasmFrameCopies": 0,
+            "textureBytes": 192000000,
+            "budgetBytes": 536870912,
+            "initMs": 0,
+            "draws": 3,
+            "surfaceAllocations": 0,
+            "tiles": 1,
+            "wasmBytes": 1376256,
+            "ms": 127.29999999701977,
+            "gpuTimer": {
+              "supported": true,
+              "ms": []
+            }
+          }
+        ],
+        "png": {
+          "bytes": 2104749,
+          "sha": "811359da07010c9315b00557df3f0fae9ab4fc521864614773ebc441d49dd4dd",
+          "rgba": "b9087cfac129cd8695125185e117085bef1f39b7eae7f59dd4374120e9596ccd"
+        },
+        "browserTreeRssKiB": 2004848
+      },
+      "medianWarm": [
+        null,
+        null
+      ],
+      "medianWrapped": [
+        null,
+        null
+      ],
+      "delivery": [
+        {
+          "artifact": "d4376f040e38e65a30262665c4fc7383aa446cf8fa9b7a278bc3abf6913ad209",
+          "project": "704c1c9fc82f1ff36521deebfca768428efc51d8479dd24aabfab9f02912ec29",
+          "w": 6000,
+          "h": 4000,
+          "web": true,
+          "passes": [
+            {
+              "id": "8/13/15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 2,
+              "paramsBytes": 134144,
+              "transferBytes": 192000000,
+              "wasmFrameCopies": 0,
+              "textureBytes": 192000000,
+              "budgetBytes": 536870912,
+              "initMs": 12.200000002980232,
+              "draws": 3,
+              "surfaceAllocations": 2,
+              "tiles": 1,
+              "wasmBytes": 1376256,
+              "ms": 157.20000000298023,
+              "gpuTimer": {
+                "supported": true,
+                "ms": []
+              }
+            }
+          ],
+          "openMs": 1087.582875,
+          "downloadMs": 1067.4689589999998,
+          "proof": {
+            "raw": "b9087cfac129cd8695125185e117085bef1f39b7eae7f59dd4374120e9596ccd",
+            "canvas": "b9087cfac129cd8695125185e117085bef1f39b7eae7f59dd4374120e9596ccd",
+            "partial": 0,
+            "hidden": 0
+          },
+          "rgba": "b9087cfac129cd8695125185e117085bef1f39b7eae7f59dd4374120e9596ccd",
+          "input": "fa26c35fe2aae3a62772e330ed22d215ad0b138856f7ad898d1839ade6321b1c",
+          "bytes": 2104749,
+          "png": "811359da07010c9315b00557df3f0fae9ab4fc521864614773ebc441d49dd4dd"
+        },
+        {
+          "artifact": "826aaa875ec4c342f24165ff9126045ba8c0ccd93b0c8dd08a310bf8c8a147ed",
+          "project": "704c1c9fc82f1ff36521deebfca768428efc51d8479dd24aabfab9f02912ec29",
+          "w": 6000,
+          "h": 4000,
+          "web": false,
+          "passes": [
+            {
+              "id": "8/13/15",
+              "backend": "WebGL2",
+              "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+              "uploads": 1,
+              "reads": 1,
+              "compiles": 2,
+              "paramsBytes": 134144,
+              "transferBytes": 192000000,
+              "wasmFrameCopies": 0,
+              "textureBytes": 192000000,
+              "budgetBytes": 536870912,
+              "initMs": 12.300000004470348,
+              "draws": 3,
+              "surfaceAllocations": 2,
+              "tiles": 1,
+              "wasmBytes": 1376256,
+              "ms": 117.10000000149012,
+              "gpuTimer": {
+                "supported": true,
+                "ms": []
+              }
+            }
+          ],
+          "openMs": 986.2159580000007,
+          "downloadMs": 1123.9078340000015,
+          "proof": {
+            "raw": "b9087cfac129cd8695125185e117085bef1f39b7eae7f59dd4374120e9596ccd",
+            "canvas": "b9087cfac129cd8695125185e117085bef1f39b7eae7f59dd4374120e9596ccd",
+            "partial": 0,
+            "hidden": 0
+          },
+          "rgba": "b9087cfac129cd8695125185e117085bef1f39b7eae7f59dd4374120e9596ccd",
+          "input": "fa26c35fe2aae3a62772e330ed22d215ad0b138856f7ad898d1839ade6321b1c",
+          "bytes": 2104749,
+          "png": "811359da07010c9315b00557df3f0fae9ab4fc521864614773ebc441d49dd4dd"
+        }
+      ]
+    }
+  ],
+  "priorBenchmark": [
+    {
+      "name": "table-cell",
+      "backend": "auto",
+      "first": 23.799999997019768,
+      "p50": 13.5,
+      "p95": 14.399999998509884,
+      "times": [
+        13.200000002980232,
+        13.299999997019768,
+        13.5,
+        13.5,
+        14.399999998509884
+      ],
+      "segments": [
+        "WebGL2:8/33/47/15"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "spatial",
+      "backend": "auto",
+      "first": 270.3999999985099,
+      "p50": 273.5,
+      "p95": 276.20000000298023,
+      "times": [
+        269,
+        272.8999999985099,
+        273.5,
+        274.29999999701977,
+        276.20000000298023
+      ],
+      "segments": [
+        "WASM:40/28/13"
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "projection",
+      "backend": "auto",
+      "first": 164.5,
+      "p50": 154.09999999403954,
+      "p95": 160.30000000447035,
+      "times": [
+        153.39999999850988,
+        153.70000000298023,
+        154.09999999403954,
+        154.70000000298023,
+        160.30000000447035
+      ],
+      "segments": [
+        "WebGL2:8",
+        "WASM:63/44",
+        "WebGL2:15"
+      ],
+      "transferBytes": 49766400
+    }
+  ],
+  "resources": {
+    "deviceBudget": "Hint-based working set, not detected free VRAM. Approx. 1/16 system memory, concurrency fallback, edge cap. 32–512 MiB, backoff on allocation failure.",
+    "accounting": "textureBytes is the framebuffer pair, not driver allocations. transferBytes is logical image I/O excluding parameter tables. RSS is sampled aggregate for new Chrome process tree in KiB; shared pages may overlap.",
+    "largeProtocol": "Opaque #8/13/15, no cache. Only 1080p warm observations (n=5). At 24MP old reference calls JS directly beyond the CAP185 file admission limit. Large current RSS also includes Worker decode and export. Not comparable to baseline render-only RSS."
+  },
+  "scope": {
+    "production": "Auto WebGL2→WASM, Rust compiled tree + cached host handles, segment scheduling and opaque table folds. Preserve explicit reference and compatibility paths.",
+    "remaining": "Host recursion/serialization, descriptor + some coefficient, scan and palette preparation, browser drawing, draft scaling/debug and unsupported combinations still use JS. Not a Rust-only runtime or full GPU coverage.",
+    "ci": "CAP185 run #92 52722073040, job 163170071302 cancelled after 60 min during Complete local outcome and release checks. CAP186 local only.",
+    "large": "Same asymmetric RGB pattern and shape as tests/large186.js. Mixed inserts Gaussian Radius 1.25 Aspect .1, Screen .72 and a gradient mask (feather .56, angle 24) after RGB Gain. Compare SHA256 of raw full paint, canvas and downloaded PNG decode with frozen CAP185.",
+    "compatibility": "The 308 Add comparisons include the still bypass for #37 Frame Drop. Browser Auto dispatch counts exclude wrapper composition. Profiles include Canvas draws separately."
+  },
+  "proofSeconds": {
+    "downloads.pass": 102,
+    "edges.pass": 5,
+    "gl186.pass": 5,
+    "large.pass": 8,
+    "node186.pass": 25,
+    "report.pass": 0,
+    "stock186.pass": 21,
+    "ui.pass": 20,
+    "worker.pass": 56
+  },
+  "elapsedSeconds": 3997,
+  "largeMixed": [
+    {
+      "artifact": "d4376f040e38e65a30262665c4fc7383aa446cf8fa9b7a278bc3abf6913ad209",
+      "project": "35214a23f17397f4f1de567c22eeebe21c8ffbc17fd78b56e8905fd2e97e8831",
+      "w": 3840,
+      "h": 2160,
+      "web": true,
+      "passes": [
+        {
+          "id": "8",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 1,
+          "reads": 1,
+          "compiles": 1,
+          "paramsBytes": 768,
+          "transferBytes": 66355200,
+          "wasmFrameCopies": 0,
+          "textureBytes": 66355200,
+          "budgetBytes": 536870912,
+          "initMs": 12,
+          "draws": 1,
+          "surfaceAllocations": 2,
+          "tiles": 1,
+          "wasmBytes": 1179648,
+          "ms": 44.20000000298023,
+          "gpuTimer": {
+            "supported": true,
+            "ms": []
+          }
+        },
+        {
+          "id": "72",
+          "backend": "WASM",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 0,
+          "reads": 0,
+          "compiles": 0,
+          "paramsBytes": 0,
+          "transferBytes": 66355200,
+          "wasmFrameCopies": 2,
+          "textureBytes": 0,
+          "budgetBytes": 536870912,
+          "initMs": 0,
+          "wasmBytes": 133955584,
+          "ms": 705
+        },
+        {
+          "id": 72,
+          "stage": "composite",
+          "backend": "WASM",
+          "maskCount": 1,
+          "uploads": 0,
+          "reads": 0,
+          "transferBytes": 99532800,
+          "ms": 282.69999999552965
+        },
+        {
+          "id": "13/15",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 1,
+          "reads": 1,
+          "compiles": 1,
+          "paramsBytes": 133376,
+          "transferBytes": 66355200,
+          "wasmFrameCopies": 0,
+          "textureBytes": 66355200,
+          "budgetBytes": 536870912,
+          "initMs": 0,
+          "draws": 2,
+          "surfaceAllocations": 0,
+          "tiles": 1,
+          "wasmBytes": 133955584,
+          "ms": 47
+        }
+      ],
+      "openMs": 1480.2498329999999,
+      "downloadMs": 774.8928329999999,
+      "proof": {
+        "raw": "2f28503853584c7378c159f8f7c955bfdaa115f27b36c676d5a7ed01a0570457",
+        "canvas": "2f28503853584c7378c159f8f7c955bfdaa115f27b36c676d5a7ed01a0570457",
+        "partial": 0,
+        "hidden": 0
+      },
+      "rgba": "2f28503853584c7378c159f8f7c955bfdaa115f27b36c676d5a7ed01a0570457",
+      "input": "0b18a1eab9637840ecf0aaf888319355d706a8bd2bb38a61e78d7d3ff04ae85a",
+      "bytes": 8149617,
+      "png": "b740b0720f7f35545a1ca463f8786e59ba8d45bda226683059c3f4f1c060d380"
+    },
+    {
+      "artifact": "826aaa875ec4c342f24165ff9126045ba8c0ccd93b0c8dd08a310bf8c8a147ed",
+      "project": "35214a23f17397f4f1de567c22eeebe21c8ffbc17fd78b56e8905fd2e97e8831",
+      "w": 3840,
+      "h": 2160,
+      "web": false,
+      "passes": [
+        {
+          "id": "8",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 1,
+          "reads": 1,
+          "compiles": 1,
+          "paramsBytes": 768,
+          "transferBytes": 66355200,
+          "wasmFrameCopies": 0,
+          "textureBytes": 66355200,
+          "budgetBytes": 536870912,
+          "initMs": 13.800000004470348,
+          "draws": 1,
+          "surfaceAllocations": 2,
+          "tiles": 1,
+          "wasmBytes": 1179648,
+          "ms": 51.30000000447035,
+          "gpuTimer": {
+            "supported": true,
+            "ms": []
+          }
+        },
+        {
+          "id": "72",
+          "backend": "WASM",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 0,
+          "reads": 0,
+          "compiles": 0,
+          "paramsBytes": 0,
+          "transferBytes": 66355200,
+          "wasmFrameCopies": 2,
+          "textureBytes": 0,
+          "budgetBytes": 536870912,
+          "initMs": 0,
+          "wasmBytes": 133955584,
+          "ms": 768.3000000044703
+        },
+        {
+          "id": 72,
+          "stage": "composite",
+          "backend": "WASM",
+          "maskCount": 1,
+          "uploads": 0,
+          "reads": 0,
+          "transferBytes": 99532800,
+          "ms": 290.3999999985099
+        },
+        {
+          "id": "13/15",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 1,
+          "reads": 1,
+          "compiles": 1,
+          "paramsBytes": 133376,
+          "transferBytes": 66355200,
+          "wasmFrameCopies": 0,
+          "textureBytes": 66355200,
+          "budgetBytes": 536870912,
+          "initMs": 0,
+          "draws": 2,
+          "surfaceAllocations": 0,
+          "tiles": 1,
+          "wasmBytes": 133955584,
+          "ms": 59.899999998509884
+        }
+      ],
+      "openMs": 1665.6600830000007,
+      "downloadMs": 740.3185410000006,
+      "proof": {
+        "raw": "2f28503853584c7378c159f8f7c955bfdaa115f27b36c676d5a7ed01a0570457",
+        "canvas": "2f28503853584c7378c159f8f7c955bfdaa115f27b36c676d5a7ed01a0570457",
+        "partial": 0,
+        "hidden": 0
+      },
+      "rgba": "2f28503853584c7378c159f8f7c955bfdaa115f27b36c676d5a7ed01a0570457",
+      "input": "0b18a1eab9637840ecf0aaf888319355d706a8bd2bb38a61e78d7d3ff04ae85a",
+      "bytes": 8149617,
+      "png": "b740b0720f7f35545a1ca463f8786e59ba8d45bda226683059c3f4f1c060d380"
+    },
+    {
+      "artifact": "d4376f040e38e65a30262665c4fc7383aa446cf8fa9b7a278bc3abf6913ad209",
+      "project": "6504a6e99d54d1a4cac622051d38514f03c344b123605a69b3348c9b40883983",
+      "w": 6000,
+      "h": 4000,
+      "web": true,
+      "passes": [
+        {
+          "id": "8",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 1,
+          "reads": 1,
+          "compiles": 1,
+          "paramsBytes": 768,
+          "transferBytes": 192000000,
+          "wasmFrameCopies": 0,
+          "textureBytes": 192000000,
+          "budgetBytes": 536870912,
+          "initMs": 13.600000001490116,
+          "draws": 1,
+          "surfaceAllocations": 2,
+          "tiles": 1,
+          "wasmBytes": 1179648,
+          "ms": 170.20000000298023,
+          "gpuTimer": {
+            "supported": true,
+            "ms": []
+          }
+        },
+        {
+          "id": "72",
+          "backend": "WASM",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 0,
+          "reads": 0,
+          "compiles": 0,
+          "paramsBytes": 0,
+          "transferBytes": 192000000,
+          "wasmFrameCopies": 2,
+          "textureBytes": 0,
+          "budgetBytes": 536870912,
+          "initMs": 0,
+          "wasmBytes": 385220608,
+          "ms": 2427.1999999955297
+        },
+        {
+          "id": 72,
+          "stage": "composite",
+          "backend": "WASM",
+          "maskCount": 1,
+          "uploads": 0,
+          "reads": 0,
+          "transferBytes": 288000000,
+          "ms": 807.7000000029802
+        },
+        {
+          "id": "13/15",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 1,
+          "reads": 1,
+          "compiles": 1,
+          "paramsBytes": 133376,
+          "transferBytes": 192000000,
+          "wasmFrameCopies": 0,
+          "textureBytes": 192000000,
+          "budgetBytes": 536870912,
+          "initMs": 0,
+          "draws": 2,
+          "surfaceAllocations": 0,
+          "tiles": 1,
+          "wasmBytes": 385220608,
+          "ms": 117.89999999850988
+        }
+      ],
+      "openMs": 4540.1420419999995,
+      "downloadMs": 1875.0877920000057,
+      "proof": {
+        "raw": "8772008fc35b138ccd457fc9f7fe9cd9e4e242ed131f00c1554d54620670425b",
+        "canvas": "8772008fc35b138ccd457fc9f7fe9cd9e4e242ed131f00c1554d54620670425b",
+        "partial": 0,
+        "hidden": 0
+      },
+      "rgba": "8772008fc35b138ccd457fc9f7fe9cd9e4e242ed131f00c1554d54620670425b",
+      "input": "fa26c35fe2aae3a62772e330ed22d215ad0b138856f7ad898d1839ade6321b1c",
+      "bytes": 21225216,
+      "png": "b9ce45e9bf98bc26ecb451deca7bea6c53b188dd11b3cf3b7a82929181cce6c0"
+    },
+    {
+      "artifact": "826aaa875ec4c342f24165ff9126045ba8c0ccd93b0c8dd08a310bf8c8a147ed",
+      "project": "6504a6e99d54d1a4cac622051d38514f03c344b123605a69b3348c9b40883983",
+      "w": 6000,
+      "h": 4000,
+      "web": false,
+      "passes": [
+        {
+          "id": "8",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 1,
+          "reads": 1,
+          "compiles": 1,
+          "paramsBytes": 768,
+          "transferBytes": 192000000,
+          "wasmFrameCopies": 0,
+          "textureBytes": 192000000,
+          "budgetBytes": 536870912,
+          "initMs": 11.899999998509884,
+          "draws": 1,
+          "surfaceAllocations": 2,
+          "tiles": 1,
+          "wasmBytes": 1179648,
+          "ms": 106.89999999850988,
+          "gpuTimer": {
+            "supported": true,
+            "ms": []
+          }
+        },
+        {
+          "id": "72",
+          "backend": "WASM",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 0,
+          "reads": 0,
+          "compiles": 0,
+          "paramsBytes": 0,
+          "transferBytes": 192000000,
+          "wasmFrameCopies": 2,
+          "textureBytes": 0,
+          "budgetBytes": 536870912,
+          "initMs": 0,
+          "wasmBytes": 385220608,
+          "ms": 2319.7000000029802
+        },
+        {
+          "id": 72,
+          "stage": "composite",
+          "backend": "WASM",
+          "maskCount": 1,
+          "uploads": 0,
+          "reads": 0,
+          "transferBytes": 288000000,
+          "ms": 839.6000000014901
+        },
+        {
+          "id": "13/15",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+          "uploads": 1,
+          "reads": 1,
+          "compiles": 1,
+          "paramsBytes": 133376,
+          "transferBytes": 192000000,
+          "wasmFrameCopies": 0,
+          "textureBytes": 192000000,
+          "budgetBytes": 536870912,
+          "initMs": 0,
+          "draws": 2,
+          "surfaceAllocations": 0,
+          "tiles": 1,
+          "wasmBytes": 385220608,
+          "ms": 120.40000000596046
+        }
+      ],
+      "openMs": 4276.971165999996,
+      "downloadMs": 2083.2951660000035,
+      "proof": {
+        "raw": "8772008fc35b138ccd457fc9f7fe9cd9e4e242ed131f00c1554d54620670425b",
+        "canvas": "8772008fc35b138ccd457fc9f7fe9cd9e4e242ed131f00c1554d54620670425b",
+        "partial": 0,
+        "hidden": 0
+      },
+      "rgba": "8772008fc35b138ccd457fc9f7fe9cd9e4e242ed131f00c1554d54620670425b",
+      "input": "fa26c35fe2aae3a62772e330ed22d215ad0b138856f7ad898d1839ade6321b1c",
+      "bytes": 21225216,
+      "png": "b9ce45e9bf98bc26ecb451deca7bea6c53b188dd11b3cf3b7a82929181cce6c0"
+    }
+  ],
+  "changedExecution": [
+    "preset:vintage poster",
+    "preset:vintage print",
+    "preset:print stamp",
+    "preset:xerox",
+    "preset:old painting",
+    "preset:printed ink",
+    "preset:twilight",
+    "preset:kitsch",
+    "preset:bvel wave",
+    "preset:slow shutter",
+    "preset:type distreess ii",
+    "preset:type distress i",
+    "preset:digital gobelen",
+    "preset:dry brush"
+  ],
+  "frozenAtEpoch": 1798625717
+}

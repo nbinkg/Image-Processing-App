@@ -7,7 +7,6 @@ import { stocks, filmTable } from "./film.js";
 import { retroPalette, retroTile } from "./draw.js";
 import { mappedGrid } from "./accelerate.js";
 import { knownMix } from "./mixStock.js";
-import { mixSampler, scanKey } from "./spatial.js";
 import {
   screenTone,
   keyRadius,
@@ -726,7 +725,7 @@ export function extension(l, width, height) {
           ? r - j
           : r,
     );
-    return cpu(
+    const pass = cpu(
       "threshold",
       +p.Mode.endsWith("Edge"),
       p.Offset,
@@ -741,6 +740,8 @@ export function extension(l, width, height) {
       ...outer,
       ...shape,
     );
+    if (pass && !r && !p.Mode.endsWith("Edge")) pass.wasmOnly = false;
+    return pass;
   }
   if (id === 40 && (flags?.axisStretch || (l.archived && !l.operatorVersion))) {
     const cx = width * p.CenterX - 0.5,
@@ -773,14 +774,25 @@ export function extension(l, width, height) {
     );
   if (id === 35 && [1, 2, 3].includes(revision)) {
     const grid = mappedGrid(width, height, p);
-    if (grid)
-      return cpu(
+    if (grid) {
+      const pass = cpu(
         "mapped",
         grid.pitch,
         p.Stroke,
         ...grid.ink,
         ...grid.shifts.flat(),
       );
+      if (
+        pass &&
+        grid.pitch <= 65535 &&
+        p.Stroke <= 510 &&
+        grid.shifts
+          .flat()
+          .every((v) => Number.isInteger(v) && v >= -32768 && v <= 32767)
+      )
+        pass.wasmOnly = false;
+      return pass;
+    }
     if (
       ["Random", "Mapped"].includes(p.Layout) &&
       !p.Hidden &&
@@ -1274,8 +1286,7 @@ export function extension(l, width, height) {
   return null;
 }
 
-// Retain the canonical mip sampler and non-integer texel coordinates.
-// Only a bounded strip is staged; no full-size floating point scan copy.
+// Rust owns mip selection, sampling, key/curve order and compositing.
 export function stockRows(l, data, w, h, assets, stock) {
   const flags = operatorFlags(l),
     p = { ...l.params, ...flags };
@@ -1303,15 +1314,19 @@ export function stockRows(l, data, w, h, assets, stock) {
     (p.Low !== 0 || p.High !== 1 || p.UnderLow !== 0 || p.UnderHigh !== 1)
   )
     return null;
-  const gate = matte && p.KeyEnabled && scanKey(rgb(p.Key), p);
+
   const scan = assets?.[p.Scan];
   if (!scan || (scan.fileSHA && !p.Scan.endsWith(scan.fileSHA))) return null;
-  const sample = mixSampler(
-    scan,
-    w,
-    h,
-    p.stretchUV && p.Fit === "Stretch" ? { ...p, Zoom: 1 } : p,
-  );
+  if (p.quadWrap && p.filterTiles && p.Fit === "Tile") return null;
+  const zoom = p.stretchUV && p.Fit === "Stretch" ? 1 : p.Zoom;
+  const sx = scan.width / w,
+    sy = scan.height / h,
+    tile = p.Fit === "Tile";
+  const scale = tile ? Math.max(sx, sy) * zoom : Math.min(sx, sy) / zoom;
+  const dx = p.Fit === "Stretch" ? sx / zoom : scale,
+    dy = p.Fit === "Stretch" ? sy / zoom : scale;
+  const lod =
+    tile && !p.filterTiles ? 0 : Math.max(0, Math.log2(Math.max(dx, dy)));
   const a = p.Rotation * rad,
     cardinal = p.Rotation % 90 === 0;
   const c = cardinal ? Math.round(Math.cos(a)) : Math.cos(a),
@@ -1322,6 +1337,19 @@ export function stockRows(l, data, w, h, assets, stock) {
     ? p.Mix
     : mix(lut[Math.floor(z)], lut[Math.ceil(z)], z % 1) / 255;
   const args = new Float64Array([
+    w,
+    h,
+    scan.width,
+    scan.height,
+    dx,
+    dy,
+    +tile,
+    lod,
+    c,
+    s,
+    ...(matte && p.KeyEnabled
+      ? [1, ...rgb(p.Key), p.Tolerance, p.Softness, p.Despill]
+      : [0, 0, 0, 0, 0, 0, 0]),
     mode,
     strength,
     +!!flags.independentGates,
@@ -1342,37 +1370,21 @@ export function stockRows(l, data, w, h, assets, stock) {
       : []),
   ]);
   if (!args.every(Number.isFinite)) return null;
-  const stride = matte ? 5 : 4;
-  const rows = Math.min(h, Math.max(1, Math.floor(65536 / w))),
-    buf = new Float64Array(stride * w * rows);
-  const out = data.slice(),
-    bytes = new Uint8Array(out.buffer, out.byteOffset, out.byteLength);
-  for (let y0 = 0; y0 < h; y0 += rows) {
-    const end = Math.min(h, y0 + rows);
-    let i = 0;
-    for (let y = y0; y < end; y++)
-      for (let x = 0; x < w; x++, i += stride) {
-        const u = (x - w / 2) * c + (y - h / 2) * s + w / 2 + 0.5 * (c + s);
-        const v = (y - h / 2) * c - (x - w / 2) * s + h / 2 + 0.5 * (c - s);
-        const t = sample(u, v);
-        if (matte) buf[i + 4] = t ? (gate ? gate(t) : 1) : 0;
-        if (t) buf.set(t, i);
-        else buf[i + 3] = 0;
-      }
-    if (
-      !stock(
-        bytes.subarray(4 * w * y0, 4 * w * end),
-        buf.subarray(0, i),
-        args,
-        matte,
-      )
+  const out = data.slice();
+  const buf = scan.data;
+  if (
+    !stock(
+      new Uint8Array(out.buffer, out.byteOffset, out.byteLength),
+      new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength),
+      args,
+      matte,
     )
-      return null;
-  }
+  )
+    return null;
   return {
     data: out,
-    fieldBytes: w * h * stride * 8,
-    paramsBytes: args.byteLength * Math.ceil(h / rows),
+    fieldBytes: buf.byteLength,
+    paramsBytes: args.byteLength,
     count: 1,
   };
 }

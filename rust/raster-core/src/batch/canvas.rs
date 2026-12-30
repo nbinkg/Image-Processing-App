@@ -1,7 +1,7 @@
 // Browser fonts, path antialiasing and sprite decoding stay on the original
 // canvas. Return a bounded drawing plan in the exact traversal order.
 use super::{color, luma, mix, rand};
-fn hue([r, g, b]: [f64; 3]) -> f64 {
+pub(super) fn hue([r, g, b]: [f64; 3]) -> f64 {
     let v = r.max(g).max(b);
     let delta = v - r.min(g).min(b);
     if delta == 0. {
