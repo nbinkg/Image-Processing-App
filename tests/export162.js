@@ -10,7 +10,8 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
-const group182 = process.argv.includes("--group182");
+const group183 = process.argv.includes("--group183");
+const group182 = group183 || process.argv.includes("--group182");
 const group181 = group182 || process.argv.includes("--group181");
 const spatial180 = process.argv.includes("--spatial180");
 const frozen180 = spatial180 && JSON.parse(fs.readFileSync(".private/cap180/frozen.json")).rows;
@@ -23,7 +24,7 @@ const adjust174 = group181 || spatial180 || tone178 || tone177 || tone176 || ton
 const frozen179 = tone179 && JSON.parse(fs.readFileSync(".private/cap179/frozen.json")).rows;
 const tones = group182 ? [
   layer(30,{Palette:"Adaptive",Colors:8,Gamma:1.6,Scale:2}),
-  layer(35,{TileNoise:0,TransformSource:"Saturation"}),
+  layer(35,{TileNoise:0,TransformSource:group183 ? "Edges" : "Saturation"}),
   layer(58,{Grain:0,EnableD:true}),
   layer(60,{C:false,M:false,Y:false,K:true,KAngle:0,Shape:"Line",Frequency:117,InkLimit:3}),
   layer(66,{Samples:110})
@@ -175,7 +176,7 @@ const mixed = group181 ? [solo[1],solo[4]] : spatial180 ? [solo[0],solo[1],solo[
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = group183 ? ".private/cap183/" : group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"

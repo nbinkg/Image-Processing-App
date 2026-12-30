@@ -306,3 +306,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP182 · QA_PENDING
 
 [Evidence](../../qa/v101/capture182.md) and [ledger](../../qa/v101/ledger182.json). Fresh #30 v7 samples Adaptive 2–18 consistently on eligible inputs, #58 resolves 35 dry ink IDs, #60 v4 corrects isolated K direction and pitch, and #35 v3 uses tile Lightness/Saturation. Inspector and test-unit conversions include archived behavior. Preserved 89 stock bindings and 150 old RGBA comparisons. Final scoped Node 118/118, browser 14 identical decoded PNG pairs. No new native full-stack approvals. Remote and full release gates remain open.
+
+## CAP183 · QA_PENDING
+
+[Scoped results](../../qa/v101/capture183.md). Real web/offline downloads matched in 14 pairs. 44 consumer slots and protected graphs preserve saved RGBA, including the 89 stock bindings checked for membership and identity. Fresh pixel differences on the three small fixtures were confined to Line Halftone and Cotton Halftone. Adaptive 8 changes the CAP182 portrait palette on its original 432×576 input. No change to Risograph. Fine-screen tone, default Grid Split placement and remaining Dither boundary cases need review.

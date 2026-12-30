@@ -143,8 +143,8 @@ const revisions = {
   },
   25: { standard: 2, readable: [2], feature: () => "linearVignette" },
   30: {
-    standard: 7,
-    readable: [2, 3, 4, 5, 6, 7],
+    standard: 8,
+    readable: [2, 3, 4, 5, 6, 7, 8],
     preMarker: true,
     feature: (v, p) =>
       v >= 4
@@ -164,8 +164,8 @@ const revisions = {
       "spotTransfer",
   },
   60: {
-    standard: 4,
-    readable: [2, 3, 4],
+    standard: 5,
+    readable: [2, 3, 4, 5],
     feature: (v, p) =>
       v === 2
         ? "areaScreen"
@@ -421,10 +421,10 @@ export function operatorFlags({
       params.LightHighlight <= params.HighlightSpecular)
     return { linearStrength: true, polarGrade: true, saturateGrade: true };
   if (feature === "tileSpace" && operatorVersion === 3) return {tileSpace:true,tileSignal:true};
-  if (id === 60 && operatorVersion === 4 && params.K &&
+  if (id === 60 && [4, 5].includes(operatorVersion) && params.K &&
       !params.C && !params.M && !params.Y &&
       ["Line", "Round"].includes(params.Shape))
-    return { areaScreen: true, screenedKey: true };
+    return { areaScreen: true, screenedKey: true, ...(operatorVersion === 5 && { projectedRank: true }) };
   if (feature === "keyScreen") return { areaScreen: true, keyScreen: true };
   if (feature === "spotTransfer" && operatorVersion === 4)
     return { spotTransfer: true, stockGrain: true, registeredGrain: true };
@@ -434,10 +434,11 @@ export function operatorFlags({
     // CAP181: the crossing test only isolates the P21 weighted metric.
     const bounded = operatorVersion >= 6 && !archived &&
       params.Pattern === "Clustered print" && params.Distance === "Perceptual";
-    const adaptive = operatorVersion === 7 && !archived && params.Palette === "Adaptive";
+    const adaptive = operatorVersion >= 7 && !archived && params.Palette === "Adaptive";
     return {
       dither4: true, dither5: true,
       ...(adaptive && { adaptiveCounts: true }),
+      ...(adaptive && operatorVersion === 8 && { centeredTies: true }),
       ...(bounded && { boundedDither: true }),
     };
   }

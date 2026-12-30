@@ -11,7 +11,7 @@ const img = (w, h, f) => ({
     Array.from({ length: w * h }, (_, i) => f(i % w, Math.floor(i / w))).flat(),
   ),
 });
-const run = (src, id, p) => render(src, graph([layer(id, p)])).data;
+const run = (src, id, p, wrapper) => render(src, graph([layer(id, p, wrapper)])).data;
 test("neutral HSV and exposure, hue wrap, primaries, CMY, ramp", () => {
   const a = img(256, 3, (x, y) =>
     y === 1
@@ -84,7 +84,8 @@ test("JPEG mismatch only with quantization damage, pinned elastic perimeter, Sof
       );
   assert.equal(Math.round(blend(64, 255, "Soft light")), 128);
 });
-test("Halftone 256 phases, fixed K plate. Bound ink relative to the input mark only", () => {
+// The unversioned screen uses short-side pitch and has no paper tooth.
+test("Historical Halftone 256 phases, fixed K plate. Bound ink relative to the input mark only", () => {
   const areas = [];
   for (let y = 0; y < 16; y++)
     for (let x = 0; x < 16; x++) {
@@ -102,7 +103,7 @@ test("Halftone 256 phases, fixed K plate. Bound ink relative to the input mark o
         KAngle: 0,
         KInk: "#000000",
         Paper: "#ffffff",
-      });
+      }, { operatorVersion: undefined });
       areas.push(d.reduce((a, v, i) => a + (i % 4 === 0 ? 1 - v / 255 : 0), 0));
     }
   console.log("K phase sweep", Math.min(...areas), Math.max(...areas));

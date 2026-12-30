@@ -214,7 +214,7 @@ export function resolvePalette(p, d, w, h) {
   // Earlier graphs preserve their count-dependent split.
   if (p.Palette === "Adaptive")
     palette = sampledAdaptive(p, w, h)
-      ? sampledPalette(d, w, h, p.Colors)
+      ? sampledPalette(d, w, h, p.Colors, 64, p.centeredTies)
       : adaptivePalette(d, p.Colors, p.legacy10, false, p.legacy11, p.dither4);
   if (p.Palette === "Adaptive v7") {
     let samples = [];

@@ -14,7 +14,7 @@ const image = (width, height, fn) => ({
     ).flat(),
   ),
 });
-const out = (a, id, p = {}) => render(a, graph([layer(id, p)])).data;
+const out = (a, id, p = {}, wrapper) => render(a, graph([layer(id, p, wrapper)])).data;
 const ramp = image(65, 65, (x, y) => [x * 4, y * 4, x * 2 + y * 2, 255]);
 const dot = image(65, 65, (x, y) => [
   x === 32 && y === 32 ? 255 : 0,
@@ -215,7 +215,8 @@ test("2D grid merge removes both inner strokes. Frame-relative grain repeats at 
 import { createCanvas } from "@napi-rs/canvas";
 import { encode, decode } from "fast-png";
 
-test("portrait halftone separates pitch from plate coverage and translation", () => {
+// The unversioned screen uses short-side pitch and has no paper tooth.
+test("Historical portrait halftone separates pitch from plate coverage and translation", () => {
   const flat = image(240, 360, () => [182, 182, 182, 255]);
   function scan(Frequency, KCoverage = 1, KOffsetX = 0) {
     const data = out(flat, 60, {
@@ -229,7 +230,7 @@ test("portrait halftone separates pitch from plate coverage and translation", ()
       Gain: 0,
       KInk: "#000000",
       Paper: "#ffffff",
-    });
+    }, { operatorVersion: undefined });
     let ink = 0,
       starts = [];
     for (let y = 24; y < 336; y++)

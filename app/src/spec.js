@@ -936,8 +936,8 @@ export function inactive(id, key, p) {
     return "Increase Merge Cutoff first.";
   if (id === 35) {
     if (key === "TileNoise" || key === "TileNoiseSize") {
-      if (!["Lightness", "Saturation"].includes(p.TransformSource))
-        return "Choose Lightness or Saturation.";
+      if (!["Lightness", "Saturation", "Edges"].includes(p.TransformSource))
+        return "Choose Lightness, Saturation or Edges.";
       if (!p.Variation) return "Increase Variation.";
       if (key === "TileNoiseSize" && !p.TileNoise) return "Increase Tile Noise.";
     }
@@ -1527,6 +1527,7 @@ screen.Seed.hint = "Native 0–100 · Raster extends to 9999.";
 screen.Black.label = "Undercolor removal";
 screen.Gain.label = "Dot gain";
 screen.Ragged.label = "Edge roughness";
+screen.Ragged.hint = "For current K-only Round and Line screens, edge roughness acts at pitches of about 6.7 px and wider.";
 screen.InkMix.label = "Ink density";
 screen.Shape.label = "Pattern";
 for (const plate of "CMYK") {
@@ -2058,7 +2059,7 @@ initial(35,{Density:8,Seed:1,UVx:.47,UVy:0,Variation:1,Wrap:false,Stroke:1.5,
 export const tileV2Controls = structuredClone(specs[35].controls);
 export const tileV2Defaults = Object.freeze(defaults(35));
 extend(35, {
-  TransformSource: opt("Lightness|Saturation|Random|Luminance|Horizontal|Vertical"),
+  TransformSource: opt("Lightness|Saturation|Random|Luminance|Horizontal|Vertical|Edges"),
   TileNoise: when(n(1), "Layout", "Tiles"),
   TileNoiseSize: when(n(.25,.02,2,.01), "Layout", "Tiles"),
 }, 11);

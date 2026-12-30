@@ -14,7 +14,8 @@ import {
 import { decodeStock } from "../../scripts/capture/stock121.js";
 import { decodeMix } from "../../scripts/capture/mixStock.js";
 import "../../scripts/capture/preload.js";
-const group182 = process.argv.includes("--group182");
+const group183 = process.argv.includes("--group183");
+const group182 = group183 || process.argv.includes("--group182");
 const group181 = process.argv.includes("--group181");
 const spatial180 = process.argv.includes("--spatial180");
 const tone179 = process.argv.includes("--tone179");
@@ -22,11 +23,12 @@ const tone178 = tone179 || process.argv.includes("--tone178");
 const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const t = performance.now(),
-  dir = group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : ".private/cap175/";
-const baseline = group182 ? "c5a0265c2e30795aee7b703550f24cdfd2c21e8e" : group181 ? "5e32b880b00f2a264280c934b999fd84c9357d59" : spatial180 ? "654bcac930f192467c84ec1593f04b3a5871c659" : tone179 ? "4c1071b791af611965c426dab32e28779348312c" : tone178 ? "860c0f2e890f6fe5cfe2e26cb409198fd917177f" : tone177 ? "2849fb3dd641373761bdf73298d4ec1900890c2c" : tone176 ? "48cd76d1f7b354870cbbd2a7ee0341afb706a2f6" : "2227ac264d969123a3c80b0bdab9506a8f04a097";
+  dir = group183 ? ".private/cap183/" : group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : ".private/cap175/";
+const baseline = group183 ? "9c5d6f11712ef8bff43a312cf32d149ac8e9bbe8" : group182 ? "c5a0265c2e30795aee7b703550f24cdfd2c21e8e" : group181 ? "5e32b880b00f2a264280c934b999fd84c9357d59" : spatial180 ? "654bcac930f192467c84ec1593f04b3a5871c659" : tone179 ? "4c1071b791af611965c426dab32e28779348312c" : tone178 ? "860c0f2e890f6fe5cfe2e26cb409198fd917177f" : tone177 ? "2849fb3dd641373761bdf73298d4ec1900890c2c" : tone176 ? "48cd76d1f7b354870cbbd2a7ee0341afb706a2f6" : "2227ac264d969123a3c80b0bdab9506a8f04a097";
 for (const f of [
   "graph.js",
   "render.js",
+  ...(group183 ? ["dither.js"] : []),
   "spec.js",
   "tone.js",
   ...(group182 || group181 ? ["draw.js","blur.js","core.js","spatial.js"] : []),
@@ -109,7 +111,12 @@ for (const { ref, node } of rows) {
   v.layers.forEach((l, i) => {
     if (!affected(l)) return;
     assert.equal(l.slot, node.layers[i].slot);
-    if (group182) {
+    if (group183) {
+      const expected = structuredClone(node.layers[i]);
+      if (!l.archived && l.id === 30) expected.operatorVersion = 8;
+      if (!l.archived && l.id === 60) expected.operatorVersion = 5;
+      assert.deepEqual(l, expected, ref);
+    } else if (group182) {
       const oldLayer = node.layers[i];
       const expected = structuredClone(oldLayer);
       if (!l.archived) {
@@ -197,7 +204,12 @@ for (const { ref, node } of rows) {
       b = sha(render(src, fresh).data);
     assert.equal(sha(render(src, opened).data), a, ref);
     assert.equal(sha(render(src, loaded).data), b, ref);
-    if (!slots.length || (group182 && !current.layers.some(l=>l.enabled && !l.archived && (l.id===58 ||
+    if (group183 && !current.layers.some(l=>l.enabled && !l.archived && (
+      (l.id===30 && l.params.Palette==="Adaptive") ||
+      (l.id===60 && l.params.K && !l.params.C && !l.params.M && !l.params.Y &&
+        ["Round","Line"].includes(l.params.Shape) && l.params.Frequency>Math.round(.15*src.height))
+    ))) assert.equal(a,b,ref);
+    if (!slots.length || (group182 && !group183 && !current.layers.some(l=>l.enabled && !l.archived && (l.id===58 ||
       (l.id===60 && l.params.K && !l.params.C && !l.params.M && !l.params.Y)))) || (group181 && !current.layers.some(l=>l.enabled && (l.id===66 || (l.id===30 && !l.archived && l.params.Pattern==="Clustered print" && l.params.Distance==="Perceptual")))) || (spatial180 && !current.layers.some(l=> (l.id===40&&!l.archived)||l.id===52||l.slot==="s82b5b87dcae3")) || (tone179 && !current.layers.some(l=>affected(l)&&l.enabled)) || (tone178 && !tone179 && !current.layers.some(l=>l.enabled && l.id===0 && l.params.ShadowLight<=l.params.LightHighlight)) || (tone177 && !current.layers.some(l=>l.id===0&&l.enabled&&l.params.Strength>0&&l.params.Strength<1)) || (tone176 && !current.layers.some(l=>l.id===9))) assert.equal(a, b, ref);
     return { old: a, fresh: b };
   });

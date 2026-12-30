@@ -435,3 +435,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP182 · QA_PENDING
 
 [Scoped evidence and 1:1 comparisons](../../../../qa/v101/capture182.md). Local candidate covers Adaptive count sampling, 35 measured ink IDs, K-only Round/Line and source-driven tile signals. Actual RotateZ failed on 100.8° outside panel travel. 50.4° passed PNG, readback and Undo. 192 active fields and 112 options passed in the scoped browser run. 118 final scoped tests passed. All 150 historical comparisons and 89 texture bindings retained. Ten fresh factory deltas are listed in the report. 14 web/offline pairs matched. Cotton, grain, random variation, one Adaptive split and unmeasured modes remain open. Full release QA deferred.
+
+## CAP183 · QA_PENDING
+
+[Comparison sheet, scope and residuals](../../../../qa/v101/capture183.md) · [State and regression records](../../../../qa/v101/ledger183.json). Grid Split now exposes Edges in Transform Source. Verified opaque square cells at zero noise. Adaptive v8 recovers the portrait split and 28 ordered palette readbacks. Fine K-only v5 improves both Line and Cotton while retaining visible differences. Default tile noise remains unresolved. Risograph retains Nam's approval, with separate positive response tests on Grain Contrast and plate D. Inspector 192 fields, 113 options, 14 actual PNG pairs, 150 historical opens and 89 texture identities verified. Official release gate pending.

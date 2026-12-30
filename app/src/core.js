@@ -336,8 +336,29 @@ function keyRadius(pitch, line) {
   }
   return {m,table};
 }
+// CAP183. A screen pixel spans an interval of area ranks. At the cell
+// boundary that interval is clipped before normalizing coverage. A fixed
+// distance ramp instead spreads the same edge width over every tone.
+function projectedInk(d, line, footprint, area) {
+  if (area <= 0 || area >= 1) return area;
+  let rank = d, slope = 2;
+  if (!line) {
+    // Area of a circle inside the unit square, minus four circular caps.
+    const arc = d <= .5 ? Math.PI : Math.PI - 4 * Math.acos(.5 / d);
+    rank = d * d * arc + (d > .5 ? 2 * Math.sqrt(d * d - .25) : 0);
+    slope = Math.max(0, 2 * d * arc);
+  }
+  const spread = slope * footprint;
+  const lo = clamp(rank - spread), hi = clamp(rank + spread);
+  return hi > lo ? clamp((area - lo) / (hi - lo)) : Number(area > rank);
+}
 function screenedKey(src,out,w,h,p,q,paper,pitch) {
-  const line=p.Shape==="Line", {m,table}=keyRadius(pitch,line);
+  const line = p.Shape === "Line";
+  const projected = p.projectedRank && p.Frequency > Math.round(.15 * h);
+  const legacy = projected ? null : keyRadius(pitch, line);
+  const footprint = Math.SQRT1_2 / pitch;
+  // At 320 and 640 px high the last responsive frequencies are 48 and 96.
+  const ragged = projected ? 0 : p.Ragged;
   const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
   const encode=v=>255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055);
   const opacity=p.InkMix**2,grain=Math.max(1,pitch/8);
@@ -354,13 +375,19 @@ function screenedKey(src,out,w,h,p,q,paper,pitch) {
     const distance=line?2*Math.abs(b):Math.sqrt(a*a+b*b);
     const k=tone[Math.max(src[i],src[i+1],src[i+2])];
     const area=clamp(k*src[i+3]/255,Math.min(1,p.InkLimit));
-    const t=256*area,j=Math.min(255,t|0);
-    const radius=table[j]+(t-j)*(table[j+1]-table[j]);
+    let coverage;
+    if (legacy) {
+      const t = 256 * area, j = Math.min(255, t | 0);
+      const radius = legacy.table[j] + (t - j) * (legacy.table[j+1] - legacy.table[j]);
+      coverage = .5 + (radius - distance) * legacy.m;
+    } else {
+      coverage = projectedInk(distance, line, footprint, area);
+    }
     // Edge irregularity and solid-ink texture respond independently.
     const rim=4*area*(1-area);
-    const rough=p.Ragged && rim ? p.Ragged*Math.sqrt(rim)*
+    const rough=ragged && rim ? ragged*Math.sqrt(rim)*
       (edgeField(x/grain,y/grain,p.Seed)+.2*(rand(x,y,p.Seed+4)-.5)) : 0;
-    const alpha=clamp(.5+(radius-distance)*m+rough);
+    const alpha=clamp(coverage+rough);
     const tooth=rand(x,y,p.Seed)+rand(y,x,p.Seed+21)-1;
     for(let c=0;c<3;c++){
       const white=linear(clamp((.992+.01*tooth)*paper[c]/255));
@@ -468,13 +495,25 @@ function gridTexel(d,w,h,x,y,wrap,sample) {
 }
 // Compute the source signal before filtering. In particular HSV saturation
 // of the mean colour is different from mean saturation on a colour edge.
-function tileSignal(src,w,h,cx,cy,dx,dy,sat) {
+function tileSignal(src,w,h,cx,cy,dx,dy,source) {
+  // Measure the gradient before interpolating the 4×4 signal. Averaging
+  // luma first cancels opposite sides of narrow strokes. CAP183 observed
+  // offsets of 8 and 4 pixels on tiles 40 and 20 pixels across.
+  const sample = (x, y) => lum(src, 4 * (clamp(y,h-1) * w + clamp(x,w-1)));
+  function axis(x, y, distance, horizontal) {
+    const a = Math.floor(distance), t = distance - a;
+    const at = d => horizontal ? sample(x+d,y) : sample(x,y+d);
+    const delta = at(a) - at(-a);
+    return t ? (1-t)*delta + t*(at(a+1) - at(-a-1)) : delta;
+  }
   let mass=0,sum=0;
   function add(x,y,weight) {
     const i=4*(clamp(y,h-1)*w+clamp(x,w-1)),alpha=weight*src[i+3];
     if (!alpha) return;
     let value=lum(src,i);
-    if(sat) {
+    if (source === "Edges") {
+      value = clamp(Math.hypot(axis(x,y,dx/5,true), axis(x,y,dy/5,false)), 255);
+    } else if (source === "Saturation") {
       const r=src[i],g=src[i+1],b=src[i+2],hi=Math.max(r,g,b);
       value=hi?255*(1-Math.min(r,g,b)/hi):0;
     }
@@ -604,7 +643,7 @@ export function core(id, src, w, h, p) {
       nx = Math.ceil(w / dx);
     // Pack eligible adjacent cells into bounded, non-overlapping rectangles.
     const tileSignals = p.tileSignal && (tileSpace ? p.Variation : p.Layout === "Random") &&
-      ["Lightness","Saturation"].includes(p.TransformSource) ? new Map() : null;
+      ["Lightness","Saturation","Edges"].includes(p.TransformSource) ? new Map() : null;
     const merged = new Map();
     if (p.MergeCutoff && p.MergeDepth) {
       const signals = new Map();
@@ -713,7 +752,7 @@ export function core(id, src, w, h, p) {
           if (!pair) {
             const cx=x+.5-u, cy=y+.5-v;
             const amount=tileSpace?p.TileNoise:0;
-            const base=amount===1?0:(1-amount)*tileSignal(src,w,h,cx,cy,dx,dy,p.TransformSource==="Saturation");
+            const base=amount===1?0:(1-amount)*tileSignal(src,w,h,cx,cy,dx,dy,p.TransformSource);
             // Independent smooth fields. The exact native seed phase is unknown.
             const period=h*p.TileNoiseSize;
             const field=salt=>base+amount*2*edgeField(cx/period,cy/period,p.Seed+salt);

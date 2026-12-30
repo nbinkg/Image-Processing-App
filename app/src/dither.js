@@ -164,7 +164,7 @@ export function ditherSettings(params, observed) {
 // CAP117: the active panel responds to spatial rearrangements with identical
 // histograms. Sample at cell centres, interpolate encoded, premultiplied RGB
 // and retain multiplicity (including repeated output swatches).
-export function sampledPalette(data, width, height, count, grid = 64) {
+export function sampledPalette(data, width, height, count, grid = 64, centeredTies = false) {
   const samples = [];
   for (let y = 0; y < grid; y++)
     for (let x = 0; x < grid; x++) {
@@ -184,16 +184,14 @@ export function sampledPalette(data, width, height, count, grid = 64) {
         mass = a + b + c + e;
       if (!mass) continue;
       const rgb = [];
-      for (let k = i; k < i + 3; k++)
-        rgb.push(
-          Math.round(
-            (data[k] * a +
-              data[k + dx] * b +
-              data[k + dy] * c +
-              data[k + dx + dy] * e) /
-              mass,
-          ),
-        );
+      for (let k = i; k < i + 3; k++) {
+        const channel =
+          (data[k] * a + data[k+dx] * b + data[k+dy] * c + data[k+dx+dy] * e) / mass;
+        // CAP183: the 64² opaque readback rounds half-codes toward the
+        // centre (127.5 itself rounds up). One code can change a box span.
+        rgb.push(centeredTies && mass === 255 && channel > 127.5
+          ? Math.ceil(channel - .5) : Math.round(channel));
+      }
       samples.push(rgb);
     }
   if (!samples.length) return [[0, 0, 0]];

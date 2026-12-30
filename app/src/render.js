@@ -317,8 +317,11 @@ function activeLayer(l) {
 // Gamma, strength, pitch, wrapper and screen operate after extraction.
 // Use the original prefix (including scan identities) and the extraction mode.
 function paletteKey(prefix, l, key) {
-  if (l.params.Palette !== "Adaptive" || !operatorFlags(l)?.dither5) return key;
-  return prefix + (operatorFlags(l).adaptiveCounts ? "#adaptive7:" : "#adaptive5:") + l.params.Colors + ":" + l.params.Distance;
+  if (l.params.Palette !== "Adaptive") return key;
+  const flags = operatorFlags(l);
+  if (!flags?.dither5) return key;
+  const sampler = flags.centeredTies ? 8 : flags.adaptiveCounts ? 7 : 5;
+  return prefix + "#adaptive" + sampler + ":" + l.params.Colors + ":" + l.params.Distance;
 }
 // The worker owns this disposable draft graph. Resolve against the full
 // layer input before scaling any parameters. Never substitute raw source

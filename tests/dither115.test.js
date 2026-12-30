@@ -108,7 +108,7 @@ test("CAP115 shared revision / Add / Reset / all actual factory consumers includ
   for (const { node, ref } of consumers)
     for (const l of node.layers.filter((n) => n.id === 30)) {
       total++;
-      assert.equal(l.operatorVersion, l.archived ? 5 : 7);
+      assert.equal(l.operatorVersion, l.archived ? 5 : 8);
       const s = book.presets[ref].slots[l.slot];
       if (s.observed) {
         mapped++;

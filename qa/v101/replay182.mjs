@@ -13,10 +13,14 @@ import { ditherSettings } from "../../app/src/dither.js";
 import { paletteHex, resolvePalette } from "../../app/src/draw.js";
 import { catalog } from "../../app/src/recipes.js";
 import "../../scripts/capture/preload.js";
-import { catalog as old } from "../../.private/cap182/app/src/recipes.js";
-import { layer as originalLayer } from "../../.private/cap182/app/src/graph.js";
+const group183 = process.argv.includes("--group183");
+const path = group183 ? "cap183" : "cap182";
+const prior = name => import("../../.private/" + path + "/app/src/" + name + ".js");
+const { catalog: old } = await prior("recipes");
+const { layer: originalLayer } = await prior("graph");
+const { render: priorRender } = await prior("render");
 const t0 = performance.now(),
-  root = ".private/cap182/",
+  root = ".private/" + path + "/",
   rows = [];
 const json = (file) => JSON.parse(fs.readFileSync(file));
 const panel124 = json("qa/v101/panels124.json");
@@ -50,7 +54,7 @@ function receipt(batch, id) {
 function compare(tag, { src, im, r, cut }, a, b, extra = {}) {
   let { width: w, height: h } = src;
   const run = (l) => render(src, graph([l])).data;
-  const images = [im.data, run(a), run(b)];
+  const images = [im.data, group183 ? priorRender(src, graph([a])).data : run(a), run(b)];
   const metric = (d) => {
     let total = 0,
       blocks = 0,
@@ -111,8 +115,8 @@ function compare(tag, { src, im, r, cut }, a, b, extra = {}) {
     row.current.block8,
   );
 }
-for (const tag of ["full", "blind", "photo", "photo12"]) {
-  const s = receipt("dither182-" + tag),
+for (const tag of ["full", "blind", "photo", "photo12", ...(group183 ? ["independent","second"] : [])]) {
+  const s = receipt((["independent","second"].includes(tag) ? "dither183-" : "dither182-") + tag),
     t = s.r.target;
   const p = ditherSettings(
     {
@@ -138,13 +142,14 @@ for (const tag of ["full", "blind", "photo", "photo12"]) {
         s.src.height,
       ).palette,
     );
-  const prior = layer(30, p, { operatorVersion: 6 });
+  const prior = group183 ? originalLayer(30,p) : layer(30, p, { operatorVersion: 6 });
   compare("count-" + tag, s, prior, node, {
     nativePalette: native,
     oldPalette: palette(prior),
     palette: palette(node),
   });
 }
+if (!group183) {
 for (const prefix of ["plates182-", "proof182-"])
   for (let i = 0; i < (prefix.startsWith("plates") ? 8 : 2); i++) {
     const s = receipt(prefix + i),
@@ -196,7 +201,10 @@ compare(
   riso(old),
   riso(catalog),
 );
-for (const tag of [
+}
+for (const tag of group183 ? [
+  "182-edge","183-edge","183-edge2","183-edge3","183-edge4","183-edge5","183-edgePhoto","181-gridPhoto"
+] : [
   "181-luma",
   "182-light",
   "182-sat",
@@ -213,6 +221,7 @@ for (const tag of [
     a = s.panel,
     n = a.numbers;
   const params = {
+    Density: n[1],
     UVx: n[13],
     UVy: n[14],
     StretchX: 2 ** n[15],
@@ -233,7 +242,21 @@ for (const tag of [
     TileNoise: n[19],
     TileNoiseSize: n[20],
   });
-  compare("grid" + tag, s, oldNode, node);
+  if (group183 && tag.includes("edge")) assert.equal(node.params.TransformSource, "Edges");
+  // Edges was not selectable. Use the prior Lightness default at the same settings.
+  compare("grid" + tag, s, group183 ? originalLayer(35, { ...node.params,
+    TransformSource: tag.includes("edge") ? "Lightness" : node.params.TransformSource }) : oldNode, node);
+}
+if (group183) {
+  for (const tag of ["clean","rough","line"]) {
+    const s = receipt("screen183-" + tag);
+    const p = printParams({id:60,mode:true,dimensions:[s.src.width,s.src.height],values:values(s.panel)});
+    compare("probe"+tag, s, originalLayer(60,p), layer(60,p));
+  }
+  for (const slot of [52,56]) {
+    const s = await screenReference(slot,"slot138-");
+    compare("clean"+slot, s, originalLayer(60,s.p), layer(60,s.p));
+  }
 }
 for (const tag of [
   "K",
@@ -272,7 +295,7 @@ for (const tag of [
   compare(
     "screen" + tag,
     s,
-    layer(60, p, { operatorVersion: undefined }),
+    group183 ? originalLayer(60,p) : layer(60, p, { operatorVersion: undefined }),
     layer(60, p),
   );
 }
@@ -283,7 +306,16 @@ fs.writeFileSync(
 
 // Copy original pixels 1:1. Text and gutters live outside the measured crops.
 function sheet() {
-  const rows = [
+  const rows = group183 ? [
+    ["screen56","Cotton · Round 200 / 45°"],
+    ["screenphoto","Line · 117 / 0°"],
+    ["screen52","Line · tone chart"],
+    ["grid182-edge","Grid Split · Edges / prior control Lightness"],
+    ["grid183-edgePhoto","Grid Split · Edges / prior control Lightness"],
+    ["grid181-gridPhoto","Grid Split · default noise phase"],
+    ["count-blind","Adaptive 8 · portrait 432 × 576"],
+    ["count-second","Adaptive 8 · independent photo 480 × 640"],
+  ] : [
     [
       "screenphoto",
       "Halftone   /   Line 117    ·    K only, 0°, roughness 0.43",
@@ -321,7 +353,7 @@ function sheet() {
   c.fillRect(0, 0, W, H);
   c.fillStyle = "#f0f0f4";
   c.font = "bold 15px Helvetica";
-  ["Effect.app", "Raster CAP181", "Raster CAP182"].forEach((name, i) =>
+  ["Effect.app", group183 ? "Raster CAP182" : "Raster CAP181", group183 ? "Raster CAP183" : "Raster CAP182"].forEach((name, i) =>
     c.fillText(name, gap + i * (w + gap), 26),
   );
   c.font = "13px Helvetica";
