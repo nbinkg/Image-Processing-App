@@ -439,3 +439,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP183 · QA_PENDING
 
 [Comparison sheet, scope and residuals](../../../../qa/v101/capture183.md) · [State and regression records](../../../../qa/v101/ledger183.json). Grid Split now exposes Edges in Transform Source. Verified opaque square cells at zero noise. Adaptive v8 recovers the portrait split and 28 ordered palette readbacks. Fine K-only v5 improves both Line and Cotton while retaining visible differences. Default tile noise remains unresolved. Risograph retains Nam's approval, with separate positive response tests on Grain Contrast and plate D. Inspector 192 fields, 113 options, 14 actual PNG pairs, 150 historical opens and 89 texture identities verified. Official release gate pending.
+
+## CAP184 · QA_PENDING
+
+[Migration evidence](../../../../qa/v101/capture184.md) · [Coverage by ID](../../../../qa/v101/ledger184.json). Opt-in GPU-first routing matched 144 Worker graphs, 145 frozen reopen checks and 89 stock slots across incremental checks. The final delta rechecked 54 affected graphs on each platform. The final artifact passed 10 real web/offline PNG pairs. Of 779 observed operator calls, 142 still used JS. Full release integration remains required before changing the default.

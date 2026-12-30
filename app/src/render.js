@@ -525,6 +525,7 @@ export function render(
           ctx.ratio,
           cache && ctx.active,
           assets,
+          ctx.progress,
         );
         if (batch) {
           for(const [offset,colors] of batch.palettes??[]){
@@ -595,9 +596,14 @@ export function render(
         [35, 66].includes(l.id) &&
         !(l.id === 66 && operatorFlags(l)?.irisBlur) &&
         ctx.gpu(safe, w, h, l.params, l.id);
+      const wrapped = executor?.modern && !l.layers && !overlay && !gpu &&
+        (l.blend!=="Normal" || l.opacity!==1 || l.masks.length) &&
+        executor.run([{...l, blend:"Normal", opacity:1, masks:[]}],0,
+          safe,w,h,ctx.profile,ctx.ratio,null,assets,ctx.progress);
+      if (wrapped?.palettes?.length) publishPalette(l,oldPrefix,key,wrapped.palettes[0][1]);
       let top = l.layers
         ? compose(l.layers, d, ref + ".", oldPrefix)
-        : gpu ||
+        : wrapped?.data || gpu ||
           run(
             active,
             safe,
@@ -611,7 +617,7 @@ export function render(
             ctx.progress,
             ctx.onOperator,
           );
-      if (!l.layers)
+      if (!l.layers && !wrapped)
         ctx.profile?.push({
           id: l.id,
           ms: performance.now() - start,
@@ -627,10 +633,16 @@ export function render(
         continue;
       }
       const selections = prepareMasks(l.masks, d, w, h);
-      let out = d.slice();
       const nonsep = ["Luminosity", "Hue", "Saturation", "Color"].includes(
         l.blend,
       );
+      if (executor?.modern && (!nonsep||!l.legacy9) && w*h<=12*1024*1024) {
+        const mask = new Float64Array(selections.length ? w*h : 0);
+        for(let j=0;j<mask.length;j++) mask[j]=coverage(selections,d,4*j,w,h);
+        const merged=executor.compose(d,top,mask,l.opacity,l.blend,overlay,ctx.profile,l.id);
+        if(merged){ d=store(merged); continue; }
+      }
+      let out = d.slice();
       for (let i = 0; i < d.length; i += 4) {
         let f = l.opacity * coverage(selections, d, i, w, h);
         if (!f || (overlay && !top[i + 3])) continue;

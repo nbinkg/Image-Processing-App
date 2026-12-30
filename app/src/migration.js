@@ -1,0 +1,865 @@
+import { starTaps } from "./blur.js";
+// Descriptors live outside the project format. 100 is the shared planar
+// R8UI table; 200+id is a coupled or neighbourhood WASM pass.
+import { stocks, filmTable } from "./film.js";
+import { retroPalette, retroTile } from "./draw.js";
+import { mappedGrid } from "./accelerate.js";
+import { knownMix } from "./mixStock.js";
+import { mixSampler, scanKey } from "./spatial.js";
+import { rad, rgb, rand, transfer } from "./core.js";
+import {
+  tone,
+  mix,
+  coneWhite,
+  thermalTable,
+  polarParameters,
+  vignetteParameters,
+} from "./tone.js";
+import { operatorFlags } from "./graph.js";
+
+export const modes = [
+  "Normal",
+  "Linear Burn",
+  "Linear Dodge",
+  "Linear Light",
+  "Pin Light",
+  "Vivid Light",
+  "Divide",
+  "Hard Mix",
+  "Hard Light",
+  "Color Dodge",
+  "Color Burn",
+  "Exclusion",
+  "Subtract",
+  "Multiply",
+  "Screen",
+  "Lighten",
+  "Darken",
+  "Difference",
+  "Overlay",
+  "Soft light",
+  "Add",
+  "Color",
+  "Luminosity",
+  "Hue",
+  "Saturation",
+];
+
+const ramp = Uint8ClampedArray.from({ length: 1024 }, (_, i) =>
+  i % 4 === 3 ? 255 : i >> 2,
+);
+export function extension(l, width, height) {
+  const { id, params: p, operatorVersion: revision = 1 } = l;
+  const cpu = (variant, ...parameters) => {
+    const values = [width, height, ...parameters];
+    return values.every(Number.isFinite)
+      ? { id, revision, code: 200 + id, values, wasmOnly: true, variant }
+      : null;
+  };
+  const flags = operatorFlags(l);
+  if (
+    id === 0 &&
+    revision === 5 &&
+    flags?.orderedZones &&
+    flags.polarGrade &&
+    flags.linearStrength &&
+    p.Model === "Oklab" &&
+    !p.ShowZones
+  )
+    return cpu("ordered-zones", ...polarParameters(id, { ...p, ...flags }));
+  if (
+    id === 1 &&
+    revision === 3 &&
+    flags?.cyclicHue &&
+    ["HSV", "OKLab"].includes(p.Model) &&
+    p.Width > 0
+  )
+    return cpu("cyclic-curves", ...polarParameters(id, p));
+  if (id === 68 && l.operatorVersion === undefined && !p.DebugMask) {
+    const mode = modes.indexOf(p.InternalBlend);
+    if (
+      mode < 0 ||
+      mode > 20 ||
+      (p.EnableMask && (p.MaskRadius <= 0 || p.MaskStretch <= -1))
+    )
+      return null;
+    const t = p.MaskRotation * rad;
+    return cpu(
+      "motion",
+      Math.cos(p.Angle * rad),
+      Math.sin(p.Angle * rad),
+      p.Length,
+      +p.BothDirections,
+      +p.Box,
+      p.BlurOpacity,
+      mode,
+      +p.EnableMask,
+      width * p.MaskX,
+      height * p.MaskY,
+      Math.cos(t),
+      Math.sin(t),
+      1 + p.MaskStretch,
+      Math.min(width, height) * p.MaskRadius,
+      p.MaskFalloff,
+      +p.InvertMask,
+    );
+  }
+  if (id === 23 && revision === 2 && !l.legacy11) {
+    // Large stars retain the progress-reporting JS pass. Limit both total
+    // tap count and lookup scratch while running a synchronous WASM batch.
+    const steps = p.Rays * p.SampleDensity;
+    if (
+      !Number.isInteger(steps) ||
+      steps < 1 ||
+      steps > 1024 ||
+      width * steps > 4194304 ||
+      width * height * steps > 128 * 1024 * 1024
+    )
+      return null;
+    const taps = starTaps(p);
+    return cpu(
+      "star",
+      p.Threshold,
+      p.Knee * 100,
+      p.HighlightBoost,
+      ...taps.flatMap((t) => [t.dx, t.dy, t.weight, ...t.color]),
+    );
+  }
+  if (
+    id === 25 &&
+    flags?.linearVignette &&
+    revision === 2 &&
+    !p.Transparent &&
+    p.Aspect > 0
+  ) {
+    const mode = modes.indexOf(p.Composite);
+    if (mode < 0 || mode > 20) return null;
+    const shape = [
+      "Ellipse",
+      "Rectangle",
+      "Diamond",
+      "Horizontal",
+      "Vertical",
+    ].indexOf(p.Shape);
+    const root = Math.sqrt(p.Aspect);
+    return cpu(
+      "linear-vignette",
+      width * p.CenterX - 0.5,
+      height * p.CenterY - 0.5,
+      Math.cos(p.Angle * rad),
+      Math.sin(p.Angle * rad),
+      root / height,
+      1 / (root * height),
+      p.Radius * (1 - p.Softness),
+      p.Radius * p.Softness,
+      p.Strength * p.Transparency,
+      p.Dither,
+      mode,
+      shape,
+      ...vignetteParameters(p),
+    );
+  }
+  // Feature predicates are not admission checks for an unknown marker.
+  if (
+    l.operatorVersion !== undefined &&
+    !([5, 10, 13, 35].includes(id) ? [2, 3] : [2]).includes(revision)
+  )
+    return null;
+  // Only channel-separable operators. Preserve JS libm + clamped-byte
+  // conversion on the 256 possible inputs; never evaluate the image here.
+  if (
+    (id === 8 && flags?.signedGain) ||
+    (id === 15 && flags?.channelInks) ||
+    (id === 3 &&
+      revision === 2 &&
+      !p.ShowClipping &&
+      p.GamutMapping === 0 &&
+      (flags?.halfUpExposure || p.Reinhard)) ||
+    (id === 7 && flags?.levelsLuma && !p.LumaOnly && p.Invert)
+  ) {
+    const result = tone(id, ramp, 256, 1, { ...p, ...flags });
+    const values = Float64Array.from(
+      { length: 768 },
+      (_, j) => result[(j % 256) * 4 + (j >> 8)],
+    );
+    return { id, revision, code: 100, values, variant: "channel-table" };
+  }
+  if (
+    id === 71 &&
+    revision === 2 &&
+    (!flags?.signedSoften || p.Radius > 2) &&
+    p.Radius <= 128
+  )
+    return cpu(
+      "box-detail",
+      p.Radius,
+      flags?.signedSoften ? 0 : p.Ringing,
+      p.Threshold,
+      p.Strength,
+    );
+  const decode = () =>
+    Array.from({ length: 256 }, (_, j) => (j / 255) ** p.Gamma);
+  if (id === 5 && flags?.balanceLuma)
+    return cpu(
+      "balance-luma",
+      1 / p.Gamma,
+      1 + p.Red,
+      1 + p.Green,
+      1 + p.Blue,
+      ...decode(),
+    );
+  if (id === 9 && flags?.coneAdaptation) {
+    const a = coneWhite(p.DarkKelvin),
+      b = coneWhite(p.HighlightKelvin);
+    return cpu(
+      "cone",
+      +(p.DarkKelvin === p.HighlightKelvin),
+      1 / p.Gamma,
+      p.Warmth,
+      p.Tint,
+      b[0] / a[0],
+      b[1] / a[1],
+      a[2],
+      b[2],
+      (a[2] / b[2]) ** 0.0834,
+      ...decode(),
+    );
+  }
+  if (id === 10 && (flags?.normalizedContrast || flags?.pivotContrast)) {
+    const exp =
+      flags.normalizedContrast && p.Pivot > 0 && p.Pivot < 1
+        ? Math.log(0.5) / Math.log(p.Pivot)
+        : 0;
+    return cpu(
+      "pivot",
+      1 / p.Gamma,
+      p.Pivot,
+      2 ** p.Contrast,
+      p.OutputMapping,
+      exp,
+      ...decode(),
+    );
+  }
+  if (id === 12 && flags?.thermalMap)
+    return cpu(
+      "thermal",
+      p.ShadowOffset,
+      p.MidtoneOffset,
+      p.HighlightOffset,
+      p.Strength,
+      p.Range ? p.Low : 0,
+      p.Range ? p.High : 1,
+      +p.Reverse,
+      p.Edges ? p.EdgeRange : 0,
+      ...thermalTable(p),
+    );
+  if (id === 13 && flags?.thresholdInk) {
+    const ink = rgb(p.Ink),
+      paper = rgb(p.Paper),
+      r = Math.min(8, p.Outline);
+    const outer = ink.map((v, i) =>
+      Math.round(
+        paper[i] * (1 - p.OutlineStrength) ** 2 + v * p.OutlineStrength,
+      ),
+    );
+    const shape = Array.from({ length: r + 1 }, (_, j) =>
+      p.OutlineType === "Round"
+        ? Math.floor(Math.sqrt(r * r - j * j))
+        : p.OutlineType === "Diamond"
+          ? r - j
+          : r,
+    );
+    return cpu(
+      "threshold",
+      +p.Mode.endsWith("Edge"),
+      p.Offset,
+      p.Threshold,
+      Math.max(1, p.Distance),
+      r,
+      ["", "Inside", "Outside"].indexOf(p.OutlineType),
+      p.Mode.startsWith("Source ") ? Number(p.InkBlend?.[0] ?? 5) : 0,
+      p.BlendStrength ?? 1,
+      ...ink,
+      ...paper,
+      ...outer,
+      ...shape,
+    );
+  }
+  if (id === 40 && flags?.axisStretch) {
+    const cx = width * p.CenterX - 0.5,
+      cy = height * p.CenterY - 0.5;
+    const x = p.Distance * Math.cos(p.Angle * rad),
+      y = p.Distance * Math.sin(p.Angle * rad);
+    const h = 0.1 * Math.exp(p.Stretch),
+      v = 0.1 * Math.exp(-p.Stretch);
+    return cpu(
+      "axis-stretch",
+      cx,
+      cy,
+      p.RedX * h,
+      p.RedX * v,
+      x,
+      y + height * p.RedY,
+      p.BlueX * h,
+      p.BlueX * v,
+      -x,
+      -y + height * p.BlueY,
+    );
+  }
+  if (id === 70 && flags?.centeredZoom)
+    return cpu(
+      "zoom-triplet",
+      width * p.CenterX - 0.5,
+      height * p.CenterY - 0.5,
+      Math.expm1(-p.Strength / 3),
+      Math.expm1(p.Strength / 3),
+    );
+  if (id === 35 && [1, 2, 3].includes(revision)) {
+    const grid = mappedGrid(width, height, p);
+    if (grid)
+      return cpu(
+        "mapped",
+        grid.pitch,
+        p.Stroke,
+        ...grid.ink,
+        ...grid.shifts.flat(),
+      );
+  }
+  if (id === 70 && revision === 2 && p.Samples <= 128)
+    return cpu(
+      "zoom",
+      p.CenterX * width,
+      p.CenterY * height,
+      p.Strength,
+      +p.Box,
+      p.Samples,
+    );
+  if (l.operatorVersion !== undefined) return null;
+  if (id === 20 && p.Size > 0 && p.Width > 0) {
+    const size =
+      p.Size *
+      ({ "8 mm": 2.4, "16 mm": 1.6, "35 mm": 0.75, 120: 0.45 }[p.Format] || 1) *
+      (p.RelativeScale ? Math.min(width, height) / 512 : 1);
+    const [scale, base, fine] = {
+      "Fuji Pro 160S": [0.86, 0.66, 0.22],
+      "Agfa APX 400": [1.4, 1.14, 0.19],
+      "Agfa HDC 100": [1.12, 0.93, 0.11],
+      Raster: [1, 1, 0],
+    }[p.GrainStock] ?? [1, 0.93, 0.11];
+    return cpu(
+      "grain",
+      p.Seed,
+      size,
+      size * scale,
+      base,
+      fine,
+      p.Crystals,
+      p.Amount,
+      p.RelativeScale ? Math.min(1, size) : 1,
+      p.Shadows,
+      p.Mids,
+      p.Highlights,
+      p.Chroma,
+      p.Peak,
+      p.Width,
+      p.Midtones,
+      p.Red,
+      p.Green,
+      p.Blue,
+    );
+  }
+  if (id === 55)
+    return cpu(
+      "fibers",
+      p.Seed,
+      Math.cos(p.Direction * rad),
+      Math.sin(p.Direction * rad),
+      ((p.Sheet / 209) * 512) / Math.min(width, height),
+      p.Curl,
+      p.FiberLength,
+      p.Grain,
+      p.Fiber,
+      p.Density,
+      p.Mottling,
+      p.CloudSize,
+      p.PatternSize,
+      p.LightAngle * rad,
+      p.Relief,
+      ["Off", "Laid", "Wire", "Linen", "Canvas"].indexOf(p.Pattern),
+      p.FiberAmount,
+      p.Felt,
+      Math.max(1, p.FeltSize),
+      p.Smoothing,
+      Math.cos(p.LightHeight * rad),
+      p.Coating,
+      p.Feather,
+      p.Sheen,
+      p.InkTexture,
+      ...rgb(p.FiberColor),
+      ...rgb(p.Paper),
+      +p.Opaque,
+      ...rgb(p.Backing),
+    );
+  if ([16, 17, 18, 21, 22].includes(id)) {
+    const base = [p.Amount, p.Contrast, p.ToneStrength, p.ColorStrength];
+    const stock = stocks[p.Stock];
+    if (stock)
+      return cpu(
+        "film-profile",
+        ...base,
+        ...stock.slice(7, 10),
+        ...filmTable(p),
+      );
+    const mode = [
+      "Soft",
+      "Warm",
+      "Cool",
+      "Faded amber",
+      "Warm portrait",
+    ].indexOf(p.Stock);
+    if (mode >= 0)
+      return cpu(
+        "film-style",
+        ...base,
+        mode,
+        ...Array.from(
+          { length: 256 },
+          (_, i) => 8 * Math.sin((i / 255) * Math.PI),
+        ),
+      );
+  }
+  if (id === 26 && !p.Raster43 && p.Mode !== "Double Hi-Res") {
+    return cpu(
+      "retro",
+      p.Scale,
+      p.Dither,
+      2 ** p.Exposure,
+      p.Scanlines,
+      p.Priority,
+      p.Saturation,
+      +(p.Mode === "Mono"),
+      ...retroTile(p).map((q, i) =>
+        p.Pattern === "Checker"
+          ? ((i % 8) + (i >> 3)) % 2
+          : p.Pattern === "Lines"
+            ? ((i >> 3) % 4) / 4
+            : q,
+      ),
+      ...retroPalette(p).flat(),
+    );
+  }
+  if (id === 27 && ["Bars", "Dots", "Weave"].includes(p.Pattern))
+    return cpu(
+      "bitmap",
+      p.BitmapWidth ? Math.max(width, height) / p.BitmapWidth : p.Scale,
+      p.Blur,
+      p.Sharpen,
+      p.EdgeWidth,
+      p.EdgeThreshold,
+      +(p.Edges === "Shade"),
+      +(p.Edges === "Ink"),
+      p.Contrast,
+      p.Threshold,
+      p.Grain,
+      p.Seed,
+      ...rgb(p.Paper),
+      ...rgb(p.Ink),
+      ...retroTile(p),
+      ...p.Patterns,
+    );
+  const cos = Math.cos(p.Angle * rad),
+    sin = Math.sin(p.Angle * rad);
+  const cx = (p.CenterX ?? 0.5) * width,
+    cy = (p.CenterY ?? 0.5) * height;
+  if (id === 31)
+    return cpu(
+      "crt",
+      p.Curvature,
+      p.Phosphor,
+      p.Brightness,
+      ["Stripe", "Triad", "Slot"].indexOf(p.ShadowMask),
+      ...Array.from(
+        { length: height },
+        (_, y) =>
+          1 - p.Scanlines * (0.5 + 0.5 * Math.cos((y * 6.283) / p.Pitch)),
+      ),
+    );
+  if (id === 45)
+    return cpu(
+      "reeded",
+      cos,
+      sin,
+      p.Pitch,
+      p.Phase,
+      p.Refraction,
+      p.Chroma,
+      p.Reflection,
+      ["", "Triangle", "Saw"].indexOf(p.Pattern),
+    );
+  if (id === 46)
+    return cpu(
+      "elastic",
+      cx,
+      cy,
+      p.Radius,
+      p.Strength,
+      p.NoiseSize,
+      p.NoiseBlend,
+      p.Seed,
+      ...Array.from({ length: width }, (_, x) =>
+        Math.sin((x / width) * p.GridX * 6.28),
+      ),
+      ...Array.from({ length: height }, (_, y) =>
+        Math.sin((y / height) * p.GridY * 6.28),
+      ),
+    );
+  if (id === 47 && [p.Scale, p.Strength, p.Seed].every(Number.isInteger))
+    return {
+      id,
+      revision,
+      variant: "cubify",
+      code: 247,
+      values: [width, height, p.Scale, p.Strength, p.Seed],
+    };
+  if (id === 48)
+    return cpu("ripple", cx, cy, p.Frequency, p.Phase * rad, p.Intensity);
+  if (id === 51) return cpu("pinch", cx, cy, p.Pinch, p.Radius);
+  if (id === 53)
+    return cpu(
+      "swirl",
+      cx,
+      cy,
+      p.Radius,
+      p.Angle * rad,
+      p.Amplitude * rad,
+      p.Frequency,
+      p.Phase * rad,
+    );
+  if (id === 54) return cpu("unpolar", cx, cy, p.Angle * rad, p.Radius);
+  if (id === 56 || id === 62)
+    return cpu(
+      "relief",
+      (cos + p.LightX) * p.Size,
+      (sin + p.LightY) * p.Size,
+      p.Fill,
+      p.Depth,
+      ...rgb(p.ShadowColor),
+      +(p.From === "Alpha"),
+      +!!p.Invert,
+      ["Both", "Inner", "Outer"].indexOf(p.Direction),
+      ["Linear", "Round", "Cove", "Ridge", "Cone"].indexOf(p.Profile),
+      p.Highlight ?? 1,
+      p.Shadow ?? 1,
+      p.Color ?? 1,
+    );
+  if (id === 57 && p.BackgroundAlpha === 1)
+    return cpu(
+      "cutout",
+      p.Columns,
+      p.Rows,
+      p.SizeX,
+      p.SizeY,
+      p.Seed,
+      p.Missing,
+      p.Tear,
+      p.Chunk,
+      p.Shadow,
+      p.UVX * width,
+      p.UVY * height,
+      p.Shift,
+      p.WhiteEdge,
+      p.ColorVariation,
+      ...rgb(p.Paper),
+    );
+  if (id === 59 && p.Map !== "Scan")
+    return cpu(
+      "bleed",
+      p.Spread,
+      p.Roughness,
+      p.NoiseSize,
+      p.Seed,
+      p.Decay,
+      p.Intensity,
+      p.GrainSize,
+      p.Grain,
+      ...Array.from({ length: 10 }, (_, j) => [
+        Math.cos(j * 2.4 + p.Direction * rad),
+        Math.sin(j * 2.4 + p.Direction * rad),
+      ]).flat(),
+    );
+  if (id === 64 || (id === 67 && p.Passes === 1) || id === 69) {
+    const steps = id === 64 ? p.Copies : id === 67 ? p.Repetitions : p.Samples;
+    if (steps > 128) return null;
+    const a = (p.Angle ?? 0) * rad;
+    const taps = Array.from({ length: steps }, (_, j) => {
+      if (id === 64)
+        return [
+          cos * (j + 1) * p.Length,
+          sin * (j + 1) * p.Length,
+          p.Intensity * p.Decay ** (j + 1),
+        ];
+      if (id === 67)
+        return [
+          Math.cos((j * 6.283) / steps),
+          Math.sin((j * 6.283) / steps),
+          1,
+        ];
+      const angle = (j / Math.max(1, steps - 1) - 0.5) * a;
+      return [
+        Math.cos(angle),
+        Math.sin(angle),
+        p.Box
+          ? 1
+          : ((1 - Math.abs(j - (steps - 1) / 2) / ((steps + 1) / 2)) *
+              2 *
+              (steps + 1)) /
+            (steps + 2 + (steps % 2) / steps),
+      ];
+    }).flat();
+    return cpu(
+      "travel",
+      cx,
+      cy,
+      p.Radius ?? 0,
+      p.Strength ?? 1,
+      p.Falloff ?? 1,
+      p.Threshold ?? 0,
+      (p.Knee ?? 0) * 100,
+      p.SourceDim ?? 1,
+      ["Screen", "Mix", "Lighten"].indexOf(p.Mode),
+      ...taps,
+    );
+  }
+  if (id === 41 && p.Mode !== "Circle")
+    return cpu(
+      "lines",
+      cos,
+      sin,
+      p.Offset * p.Pitch,
+      p.Pitch,
+      p.Width * p.Pitch,
+      ...rgb(p.Color),
+    );
+  if (id === 38)
+    return cpu(
+      "wave",
+      cos,
+      sin,
+      p.Frequency,
+      p.Phase * rad,
+      p.Sensitivity,
+      p.Amplitude,
+      ["Square", "Triangle", "Saw"].indexOf(p.Wave),
+      +p.Red,
+      +p.Green,
+      +p.Blue,
+    );
+  if (
+    id === 33 &&
+    !p.RGB &&
+    !p.Transparent &&
+    !p.PixelBlur &&
+    Number.isInteger(p.Scale) &&
+    p.Scale >= 1 &&
+    p.Scale <= 32
+  ) {
+    const n = p.Scale;
+    const cell = Array.from({ length: n * n }, (_, i) => {
+      const x = (i % n) + 0.5 - n / 2,
+        y = Math.floor(i / n) + 0.5 - n / 2;
+      const distance =
+        (2 *
+          (p.Round ? Math.hypot(x, y) : Math.max(Math.abs(x), Math.abs(y)))) /
+        n;
+      return distance > 1 - p.Gap ? -1 : 1.3 - 0.35 * distance;
+    });
+    return {
+      id,
+      revision,
+      code: 233,
+      variant: "pixel-cell",
+      values: [width, height, n, ...rgb(p.GridColor), p.Brightness, ...cell],
+    };
+  }
+  if (id === 50) {
+    const axes = Array.from({ length: width }, (_, x) => {
+      const a = (6.283 * x) / width + p.Angle * rad;
+      return [Math.cos(a), Math.sin(a)];
+    }).flat();
+    return cpu(
+      "polar",
+      p.CenterX * width,
+      p.CenterY * height,
+      p.Radius,
+      ...axes,
+    );
+  }
+  if (id === 32 || id === 39) {
+    const params = [
+      p.Seed,
+      p.Threshold,
+      p.Noise,
+      p.Ringing,
+      +(p.Signal === "Luma"),
+      +(p.Signal === "Chroma"),
+      p.Red,
+      p.Green,
+      p.Blue,
+    ];
+    return id === 32
+      ? cpu(
+          "analog",
+          ...params,
+          p.Bleed,
+          p.Scanlines,
+          ...Array.from(
+            { length: height },
+            (_, y) => Math.sin(y * 0.08) * p.Warp,
+          ),
+        )
+      : cpu("glitch", ...params, cos, sin, p.Height, p.Strength);
+  }
+  if (id === 28) {
+    // libm row coefficients are O(height), never a precomputed noise frame.
+    const pitch = width / p.Resolution;
+    const rows = Array.from(
+      { length: height },
+      (_, y) =>
+        pitch *
+        (p.Wobble * (Math.sin(y * 0.042) + (rand(y, 0, p.Seed) - 0.5)) +
+          p.Distortion * 3 * Math.sin((y * 21) / height) +
+          30 * p.Crease * Math.exp(-(((y / height - 0.8) * 28) ** 2)) +
+          p.Tracking * 6 * (rand(y >> 3, 1, p.Seed) - 0.5)),
+    );
+    return cpu(
+      "tape",
+      pitch,
+      p.Softness * pitch,
+      1 + (rand(0, 1, p.Seed) - 0.5) * p.Flicker,
+      p.VerticalJump * height * 0.01 * (rand(1, 2, p.Seed) - 0.5),
+      p.Threshold,
+      p.Sharpening,
+      p.Ringing,
+      p.ColorDelay,
+      p.Fringing,
+      p.Bleed,
+      p.ColorShift * pitch,
+      p.ColorBlend,
+      p.Seed,
+      p.Noise,
+      p.Sparkle * 0.012,
+      p.Saturation,
+      p.Dropout,
+      +(p.Signal === "Chroma"),
+      +(p.Signal === "Luma"),
+      p.Red,
+      p.Green,
+      p.Blue,
+      ...rows,
+    );
+  }
+  return null;
+}
+
+// Retain the canonical mip sampler and non-integer texel coordinates.
+// Only a bounded strip is staged; no full-size floating point scan copy.
+export function stockRows(l, data, w, h, assets, stock) {
+  const flags = operatorFlags(l),
+    p = { ...l.params, ...flags };
+  if (
+    !flags?.stockScan ||
+    !flags.mipUnorm ||
+    (p.KeyEnabled && !flags.keyBeforeCurve) ||
+    p.Matte ||
+    p.Channel !== "RGB" ||
+    !knownMix(p.Scan)
+  )
+    return null;
+  const channel = ["Red", "Green", "Blue", "Luminance"].indexOf(p.BlendIf);
+  const mode = modes.indexOf(p.InternalBlend);
+  if (
+    mode < 0 ||
+    mode > 20 ||
+    channel < 0 ||
+    (!flags.independentGates && channel !== 3)
+  )
+    return null;
+  const matte = !!flags.keyBeforeCurve;
+  if (
+    matte &&
+    (p.Low !== 0 || p.High !== 1 || p.UnderLow !== 0 || p.UnderHigh !== 1)
+  )
+    return null;
+  const gate = matte && p.KeyEnabled && scanKey(rgb(p.Key), p);
+  const scan = assets?.[p.Scan];
+  if (!scan || (scan.fileSHA && !p.Scan.endsWith(scan.fileSHA))) return null;
+  const sample = mixSampler(
+    scan,
+    w,
+    h,
+    p.stretchUV && p.Fit === "Stretch" ? { ...p, Zoom: 1 } : p,
+  );
+  const a = p.Rotation * rad,
+    cardinal = p.Rotation % 90 === 0;
+  const c = cardinal ? Math.round(Math.cos(a)) : Math.cos(a),
+    s = cardinal ? Math.round(Math.sin(a)) : Math.sin(a);
+  const z = p.Mix * 255,
+    lut = transfer(p.MixCurve);
+  const strength = p.textureCurve
+    ? p.Mix
+    : mix(lut[Math.floor(z)], lut[Math.ceil(z)], z % 1) / 255;
+  const args = new Float64Array([
+    mode,
+    strength,
+    +!!flags.independentGates,
+    channel,
+    +!!(p.textureCurve || p.stretchUV),
+    p.Low,
+    p.High,
+    p.Shoulder,
+    p.SourceLowSoftness ?? 0,
+    p.SourceHighSoftness ?? 0,
+    p.UnderLow,
+    p.UnderHigh,
+    p.UnderShoulder ?? p.Shoulder,
+    p.TextureLowSoftness ?? 0,
+    p.TextureHighSoftness ?? 0,
+    ...(p.textureCurve
+      ? Uint8ClampedArray.from(transfer(p.MixCurve, "Natural"))
+      : []),
+  ]);
+  if (!args.every(Number.isFinite)) return null;
+  const stride = matte ? 5 : 4;
+  const rows = Math.min(h, Math.max(1, Math.floor(65536 / w))),
+    buf = new Float64Array(stride * w * rows);
+  const out = data.slice(),
+    bytes = new Uint8Array(out.buffer, out.byteOffset, out.byteLength);
+  for (let y0 = 0; y0 < h; y0 += rows) {
+    const end = Math.min(h, y0 + rows);
+    let i = 0;
+    for (let y = y0; y < end; y++)
+      for (let x = 0; x < w; x++, i += stride) {
+        const u = (x - w / 2) * c + (y - h / 2) * s + w / 2 + 0.5 * (c + s);
+        const v = (y - h / 2) * c - (x - w / 2) * s + h / 2 + 0.5 * (c - s);
+        const t = sample(u, v);
+        if (matte) buf[i + 4] = t ? (gate ? gate(t) : 1) : 0;
+        if (t) buf.set(t, i);
+        else buf[i + 3] = 0;
+      }
+    if (
+      !stock(
+        bytes.subarray(4 * w * y0, 4 * w * end),
+        buf.subarray(0, i),
+        args,
+        matte,
+      )
+    )
+      return null;
+  }
+  return {
+    data: out,
+    fieldBytes: w * h * stride * 8,
+    paramsBytes: args.byteLength * Math.ceil(h / rows),
+    count: 1,
+  };
+}

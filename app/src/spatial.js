@@ -1505,7 +1505,7 @@ export function spatial(id, d, w, h, p, base, assets, blend, progress) {
 // Straight scan RGB, before the texture curve. Coverage measures distance
 // in encoded 601 chroma. Despill removes only the positive projection
 // along the key, leaving Y unchanged until gamut clipping.
-function scanKey(key, { Tolerance, Softness, Despill }) {
+export function scanKey(key, { Tolerance, Softness, Despill }) {
   const Y = 0.299 * key[0] + 0.587 * key[1] + 0.114 * key[2];
   const u = 0.564 * (key[2] - Y), v = 0.713 * (key[0] - Y);
   const norm = u * u + v * v;

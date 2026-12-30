@@ -232,7 +232,7 @@ const processJob = async ({
             gpu: proxyMode && !executor ? gpu : null,
           },
     );
-    if (executor && backend === "webgl2") {
+    if (executor && (backend === "webgl2" || backend === "auto")) {
       const times = executor.timing;
       if (profile.length) profile[0].gpuTimer = times;
     }

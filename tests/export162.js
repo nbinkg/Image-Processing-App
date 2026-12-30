@@ -10,7 +10,9 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
-const group183 = process.argv.includes("--group183");
+const finish184 = process.argv.includes("--finish184");
+const migration184 = finish184 || process.argv.includes("--migration184");
+const group183 = migration184 || process.argv.includes("--group183");
 const group182 = group183 || process.argv.includes("--group182");
 const group181 = group182 || process.argv.includes("--group181");
 const spatial180 = process.argv.includes("--spatial180");
@@ -22,7 +24,7 @@ const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
 const adjust174 = group181 || spatial180 || tone178 || tone177 || tone176 || tone175 || process.argv.includes("--adjust174");
 const frozen179 = tone179 && JSON.parse(fs.readFileSync(".private/cap179/frozen.json")).rows;
-const tones = group182 ? [
+const tones = migration184 ? [layer(30,{Palette:"Adaptive",Colors:8,Gamma:1.6,Scale:2})] : group182 ? [
   layer(30,{Palette:"Adaptive",Colors:8,Gamma:1.6,Scale:2}),
   layer(35,{TileNoise:0,TransformSource:group183 ? "Edges" : "Saturation"}),
   layer(58,{Grain:0,EnableD:true}),
@@ -125,7 +127,7 @@ const solo = adjust174 ? tones : (stock173 ? ["s108252eb76d4"] : stock172 ? ["se
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
-const consumers = group181 ? ["faded copy","gameboy camera","riso print","line halftone","tile shift","screen dof"] : spatial180 ? ["chromatic light streaks","cyberpunk","y2k ghost glow","screen dof","riso print","torn photo"] : tone178 ? ["fight club","torn photo","heatwave"] : tone177 ? ["twilight","a kind of blue","washed green"] : tone176 ? ["y2k street","kitsch","thermal camera"] : tone175 ? ["thermal camera","cyberpunk","emboss dirt"] : adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
+const consumers = finish184 ? ["fight club","torn photo","chromatic light streaks","y2k flash","polaroid 600","echo"] : migration184 ? ["faded copy","pastel","polaroid 600","teal and peach","gameboy camera","echo"] : group181 ? ["faded copy","gameboy camera","riso print","line halftone","tile shift","screen dof"] : spatial180 ? ["chromatic light streaks","cyberpunk","y2k ghost glow","screen dof","riso print","torn photo"] : tone178 ? ["fight club","torn photo","heatwave"] : tone177 ? ["twilight","a kind of blue","washed green"] : tone176 ? ["y2k street","kitsch","thermal camera"] : tone175 ? ["thermal camera","cyberpunk","emboss dirt"] : adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
   "riso print",
   "polaroid transfer",
   "scribble",
@@ -172,11 +174,11 @@ const consumers = group181 ? ["faded copy","gameboy camera","riso print","line h
     ]
   : ["pencil drawing", stock165 ? "pastel" : "scribble"];
 const firstMixed = solo.length + consumers.length;
-const mixed = group181 ? [solo[1],solo[4]] : spatial180 ? [solo[0],solo[1],solo[3]] : stock169 ? solo : stock168 ? ["s433fcbadf01b","sd27c55d9453c","s010527e83523"].map(id=>solo.find(l=>l.slot===id)) : stock167 ? ["sba209ad476d2","sfe8edd610211","s43243017c5b4"].map(id=>solo.find(l=>l.slot===id)) : stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
+const mixed = finish184 ? [layer(8),layer(0,{Exposure:0.5,Strength:0.5}),layer(1,{Shift:15}),layer(23),layer(25),layer(68),layer(15)] : migration184 ? [layer(8),layer(33),layer(47),layer(40),layer(13),layer(30,{Palette:"Crystals",Colors:18}),layer(15)] : group181 ? [solo[1],solo[4]] : spatial180 ? [solo[0],solo[1],solo[3]] : stock169 ? solo : stock168 ? ["s433fcbadf01b","sd27c55d9453c","s010527e83523"].map(id=>solo.find(l=>l.slot===id)) : stock167 ? ["sba209ad476d2","sfe8edd610211","s43243017c5b4"].map(id=>solo.find(l=>l.slot===id)) : stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = group183 ? ".private/cap183/" : group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = finish184 ? ".private/cap184/final/" : migration184 ? ".private/cap184/" : group183 ? ".private/cap183/" : group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -186,6 +188,7 @@ const t = performance.now(),
           ? ".private/cap163/"
           : ".private/cap162/",
   rows = [];
+if (migration184) fs.mkdirSync(dir,{recursive:true});
 const b = await chromium.launch({ channel: "chrome" }),
   s = await preview({
     root: "app",
@@ -241,14 +244,16 @@ try {
       return fs.readFileSync(await f.path());
     };
     for (let i = 0; i < count; i++) {
-      const backend = stock
+      const backend = migration184
+        ? (i < firstMixed ? "auto" : ["js","cpu184","auto"][i-firstMixed])
+        : stock
         ? ["js", "wasm", "webgl2"][Math.max(i - firstMixed, 0)]
         : "js";
-      if (backend !== "js") {
+      if (migration184 || backend !== "js") {
         await page.goto(url + "?rasterBackend=" + backend);
         await ready();
       }
-      const f = group181 && i === 4 ? ".private/capture/group181-lockPhoto/raster-holdout.png" : spatial180 && i < solo.length
+      const f = !migration184 && group181 && i === 4 ? ".private/capture/group181-lockPhoto/raster-holdout.png" : spatial180 && i < solo.length
         ? ".private/capture/" + frozen180[i].batch + "/raster-holdout.png"
         : tone179 && i < solo.length
         ? ".private/capture/" + frozen179[i].batch + "/raster-holdout.png"
@@ -430,7 +435,7 @@ try {
       await page.selectOption("#quickFormat", "png");
       await page.click("#export");
       const buf = await dl("#go"),
-        decoded = png(buf, width, height, stock172 || spatial180 || (group181 && n?.name.toLowerCase()==="screen dof")).data,
+        decoded = png(buf, width, height, stock172 || spatial180 || (migration184&&n?.name.toLowerCase()==="polaroid 600") || (group181 && n?.name.toLowerCase()==="screen dof")).data,
         rgba = sha(decoded);
       if(group181 && n?.name.toLowerCase()==="screen dof")assert.ok(decoded.some((v,j)=>j%4===3&&v<255));
       if (stock172) {
@@ -453,7 +458,15 @@ try {
         const trace = JSON.parse(paths),
           name = { webgl2: "WebGL2", wasm: "WASM", js: "CPU" }[backend];
         transfers(trace);
-        assert.deepEqual(chains(trace), [
+        if(migration184) {
+          // The selected last layer owns a retained WASM prefix. GPU runs stay contiguous.
+          const expected=finish184 ? backend==="js"?["5","8","0","1","23","25","68","15","6"].map(id=>"CPU:"+id):
+            backend==="cpu184"?["WASM:5/8/0/1/23/25/68/15","WASM:6"]:
+              ["WebGL2:5/8","WASM:0/1/23/25/68","WebGL2:15/6"] : backend==="js"?["5","8","33","47","40","13","30","15","6"].map(id=>"CPU:"+id):
+            backend==="cpu184"?["WASM:5/8/33/47/40/13/30/15","WASM:6"]:
+              ["WebGL2:5/8/33/47","WASM:40/13/30","WebGL2:15/6"];
+          assert.deepEqual(chains(trace),expected);
+        }else assert.deepEqual(chains(trace), [
           name + ":5",
           ...(group181 ? ["CPU:35","CPU:66"] : spatial180 ? ["CPU:40","CPU:52","CPU:49"] : tone179 ? ["CPU:0","CPU:1","CPU:1"] : tone178 ? ["CPU:0","CPU:1"] : tone177 ? ["CPU:0","CPU:4","CPU:5","CPU:13"] : tone176 ? ["CPU:9","CPU:12","CPU:12"] : tone175 ? ["CPU:10","CPU:12","CPU:12"] : adjust174 ? ["CPU:3","CPU:8","CPU:10","CPU:15"] : stock173 ? ["CPU:65"] : stock172 ? ["CPU:75"] : stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
             ? ["CPU:44", "CPU:75", "CPU:75"]
@@ -491,7 +504,7 @@ try {
       await page.click("#clear");
       await page.click("[data-tool=explore]");
       await page.click("#effects");
-      for (const id of group181 ? [30,35,58,60,66] : spatial180 ? [40,52,49] : tone178 ? [0,1] : tone177 ? [0,1,4,5,13,14] : tone176 ? [9,12] : tone175 ? [10,12] : adjust174 ? Array.from({length:16},(_,i)=>i) : stock167 ? [44, 65, 75] : [44, 75]) {
+      for (const id of finish184 ? [0,1,23,25,68] : migration184 ? [8,13,15,28,30,33,40,47,61,65,71,75] : group181 ? [30,35,58,60,66] : spatial180 ? [40,52,49] : tone178 ? [0,1] : tone177 ? [0,1,4,5,13,14] : tone176 ? [9,12] : tone175 ? [10,12] : adjust174 ? Array.from({length:16},(_,i)=>i) : stock167 ? [44, 65, 75] : [44, 75]) {
         await page.fill("#query", "");
         await page
           .locator("[data-key=e" + id + "]")

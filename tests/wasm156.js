@@ -244,3 +244,7 @@ console.log(
 console.log("PASS scan checks", (await scanChecks("wasm")).checks);
 
 console.log("PASS Noise / ordered checks", (await checks160("wasm")).total);
+
+// CAP184 runs against the same generated module, after the legacy gates.
+await import("./migration184.js");
+await import("./polar184.js");

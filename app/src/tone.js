@@ -234,8 +234,7 @@ export function lab(r, g, b) {
     0.025904 * l + 0.7827718 * m - 0.80867577 * s,
   ];
 }
-function grade(d, o, p, co, names) {
-  if (!p.legacy9 && !p.Strength && !p.ShowZones) return d;
+function gradeZones(p, co, names) {
   const tint = names
     .concat(["Tint"])
     .map((k) => {
@@ -246,7 +245,7 @@ function grade(d, o, p, co, names) {
     });
   // Native Falloff describes either side of the pivot, not the full width.
   const pivots = p.polarGrade ? { ...p, Falloff: 2 * p.Falloff } : p;
-  const zones = Array.from({ length: 2049 }, (_, j) => {
+  return Array.from({ length: 2049 }, (_, j) => {
     const weights = zoneWeights(Math.log2(Math.max(1e-6, j / 2048) / 0.18), pivots);
     let ev = p.Exposure,
       sat = 0,
@@ -286,6 +285,27 @@ function grade(d, o, p, co, names) {
     }
     return { ev: 2 ** (ev / 3), sat: sat * p.Saturation, a, b, lift, debug };
   });
+}
+// Share the same control interpolation and sRGB decode table with the f64
+// batch kernels. Only parameters cross here, never image-sized intermediates.
+export function polarParameters(id, p) {
+  if (id === 0) {
+    const data = [p.Strength, ...linear];
+    for (const zone of gradeZones(p, null, zoneNames))
+      data.push(zone.ev, zone.sat, zone.a, zone.b);
+    return data;
+  }
+  const tables = [hueCurve(p.HueVsHue, p.HueSoftness),
+    hueCurve(p.HueVsSaturation, p.HueSoftness), hueCurve(p.HueVsLight, p.LumaSoftness)];
+  const neutral = !p.Shift && !p.Light && p.Saturation === 1 &&
+    tables.every(t => t.every(v => Math.abs(v - 127.5) < 1e-10));
+  return [neutral ? 0 : p.Amount, +(p.Model === "OKLab"), redAxis,
+    p.Shift, p.Light, p.Saturation, p.Target, p.Width, ...linear, ...tables[0], ...tables[1], ...tables[2]];
+}
+const zoneNames = ["Blacks", "Shadows", "Mids", "Highlights", "Specular"];
+function grade(d, o, p, co, names) {
+  if (!p.legacy9 && !p.Strength && !p.ShowZones) return d;
+  const zones = gradeZones(p, co, names);
   for (let i = 0; i < d.length; i += 4) {
     const r = linear[d[i]],
       g = linear[d[i + 1]],
@@ -770,6 +790,9 @@ function portraGrain(d, w, h, p) {
 
 // CAP124. The source alpha is independent of native Transparency. The
 // explicit Raster Transparent switch remains a separate alpha fade.
+export function vignetteParameters(p) {
+  return [...rgb(p.Color).map(v => linear[v]), ...linear];
+}
 function vignette(d, w, h, p, blend) {
   const out = d.slice();
   const opacity = p.Strength * (p.Transparent ? 1 : p.Transparency);
@@ -886,7 +909,7 @@ function balanceLuma(d, { Red, Green, Blue, Gamma }) {
 
 // Planckian locus in xy. Use the chromaticity triplet directly: scaling it
 // to unit Y changes exposure as well as the measured blue response.
-function coneWhite(kelvin) {
+export function coneWhite(kelvin) {
   const t = 1000 / Math.max(1667, kelvin);
   let x = kelvin <= 4000
     ? -0.2661239 * t ** 3 - 0.234358 * t ** 2 + 0.8776956 * t + 0.17991
@@ -1017,7 +1040,7 @@ const thermalStops = {
     [1, 255, 255, 255],
   ],
 };
-function thermal(d, w, h, p) {
+export function thermalTable(p) {
   const stops = thermalStops[p.Gradient],
     lut = new Float64Array(768);
   for (let j = 0; j < 256; j++) {
@@ -1030,6 +1053,10 @@ function thermal(d, w, h, p) {
     for (let c = 0; c < 3; c++)
       lut[3 * j + c] = mix(a[c + 1], b[c + 1], (u - a[0]) / (b[0] - a[0]));
   }
+  return lut;
+}
+function thermal(d, w, h, p) {
+  const lut = thermalTable(p);
   // Cubic with duplicated endpoint offsets, applied before the byte lookup.
   const { ShadowOffset: a, MidtoneOffset: b, HighlightOffset: c } = p;
   const out = d.slice();
@@ -1140,7 +1167,6 @@ function composeTone(id, d, w, h, p, base, assets, blend) {
         .filter(([k, v]) => typeof v === "string" && v.startsWith("#"))
         .map(([k, v]) => [k, rgb(v)]),
     );
-  const zoneNames = ["Blacks", "Shadows", "Mids", "Highlights", "Specular"];
   if (id === 0 && p.Model === "Oklab") return grade(d, o, p, co, zoneNames);
   let grainSize =
     p.Size *

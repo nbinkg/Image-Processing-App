@@ -1,9 +1,20 @@
 // Opt-in only. No backend state in serialized layers or in the recipe resolver.
 import { scanPass, fieldCache } from "./scanPass.js";
 import { gradient, noiseParameters } from "./tone.js";
-import { orderedParameters } from "./draw.js";
+import { orderedParameters, cellParameters } from "./draw.js";
 import { operatorFlags } from "./graph.js";
-import { Device, cpu, initSync } from "./generated/raster_web.js";
+import { stockSampler } from "./paperStock.js";
+import { discSettings, scanMap } from "./blur.js";
+import { modes, extension, stockRows } from "./migration.js";
+import {
+  Device,
+  cpu,
+  initSync,
+  composite,
+  stock,
+  disc,
+  paper,
+} from "./generated/raster_web.js";
 import { binary, build } from "./generated/bytes.js";
 
 const matrix = [
@@ -27,7 +38,17 @@ const budgetLimit = 96 * 1024 * 1024;
 const limit = 12 * 1024 * 1024;
 export function supports(
   l,
-  { width, height, max, format = "RGBA8", opaque = true, ratio = 1, assets },
+  {
+    width,
+    height,
+    max,
+    format = "RGBA8",
+    opaque = true,
+    ratio = 1,
+    assets,
+    data,
+    modern = false,
+  },
 ) {
   if (
     !opaque ||
@@ -51,10 +72,14 @@ export function supports(
   const p = l.params,
     id = l.id,
     revision = l.operatorVersion ?? 1;
+  if (modern && ratio === 1) {
+    const pass = extension(l, width, height);
+    if (pass) return pass;
+  }
   if (
     ratio === 1 &&
     id === 30 &&
-    (revision === 5 || revision === 6) &&
+    [5, 6, 7, 8].includes(revision) &&
     operatorFlags(l)?.dither5 &&
     p.Palette === "Custom" &&
     p.Colors === 4 &&
@@ -71,12 +96,21 @@ export function supports(
     const budget = 16 * width * height + orderedWorkingSet + 1024 * 1024;
     return {
       id,
-      revision: 5, // CAP181 changes only clustered print. Bayer keeps the v5 ABI.
+      revision: 5, // v6 targets P21, v7–8 change Adaptive only. Custom Bayer keeps v5.
       variant: "ordered4",
       ...orderedParameters(p, width, height),
       budget,
       wasmOnly: budget > budgetLimit || max < 385,
     };
+  }
+  if (ratio === 1 && modern && id === 30 && [5, 6, 7, 8].includes(revision)) {
+    const cell = cellParameters(
+      { ...p, ...operatorFlags(l) },
+      data,
+      width,
+      height,
+    );
+    return cell && { id, revision, ...cell };
   }
   if (
     ratio === 1 &&
@@ -103,7 +137,7 @@ export function supports(
     };
   }
   if (ratio === 1 && typeof WeakRef === "function" && (id === 44 || id === 75))
-    return scanPass(l, width, height, assets, max);
+    return scanPass(l, width, height, assets, max, modern);
   if (
     ratio === 1 &&
     id === 71 &&
@@ -209,7 +243,7 @@ export function supports(
   if (
     id === 2 &&
     revision === 2 &&
-    p.ApplyMode === "Normal" &&
+    (p.ApplyMode === "Normal" || (modern && operatorFlags(l)?.curve709)) &&
     p.Interpolation === "Natural"
   ) {
     const values = [];
@@ -226,13 +260,22 @@ export function supports(
         return null;
       values.push(pts.length, ...pts.flat());
     }
+    if (p.ApplyMode !== "Normal")
+      return {
+        id,
+        revision,
+        code: 202,
+        wasmOnly: true,
+        variant: "component-curves",
+        values: [width, height, modes.indexOf(p.ApplyMode), ...values],
+      };
     return { id, revision, values, variant: "natural" };
   }
   if (
     id === 4 &&
     (revision === 2 || revision === 3) &&
     operatorFlags(l)?.hueAxis &&
-    (p.PreserveLightness || !p.InvertColors) &&
+    (modern || p.PreserveLightness || !p.InvertColors) &&
     [p.Hue, p.Saturation].every(Number.isFinite)
   ) {
     const a = (p.Hue % 360) * (Math.PI / 180);
@@ -340,8 +383,8 @@ export function wasmChain(data, passes) {
     passes.reduce((n, p) => n + 2 + p.values.length, 0),
   );
   let at = 0;
-  for (const { id, values } of passes) {
-    chain[at++] = id;
+  for (const { id, values, code } of passes) {
+    chain[at++] = code ?? id;
     chain[at++] = values.length;
     chain.set(values, at);
     at += values.length;
@@ -360,9 +403,10 @@ export function wasmChain(data, passes) {
 }
 let moduleReady;
 export function pilot(mode) {
-  if (!["wasm", "webgl2"].includes(mode)) return null;
+  const modern = mode === "auto" || mode === "cpu184";
+  if (!modern && !["wasm", "webgl2"].includes(mode)) return null;
   const start = performance.now(),
-    gpu = mode === "webgl2";
+    gpu = mode === "webgl2" || mode === "auto";
   let device,
     gl,
     renderer = "",
@@ -435,6 +479,52 @@ export function pilot(mode) {
     }
   }
   const api = {
+    modern,
+    compose(data, top, mask, opacity, blend, overlay, profile, id) {
+      const mode = modes.indexOf(blend);
+      if (
+        !modern ||
+        !moduleReady ||
+        mode < 0 ||
+        data.length > limit * 4 ||
+        failed
+      )
+        return null;
+      const t = performance.now(),
+        out = data.slice();
+      try {
+        if (
+          !composite(
+            new Uint8Array(out.buffer, out.byteOffset, out.byteLength),
+            new Uint8Array(top.buffer, top.byteOffset, top.byteLength),
+            mask,
+            opacity,
+            mode,
+            overlay,
+          )
+        )
+          return null;
+        profile?.push({
+          backend: "WASM",
+          stage: "composite",
+          uploads: 0,
+          reads: 0,
+          wasmFrameCopies: 3,
+          id: id ?? "group",
+          ms: performance.now() - t,
+          transferBytes: 3 * out.length + mask.byteLength,
+        });
+        return out;
+      } catch (error) {
+        profile?.push({
+          backend: "fallback",
+          stage: "composite",
+          reason: String(error),
+        });
+        failed = true;
+        return null;
+      }
+    },
     get namespace() {
       return [mode, build, renderer, epoch].join("/");
     },
@@ -457,7 +547,18 @@ export function pilot(mode) {
       if (gl?.isContextLost()) invalidate();
       poll();
     },
-    run(list, index, data, width, height, profile, ratio, active, assets) {
+    run(
+      list,
+      index,
+      data,
+      width,
+      height,
+      profile,
+      ratio,
+      active,
+      assets,
+      progress,
+    ) {
       if (failed) return null;
       if (resident && (resident.width !== width || resident.height !== height))
         releaseScan();
@@ -469,11 +570,27 @@ export function pilot(mode) {
         orderedBudget = 0;
       const t = performance.now();
       for (let i = index; i < list.length; i++) {
-        const op = supports(list[i], { width, height, max, ratio, assets });
+        let op;
+        try {
+          op = supports(list[i], {
+            width,
+            height,
+            max,
+            ratio,
+            assets,
+            modern,
+            data: i === index ? data : undefined,
+          });
+        } catch (error) {
+          // The reference path owns missing-asset and invalid-graph errors.
+          if (!modern) throw error;
+          profile?.push({ backend: "fallback", reason: String(error) });
+          break;
+        }
         if (!op) break;
         // One reusable ordered table per device. Reserve the table when
         // a stock pass and a Dither pass share this segment in either order.
-        const withOrdered = op.id === 30 || orderedBudget > 0;
+        const withOrdered = (op.id === 30 && !op.code) || orderedBudget > 0;
         const peak = op.scan
           ? Math.max(scanPeak, (op.budget ?? 0) + fieldBytes)
           : scanPeak;
@@ -483,7 +600,12 @@ export function pilot(mode) {
             ? orderedBytes
             : 0;
         const eligible =
-          gpu && !op.wasmOnly && peak + reservation <= budgetLimit;
+          gpu &&
+          !op.wasmOnly &&
+          peak + reservation <= budgetLimit &&
+          (!modern ||
+            (!gl.isContextLost() &&
+              Math.max(peak, 8 * width * height) + reservation <= budgetLimit));
         // Keep the preceding result for tail edits, without splitting GPU runs.
         if (
           passes.length &&
@@ -499,11 +621,133 @@ export function pilot(mode) {
             fieldBytes += op.fieldBudget;
           }
         }
-        if (op.id === 30) orderedBudget = op.budget;
+        if (op.id === 30 && !op.code) orderedBudget = op.budget;
         useGL = eligible;
         passes.push(op);
       }
-      if (!passes.length) return null;
+      if (!passes.length) {
+        const l = list[index];
+        if (
+          !modern ||
+          ![61, 65, 75].includes(l.id) ||
+          l.archived ||
+          l.legacy9 ||
+          l.legacy10 ||
+          !l.enabled ||
+          l.layers ||
+          l.opacity !== 1 ||
+          l.blend !== "Normal" ||
+          l.masks.length ||
+          !moduleReady ||
+          width * height > limit
+        )
+          return null;
+        try {
+          // The reference clears hidden RGB at layer entry. Preserve its
+          // transparent-input path rather than sample an uncleared source.
+          for (let i = 3; i < data.length; i += 4)
+            if (!data[i] && (data[i - 3] || data[i - 2] || data[i - 1]))
+              return null;
+          if (l.id === 61) {
+            // Bound the host + Wasm f64 material planes to 96 MiB.
+            if (
+              !operatorFlags(l)?.stockPaper ||
+              width * height * 48 > budgetLimit
+            )
+              return null;
+            for (let i = 3; i < data.length; i += 4)
+              if (data[i] !== 255) return null;
+            const p = l.params;
+            const sample = stockSampler(
+              p.Mode,
+              width,
+              height,
+              (p.TextureScale * p.Scale) / 35,
+            );
+            const field = new Float64Array(3 * width * height);
+            for (let i = 0, y = 0; y < height; y++)
+              for (let x = 0; x < width; x++)
+                for (let k = 0; k < 3; k++) field[i++] = sample(x, y, k);
+            const params = new Float64Array([
+              width,
+              height,
+              +(p.Mode === "White"),
+              p.Contrast,
+              p.Brightness,
+              p.Amount,
+              p.Distortion,
+              p.DistortionScale,
+              p.Seed,
+            ]);
+            const out = data.slice();
+            if (
+              !paper(
+                new Uint8Array(out.buffer, out.byteOffset, out.length),
+                field,
+                params,
+              )
+            )
+              return null;
+            profile?.push({
+              id: "61",
+              backend: "WASM",
+              variant: "paper",
+              uploads: 0,
+              reads: 0,
+              wasmFrameCopies: 2,
+              ms: performance.now() - t,
+              transferBytes:
+                data.length * 2 + field.byteLength + params.byteLength,
+            });
+            return { data: out, count: 1 };
+          }
+          if (l.id === 65) {
+            const flags = operatorFlags(l);
+            if (!flags?.discScan || !assets?.[l.params.Scan]) return null;
+            const params = { ...l.params, ...flags };
+            const map = scanMap(width, height, params, assets);
+            const settings = discSettings(width, height, params);
+            const out = data.slice();
+            if (
+              !disc(
+                new Uint8Array(out.buffer, out.byteOffset, out.byteLength),
+                map,
+                settings,
+                progress ? (row) => progress(row, height, 65) : undefined,
+              )
+            )
+              return null;
+            profile?.push({
+              id: "65",
+              backend: "WASM",
+              variant: "disc",
+              uploads: 0,
+              reads: 0,
+              wasmFrameCopies: 2,
+              ms: performance.now() - t,
+              transferBytes: data.length * 2 + map.length + settings.byteLength,
+            });
+            return { data: out, count: 1 };
+          }
+          const result = stockRows(l, data, width, height, assets, stock);
+          if (result)
+            profile?.push({
+              id: "75",
+              backend: "WASM",
+              variant: "stock-strips",
+              uploads: 0,
+              reads: 0,
+              wasmFrameCopies: 2,
+              ms: performance.now() - t,
+              transferBytes:
+                data.length * 2 + result.fieldBytes + result.paramsBytes,
+            });
+          return result;
+        } catch (error) {
+          profile?.push({ backend: "fallback", reason: String(error) });
+          return null;
+        }
+      }
       for (let i = 3; i < data.length; i += 4) if (data[i] !== 255) return null;
       let q;
       const n = data.byteLength;
@@ -572,25 +816,29 @@ export function pilot(mode) {
           for (const p of passes) {
             if (p.field) bindScan(p, width, height, stats);
             const flags = device.draw(
-              p.id,
-              p.revision,
+              p.code ?? p.id,
+              p.code ? 1 : p.revision,
               new Float64Array(p.values),
             );
             if (p.id === 30) orderedResident = true;
             stats.compiles += flags & 1;
             if (flags & 2)
               stats.paramsBytes +=
-                p.id === 30
-                  ? orderedBytes
-                  : p.id === 11
-                    ? 16384
-                    : p.id === 14
-                      ? 24576
-                      : p.id === 6
-                        ? 49152
-                        : p.variant === "luma"
-                          ? 261376
-                          : 768;
+                p.code === 247
+                  ? 12
+                  : p.code === 233
+                    ? 256 * (1 + p.values[2] ** 2)
+                    : p.id === 30
+                      ? orderedBytes
+                      : p.id === 11
+                        ? 16384
+                        : p.id === 14
+                          ? 24576
+                          : p.id === 6
+                            ? 49152
+                            : p.variant === "luma"
+                              ? 261376
+                              : 768;
           }
           if (q) {
             gl.endQuery(timer.TIME_ELAPSED_EXT);
@@ -610,7 +858,7 @@ export function pilot(mode) {
         stats.ms = performance.now() - t;
         profile?.push(stats);
         // Publish inspector metadata atomically with the final image.
-        const palettes = orderedBudget
+        const palettes = passes.some((p) => p.palette)
           ? passes.flatMap((p, i) => (p.palette ? [[i, p.palette]] : []))
           : undefined;
         return { data: result, count: passes.length, palettes };
@@ -620,8 +868,40 @@ export function pilot(mode) {
           gl.deleteQuery(q);
         }
         invalidate();
-        failed = true;
         profile?.push({ ...stats, backend: "fallback", reason: String(err) });
+        // Retry from the untouched input. A failed GPU pass cannot publish
+        // partial image/palette state. Multiple fields require JS splitting.
+        if (
+          modern &&
+          useGL &&
+          passes.filter((p) => p.scan).length <= 1 &&
+          passes.every((p) => !p.scan || p.field)
+        ) {
+          try {
+            const start = performance.now();
+            const result = wasmChain(data, passes);
+            profile?.push({
+              backend: "WASM",
+              id: stats.id,
+              retry: true,
+              uploads: 0,
+              reads: 0,
+              wasmFrameCopies: 2,
+              ms: performance.now() - start,
+              transferBytes: n * 2,
+            });
+            return {
+              data: result,
+              count: passes.length,
+              palettes: passes.flatMap((p, i) =>
+                p.palette ? [[i, p.palette]] : [],
+              ),
+            };
+          } catch (error) {
+            profile?.push({ backend: "fallback", reason: String(error) });
+          }
+        }
+        failed = true;
         return null;
       }
     },
@@ -662,6 +942,11 @@ export function pilot(mode) {
       });
     }
   } catch (err) {
+    if (modern && gpu && moduleReady) {
+      const cpuOnly = pilot("cpu184");
+      cpuOnly.gpuUnavailable = String(err);
+      return cpuOnly;
+    }
     api.error = String(err);
   }
   api.initMs = performance.now() - start;

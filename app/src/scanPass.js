@@ -6,7 +6,7 @@ import { scanMap } from "./blur.js";
 import { transfer } from "./core.js";
 
 const maxRows = 1 + 16 * 255; // row 0 plus a nibble and a non-zero alpha byte
-export function scanPass(l, w, h, assets, max = 16384) {
+export function scanPass(l, w, h, assets, max = 16384, modern = false) {
   const p = l.params,
     id = l.id,
     revision = l.operatorVersion;
@@ -15,15 +15,13 @@ export function scanPass(l, w, h, assets, max = 16384) {
   const xy =
     id === 44 &&
     p.Map === "Scan" &&
-    p.Fit === "Fill" &&
-    p.Zoom === 1 &&
-    p.Angle === 0 &&
-    !p.MapAxis &&
+    ((modern && revision === 3) ||
+      (p.Fit === "Fill" && p.Zoom === 1 && p.Angle === 0 && !p.MapAxis)) &&
     Number.isFinite(p.Amount) &&
     p.Amount >= 0 &&
     p.Amount <= 10 &&
     ((revision === 2 && hash === scanHashes.paper) ||
-      (revision === 3 && hash === scanHashes.crumpled));
+      (revision === 3 && (modern || hash === scanHashes.crumpled)));
   const hard =
     id === 75 &&
     revision === 4 &&
@@ -152,8 +150,17 @@ export function fieldCache() {
       prior = { data: new WeakRef(scan.data), key, ...map };
     }
     op.field = prior.field;
-    if (id === 44) op.values.push(prior.alpha);
-    else op.gates = prior.gates;
+    if (id === 44) {
+      op.values.push(prior.alpha);
+      if (revision === 3 && (p.Angle || p.MapAxis)) {
+        const angle = p.Angle * (Math.PI / 180),
+          c = Math.cos(angle),
+          s = Math.sin(angle);
+        const x = +(p.MapAxis !== "Y"),
+          y = +(p.MapAxis !== "X");
+        op.values.push(c * x - s * y, s * x + c * y);
+      }
+    } else op.gates = prior.gates;
     op.mapHit = hit;
     return true;
   }

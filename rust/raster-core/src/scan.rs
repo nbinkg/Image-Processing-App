@@ -43,8 +43,13 @@ impl Image<'_> {
 // v2 uses the fractional alpha of the sampled, opaque texel (constant
 // across the field). v3 already incorporated alpha before map filtering.
 pub fn displace(d: &mut [u8], p: &[f64], field: &[u8]) -> bool {
-    let &[width, height, amount, alpha] = p else {
+    let (&[width, height, amount, alpha], axis) = p.split_at(4.min(p.len())) else {
         return false;
+    };
+    let (x, y) = match axis {
+        [] => (1., 1.),
+        &[x, y] if x.is_finite() && y.is_finite() => (x, y),
+        _ => return false,
     };
     let (w, h) = (width as usize, height as usize);
     if w == 0
@@ -64,8 +69,8 @@ pub fn displace(d: &mut [u8], p: &[f64], field: &[u8]) -> bool {
             *t = *t * alpha / 255.
         }
     }
-    let dx = width * 0.1 * amount;
-    let dy = height * 0.1 * amount;
+    let dx = x * width * 0.1 * amount;
+    let dy = y * height * 0.1 * amount;
     let saved = d.to_vec();
     let src = Image { w, h, d: &saved };
     let scale = width.min(height) / 8.;

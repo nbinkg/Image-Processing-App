@@ -1,5 +1,7 @@
 //! Straight RGBA8 operations. One rounding boundary per graph layer.
+pub mod batch;
 mod curves;
+pub mod disc;
 mod neighborhood;
 pub mod noise;
 pub mod ordered;
@@ -42,6 +44,16 @@ pub fn compile(id: u32, p: &[f64]) -> Option<Op> {
                 *byte = *v as u8;
             }
             Some(Op::Gradient(colors, p[0], p[1]))
+        }
+        100 if p.len() == 768
+            && p.iter()
+                .all(|v| (0.0..=255.0).contains(v) && v.fract() == 0.) =>
+        {
+            let mut table = Box::new([0; 768]);
+            for (out, x) in table.iter_mut().zip(p) {
+                *out = *x as u8;
+            }
+            Some(Op::Table(table))
         }
         2 => Some(Op::Table(curves::table(p)?)),
         // The host supplies cos, sin/sqrt(3) using the same libm as the UI.

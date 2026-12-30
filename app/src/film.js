@@ -23,7 +23,7 @@ export const stocks = {
   "Raster Silver": [12, 27, 48, 123, 198, 235, 252, 0.03, -2, 4],
 };
 const tables = new Map();
-export function filmChannel(p, y, v, k) {
+export function filmTable(p) {
   const profile = stocks[p.Stock];
   let lut = tables.get(profile);
   if (!lut) {
@@ -38,6 +38,10 @@ export function filmChannel(p, y, v, k) {
     });
     tables.set(profile, lut);
   }
+  return lut;
+}
+export function filmChannel(p, y, v, k) {
+  const lut = filmTable(p), profile = stocks[p.Stock];
   const t = y / 255,
     temperature = (1 - t) * profile[8] + t * profile[9];
   const tone = 128 + (lut[Math.round(y)] - 128) * p.Contrast;

@@ -23,6 +23,13 @@ pub fn cpu(data: &mut [u8], chain: &[f64], field: &[u8], gates: &[u8]) -> Result
         let n = header[1] as usize;
         rest = &rest[2..];
         let (args, next) = rest.split_at_checked(n).ok_or("descriptor length")?;
+        if header[0] >= 200. {
+            if !raster_core::batch::apply(header[0] as u32 - 200, data, args) {
+                return Err("invalid batch descriptor".into());
+            }
+            rest = next;
+            continue;
+        }
         if header[0] == 30. {
             let op =
                 raster_core::ordered::Ordered::parse(args).ok_or("invalid dither descriptor")?;
@@ -236,6 +243,10 @@ impl Device {
         }
         gl.active_texture(Gl::TEXTURE1);
         let (shader, format, rows) = match (id, revision) {
+            (247, 1) if p.len() == 5 && p[2] >= 1. && (0.0..=100.0).contains(&p[3]) => {
+                (include_str!("cubify.glsl"), Gl::R8UI, 0)
+            }
+            (233, 1) => (include_str!("cell.glsl"), Gl::R8UI, 1025),
             (30, 5) if p.starts_with(&[self.width as f64, self.height as f64]) => {
                 (include_str!("ordered.glsl"), Gl::RGBA32I, 385)
             }
@@ -248,7 +259,7 @@ impl Device {
             (11, 2) if p.starts_with(&[0., 1.]) => (GRADIENT, Gl::RGBA32I, 4),
             (14, 2) => (MONO, Gl::RGBA32I, 6),
             (7, 2) if p.get(5) == Some(&1.) => (include_str!("levels.glsl"), Gl::R8UI, 1021),
-            (2, 2) | (3, 1) | (7, 2) | (5, 2) => (TABLE, Gl::R8UI, 3),
+            (100, 1) | (2, 2) | (3, 1) | (7, 2) | (5, 2) => (TABLE, Gl::R8UI, 3),
             (6, 1) if p.iter().all(|v| *v == 0. || v.abs() >= 1. / 128.) => {
                 (MATRIX, Gl::RGBA32I, 12)
             }
@@ -272,8 +283,31 @@ impl Device {
         let pass = self.passes.get_mut(&key).unwrap();
         gl.use_program(Some(&pass.program));
         gl.bind_texture(TEX, pass.lookup.as_ref());
+        if id == 247 && pass.last != p {
+            for (name, value) in ["scale", "strength", "seed"].iter().zip(&p[2..]) {
+                let loc = gl
+                    .get_uniform_location(&pass.program, name)
+                    .ok_or("cubify uniform")?;
+                gl.uniform1i(Some(&loc), *value as i32);
+            }
+            pass.last = p.to_vec();
+            changed |= 2;
+        }
         if rows != 0 && (pass.last != p || p.is_empty()) {
-            if id == 30 {
+            if id == 233 {
+                let t = raster_core::batch::pixel_table(p).ok_or("invalid cell")?;
+                gl.tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_u8_array(
+                    TEX,
+                    0,
+                    0,
+                    0,
+                    256,
+                    (t.len() / 256) as i32,
+                    Gl::RED_INTEGER,
+                    Gl::UNSIGNED_BYTE,
+                    Some(&t),
+                )?;
+            } else if id == 30 {
                 let op = raster_core::ordered::Ordered::parse(p).ok_or("invalid ordered params")?;
                 let v = op.gpu_table();
                 let a = Int32Array::from(&v[..]);
@@ -380,4 +414,40 @@ impl Drop for Device {
         }
         self.gl.delete_framebuffer(Some(&self.fbo));
     }
+}
+
+#[wasm_bindgen]
+pub fn composite(
+    data: &mut [u8],
+    top: &[u8],
+    mask: &[f64],
+    opacity: f64,
+    mode: u32,
+    overlay: bool,
+) -> bool {
+    raster_core::batch::composite(data, top, mask, opacity, mode, overlay)
+}
+
+#[wasm_bindgen]
+pub fn stock(data: &mut [u8], texels: &[f64], settings: &[f64], matte: bool) -> bool {
+    raster_core::batch::stock(data, texels, settings, matte)
+}
+
+#[wasm_bindgen]
+pub fn disc(
+    data: &mut [u8],
+    field: &[u8],
+    settings: &[f64],
+    progress: Option<js_sys::Function>,
+) -> bool {
+    raster_core::disc::render(data, field, settings, |y| {
+        if let Some(f) = &progress {
+            let _ = f.call1(&JsValue::NULL, &JsValue::from_f64(y as f64));
+        }
+    })
+}
+
+#[wasm_bindgen]
+pub fn paper(data: &mut [u8], field: &[f64], settings: &[f64]) -> bool {
+    raster_core::batch::paper(data, field, settings)
 }

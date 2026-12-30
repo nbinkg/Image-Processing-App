@@ -310,3 +310,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP183 · QA_PENDING
 
 [Scoped results](../../qa/v101/capture183.md). Real web/offline downloads matched in 14 pairs. 44 consumer slots and protected graphs preserve saved RGBA, including the 89 stock bindings checked for membership and identity. Fresh pixel differences on the three small fixtures were confined to Line Halftone and Cotton Halftone. Adaptive 8 changes the CAP182 portrait palette on its original 432×576 input. No change to Risograph. Fine-screen tone, default Grid Split placement and remaining Dither boundary cases need review.
+
+## CAP184 · QA_PENDING
+
+[Measured backend coverage](../../qa/v101/capture184.md). Opt-in auto selects WebGL2, WASM, then JS. M3 Max Chrome Worker matched all 144 preset graphs on the measured fixture. 158 GPU, 479 WASM and 142 JS operator calls. Frozen CAP183 reopen comparison passed 145 cases. Verified 89 texture bindings, context loss recovery and 10 paired web/offline PNG downloads on the final build. CI 90 Dither dispatch reproduced and corrected locally. Hosted candidate and full release gate pending. JS remains default.

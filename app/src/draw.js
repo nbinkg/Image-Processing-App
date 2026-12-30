@@ -309,12 +309,8 @@ export function orderedParameters(p, w, h) {
   };
 }
 
-export function bitmap(id, d, w, h, p, onPalette) {
-  let o = d.slice(),
-    n = p.Scale,
-    colors =
-      id === 26
-        ? (p.Mode === "Double Hi-Res"
+export function retroPalette(p) {
+  return (p.Mode === "Double Hi-Res"
             ? [
                 "#000000",
                 "#992050",
@@ -343,8 +339,20 @@ export function bitmap(id, d, w, h, p, onPalette) {
                   "#fffbf0",
                 ]
               : ["#031c0b", "#74ff90"]
-          ).map(rgb)
-        : null;
+          ).map(rgb);
+}
+export function retroTile(p){
+  return Array.from({length:64},(_,i)=>{
+    const u=i%8,v=i>>3;
+    const rank=bayer[(u%4)+4*(v%4)];
+    if(p.Pattern==="Weave")return (rank*4+2*((u>>2)%2)+((v>>2)%2)+.5)/64;
+    return tiles[p.Pattern]?.[i]??(rank+.5)/16;
+  });
+}
+export function bitmap(id, d, w, h, p, onPalette) {
+  let o = d.slice(),
+    n = p.Scale,
+    colors = id === 26 ? retroPalette(p) : null;
   let palette, a, b;
   if (id === 30) {
     ({ palette, a, b } = resolvePalette(p, d, w, h));
@@ -1066,4 +1074,30 @@ export function threshold(pattern, x, y, q) {
     default:
       return printSampler(pattern)?.(x, y) ?? ((x + y) % 4) * 0.25 + 0.125;
   }
+}
+
+// CAP184. Host resolves the palette from the actual prefix and supplies
+// the same transfer/periodic coefficients as bitmap(), never a rendered field.
+export function cellParameters(p, data, w, h) {
+  if (!p.dither5 || ![1,2,4,8].includes(p.Scale) || p.Raster43) return null;
+  const metric=["RGB","Perceptual","OKLab"].indexOf(p.Distance);
+  if(metric<0) return null;
+  let palette;
+  if(p.Palette.startsWith("Adaptive")){
+    if(!data) return null; // force segment boundary before adaptive analysis
+    const r=resolvePalette(p,data,w,h);
+    palette=paletteHex(p,r.palette,r.a,r.b);
+  } else palette=staticPalette(p);
+  const kind=["Random","XOR 256","Oblique 256"].indexOf(p.Pattern);
+  const calibrated=calibratedSampler(p.Pattern);
+  const screen=calibrated||printSampler(p.Pattern);
+  if(kind<0 && !screen && !["Checker","Bayer","Bayer 8","Bayer 16","Staggered dots"].includes(p.Pattern)) return null;
+  const phase=Array.from({length:256},(_,i)=>{
+    const u=i%16,v=i>>4,q=(bayer[(u%4)+4*(v%4)]+.5)/16;
+    return screen?screen(u,v):screenValue(p.Pattern,u,v,q,p.Seed);
+  });
+  const values=[w,h,p.Scale,p.Seed,p.Strength,metric,+!!p.boundedDither,+!!calibrated,kind,
+    ...quarterGamma(p),...phase,...palette.flatMap(rgb)];
+  if(!palette.length||!values.every(Number.isFinite))return null;
+  return {values,palette,code:230,variant:"cells",wasmOnly:true};
 }

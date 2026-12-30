@@ -46,8 +46,8 @@ export function transfers(paths) {
 
 // Use the real stock-loading Worker so browser and JS share the decoder,
 // canvas and fonts, even for graphs that include text or bitmap scans.
-export async function workerUnion(page, refs) {
-  const rows = await page.evaluate(async (refs) => {
+export async function workerUnion(page, refs, backends=["js","wasm","webgl2"]) {
+  const rows = await page.evaluate(async ({refs,backends}) => {
     const { catalog } = await import("/src/recipes.js");
     const { graph, pack, unpack } = await import("/src/graph.js");
     const { scanKeys, resolveStock } = await import("/src/mixStock.js");
@@ -70,7 +70,7 @@ export async function workerUnion(page, refs) {
     ctx.putImageData(input, 0, 0);
     const source = { name: "union.png", data: canvas.toDataURL() };
     const out = { input: await digest(input.data), rows: [] };
-    for (const backend of ["js", "wasm", "webgl2"]) {
+    for (const backend of backends) {
       const worker = new Worker("/src/worker.js", { type: "module" });
       try {
         for (const [i, ref] of refs.entries()) {
@@ -109,15 +109,18 @@ export async function workerUnion(page, refs) {
       }
     }
     return out;
-  }, refs);
+  }, {refs,backends});
   for (const row of rows.rows)
-    for (const backend of ["js", "wasm", "webgl2"]) {
-      transfers(row[backend]);
+    for (const backend of backends) {
+      if (backend==="cpu184"||backend==="auto") {
+        assert.ok(!row[backend].some(x=>x.backend==="fallback"),row.ref+JSON.stringify(row[backend]));
+        transfers(row[backend].filter(x=>x.backend==="WebGL2"));
+      } else transfers(row[backend]);
       row[backend] = chains(row[backend]);
     }
   for (const name of ["WASM", "WebGL2"])
     assert.ok(
-      rows.rows.some((r) => r.webgl2.some((x) => x.startsWith(name + ":"))),
+      rows.rows.some((r) => r[backends.at(-1)].some((x) => x.startsWith(name + ":"))),
     );
   return rows;
 }

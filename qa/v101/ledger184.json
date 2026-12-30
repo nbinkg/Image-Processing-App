@@ -1,0 +1,1398 @@
+{
+  "cap": 184,
+  "baseline": "8b3a00eeb1f9a6d36c627f595ee0f4af9cb72031",
+  "baselineHTML": "892bf4564b508d1027726bf1baff96c1cff43b844fcd956b691dd0502ac8b8bf",
+  "status": "QA_PENDING",
+  "default": "JS",
+  "optIn": [
+    "auto",
+    "cpu184"
+  ],
+  "nativeCaptures": 0,
+  "nativeParity": "NOT_REASSESSED",
+  "ci": "90 failed baseline Dither dispatch. Local wasm156 route passed. No hosted candidate.",
+  "locks": {
+    "first": {
+      "bytes": 4767,
+      "sha256": "bd8097fbf381f068c0b6f9a95bbf41520e6180a9715856ac572984f8d67ca2c6"
+    },
+    "final": {
+      "bytes": 4977,
+      "sha256": "fedd84ad8c7dbd7bd5ca2b18d3bc1081d90a874eb7f0d7f38775dbde9a45e4d9"
+    },
+    "source": {
+      "bytes": 6208,
+      "sha256": "0030da4a0010a9609bd2e8c32be00a3365d637bd1501a6db732f5078903cef08"
+    }
+  },
+  "artifacts": {
+    "offline": {
+      "bytes": 98251067,
+      "sha256": "112ae01b9249e29df834d52d548db9ab87052e8d12d1bc1df8c891763b0ffd33"
+    },
+    "web": {
+      "index.html": {
+        "bytes": 7779,
+        "sha256": "f284e76fdefcc4e1279c7e19d6030250bb2b2a8b23c39974ed0611184178ab62"
+      },
+      "assets/index-DVlQ2o6u.js": {
+        "bytes": 86591941,
+        "sha256": "6a70efc38dbf55e97edc0c2afb344f862802e03855bb0ae9decad84554e771d9"
+      },
+      "assets/index-yl_JEVMM.css": {
+        "bytes": 20602,
+        "sha256": "fda4bcd8bf97d282fd3e46f6190bc1527c32974211a3ed583bc879cc85f2fa54"
+      },
+      "assets/worker-B4XZisQk.js": {
+        "bytes": 4084462,
+        "sha256": "42f010f9e0fc62e02065119cbeb8a14de0b922fc816ca27b6599c7be0bdafde8"
+      }
+    },
+    "wasm": {
+      "bytes": 170852,
+      "sha256": "1f33e5821a684a836091dfc7514a856317ba327a8bb5033c18fa5bb4e2924a9e"
+    }
+  },
+  "coverage": {
+    "calls": {
+      "total": 779,
+      "webgl2": 158,
+      "wasm": 479,
+      "js": 142
+    },
+    "idsObserved": 71,
+    "idsAccelerated": 53,
+    "idsGPU": 14,
+    "idsWASM": 44,
+    "withGPU": 88,
+    "segments": 130,
+    "withJS": 91,
+    "onlyJS": 9
+  },
+  "scope": "Chrome Worker 88x67. JS reference CPU stage count minus observed GPU and residual CPU stages gives WASM operator calls, excluding auxiliary wrapper passes. Incremental union, first snapshot plus affected final delta.",
+  "ops": [
+    {
+      "id": 0,
+      "name": "Color grading",
+      "total": 25,
+      "webgl2": 0,
+      "wasm": 25,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 1,
+      "name": "Hue curves",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 2,
+      "name": "Curves",
+      "total": 103,
+      "webgl2": 65,
+      "wasm": 34,
+      "js": 4,
+      "status": "MIXED"
+    },
+    {
+      "id": 3,
+      "name": "Exposure",
+      "total": 9,
+      "webgl2": 7,
+      "wasm": 0,
+      "js": 2,
+      "status": "MIXED"
+    },
+    {
+      "id": 4,
+      "name": "Hue/saturation",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 5,
+      "name": "Color balance",
+      "total": 2,
+      "webgl2": 2,
+      "wasm": 0,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 6,
+      "name": "Color matrix",
+      "total": 2,
+      "webgl2": 2,
+      "wasm": 0,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 7,
+      "name": "Levels",
+      "total": 24,
+      "webgl2": 24,
+      "wasm": 0,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 8,
+      "name": "RGB Gain",
+      "total": 4,
+      "webgl2": 4,
+      "wasm": 0,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 9,
+      "name": "Color temperature",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 10,
+      "name": "Contrast",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 11,
+      "name": "Gradient map",
+      "total": 20,
+      "webgl2": 19,
+      "wasm": 1,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 12,
+      "name": "Thermal",
+      "total": 5,
+      "webgl2": 0,
+      "wasm": 5,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 13,
+      "name": "Threshold",
+      "total": 11,
+      "webgl2": 0,
+      "wasm": 11,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 14,
+      "name": "Monochrome",
+      "total": 20,
+      "webgl2": 19,
+      "wasm": 0,
+      "js": 1,
+      "status": "MIXED"
+    },
+    {
+      "id": 15,
+      "name": "Duotone",
+      "total": 5,
+      "webgl2": 5,
+      "wasm": 0,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 16,
+      "name": "Instant Film",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 17,
+      "name": "Infrared Film",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 18,
+      "name": "Classic Film",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 19,
+      "name": "Halation",
+      "total": 7,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 7,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 20,
+      "name": "Film Grain",
+      "total": 21,
+      "webgl2": 0,
+      "wasm": 1,
+      "js": 20,
+      "status": "MIXED"
+    },
+    {
+      "id": 21,
+      "name": "Black & White",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 22,
+      "name": "Vintage Film",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 0,
+      "status": "NOT_EXERCISED"
+    },
+    {
+      "id": 23,
+      "name": "Star glow",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 24,
+      "name": "Bloom",
+      "total": 15,
+      "webgl2": 0,
+      "wasm": 15,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 25,
+      "name": "Vignette",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 6,
+      "js": 3,
+      "status": "MIXED"
+    },
+    {
+      "id": 26,
+      "name": "Apple II",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 0,
+      "status": "NOT_EXERCISED"
+    },
+    {
+      "id": 27,
+      "name": "MacPaint",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 28,
+      "name": "VHS",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 29,
+      "name": "ASCII",
+      "total": 7,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 7,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 30,
+      "name": "Dither",
+      "total": 16,
+      "webgl2": 1,
+      "wasm": 12,
+      "js": 3,
+      "status": "MIXED"
+    },
+    {
+      "id": 31,
+      "name": "CRT screen",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 32,
+      "name": "NTSC",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 33,
+      "name": "LED screen",
+      "total": 3,
+      "webgl2": 3,
+      "wasm": 0,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 34,
+      "name": "Pixel sort",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 1,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 35,
+      "name": "Grid split",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 6,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 36,
+      "name": "JPEG glitch",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 3,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 37,
+      "name": "Frame drop",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 0,
+      "status": "NOT_EXERCISED"
+    },
+    {
+      "id": 38,
+      "name": "Modulation",
+      "total": 4,
+      "webgl2": 0,
+      "wasm": 4,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 39,
+      "name": "Glitch",
+      "total": 6,
+      "webgl2": 0,
+      "wasm": 6,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 40,
+      "name": "RGB Shift",
+      "total": 10,
+      "webgl2": 0,
+      "wasm": 3,
+      "js": 7,
+      "status": "MIXED"
+    },
+    {
+      "id": 41,
+      "name": "Stripe",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 42,
+      "name": "Crystal prism",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 2,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 43,
+      "name": "Scatter",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 8,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 44,
+      "name": "Displacement",
+      "total": 14,
+      "webgl2": 0,
+      "wasm": 14,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 45,
+      "name": "Reeded glass",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 46,
+      "name": "Elastic grid",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 47,
+      "name": "Cubify",
+      "total": 4,
+      "webgl2": 4,
+      "wasm": 0,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 48,
+      "name": "Ripple",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 2,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 49,
+      "name": "Transform",
+      "total": 14,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 14,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 50,
+      "name": "Polar to rectangular",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 0,
+      "status": "NOT_EXERCISED"
+    },
+    {
+      "id": 51,
+      "name": "Pinch",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 1,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 52,
+      "name": "Perspective",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 1,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 53,
+      "name": "Swirl",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 0,
+      "status": "NOT_EXERCISED"
+    },
+    {
+      "id": 54,
+      "name": "Rectangular to polar",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 1,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 55,
+      "name": "Paper texture",
+      "total": 9,
+      "webgl2": 0,
+      "wasm": 9,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 56,
+      "name": "Bevel",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 2,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 57,
+      "name": "Paper cutout",
+      "total": 4,
+      "webgl2": 0,
+      "wasm": 4,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 58,
+      "name": "Risograph",
+      "total": 12,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 12,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 59,
+      "name": "Ink bleed",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 8,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 60,
+      "name": "Halftone screen",
+      "total": 8,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 8,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 61,
+      "name": "Paper scan",
+      "total": 31,
+      "webgl2": 0,
+      "wasm": 30,
+      "js": 1,
+      "status": "MIXED"
+    },
+    {
+      "id": 62,
+      "name": "Emboss",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 63,
+      "name": "Camera shake",
+      "total": 7,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 7,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 64,
+      "name": "Motion trails",
+      "total": 3,
+      "webgl2": 0,
+      "wasm": 3,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 65,
+      "name": "Texture Blur",
+      "total": 12,
+      "webgl2": 0,
+      "wasm": 12,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 66,
+      "name": "Depth of field",
+      "total": 5,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 5,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 67,
+      "name": "Circular blur",
+      "total": 4,
+      "webgl2": 0,
+      "wasm": 4,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 68,
+      "name": "Motion blur",
+      "total": 18,
+      "webgl2": 0,
+      "wasm": 18,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 69,
+      "name": "Radial blur",
+      "total": 0,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 0,
+      "status": "NOT_EXERCISED"
+    },
+    {
+      "id": 70,
+      "name": "Zoom blur",
+      "total": 1,
+      "webgl2": 0,
+      "wasm": 1,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 71,
+      "name": "Blur/sharp",
+      "total": 29,
+      "webgl2": 1,
+      "wasm": 28,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 72,
+      "name": "Gaussian blur",
+      "total": 63,
+      "webgl2": 0,
+      "wasm": 51,
+      "js": 12,
+      "status": "MIXED"
+    },
+    {
+      "id": 73,
+      "name": "Text",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 2,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 74,
+      "name": "Blob Tracker",
+      "total": 2,
+      "webgl2": 0,
+      "wasm": 0,
+      "js": 2,
+      "status": "JS_KERNEL_ONLY"
+    },
+    {
+      "id": 75,
+      "name": "Layer Mix",
+      "total": 63,
+      "webgl2": 2,
+      "wasm": 61,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    },
+    {
+      "id": 76,
+      "name": "Noise",
+      "total": 40,
+      "webgl2": 0,
+      "wasm": 40,
+      "js": 0,
+      "status": "ACCELERATED_OBSERVED_BRANCHES"
+    }
+  ],
+  "qa": {
+    "wasmComparisons": [
+      543,
+      276,
+      88
+    ],
+    "scoped": 14,
+    "rust": 10,
+    "hardware": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+    "contextLoss": true,
+    "chromeCases": 25,
+    "node": {
+      "size": [
+        53,
+        37
+      ],
+      "source": "2fc3e3a3c313b8d1f27095f9e3e1fc33d188fa647948d742463592e2768bd930",
+      "count": 145,
+      "firstMs": 20310.665042,
+      "deltaMs": 7124.149792,
+      "rgbaDigest": "8cd542993d7c3ca0d79ae3afd4d3b3736fac017189a2cf01e55493456378ff6a"
+    },
+    "worker": {
+      "count": 144,
+      "firstMs": 32261.648334,
+      "deltaMs": 10075.753625000001,
+      "deltaConsumers": [
+        "preset:chromatic light streaks",
+        "preset:polaroid transfer",
+        "preset:echo",
+        "preset:torn photo",
+        "preset:receipt scans",
+        "preset:receipt",
+        "preset:riso print",
+        "preset:grainy riso",
+        "preset:richter glitch",
+        "preset:y2k flash",
+        "preset:y2k ghost glow",
+        "preset:y2k street",
+        "preset:y2k summer",
+        "preset:teleshopping",
+        "preset:euphoria",
+        "preset:fight club",
+        "preset:kill bill",
+        "preset:twin peaks",
+        "preset:backrooms",
+        "preset:fallen angels",
+        "preset:night vision",
+        "preset:thermal scan",
+        "preset:twilight",
+        "preset:emulsion lift",
+        "preset:smudged scan",
+        "preset:old tape",
+        "preset:cyberpunk",
+        "preset:infrared pink",
+        "preset:acid dream",
+        "preset:washed green",
+        "preset:heatwave",
+        "preset:polaroid 600",
+        "preset:handheld portra",
+        "preset:kitsch",
+        "preset:old editorial",
+        "preset:hrungy light glow",
+        "preset:blue steel",
+        "preset:bad signal",
+        "preset:slow shutter",
+        "preset:star burst",
+        "preset:light streaks",
+        "preset:sepia",
+        "preset:icy tones",
+        "preset:motion blur shake",
+        "preset:ghosts",
+        "preset:kodak gold 200",
+        "preset:tv",
+        "preset:marathon",
+        "preset:modulation dither",
+        "preset:rgb hatch",
+        "preset:digital gobelen",
+        "preset:orb",
+        "preset:static grain",
+        "preset:dry brush"
+      ],
+      "rgbaDigest": "4fa79a64b804798d44c86373a54950995551fca9cdb689c0595c0608144a1c47",
+      "inputRGBA": "3e985ab114997b25794c57704b9e05bffb5c4c95eb181daafdb1d6b9adc4084c",
+      "size": [
+        88,
+        67
+      ]
+    },
+    "textures": {
+      "count": 89,
+      "rgbaDigest": "02fb738877db70687acc5474a297e9b3d11b8bb8931882a27639b8d303ef9017"
+    },
+    "downloads": {
+      "first": {
+        "webOfflinePairs": 10,
+        "details": [
+          {
+            "case": "Adaptive",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "d4287fe2e489ebe27f8b616276cae2ba4cd2d2ea3d420c898692e2c3061adc4c",
+            "graph": "6ec27a557d7298d000447b376d1e47e93076822f2fd52140fd284662bbe5950f",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:30"
+            ],
+            "cap183Pair": 0
+          },
+          {
+            "case": "Faded Copy",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "26a30a53d19aaff3a61d938d577106d0573037632129b8f427b4133109e3c277",
+            "graph": "2729708eae336eb97d481c8d67fb8874b69f0fb2247dc4e6459e36e656d51115",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:72",
+              "WASM:75",
+              "WASM:30",
+              "WASM:75"
+            ],
+            "cap183Pair": 5
+          },
+          {
+            "case": "Pastel",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "c5029abb53345ef049d65c0dc543a3483dc8232f0b9baae1fd242abcde7da343",
+            "graph": "0b42521eb8b2038b1ab8914a103bea9f6703a68f906e0d66e26a554d365e6a1a",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:65",
+              "WASM:75",
+              "WASM:75",
+              "WASM:71"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "Polaroid 600",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "b127f6f37479f71a7c2e35805ad31cef4437fadbe6a0be64f77ddd94da332cf4",
+            "graph": "08d0f5b6529eb7e37ddc44bacc342079255b6bd4fa0ff6d318d315441da8d38c",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "CPU:68",
+              "WASM:16",
+              "CPU:49",
+              "WASM:75"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "Teal and Peach",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "de600d69257e3da5ebec92528c0a6b2cbd08042e1b45f89b12fbf8754193d33d",
+            "graph": "afbcec622a5375d7774450b1bdd9fb67a64e924259a281f955f5266d185add32",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WebGL2:2",
+              "WASM:72",
+              "WebGL2:2",
+              "CPU:20",
+              "WASM:61"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "Gameboy Camera",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "57f5fdd4f9ce6449c7d619fd2bd3512d122ffbb0446b8327e9a7f196215955f8",
+            "graph": "aa53084a7c0d27de8b8c77cffb7d2fc18336b6ff507f2b8b484b1c34d3d584f0",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WebGL2:2/30"
+            ],
+            "cap183Pair": 6
+          },
+          {
+            "case": "Echo",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "4011d6c317cac7394eeabbcc6cfe9a2ba93e8b1dbfee432352eab1b8af2117a3",
+            "graph": "8f579a30aba741101691c49c98f6dd3ef9ddd66b6b58b70b2c5d350e679adf28",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:70",
+              "WASM:70.composite",
+              "WASM:76",
+              "WebGL2:2",
+              "WASM:61"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "mixed JS",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "6701c4137d547fcba58b95d778fe580423b284818ae2b2efe0c97420f5041fce",
+            "graph": "306c046ac6be9084a66c25ac4705f6aea23e18b52826cd8ee518105a2e09745a",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "CPU:5",
+              "CPU:8",
+              "CPU:33",
+              "CPU:47",
+              "CPU:40",
+              "CPU:13",
+              "CPU:30",
+              "CPU:15",
+              "CPU:6"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "mixed WASM",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "6701c4137d547fcba58b95d778fe580423b284818ae2b2efe0c97420f5041fce",
+            "graph": "306c046ac6be9084a66c25ac4705f6aea23e18b52826cd8ee518105a2e09745a",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:5/8/33/47/40/13/30/15",
+              "WASM:6"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "mixed auto",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "6701c4137d547fcba58b95d778fe580423b284818ae2b2efe0c97420f5041fce",
+            "graph": "306c046ac6be9084a66c25ac4705f6aea23e18b52826cd8ee518105a2e09745a",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WebGL2:5/8/33/47",
+              "WASM:40/13/30",
+              "WebGL2:15/6"
+            ],
+            "cap183Pair": null
+          }
+        ]
+      },
+      "final": {
+        "webOfflinePairs": 10,
+        "details": [
+          {
+            "case": "Adaptive",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "d4287fe2e489ebe27f8b616276cae2ba4cd2d2ea3d420c898692e2c3061adc4c",
+            "graph": "6ec27a557d7298d000447b376d1e47e93076822f2fd52140fd284662bbe5950f",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:30"
+            ],
+            "cap183Pair": 0
+          },
+          {
+            "case": "Fight Club",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6",
+            "graph": "28e2f78266e927fda57eb3193983a14cf41fcb9e2798f44c74ce084e99dccd5e",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "CPU:20",
+              "WASM:0/2"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "Torn Photo",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516",
+            "graph": "d4ee7e435fa042e180aa5cabfbda072b0202f226e90b1610d584247694aa4606",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:18/1",
+              "CPU:49",
+              "WebGL2:2",
+              "WASM:61",
+              "WASM:57"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "Chromatic light streaks",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "3e25cf570c2527b95dd3f1da378b6294d91f7f614cd7c71f1fb132ac34275413",
+            "graph": "b56d4473535f5776d26b8cfd413099c4616c047ad66e7daf93bcd1608c670566",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:40/23",
+              "WASM:68",
+              "WASM:68.composite",
+              "CPU:20",
+              "WASM:18"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "Y2K Flash",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "5e5c7bea64c17f817719f0d8d67ee11c180d8514f514b7820bb1ff593747e2b6",
+            "graph": "6652367b75a32cbe43f34204585567bc61873281dff89afbb984f4e32c8b29f8",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:0",
+              "CPU:19",
+              "WASM:24/25/1",
+              "CPU:20",
+              "CPU:72"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "Polaroid 600",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "b127f6f37479f71a7c2e35805ad31cef4437fadbe6a0be64f77ddd94da332cf4",
+            "graph": "08d0f5b6529eb7e37ddc44bacc342079255b6bd4fa0ff6d318d315441da8d38c",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:68/16",
+              "CPU:49",
+              "WASM:75"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "Echo",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "4011d6c317cac7394eeabbcc6cfe9a2ba93e8b1dbfee432352eab1b8af2117a3",
+            "graph": "8f579a30aba741101691c49c98f6dd3ef9ddd66b6b58b70b2c5d350e679adf28",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:70",
+              "WASM:70.composite",
+              "WASM:76",
+              "WebGL2:2",
+              "WASM:61"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "mixed JS",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3",
+            "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "CPU:5",
+              "CPU:8",
+              "CPU:0",
+              "CPU:1",
+              "CPU:23",
+              "CPU:25",
+              "CPU:68",
+              "CPU:15",
+              "CPU:6"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "mixed WASM",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3",
+            "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WASM:5/8/0/1/23/25/68/15",
+              "WASM:6"
+            ],
+            "cap183Pair": null
+          },
+          {
+            "case": "mixed auto",
+            "size": [
+              480,
+              640
+            ],
+            "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3",
+            "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+            "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+            "paths": [
+              "WebGL2:5/8",
+              "WASM:0/1/23/25/68",
+              "WebGL2:15/6"
+            ],
+            "cap183Pair": null
+          }
+        ]
+      }
+    },
+    "noWebGL2": {
+      "environment": "Node",
+      "baseline": "8b3a00eeb1f9a6d36c627f595ee0f4af9cb72031",
+      "rows": 8,
+      "elapsedSeconds": 1.37,
+      "method": "WASM on opaque, JS kernels with WASM group compositing on transparent"
+    },
+    "rustScope": "first freeze. Later kernels compiled to WASM and checked by decoded byte equality.",
+    "webBuildScope": "first and final paired downloads, SHA checked locally. Benchmark uses first snapshot.",
+    "finalDelta": "54 Node graphs and 54 browser graphs rechecked. Both match their original digests."
+  },
+  "benchmarkScope": "M3 Max 1920x1080 uncached first snapshot. First call after parity check then 5 samples per path, render only.",
+  "benchmark": [
+    {
+      "name": "table-cell",
+      "backend": "js",
+      "first": 1079.4000000059605,
+      "p50": 1052.8000000044703,
+      "p95": 1084.5,
+      "times": [
+        1013.6000000014901,
+        1038.8999999985099,
+        1052.8000000044703,
+        1079.1999999955297,
+        1084.5
+      ],
+      "segments": [
+        [
+          "CPU",
+          8
+        ],
+        [
+          "CPU",
+          33
+        ],
+        [
+          "CPU",
+          47
+        ],
+        [
+          "CPU",
+          15
+        ]
+      ],
+      "transferBytes": 0
+    },
+    {
+      "name": "table-cell",
+      "backend": "cpu184",
+      "first": 44.599999994039536,
+      "p50": 35.399999998509884,
+      "p95": 36.19999999552965,
+      "times": [
+        35,
+        35,
+        35.399999998509884,
+        35.400000005960464,
+        36.19999999552965
+      ],
+      "segments": [
+        [
+          "WASM",
+          "8/33/47/15"
+        ]
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "table-cell",
+      "backend": "auto",
+      "first": 16.600000001490116,
+      "p50": 9.5,
+      "p95": 10.300000004470348,
+      "times": [
+        9.199999995529652,
+        9.5,
+        9.5,
+        10,
+        10.300000004470348
+      ],
+      "segments": [
+        [
+          "WebGL2",
+          "8/33/47/15"
+        ]
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "spatial",
+      "backend": "js",
+      "first": 598.1000000014901,
+      "p50": 593.7999999970198,
+      "p95": 608.5,
+      "times": [
+        591.4000000059605,
+        592.8999999985099,
+        593.7999999970198,
+        605.5,
+        608.5
+      ],
+      "segments": [
+        [
+          "CPU",
+          40
+        ],
+        [
+          "CPU",
+          28
+        ],
+        [
+          "CPU",
+          13
+        ]
+      ],
+      "transferBytes": 0
+    },
+    {
+      "name": "spatial",
+      "backend": "cpu184",
+      "first": 238,
+      "p50": 240.70000000298023,
+      "p95": 241.69999999552965,
+      "times": [
+        237.60000000149012,
+        239.79999999701977,
+        240.70000000298023,
+        241,
+        241.69999999552965
+      ],
+      "segments": [
+        [
+          "WASM",
+          "40/28/13"
+        ]
+      ],
+      "transferBytes": 16588800
+    },
+    {
+      "name": "spatial",
+      "backend": "auto",
+      "first": 240,
+      "p50": 240.70000000298023,
+      "p95": 242.10000000149012,
+      "times": [
+        237.69999999552965,
+        239.60000000149012,
+        240.70000000298023,
+        241.09999999403954,
+        242.10000000149012
+      ],
+      "segments": [
+        [
+          "WASM",
+          "40/28/13"
+        ]
+      ],
+      "transferBytes": 16588800
+    }
+  ],
+  "timingsSeconds": {
+    "build": [
+      8.88,
+      7.782
+    ],
+    "rustFirst": 1.384,
+    "wasm156First": 2.644,
+    "scopedNode": 3.802,
+    "additional": [
+      1.681,
+      0.708
+    ],
+    "saved": [
+      23.943,
+      10.935
+    ],
+    "chrome": [
+      52.115,
+      11.119
+    ],
+    "browserExportsFirstIntervalsMs": [
+      33907.091083,
+      8191.820792,
+      46874.680041
+    ],
+    "browserExportsFinalMs": 61179.690042
+  }
+}

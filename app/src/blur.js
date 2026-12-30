@@ -325,6 +325,17 @@ const light = Float32Array.from({ length: 4081 }, (_, i) =>
 );
 const encoded = (l) =>
   255 * (l <= 0.0031308 ? 12.92 * l : 1.055 * l ** (1 / 2.4) - 0.055);
+export function discSettings(w,h,p) {
+  const taps=p.spiralDisc?spiralDisc():[...disk(48),...disk(96),...disk(256)];
+  const basis=p.heightTravel?h*100/720:Math.hypot(w,h)*.1;
+  const strength=30*p.HighlightBoost;
+  const gain=p.channelHighlights&&strength>0?Float64Array.from(light,x=>{
+    const x2=x*x,x4=x2*x2;
+    return 1+strength*x4*x4*x;
+  }):[];
+  return new Float64Array([w,h,(p.Radius||basis)*p.Strength,p.textureInfluence,p.HighlightBoost,
+    +!!gain.length,...light,...gain,...taps]);
+}
 function textureDisc(d, w, h, p, assets, progress) {
   const field = scanMap(w, h, p, assets);
   if (!p.Strength) return d;
@@ -652,6 +663,71 @@ function lensDisc(d,w,h,p,progress) {
   return out;
 }
 
+function sweepOffsets(id,p,a) {
+  const steps =
+    id === 23
+      ? p.Rays * p.SampleDensity
+      : id === 64
+        ? p.Copies
+        : id === 67
+          ? p.Repetitions
+          : id === 69 || id === 70
+            ? p.Samples
+            : 17;
+  return Array.from({ length: steps }, (_, j) => {
+    let phi =
+      id === 23
+        ? a + (Math.floor(j / p.SampleDensity) * Math.PI * 2) / p.Rays
+        : id === 67
+          ? (j * 6.283) / steps
+          : a;
+    let n =
+      id === 23
+        ? (((j % p.SampleDensity) + 1) / p.SampleDensity) *
+          (Math.floor(j / p.SampleDensity) % 2 ? p.AlternateLength : 1)
+        : id === 64
+          ? j + 1
+          : id === 67
+            ? 1
+            : j / Math.max(1, steps - 1) -
+              (id === 68 && !p.BothDirections ? 0 : 0.5);
+    return [
+      Math.cos(phi) * n * (p.Length ?? 1),
+      Math.sin(phi) * n * (p.Length ?? 1),
+      Math.cos(n * a),
+      Math.sin(n * a),
+    ];
+  });
+}
+
+export function starTaps(p, offsets = sweepOffsets(23,p,p.Angle*rad)) {
+    const tint=rgb(p.Color || p.Tint || "#ffffff");
+    const end=p.EndTint && rgb(p.EndTint);
+    const colorRamp=p.Stops?.length ? gradient(p.Stops) : null;
+    return offsets.map(([dx, dy], j) => {
+      const t = (j % p.SampleDensity) / p.SampleDensity,
+        phase = clamp(t + p.GradientShift);
+      const color = [0, 1, 2].map((k) =>
+        !p.Colorize
+          ? 255
+          : colorRamp
+            ? colorRamp(phase, k)
+            : end
+              ? mix(tint[k], end[k], phase)
+              : tint[k],
+      );
+      return {
+        dx,
+        dy,
+        color:
+          p.ColorAmount === 1 || p.ColorAmount == null
+            ? color
+            : color.map((v) => mix(255, v, p.ColorAmount)),
+        weight: (p.Intensity * (1 - t) ** p.Falloff) / p.SampleDensity,
+      };
+    });
+}
+
 export function blur(id, d, w, h, p, base, assets, blend, progress) {
   if (id === 66 && p.irisBlur) return lensDisc(d,w,h,p,progress);
   if (id === 71 && p.signedSoften) {
@@ -819,41 +895,8 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
     at = (x, y) =>
       4 * (clamp(Math.round(y), h - 1) * w + clamp(Math.round(x), w - 1));
   const end = p.EndTint && rgb(p.EndTint);
-  const colorRamp = p.Stops?.length ? gradient(p.Stops) : null;
-  const steps =
-    id === 23
-      ? p.Rays * p.SampleDensity
-      : id === 64
-        ? p.Copies
-        : id === 67
-          ? p.Repetitions
-          : id === 69 || id === 70
-            ? p.Samples
-            : 17;
-  const offsets = Array.from({ length: steps }, (_, j) => {
-    let phi =
-      id === 23
-        ? a + (Math.floor(j / p.SampleDensity) * Math.PI * 2) / p.Rays
-        : id === 67
-          ? (j * 6.283) / steps
-          : a;
-    let n =
-      id === 23
-        ? (((j % p.SampleDensity) + 1) / p.SampleDensity) *
-          (Math.floor(j / p.SampleDensity) % 2 ? p.AlternateLength : 1)
-        : id === 64
-          ? j + 1
-          : id === 67
-            ? 1
-            : j / Math.max(1, steps - 1) -
-              (id === 68 && !p.BothDirections ? 0 : 0.5);
-    return [
-      Math.cos(phi) * n * (p.Length ?? 1),
-      Math.sin(phi) * n * (p.Length ?? 1),
-      Math.cos(n * a),
-      Math.sin(n * a),
-    ];
-  });
+  const offsets = sweepOffsets(id,p,a);
+  const steps = offsets.length;
   if (id === 23) {
     if (!p.Intensity) return o;
     // Precompute without rounding fractional offsets before subtracting
@@ -866,28 +909,7 @@ export function blur(id, d, w, h, p, base, assets, blend, progress) {
       if (f) any = true;
     }
     if (!any) return o;
-    const taps = offsets.map(([dx, dy], j) => {
-      const t = (j % p.SampleDensity) / p.SampleDensity,
-        phase = clamp(t + p.GradientShift);
-      const color = [0, 1, 2].map((k) =>
-        !p.Colorize
-          ? 255
-          : colorRamp
-            ? colorRamp(phase, k)
-            : end
-              ? mix(tint[k], end[k], phase)
-              : tint[k],
-      );
-      return {
-        dx,
-        dy,
-        color:
-          p.ColorAmount === 1 || p.ColorAmount == null
-            ? color
-            : color.map((v) => mix(255, v, p.ColorAmount)),
-        weight: (p.Intensity * (1 - t) ** p.Falloff) / p.SampleDensity,
-      };
-    });
+    const taps = starTaps(p,offsets);
     // Reuse exact rounded columns across rows, with a 16 MiB scratch cap.
     // Stay well away from half-pixel ties on purely vertical streaks.
     const vertical = taps.every((t) => Math.abs(t.dx) < 0.25);

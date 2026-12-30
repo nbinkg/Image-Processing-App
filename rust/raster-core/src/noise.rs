@@ -1,13 +1,13 @@
 //! Noise v4. Only the small transfer tables and normalized f64 taps come
 //! from JS. Ring buffers keep scratch proportional to width, not area.
 #[inline]
-fn scramble(mut a: u32) -> u32 {
+pub(crate) fn scramble(mut a: u32) -> u32 {
     a = (a ^ (a >> 16)).wrapping_mul(0x7feb352d);
     a = (a ^ (a >> 15)).wrapping_mul(0x846ca68b);
     a ^ (a >> 16)
 }
 #[inline]
-fn row_hash(y: i32, seed: u32) -> u32 {
+pub(crate) fn row_hash(y: i32, seed: u32) -> u32 {
     (y as u32).wrapping_mul(3812015801) ^ seed.wrapping_add(1).wrapping_mul(2798796415)
 }
 struct Field {
