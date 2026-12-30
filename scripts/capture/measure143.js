@@ -83,9 +83,12 @@ for (const key of [
   "panels",
 ])
   assert.deepEqual(m[key], prev[key]);
-const node = resolveFactory("preset:faded copy").node,
+// Replay the historical v5 graph, independently of current factory upgrades.
+const node = structuredClone(resolveFactory("preset:faded copy").node),
+
   op = node.layers[2],
   p = op.params;
+op.operatorVersion = 5;
 assert.deepEqual(
   node.layers.map((l) => l.id),
   [72, 75, 30, 75],

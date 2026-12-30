@@ -184,7 +184,7 @@ test("six- versus three-blade response is off-focus, with fixed focal center", (
       Radius: 0.12,
       Feather: 0.05,
       Strength: 5,
-    });
+    }, { operatorVersion: undefined }); // v5 pixel-radius pupil
   const a = blur(3),
     b = blur(6);
   assert.notDeepEqual(a, b);

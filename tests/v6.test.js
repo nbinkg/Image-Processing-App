@@ -118,7 +118,7 @@ test("narrow DOF ring changes far impulse", () => {
   let a = src((x, y) => [x === 3 && y === 16 ? 255 : 0, 0, 0, 255], 64, 32);
   for (let Catadioptric of [0.94, 0.95])
     assert.ok(
-      fx(a, 66, { Strength: 4, Blades: 6, Catadioptric })[4 * (3 + 16 * 64)] <
+      fx(a, 66, { Strength: 4, Blades: 6, Catadioptric }, {operatorVersion:undefined})[4 * (3 + 16 * 64)] <
         240,
     );
 });

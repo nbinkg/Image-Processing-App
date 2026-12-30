@@ -590,6 +590,7 @@ export function render(
         ctx.gpu &&
         !l.layers &&
         [35, 66].includes(l.id) &&
+        !(l.id === 66 && operatorFlags(l)?.irisBlur) &&
         ctx.gpu(safe, w, h, l.params, l.id);
       let top = l.layers
         ? compose(l.layers, d, ref + ".", oldPrefix)

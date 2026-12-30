@@ -54,7 +54,7 @@ export function supports(
   if (
     ratio === 1 &&
     id === 30 &&
-    revision === 5 &&
+    (revision === 5 || revision === 6) &&
     operatorFlags(l)?.dither5 &&
     p.Palette === "Custom" &&
     p.Colors === 4 &&
@@ -71,7 +71,7 @@ export function supports(
     const budget = 16 * width * height + orderedWorkingSet + 1024 * 1024;
     return {
       id,
-      revision,
+      revision: 5, // CAP181 changes only clustered print. Bayer keeps the v5 ABI.
       variant: "ordered4",
       ...orderedParameters(p, width, height),
       budget,

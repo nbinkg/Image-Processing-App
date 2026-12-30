@@ -17,6 +17,7 @@ import {
   defaults,
   specs,
   priorCameraDefaults,
+  priorLensDefaults, priorLensControls, priorGridDefaults, priorGridControls,
   priorBalanceDefaults,
   priorDuotoneDefaults,
   priorTemperatureDefaults,
@@ -142,8 +143,8 @@ const revisions = {
   },
   25: { standard: 2, readable: [2], feature: () => "linearVignette" },
   30: {
-    standard: 5,
-    readable: [2, 3, 4, 5],
+    standard: 6,
+    readable: [2, 3, 4, 5, 6],
     preMarker: true,
     feature: (v, p) =>
       v >= 4
@@ -199,6 +200,8 @@ const revisions = {
   },
   40: { standard: 2, readable: [2], feature: () => "axisStretch" },
   49: { readable: [2, 3] },
+  35: { standard: 2, readable: [2], feature: () => "tileSpace" },
+  66: { standard: 2, readable: [2], feature: () => "irisBlur" },
   52: { standard: 2, readable: [2], feature: () => "cameraPlane" },
   65: { readable: [2, 3, 4, 5, 6] },
   44: {
@@ -230,8 +233,9 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
+  if (id === 30 && wrapper.archived) return { operatorVersion: 5 };
   if (id === 13 && wrapper.archived) return { operatorVersion: 2 };
-  if (wrapper.archived && [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 14, 15, 25, 40, 52, 71, 72].includes(id)) return {};
+  if (wrapper.archived && [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 14, 15, 25, 35, 40, 52, 66, 71, 72].includes(id)) return {};
   if (id === 49 && wrapper.archived && params?.Sampling === "Bilinear")
     return { operatorVersion: wrapper.operatorVersion ?? 3 };
   if (
@@ -327,7 +331,7 @@ export function operatorFlags({
   // Preserve historical precedence even for such mixed nodes.
   if (legacy9 || legacy10) return { legacy9, legacy10: true, legacy11: true };
   if (id === 20 && !archived) return null;
-  if (archived && [0, 1, 3, 4, 5, 8, 9, 10, 12, 14, 15, 25, 40, 52, 58, 60, 71, 72].includes(id)) return null;
+  if (archived && [0, 1, 3, 4, 5, 8, 9, 10, 12, 14, 15, 25, 35, 40, 52, 66, 58, 60, 71, 72].includes(id)) return null;
   const policy = revisions[id];
   if (!operatorVersion) return policy?.preMarker ? { legacy11: true } : null;
   if (id === 24 && operatorVersion === 4)
@@ -419,8 +423,12 @@ export function operatorFlags({
     return { spotTransfer: true, stockGrain: true, registeredGrain: true };
   if (feature === "spotTransfer" && operatorVersion === 3)
     return { spotTransfer: true, stockGrain: true };
-  if (feature === "dither4" && operatorVersion === 5)
-    return { dither4: true, dither5: true };
+  if (feature === "dither4" && operatorVersion >= 5) {
+    // CAP181: the crossing test only isolates the P21 weighted metric.
+    const bounded = operatorVersion === 6 && !archived &&
+      params.Pattern === "Clustered print" && params.Distance === "Perceptual";
+    return { dither4: true, dither5: true, ...(bounded && { boundedDither: true }) };
+  }
   return feature ? { [feature]: true } : null;
 }
 // The scanned XY revision uses dimensionless travel. Old nodes keep px.
@@ -435,6 +443,8 @@ export const scanTravel = {
 const scanDefaults = { Amount: scanTravel.value, Angle: 0 };
 const historicalDefaults = {
   52: priorCameraDefaults,
+  35: priorGridDefaults,
+  66: priorLensDefaults,
   4: priorHueDefaults,
   13: priorThresholdDefaults,
   14: priorMonoDefaults,
@@ -464,6 +474,7 @@ export function resetOperator(node) {
     node.archived && historicalDefaults[node.id]
       ? { ...historicalDefaults[node.id] }
       : defaults(node.id);
+  if (node.id === 58 && node.archived) node.params.InkD = "#202020";
   if (node.id === 72 && node.archived) node.params.Radius = 2;
   if (node.id === 49 && node.archived && [2, 3].includes(prior))
     Object.assign(node.params, {
@@ -507,6 +518,10 @@ export const layer = (id, params = {}, wrapper = {}) => ({
               wrapper.operatorVersion !== 4))
         ? priorNoiseDefaults
         : defaults(id)),
+    ...(id === 58 && (wrapper.archived || wrapper.legacy9 || wrapper.legacy10 ||
+      (Object.hasOwn(wrapper, "operatorVersion") && wrapper.operatorVersion !== 4))
+      ? { InkD: "#202020" }
+      : {}),
     ...(id === 72 && !operatorRevision(id, wrapper).operatorVersion
       ? { Radius: 2 }
       : {}),
@@ -726,7 +741,9 @@ export function validate(g) {
         continue;
       }
       check(Number.isInteger(l.id) && specs[l.id], "effect " + l.id);
-      let c = l.id === 12 && !l.operatorVersion
+      let c = l.id === 66 && !operatorFlags(l)?.irisBlur ? priorLensControls
+        : l.id === 35 && !operatorFlags(l)?.tileSpace ? priorGridControls
+        : l.id === 12 && !l.operatorVersion
         ? priorThermalControls
         : l.id === 13 && l.operatorVersion !== 3 ? priorThresholdControls : specs[l.id].controls;
       if (l.id === 35)
@@ -860,6 +877,8 @@ export function unpack(data) {
           }
           for (let [k, v] of Object.entries(specs[l.id].controls))
             if (v.since > version && !Object.hasOwn(l.params, k) &&
+                (l.id !== 35 || Object.hasOwn(priorGridControls, k)) &&
+                (l.id !== 66 || Object.hasOwn(priorLensControls, k)) &&
                 (l.id !== 12 || Object.hasOwn(priorThermalControls, k)) &&
                 (l.id !== 13 || Object.hasOwn(priorThresholdControls, k)))
               l.params[k] = structuredClone(
@@ -871,8 +890,10 @@ export function unpack(data) {
                   11: { Interpolation: "sRGB" },
                   20: { RelativeScale: false },
                   52: priorCameraDefaults,
+                  35: priorGridDefaults,
+                  66: priorLensDefaults,
                   43: { SizeMode: "Luminance", KeySpace: "RGB" },
-                  58: { NormalizedRegistration: false },
+                  58: { NormalizedRegistration: false, InkD: "#202020" },
                   68: { Box: true },
                   71: { Ringing: 0 },
                   3: { Gamma: 1 },

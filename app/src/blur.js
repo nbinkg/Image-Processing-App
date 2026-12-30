@@ -591,7 +591,69 @@ function soften(d, w, h, p) {
   return out;
 }
 
+// The focal mask sets the travel of the samples, not the opacity of a
+// pre-blurred frame. Keep the image-space Y convention at this boundary.
+function lensDisc(d,w,h,p,progress) {
+  if (!p.Strength && !p.PreviewFocus && !p.PreviewAperture) return d;
+  const side=h, size=side*p.Radius, out=d.slice();
+  const c=Math.cos(rad*p.Rotation), s=Math.sin(rad*p.Rotation), scale=Math.sqrt(1+p.Aspect);
+  const arc=2*Math.PI/p.Blades, rot=rad*p.BladeRotation, stretch=p.Anamorphic;
+  const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  const boundary=angle=>{
+    const local=(angle+arc*12.5)%arc-arc/2;
+    return mix(Math.cos(arc/2)/Math.cos(local),1,p.Roundness);
+  };
+  // Inside the annular pupil the last 0.05 of normalized travel fades in.
+  // At 10 samples, r=sqrt(.45) remains partly visible at a .70 cutoff.
+  const transmission=r=>ease((r-p.Catadioptric+.05)/.05)*
+    (p.ApertureFeather?ease((1-r)/p.ApertureFeather):1);
+  const taps=[];
+  for(let j=0;j<p.Samples;j++){
+    const angle=j*Math.PI*(3-Math.sqrt(5)), rho=Math.sqrt((j+.5)/p.Samples);
+    const radius=rho*boundary(angle+rot)*side*p.Strength;
+    const weight=transmission(rho);
+    if(weight)taps.push(Math.cos(angle-rot)*radius*stretch,Math.sin(angle-rot)*radius/stretch,weight);
+  }
+  const sum=new Float64Array(3), norm=new Float64Array(3);
+  for(let y=0,i=0;y<h;y++){
+    if(!(y%4))progress?.(y,h,66);
+    for(let x=0;x<w;x++,i+=4){
+      const dx=x+.5-w*p.CenterX,dy=y+.5-h*p.CenterY,
+        u=(dx*c-dy*s)*scale,v=(dx*s+dy*c)/scale;
+      const distance=p.Focus==="Band"?Math.abs(v):p.Focus==="Rectangle"?Math.max(Math.abs(u),Math.abs(v)):Math.sqrt(u*u+v*v);
+      const m=ease(distance/size), f=(p.InvertMask?1-m:m)**p.Feather;
+      if(p.PreviewFocus||p.PreviewAperture){
+        const a=(x+.5-w/2)/stretch,b=(y+.5-h/2)*stretch;
+        const r=4*Math.hypot(a,b)/side;
+        const edge=boundary(Math.atan2(b,a)+rot);
+        const level=p.PreviewFocus?f:clamp(.5+(edge-r)*side/4)*
+          (p.Catadioptric?clamp(.5+(r-p.Catadioptric)*side/4):1);
+        out[i]=out[i+1]=out[i+2]=255*level;
+        continue;
+      }
+      if(!f||!d[i+3])continue;
+      sum.fill(0);norm.fill(0);
+      for(let j=0;j<taps.length;j+=3){
+        const tx=clamp(x+f*taps[j],w-1),ty=clamp(y+f*taps[j+1],h-1);
+        const ix=tx|0,iy=ty|0,fx=tx-ix,fy=ty-iy;
+        const a=(iy*w+ix)*4,b=a+(ix+1<w?4:0),row=iy+1<h?w*4:0;
+        const wa=(1-fx)*(1-fy)*d[a+3],wb=fx*(1-fy)*d[b+3],
+          wc=(1-fx)*fy*d[a+row+3],wd=fx*fy*d[b+row+3], alpha=wa+wb+wc+wd;
+        if(!alpha)continue;
+        for(let k=0;k<3;k++){
+          const index=Math.round((wa*d[a+k]+wb*d[b+k]+wc*d[a+row+k]+wd*d[b+row+k])*(16/alpha));
+          const l=light[index], l3=l*l*l, weight=taps[j+2]*alpha*(1+30*l3*l3*l3);
+          sum[k]+=weight*l; norm[k]+=weight;
+        }
+      }
+      if(norm[0])for(let k=0;k<3;k++)out[i+k]=encoded(sum[k]/norm[k]);
+    }
+  }
+  return out;
+}
+
 export function blur(id, d, w, h, p, base, assets, blend, progress) {
+  if (id === 66 && p.irisBlur) return lensDisc(d,w,h,p,progress);
   if (id === 71 && p.signedSoften) {
     if (p.Radius <= 2) return soften(d, w, h, p);
     // Keep the wider Raster-only Gaussian control, without the sharpen term.

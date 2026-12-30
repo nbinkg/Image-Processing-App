@@ -20,7 +20,10 @@ test("77 Add + Reset and 837 isolated slots, including disabled instances and al
     assert.equal(s.mapping, "OK", s.slot);
     assert.equal(!!s.runtime, s.id !== 37, s.slot);
     if (s.runtime) assert.equal(s.runtime.id, s.id);
-    if ([25, 40].includes(s.id) && s.archived) {
+    if (s.id === 30 && s.archived) {
+      assert.equal(s.marker, "5");
+      assert.equal(s.add, "6");
+    } else if ([25, 40].includes(s.id) && s.archived) {
       assert.equal(s.marker, "-");
       assert.equal(s.add, "2");
     } else if (!s.ref.startsWith("raster:") && !exceptions.has(s.slot)) {

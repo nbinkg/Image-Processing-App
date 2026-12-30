@@ -377,6 +377,36 @@ function areaScreen(src, out, w, h, p, plates, paper, pitch) {
     }
   return out;
 }
+// Coordinates here are pixel centres. Mirror at the outer pixel edge,
+// before bilinear interpolation, to avoid seams and transparent RGB leaks.
+function gridTexel(d,w,h,x,y,wrap,sample) {
+  function index(x,n) {
+    const period=wrap?n:2*n;
+    if(x<0||x>=n)x=((x%period)+period)%period;
+    return x<n?x:period-1-x;
+  }
+  const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,
+    a=index(i,w),b=index(i+1,w),r=index(j,h)*w,s=index(j+1,h)*w;
+  sample.fill(0);
+  function add(t,weight) {
+    const p=t*4,k=d[p+3]*weight;
+    for(let c=0;c<3;c++)sample[c]+=d[p+c]*k;
+    sample[3]+=k;
+  }
+  add(a+r,(1-u)*(1-v));add(b+r,u*(1-v));add(a+s,(1-u)*v);add(b+s,u*v);
+  if(sample[3])for(let c=0;c<3;c++)sample[c]/=sample[3];
+}
+function gridInk(out,i,ink,t) {
+  if(!t)return;
+  const a=out[i+3]/255*(1-t);
+  for(let c=0;c<3;c++)out[i+c]=(out[i+c]*a+ink[c]*t)/(a+t);
+  out[i+3]=255*(a+t);
+}
+function gridCoverage(d) {
+  const t=clamp(.5-d);
+  return t*t*(3-2*t);
+}
+
 export function core(id, src, w, h, p) {
   let out = src.slice(),
     at = (x, y) =>
@@ -454,6 +484,11 @@ export function core(id, src, w, h, p) {
       ink = rgb(p.Color),
       background = rgb(p.Background),
       marker = rgb(p.MarkerColor);
+    const tileSpace=p.tileSpace && p.Layout==="Tiles", sample=new Float64Array(4);
+    if(tileSpace){
+      dx=w/Math.max(1,Math.round(w/size*(1+Math.min(0,p.Aspect))));
+      dy=h/Math.max(1,Math.round(h/size*(1-Math.max(0,p.Aspect))));
+    }
     const edgePos = (index, step, axis) =>
       index * step +
       (index
@@ -462,9 +497,9 @@ export function core(id, src, w, h, p) {
           p.Irregularity
         : 0);
     function cell(x, step, axis) {
-      let index = Math.floor(x / step);
-      if (x < edgePos(index, step, axis)) index--;
-      else if (x >= edgePos(index + 1, step, axis)) index++;
+      let index = Math.floor((x+(tileSpace?.5:0)) / step);
+      if (x+(tileSpace?.5:0) < edgePos(index, step, axis)) index--;
+      else if (x+(tileSpace?.5:0) >= edgePos(index + 1, step, axis)) index++;
       let start = edgePos(index, step, axis),
         size = edgePos(index + 1, step, axis) - start;
       return [index, x + 0.5 - start - size / 2, size];
@@ -604,8 +639,18 @@ export function core(id, src, w, h, p) {
         let px = x - u + (u * c - v * l) / scale / p.StretchX + dx * p.UVx * s,
           py = y - v + (v * c + u * l) / scale / p.StretchY + dy * p.UVy * t;
 
+        if(tileSpace) {
+          // Zero variation is a uniform affine transform, independent of seed.
+          // Keep the seeded Raster field for uncalibrated random layouts.
+          const a=1+p.Variation*(s-1),b=1+p.Variation*(t-1),
+            angle=p.Rotate*rad*a, co=Math.cos(angle),si=Math.sin(angle),
+            du=u-p.UVx*dx*a, dv=v+p.UVy*dy*b;
+          px=x+factor*((du*co+dv*si)/(p.Scale*p.StretchX**a)-u);
+          py=y+factor*((dv*co-du*si)/(p.Scale*p.StretchY**b)-v);
+        } else {
         px = Math.round(x + (px - x) * factor + 1e-9);
         py = Math.round(y + (py - y) * factor + 1e-9);
+        }
         const wrap = (v, n) => ((v % n) + n) % n;
         const reflect = (v, n) =>
           n - 1 - Math.abs(wrap(Math.round(v), 2 * n - 2 || 1) - (n - 1));
@@ -625,7 +670,30 @@ export function core(id, src, w, h, p) {
           (p.Reveal ||
             signal(p.BackgroundSource, 7) > p.BackgroundCutoff !==
               p.BackgroundInvert);
-        const drawGuides = hidden ? p.ShowHidden : p.ShowVisible;
+        const drawGuides = hidden ? (reveal&&tileSpace?p.ShowVisible:p.ShowHidden) : tileSpace || p.ShowVisible;
+        if(tileSpace){
+          if(!hidden){
+            gridTexel(src,w,h,px,py,p.Wrap,sample);
+            out.set(sample,i);
+          }else if(!reveal)gridInk(out,i,background,1);
+          if(!drawGuides)continue;
+          const gap=p.Guide==="Frames"?p.Gap/2:0;
+          if(gap&&edge<gap)out[i+3]=0;
+          else if(p.Guide!=="Off"&&p.Stroke)gridInk(out,i,ink,gridCoverage(edge-gap-p.Stroke/2));
+          if(p.Marker!=="Off"&&p.MarkerSize){
+            let a=Math.abs(u),b=Math.abs(v);
+            if(p.Marker==="Cross")[a,b]=[Math.abs(u+v)*Math.SQRT1_2,Math.abs(u-v)*Math.SQRT1_2];
+            const r=p.MarkerSize,half=p.MarkerStroke/2,dist=
+              p.Marker==="Circle"?Math.hypot(a,b)-r:
+              p.Marker==="Square"?Math.max(a,b)-r:
+              p.Marker==="Diamond"?(a+b-r)*Math.SQRT1_2:
+              p.Marker==="Triangle"?Math.max(v,2*a-v)-r:
+              p.Marker==="Ring"?Math.abs(Math.hypot(a,b)-r)-half:
+              Math.max(Math.max(a,b)-r,Math.min(a,b)-half);
+            gridInk(out,i,marker,gridCoverage(dist));
+          }
+          continue;
+        }
         if (!drawGuides) line = 0;
         if (reveal) j = i;
         const solid = hidden && !reveal,

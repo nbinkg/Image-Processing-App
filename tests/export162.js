@@ -10,6 +10,7 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
+const group181 = process.argv.includes("--group181");
 const spatial180 = process.argv.includes("--spatial180");
 const frozen180 = spatial180 && JSON.parse(fs.readFileSync(".private/cap180/frozen.json")).rows;
 const tone179 = process.argv.includes("--tone179");
@@ -17,9 +18,9 @@ const tone178 = tone179 || process.argv.includes("--tone178");
 const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
-const adjust174 = spatial180 || tone178 || tone177 || tone176 || tone175 || process.argv.includes("--adjust174");
+const adjust174 = group181 || spatial180 || tone178 || tone177 || tone176 || tone175 || process.argv.includes("--adjust174");
 const frozen179 = tone179 && JSON.parse(fs.readFileSync(".private/cap179/frozen.json")).rows;
-const tones = spatial180 ? frozen180.map(r=>layer(r.id,r.params,r.id===49?{archived:true}:{})) : tone179 ? frozen179.map(r => layer(r.operator, r.params)) : tone178 ? [
+const tones = group181 ? [layer(30,{Gamma:1.3}),layer(35,{Variation:0}),layer(58,{Grain:0}),layer(60,{InkLimit:3}),layer(66,{Samples:110})] : spatial180 ? frozen180.map(r=>layer(r.id,r.params,r.id===49?{archived:true}:{})) : tone179 ? frozen179.map(r => layer(r.operator, r.params)) : tone178 ? [
   layer(0,{Tint:"#cc8034", HighlightsEV:-1}),
   layer(1,{Model:"OKLab",HueSoftness:0,LumaSoftness:0,HueVsSaturation:[[0,65],[100,65]]}),
 ] : tone177 ? [
@@ -116,7 +117,7 @@ const solo = adjust174 ? tones : (stock173 ? ["s108252eb76d4"] : stock172 ? ["se
 ).map((slot) =>
   catalog.flatMap((p) => p.node.layers).find((l) => l.slot === slot),
 );
-const consumers = spatial180 ? ["chromatic light streaks","cyberpunk","y2k ghost glow","screen dof","riso print","torn photo"] : tone178 ? ["fight club","torn photo","heatwave"] : tone177 ? ["twilight","a kind of blue","washed green"] : tone176 ? ["y2k street","kitsch","thermal camera"] : tone175 ? ["thermal camera","cyberpunk","emboss dirt"] : adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
+const consumers = group181 ? ["faded copy","gameboy camera","riso print","line halftone","tile shift","screen dof"] : spatial180 ? ["chromatic light streaks","cyberpunk","y2k ghost glow","screen dof","riso print","torn photo"] : tone178 ? ["fight club","torn photo","heatwave"] : tone177 ? ["twilight","a kind of blue","washed green"] : tone176 ? ["y2k street","kitsch","thermal camera"] : tone175 ? ["thermal camera","cyberpunk","emboss dirt"] : adjust174 ? ["y2k summer","kill bill","emboss dirt"] : stock173 ? ["pastel"] : stock172 ? ["polaroid 600"] : stock169 ? ["type distress i", "scribble"] : stock168 ? [
   "riso print",
   "polaroid transfer",
   "scribble",
@@ -163,11 +164,11 @@ const consumers = spatial180 ? ["chromatic light streaks","cyberpunk","y2k ghost
     ]
   : ["pencil drawing", stock165 ? "pastel" : "scribble"];
 const firstMixed = solo.length + consumers.length;
-const mixed = spatial180 ? [solo[0],solo[1],solo[3]] : stock169 ? solo : stock168 ? ["s433fcbadf01b","sd27c55d9453c","s010527e83523"].map(id=>solo.find(l=>l.slot===id)) : stock167 ? ["sba209ad476d2","sfe8edd610211","s43243017c5b4"].map(id=>solo.find(l=>l.slot===id)) : stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
+const mixed = group181 ? [solo[1],solo[4]] : spatial180 ? [solo[0],solo[1],solo[3]] : stock169 ? solo : stock168 ? ["s433fcbadf01b","sd27c55d9453c","s010527e83523"].map(id=>solo.find(l=>l.slot===id)) : stock167 ? ["sba209ad476d2","sfe8edd610211","s43243017c5b4"].map(id=>solo.find(l=>l.slot===id)) : stock166 ? solo.slice(1, 4) : solo.slice(1).reverse();
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -239,7 +240,7 @@ try {
         await page.goto(url + "?rasterBackend=" + backend);
         await ready();
       }
-      const f = spatial180 && i < solo.length
+      const f = group181 && i === 4 ? ".private/capture/group181-lockPhoto/raster-holdout.png" : spatial180 && i < solo.length
         ? ".private/capture/" + frozen180[i].batch + "/raster-holdout.png"
         : tone179 && i < solo.length
         ? ".private/capture/" + frozen179[i].batch + "/raster-holdout.png"
@@ -303,9 +304,23 @@ try {
       if (stock) {
         assert.ok(!JSON.stringify(saved).includes("data:image/jpeg;base64,"));
         if (i < solo.length) {
-          if (spatial180) {
+          if (group181 && !i) {
+            const step=page.locator('[data-op="ditherStep:3"]');
+            if(!await step.isVisible())await step.locator("xpath=ancestor::details[not(@open)]").first().locator(":scope > summary").click();
+            await step.click();
+            await ready();
+            assert.equal(unpack(JSON.parse(await dl("#save"))).g.layers[0].params.Scale,4);
+            await page.click("#undo");
+            await ready();
+            assert.deepEqual(unpack(JSON.parse(await dl("#save"))).g,g);
+          }else if (group181 || spatial180) {
+            if(group181 && i===2)await page.locator('[data-tab="D"]').click();
             // Check displayed units, stored values and history, including signed log scale.
-            const [key,initial,min,max,value,stored] = [
+            const [key,initial,min,max,value,stored] = group181 ? [
+              null, ["StretchY",-.76,-3,3,-1,2],
+              ["ShiftDX",0,-.01,.01,.007,.007],["InkLimit",300,10,400,275,2.75],
+              ["Samples",110,10,1000,210,210]
+            ][i] : [
               ["CenterY",-.38,-1,1,.4,.3],
               ["RotateZ",13,-90,90,-11.25,-11.25],
               ["DepthRange",1.89,0,3,2.47,2.47],
@@ -395,8 +410,9 @@ try {
       await page.selectOption("#quickFormat", "png");
       await page.click("#export");
       const buf = await dl("#go"),
-        decoded = png(buf, width, height, stock172 || spatial180).data,
+        decoded = png(buf, width, height, stock172 || spatial180 || (group181 && n?.name.toLowerCase()==="screen dof")).data,
         rgba = sha(decoded);
+      if(group181 && n?.name.toLowerCase()==="screen dof")assert.ok(decoded.some((v,j)=>j%4===3&&v<255));
       if (stock172) {
         assert.ok(decoded.some((v, j) => j % 4 === 3 && v > 0 && v < 255));
         assert.ok(decoded.some((v, j) => j % 4 === 3 && v === 0));
@@ -419,7 +435,7 @@ try {
         transfers(trace);
         assert.deepEqual(chains(trace), [
           name + ":5",
-          ...(spatial180 ? ["CPU:40","CPU:52","CPU:49"] : tone179 ? ["CPU:0","CPU:1","CPU:1"] : tone178 ? ["CPU:0","CPU:1"] : tone177 ? ["CPU:0","CPU:4","CPU:5","CPU:13"] : tone176 ? ["CPU:9","CPU:12","CPU:12"] : tone175 ? ["CPU:10","CPU:12","CPU:12"] : adjust174 ? ["CPU:3","CPU:8","CPU:10","CPU:15"] : stock173 ? ["CPU:65"] : stock172 ? ["CPU:75"] : stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
+          ...(group181 ? ["CPU:35","CPU:66"] : spatial180 ? ["CPU:40","CPU:52","CPU:49"] : tone179 ? ["CPU:0","CPU:1","CPU:1"] : tone178 ? ["CPU:0","CPU:1"] : tone177 ? ["CPU:0","CPU:4","CPU:5","CPU:13"] : tone176 ? ["CPU:9","CPU:12","CPU:12"] : tone175 ? ["CPU:10","CPU:12","CPU:12"] : adjust174 ? ["CPU:3","CPU:8","CPU:10","CPU:15"] : stock173 ? ["CPU:65"] : stock172 ? ["CPU:75"] : stock168 ? ["CPU:65", "CPU:75", "CPU:75"] : stock166
             ? ["CPU:44", "CPU:75", "CPU:75"]
             : stock165
               ? ["CPU:75", "CPU:75", "CPU:75"]
@@ -455,7 +471,7 @@ try {
       await page.click("#clear");
       await page.click("[data-tool=explore]");
       await page.click("#effects");
-      for (const id of spatial180 ? [40,52,49] : tone178 ? [0,1] : tone177 ? [0,1,4,5,13,14] : tone176 ? [9,12] : tone175 ? [10,12] : adjust174 ? Array.from({length:16},(_,i)=>i) : stock167 ? [44, 65, 75] : [44, 75]) {
+      for (const id of group181 ? [30,35,58,60,66] : spatial180 ? [40,52,49] : tone178 ? [0,1] : tone177 ? [0,1,4,5,13,14] : tone176 ? [9,12] : tone175 ? [10,12] : adjust174 ? Array.from({length:16},(_,i)=>i) : stock167 ? [44, 65, 75] : [44, 75]) {
         await page.fill("#query", "");
         await page
           .locator("[data-key=e" + id + "]")

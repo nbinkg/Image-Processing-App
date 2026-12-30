@@ -6,7 +6,7 @@ import { PrefixCache } from "../../app/src/accelerate.js";
 import {
   specs,
   defaults,
-  priorVignetteDefaults,
+  priorVignetteDefaults, priorGridDefaults,
   spotInks,
 } from "../../app/src/spec.js";
 import * as graphAPI from "../../app/src/graph.js";
@@ -138,6 +138,7 @@ export function checkCatalog(onlyId) {
         assert.equal(specs[id].ref, s.operator);
         const expected = {
           ...(id === 25 && l.archived ? priorVignetteDefaults : defaults(id)),
+          ...(id===35 && s.params.Layout !== 'Tiles' ? priorGridDefaults : {}),
           ...s.params,
         };
         if (
@@ -230,7 +231,7 @@ export function checkCatalog(onlyId) {
         delete matched[k];
         if (Object.hasOwn(l, k)) matched[k] = l[k];
       }
-      const retained = [25, 40].includes(id) && l.archived;
+      const retained = [25, 30, 40].includes(id) && l.archived;
       if (retained) matched.archived = true;
       const runtime = [];
       const pairs = inputs.map((src, j) => {

@@ -298,3 +298,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP180 · QA_PENDING
 
 [Report](../../qa/v101/capture180.md) · [Ledger](../../qa/v101/ledger180.json). Đã kiểm RGB Shift v2, Perspective v2 và Transform Archived Bilinear v3 trên chart và ảnh thật. Chrome đối chiếu 24 trường số, 14 cặp export web/offline trùng RGBA. Giữ nguyên 96/96 ca graph CAP179 và 89 binding texture. Đã xác nhận lỗi fixture Torn Photo tại máy, chưa có kết quả CI trên patch. Không phát hành.
+
+## CAP181 · QA_PENDING
+
+[Scoped validation](../../qa/v101/capture181.md) · [Ledger](../../qa/v101/ledger181.json). Verified local Add/edit/Reset/Undo/Save/Open, 28 real downloads, 50 slots across 46 presets, 165 historical comparisons and 89 texture bindings. Scoped native findings include #66 and uniform #35. Random #35, Adaptive #30, pigment coverage and Halftone remain open. Seven fresh fixture deltas. Release gate pending.

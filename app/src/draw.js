@@ -602,6 +602,13 @@ export function bitmap(id, d, w, h, p, onPalette) {
         r = 255 * (r + offset);
         g = 255 * (g + offset);
         b = 255 * (b + offset);
+        // Keep fractional levels. Clamp the perturbed target before the
+        // nearest-colour search, without touching the swatches themselves.
+        if (p.boundedDither) {
+          r = clamp(r, 255);
+          g = clamp(g, 255);
+          b = clamp(b, 255);
+        }
         let best = Infinity,
           index = 0;
         if (labs) {

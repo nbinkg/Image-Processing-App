@@ -68,6 +68,9 @@ import {
   polar,
   tint,
   namesInk,
+  risographInks,
+  registrationControl,
+  registrationValue,
   debugKeys,
 } from "./inspector.js";
 import { gradient, wheelHex, wheelPolar, hueCurve } from "./tone.js";
@@ -977,7 +980,7 @@ function saveLocal(index = -1) {
   };
 }
 $("bookmark").onclick = () => saveLocal();
-import { ditherStep } from "./dither.js";
+import { ditherStep, screens } from "./dither.js";
 import observedDither from "./observed-dither.json" with { type: "json" };
 import observedKnots from "./observed-knots.json" with { type: "json" };
 import originalBook from "./originals.json" with { type: "json" };
@@ -1874,6 +1877,8 @@ $("inspector").onpointerdown = (e) => {
       if (ykey) {
         const axis = (k, v) => {
           const input = panelControl(l, k, c[k]);
+          if (l.id === 58 && l.params.NormalizedRegistration)
+            return registrationValue(input, v, k.endsWith("Y"));
           if (!input.store) return quant(k === "CameraY" && operatorFlags(l)?.cameraPlane ? 1-v : v, k);
           const signed = (k.endsWith("Y") ? 1-v : v) * (input.max-input.min) + input.min;
           return input.store(+signed.toFixed(2));
@@ -2573,7 +2578,8 @@ function sampleOption(key, value, p) {
     return paletteBar(value === p.Palette ? swatches(p) : colors);
   }
   const flags = operatorFlags(get());
-  const id = key + value + (flags?.dither4 ? ":4" : ":old");
+  // v4 and v5 differ in screen rank and phase, even at the same label.
+  const id = key + value + (flags?.dither5 ? ":5" : flags?.dither4 ? ":4" : ":old");
   if (!thumbs.has(id)) {
     const c = document.createElement("canvas"),
       w = (c.width = 96),
@@ -2611,7 +2617,7 @@ function tools(l, f) {
     const field = panelControl(l,k,specs[l.id].controls[k]);
     const value = field.show ? field.show(p[k]) : p[k];
     const pos = (value-field.min)/(field.max-field.min);
-    return k.endsWith("Y") && (field.show || (k === "CameraY" && operatorFlags(l)?.cameraPlane)) ? 1-pos : pos;
+    return k.endsWith("Y") && (field.show || (l.id === 58 && p.NormalizedRegistration) || (k === "CameraY" && operatorFlags(l)?.cameraPlane)) ? 1-pos : pos;
   };
   if (["wheel", "xy", "angle"].includes(f.widget)) {
     const [h, s] = f.widget === "wheel"
@@ -2651,8 +2657,21 @@ function tools(l, f) {
       fraction(v) * 100 +
       '%"></div>'
     );
+  if (l.id === 30 && k === "Scale" && operatorFlags(l)?.dither4) {
+    const buttons = [1, 2, 3, 4].map(step => {
+      const pitch = ditherStep({ Scale: step }).Scale;
+      return '<button data-op="ditherStep:' + step + '" aria-pressed="' +
+        (p.Scale === pitch) + '">' + step + ' · ' + pitch + ' px</button>';
+    });
+    return '<small>Pixel Step</small><div class="segments">' + buttons.join("") + "</div>";
+  }
   if (f.widget === "segment" || f.widget === "gallery") {
     const gallery = f.widget === "gallery";
+    const choiceLabel = value => {
+      if (l.id !== 30 || k !== "Pattern" || !operatorFlags(l)?.dither4) return value;
+      const id = Object.keys(screens).find(i => screens[i] === value);
+      return id == null ? value + " · Raster" : id + " · " + value;
+    };
     const options = (k === "GrainStock" ? grainControl(l, c) : c).options
       .map(
         (o, i) =>
@@ -2664,7 +2683,7 @@ function tools(l, f) {
           (o === a) +
           '">' +
           (gallery ? sampleOption(k, o, p) : "") +
-          esc(o) +
+          esc(choiceLabel(o)) +
           "</button>",
       )
       .join("");
@@ -2679,7 +2698,7 @@ function tools(l, f) {
         "><summary>" +
         esc(c.label || k) +
         " · " +
-        esc(a) +
+        esc(choiceLabel(a)) +
         (k === "Palette"
           ? '<span data-active-palette style="display:flex;flex:1">' +
             paletteBar(swatches(p)) +
@@ -2700,7 +2719,7 @@ function tools(l, f) {
   if (c.type === "color" && k.includes("Ink"))
     return (
       '<details><summary>Raster inks</summary><div class="segments">' +
-      Object.entries(namesInk)
+      Object.entries(l.id === 58 ? { ...risographInks, ...namesInk } : namesInk)
         .map(
           ([name, v]) =>
             '<button style="border-left:8px solid ' +
@@ -2721,14 +2740,36 @@ function tools(l, f) {
 import { toolTabs, included } from "./inspector.js";
 // Keep the broad storage contract for saved Raster controls. A fresh
 // instrument uses the observed panel travel, including normalized dispersion.
+import { priorLensControls, priorGridControls, screenPanelControl } from "./spec.js";
 function panelControl(l, key, c) {
+  if (l.id === 60 && !l.archived && !l.legacy9 && !l.legacy10) return screenPanelControl(key, c);
   const mode = operatorFlags(l);
+  if(l.id===66){
+    if(!mode?.irisBlur)return priorLensControls[key];
+    if(key==="CenterY")return {...c,min:-1,max:0,show:v=>-v,store:v=>-v};
+  }
+  if(l.id===35){
+    if(!mode?.tileSpace)return priorGridControls[key];
+    if(l.params.Layout==="Tiles" && (key==="StretchX"||key==="StretchY")){
+      const sign=key==="StretchY"?-1:1;
+      return {...c,label:"UV stretch "+key.at(-1),min:Math.min(-3,sign*Math.log2(l.params[key])),max:Math.max(3,sign*Math.log2(l.params[key])),step:.01,
+        show:v=>+(sign*Math.log2(v)).toFixed(6),store:v=>2**(sign*v)};
+    }
+    if(key==="ShowVisible"&&l.params.Layout==="Tiles")return {...c,label:"Guides on revealed tiles"};
+  }
+  if (l.id === 58) return registrationControl(l.params, key, c);
   if ((mode?.orientedArchive || mode?.axisStretch) && /^(Input|Center)[XY]$/.test(key)) {
     const limit = mode.orientedArchive ? 2 : 1;
     const sign = key.endsWith("Y") ? -1 : 1;
     return { ...c, min:-limit, max:limit, step:.01, unit:"",
       label:(mode.axisStretch ? "Aberration center " : key.startsWith("Input") ? "Input center " : "Output center ") + key.at(-1),
       show:v => +((2*v-1)*sign).toFixed(6), store:v => (1+sign*v)/2 };
+  }
+  if (l.id === 30 && mode?.dither4) {
+    if (key === "Scale") return { ...c, label: "Pixel pitch", unit: "px" };
+    if (key === "Strength") return { ...c, label: "Dither strength" };
+    if (key === "Colors") return { ...c, label: "Color count" };
+    if (key === "Gamma") return { ...c, label: "Gamma" };
   }
   if (mode?.orientedArchive) {
     if (key === "Scale")
@@ -2867,12 +2908,7 @@ function inspectorFields(spec, l, p) {
               : k === "AxisAngle" && operatorFlags(l)?.orientedArchive
                 ? null
                 : inactive(l.id, k, p),
-          c =
-            l.id === 58 && /^Shift[A-D]?[XY]$/.test(k)
-              ? p.NormalizedRegistration
-                ? { ...f.control, min: -0.01, max: 0.01, unit: "ratio" }
-                : { ...f.control, unit: "px" }
-              : panelControl(l, k, f.control);
+          c = panelControl(l, k, f.control);
         const control = field(
           "params." + k,
           c,
@@ -3223,6 +3259,12 @@ $("inspector").onclick = catchIt((e) => {
   if (!op) return;
   let [action, key, i] = op.split(":"),
     [parent, j] = parts();
+  if (action === "ditherStep" && get()?.id === 30) {
+    const pitch = ditherStep({ Scale: +key }).Scale;
+    if (pitch !== get().params.Scale)
+      return change(g => { get(selected, g).params.Scale = pitch; });
+    return;
+  }
   if (action === "pattern") {
     const keys = get().params.Patterns;
     if (keys.length === 1 && keys.includes(+key))

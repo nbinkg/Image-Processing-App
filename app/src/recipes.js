@@ -18,7 +18,7 @@ import {
   names,
   specs,
   defaults,
-  priorNoiseDefaults,
+  priorNoiseDefaults, priorGridDefaults,
   spotInks,
   portra800,
 } from "./spec.js";
@@ -110,6 +110,8 @@ export function resolveFactory(ref, book = contract, action = "add") {
     const resolved =
       id === 30 && instance
         ? ditherSettings(params, s.observed)
+        : id === 35 && instance && params.Layout !== "Tiles"
+          ? { ...priorGridDefaults, ...params }
         : id === 76 && instance
           ? { ...priorNoiseDefaults, ...params }
           : params;

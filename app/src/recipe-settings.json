@@ -4976,14 +4976,21 @@
      "instance": "17-ui4",
      "frame": "UNKNOWN",
      "params": {
-      "Aspect": 1.6,
+      "Aspect": 0.25,
       "Rotation": -12,
       "Blades": 5,
       "Roundness": 0.63,
       "BladeRotation": -19,
       "ApertureFeather": 0.9,
       "Anamorphic": 1.91,
-      "Catadioptric": 0
+      "Catadioptric": 0,
+      "CenterX": 0.68,
+      "CenterY": 0.35,
+      "Radius": 0.87,
+      "Feather": 1,
+      "Strength": 0.018,
+      "Samples": 600,
+      "InvertMask": false
      },
      "origin": {
       "Rotation": "PANEL_VALUE",
@@ -4992,7 +4999,15 @@
       "BladeRotation": "PANEL_VALUE",
       "ApertureFeather": "PANEL_VALUE",
       "Anamorphic": "PANEL_VALUE",
-      "Catadioptric": "PANEL_VALUE"
+      "Catadioptric": "PANEL_VALUE",
+      "CenterX": "PANEL_VALUE",
+      "CenterY": "PANEL_VALUE",
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Feather": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "Samples": "PANEL_VALUE",
+      "InvertMask": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -8459,7 +8474,15 @@
       "BladeRotation": -19,
       "ApertureFeather": 0.9,
       "Anamorphic": 1.91,
-      "Catadioptric": 0
+      "Catadioptric": 0,
+      "CenterX": 0.79,
+      "CenterY": 0.34,
+      "Radius": 0.83,
+      "Aspect": 0.25,
+      "Feather": 1,
+      "Strength": 0.009,
+      "Samples": 110,
+      "InvertMask": false
      },
      "origin": {
       "Rotation": "PANEL_VALUE",
@@ -8468,7 +8491,15 @@
       "BladeRotation": "PANEL_VALUE",
       "ApertureFeather": "PANEL_VALUE",
       "Anamorphic": "PANEL_VALUE",
-      "Catadioptric": "PANEL_VALUE"
+      "Catadioptric": "PANEL_VALUE",
+      "CenterX": "PANEL_VALUE",
+      "CenterY": "PANEL_VALUE",
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Feather": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "Samples": "PANEL_VALUE",
+      "InvertMask": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -24412,7 +24443,15 @@
       "BladeRotation": -180,
       "ApertureFeather": 0.42,
       "Anamorphic": 1,
-      "Catadioptric": 0.7
+      "Catadioptric": 0.7,
+      "CenterX": 0.49,
+      "CenterY": 0.99,
+      "Radius": 1.08,
+      "Aspect": 0.9,
+      "Feather": 1.6,
+      "Strength": 0.1,
+      "Samples": 160,
+      "InvertMask": false
      },
      "origin": {
       "Rotation": "PANEL_VALUE",
@@ -24421,7 +24460,15 @@
       "BladeRotation": "PANEL_VALUE",
       "ApertureFeather": "PANEL_VALUE",
       "Anamorphic": "PANEL_VALUE",
-      "Catadioptric": "PANEL_VALUE"
+      "Catadioptric": "PANEL_VALUE",
+      "CenterX": "PANEL_VALUE",
+      "CenterY": "PANEL_VALUE",
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Feather": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "Samples": "PANEL_VALUE",
+      "InvertMask": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": false,
@@ -30977,7 +31024,15 @@
       "BladeRotation": -180,
       "ApertureFeather": 0.42,
       "Anamorphic": 1,
-      "Catadioptric": 0.7
+      "Catadioptric": 0.7,
+      "CenterX": 0.49,
+      "CenterY": 0.99,
+      "Radius": 1.08,
+      "Aspect": 0.9,
+      "Feather": 1.6,
+      "Strength": 0.1,
+      "Samples": 160,
+      "InvertMask": false
      },
      "origin": {
       "Rotation": "PANEL_VALUE",
@@ -30986,7 +31041,15 @@
       "BladeRotation": "PANEL_VALUE",
       "ApertureFeather": "PANEL_VALUE",
       "Anamorphic": "PANEL_VALUE",
-      "Catadioptric": "PANEL_VALUE"
+      "Catadioptric": "PANEL_VALUE",
+      "CenterX": "PANEL_VALUE",
+      "CenterY": "PANEL_VALUE",
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Feather": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "Samples": "PANEL_VALUE",
+      "InvertMask": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -31578,7 +31641,15 @@
       "BladeRotation": 0,
       "ApertureFeather": 0,
       "Anamorphic": 1,
-      "Catadioptric": 0.7
+      "Catadioptric": 0.7,
+      "CenterX": 0.52,
+      "CenterY": 0.61,
+      "Radius": 1.15,
+      "Aspect": 5,
+      "Feather": 1.2,
+      "Strength": 0.017,
+      "Samples": 110,
+      "InvertMask": false
      },
      "origin": {
       "Rotation": "PANEL_VALUE",
@@ -31587,7 +31658,15 @@
       "BladeRotation": "PANEL_VALUE",
       "ApertureFeather": "PANEL_VALUE",
       "Anamorphic": "PANEL_VALUE",
-      "Catadioptric": "PANEL_VALUE"
+      "Catadioptric": "PANEL_VALUE",
+      "CenterX": "PANEL_VALUE",
+      "CenterY": "PANEL_VALUE",
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Feather": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "Samples": "PANEL_VALUE",
+      "InvertMask": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,
@@ -32165,7 +32244,15 @@
       "BladeRotation": -19,
       "ApertureFeather": 0.9,
       "Anamorphic": 1.91,
-      "Catadioptric": 0
+      "Catadioptric": 0,
+      "CenterX": 0.79,
+      "CenterY": 0.34,
+      "Radius": 0.83,
+      "Aspect": 0.25,
+      "Feather": 1,
+      "Strength": 0.009,
+      "Samples": 110,
+      "InvertMask": false
      },
      "origin": {
       "Rotation": "PANEL_VALUE",
@@ -32174,7 +32261,15 @@
       "BladeRotation": "PANEL_VALUE",
       "ApertureFeather": "PANEL_VALUE",
       "Anamorphic": "PANEL_VALUE",
-      "Catadioptric": "PANEL_VALUE"
+      "Catadioptric": "PANEL_VALUE",
+      "CenterX": "PANEL_VALUE",
+      "CenterY": "PANEL_VALUE",
+      "Radius": "PANEL_VALUE",
+      "Aspect": "PANEL_VALUE",
+      "Feather": "PANEL_VALUE",
+      "Strength": "PANEL_VALUE",
+      "Samples": "PANEL_VALUE",
+      "InvertMask": "PANEL_VALUE"
      },
      "wrapper": {
       "enabled": true,

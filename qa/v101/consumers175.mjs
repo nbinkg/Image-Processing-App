@@ -14,19 +14,21 @@ import {
 import { decodeStock } from "../../scripts/capture/stock121.js";
 import { decodeMix } from "../../scripts/capture/mixStock.js";
 import "../../scripts/capture/preload.js";
+const group181 = process.argv.includes("--group181");
 const spatial180 = process.argv.includes("--spatial180");
 const tone179 = process.argv.includes("--tone179");
 const tone178 = tone179 || process.argv.includes("--tone178");
 const tone177 = process.argv.includes("--tone177");
 const tone176 = process.argv.includes("--tone176");
 const t = performance.now(),
-  dir = spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : ".private/cap175/";
-const baseline = spatial180 ? "654bcac930f192467c84ec1593f04b3a5871c659" : tone179 ? "4c1071b791af611965c426dab32e28779348312c" : tone178 ? "860c0f2e890f6fe5cfe2e26cb409198fd917177f" : tone177 ? "2849fb3dd641373761bdf73298d4ec1900890c2c" : tone176 ? "48cd76d1f7b354870cbbd2a7ee0341afb706a2f6" : "2227ac264d969123a3c80b0bdab9506a8f04a097";
+  dir = group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : ".private/cap175/";
+const baseline = group181 ? "5e32b880b00f2a264280c934b999fd84c9357d59" : spatial180 ? "654bcac930f192467c84ec1593f04b3a5871c659" : tone179 ? "4c1071b791af611965c426dab32e28779348312c" : tone178 ? "860c0f2e890f6fe5cfe2e26cb409198fd917177f" : tone177 ? "2849fb3dd641373761bdf73298d4ec1900890c2c" : tone176 ? "48cd76d1f7b354870cbbd2a7ee0341afb706a2f6" : "2227ac264d969123a3c80b0bdab9506a8f04a097";
 for (const f of [
   "graph.js",
   "render.js",
   "spec.js",
   "tone.js",
+  ...(group181 ? ["draw.js","blur.js","core.js","spatial.js"] : []),
   ...(spatial180 ? ["spatial.js"] : []),
   "recipes.js",
   "recipe-settings.json",
@@ -69,7 +71,7 @@ for (const row of approved) {
     slot,
   );
 }
-const affected = (l) => (spatial180 ? [40,49,52] : tone178 ? [0,1] : tone177 ? [0,4,5,13,14] : tone176 ? [9, 12] : [10, 12]).includes(l.id);
+const affected = (l) => (group181 ? [30,35,58,60,66] : spatial180 ? [40,49,52] : tone178 ? [0,1] : tone177 ? [0,4,5,13,14] : tone176 ? [9, 12] : [10, 12]).includes(l.id);
 const rows = old.filter(
   (r) =>
     r.node.layers.some(affected) ||
@@ -105,7 +107,19 @@ for (const { ref, node } of rows) {
   v.layers.forEach((l, i) => {
     if (!affected(l)) return;
     assert.equal(l.slot, node.layers[i].slot);
-    if (spatial180) {
+    if (group181) {
+      const oldLayer=node.layers[i];
+      assert.deepEqual({...l,params:oldLayer.params,operatorVersion:oldLayer.operatorVersion},
+        {...oldLayer,operatorVersion:oldLayer.operatorVersion});
+      if(l.id===30)assert.equal(l.operatorVersion,l.archived ? 5 : 6);
+      if(l.id===66)assert.equal(l.operatorVersion,2);
+      if(l.id===35){
+        assert.equal(l.operatorVersion,2);
+        assert.deepEqual(l.params,{...oldLayer.params,MarkerStroke:1.5});
+      }
+      if(l.id===58)assert.deepEqual({...l.params,InkD:oldLayer.params.InkD},oldLayer.params);
+      if(l.id===30||l.id===60)assert.deepEqual(l.params,oldLayer.params);
+    } else if (spatial180) {
       const expected = structuredClone(node.layers[i]);
       if (l.id === 40 && !l.archived) expected.operatorVersion = 2;
       if (l.id === 52) {
@@ -152,13 +166,13 @@ for (const { ref, node } of rows) {
       b = sha(render(src, fresh).data);
     assert.equal(sha(render(src, opened).data), a, ref);
     assert.equal(sha(render(src, loaded).data), b, ref);
-    if (!slots.length || (spatial180 && !current.layers.some(l=> (l.id===40&&!l.archived)||l.id===52||l.slot==="s82b5b87dcae3")) || (tone179 && !current.layers.some(l=>affected(l)&&l.enabled)) || (tone178 && !tone179 && !current.layers.some(l=>l.enabled && l.id===0 && l.params.ShadowLight<=l.params.LightHighlight)) || (tone177 && !current.layers.some(l=>l.id===0&&l.enabled&&l.params.Strength>0&&l.params.Strength<1)) || (tone176 && !current.layers.some(l=>l.id===9))) assert.equal(a, b, ref);
+    if (!slots.length || (group181 && !current.layers.some(l=>l.enabled && (l.id===66 || (l.id===30 && !l.archived && l.params.Pattern==="Clustered print" && l.params.Distance==="Perceptual")))) || (spatial180 && !current.layers.some(l=> (l.id===40&&!l.archived)||l.id===52||l.slot==="s82b5b87dcae3")) || (tone179 && !current.layers.some(l=>affected(l)&&l.enabled)) || (tone178 && !tone179 && !current.layers.some(l=>l.enabled && l.id===0 && l.params.ShadowLight<=l.params.LightHighlight)) || (tone177 && !current.layers.some(l=>l.id===0&&l.enabled&&l.params.Strength>0&&l.params.Strength<1)) || (tone176 && !current.layers.some(l=>l.id===9))) assert.equal(a, b, ref);
     return { old: a, fresh: b };
   });
   console.log(ref, slots.length, cases.filter((x) => x.old !== x.fresh).length);
   output.push({ ref, slots, cases });
 }
-assert.equal(output.flatMap((x) => x.slots).length, spatial180 ? 26 : tone178 ? 35 : tone177 ? 70 : tone176 ? 7 : 8);
+assert.equal(output.flatMap((x) => x.slots).length, group181 ? 50 : spatial180 ? 26 : tone178 ? 35 : tone177 ? 70 : tone176 ? 7 : 8);
 fs.writeFileSync(
   dir + "consumers.json",
   JSON.stringify(

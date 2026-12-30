@@ -167,7 +167,7 @@ try {
         );
         const solo = layer(30, params, { uid: "solo" });
         assert.deepEqual(solo.params, game.params);
-        assert.equal(solo.operatorVersion, 5);
+        assert.equal(solo.operatorVersion, 6); // The Custom Bayer backend still takes v5.
         g = graph([solo]);
         expected = field(row, "after_rgba");
       } else {

@@ -427,3 +427,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP180 · QA_PENDING
 
 [Đối chứng](../../../../qa/v101/capture180.md) · [Ledger](../../../../qa/v101/ledger180.json). RGB Shift và Perspective v2, Transform Archived v3 giới hạn ở Bilinear đã đối chứng. Đã đo 20 chart và 5 trạng thái ảnh thật, so 96 ca project cũ, kiểm 89 slot texture và 14 cặp PNG web/offline. Test lịch sử Torn Photo khôi phục HSV cũ, giữ golden. 373 test Node qua, kiểm lại 12 test và Chrome sau chỉnh Inspector. Không suy PASS toàn preset hay các revision Archived khác. Chưa chạy release gate.
+
+## CAP181 · QA_PENDING
+
+[Native, local and deferred checks](../../../../qa/v101/capture181.md) · [Ledger](../../../../qa/v101/ledger181.json). Verified #66 variable pupil and #35 uniform affine on opaque chart/photo, #58 dry D, #30 scoped P21 improvement and #60 Inspector. Random Grid still visibly differs. Halftone trial remains in QA. 165 historical RGBA cases, 89 texture identities, 14 PNG pairs and 160 Inspector states passed. Full integration pending. Parent CI #87 failed its combined release step.

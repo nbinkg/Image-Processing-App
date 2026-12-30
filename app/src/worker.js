@@ -48,7 +48,7 @@ import { blackPaper, loadStock } from "./loadStock.js";
 import { pixels, output, stockPixels } from "./io.js";
 import { render, crop, alignDraftPalettes } from "./render.js";
 import { operatorFlags } from "./graph.js";
-import { specs } from "./spec.js";
+import { specs, priorLensControls, priorGridControls } from "./spec.js";
 import { shrink, scaleDraftLength } from "./proxy.js";
 let last, small, smallKey;
 const star = (list) =>
@@ -90,7 +90,11 @@ function proxy(src, g, assets) {
     for (let l of list)
       if (l.layers) scale(l.layers);
       else
-        for (let [key, c] of Object.entries(specs[l.id].controls)) {
+        for (let [key, c] of Object.entries(
+          l.id === 66 && !operatorFlags(l)?.irisBlur ? priorLensControls
+          : l.id === 35 && !operatorFlags(l)?.tileSpace ? priorGridControls
+          : specs[l.id].controls
+        )) {
           if (
             // v2 repeats thresholds in tone space. Only outline width is spatial.
             !(

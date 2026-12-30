@@ -1,4 +1,4 @@
-import { specs, zones, visible, inactive, thermalMap } from "./spec.js";
+import { specs, zones, visible, inactive, thermalMap, spotInks, priorLensControls, priorGridControls } from "./spec.js";
 // Groups declare semantic ownership. Their display order may change without
 // changing the module, canonical parameter key or group-qualified field ID.
 const sections = {
@@ -78,7 +78,7 @@ const sections = {
     "Tile transforms":
       "Layout Offsets TransformSource UVx UVy StretchX StretchY Scale Rotate Wrap Variation",
     "Grid guides":
-      "Guide Stroke Gap Color Marker MarkerSize MarkerColor ShowHidden ShowVisible",
+      "Guide Stroke Gap Color Marker MarkerSize MarkerStroke MarkerColor ShowHidden ShowVisible",
     "Hide tiles": "Hidden HideSource HideInvert",
     Background:
       "Background BackgroundSource BackgroundCutoff BackgroundInvert Reveal",
@@ -161,7 +161,7 @@ const sections = {
     ),
   },
   66: {
-    Focus: "CenterX CenterY Radius Aspect Rotation Feather Focus Strength",
+    Focus: "CenterX CenterY Radius Aspect Rotation Feather Focus InvertMask Strength Samples",
     Bokeh:
       "Blades Roundness BladeRotation Anamorphic Catadioptric ApertureFeather",
   },
@@ -248,6 +248,25 @@ const ranges = {
   UnderLow: "UnderHigh",
 };
 export const debugKeys = new Set(["DebugMask", "ShowZones", "ShowClipping"]);
+// Only the five dry-plate pigments measured in CAP120/124 have known RGB.
+export const risographInks = {
+  Black: spotInks[0],
+  Blue: spotInks[4],
+  Yellow: spotInks[13],
+  "Bright Red": spotInks[20],
+  "Fluorescent Pink": spotInks[30],
+};
+export function registrationControl(p, key, c) {
+  if (!/^Shift[A-D]?[XY]$/.test(key)) return c;
+  return p.NormalizedRegistration
+    ? { ...c, min: -0.01, max: 0.01, step: 0.001, unit: "ratio" }
+    : { ...c, unit: "px" };
+}
+export function registrationValue(control, pos, isY) {
+  const { min, max, step } = control;
+  const unit = isY ? 1 - pos : pos;
+  return +(min + step * Math.round(unit * (max - min) / step)).toFixed(6);
+}
 export const namesInk = {
   Carbon: "#19191b",
   Cobalt: "#2450c3",
@@ -348,17 +367,19 @@ export function describe(spec) {
 export const contracts = specs.map(describe);
 export function randomize(l) {
   const p = l.params;
-  for (const [key, c] of Object.entries(specs[l.id].controls)) {
+  const controls = l.id === 66 && !Object.hasOwn(p, "Samples") ? priorLensControls
+    : l.id === 35 && !Object.hasOwn(p, "MarkerStroke") ? priorGridControls
+    : specs[l.id].controls;
+  for (const [key, c] of Object.entries(controls)) {
     if (debugKeys.has(key) || ([12, 13].includes(l.id) && !included(l, { key, control: c })) || !visible(c, p) || inactive(l.id, key, p))
       continue;
-    if (c.type === "number")
+    if (c.type === "number") {
+      const {min,max,step} = l.id === 58 ? registrationControl(p, key, c) : c;
       p[key] = Math.min(
-        c.max,
-        +(
-          c.min +
-          c.step * Math.round((Math.random() * (c.max - c.min)) / c.step)
-        ).toFixed(6),
+        max,
+        +(min + step * Math.round((Math.random() * (max - min)) / step)).toFixed(6),
       );
+    }
     if (c.type === "color")
       p[key] =
         "#" +
@@ -417,6 +438,11 @@ export function included({ id, params: p, operatorVersion, archived }, { key, co
   // The camera panel permits staging depth settings before enabling alpha.
   if (id === 52 && operatorVersion === 2 && !archived && control.when?.[0] === "DepthKey")
     return true;
+  if ((id === 35 || id === 66) && !Object.hasOwn(p,key)) return false;
+  if(id===35 && key==="MarkerStroke" && (p.Layout!=="Tiles" || !["Plus","Cross","Ring"].includes(p.Marker))) return false;
+  // A dormant plate can be prepared before enabling it.
+  if (id === 58 && p.NormalizedRegistration && /^Enable[A-D]$/.test(control.when?.[0])) return true;
+  if (id === 60 && !archived && /^[CMYK](Ink|Angle|Offset[XY])$/.test(key)) return true;
   if (!visible(control, p)) return false;
   if (id === 13 && !Object.hasOwn(p, key)) return false;
   if (id === 12) {

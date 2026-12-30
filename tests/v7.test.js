@@ -134,7 +134,7 @@ test("DOF pupil support remains nonempty across annulus sweep", () => {
         for (const Catadioptric of [0.7, 0.71, 0.74, 0.75, 0.76, 0.94, 0.95])
           assert.ok(
             pupil(
-              layer(66, { Strength, Blades, BladeRotation, Catadioptric })
+              layer(66, { Strength, Blades, BladeRotation, Catadioptric }, {operatorVersion:undefined})
                 .params,
             ).length,
           );

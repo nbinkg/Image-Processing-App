@@ -108,7 +108,7 @@ test("CAP115 shared revision / Add / Reset / all actual factory consumers includ
   for (const { node, ref } of consumers)
     for (const l of node.layers.filter((n) => n.id === 30)) {
       total++;
-      assert.equal(l.operatorVersion, 5);
+      assert.equal(l.operatorVersion, l.archived ? 5 : 6);
       const s = book.presets[ref].slots[l.slot];
       if (s.observed) {
         mapped++;
@@ -130,8 +130,8 @@ test("CAP115 shared revision / Add / Reset / all actual factory consumers includ
           }[s.observed.pattern],
         );
       }
-      const a = resolveFactory("effect:dither").node,
-        b = resetOperator(layer(30, {}, { operatorVersion: 3 }));
+      const a = l.archived ? layer(30, {}, { archived: true }) : resolveFactory("effect:dither").node,
+        b = resetOperator(layer(30, {}, { operatorVersion: 3, ...(l.archived && { archived: true }) }));
       assert.deepEqual(a, b);
       assert.equal(a.params.Pattern, "Random");
       a.params = b.params = l.params;

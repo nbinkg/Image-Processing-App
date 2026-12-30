@@ -114,7 +114,7 @@ add(
   {
     Frequency: int(55, 2, 600, "cells"),
     InkMix: n(1),
-    Gain: n(0.05, -0.25, 0.25, 0.005),
+    Gain: n(0.05, -0.25, 0.4, 0.005),
     Shape: opt("Round|Square|Line|Hatch"),
     Paper: "#f0f2f5",
     Opaque: true,
@@ -517,7 +517,7 @@ add(
 );
 add(
   58,
-  "Print two noisy plates with independent registration.",
+  "Separate up to four spot inks with independent registration.",
   {
     InkA: "#ff305c",
     InkB: "#1441c9",
@@ -875,7 +875,7 @@ export function inactive(id, key, p) {
     id === 66 &&
     key === "Rotation" &&
     p.Focus === "Ellipse" &&
-    p.Aspect === 1
+    p.Aspect === (p.Samples ? 0 : 1)
   )
     return "Change Aspect or Focus first.";
   if (
@@ -917,7 +917,7 @@ export function inactive(id, key, p) {
   if (id === 25 && p.Transparent && ["Composite", "Color"].includes(key))
     return "Turn off Transparent to tint.";
   if (
-    id === 58 &&
+    id === 58 && !p.NormalizedRegistration &&
     ((!p.EnableA && ["InkA", "ShiftAX", "ShiftAY"].includes(key)) ||
       (!p.EnableB && ["InkB", "ShiftX", "ShiftY"].includes(key)))
   )
@@ -945,7 +945,7 @@ export function inactive(id, key, p) {
       return "Choose a marker shape.";
   }
   if (id === 60 && key === "Seed" && !p.Ragged)
-    return "Seed varies ragged edges. Increase Ragged first.";
+    return "Seed varies ragged edges. Increase Edge roughness first.";
   if (id === 55 && key === "CloudSize" && !p.Mottling)
     return "Increase Mottling first.";
   if (
@@ -1511,7 +1511,40 @@ for (const key of ["FOV", "RotateX", "RotateY", "RotateZ"])
   specs[52].controls[key].step = 0.01;
 specs[27].controls.Threshold.step = 0.001;
 extend(43, { KeySpace: when(opt("Hue + lightness|RGB"), "ColorKey", true) }, 7);
-specs[60].controls.Black.label = "Undercolor removal";
+// CAP181. Keep the stored unit and all historically valid values. The
+// plate shift direction was measured on a 512² reference only.
+const screen = specs[60].controls;
+screen.Gain.hint = "Native 0–0.4 · negative values are a Raster extension";
+screen.Frequency.hint = "Native 10–300 · Raster extends to 2–600";
+screen.InkLimit.hint = "Native 200–400% · Raster extends down to 10%";
+screen.Seed.hint = "Native 0–100 · Raster extends to 9999.";
+screen.Black.label = "Undercolor removal";
+screen.Gain.label = "Dot gain";
+screen.Ragged.label = "Edge roughness";
+screen.InkMix.label = "Ink density";
+screen.Shape.label = "Pattern";
+for (const plate of "CMYK") {
+  const angle = screen[plate + "Angle"];
+  angle.step = 0.5;
+  angle.hint = "Native −90° to 90° · Raster extends to ±180°";
+  for (const axis of "XY") {
+    const control = screen[plate + "Offset" + axis];
+    control.label = plate + " shift " + axis + (axis === "Y" ? " ↑" : "");
+    control.step = 0.01;
+  }
+}
+export function screenPanelControl(key, control) {
+  if (key === "InkLimit")
+    return { ...control, min: 10, max: 400, step: 1, label: "Total ink", unit: "%",
+      show: v => +(100 * v).toFixed(6), store: v => v / 100 };
+  if (/^[CMYK]OffsetY$/.test(key)) {
+    const flip = v => v === 0 ? 0 : -v;
+    return { ...control, show: flip, store: flip };
+  }
+  if (key === "Shape")
+    return { ...control, options: ["Round","Euclidean","Elliptical","Square","Diamond","Line","Hatch"] };
+  return control;
+}
 
 // Since v9, a transform may fill the area outside its input instead of
 // extending the edge. Legacy files have zero background alpha.
@@ -1696,7 +1729,7 @@ initial(58, {
   InkA: spotInks[20],
   InkB: spotInks[4],
   InkC: spotInks[13],
-  InkD: "#202020",
+  InkD: spotInks[0],
 });
 for (const [i, plate] of [..."ABCD"].entries()) {
   const values = [
@@ -1720,6 +1753,8 @@ for (const [i, plate] of [..."ABCD"].entries()) {
       { step: 0.001, unit: "" },
     );
 }
+specs[58].controls.Grain.label = "Grain opacity";
+specs[58].controls.GrainSoftness.hint = "Native 0–0.5 · Raster extends to 1";
 specs[68].controls.Length.step = 0.01;
 specs[23].controls.Length.step = 0.1;
 specs[23].controls.Length.max = 200;
@@ -1924,3 +1959,25 @@ initial(52, { CameraZoom: .17, RotateX: -25, DepthValue: -.79, DepthRange: 1.89,
 specs[52].controls.RotateZ.step = .01;
 Object.assign(specs[52].controls.DepthValue,{min:-3,max:3});
 Object.assign(specs[52].controls.DepthRange,{min:0,max:3,step:.01});
+
+// CAP181: stored pixel-radius pupils and legacy grid ratios are read verbatim.
+export const priorLensControls = structuredClone(specs[66].controls);
+export const priorLensDefaults = Object.freeze(defaults(66));
+export const priorGridControls = structuredClone(specs[35].controls);
+export const priorGridDefaults = Object.freeze(defaults(35));
+extend(66, {
+  Radius:n(.35,.01,4), Aspect:n(0,0,5,.05), Feather:n(2,.5,6,.1),
+  Strength:n(.01,0,.1,.001), Samples:n(150,10,1000,10), InvertMask:false,
+  Blades:int(6,3,10), Roundness:n(0), BladeRotation:angle(),
+  ApertureFeather:n(0,0,.9), Catadioptric:n(0,0,.7), Anamorphic:n(1,1,3),
+},11);
+for (const [key,label] of Object.entries({Radius:"Focus radius", Feather:"Falloff", Aspect:"Aspect stretch", Rotation:"Mask rotation",Strength:"Blur strength", BladeRotation:"Aperture rotation",Anamorphic:"Anamorphic stretch"}))
+  specs[66].controls[key].label=label;
+extend(35,{
+  Layout:opt("Tiles|Random|Mapped"), Marker:opt("Plus|Circle|Ring|Cross|Square|Diamond|Triangle|Off"),
+  MarkerSize:n(5.1,0,42,.1,"px"), MarkerStroke:n(1.5,.5,6,.1,"px"),
+  StretchX:n(2**1.49,.1,8,.001),StretchY:n(2**.76,.1,8,.001),
+  Rotate:int(0,-360,360,"°"), Gap:when(n(6,0,60,.5,"px"),"Guide","Frames"),
+},11);
+initial(35,{Density:8,Seed:1,UVx:.47,UVy:0,Variation:1,Wrap:false,Stroke:1.5,
+  Color:"#0f0f12",MarkerColor:"#75ff38",ShowVisible:false,Background:"#09090b"});
