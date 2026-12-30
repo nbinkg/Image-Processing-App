@@ -1,4 +1,4 @@
-import { specs, zones, visible, inactive, thermalMap, spotInks, priorLensControls, priorGridControls } from "./spec.js";
+import { specs, zones, visible, inactive, thermalMap, spotInks, spotNames, priorLensControls, tileV2Controls, priorGridControls } from "./spec.js";
 // Groups declare semantic ownership. Their display order may change without
 // changing the module, canonical parameter key or group-qualified field ID.
 const sections = {
@@ -76,7 +76,7 @@ const sections = {
     Irregularity:
       "Irregularity Activation ActivationSource ActivationInvert ActivationSoftness NoiseSize",
     "Tile transforms":
-      "Layout Offsets TransformSource UVx UVy StretchX StretchY Scale Rotate Wrap Variation",
+      "Layout Offsets TransformSource TileNoise TileNoiseSize UVx UVy StretchX StretchY Scale Rotate Wrap Variation",
     "Grid guides":
       "Guide Stroke Gap Color Marker MarkerSize MarkerStroke MarkerColor ShowHidden ShowVisible",
     "Hide tiles": "Hidden HideSource HideInvert",
@@ -248,14 +248,9 @@ const ranges = {
   UnderLow: "UnderHigh",
 };
 export const debugKeys = new Set(["DebugMask", "ShowZones", "ShowClipping"]);
-// Only the five dry-plate pigments measured in CAP120/124 have known RGB.
-export const risographInks = {
-  Black: spotInks[0],
-  Blue: spotInks[4],
-  Yellow: spotInks[13],
-  "Bright Red": spotInks[20],
-  "Fluorescent Pink": spotInks[30],
-};
+export const risographInks = Object.fromEntries(
+  spotNames.map((name, id) => [name, spotInks[id]]),
+);
 export function registrationControl(p, key, c) {
   if (!/^Shift[A-D]?[XY]$/.test(key)) return c;
   return p.NormalizedRegistration
@@ -369,6 +364,7 @@ export function randomize(l) {
   const p = l.params;
   const controls = l.id === 66 && !Object.hasOwn(p, "Samples") ? priorLensControls
     : l.id === 35 && !Object.hasOwn(p, "MarkerStroke") ? priorGridControls
+    : l.id === 35 && l.operatorVersion === 2 ? tileV2Controls
     : specs[l.id].controls;
   for (const [key, c] of Object.entries(controls)) {
     if (debugKeys.has(key) || ([12, 13].includes(l.id) && !included(l, { key, control: c })) || !visible(c, p) || inactive(l.id, key, p))

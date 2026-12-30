@@ -110,7 +110,7 @@ for (let [i, k] of [..."CMYK"].entries()) {
 }
 add(
   60,
-  "Screen process inks at independent angles. Frequency counts cells along the short side.",
+  "Screen process inks at independent angles. Solo K Round and Line count cells along the height. Other screens count along the short side.",
   {
     Frequency: int(55, 2, 600, "cells"),
     InkMix: n(1),
@@ -935,6 +935,12 @@ export function inactive(id, key, p) {
   )
     return "Increase Merge Cutoff first.";
   if (id === 35) {
+    if (key === "TileNoise" || key === "TileNoiseSize") {
+      if (!["Lightness", "Saturation"].includes(p.TransformSource))
+        return "Choose Lightness or Saturation.";
+      if (!p.Variation) return "Increase Variation.";
+      if (key === "TileNoiseSize" && !p.TileNoise) return "Increase Tile Noise.";
+    }
     if (p.Layout === "Mapped" && key === "Seed")
       return "Mapped uses the saved offsets. Choose Random to use Seed.";
     const hidden = p.HideInvert ? p.Hidden < 1 : p.Hidden > 0;
@@ -1706,14 +1712,81 @@ extend(
   },
   10,
 );
-// Native spot indices with a dry plate measurement, CAP120/124.
-// Keep the recorded approximation for pigments without a measured ramp.
+// CAP182 dry plate IDs. Independent RGB ramps on white paper, verified
+// through the four-plate model before using the colours for fresh recipes.
+export const spotNames = [
+  "Black",
+  "Black Simulated",
+  "Risofederal Blue",
+  "Medium Blue",
+  "Blue",
+  "Cornflower",
+  "Aqua",
+  "Mint",
+  "Teal",
+  "Hunter Green",
+  "Green",
+  "Kelly Green",
+  "Moss",
+  "Yellow",
+  "Sunflower",
+  "Melon",
+  "Apricot",
+  "Orange",
+  "Red",
+  "Coral",
+  "Bright Red",
+  "Marine Red",
+  "Burgundy",
+  "Violet",
+  "Grape",
+  "Purple",
+  "Brown",
+  "Light Grey",
+  "Flat Gold",
+  "Metallic Gold",
+  "Fluorescent Pink",
+  "Fluorescent Orange",
+  "Fluorescent Red",
+  "Fluorescent Yellow",
+  "Fluorescent Green"
+];
 export const spotInks = Object.freeze({
   0: "#000000",
+  1: "#231f20",
+  2: "#3255a4",
+  3: "#3d5588",
   4: "#0078bf",
+  5: "#62a8e5",
+  6: "#5ec8e5",
+  7: "#82d8d5",
+  8: "#00838a",
+  9: "#407060",
+  10: "#00a95c",
+  11: "#67b346",
+  12: "#516e5a",
   13: "#ffe800",
+  14: "#ffb511",
+  15: "#ffae3b",
+  16: "#f6a04d",
+  17: "#ff6c2f",
+  18: "#ff665e",
+  19: "#ff8e91",
   20: "#f15060",
+  21: "#d2515e",
+  22: "#914e72",
+  23: "#9d7ad2",
+  24: "#775d7a",
+  25: "#765ba7",
+  26: "#925f52",
+  27: "#88898a",
+  28: "#bb8b41",
+  29: "#ac936e",
   30: "#ff48b0",
+  31: "#ff7477",
+  32: "#f65058",
+  33: "#ffec00",
+  34: "#e3ed55",
 });
 initial(58, {
   Paper: "#f5f1e8",
@@ -1981,3 +2054,13 @@ extend(35,{
 },11);
 initial(35,{Density:8,Seed:1,UVx:.47,UVy:0,Variation:1,Wrap:false,Stroke:1.5,
   Color:"#0f0f12",MarkerColor:"#75ff38",ShowVisible:false,Background:"#09090b"});
+
+export const tileV2Controls = structuredClone(specs[35].controls);
+export const tileV2Defaults = Object.freeze(defaults(35));
+extend(35, {
+  TransformSource: opt("Lightness|Saturation|Random|Luminance|Horizontal|Vertical"),
+  TileNoise: when(n(1), "Layout", "Tiles"),
+  TileNoiseSize: when(n(.25,.02,2,.01), "Layout", "Tiles"),
+}, 11);
+specs[35].controls.TileNoise.hint = "Blend tile signal with a seeded Raster noise field";
+specs[35].controls.TileNoiseSize.hint = "Noise wavelength relative to frame height";

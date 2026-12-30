@@ -144,7 +144,9 @@ test("CAP123 B/C rotate the registered pixel center, repeat and use height on bo
     }
   const src = fixture(73, 41, 0);
   const draw = (v, p) => {
-    const l = layer(58, p, { operatorVersion: v }),
+    // Compare the sampler with the same historical carbon ink. Fresh Add
+    // changed ink D to black in CAP181. Its new default has its own test.
+    const l = layer(58, { InkD: "#202020", ...p }, { operatorVersion: v }),
       saved = unpack(pack(graph([l]))).g;
     assert.equal(saved.layers[0].operatorVersion, v);
     assert.equal(resetOperator(structuredClone(l)).operatorVersion, 4);

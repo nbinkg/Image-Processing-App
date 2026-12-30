@@ -431,3 +431,7 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 ## CAP181 · QA_PENDING
 
 [Native, local and deferred checks](../../../../qa/v101/capture181.md) · [Ledger](../../../../qa/v101/ledger181.json). Verified #66 variable pupil and #35 uniform affine on opaque chart/photo, #58 dry D, #30 scoped P21 improvement and #60 Inspector. Random Grid still visibly differs. Halftone trial remains in QA. 165 historical RGBA cases, 89 texture identities, 14 PNG pairs and 160 Inspector states passed. Full integration pending. Parent CI #87 failed its combined release step.
+
+## CAP182 · QA_PENDING
+
+[Scoped evidence and 1:1 comparisons](../../../../qa/v101/capture182.md). Local candidate covers Adaptive count sampling, 35 measured ink IDs, K-only Round/Line and source-driven tile signals. Actual RotateZ failed on 100.8° outside panel travel. 50.4° passed PNG, readback and Undo. 192 active fields and 112 options passed in the scoped browser run. 118 final scoped tests passed. All 150 historical comparisons and 89 texture bindings retained. Ten fresh factory deltas are listed in the report. 14 web/offline pairs matched. Cotton, grain, random variation, one Adaptive split and unmeasured modes remain open. Full release QA deferred.

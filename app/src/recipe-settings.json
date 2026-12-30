@@ -13428,7 +13428,14 @@
       "Y": false,
       "YAngle": 0,
       "K": true,
-      "KAngle": 0
+      "KAngle": 0,
+      "Ragged": 0.43,
+      "Seed": 0,
+      "InkLimit": 3,
+      "CInk": "#0078bf",
+      "MInk": "#ff48b0",
+      "YInk": "#ffe800",
+      "KInk": "#000000"
      },
      "origin": {
       "Frequency": "LIVE_UI_APPROX",
@@ -13443,7 +13450,14 @@
       "Y": "LIVE_UI_APPROX",
       "YAngle": "LIVE_UI_APPROX",
       "K": "LIVE_UI_APPROX",
-      "KAngle": "LIVE_UI_APPROX"
+      "KAngle": "LIVE_UI_APPROX",
+      "Ragged": "CAP137_PANEL",
+      "Seed": "CAP137_PANEL",
+      "InkLimit": "CAP137_PANEL",
+      "CInk": "CAP137_PANEL",
+      "MInk": "CAP137_PANEL",
+      "YInk": "CAP137_PANEL",
+      "KInk": "CAP137_PANEL"
      },
      "wrapper": {
       "enabled": true,
@@ -14491,7 +14505,14 @@
       "MAngle": 75,
       "YAngle": 0,
       "K": true,
-      "KAngle": 45
+      "KAngle": 45,
+      "Ragged": 0.6,
+      "Seed": 0,
+      "InkLimit": 3,
+      "CInk": "#0078bf",
+      "MInk": "#ff48b0",
+      "YInk": "#ffe800",
+      "KInk": "#000000"
      },
      "origin": {
       "Frequency": "LIVE_UI_APPROX",
@@ -14506,7 +14527,14 @@
       "Y": "LIVE_UI_APPROX",
       "YAngle": "LIVE_UI_APPROX",
       "K": "LIVE_UI_APPROX",
-      "KAngle": "LIVE_UI_APPROX"
+      "KAngle": "LIVE_UI_APPROX",
+      "Ragged": "CAP137_PANEL",
+      "Seed": "CAP137_PANEL",
+      "InkLimit": "CAP137_PANEL",
+      "CInk": "CAP137_PANEL",
+      "MInk": "CAP137_PANEL",
+      "YInk": "CAP137_PANEL",
+      "KInk": "CAP137_PANEL"
      },
      "wrapper": {
       "enabled": true,

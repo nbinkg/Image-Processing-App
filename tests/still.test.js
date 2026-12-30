@@ -15,7 +15,8 @@ function fixture(width, height, fn) {
   return { data, width, height };
 }
 const digest = (img) => Buffer.from(decode(encode(img)).data);
-test("4×4 mark translated two pixels keeps ink within the cell", () => {
+// Preserve the unmarked cell integrator. Current K-only plate phase is tested separately.
+test("Historical 4×4 mark translated two pixels keeps ink within the cell", () => {
   let ink = [];
   for (let shift of [0, 2]) {
     let a = fixture(128, 128, (x, y) =>
@@ -35,7 +36,7 @@ test("4×4 mark translated two pixels keeps ink within the cell", () => {
           KInk: "#000000",
           Gain: 0,
           Paper: "#ffffff",
-        }),
+        }, { operatorVersion: undefined }),
       ]),
     );
     let bytes = digest(out);

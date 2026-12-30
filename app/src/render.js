@@ -318,7 +318,7 @@ function activeLayer(l) {
 // Use the original prefix (including scan identities) and the extraction mode.
 function paletteKey(prefix, l, key) {
   if (l.params.Palette !== "Adaptive" || !operatorFlags(l)?.dither5) return key;
-  return prefix + "#adaptive5:" + l.params.Colors + ":" + l.params.Distance;
+  return prefix + (operatorFlags(l).adaptiveCounts ? "#adaptive7:" : "#adaptive5:") + l.params.Colors + ":" + l.params.Distance;
 }
 // The worker owns this disposable draft graph. Resolve against the full
 // layer input before scaling any parameters. Never substitute raw source

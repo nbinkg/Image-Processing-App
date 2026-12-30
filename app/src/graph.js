@@ -17,7 +17,7 @@ import {
   defaults,
   specs,
   priorCameraDefaults,
-  priorLensDefaults, priorLensControls, priorGridDefaults, priorGridControls,
+  priorLensDefaults, priorLensControls, priorGridDefaults, tileV2Defaults, tileV2Controls, priorGridControls,
   priorBalanceDefaults,
   priorDuotoneDefaults,
   priorTemperatureDefaults,
@@ -143,8 +143,8 @@ const revisions = {
   },
   25: { standard: 2, readable: [2], feature: () => "linearVignette" },
   30: {
-    standard: 6,
-    readable: [2, 3, 4, 5, 6],
+    standard: 7,
+    readable: [2, 3, 4, 5, 6, 7],
     preMarker: true,
     feature: (v, p) =>
       v >= 4
@@ -164,7 +164,8 @@ const revisions = {
       "spotTransfer",
   },
   60: {
-    readable: [2, 3],
+    standard: 4,
+    readable: [2, 3, 4],
     feature: (v, p) =>
       v === 2
         ? "areaScreen"
@@ -200,7 +201,7 @@ const revisions = {
   },
   40: { standard: 2, readable: [2], feature: () => "axisStretch" },
   49: { readable: [2, 3] },
-  35: { standard: 2, readable: [2], feature: () => "tileSpace" },
+  35: { standard: 3, readable: [2, 3], feature: () => "tileSpace" },
   66: { standard: 2, readable: [2], feature: () => "irisBlur" },
   52: { standard: 2, readable: [2], feature: () => "cameraPlane" },
   65: { readable: [2, 3, 4, 5, 6] },
@@ -233,6 +234,7 @@ export function operatorRevision(id, wrapper = {}, params = wrapper.params) {
   if (wrapper.legacy9 || wrapper.legacy10) return {};
   if (id === 20 && !(wrapper.archived && params?.GrainStock === portra800))
     return {};
+  if (id === 60 && wrapper.archived) return {};
   if (id === 30 && wrapper.archived) return { operatorVersion: 5 };
   if (id === 13 && wrapper.archived) return { operatorVersion: 2 };
   if (wrapper.archived && [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 14, 15, 25, 35, 40, 52, 66, 71, 72].includes(id)) return {};
@@ -418,6 +420,11 @@ export function operatorFlags({
       params.ShadowLight <= params.LightHighlight &&
       params.LightHighlight <= params.HighlightSpecular)
     return { linearStrength: true, polarGrade: true, saturateGrade: true };
+  if (feature === "tileSpace" && operatorVersion === 3) return {tileSpace:true,tileSignal:true};
+  if (id === 60 && operatorVersion === 4 && params.K &&
+      !params.C && !params.M && !params.Y &&
+      ["Line", "Round"].includes(params.Shape))
+    return { areaScreen: true, screenedKey: true };
   if (feature === "keyScreen") return { areaScreen: true, keyScreen: true };
   if (feature === "spotTransfer" && operatorVersion === 4)
     return { spotTransfer: true, stockGrain: true, registeredGrain: true };
@@ -425,9 +432,14 @@ export function operatorFlags({
     return { spotTransfer: true, stockGrain: true };
   if (feature === "dither4" && operatorVersion >= 5) {
     // CAP181: the crossing test only isolates the P21 weighted metric.
-    const bounded = operatorVersion === 6 && !archived &&
+    const bounded = operatorVersion >= 6 && !archived &&
       params.Pattern === "Clustered print" && params.Distance === "Perceptual";
-    return { dither4: true, dither5: true, ...(bounded && { boundedDither: true }) };
+    const adaptive = operatorVersion === 7 && !archived && params.Palette === "Adaptive";
+    return {
+      dither4: true, dither5: true,
+      ...(adaptive && { adaptiveCounts: true }),
+      ...(bounded && { boundedDither: true }),
+    };
   }
   return feature ? { [feature]: true } : null;
 }
@@ -503,7 +515,7 @@ export const layer = (id, params = {}, wrapper = {}) => ({
   ...operatorRevision(id, wrapper, params),
   id,
   params: {
-    ...([4, 13].includes(id) && wrapper.operatorVersion === 2
+    ...(id === 35 && wrapper.operatorVersion === 2 ? tileV2Defaults : [4, 13].includes(id) && wrapper.operatorVersion === 2
       ? historicalDefaults[id]
       : historicalDefaults[id] &&
     (wrapper.archived ||
@@ -743,6 +755,7 @@ export function validate(g) {
       check(Number.isInteger(l.id) && specs[l.id], "effect " + l.id);
       let c = l.id === 66 && !operatorFlags(l)?.irisBlur ? priorLensControls
         : l.id === 35 && !operatorFlags(l)?.tileSpace ? priorGridControls
+        : l.id === 35 && l.operatorVersion === 2 ? tileV2Controls
         : l.id === 12 && !l.operatorVersion
         ? priorThermalControls
         : l.id === 13 && l.operatorVersion !== 3 ? priorThresholdControls : specs[l.id].controls;

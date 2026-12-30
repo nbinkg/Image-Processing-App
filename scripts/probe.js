@@ -154,7 +154,12 @@ for (let s of specs) {
       a.params.ZoneMix = 1;
     if (s.id === 34 && key === "Seed") a.params.Breaks = 0.25;
     if (s.id === 35) {
-      if (key === "Seed") a.params.Layout = "Random";
+      if (["Seed", "NoiseSize"].includes(key)) {
+        a.params.Layout = "Random";
+        a.params.TransformSource = "Random";
+      }
+      if (key === "TransformSource") a.params.TileNoise = 0.3;
+      if (key === "ShowVisible") Object.assign(a.params,{Hidden: .5, Reveal: true});
       if (["Reveal", "Background"].includes(key)) a.params.Hidden = 0.4;
       if (["MarkerSize", "MarkerColor"].includes(key))
         a.params.Marker = "Circle";
@@ -365,7 +370,10 @@ for (let s of specs) {
     // The storage contract also admits legacy values. Exercise the
     // current Inspector within the observed travel of the new controls.
     const panelValues = {
+      35: { StretchX: 2, StretchY: 0.5 },
       40: { Stretch: -1 },
+      52: { RotateZ: 50.4 }, // 78% of the current −90…90° panel
+      66: { Samples: 780 },
       76: { Size: 2.35, Shadows: 0.37, Mids: 0.78, Highlights: 0.42 },
       42: {
         Facets: 13,

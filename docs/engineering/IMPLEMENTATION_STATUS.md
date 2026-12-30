@@ -302,3 +302,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP181 · QA_PENDING
 
 [Scoped validation](../../qa/v101/capture181.md) · [Ledger](../../qa/v101/ledger181.json). Verified local Add/edit/Reset/Undo/Save/Open, 28 real downloads, 50 slots across 46 presets, 165 historical comparisons and 89 texture bindings. Scoped native findings include #66 and uniform #35. Random #35, Adaptive #30, pigment coverage and Halftone remain open. Seven fresh fixture deltas. Release gate pending.
+
+## CAP182 · QA_PENDING
+
+[Evidence](../../qa/v101/capture182.md) and [ledger](../../qa/v101/ledger182.json). Fresh #30 v7 samples Adaptive 2–18 consistently on eligible inputs, #58 resolves 35 dry ink IDs, #60 v4 corrects isolated K direction and pitch, and #35 v3 uses tile Lightness/Saturation. Inspector and test-unit conversions include archived behavior. Preserved 89 stock bindings and 150 old RGBA comparisons. Final scoped Node 118/118, browser 14 identical decoded PNG pairs. No new native full-stack approvals. Remote and full release gates remain open.

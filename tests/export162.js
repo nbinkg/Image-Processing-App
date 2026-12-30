@@ -10,7 +10,8 @@ import { catalog } from "../app/src/recipes.js";
 import { pack, graph, unpack, layer, resetOperator } from "../app/src/graph.js";
 import { file, read } from "./echo/fixtures.js";
 import { chains, transfers } from "./tone157.js";
-const group181 = process.argv.includes("--group181");
+const group182 = process.argv.includes("--group182");
+const group181 = group182 || process.argv.includes("--group181");
 const spatial180 = process.argv.includes("--spatial180");
 const frozen180 = spatial180 && JSON.parse(fs.readFileSync(".private/cap180/frozen.json")).rows;
 const tone179 = process.argv.includes("--tone179");
@@ -20,7 +21,13 @@ const tone176 = process.argv.includes("--tone176");
 const tone175 = process.argv.includes("--tone175");
 const adjust174 = group181 || spatial180 || tone178 || tone177 || tone176 || tone175 || process.argv.includes("--adjust174");
 const frozen179 = tone179 && JSON.parse(fs.readFileSync(".private/cap179/frozen.json")).rows;
-const tones = group181 ? [layer(30,{Gamma:1.3}),layer(35,{Variation:0}),layer(58,{Grain:0}),layer(60,{InkLimit:3}),layer(66,{Samples:110})] : spatial180 ? frozen180.map(r=>layer(r.id,r.params,r.id===49?{archived:true}:{})) : tone179 ? frozen179.map(r => layer(r.operator, r.params)) : tone178 ? [
+const tones = group182 ? [
+  layer(30,{Palette:"Adaptive",Colors:8,Gamma:1.6,Scale:2}),
+  layer(35,{TileNoise:0,TransformSource:"Saturation"}),
+  layer(58,{Grain:0,EnableD:true}),
+  layer(60,{C:false,M:false,Y:false,K:true,KAngle:0,Shape:"Line",Frequency:117,InkLimit:3}),
+  layer(66,{Samples:110})
+] : group181 ? [layer(30,{Gamma:1.3}),layer(35,{Variation:0}),layer(58,{Grain:0}),layer(60,{InkLimit:3}),layer(66,{Samples:110})] : spatial180 ? frozen180.map(r=>layer(r.id,r.params,r.id===49?{archived:true}:{})) : tone179 ? frozen179.map(r => layer(r.operator, r.params)) : tone178 ? [
   layer(0,{Tint:"#cc8034", HighlightsEV:-1}),
   layer(1,{Model:"OKLab",HueSoftness:0,LumaSoftness:0,HueVsSaturation:[[0,65],[100,65]]}),
 ] : tone177 ? [
@@ -168,7 +175,7 @@ const mixed = group181 ? [solo[1],solo[4]] : spatial180 ? [solo[0],solo[1],solo[
 const extended = process.argv.includes("--cap163");
 const t = performance.now(),
   count = stock ? firstMixed + 3 : extended ? 6 : 4,
-  dir = group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
+  dir = group182 ? ".private/cap182/" : group181 ? ".private/cap181/" : spatial180 ? ".private/cap180/" : tone179 ? ".private/cap179/" : tone178 ? ".private/cap178/" : tone177 ? ".private/cap177/" : tone176 ? ".private/cap176/" : tone175 ? ".private/cap175/" : adjust174 ? ".private/cap174/" : stock173 ? ".private/cap173/" : stock172 ? ".private/cap172/" : stock169 ? ".private/cap169/" : stock168 ? ".private/cap168/" : stock167 ? ".private/cap167/" : stock166
     ? ".private/cap166/"
     : stock165
       ? ".private/cap165/"
@@ -315,6 +322,18 @@ try {
             assert.deepEqual(unpack(JSON.parse(await dl("#save"))).g,g);
           }else if (group181 || spatial180) {
             if(group181 && i===2)await page.locator('[data-tab="D"]').click();
+            if (group182 && (i===2 || i===3)) {
+              if(i===3)await page.locator('[data-tab="K"]').click();
+              const field=i===2?"InkD":"KInk";
+              const btn=page.locator('[data-target="'+field+'"][data-ink="#e3ed55"]');
+              for(let j=0;j<4 && !(await btn.isVisible());j++)
+                await btn.locator("xpath=ancestor::details[not(@open)]").first().locator(":scope > summary").click();
+              await btn.click();await ready();
+              assert.equal(unpack(JSON.parse(await dl("#save"))).g.layers[0].params[field],"#e3ed55");
+              await page.click("#undo");await ready();
+              assert.deepEqual(unpack(JSON.parse(await dl("#save"))).g,g);
+              if(i===2)await page.locator('[data-tab="D"]').click();
+            }
             // Check displayed units, stored values and history, including signed log scale.
             const [key,initial,min,max,value,stored] = group181 ? [
               null, ["StretchY",-.76,-3,3,-1,2],

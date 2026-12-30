@@ -157,7 +157,7 @@ const byLuma = (a, b) =>
 export function sampledAdaptive(p, w, h) {
   return (
     p.dither5 &&
-    [2, 4, 18].includes(p.Colors) &&
+    (p.adaptiveCounts ? p.Colors >= 2 && p.Colors <= 18 : [2, 4, 18].includes(p.Colors)) &&
     w >= 64 &&
     h >= 64 &&
     !["Indexed", "Luma"].includes(p.Distance)
@@ -210,9 +210,8 @@ export function resolvePalette(p, d, w, h) {
       b = rgb(p.Light);
     }
   }
-  // Only counts supported by paired improvements. Eight colors regressed
-  // on a blind photo. Keep v4 for that and unverified counts, sub-grid
-  // artwork and the Raster-only distances.
+  // v7 uses one ordered sampler across the measured 2–18 range.
+  // Earlier graphs preserve their count-dependent split.
   if (p.Palette === "Adaptive")
     palette = sampledAdaptive(p, w, h)
       ? sampledPalette(d, w, h, p.Colors)

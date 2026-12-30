@@ -303,6 +303,76 @@ function keyScreen(src, out, w, h, p, q, paper, pitch, rank) {
     }
   return out;
 }
+// CAP182. An isolated key plate is centred half a cell from the origin.
+// Invert the area of a distance ramp over the unit cell once per tone.
+// This keeps the dot footprint continuous at the white and solid endpoints.
+function keyRadius(pitch, line) {
+  const m = pitch / Math.SQRT2 / (line ? 2 : 1);
+  const table = new Float32Array(257);
+  const reach = line ? 1 : Math.SQRT1_2;
+  // Integrals of clamp(t,0,1), first along a ray and then over the sector.
+  const f = t => t<=0 ? 0 : t<1 ? t*t/2 : t-.5;
+  const g = t => t<=0 ? 0 : t<1 ? t*t*t/6 : (t*t-t)/2+1/6;
+  const rays = line ? [] : Array.from({length:24},(_,j)=>
+    .5*m/Math.cos((j+.5)*Math.PI/96));
+  table[0]=-.5/m;
+  table[256]=reach+.5/m;
+  for(let i=1;i<256;i++){
+    const area=i/256;
+    let lo=table[i-1],hi=table[256];
+    for(let j=0;j<17;j++){
+      const mid=(lo+hi)/2,t=.5+mid*m;
+      let covered=0;
+      if(line) covered=(f(t)-f(t-m))/m;
+      else {
+        const center=g(t);
+        for(const r of rays) covered+=center-g(t-r)-r*f(t-r);
+        covered*=2*Math.PI/(rays.length*m*m);
+      }
+      if(covered<area)lo=mid;
+      else hi=mid;
+    }
+    table[i]=(lo+hi)/2;
+  }
+  return {m,table};
+}
+function screenedKey(src,out,w,h,p,q,paper,pitch) {
+  const line=p.Shape==="Line", {m,table}=keyRadius(pitch,line);
+  const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+  const encode=v=>255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055);
+  const opacity=p.InkMix**2,grain=Math.max(1,pitch/8);
+  const tone=Array.from({length:256},(_,v)=>{
+    const g=1-v/255;
+    const k=g**(1.3-.7*p.Black+(.04-.12*p.Black**4)*(1-g));
+    const t=k*k*(3-2*k);
+    return clamp((t+4*p.Gain*t*(1-t))*q.coverage);
+  });
+  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){
+    const X=x+.5-q.ox,Y=y+.5-q.oy;
+    const u=(X*q.c+Y*q.s)/pitch, v=(Y*q.c-X*q.s)/pitch;
+    const a=u-Math.floor(u)-.5, b=v-Math.floor(v)-.5;
+    const distance=line?2*Math.abs(b):Math.sqrt(a*a+b*b);
+    const k=tone[Math.max(src[i],src[i+1],src[i+2])];
+    const area=clamp(k*src[i+3]/255,Math.min(1,p.InkLimit));
+    const t=256*area,j=Math.min(255,t|0);
+    const radius=table[j]+(t-j)*(table[j+1]-table[j]);
+    // Edge irregularity and solid-ink texture respond independently.
+    const rim=4*area*(1-area);
+    const rough=p.Ragged && rim ? p.Ragged*Math.sqrt(rim)*
+      (edgeField(x/grain,y/grain,p.Seed)+.2*(rand(x,y,p.Seed+4)-.5)) : 0;
+    const alpha=clamp(.5+(radius-distance)*m+rough);
+    const tooth=rand(x,y,p.Seed)+rand(y,x,p.Seed+21)-1;
+    for(let c=0;c<3;c++){
+      const white=linear(clamp((.992+.01*tooth)*paper[c]/255));
+      const dye=q.color[c]/255;
+      const black=linear(clamp(paper[c]/255*(dye+(1-dye)*.075*(1+tooth))));
+      const printed=encode(white+alpha*(black-white));
+      out[i+c]=paper[c]+opacity*(printed-paper[c]);
+    }
+    if(p.Opaque)out[i+3]=255;
+  }
+  return out;
+}
 function areaScreen(src, out, w, h, p, plates, paper, pitch) {
   const rank = screenRank(p.Shape),
     exp = 1.3 - 0.7 * p.Black;
@@ -395,6 +465,31 @@ function gridTexel(d,w,h,x,y,wrap,sample) {
   }
   add(a+r,(1-u)*(1-v));add(b+r,u*(1-v));add(a+s,(1-u)*v);add(b+s,u*v);
   if(sample[3])for(let c=0;c<3;c++)sample[c]/=sample[3];
+}
+// Compute the source signal before filtering. In particular HSV saturation
+// of the mean colour is different from mean saturation on a colour edge.
+function tileSignal(src,w,h,cx,cy,dx,dy,sat) {
+  let mass=0,sum=0;
+  function add(x,y,weight) {
+    const i=4*(clamp(y,h-1)*w+clamp(x,w-1)),alpha=weight*src[i+3];
+    if (!alpha) return;
+    let value=lum(src,i);
+    if(sat) {
+      const r=src[i],g=src[i+1],b=src[i+2],hi=Math.max(r,g,b);
+      value=hi?255*(1-Math.min(r,g,b)/hi):0;
+    }
+    mass+=alpha;
+    sum+=alpha*Math.round(value);
+  }
+  for(let j=-3;j<=3;j+=2)for(let k=-3;k<=3;k+=2) {
+    const x=cx+k*dx/8-.5,y=cy+j*dy/8-.5,
+      a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;
+    add(a,b,(1-u)*(1-v));
+    add(a+1,b,u*(1-v));
+    add(a,b+1,(1-u)*v);
+    add(a+1,b+1,u*v);
+  }
+  return mass?2*sum/(255*mass)-1:0;
 }
 function gridInk(out,i,ink,t) {
   if(!t)return;
@@ -508,6 +603,8 @@ export function core(id, src, w, h, p) {
       rows = Array.from({ length: h }, (_, y) => cell(y, dy, 1)),
       nx = Math.ceil(w / dx);
     // Pack eligible adjacent cells into bounded, non-overlapping rectangles.
+    const tileSignals = p.tileSignal && (tileSpace ? p.Variation : p.Layout === "Random") &&
+      ["Lightness","Saturation"].includes(p.TransformSource) ? new Map() : null;
     const merged = new Map();
     if (p.MergeCutoff && p.MergeDepth) {
       const signals = new Map();
@@ -610,7 +707,26 @@ export function core(id, src, w, h, p) {
             seed + salt,
           );
         };
-        if (p.TransformSource !== "Random" || p.NoiseSize !== 1) {
+        if (tileSignals) {
+          const key = b*(nx+2)+a;
+          let pair=tileSignals.get(key);
+          if (!pair) {
+            const cx=x+.5-u, cy=y+.5-v;
+            const amount=tileSpace?p.TileNoise:0;
+            const base=amount===1?0:(1-amount)*tileSignal(src,w,h,cx,cy,dx,dy,p.TransformSource==="Saturation");
+            // Independent smooth fields. The exact native seed phase is unknown.
+            const period=h*p.TileNoiseSize;
+            const field=salt=>base+amount*2*edgeField(cx/period,cy/period,p.Seed+salt);
+            pair=[field(0),field(1)];
+            tileSignals.set(key,pair);
+          }
+          [s,t]=pair;
+          if (!tileSpace) {
+            ang=p.Rotate*rad*s;
+            c=Math.cos(ang);
+            l=Math.sin(ang);
+          }
+        } else if (p.TransformSource !== "Random" || p.NoiseSize !== 1) {
           s = signal(p.TransformSource, 0) * 2 - 1;
           t = signal(p.TransformSource, 1) * 2 - 1;
           ang = p.Rotate * rad * s;
@@ -745,6 +861,7 @@ export function core(id, src, w, h, p) {
         coverage: p[key + "Coverage"],
       }))
       .filter((q) => q.on);
+    if (p.screenedKey) return screenedKey(src,out,w,h,p,plates[0],paper,h/p.Frequency);
     if (p.areaScreen)
       return areaScreen(src, out, w, h, p, plates, paper, h / p.Frequency);
     // Integrate plate separation over each rotated screen cell before drawing.

@@ -231,7 +231,7 @@ export function checkCatalog(onlyId) {
         delete matched[k];
         if (Object.hasOwn(l, k)) matched[k] = l[k];
       }
-      const retained = [25, 30, 40].includes(id) && l.archived;
+      const retained = [25, 30, 40, 60].includes(id) && l.archived;
       if (retained) matched.archived = true;
       const runtime = [];
       const pairs = inputs.map((src, j) => {

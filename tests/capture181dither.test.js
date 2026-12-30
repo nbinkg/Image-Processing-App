@@ -26,7 +26,7 @@ const run = (n) => render(src, graph([n])).data;
 const sample = (d, x, y) => [...d.slice(at(x, y), at(x, y) + 4)];
 test("CAP181 P21/weighted bounds screen targets before choosing the ink. v5 and Archived retain original assignments", () => {
   const fresh = layer(30, p);
-  assert.equal(fresh.operatorVersion, 6);
+  assert.equal(fresh.operatorVersion, 7);
   assert.equal(operatorFlags(fresh).boundedDither, true);
   const next = run(fresh);
   assert.deepEqual(sample(next, 26, 0), [36, 36, 61, 255]);
@@ -42,7 +42,7 @@ test("CAP181 P21/weighted bounds screen targets before choosing the ink. v5 and 
     assert.deepEqual(loaded, n);
     assert.deepEqual(run(loaded), original);
     const reset = resetOperator(loaded);
-    assert.equal(reset.operatorVersion, n.archived ? 5 : 6);
+    assert.equal(reset.operatorVersion, n.archived ? 5 : 7);
     reset.params = { ...fresh.params };
     assert.deepEqual(run(reset), n.archived ? original : next);
   }

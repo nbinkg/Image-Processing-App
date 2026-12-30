@@ -343,6 +343,19 @@ test("White consumers and original Teal retain saved pixels under matching font 
         for (const k of ["InkA", "InkB", "InkC", "InkD"])
           if (old[k]) l.params[k] = old[k];
       }
+      // 9c9d1d9 Bronze Vessel predates CAP181's normalized radius,
+      // shifted focus, strength units and sampling controls. Reconstruct
+      // the serialized 122-ui12 instance, not a fresh factory layer.
+      if (l.id === 66) {
+        assert.equal(l.slot, "s79717b6f1aa7");
+        delete l.operatorVersion;
+        l.params = {
+          CenterX: 0.5, CenterY: 0.5, Radius: 0.22, Feather: 0.2,
+          Aspect: 1, Strength: 8, Rotation: -12, Focus: "Ellipse",
+          Blades: 5, Roundness: 0.63, BladeRotation: -19, Anamorphic: 1.91,
+          Catadioptric: 0, ApertureFeather: 0.9,
+        };
+      }
       if (l.id === 61 && l.operatorVersion === 6) delete l.operatorVersion;
       if (l.id === 76 && l.operatorVersion === 4) delete l.operatorVersion;
     }

@@ -2719,7 +2719,7 @@ function tools(l, f) {
   if (c.type === "color" && k.includes("Ink"))
     return (
       '<details><summary>Raster inks</summary><div class="segments">' +
-      Object.entries(l.id === 58 ? { ...risographInks, ...namesInk } : namesInk)
+      Object.entries([58,60].includes(l.id) ? { ...risographInks, ...namesInk } : namesInk)
         .map(
           ([name, v]) =>
             '<button style="border-left:8px solid ' +
@@ -2740,7 +2740,7 @@ function tools(l, f) {
 import { toolTabs, included } from "./inspector.js";
 // Keep the broad storage contract for saved Raster controls. A fresh
 // instrument uses the observed panel travel, including normalized dispersion.
-import { priorLensControls, priorGridControls, screenPanelControl } from "./spec.js";
+import { priorLensControls, tileV2Controls, priorGridControls, screenPanelControl } from "./spec.js";
 function panelControl(l, key, c) {
   if (l.id === 60 && !l.archived && !l.legacy9 && !l.legacy10) return screenPanelControl(key, c);
   const mode = operatorFlags(l);
@@ -2750,6 +2750,7 @@ function panelControl(l, key, c) {
   }
   if(l.id===35){
     if(!mode?.tileSpace)return priorGridControls[key];
+    if(!mode.tileSignal)c=tileV2Controls[key];
     if(l.params.Layout==="Tiles" && (key==="StretchX"||key==="StretchY")){
       const sign=key==="StretchY"?-1:1;
       return {...c,label:"UV stretch "+key.at(-1),min:Math.min(-3,sign*Math.log2(l.params[key])),max:Math.max(3,sign*Math.log2(l.params[key])),step:.01,
@@ -2907,7 +2908,7 @@ function inspectorFields(spec, l, p) {
               ? "Preserving legacy rendering. Reset this effect to use the current controls."
               : k === "AxisAngle" && operatorFlags(l)?.orientedArchive
                 ? null
-                : inactive(l.id, k, p),
+                : k === "Seed" && operatorFlags(l)?.screenedKey ? false : inactive(l.id, k, p),
           c = panelControl(l, k, f.control);
         const control = field(
           "params." + k,

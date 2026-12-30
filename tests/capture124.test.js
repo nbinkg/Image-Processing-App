@@ -157,7 +157,7 @@ test("CAP124 internal Overlay blends in light space independently from the outer
   assert.equal(draw(src, op)[4], 0);
 });
 test("CAP124 ink mapping is indexed by measured native IDs, never inferred from stored user colors", () => {
-  assert.deepEqual(stock, spotInks);
+  for (const [k, color] of Object.entries(stock)) assert.equal(spotInks[k], color);
   const names = {
     0: "Black",
     4: "Blue",
@@ -176,7 +176,7 @@ test("CAP124 ink mapping is indexed by measured native IDs, never inferred from 
   for (const l of all.filter((l) => l.id === 58)) {
     const { values: v } = panel[l.slot];
     for (let i = 0; i < 4; i++) {
-      const ink = spotInks[v[6 + i * 9]];
+      const ink = stock[v[6 + i * 9]];
       if (ink) {
         assert.equal(panel[l.slot].inkNames[i], names[v[6 + i * 9]]);
         const key = "Ink" + "ABCD"[i];

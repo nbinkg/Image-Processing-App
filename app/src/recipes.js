@@ -174,7 +174,8 @@ export function resolveFactory(ref, book = contract, action = "add") {
               spotInks,
               s.observed?.inkIds?.["ABCD".indexOf(k.at(-1))],
             )
-              ? "CAP120_DRY_SPOT"
+              ? [0,4,13,20,30].includes(s.observed.inkIds["ABCD".indexOf(k.at(-1))])
+                ? "CAP120_DRY_SPOT" : "CAP182_DRY_PLATES"
               : undefined) ??
             origin[k] ??
             (Object.hasOwn(params, k) ? "APPROXIMATION" : "INHERITED_DEFAULT"),

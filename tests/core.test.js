@@ -2,7 +2,7 @@ import { chartPath } from "../scripts/inputs.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { core } from "../app/src/core.js";
-import { defaults } from "../app/src/spec.js";
+import { defaults, priorGridDefaults } from "../app/src/spec.js";
 import { decode, encode } from "fast-png";
 import fs from "node:fs";
 const chart = decode(fs.readFileSync(chartPath()));
@@ -84,7 +84,7 @@ test("Grid UV, guide width and shared edges", () => {
     i % 4 === 3 ? 255 : (i / 4) % 128,
   );
   let v = (UVx, Stroke, Guide = "Lattice") =>
-    go(35, d, { UVx, UVy: 0, Stroke, Guide, Gap: 0 })
+    go(35, d, { ...priorGridDefaults, UVx, UVy: 0, Stroke, Guide, Gap: 0 })
       .slice(64 * 2048, 65 * 2048)
       .filter((_, i) => i % 4 === 0);
   let a = v(0, 2),

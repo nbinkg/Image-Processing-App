@@ -159,6 +159,15 @@ try {
         value: c.B,
         doc: pack(graph([a]), source),
       };
+      // Type panel units, then verify the independently predicted stored
+      // value, PNG and Undo. Angles/ratios outside fresh travel are rejected.
+      if (id === 35 && a.params.Layout === "Tiles" && /^Stretch[XY]$/.test(key))
+        item.display = Math.log2(c.B) * (key === "StretchY" ? -1 : 1);
+      if (id === 60 && key === "InkLimit") item.display = c.B * 100;
+      if ((id === 60 && /^[CMYK]OffsetY$/.test(key)) || (id === 66 && key === "CenterY"))
+        item.display = -c.B;
+      if (id === 40 && /^Center[XY]$/.test(key))
+        item.display = (2*c.B-1) * (key === "CenterY" ? -1 : 1);
       if (a.params.Scan) item.doc.assets = { probe, alternative: source };
       item.probe = probe;
       item.preview = ["ShowZones", "ShowClipping", "DebugMask"].includes(key);
@@ -213,6 +222,7 @@ try {
         type,
         order,
         value,
+        display,
         doc,
         expected,
         point,
@@ -296,7 +306,7 @@ try {
         else if (btn) btn.click();
         else {
           if (type === "boolean") el.checked = value;
-          else el.value = value;
+          else el.value = display ?? value;
           el.dispatchEvent(new Event("change", { bubbles: true }));
         }
         if (q("#activity").hidden && window.lastRequest === oldRequest) {
