@@ -1917,3 +1917,10 @@ for (const [id, keys, hint] of [
 ]) {
   for(const key of keys)specs[id].controls[key].hint = hint;
 }
+
+// CAP180. The former camera defaults still belong to unmarked projects.
+export const priorCameraDefaults = Object.freeze(defaults(52));
+initial(52, { CameraZoom: .17, RotateX: -25, DepthValue: -.79, DepthRange: 1.89, DepthInvert: true });
+specs[52].controls.RotateZ.step = .01;
+Object.assign(specs[52].controls.DepthValue,{min:-3,max:3});
+Object.assign(specs[52].controls.DepthRange,{min:0,max:3,step:.01});

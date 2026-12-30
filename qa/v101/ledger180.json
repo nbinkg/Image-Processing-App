@@ -1,0 +1,2115 @@
+{
+  "wave": "CAP180",
+  "baseline": "654bcac930f192467c84ec1593f04b3a5871c659",
+  "status": "QA_PENDING",
+  "binaries": [
+    {
+      "path": "Raster.html",
+      "bytes": 98111797,
+      "sha256": "693244ae65e5c2549296e402ab14466825ae91eabb39cec7c7d0090f9cb0e38a"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 7779,
+      "sha256": "098aa00f0c6254fb327ccb3b4170429e91e0c79b93d391e6a1dc565e5d297b3f"
+    },
+    {
+      "path": "qa/v101/lock.json",
+      "bytes": 5364,
+      "sha256": "545e102da3684c2b1870c4a56bc611d2166ffc2608b51dc2f2c1e6bda67ccf00"
+    },
+    {
+      "path": "app/src/main.js",
+      "bytes": 133096,
+      "sha256": "4ff762069491b30af4572e30f5d61d249a4ff7c7a22f2b74caf16ceadbf3404b"
+    },
+    {
+      "path": "app/src/inspector.js",
+      "bytes": 14492,
+      "sha256": "ebeec884f177f79174aadb5e82d7b0b81085e773ed9d4108d411f17718afcc10"
+    }
+  ],
+  "frozen": [
+    "694d5f527c92a243d13b94ca346c54fa0daaa0bf267cce92ea2ef594d6d685d5  app/src/graph.js",
+    "270286f86f870641b2ef7331562e753218afdb7bd11a698240468dfc03880b5d  app/src/spatial.js",
+    "4083ef7597b1132cfb3ee244b09325581be3649cea3dc9048933a5b43f36fcd1  app/src/spec.js",
+    "990f64bc54a962988a2de66caec25d47842e8bac946193d66878b6fe95785089  app/src/recipe-settings.json",
+    "7cac87c3c333e62e0b55cf3d9790c6348c220ab725cae86219dd6c76f16c2098  .private/cap180/frozen.json"
+  ],
+  "freezeTime": "2026-12-29T22:56:23.720Z",
+  "contracts": {
+    "40": "current v2 axial stretch only, no Archived change",
+    "49": "v3 Archived Bilinear only. Verified factory s82b5b87dcae3. Other revisions retained.",
+    "52": "current v2 plane, camera and depth alpha"
+  },
+  "nativeSolo": "PASS_VISUAL on measured states only, outside watermark. Straight and black/white composited metrics separate.",
+  "nativeFull": "HOLD_NO_MATCHED_FULL",
+  "reference": {
+    "reusedPNG": 4,
+    "reused": [
+      "stock168-full-15/15-prefix3,4-chart",
+      "stock167-full-15/15-prefix3,4-photo"
+    ],
+    "maxRGB": [
+      1,
+      1
+    ],
+    "newDownloads": 26,
+    "complete": 25,
+    "rejected": "archive180-transPortrait first alpha export excluded, identical file SHA in alphaPortrait"
+  },
+  "resetUnits": "[min,max,step,reset] per numeric input in native panel order",
+  "inventory": {
+    "40": [
+      {
+        "name": "red offset",
+        "fields": [
+          [
+            -0.2,
+            0.2,
+            0.001,
+            0.2
+          ]
+        ]
+      },
+      {
+        "name": "blue offset",
+        "fields": [
+          [
+            -0.2,
+            0.2,
+            0.001,
+            0.2
+          ]
+        ]
+      },
+      {
+        "name": "stretch ratio",
+        "fields": [
+          [
+            -2,
+            2,
+            0.01,
+            1.3
+          ]
+        ]
+      },
+      {
+        "name": "aberration center",
+        "fields": [
+          [
+            -1,
+            1,
+            0.01,
+            -1
+          ],
+          [
+            -1,
+            1,
+            0.01,
+            0
+          ]
+        ]
+      }
+    ],
+    "49": [
+      {
+        "name": "input center",
+        "fields": [
+          [
+            -2,
+            2,
+            0.01,
+            0
+          ],
+          [
+            -2,
+            2,
+            0.01,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "output center",
+        "fields": [
+          [
+            -2,
+            2,
+            0.01,
+            0
+          ],
+          [
+            -2,
+            2,
+            0.01,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "scale amount",
+        "fields": [
+          [
+            -3,
+            3,
+            0.01,
+            0.39
+          ]
+        ]
+      },
+      {
+        "name": "rotation",
+        "fields": [
+          [
+            0,
+            360,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "symmetry axes",
+        "fields": [
+          [
+            0,
+            16,
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "name": "axis angle",
+        "fields": [
+          [
+            0,
+            360,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "background color",
+        "fields": []
+      },
+      {
+        "name": "background opacity",
+        "fields": [
+          [
+            0,
+            1,
+            0.01,
+            0
+          ]
+        ]
+      }
+    ],
+    "52": [
+      {
+        "name": "camera zoom",
+        "fields": [
+          [
+            -5,
+            5,
+            0.01,
+            0.17
+          ]
+        ]
+      },
+      {
+        "name": "field of view",
+        "fields": [
+          [
+            10,
+            170,
+            0.01,
+            60
+          ]
+        ]
+      },
+      {
+        "name": "camera position",
+        "fields": [
+          [
+            -2,
+            2,
+            0.01,
+            0
+          ],
+          [
+            -2,
+            2,
+            0.01,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "rotate X",
+        "fields": [
+          [
+            -90,
+            90,
+            0.01,
+            -25
+          ]
+        ]
+      },
+      {
+        "name": "rotate Y",
+        "fields": [
+          [
+            -90,
+            90,
+            0.01,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "rotate Z",
+        "fields": [
+          [
+            -90,
+            90,
+            0.01,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "background color",
+        "fields": []
+      },
+      {
+        "name": "background opacity",
+        "fields": [
+          [
+            0,
+            1,
+            0.01,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "depth-based alpha",
+        "fields": []
+      },
+      {
+        "name": "depth key value",
+        "fields": [
+          [
+            -3,
+            3,
+            0.01,
+            -0.79
+          ]
+        ]
+      },
+      {
+        "name": "depth range",
+        "fields": [
+          [
+            0,
+            3,
+            0.01,
+            1.89
+          ]
+        ]
+      },
+      {
+        "name": "invert depth",
+        "fields": []
+      }
+    ]
+  },
+  "native": [
+    {
+      "tag": "shift",
+      "batch": "rgb180-shift",
+      "frame": "0:00.0",
+      "id": 40,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "6e8251947fb1200947eb6d3d86810958dce087fa5ef27908602aa0282d45a341",
+      "native": "2a85494790266363f739abc86940503081479cc9d28a88adaebe7c7d1cb5f349",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0.2,
+        0.2,
+        1.3,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "params": {
+        "RedX": 0.2,
+        "BlueX": 0.2,
+        "Stretch": 1.3,
+        "CenterX": 0,
+        "CenterY": 0.5
+      },
+      "previous": {
+        "mae": 6.3604,
+        "max": 240,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 6.3604,
+        "maxV": 240,
+        "over2": 48613,
+        "over10": 30565
+      },
+      "current": {
+        "mae": 0.0194,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0194,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "d99a1064e85b49dd32ca81271dcdcde15c20f28c1b69c970d47aca4fe3176c0e"
+    },
+    {
+      "tag": "flat",
+      "batch": "rgb180-flat",
+      "frame": "0:00.0",
+      "id": 40,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "bf2b5e34d8fa6faf2b889c3c6bfb16e45d4f98f37749bd5f4dd855d75d2d6fe7",
+      "native": "634693671ac97606ccfe091cfd36b1d8cc01aa251afef35b87fd749811778001",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0.2,
+        -0.1,
+        0,
+        0.5,
+        -0.5,
+        0,
+        0
+      ],
+      "params": {
+        "RedX": 0.2,
+        "BlueX": -0.1,
+        "Stretch": 0,
+        "CenterX": 0.75,
+        "CenterY": 0.75
+      },
+      "previous": {
+        "mae": 0.025,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.025,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "current": {
+        "mae": 0.025,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.025,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "a086a51b7352d7ab457ba2ea0a339ab0b106a1cd81eb2f52786b31796d040f52"
+    },
+    {
+      "tag": "negative",
+      "batch": "rgb180-negative",
+      "frame": "0:00.0",
+      "id": 40,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "c1f17eb08e0054a82c40618c943b62fe5f6caf07cb7edc1480cde6bcfb0576db",
+      "native": "881eae806fdbf9cfbc260090cd94ac24eadbd31d591b3e107759f0702b8afc62",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        -0.2,
+        0.1,
+        -1,
+        0.5,
+        -0.5,
+        0,
+        0
+      ],
+      "params": {
+        "RedX": -0.2,
+        "BlueX": 0.1,
+        "Stretch": -1,
+        "CenterX": 0.75,
+        "CenterY": 0.75
+      },
+      "previous": {
+        "mae": 7.2201,
+        "max": 219,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 7.2201,
+        "maxV": 219,
+        "over2": 55016,
+        "over10": 40211
+      },
+      "current": {
+        "mae": 0.0241,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0241,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "c777a54999973a627741c1e620414636367a7275e62ea1199f77ad7fa504370e"
+    },
+    {
+      "tag": "camera",
+      "batch": "camera180-camera",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "0d863f890ad3341a71a58f28ce2d20c5702f848df7be5c703cfc6f0f93002670",
+      "native": "38d8f55a8e137b14f0b1076fffacd53ef9b052d298fb8656b9d455534cc8f498",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0.17,
+        60,
+        0,
+        0,
+        -25,
+        0,
+        0,
+        0,
+        -0.79,
+        1.89,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": 0.17,
+        "FOV": 60,
+        "CameraX": 0,
+        "CameraY": 0,
+        "RotateX": -25,
+        "RotateY": 0,
+        "RotateZ": 0,
+        "BackgroundAlpha": 0,
+        "Background": "#000000",
+        "DepthKey": false,
+        "DepthValue": -0.79,
+        "DepthRange": 1.89,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 47.4205,
+        "max": 255,
+        "alphaMAE": 37.4236,
+        "alphaMax": 255,
+        "visible": 50.976,
+        "maxV": 255,
+        "over2": 103680,
+        "over10": 102751
+      },
+      "current": {
+        "mae": 0.0271,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0271,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "2266292560d4bf5b84fdcd5c48b70ea368adadbc875b3a72e639b8ee9da19908"
+    },
+    {
+      "tag": "flatcam",
+      "batch": "camera180-flatcam",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "b9a29d081f8bbfafe9de12ef3b47a8953f7f54ec94ddc8ed12a43f787ec7a9b8",
+      "native": "69a81cd8c751dae1dea1cf209be78933ef0487ab7a8a9cf6a20deef2462e5674",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0,
+        60,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.79,
+        1.89,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": 0,
+        "FOV": 60,
+        "CameraX": 0,
+        "CameraY": 0,
+        "RotateX": 0,
+        "RotateY": 0,
+        "RotateZ": 0,
+        "BackgroundAlpha": 0,
+        "Background": "#000000",
+        "DepthKey": false,
+        "DepthValue": -0.79,
+        "DepthRange": 1.89,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 38.9109,
+        "max": 232,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 38.9109,
+        "maxV": 232,
+        "over2": 103680,
+        "over10": 102828
+      },
+      "current": {
+        "mae": 0.0334,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0334,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "83c0288db77c69dbc37d8b79ff58696bfe23f5478f9f0aae3e3c45a0bf88d34a"
+    },
+    {
+      "tag": "camZ",
+      "batch": "camera180-camZ",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "0d96f1b0121bd263be3fd0ecccc9b48ddcd19c186be65bb1f1c405780c1341db",
+      "native": "07b37b6e5c24675940892193489066f0f6a22738fab53271250b1fa294871754",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0,
+        60,
+        0.15,
+        0.23,
+        0,
+        0,
+        30,
+        1,
+        -0.79,
+        1.89,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": 0,
+        "FOV": 60,
+        "CameraX": 0.15,
+        "CameraY": 0.23,
+        "RotateX": 0,
+        "RotateY": 0,
+        "RotateZ": 30,
+        "BackgroundAlpha": 1,
+        "Background": "#000000",
+        "DepthKey": false,
+        "DepthValue": -0.79,
+        "DepthRange": 1.89,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 88.4782,
+        "max": 255,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 88.4782,
+        "maxV": 255,
+        "over2": 103434,
+        "over10": 103428
+      },
+      "current": {
+        "mae": 0.0298,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0298,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "ea0652986649f670b5f92c1aebb6937deccd50b2fd6079eb5a3c892d640e2e81"
+    },
+    {
+      "tag": "camY",
+      "batch": "camera180-camY",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "21a6577434da2031b7cc7a3388caf8942f21f626c5e85ebe0972c0bb962797d5",
+      "native": "74f331426565897a95d3edd8d1cac92d8ee06f64a1d4e84500f27a5aa7735989",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0,
+        90,
+        0,
+        0,
+        0,
+        25,
+        0,
+        1,
+        -0.79,
+        1.89,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": 0,
+        "FOV": 90,
+        "CameraX": 0,
+        "CameraY": 0,
+        "RotateX": 0,
+        "RotateY": 25,
+        "RotateZ": 0,
+        "BackgroundAlpha": 1,
+        "Background": "#000000",
+        "DepthKey": false,
+        "DepthValue": -0.79,
+        "DepthRange": 1.89,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 49.4682,
+        "max": 255,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 49.4682,
+        "maxV": 255,
+        "over2": 103644,
+        "over10": 102495
+      },
+      "current": {
+        "mae": 0.023,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.023,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "382f3c2d403cc150ce80229d6c306496add2664bc74a4cfec13485c281cc51c2"
+    },
+    {
+      "tag": "depth",
+      "batch": "camera180-depth",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "04783a4b979e20c81a45845f4d08467c3fe38e9864a92a2f22d4a744e73173e2",
+      "native": "9425babc51125c7fc232c9e5c9aa57551b1eb8249de234a46a3178be83200ec4",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0.17,
+        60,
+        0,
+        0,
+        -25,
+        0,
+        0,
+        0,
+        -0.79,
+        1.89,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": 0.17,
+        "FOV": 60,
+        "CameraX": 0,
+        "CameraY": 0,
+        "RotateX": -25,
+        "RotateY": 0,
+        "RotateZ": 0,
+        "BackgroundAlpha": 0,
+        "Background": "#000000",
+        "DepthKey": true,
+        "DepthValue": -0.79,
+        "DepthRange": 1.89,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 40.527,
+        "max": 255,
+        "alphaMAE": 115.6742,
+        "alphaMax": 168,
+        "visible": 64.1745,
+        "maxV": 241.83,
+        "over2": 103680,
+        "over10": 103680
+      },
+      "current": {
+        "mae": 0.4888,
+        "max": 2,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.2512,
+        "maxV": 1.37,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "7cd7b92e53c7e412f15858e9f2929d5adcd8d5db77ee04453422e0e14742d8e5"
+    },
+    {
+      "tag": "combo",
+      "batch": "camera180-combo",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "5b5db4085cb661f1d36e641f3211eb9436436cf871c5142cd50fdeeedf9a1a5b",
+      "native": "24714163a9441ed046f09f7310d39be4a57a38f197c01e756bbf7cc97558fb57",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        -0.55,
+        52,
+        0.2,
+        -0.1,
+        20,
+        27,
+        -15,
+        0,
+        -0.79,
+        1.89,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": -0.55,
+        "FOV": 52,
+        "CameraX": 0.2,
+        "CameraY": -0.1,
+        "RotateX": 20,
+        "RotateY": 27,
+        "RotateZ": -15,
+        "BackgroundAlpha": 0,
+        "Background": "#000000",
+        "DepthKey": false,
+        "DepthValue": -0.79,
+        "DepthRange": 1.89,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 89.4136,
+        "max": 255,
+        "alphaMAE": 138.8328,
+        "alphaMax": 255,
+        "visible": 93.19,
+        "maxV": 255,
+        "over2": 102304,
+        "over10": 102082
+      },
+      "current": {
+        "mae": 0.0336,
+        "max": 13,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0323,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "8c06fbeb55071f9502678c83ea44d17beaa71ada40dfcc588db64cb8e5b6105a"
+    },
+    {
+      "tag": "depth2",
+      "batch": "camera180-depth2",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "86656c8ed658ca13acd7780b21d8df6d42d6584d0ab6042fdc1745226bb2ae03",
+      "native": "0114b5d2b7da7823bf0bd315bb5c02852e7273038c9ff4fe7a761705abb5c4cf",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0,
+        60,
+        0,
+        0,
+        -25,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": 0,
+        "FOV": 60,
+        "CameraX": 0,
+        "CameraY": 0,
+        "RotateX": -25,
+        "RotateY": 0,
+        "RotateZ": 0,
+        "BackgroundAlpha": 0,
+        "Background": "#000000",
+        "DepthKey": true,
+        "DepthValue": 0,
+        "DepthRange": 1,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 40.8312,
+        "max": 255,
+        "alphaMAE": 30.4182,
+        "alphaMax": 255,
+        "visible": 42.476,
+        "maxV": 245.1,
+        "over2": 103680,
+        "over10": 102674
+      },
+      "current": {
+        "mae": 0.0897,
+        "max": 2,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0774,
+        "maxV": 1.99,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "8870fc49d95e11244a8c311c4b491dbed0d2b131c339475e78cfa725a1fc923d"
+    },
+    {
+      "tag": "zoom",
+      "batch": "camera180-zoom",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "2d44e8b3702a7a0f75a389911f34304c128435e66c77826847650f4b379adaba",
+      "native": "ac4f97289021607289478ed6f503c2eb8ff3e5a221db94f03fe80c45f3eadc64",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        -1,
+        60,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.79,
+        1.89,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": -1,
+        "FOV": 60,
+        "CameraX": 0,
+        "CameraY": 0,
+        "RotateX": 0,
+        "RotateY": 0,
+        "RotateZ": 0,
+        "BackgroundAlpha": 0,
+        "Background": "#000000",
+        "DepthKey": false,
+        "DepthValue": -0.79,
+        "DepthRange": 1.89,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 26.6913,
+        "max": 255,
+        "alphaMAE": 39.2562,
+        "alphaMax": 255,
+        "visible": 29.5507,
+        "maxV": 255,
+        "over2": 48900,
+        "over10": 47740
+      },
+      "current": {
+        "mae": 0.0192,
+        "max": 2,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0178,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "27424dc4a8669f680a86e88c5da96a0788c7eb9e3c319d50041b0cf00b04d2e3"
+    },
+    {
+      "tag": "near",
+      "batch": "camera180-near",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "2da12c4ef3cda8079b163cbcb52343be32e507b7c0ba57e0c908ab681d50094a",
+      "native": "b00338e360eb6dc23b94a258ad5e3ae8e2e2738a58f1b323809af9d6e554580c",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0,
+        60,
+        0,
+        0,
+        -25,
+        0,
+        0,
+        0,
+        0.15,
+        0.4,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": 0,
+        "FOV": 60,
+        "CameraX": 0,
+        "CameraY": 0,
+        "RotateX": -25,
+        "RotateY": 0,
+        "RotateZ": 0,
+        "BackgroundAlpha": 0,
+        "Background": "#000000",
+        "DepthKey": true,
+        "DepthValue": 0.15,
+        "DepthRange": 0.4,
+        "DepthInvert": false
+      },
+      "previous": {
+        "mae": 52.287,
+        "max": 255,
+        "alphaMAE": 173.6939,
+        "alphaMax": 255,
+        "visible": 88.5889,
+        "maxV": 255,
+        "over2": 102787,
+        "over10": 101998
+      },
+      "current": {
+        "mae": 5.9519,
+        "max": 128,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.2395,
+        "maxV": 1.26,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "4162a48108e35ac3c4370fb53040eeb4195b5234f908dfa67a772a27b9c4a175"
+    },
+    {
+      "tag": "testPortrait",
+      "batch": "camera180-testPortrait",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "c5a0d3400eaaf3c0ec3c038d35104e5a2650c40ffa4e6d13beb332d5d594736b",
+      "state": "253a8e5db7147ab9bf75c42895ff7c72e6a09a90c1f9d274900bde9b98905db3",
+      "native": "b75891df248fa1f399ee3f9754462b8da1a7954f6326143307d3b4ddbbb57c1e",
+      "width": 480,
+      "height": 640,
+      "cut": 500,
+      "raw": [
+        100,
+        -0.45,
+        78,
+        0.1,
+        -0.14,
+        11,
+        23,
+        8,
+        0.5,
+        -0.32,
+        1.5,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": -0.45,
+        "FOV": 78,
+        "CameraX": 0.1,
+        "CameraY": -0.14,
+        "RotateX": 11,
+        "RotateY": 23,
+        "RotateZ": 8,
+        "BackgroundAlpha": 0.5,
+        "Background": "#000000",
+        "DepthKey": true,
+        "DepthValue": -0.32,
+        "DepthRange": 1.5,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 57.8744,
+        "max": 255,
+        "alphaMAE": 47.7037,
+        "alphaMax": 202,
+        "visible": 57.0465,
+        "maxV": 255,
+        "over2": 240000,
+        "over10": 239993
+      },
+      "current": {
+        "mae": 0.0992,
+        "max": 2,
+        "alphaMAE": 0.0003,
+        "alphaMax": 1,
+        "visible": 0.0825,
+        "maxV": 1.99,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "779c30a10f74b8bde409ab0a469e1c802b71b5776e2e0b7e5728baa2f8adac0a"
+    },
+    {
+      "tag": "centers",
+      "batch": "archive180-centers",
+      "frame": "0:00.0",
+      "id": 49,
+      "version": 3,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "206efdf481a9a1ebdea83b4136362c6c815724fff75ea952cf740d43778cfe4d",
+      "native": "0374a6a9feb70d6d4cacc822fa81c954f5ab77ed444022d149cf2e686dce441f",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0.16,
+        0.26,
+        -0.18,
+        -0.22,
+        -0.31,
+        30,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "params": {
+        "InputX": 0.58,
+        "InputY": 0.37,
+        "CenterX": 0.41000000000000003,
+        "CenterY": 0.61,
+        "Scale": 0.8066417592221263,
+        "Rotation": 30,
+        "Axes": 0,
+        "AxisAngle": 0,
+        "Background": "#f0ede6",
+        "BackgroundAlpha": 1,
+        "Sampling": "Bilinear"
+      },
+      "previous": {
+        "mae": 48.3372,
+        "max": 235,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 48.3372,
+        "maxV": 235,
+        "over2": 65083,
+        "over10": 65033
+      },
+      "current": {
+        "mae": 0.16,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.16,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "75ead881985b52d49d98ee256dd62aa461d5894a6ea44f7c4809cf78118d68f0"
+    },
+    {
+      "tag": "axes",
+      "batch": "archive180-axes",
+      "frame": "0:00.0",
+      "id": 49,
+      "version": 3,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "d25a4fd3653c86e884f3d34964defb0ec602994360a6444448bb69b327fdba7e",
+      "native": "a1e77ccc6bbd2b8d0ee121209865bee396b5d30e6c7b90c1b7f6a8ac6c447d1a",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0.12,
+        20,
+        5,
+        17,
+        1,
+        0,
+        0
+      ],
+      "params": {
+        "InputX": 0.5,
+        "InputY": 0.5,
+        "CenterX": 0.5,
+        "CenterY": 0.5,
+        "Scale": 1.086734862526058,
+        "Rotation": 20,
+        "Axes": 5,
+        "AxisAngle": 17,
+        "Background": "#f0ede6",
+        "BackgroundAlpha": 1,
+        "Sampling": "Bilinear"
+      },
+      "previous": {
+        "mae": 59.754,
+        "max": 224,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 59.754,
+        "maxV": 224,
+        "over2": 103215,
+        "over10": 103182
+      },
+      "current": {
+        "mae": 0.1486,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.1486,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "0aedaaddc5955f653ae52f15eedf28aa03ff47534b2557855403b3023e98c3e2"
+    },
+    {
+      "tag": "axis3",
+      "batch": "archive180-axis3",
+      "frame": "0:00.0",
+      "id": 49,
+      "version": 3,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "96326e727942436ad79111645fee5ca24efd0a5fe730859432fb1bc349c7310d",
+      "native": "9f0faf5188925d257707f2574967d151379f224383041dd01c055e9185be90ce",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        20,
+        1,
+        0,
+        0
+      ],
+      "params": {
+        "InputX": 0.5,
+        "InputY": 0.5,
+        "CenterX": 0.5,
+        "CenterY": 0.5,
+        "Scale": 1,
+        "Rotation": 0,
+        "Axes": 3,
+        "AxisAngle": 20,
+        "Background": "#f0ede6",
+        "BackgroundAlpha": 1,
+        "Sampling": "Bilinear"
+      },
+      "previous": {
+        "mae": 27.105,
+        "max": 229,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 27.105,
+        "maxV": 229,
+        "over2": 73421,
+        "over10": 70938
+      },
+      "current": {
+        "mae": 0.1585,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.1585,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "db8c676e6de830600e70ed4948bc3ca120588aeb89f53121591cd6f6cb37a98b"
+    },
+    {
+      "tag": "axis4",
+      "batch": "archive180-axis4",
+      "frame": "0:00.0",
+      "id": 49,
+      "version": 3,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "7c4bdb01f2948473c2c52992518e83d71d4bd52ae2257a78b54190574561022f",
+      "native": "8e56c688f6f6abdf3060fdbd48bb3e35f2d2178ef305f356740784a7faa3e9a4",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1,
+        0,
+        0
+      ],
+      "params": {
+        "InputX": 0.5,
+        "InputY": 0.5,
+        "CenterX": 0.5,
+        "CenterY": 0.5,
+        "Scale": 1,
+        "Rotation": 0,
+        "Axes": 4,
+        "AxisAngle": 0,
+        "Background": "#f0ede6",
+        "BackgroundAlpha": 1,
+        "Sampling": "Bilinear"
+      },
+      "previous": {
+        "mae": 54.1235,
+        "max": 232,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 54.1235,
+        "maxV": 232,
+        "over2": 103209,
+        "over10": 102037
+      },
+      "current": {
+        "mae": 0.1101,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.1101,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "d1010273b6c8ca3f19236227983930d1934c57d5aacb216471ace463940f0f4d"
+    },
+    {
+      "tag": "alphaPortrait",
+      "batch": "archive180-alphaPortrait",
+      "frame": "0:00.0",
+      "id": 49,
+      "version": 3,
+      "input": "c5a0d3400eaaf3c0ec3c038d35104e5a2650c40ffa4e6d13beb332d5d594736b",
+      "state": "75905f053e60090b3c77d871597e65024e1488e5308511a6891a359c9a9107a8",
+      "native": "4f5bbb47444824e3996f3cd615275f79ba7eab72d033aec21d00ef7bde49b378",
+      "width": 480,
+      "height": 640,
+      "cut": 500,
+      "raw": [
+        100,
+        0.1,
+        0.2,
+        -0.06,
+        -0.17,
+        -0.44,
+        47,
+        4,
+        14,
+        0.45,
+        0,
+        0
+      ],
+      "params": {
+        "InputX": 0.55,
+        "InputY": 0.4,
+        "CenterX": 0.47,
+        "CenterY": 0.585,
+        "Scale": 0.7371346086455506,
+        "Rotation": 47,
+        "Axes": 4,
+        "AxisAngle": 14,
+        "Background": "#f0ede6",
+        "BackgroundAlpha": 0.45,
+        "Sampling": "Bilinear"
+      },
+      "previous": {
+        "mae": 51.3683,
+        "max": 219,
+        "alphaMAE": 44.1349,
+        "alphaMax": 140,
+        "visible": 48.4099,
+        "maxV": 232.73,
+        "over2": 157043,
+        "over10": 156920
+      },
+      "current": {
+        "mae": 0.3714,
+        "max": 2,
+        "alphaMAE": 0.0001,
+        "alphaMax": 1,
+        "visible": 0.1811,
+        "maxV": 1.91,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "9ee87764404cdd737937cdbd7f040a68b24953b1c4ff4885efb365336e40ddbc"
+    },
+    {
+      "tag": "clear",
+      "batch": "archive180-clear",
+      "frame": "0:00.0",
+      "id": 49,
+      "version": 3,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "b6288129fbf44b7885317671e6c96edbf0f33b825396d45f6fb57dc718384813",
+      "native": "81c6232387b22db309fe6b88ded2bbfbea1bfeef3af04d9be2834695e98ca6da",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        -0.31,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "params": {
+        "InputX": 0.5,
+        "InputY": 0.5,
+        "CenterX": 0.5,
+        "CenterY": 0.5,
+        "Scale": 0.8066417592221263,
+        "Rotation": 12,
+        "Axes": 0,
+        "AxisAngle": 0,
+        "Background": "#f0ede6",
+        "BackgroundAlpha": 0,
+        "Sampling": "Bilinear"
+      },
+      "previous": {
+        "mae": 3.5016,
+        "max": 255,
+        "alphaMAE": 1.0546,
+        "alphaMax": 255,
+        "visible": 3.263,
+        "maxV": 253,
+        "over2": 22850,
+        "over10": 18682
+      },
+      "current": {
+        "mae": 0.0455,
+        "max": 122,
+        "alphaMAE": 0,
+        "alphaMax": 1,
+        "visible": 0.025,
+        "maxV": 1.52,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "916cfaa4716d704d63d3142e269e4d8e26bb2c9437b0640fa8be20f84e96dcd5"
+    },
+    {
+      "tag": "screen",
+      "batch": "camera180-screen",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "a80259c66d11f15bf7b38d410056bd3cd921f659b1566b44579780b70f8f7519",
+      "state": "c6f03b0e3e1eeaadd5624df57703e6f737eefa4491e32dc380293331c9795ab7",
+      "native": "cbf0ed00db19d2ccd3d316ed0ab01c8ca275fca5e29b9c179e5827bd179079de",
+      "width": 480,
+      "height": 320,
+      "cut": 216,
+      "raw": [
+        100,
+        -1.28,
+        10,
+        0.01,
+        -0.01,
+        -66.59,
+        0,
+        -35.11,
+        0,
+        -0.79,
+        1.53,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": -1.28,
+        "FOV": 10,
+        "CameraX": 0.01,
+        "CameraY": -0.01,
+        "RotateX": -66.59,
+        "RotateY": 0,
+        "RotateZ": -35.11,
+        "BackgroundAlpha": 0,
+        "Background": "#000000",
+        "DepthKey": false,
+        "DepthValue": -0.79,
+        "DepthRange": 1.53,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 116.9272,
+        "max": 255,
+        "alphaMAE": 253.7888,
+        "alphaMax": 255,
+        "visible": 127.0531,
+        "maxV": 255,
+        "over2": 103452,
+        "over10": 103448
+      },
+      "current": {
+        "mae": 0.0334,
+        "max": 11,
+        "alphaMAE": 0,
+        "alphaMax": 1,
+        "visible": 0.033,
+        "maxV": 1.91,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "ced35ba9b3fc42f98f0496f70f95ead1173e6a8fa1d9efbef7b60045580c474d"
+    },
+    {
+      "tag": "shiftPhoto",
+      "batch": "rgb180-shiftPhoto",
+      "frame": "0:00.0",
+      "id": 40,
+      "version": 2,
+      "input": "3ab8877c1d3a27c24d4c6f719e7b0abc5aa2eb2e1115a317138839d731c9c571",
+      "state": "2f798cc81eb95bda3f06c0a1ed1770399f029b5c9d269a6dc892949734aa433d",
+      "native": "ea08750f20b6dd31f5989cae34e9d61d58c9649c78e5a9914de1eeb3c16d8844",
+      "width": 480,
+      "height": 640,
+      "cut": 500,
+      "raw": [
+        100,
+        0.137,
+        -0.111,
+        0.64,
+        0.27,
+        -0.38,
+        0,
+        0
+      ],
+      "params": {
+        "RedX": 0.137,
+        "BlueX": -0.111,
+        "Stretch": 0.64,
+        "CenterX": 0.635,
+        "CenterY": 0.69
+      },
+      "previous": {
+        "mae": 2.6338,
+        "max": 230,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 2.6338,
+        "maxV": 230,
+        "over2": 35450,
+        "over10": 24174
+      },
+      "current": {
+        "mae": 0.0087,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0087,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "6fb2599272c9bebfbc776efb7b5ffa981bdbb133b08a0fa37b3def50bfdd4219"
+    },
+    {
+      "tag": "camPhoto",
+      "batch": "camera180-camPhoto",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "3ab8877c1d3a27c24d4c6f719e7b0abc5aa2eb2e1115a317138839d731c9c571",
+      "state": "7fe6d9bdab35e291bae662abae304e4ff5beee7ae575b713d385329b7ab85a6f",
+      "native": "c0a9a9f6facd42615df0b58b1f6f50b25a5c813bf381b5b468ff311621384393",
+      "width": 480,
+      "height": 640,
+      "cut": 500,
+      "raw": [
+        100,
+        0.21,
+        68,
+        -0.15,
+        0.12,
+        25,
+        -17,
+        13,
+        0,
+        -0.79,
+        1.89,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": 0.21,
+        "FOV": 68,
+        "CameraX": -0.15,
+        "CameraY": 0.12,
+        "RotateX": 25,
+        "RotateY": -17,
+        "RotateZ": 13,
+        "BackgroundAlpha": 0,
+        "Background": "#000000",
+        "DepthKey": false,
+        "DepthValue": -0.79,
+        "DepthRange": 1.89,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 55.6745,
+        "max": 232,
+        "alphaMAE": 5.6174,
+        "alphaMax": 255,
+        "visible": 56.704,
+        "maxV": 242,
+        "over2": 198830,
+        "over10": 168466
+      },
+      "current": {
+        "mae": 0.0221,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0221,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "e98a6d0dbc0ea19090d704e9569d4a591505aa8a1c913748be99c9231fb3afb5"
+    },
+    {
+      "tag": "depthPhoto",
+      "batch": "camera180-depthPhoto",
+      "frame": "0:00.0",
+      "id": 52,
+      "version": 2,
+      "input": "3ab8877c1d3a27c24d4c6f719e7b0abc5aa2eb2e1115a317138839d731c9c571",
+      "state": "d97ea3cfabab39cf0147e13107eb4860c233b1df27037fa18fa6cad121ebd4ad",
+      "native": "28b4e571032aa2c66bf5d346611eaebbe6998b320fa44ba835df9b05b963c564",
+      "width": 480,
+      "height": 640,
+      "cut": 500,
+      "raw": [
+        100,
+        0.17,
+        60,
+        0,
+        0,
+        -25,
+        0,
+        0,
+        0,
+        -0.79,
+        1.89,
+        0,
+        0
+      ],
+      "params": {
+        "CameraZoom": 0.17,
+        "FOV": 60,
+        "CameraX": 0,
+        "CameraY": 0,
+        "RotateX": -25,
+        "RotateY": 0,
+        "RotateZ": 0,
+        "BackgroundAlpha": 0,
+        "Background": "#000000",
+        "DepthKey": true,
+        "DepthValue": -0.79,
+        "DepthRange": 1.89,
+        "DepthInvert": true
+      },
+      "previous": {
+        "mae": 34.899,
+        "max": 237,
+        "alphaMAE": 117.8033,
+        "alphaMax": 202,
+        "visible": 67.8785,
+        "maxV": 249,
+        "over2": 240000,
+        "over10": 240000
+      },
+      "current": {
+        "mae": 0.5159,
+        "max": 3,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.2389,
+        "maxV": 1.49,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "f4669ba2818a35a6b97652718a2924bdb5b4f2ff0a499eac89b75c37f387ea3f"
+    },
+    {
+      "tag": "transPhoto",
+      "batch": "archive180-transPhoto",
+      "frame": "0:00.0",
+      "id": 49,
+      "version": 3,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "state": "31db19ef47daefd1d6436ab9b621299c7a0677cdb021908aa94e437b0584da7e",
+      "native": "81bf7da09fd7c0bc2f920e0ea2a8042dd1149eaa63bec1f85a92a2a61b1cabbe",
+      "width": 480,
+      "height": 640,
+      "cut": 500,
+      "raw": [
+        100,
+        0.05,
+        -0.14,
+        0.07,
+        0.13,
+        -0.27,
+        345,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "params": {
+        "InputX": 0.525,
+        "InputY": 0.5700000000000001,
+        "CenterX": 0.535,
+        "CenterY": 0.435,
+        "Scale": 0.8293195458144417,
+        "Rotation": -15,
+        "Axes": 0,
+        "AxisAngle": 0,
+        "Background": "#f0ede6",
+        "BackgroundAlpha": 1,
+        "Sampling": "Bilinear"
+      },
+      "previous": {
+        "mae": 32.7185,
+        "max": 237,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 32.7185,
+        "maxV": 237,
+        "over2": 189133,
+        "over10": 139887
+      },
+      "current": {
+        "mae": 0.0913,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0913,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "6ab9f63d02056aa3dcebc0909a47af0c3f2fb3f87a9d3e43d3d999c3a4c6477e"
+    },
+    {
+      "tag": "axesPhoto",
+      "batch": "archive180-axesPhoto",
+      "frame": "0:00.0",
+      "id": 49,
+      "version": 3,
+      "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+      "state": "5da2d814fe7aa5baf6a5b4b6d493ebfecd04dbd333cb95a4d430cb90dca44590",
+      "native": "065c3021cbe027750bb6f45b9998a44b4e8bd53e5ec2c80451d9d7c31f26368e",
+      "width": 480,
+      "height": 640,
+      "cut": 500,
+      "raw": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0.05,
+        40,
+        4,
+        12,
+        1,
+        0,
+        0
+      ],
+      "params": {
+        "InputX": 0.5,
+        "InputY": 0.5,
+        "CenterX": 0.5,
+        "CenterY": 0.5,
+        "Scale": 1.0352649238413776,
+        "Rotation": 40,
+        "Axes": 4,
+        "AxisAngle": 12,
+        "Background": "#f0ede6",
+        "BackgroundAlpha": 1,
+        "Sampling": "Bilinear"
+      },
+      "previous": {
+        "mae": 66.3026,
+        "max": 237,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 66.3026,
+        "maxV": 237,
+        "over2": 229114,
+        "over10": 215445
+      },
+      "current": {
+        "mae": 0.0425,
+        "max": 1,
+        "alphaMAE": 0,
+        "alphaMax": 0,
+        "visible": 0.0425,
+        "maxV": 1,
+        "over2": 0,
+        "over10": 0
+      },
+      "rgba": "0a425ca633bdf9d4108ed44a0a07758ebb23b25595b01a1bb797a534c0ba306d"
+    }
+  ],
+  "regression": {
+    "stocks": 89,
+    "consumers": [
+      {
+        "ref": "preset:chromatic light streaks",
+        "slots": [
+          "sb182d0ebd83b"
+        ],
+        "freshChanged": 3,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:polaroid transfer",
+        "slots": [
+          "s19c49e14b39b"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:echo",
+        "slots": [],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:paper towel print",
+        "slots": [],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:torn photo",
+        "slots": [
+          "sdabb2631b49b"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:faded copy",
+        "slots": [],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:receipt scans",
+        "slots": [
+          "sc0db26491570"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:riso print",
+        "slots": [
+          "s82b5b87dcae3"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:vintage print",
+        "slots": [
+          "s38ccba1bb2ec"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:print stamp",
+        "slots": [
+          "s465a0edc380a",
+          "sdbc2b2db5426"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:pink paint brush",
+        "slots": [],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:pastel",
+        "slots": [],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:y2k ghost glow",
+        "slots": [
+          "sf68486d1a32a"
+        ],
+        "freshChanged": 3,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:gameboy camera",
+        "slots": [],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:emulsion lift",
+        "slots": [
+          "sbd8f68899b1b"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:teal and peach",
+        "slots": [],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:cyberpunk",
+        "slots": [
+          "sc3a063f9b2d1"
+        ],
+        "freshChanged": 3,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:polaroid 600",
+        "slots": [
+          "s00ddc97907ed"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:a kind of blue",
+        "slots": [
+          "s62cd243f9130"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:scribble frames",
+        "slots": [
+          "sb9fced6bd987"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:cute fungus",
+        "slots": [
+          "s551b3826ca9e"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:dot matrix",
+        "slots": [
+          "sc395a477aa84"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:1d",
+        "slots": [
+          "s27e851e1709f",
+          "s6ad8a2718fbd"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:ghosts",
+        "slots": [
+          "s87ebeface548"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:screen dof",
+        "slots": [
+          "s2c429270549a"
+        ],
+        "freshChanged": 3,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:face spin",
+        "slots": [
+          "s0aea352961f7"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:crumpled paper",
+        "slots": [],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:rgb hatch",
+        "slots": [
+          "s6e0750b27354"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:orb",
+        "slots": [
+          "sb1c70accc313",
+          "scf692386a196"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "preset:static grain",
+        "slots": [
+          "sb93db04dc9b7",
+          "sde240b9e72c1"
+        ],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "raster:bridglanddamnman",
+        "slots": [],
+        "freshChanged": 0,
+        "oldExact": 3
+      },
+      {
+        "ref": "teal:original",
+        "slots": [],
+        "freshChanged": 0,
+        "oldExact": 3
+      }
+    ],
+    "legacyCases": 96,
+    "npm": "373/373",
+    "ci86": "failed on baseline, Torn Photo CAP110 fixture corrected locally, no golden change",
+    "exports": 28,
+    "backend": "JS default. CPU spatial inside opt-in mixed test. No spatial acceleration claim."
+  },
+  "timingSeconds": {
+    "timedCaptureCommandsExcludingReset": 157.522,
+    "npmTest": 314.62,
+    "initialBuild": 7.46,
+    "build": 7.593,
+    "nativeReplay": 2.516,
+    "consumer": 33.461184167,
+    "browser": 51.597054582999995
+  }
+}

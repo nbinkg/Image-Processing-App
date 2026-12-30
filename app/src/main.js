@@ -1598,6 +1598,11 @@ function metric(m) {
     ? [Math.min(w, h) / w, Math.min(w, h) / h]
     : [1, 1];
 }
+function transformAspect(l) {
+  if (!operatorFlags(l)?.orientedArchive) return [1,1];
+  const {width:w,height:h} = $("before");
+  return [Math.min(w,h)/w, Math.min(w,h)/h];
+}
 function handles() {
   let el = $("handles"),
     l = get(),
@@ -1654,10 +1659,12 @@ function handles() {
       !m &&
       l.params?.CenterX != null &&
       (l.id !== 41 || l.params.Mode === "Circle")
-    )
-      html =
-        dot("Center", l.params.CenterX, l.params.CenterY) +
-        (l.id === 49 ? dot("Input", l.params.InputX, l.params.InputY) : "");
+    ) {
+      const [sx,sy] = transformAspect(l);
+      const pin = key => dot(key, .5 + (l.params[key + "X"] - .5) * sx,
+        .5 + (l.params[key + "Y"] - .5) * sy);
+      html = pin("Center") + (l.id === 49 ? pin("Input") : "");
+    }
   }
   el.innerHTML = html;
 }
@@ -1785,6 +1792,12 @@ $("handles").onpointerdown = (e) => {
     if (!m) {
       if (l.id === 52) remember("tab", key);
       let k = key === "Center" ? "Center" : key;
+      if (operatorFlags(l)?.orientedArchive || operatorFlags(l)?.axisStretch) {
+        const [sx,sy] = transformAspect(l);
+        const pos = (v,s) => .5 + Math.round(Math.max(-1,Math.min(1,(v-.5)/s))*200)/200;
+        x = pos(x,sx);
+        y = pos(y,sy);
+      }
       l.params[k + "X"] = x;
       l.params[k + "Y"] = y;
     } else if (key === "Move") {
@@ -1859,8 +1872,14 @@ $("inspector").onpointerdown = (e) => {
       const h = ((Math.atan2(y - 0.5, x - 0.5) * 180) / Math.PI + 360) % 360,
         s = clamp(2 * Math.hypot(x - 0.5, y - 0.5));
       if (ykey) {
-        l.params[key] = quant(x, key);
-        l.params[ykey] = quant(y, ykey);
+        const axis = (k, v) => {
+          const input = panelControl(l, k, c[k]);
+          if (!input.store) return quant(k === "CameraY" && operatorFlags(l)?.cameraPlane ? 1-v : v, k);
+          const signed = (k.endsWith("Y") ? 1-v : v) * (input.max-input.min) + input.min;
+          return input.store(+signed.toFixed(2));
+        };
+        l.params[key] = axis(key,x);
+        l.params[ykey] = axis(ykey,y);
       } else if (c[key].type === "color") {
         const measured = operatorFlags(l)?.polarGrade;
         if (operatorFlags(l)?.orderedZones) {
@@ -1872,7 +1891,9 @@ $("inspector").onpointerdown = (e) => {
         pad.nextElementSibling.textContent =
           Math.round(angle) + "° · " + Math.round(100 * radius) + "%";
       } else {
-        const { min, max, step } = c[key],
+        const { min, max, step } = operatorFlags(l)?.cameraPlane
+          ? panelControl(l, key, c[key])
+          : c[key],
           angle = min < 0 && h > 180 ? h - 360 : h;
         l.params[key] = Math.min(
           max,
@@ -1885,7 +1906,8 @@ $("inspector").onpointerdown = (e) => {
         $("inspector")
           .querySelectorAll('[data-field="params.' + k + '"]')
           .forEach((el) => {
-            el.value = l.params[k];
+            const display = controls["params."+k]?.show;
+            el.value = display ? display(l.params[k]) : l.params[k];
           });
     });
     pad.onpointermove?.(e);
@@ -2585,9 +2607,12 @@ function tools(l, f) {
     c = f.control,
     a = p[k],
     v = f.axis[1];
-  const fraction = (k) =>
-    (p[k] - specs[l.id].controls[k].min) /
-    (specs[l.id].controls[k].max - specs[l.id].controls[k].min);
+  const fraction = (k) => {
+    const field = panelControl(l,k,specs[l.id].controls[k]);
+    const value = field.show ? field.show(p[k]) : p[k];
+    const pos = (value-field.min)/(field.max-field.min);
+    return k.endsWith("Y") && (field.show || (k === "CameraY" && operatorFlags(l)?.cameraPlane)) ? 1-pos : pos;
+  };
   if (["wheel", "xy", "angle"].includes(f.widget)) {
     const [h, s] = f.widget === "wheel"
         ? (operatorFlags(l)?.polarGrade ? (p.Wheels?.[k] ?? wheelPolar(a)) : polar(a))
@@ -2697,6 +2722,37 @@ import { toolTabs, included } from "./inspector.js";
 // Keep the broad storage contract for saved Raster controls. A fresh
 // instrument uses the observed panel travel, including normalized dispersion.
 function panelControl(l, key, c) {
+  const mode = operatorFlags(l);
+  if ((mode?.orientedArchive || mode?.axisStretch) && /^(Input|Center)[XY]$/.test(key)) {
+    const limit = mode.orientedArchive ? 2 : 1;
+    const sign = key.endsWith("Y") ? -1 : 1;
+    return { ...c, min:-limit, max:limit, step:.01, unit:"",
+      label:(mode.axisStretch ? "Aberration center " : key.startsWith("Input") ? "Input center " : "Output center ") + key.at(-1),
+      show:v => +((2*v-1)*sign).toFixed(6), store:v => (1+sign*v)/2 };
+  }
+  if (mode?.orientedArchive) {
+    if (key === "Scale")
+      return { ...c, min:-3, max:3, step:.01, label:"Scale amount", unit:"",
+        show:v => +Math.log2(v).toFixed(6), store:v => 2**v };
+    if (key === "Rotation" || key === "AxisAngle")
+      return { ...c, min:0, max:360, show:v => v<0 ? 360+v : v, store:v => v>180 ? v-360 : v };
+    if (key === "Axes") return { ...c, label:"Symmetry axes" };
+    if (key === "Mirror" || key === "Transparent") return { ...c, label:c.label+" · Raster" };
+  }
+  if (l.id === 52 && !mode?.cameraPlane) {
+    if (key === "DepthValue") return { ...c, min:0, max:1 };
+    if (key === "DepthRange") return { ...c, min:.001, max:1, step:.001 };
+  }
+  if (mode?.cameraPlane) {
+    const labels = {CameraX:"Camera position X",CameraY:"Camera position Y",FOV:"Field of view",
+      DepthKey:"Depth-based alpha",DepthValue:"Depth key value",DepthInvert:"Invert depth"};
+    if (labels[key]) return { ...c, label:labels[key] };
+    if (key === "RotateZ") return { ...c, min:Math.min(-90,l.params[key]),max:Math.max(90,l.params[key]) };
+  }
+  if ((mode?.cameraPlane || mode?.orientedArchive) && key === "BackgroundAlpha")
+    return { ...c,label:"Background opacity" };
+  if (mode?.axisStretch && key === "Stretch")
+    return { ...c, label:"Stretch ratio",max:Math.max(2,l.params[key]) };
   if (l.id === 1 && operatorFlags(l)?.cyclicHue) {
     const labels = { HueVsLight: "Hue vs Luminance", HueVsHue: "Hue vs Hue",
       HueVsSaturation: "Hue vs Saturation", HueSoftness: "Hue softness",
@@ -2808,7 +2864,9 @@ function inspectorFields(spec, l, p) {
                   p.Source !== "Scan" &&
                   ["Fit", "Zoom"].includes(k))))
               ? "Preserving legacy rendering. Reset this effect to use the current controls."
-              : inactive(l.id, k, p),
+              : k === "AxisAngle" && operatorFlags(l)?.orientedArchive
+                ? null
+                : inactive(l.id, k, p),
           c =
             l.id === 58 && /^Shift[A-D]?[XY]$/.test(k)
               ? p.NormalizedRegistration
@@ -2818,7 +2876,7 @@ function inspectorFields(spec, l, p) {
         const control = field(
           "params." + k,
           c,
-          debugKeys.has(k) ? debug?.uid === l.uid && debug.key === k : p[k],
+          debugKeys.has(k) ? debug?.uid === l.uid && debug.key === k : c.show ? c.show(p[k]) : p[k],
           l.id === 27 && k === "Pattern"
             ? "Weave"
             : l.id === 75 && k === "InternalBlend"
@@ -3347,7 +3405,7 @@ function update(e, finish) {
         path = key.split("."),
         last = path.pop();
       if (c.type === "number" && Number.isFinite(v)) {
-        if (l.id >= 0 && l.id <= 15 && key.startsWith("params.") &&
+        if (((l.id >= 0 && l.id <= 15) || c.store || [40,49,52].includes(l.id)) && key.startsWith("params.") &&
           (v < c.min || v > c.max || (c.step === 1 && !Number.isInteger(v))))
           throw Error("Enter " + (c.step === 1 ? "a whole number " : "a value ") + "from " + c.min + " to " + c.max + ".");
         v = Math.max(c.min, Math.min(c.max, v));
@@ -3369,7 +3427,7 @@ function update(e, finish) {
         delete l.params.Wheels[last];
         if (!Object.keys(l.params.Wheels).length) delete l.params.Wheels;
       }
-      path.reduce((a, k) => a[k], l)[last] = v;
+      path.reduce((a, k) => a[k], l)[last] = c.store ? c.store(v) : v;
       if (el.type === "range") {
         el.nextElementSibling.value = v;
         el.style.setProperty(

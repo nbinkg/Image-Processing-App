@@ -504,7 +504,7 @@ function channelAt(d, w, h, x, y, k, fallback) {
     i = 4 * (v * w + u),
     dx = u + 1 < w ? 4 : 0,
     dy = v + 1 < h ? w * 4 : 0;
-  const sample = (j) => fallback + (d[j + k] - fallback) * (d[j + 3] / 255);
+  const sample = (j) => k === 3 ? d[j + 3] : fallback + (d[j + k] - fallback) * (d[j + 3] / 255);
   return mix(
     mix(sample(i), sample(i + dx), x - u),
     mix(sample(i + dy), sample(i + dy + dx), x - u),
@@ -861,6 +861,144 @@ function filteredTransform(d, w, h, p) {
   }
   return out;
 }
+// CAP180. Pixel centres in a frame whose shorter side spans [-1, 1].
+// Both measured projections smooth coverage outside the source rectangle.
+// Only coverage uses adjacent rays. Texture interpolation is in encoded RGB.
+function projectedPlane(d, w, h, p) {
+  const camera = !!p.cameraPlane,
+    unit = Math.min(w, h) / 2;
+  const ax = camera ? p.RotateX * rad : 0,
+    ay = camera ? p.RotateY * rad : 0;
+  const cx = Math.cos(ax),
+    cy = Math.cos(ay),
+    tx = Math.tan(ax),
+    ty = Math.tan(ay);
+  const f = camera ? Math.tan((p.FOV * rad) / 2) / unit : 0;
+  const angle = (camera ? p.RotateZ : -p.Rotation) * rad;
+  const sin = Math.sin(angle),
+    cos = Math.cos(angle);
+  const zoom = camera ? unit * Math.exp(-p.CameraZoom) : 1 / p.Scale;
+  const origin = camera ? 1 - p.CameraX * ty - (p.CameraY * tx) / cy : 0;
+  const arc = p.Axes ? (2 * Math.PI) / p.Axes : 0;
+  const axis = arc ? (90 + p.AxisAngle) * rad : 0;
+  const bg = rgb(p.Background),
+    out = new Uint8ClampedArray(d.length);
+  const corners =
+    camera &&
+    (p.TLX ||
+      p.TLY ||
+      p.TRX !== 1 ||
+      p.TRY ||
+      p.BRX !== 1 ||
+      p.BRY !== 1 ||
+      p.BLX ||
+      p.BLY !== 1)
+      ? perspective({
+          ...p,
+          RotateX: 0,
+          RotateY: 0,
+          RotateZ: 0,
+          FOV: 60,
+          CameraZoom: 0,
+          CameraX: 0,
+          CameraY: 0,
+        })
+      : null;
+  let u, v, depth;
+  function project(x, y) {
+    let a = x + 0.5 - w / 2,
+      b = y + 0.5 - h / 2;
+    if (camera) {
+      if (corners) {
+        const [s, t] = corners((x + 0.5) / w, (y + 0.5) / h);
+        a = (s - 0.5) * w;
+        b = (t - 0.5) * h;
+      }
+      // A ray intersects the rotated plane. Depth is relative to the
+      // unrotated plane and is independent of the colour at the hit.
+      const den = 1 + f * (a * ty - (b * tx) / cy);
+      const z = origin / den;
+      if (!(z > 0 && Number.isFinite(z)) || cx < 1e-8 || cy < 1e-8)
+        return -Infinity;
+      depth = z - 1;
+      b = b * f * z - p.CameraY;
+      a = (a * f * z + p.CameraX) / cy - b * tx * ty;
+      b /= cx;
+    } else {
+      a -= (p.CenterX - 0.5) * 2 * unit;
+      b -= (p.CenterY - 0.5) * 2 * unit;
+    }
+    if (arc) {
+      const theta = Math.atan2(b, a) + angle - axis;
+      const folded = axis - Math.abs(theta - arc * Math.round(theta / arc));
+      const radius = Math.hypot(a, b) * zoom;
+      u = radius * Math.cos(folded);
+      v = radius * Math.sin(folded);
+    } else {
+      u = zoom * (a * cos - b * sin);
+      v = zoom * (a * sin + b * cos);
+    }
+    if (camera && (p.TiltX || p.TiltY || p.Shear)) {
+      const q = 1 + (p.TiltX * u) / w + (p.TiltY * v) / h;
+      if (q <= 0) return -Infinity;
+      u = (u + p.Shear * v) / q;
+      v /= q;
+    }
+    if (p.Mirror) u = -u;
+    return Math.min(w / 2 - Math.abs(u), h / 2 - Math.abs(v));
+  }
+  const ix = (w - 1) / 2 + (camera ? 0 : (p.InputX - 0.5) * 2 * unit);
+  const iy = (h - 1) / 2 + (camera ? 0 : (p.InputY - 0.5) * 2 * unit);
+  const smooth = (t) => t * t * (3 - 2 * t);
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      const edge = project(x, y),
+        sx = u + ix,
+        sy = v + iy,
+        z = depth;
+      let coverage = 1;
+      if (!Number.isFinite(edge)) coverage = 0;
+      else if (edge < 0 && (camera || p.Transparent || p.BackgroundAlpha)) {
+        const width =
+          Math.abs(project(x ^ 1, y) - edge) +
+          Math.abs(project(x, y ^ 1) - edge);
+        coverage =
+          Number.isFinite(width) && width > 0
+            ? smooth(clamp(1 + edge / width))
+            : 0;
+      }
+      const alpha = coverage ? channelAt(d, w, h, sx, sy, 3, 255) / 255 : 0;
+      let a = mix(p.BackgroundAlpha, alpha, coverage);
+      // The camera mixes against the background before depth attenuation.
+      // Archived transform instead normalizes the covered foreground by alpha.
+      const weight = camera
+        ? coverage * (2 - a)
+        : a
+          ? (coverage * alpha) / a
+          : 0;
+      if (camera && p.DepthKey && Number.isFinite(edge)) {
+        const distance = Math.abs(z - p.DepthValue);
+        const t = p.DepthRange
+          ? clamp(distance / p.DepthRange)
+          : Number(distance > 0);
+        a *= p.DepthInvert ? 1 - smooth(t) : smooth(t);
+      }
+      out[i + 3] = 255 * a;
+      if (!out[i + 3]) continue;
+      for (let k = 0; k < 3; k++) {
+        const color =
+          coverage && alpha ? channelAt(d, w, h, sx, sy, k, 0) / alpha : 0;
+        out[i + k] =
+          coverage === 1
+            ? color
+            : coverage === 0
+              ? bg[k]
+              : mix(bg[k], color, weight);
+      }
+    }
+  return out;
+}
+
 export function spatial(id, d, w, h, p, base, assets, blend, progress) {
   if (
     id === 49 &&
@@ -885,6 +1023,8 @@ export function spatial(id, d, w, h, p, base, assets, blend, progress) {
     }
     if (opaque) return filteredTransform(d, w, h, p);
   }
+  if ((id === 52 && p.cameraPlane) || (id === 49 && p.orientedArchive))
+    return projectedPlane(d, w, h, p);
   if (id === 44 && p.scanXY) return scanXY(d, w, h, p, assets?.[p.Scan]);
   if (id === 28 && !p.legacy9) return tape(d, w, h, p);
   if (id === 42 && !p.legacy10) return glass(d, w, h, p, progress);
@@ -899,7 +1039,9 @@ export function spatial(id, d, w, h, p, base, assets, blend, progress) {
       dx = p.Distance * Math.cos(p.Angle * rad),
       dy = p.Distance * Math.sin(p.Angle * rad);
     for (let k = 0; k < 3; k += 2) {
-      const scale = (k ? p.BlueX : p.RedX) * gain,
+      const offset = k ? p.BlueX : p.RedX,
+        scale = offset * gain,
+        vertical = p.axisStretch ? offset * (0.1 * Math.exp(-p.Stretch)) : scale,
         ox = (1 - k) * dx,
         oy = (1 - k) * dy + h * (k ? p.BlueY : p.RedY);
       if (!scale && !ox && !oy) continue;
@@ -910,7 +1052,7 @@ export function spatial(id, d, w, h, p, base, assets, blend, progress) {
             w,
             h,
             x + (x - cx) * scale + ox,
-            y + (y - cy) * scale + oy,
+            y + (y - cy) * vertical + oy,
             k,
             d[i + k],
           );

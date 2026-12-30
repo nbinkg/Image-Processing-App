@@ -55,7 +55,9 @@ test("CAP168 archived contraction interpolates at pixel centers only in its meas
     .flatMap((x) => x.node.layers)
     .find((l) => l.slot === "s82b5b87dcae3");
   assert.equal(l.archived, true);
-  assert.equal(l.operatorVersion, 2);
+  assert.equal(l.operatorVersion, 3);
+  const v2 = { ...l, operatorVersion: 2 };
+  assert.deepEqual(reopen(graph([v2])), graph([v2]));
   const old = structuredClone(l);
   delete old.operatorVersion;
   delete old.params.Sampling;
@@ -74,6 +76,7 @@ test("CAP168 archived contraction interpolates at pixel centers only in its meas
     ...[240, 237, 230].map((x) => Math.round(x * paper)),
     255,
   ]);
+  assert.deepEqual(run(l), run(v2));
   input.data[3] = 0;
-  assert.deepEqual(run(l), run(old));
+  assert.deepEqual(run(v2), run(old));
 });

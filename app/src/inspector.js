@@ -413,7 +413,10 @@ export const toolTabs = (id) =>
     58: [..."ABCD"],
     60: [..."CMYK"],
   })[id];
-export function included({ id, params: p }, { key, control }) {
+export function included({ id, params: p, operatorVersion, archived }, { key, control }) {
+  // The camera panel permits staging depth settings before enabling alpha.
+  if (id === 52 && operatorVersion === 2 && !archived && control.when?.[0] === "DepthKey")
+    return true;
   if (!visible(control, p)) return false;
   if (id === 13 && !Object.hasOwn(p, key)) return false;
   if (id === 12) {

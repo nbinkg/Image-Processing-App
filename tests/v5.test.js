@@ -44,7 +44,7 @@ test("Neutral grading, independent zone controls", () => {
     assert.ok(!inactive(0, k, layer(0).params));
 });
 test("Perspective neutral on odd and even aspects and valid edge-on", () => {
-  const p = { TiltX: 0, TiltY: 0, Shear: 0 };
+  const p = { TiltX: 0, TiltY: 0, Shear: 0, RotateX: 0, CameraZoom: 0, FOV: 90 };
   for (let [w, h] of [
     [64, 64],
     [17, 51],
@@ -52,6 +52,9 @@ test("Perspective neutral on odd and even aspects and valid edge-on", () => {
     [1, 15],
   ]) {
     let d = src(w, h, (x, y) => [x, y, x + y, 255]);
+    const historical = layer(52, { ...p, FOV: 60 });
+    delete historical.operatorVersion;
+    assert.deepEqual(render(d, graph([historical])).data, d.data);
     assert.ok(Buffer.from(fx(d, 52, p)).equals(Buffer.from(d.data)));
     for (let k of ["RotateX", "RotateY"])
       for (let a of [-90, 90])

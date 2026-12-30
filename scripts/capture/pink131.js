@@ -405,6 +405,18 @@ export async function captureCase(
     assert.equal(state.maskCount, 0);
     size.allowAlpha = true;
   }
+  if (["archive180-alphaPortrait","archive180-clear"].includes(batch)) {
+    assert.deepEqual(ids, [7]);
+    assert.equal(state.layerState[7].name, "transform (archived)");
+    assert.equal(state.panels[7].numbers[9], batch === "archive180-clear" ? 0 : .45);
+    size.allowAlpha = true;
+  }
+  if (batch.startsWith("camera180-")) {
+    assert.deepEqual(ids, [0]);
+    assert.equal(state.layerState[0].name, "perspective");
+    assert.equal(state.maskCount, 0);
+    size.allowAlpha = true;
+  }
   const attempt = {
     stem: input.file.slice(0, -4),
     started: new Date().toISOString(),

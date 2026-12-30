@@ -31537,7 +31537,11 @@
       "RotateY": 0,
       "RotateZ": -35.11,
       "Background": "#000000",
-      "BackgroundAlpha": 0
+      "BackgroundAlpha": 0,
+      "DepthKey": false,
+      "DepthValue": -0.79,
+      "DepthRange": 1.53,
+      "DepthInvert": true
      },
      "origin": {
       "CameraZoom": "LIVE_UI_APPROX",
@@ -31548,7 +31552,11 @@
       "RotateY": "LIVE_UI_APPROX",
       "RotateZ": "LIVE_UI_APPROX",
       "Background": "LIVE_UI_APPROX",
-      "BackgroundAlpha": "LIVE_UI_APPROX"
+      "BackgroundAlpha": "LIVE_UI_APPROX",
+      "DepthKey": "CAP180_LIVE_PANEL",
+      "DepthValue": "CAP180_LIVE_PANEL",
+      "DepthRange": "CAP180_LIVE_PANEL",
+      "DepthInvert": "CAP180_LIVE_PANEL"
      },
      "wrapper": {
       "enabled": true,

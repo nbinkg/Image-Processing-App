@@ -356,6 +356,13 @@ test("White consumers and original Teal retain saved pixels under matching font 
         delete l.operatorVersion;
         l.params = { Warmth: warmth[l.slot], Tint: 0, DarkKelvin: 6500, HighlightKelvin: 6500, Gamma: 1 };
       }
+      // 9c9d1d9 stored these curves in HSV, before the factory radio
+      // correction and polar wheel pairs. Never migrate saved graphs here.
+      if (l.id === 1) {
+        delete l.operatorVersion;
+        l.params.Model = "HSV";
+      }
+      if (l.id === 0) delete l.params.Wheels;
       // 9c9d1d9 also predates the four CAP174 tone markers.
       if ([0, 2, 3, 4, 8, 10, 14, 15, 71, 72].includes(l.id)) delete l.operatorVersion;
       if (l.id === 11 || l.id === 13) delete l.operatorVersion;

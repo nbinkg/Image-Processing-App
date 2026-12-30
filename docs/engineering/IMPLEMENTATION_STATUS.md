@@ -294,3 +294,7 @@ Local CAP161 hoàn tất 27 bước sau khi tiếp tục tại probe và chạy 
 ## CAP179 · QA_PENDING
 
 [Report](../../qa/v101/capture179.md) · [Ledger](../../qa/v101/ledger179.json). Color Grading v5 và Hue Curves v3 dùng cho layer mới. Đã đo 38 ca từ 39 PNG, gồm 3 holdout sau khi khóa dự báo. 27 preset áp mới đổi pixel. 120/120 graph × input cũ giữ đúng RGBA, 89/89 slot texture giữ danh tính, 9 cặp PNG web/offline trùng RGBA. Còn sai số cục bộ trên Heatwave và HSV. Chưa xác minh toàn bộ preset hoặc full gate.
+
+## CAP180 · QA_PENDING
+
+[Report](../../qa/v101/capture180.md) · [Ledger](../../qa/v101/ledger180.json). Đã kiểm RGB Shift v2, Perspective v2 và Transform Archived Bilinear v3 trên chart và ảnh thật. Chrome đối chiếu 24 trường số, 14 cặp export web/offline trùng RGBA. Giữ nguyên 96/96 ca graph CAP179 và 89 binding texture. Đã xác nhận lỗi fixture Torn Photo tại máy, chưa có kết quả CI trên patch. Không phát hành.
