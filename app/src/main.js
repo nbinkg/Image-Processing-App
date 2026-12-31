@@ -302,8 +302,11 @@ let job,
   busy = false;
 const media = mediaPixels(pixels, () => state().source);
 function paint(el, img) {
-  el.width = img.width;
-  el.height = img.height;
+  // putImageData overwrites the entire canvas. Only resize dimensions
+  // that changed, to avoid allocating an intermediate backing store.
+  if (el.width !== img.width && el.height !== img.height) el.width = 0;
+  if (el.height !== img.height) el.height = img.height;
+  if (el.width !== img.width) el.width = img.width;
   let ctx = el.getContext("2d");
   if (!ctx) throw Error("Canvas unavailable. Try a smaller source.");
   ctx.putImageData(new ImageData(img.data, img.width, img.height), 0, 0);
@@ -523,6 +526,38 @@ function preview(delay = 0) {
           toast(err.message);
         });
         let { source, g } = state();
+        // With no layers the cropped source is already the final RGBA.
+        // Keep the immutable decoded buffer on the main thread. The first
+        // actual edit creates a worker and seeds its source as usual.
+        if (!delay && !doc.layers.length && !debug && !previewMask && !optionPreview) {
+          validate(doc);
+          if (job) {
+            job.onmessage = job.onerror = null;
+            job.terminate();
+            job = null;
+          }
+          busy = pendingDraft = false;
+          currentSource = null;
+          const decoded = await media.current(source);
+          if (!decoded || token !== rev || state().source !== source) return;
+          const img = full.every((v, i) => doc.crop[i] === v)
+            ? decoded
+            : crop(decoded, doc.crop);
+          paint($("before"), img);
+          paint($("result"), img);
+          $("before").dataset.crop = String(doc.crop);
+          $("size").textContent = img.width + " × " + img.height;
+          currentSource = source;
+          lastFull = { ...lastImage, img, palettes: {} };
+          $("frame").dataset.passes = "[]";
+          $("frame").dataset.resolution = "full";
+          $("activity").hidden = true;
+          previewWatch.stop();
+          refreshPalette();
+          handles();
+          fit();
+          return;
+        }
         if ((busy && !pendingDraft) || !job || source !== currentSource) {
           job?.terminate();
           job = worker();

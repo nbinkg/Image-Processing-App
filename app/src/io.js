@@ -50,6 +50,8 @@ export async function pixels(source) {
     let view = new DataView(bytes.buffer);
     dimensions(view.getUint32(16), view.getUint32(20));
     if (bytes[24] === 8 && [2, 6].includes(bytes[25]) && !bytes[28]) {
+      const streamed = await streamRGBA(bytes, view);
+      if (streamed) return streamed;
       let png = decode(bytes, { checkCrc: true });
       // Avoid premultiply/unpremultiply on untagged 8-bit RGBA. Delegate
       // tagged non-sRGB conversions to the same browser path used for JPEG.
@@ -149,4 +151,111 @@ export async function output(img, { format, matte, quality }) {
     .getContext("2d")
     .putImageData(new ImageData(flatten(img.data, matte), width, height), 0, 0);
   return canvas.convertToBlob({ type: "image/jpeg", quality });
+}
+
+// Large, untagged RGBA PNGs can be decoded directly into one frame.
+// All other layouts (including profiles, palettes, transparency chunks
+// and interlacing) keep the original decoder and colour management.
+const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+  for (let i = 0; i < 8; i++) n = (n >>> 1) ^ (n & 1 ? 0xedb88320 : 0);
+  return n;
+});
+async function streamRGBA(bytes, view) {
+  const w = view.getUint32(16),
+    h = view.getUint32(20);
+  if (
+    w * h < 4_000_000 ||
+    bytes[25] !== 6 ||
+    bytes[26] ||
+    bytes[27] ||
+    typeof DecompressionStream !== "function" ||
+    view.getUint32(0) !== 0x89504e47 ||
+    view.getUint32(4) !== 0x0d0a1a0a ||
+    view.getUint32(8) !== 13 ||
+    view.getUint32(12) !== 0x49484452
+  )
+    return;
+  let end = 8,
+    complete = false;
+  while (end + 12 <= bytes.length) {
+    const n = view.getUint32(end),
+      tag = view.getUint32(end + 4),
+      stop = end + n + 8;
+    if (stop + 4 > bytes.length) return;
+    if (end > 8 && tag !== 0x49444154 && tag !== 0x49454e44) return;
+    let crc = -1;
+    for (let j = end + 4; j < stop; j++)
+      crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[j]) & 255];
+    if (~crc >>> 0 !== view.getUint32(stop)) throw Error("PNG CRC mismatch");
+    end = stop + 4;
+    if (tag === 0x49454e44) {
+      complete = n === 0 && end === bytes.length;
+      break;
+    }
+  }
+  if (!complete) return;
+  // Limit compressed input per pull as well as the total inflated size.
+  const stride = w * 4;
+  let at = 33,
+    left = 0,
+    written = 0;
+  const raw = new Uint8Array((stride + 1) * h);
+  const stream = new ReadableStream({
+    pull(c) {
+      while (!left) {
+        if (at >= end - 12) return c.close();
+        left = view.getUint32(at);
+        at += 8;
+        if (!left) at += 4;
+      }
+      const n = Math.min(left, 8192);
+      c.enqueue(bytes.subarray(at, at + n));
+      left -= n;
+      at += n + (left ? 0 : 4);
+    },
+  });
+  await stream.pipeThrough(new DecompressionStream("deflate")).pipeTo(
+    new WritableStream({
+      write(part) {
+        if (written + part.length > raw.length) throw Error("Excess PNG data");
+        raw.set(part, written);
+        written += part.length;
+      },
+    }),
+  );
+  if (written !== raw.length) throw Error("Incomplete PNG data");
+  // Remove row markers in place. The write cursor always trails the
+  // filtered scanline cursor. Uint8Array stores modulo 256, not clamped.
+  for (let row = 0; row < h; row++) {
+    const dst = row * stride,
+      src = dst + row + 1;
+    const f = raw[src - 1];
+    if (f === 0) {
+      raw.copyWithin(dst, src, src + stride);
+      continue;
+    }
+    if (f > 4) throw Error("Invalid PNG filter");
+    for (let i = 0; i < stride; i++) {
+      const j = dst + i;
+      const a = i >= 4 ? raw[j - 4] : 0,
+        b = row ? raw[j - stride] : 0;
+      let predictor;
+      if (f === 1) predictor = a;
+      else if (f === 2) predictor = b;
+      else if (f === 3) predictor = (a + b) >>> 1;
+      else {
+        const c = row && i >= 4 ? raw[j - stride - 4] : 0;
+        const pa = Math.abs(b - c),
+          pb = Math.abs(a - c),
+          pc = Math.abs(a + b - 2 * c);
+        predictor = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+      }
+      raw[j] = raw[src + i] + predictor;
+    }
+  }
+  return {
+    width: w,
+    height: h,
+    data: new Uint8ClampedArray(raw.buffer, 0, stride * h),
+  };
 }

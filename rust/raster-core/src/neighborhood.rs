@@ -130,49 +130,83 @@ fn gaussian(d: &mut [u8], w: usize, h: usize, xk: &[f64], yk: &[f64], opacity: f
     if opacity == 0. {
         return;
     }
-    let mut tmp = vec![[0.; 3]; w * h];
-    for (vertical, len, count, k) in [(false, w, h, xk), (true, h, w, yk)] {
-        let n = k.len() - 1;
-        let mut row = vec![[0.; 3]; len + 2 * n];
-        for y in 0..count {
-            for (i, p) in row.iter_mut().enumerate() {
-                let j = y * len + i.saturating_sub(n).min(len - 1);
-                *p = if vertical {
-                    tmp[j]
-                } else {
-                    std::array::from_fn(|c| d[4 * j + c] as f32)
-                };
+    // Consume rows in raster order. Each horizontal result is rounded once
+    // to f32 as in the transposed full image. The oldest retained row is
+    // never read from d again after its destination has been overwritten.
+    let rx = xk.len() - 1;
+    let ry = yk.len() - 1;
+    let depth = (2 * ry + 1).min(h);
+    let mut rows = vec![[0f32; 3]; w * depth];
+    let mut padded = vec![[0f64; 3]; w + 2 * rx];
+    let mut acc = vec![[0f64; 3]; w];
+    let mut next = 0;
+    for y in 0..h {
+        while next <= (y + ry).min(h - 1) {
+            let source = &d[next * w * 4..][..w * 4];
+            for (dst, p) in padded[rx..rx + w].iter_mut().zip(source.chunks_exact(4)) {
+                *dst = [p[0] as f64, p[1] as f64, p[2] as f64];
             }
-            for (x, window) in row.windows(2 * n + 1).enumerate() {
-                let mut rgb = window[n].map(|v| v as f64 * k[0]);
-                // Promote *before* the symmetric sum, including on the vertical pass.
-                for ((a, b), f) in window[..n].iter().rev().zip(&window[n + 1..]).zip(&k[1..]) {
+            let (lo, hi) = (padded[rx], padded[rx + w - 1]);
+            padded[..rx].fill(lo);
+            padded[rx + w..].fill(hi);
+            for (dst, window) in rows[(next % depth) * w..][..w]
+                .iter_mut()
+                .zip(padded.windows(2 * rx + 1))
+            {
+                let mut rgb = window[rx].map(|v| v * xk[0]);
+                for ((l, r), weight) in window[..rx]
+                    .iter()
+                    .rev()
+                    .zip(&window[rx + 1..])
+                    .zip(&xk[1..])
+                {
                     for c in 0..3 {
-                        rgb[c] += (a[c] as f64 + b[c] as f64) * f
+                        rgb[c] += (l[c] + r[c]) * weight;
                     }
                 }
-                let j = x * count + y;
-                if !vertical {
-                    tmp[j] = rgb.map(|v| v as f32);
-                    continue;
-                }
-                let dst = &mut d[4 * j..4 * j + 4];
-                if dst[3] == 0 {
-                    continue;
-                }
-                for (a, v) in dst.iter_mut().zip(rgb) {
-                    let src = *a as f64;
-                    let value = if mode == 0 && opacity == 1. {
-                        v
-                    } else {
-                        let b = crate::batch::blend(src, v, mode);
-                        mix(src, b, opacity)
-                    };
-                    *a = value.round_ties_even() as u8;
+                *dst = rgb.map(|v| v as f32);
+            }
+            next += 1;
+        }
+        let row = |i: usize| &rows[(i % depth) * w..][..w];
+        for (sum, center) in acc.iter_mut().zip(row(y)) {
+            *sum = center.map(|v| v as f64 * yk[0]);
+        }
+        for (i, weight) in yk.iter().enumerate().skip(1) {
+            let (a, b) = (row(y.saturating_sub(i)), row((y + i).min(h - 1)));
+            for ((sum, l), r) in acc.iter_mut().zip(a).zip(b) {
+                for c in 0..3 {
+                    sum[c] += (l[c] as f64 + r[c] as f64) * weight;
                 }
             }
         }
+        for (dst, rgb) in d[y * 4 * w..][..w * 4].chunks_exact_mut(4).zip(&acc) {
+            if dst[3] == 0 {
+                continue;
+            }
+            for (a, &v) in dst.iter_mut().zip(rgb) {
+                let src = *a as f64;
+                let value = if mode == 0 && opacity == 1. {
+                    v
+                } else {
+                    mix(src, crate::batch::blend(src, v, mode), opacity)
+                };
+                *a = value.round_ties_even() as u8;
+            }
+        }
     }
+}
+
+// Opaque [1,2,1]², keyed by the center byte and the weighted sum of
+// neighbours. Use exactly the CPU operation order, including half ties.
+pub fn soft_table(amount: f64) -> Vec<u8> {
+    let mut table = vec![0; 256 * (12 * 255 + 1)];
+    for (sum, row) in table.chunks_exact_mut(256).enumerate() {
+        for (c, v) in row.iter_mut().enumerate() {
+            *v = mix(c as f64, (sum + 4 * c) as f64 / 16., amount).round_ties_even() as u8;
+        }
+    }
+    table
 }
 
 // Three rows are sufficient: save the next unmodified input before writing.

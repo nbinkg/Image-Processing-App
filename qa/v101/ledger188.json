@@ -1,0 +1,3187 @@
+{
+  "baseline": "158a51a plus CAP187 patch f5829dfd",
+  "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+  "verification": {
+    "worker": {
+      "count": 144,
+      "digest": "4fa79a64b804798d44c86373a54950995551fca9cdb689c0595c0608144a1c47",
+      "ms": 24054.087166
+    },
+    "routeChanges": [],
+    "segments": [
+      {
+        "WASM": 397,
+        "WebGL2": 126,
+        "CPU": 19
+      },
+      {
+        "WASM": 397,
+        "WebGL2": 126,
+        "CPU": 19
+      }
+    ],
+    "hardware": {
+      "checks": 39,
+      "forcedRetry": true,
+      "contextLoss": true,
+      "recovery": "WebGL2",
+      "chromium186": 26,
+      "tiles": 2,
+      "cap": 33554432
+    },
+    "node": {
+      "count": 145,
+      "input": "2fc3e3a3c313b8d1f27095f9e3e1fc33d188fa647948d742463592e2768bd930",
+      "ms": 18139.724583000003,
+      "digest": "8cd542993d7c3ca0d79ae3afd4d3b3736fac017189a2cf01e55493456378ff6a"
+    },
+    "textures": {
+      "count": 89,
+      "input": "2fc3e3a3c313b8d1f27095f9e3e1fc33d188fa647948d742463592e2768bd930",
+      "ms": 16157.338833,
+      "digest": "02fb738877db70687acc5474a297e9b3d11b8bb8931882a27639b8d303ef9017"
+    },
+    "downloads": [
+      {
+        "index": 0,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "6ec27a557d7298d000447b376d1e47e93076822f2fd52140fd284662bbe5950f",
+        "rgba": "d4287fe2e489ebe27f8b616276cae2ba4cd2d2ea3d420c898692e2c3061adc4c"
+      },
+      {
+        "index": 1,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "28e2f78266e927fda57eb3193983a14cf41fcb9e2798f44c74ce084e99dccd5e",
+        "rgba": "132a0e22bcead82dc79740072a64799ad7856399fee2a286226d5f176a6af7d6"
+      },
+      {
+        "index": 2,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "d4ee7e435fa042e180aa5cabfbda072b0202f226e90b1610d584247694aa4606",
+        "rgba": "7f2eb5568a9e15b4af6649b145303b8b395712d822d3752a99b8edb54c1e8516"
+      },
+      {
+        "index": 3,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "b56d4473535f5776d26b8cfd413099c4616c047ad66e7daf93bcd1608c670566",
+        "rgba": "3e25cf570c2527b95dd3f1da378b6294d91f7f614cd7c71f1fb132ac34275413"
+      },
+      {
+        "index": 4,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "6652367b75a32cbe43f34204585567bc61873281dff89afbb984f4e32c8b29f8",
+        "rgba": "5e5c7bea64c17f817719f0d8d67ee11c180d8514f514b7820bb1ff593747e2b6"
+      },
+      {
+        "index": 5,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "08d0f5b6529eb7e37ddc44bacc342079255b6bd4fa0ff6d318d315441da8d38c",
+        "rgba": "b127f6f37479f71a7c2e35805ad31cef4437fadbe6a0be64f77ddd94da332cf4"
+      },
+      {
+        "index": 6,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "8f579a30aba741101691c49c98f6dd3ef9ddd66b6b58b70b2c5d350e679adf28",
+        "rgba": "4011d6c317cac7394eeabbcc6cfe9a2ba93e8b1dbfee432352eab1b8af2117a3"
+      },
+      {
+        "index": 7,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "09840feaa4926d55c9b62ecb2fcda2f993185b44870ccbdc563ee782683d41a4",
+        "rgba": "6664cf02bb40d341616215905e82b85a9370d976c6782c5365e9a35e2ffcf0c9"
+      },
+      {
+        "index": 8,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "8cb34b0e367da6116e39bf28145e5edd92cc4ddacce48236ebac0de501096e4d",
+        "rgba": "0f7f61e6160539c7cacb7899df78e334c876a6feb4dd2666f1aa73497646b943"
+      },
+      {
+        "index": 9,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "96459c2805f70cab92b20c37842d7b0dd181a911b8c13f526ad74b3ce071add0",
+        "rgba": "03067f7ff640b6818250717ff34da2c96c5910a84235963efdde56a3d24e4b49"
+      },
+      {
+        "index": 10,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "7b02b091b616c79f89cd73a11bd16b153b6e6374582e2f1659571bfaecd77bd1",
+        "rgba": "59648f460aafe8c80a9b1466b78ce52c7f0715dc056241ced3f7c0cfeb6653fb"
+      },
+      {
+        "index": 11,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "b0f776d4f1af7d42f2624503aefe9e67ff287072aae61d475e541fa33f9b41a0",
+        "rgba": "797d2d05fd3115ca36a310e2a8e695dc4911425ec6aec6dc46ad27457a7ecddb"
+      },
+      {
+        "index": 12,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "daa9ce35936eed1545b60a8d1635b6a09675799a9ea3c9ca6e2915898e61140b",
+        "rgba": "50c3ee2de1aa358fbe75650ac22f3323feab764d7e7810c499163725eb605c79"
+      },
+      {
+        "index": 13,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+        "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3"
+      },
+      {
+        "index": 14,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+        "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3"
+      },
+      {
+        "index": 15,
+        "width": 480,
+        "height": 640,
+        "input": "ec81737edfa59da32fd943ed2d5d5a76c6eee5e30871dc15e6b9c4123ae7bd31",
+        "graph": "775ac6190799101ce241d46fed715c4c84d974453e2487b0b8763eca46496364",
+        "rgba": "4f21530e359f9d71899c66e54d4ddf635e624d23278085707b6fdfc87b770ef3"
+      }
+    ]
+  },
+  "artifacts": {
+    "before": {
+      "bytes": 98402669,
+      "sha256": "dd22263866562b225b5d5c7082c9ab8584655e8ea325a9656e4a0a985314d536"
+    },
+    "after": {
+      "bytes": 98416711,
+      "sha256": "38c7b208a6d2ce8b0d01a51551fe3a243715fd150e76dd2fd5321c82d853cbcf"
+    },
+    "wasm": {
+      "bytes": 272364,
+      "sha256": "d3b4821cb6e0a05d77a4e8e220f246699455d4c5b42435491615184cf909a213"
+    },
+    "priorWasm": {
+      "bytes": 265599,
+      "sha256": "d929195f405f478f6faf22af0ac7d8de17830ea3d596b7448cd99929f56cf313"
+    },
+    "sourceManifest": {
+      "bytes": 51658,
+      "sha256": "c7965591caa8a9a22b33c739bdadf31ed87e47e785009e00daeae8fa3e8afedb"
+    },
+    "distributionManifest": {
+      "bytes": 32107,
+      "sha256": "b9fa919d37bb3f322f9f6f177ec2ec318453c3cf598393eebd17125463231d70"
+    }
+  },
+  "sourceNotes": "The in-memory GPU, graph and Worker comparisons used the prestream source below. Only PNG I/O, lock and tests changed afterward. Media, distribution and final integration check the later build.",
+  "renderManifest": {
+    "bytes": 51572,
+    "sha256": "deb8f7899bab1f020d6a184d3e7d86cccf5333db94c125282dd45dcc8845b063"
+  },
+  "previousManifest": {
+    "bytes": 51389,
+    "sha256": "f5829dfd2191f10f77a187e3ca86b76cb3bebc772790887eb08fe43f3a8e7a4e"
+  },
+  "graphs": [
+    {
+      "case": "nested",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "frames": 6,
+      "digest": "51af0ea167532148abe36c95141f065e271c7d5c6f62e94492ddff338e7ccaf3",
+      "before": {
+        "coldMs": 66.3,
+        "p50Ms": 5.1,
+        "p95Ms": 8.6,
+        "wasmBytes": 1179648,
+        "rssKiB": 827040,
+        "first": [
+          [
+            "WebGL2",
+            "8",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "33",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "47",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            "group",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 27,
+        "p50Ms": 5.7,
+        "p95Ms": 8,
+        "wasmBytes": 1179648,
+        "rssKiB": 804560,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "gradient",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "frames": 6,
+      "digest": "58c499f77718046bd3262ee34eaa28a5fc9931a99872ac618eb6371f29063057",
+      "before": {
+        "coldMs": 124.2,
+        "p50Ms": 5.2,
+        "p95Ms": 8.2,
+        "wasmBytes": 17825792,
+        "rssKiB": 864448,
+        "first": [
+          [
+            "WebGL2",
+            "33",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "8/15",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WASM",
+            "group",
+            0,
+            0,
+            0,
+            24883200
+          ],
+          [
+            "WebGL2",
+            "47/15",
+            1,
+            1,
+            2,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            "group",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "47/15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 21772,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 27.5,
+        "p50Ms": 6,
+        "p95Ms": 9,
+        "wasmBytes": 3211264,
+        "rssKiB": 818208,
+        "first": [
+          [
+            "WebGL2",
+            "33/group/47/15",
+            1,
+            1,
+            4,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "33/group/47/15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 1987852,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "sigma",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "frames": 6,
+      "digest": "31d5b90cd817acbd3f30005c393174eb162773368f4b60fad6ab7df5dd1e4836",
+      "before": {
+        "coldMs": 332,
+        "p50Ms": 5.3,
+        "p95Ms": 8.7,
+        "wasmBytes": 34406400,
+        "rssKiB": 872880,
+        "first": [
+          [
+            "WebGL2",
+            "2",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WASM",
+            "72",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            72,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 245.7,
+        "p50Ms": 4.9,
+        "p95Ms": 7,
+        "wasmBytes": 9830400,
+        "rssKiB": 832528,
+        "first": [
+          [
+            "WebGL2",
+            "2",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WASM",
+            "72",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            72,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "nested",
+      "width": 3840,
+      "height": 2160,
+      "input": "750430efd9775e5b4f9d934f0e8497cfa39717e0c5f94b24b77c8241a5411cb3",
+      "frames": 6,
+      "digest": "b01ffd8f4818377341c447795dd357e9e6621305886634a4208bb7b181a780a1",
+      "before": {
+        "coldMs": 204.8,
+        "p50Ms": 16.6,
+        "p95Ms": 17.9,
+        "wasmBytes": 1179648,
+        "rssKiB": 1113488,
+        "first": [
+          [
+            "WebGL2",
+            "8",
+            1,
+            1,
+            1,
+            66355200
+          ],
+          [
+            "WebGL2",
+            "33",
+            1,
+            1,
+            1,
+            66355200
+          ],
+          [
+            "WebGL2",
+            "47",
+            1,
+            1,
+            1,
+            66355200
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            "group",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 54.8,
+        "p50Ms": 16.6,
+        "p95Ms": 18,
+        "wasmBytes": 1179648,
+        "rssKiB": 1019680,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "gradient",
+      "width": 3840,
+      "height": 2160,
+      "input": "750430efd9775e5b4f9d934f0e8497cfa39717e0c5f94b24b77c8241a5411cb3",
+      "frames": 6,
+      "digest": "1ebdd25b8c3c4267e7e991f32fbdc287da901e194cb8a9ac05c9afcac78895dd",
+      "before": {
+        "coldMs": 395,
+        "p50Ms": 15.9,
+        "p95Ms": 18.9,
+        "wasmBytes": 67633152,
+        "rssKiB": 1247680,
+        "first": [
+          [
+            "WebGL2",
+            "33",
+            1,
+            1,
+            1,
+            66355200
+          ],
+          [
+            "WebGL2",
+            "8/15",
+            1,
+            1,
+            1,
+            66355200
+          ],
+          [
+            "WASM",
+            "group",
+            0,
+            0,
+            0,
+            99532800
+          ],
+          [
+            "WebGL2",
+            "47/15",
+            1,
+            1,
+            2,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            "group",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "47/15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 21772,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 57,
+        "p50Ms": 16.1,
+        "p95Ms": 18.4,
+        "wasmBytes": 5177344,
+        "rssKiB": 1022176,
+        "first": [
+          [
+            "WebGL2",
+            "33/group/47/15",
+            1,
+            1,
+            4,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "33/group/47/15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 3953932,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "sigma",
+      "width": 3840,
+      "height": 2160,
+      "input": "750430efd9775e5b4f9d934f0e8497cfa39717e0c5f94b24b77c8241a5411cb3",
+      "frames": 6,
+      "digest": "6ce0ce9909a85d71d090abd3710208d507108f8b7149fc9485f437fbfee20ae1",
+      "before": {
+        "coldMs": 1159.6,
+        "p50Ms": 16.9,
+        "p95Ms": 20.5,
+        "wasmBytes": 133955584,
+        "rssKiB": 1249552,
+        "first": [
+          [
+            "WebGL2",
+            "2",
+            1,
+            1,
+            1,
+            66355200
+          ],
+          [
+            "WASM",
+            "72",
+            0,
+            0,
+            0,
+            66355200
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            72,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 918.1,
+        "p50Ms": 14.6,
+        "p95Ms": 15,
+        "wasmBytes": 35192832,
+        "rssKiB": 1085584,
+        "first": [
+          [
+            "WebGL2",
+            "2",
+            1,
+            1,
+            1,
+            66355200
+          ],
+          [
+            "WASM",
+            "72",
+            0,
+            0,
+            0,
+            66355200
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            72,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "nested",
+      "width": 6000,
+      "height": 4000,
+      "input": "c6eee06fb4c083c62cb262ad28e11474f1cb541199ecd1781b01c3e43e9355d6",
+      "frames": 6,
+      "digest": "b0c0ce5f01860311ab7dede4cf8eaae740037bf2f5ee9dc1c7a8eefb9d09ad7b",
+      "before": {
+        "coldMs": 538,
+        "p50Ms": 44.3,
+        "p95Ms": 52.8,
+        "wasmBytes": 1179648,
+        "rssKiB": 1674016,
+        "first": [
+          [
+            "WebGL2",
+            "8",
+            1,
+            1,
+            1,
+            192000000
+          ],
+          [
+            "WebGL2",
+            "33",
+            1,
+            1,
+            1,
+            192000000
+          ],
+          [
+            "WebGL2",
+            "47",
+            1,
+            1,
+            1,
+            192000000
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            192000000
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            "group",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            96000000
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 127.9,
+        "p50Ms": 37.9,
+        "p95Ms": 39.4,
+        "wasmBytes": 1179648,
+        "rssKiB": 1524752,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            192000000
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            1,
+            96000000
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "gradient",
+      "width": 6000,
+      "height": 4000,
+      "input": "c6eee06fb4c083c62cb262ad28e11474f1cb541199ecd1781b01c3e43e9355d6",
+      "frames": 6,
+      "digest": "fbd67fe3a4a1a682b78141eed2cac5488e7232009bec192f78996425191cc572",
+      "before": {
+        "coldMs": 1232.5,
+        "p50Ms": 976.9,
+        "p95Ms": 1014.5,
+        "wasmBytes": 193200128,
+        "rssKiB": 2704368,
+        "first": [
+          [
+            "WebGL2",
+            "33",
+            1,
+            1,
+            1,
+            192000000
+          ],
+          [
+            "WebGL2",
+            "8/15",
+            1,
+            1,
+            1,
+            192000000
+          ],
+          [
+            "WASM",
+            "group",
+            0,
+            0,
+            0,
+            288000000
+          ],
+          [
+            "WebGL2",
+            "47/15",
+            1,
+            1,
+            2,
+            192000000
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "33",
+            1,
+            1,
+            1,
+            192000000
+          ],
+          [
+            "WebGL2",
+            "8/15",
+            1,
+            1,
+            1,
+            192000000
+          ],
+          [
+            "WASM",
+            "group",
+            0,
+            0,
+            0,
+            288000000
+          ],
+          [
+            "WebGL2",
+            "47/15",
+            1,
+            1,
+            2,
+            192000000
+          ]
+        ],
+        "paramsCold": 21772,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 128.4,
+        "p50Ms": 40,
+        "p95Ms": 43.6,
+        "wasmBytes": 7340032,
+        "rssKiB": 1438832,
+        "first": [
+          [
+            "WebGL2",
+            "33/group/47/15",
+            1,
+            1,
+            4,
+            192000000
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "33/group/47/15",
+            0,
+            1,
+            1,
+            96000000
+          ]
+        ],
+        "paramsCold": 6165772,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "sigma",
+      "width": 6000,
+      "height": 4000,
+      "input": "c6eee06fb4c083c62cb262ad28e11474f1cb541199ecd1781b01c3e43e9355d6",
+      "frames": 6,
+      "digest": "a7105f9fb86d594294963d22b5052ba2476495c5bc6fb2f6d8f1ada269c666c9",
+      "before": {
+        "coldMs": 3643.5,
+        "p50Ms": 40.2,
+        "p95Ms": 44.1,
+        "wasmBytes": 385220608,
+        "rssKiB": 1979648,
+        "first": [
+          [
+            "WebGL2",
+            "2",
+            1,
+            1,
+            1,
+            192000000
+          ],
+          [
+            "WASM",
+            "72",
+            0,
+            0,
+            0,
+            192000000
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            192000000
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            72,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            96000000
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 2990.7,
+        "p50Ms": 45.6,
+        "p95Ms": 51.6,
+        "wasmBytes": 98369536,
+        "rssKiB": 1790960,
+        "first": [
+          [
+            "WebGL2",
+            "2",
+            1,
+            1,
+            1,
+            192000000
+          ],
+          [
+            "WASM",
+            "72",
+            0,
+            0,
+            0,
+            192000000
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            192000000
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            72,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            96000000
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      }
+    }
+  ],
+  "group": {
+    "checks": 206,
+    "cold": [
+      {
+        "id": "33/group/47/15",
+        "backend": "WebGL2",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+        "uploads": 1,
+        "reads": 1,
+        "compiles": 4,
+        "paramsBytes": 512268,
+        "transferBytes": 1199416,
+        "wasmFrameCopies": 0,
+        "textureBytes": 1199416,
+        "budgetBytes": 536870912,
+        "initMs": 16.099999994039536,
+        "draws": 4,
+        "surfaceAllocations": 2,
+        "tiles": 1,
+        "wasmBytes": 1703936,
+        "ms": 19.799999997019768
+      }
+    ],
+    "warm": [
+      {
+        "id": "33/group/47/15",
+        "backend": "WebGL2",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+        "uploads": 0,
+        "reads": 1,
+        "compiles": 0,
+        "paramsBytes": 768,
+        "transferBytes": 599708,
+        "wasmFrameCopies": 0,
+        "textureBytes": 1199416,
+        "budgetBytes": 536870912,
+        "initMs": 0,
+        "draws": 1,
+        "surfaceAllocations": 0,
+        "tiles": 1,
+        "resident": true,
+        "reusedDraws": 3,
+        "wasmBytes": 1703936,
+        "ms": 2.2999999970197678
+      }
+    ],
+    "retry": [
+      {
+        "id": "33/group/47/15",
+        "backend": "fallback",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+        "uploads": 1,
+        "reads": 0,
+        "compiles": 0,
+        "paramsBytes": 0,
+        "transferBytes": 599708,
+        "wasmFrameCopies": 0,
+        "textureBytes": 1199416,
+        "budgetBytes": 536870912,
+        "initMs": 0,
+        "draws": 2,
+        "surfaceAllocations": 1,
+        "tiles": 1,
+        "reason": "Error: forced after gradient"
+      },
+      {
+        "backend": "WASM",
+        "id": "33/group/47/15",
+        "retry": true,
+        "uploads": 0,
+        "reads": 0,
+        "wasmFrameCopies": 2,
+        "ms": 7.4000000059604645,
+        "transferBytes": 1199416
+      }
+    ],
+    "recovery": [
+      {
+        "id": "33/group/47/15",
+        "backend": "WebGL2",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version)",
+        "uploads": 1,
+        "reads": 1,
+        "compiles": 4,
+        "paramsBytes": 512268,
+        "transferBytes": 1199416,
+        "wasmFrameCopies": 0,
+        "textureBytes": 1799124,
+        "budgetBytes": 536870912,
+        "initMs": 0,
+        "draws": 4,
+        "surfaceAllocations": 3,
+        "tiles": 1,
+        "wasmBytes": 3014656,
+        "ms": 10.199999988079071
+      }
+    ]
+  },
+  "media": {
+    "samples": [
+      {
+        "build": "before",
+        "peakSwitchMiB": 2959.92,
+        "tMedian": 349.95,
+        "finalBackingMiB": 100.07
+      },
+      {
+        "build": "after",
+        "peakSwitchMiB": 2577.41,
+        "tMedian": 83.89,
+        "finalBackingMiB": 100.1
+      },
+      {
+        "build": "after",
+        "peakSwitchMiB": 2563.03,
+        "tMedian": 81.53,
+        "finalBackingMiB": 100.1
+      },
+      {
+        "build": "before",
+        "peakSwitchMiB": 3105.66,
+        "tMedian": 402.33,
+        "finalBackingMiB": 100.07
+      },
+      {
+        "build": "before",
+        "peakSwitchMiB": 2977.64,
+        "tMedian": 391.62,
+        "finalBackingMiB": 100.07
+      },
+      {
+        "build": "after",
+        "peakSwitchMiB": 2559.56,
+        "tMedian": 82.98,
+        "finalBackingMiB": 100.1
+      }
+    ],
+    "medians": {
+      "before": {
+        "peakSwitchMiB": 2977.64,
+        "tMedian": 391.62,
+        "finalBackingMiB": 100.07
+      },
+      "after": {
+        "peakSwitchMiB": 2563.03,
+        "tMedian": 82.98,
+        "finalBackingMiB": 100.1
+      }
+    },
+    "inputs": [
+      {
+        "w": 3840,
+        "h": 2160,
+        "name": "img0.png",
+        "sha": "c8a3042deb9f4c4348134c606de59c2686f665c861d44fa98eda30246562ffee"
+      },
+      {
+        "w": 6000,
+        "h": 4000,
+        "name": "img1.png",
+        "sha": "80dd50c269b1f38ba059b0b4cabe942d17fc4ae094ce009ed52db265231e07ef"
+      },
+      {
+        "w": 3840,
+        "h": 2160,
+        "name": "img2.png",
+        "sha": "5e82ed623221aafbdc64b4a89a9ddf949ced39e3519902cecbe1153eb73cc243"
+      },
+      {
+        "w": 6000,
+        "h": 4000,
+        "name": "img3.png",
+        "sha": "36c2d76ee515c2d4d4a3fc5f7ea7d30e6ce735568ac510469c444debfe905b6c"
+      }
+    ],
+    "batch": [
+      "c8a3042deb9f4c4348134c606de59c2686f665c861d44fa98eda30246562ffee",
+      "80dd50c269b1f38ba059b0b4cabe942d17fc4ae094ce009ed52db265231e07ef"
+    ],
+    "trial": {
+      "before": {
+        "peakSwitchMiB": 3159.61,
+        "tMedian": 350.18,
+        "finalBackingMiB": 100.07
+      },
+      "after": {
+        "peakSwitchMiB": 3355.72,
+        "tMedian": 255.36,
+        "finalBackingMiB": 100.09
+      }
+    },
+    "beforeAfter": [
+      [
+        {
+          "label": "import",
+          "rssKiB": 1416288,
+          "backingStorageSize": 171611686,
+          "usedSize": 107795216,
+          "thumbs": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "canvas": [
+            3840,
+            3840,
+            0
+          ]
+        },
+        {
+          "label": "visit0",
+          "rssKiB": 1804592,
+          "backingStorageSize": 297256588,
+          "usedSize": 108027304,
+          "thumbs": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "canvas": [
+            6000,
+            6000,
+            0
+          ]
+        },
+        {
+          "label": "visit1",
+          "rssKiB": 1813376,
+          "backingStorageSize": 297256588,
+          "usedSize": 108066412,
+          "thumbs": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "canvas": [
+            6000,
+            6000,
+            0
+          ]
+        },
+        {
+          "label": "rapid",
+          "rssKiB": 1620400,
+          "backingStorageSize": 171611788,
+          "usedSize": 108068068,
+          "thumbs": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "canvas": [
+            3840,
+            3840,
+            0
+          ]
+        },
+        {
+          "label": "new",
+          "rssKiB": 1484048,
+          "backingStorageSize": 104931341,
+          "usedSize": 98999084,
+          "thumbs": [],
+          "canvas": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "label": "import",
+          "rssKiB": 1560400,
+          "backingStorageSize": 138463136,
+          "usedSize": 107857168,
+          "thumbs": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "canvas": [
+            3840,
+            3840,
+            0
+          ]
+        },
+        {
+          "label": "visit0",
+          "rssKiB": 2493664,
+          "backingStorageSize": 201287478,
+          "usedSize": 108074824,
+          "thumbs": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "canvas": [
+            6000,
+            6000,
+            0
+          ]
+        },
+        {
+          "label": "visit1",
+          "rssKiB": 2490304,
+          "backingStorageSize": 201287478,
+          "usedSize": 108090756,
+          "thumbs": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "canvas": [
+            6000,
+            6000,
+            0
+          ]
+        },
+        {
+          "label": "rapid",
+          "rssKiB": 2429216,
+          "backingStorageSize": 138463238,
+          "usedSize": 108091532,
+          "thumbs": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "canvas": [
+            3840,
+            3840,
+            0
+          ]
+        },
+        {
+          "label": "new",
+          "rssKiB": 2416560,
+          "backingStorageSize": 104958231,
+          "usedSize": 99008716,
+          "thumbs": [],
+          "canvas": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    ]
+  },
+  "edit": [
+    {
+      "case": "tail",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "frames": 6,
+      "digest": "51af0ea167532148abe36c95141f065e271c7d5c6f62e94492ddff338e7ccaf3",
+      "before": {
+        "coldMs": 40.6,
+        "p50Ms": 6.7,
+        "p95Ms": 9.5,
+        "wasmBytes": 1179648,
+        "rssKiB": 806160,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 29.2,
+        "p50Ms": 6.7,
+        "p95Ms": 10.7,
+        "wasmBytes": 1179648,
+        "rssKiB": 805984,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "soft",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "frames": 6,
+      "digest": "b603ac2754f634c922715a47e9066738e2bd4299810538fdec28fe119f4b1436",
+      "before": {
+        "coldMs": 29,
+        "p50Ms": 6,
+        "p95Ms": 6.9,
+        "wasmBytes": 1966080,
+        "rssKiB": 815216,
+        "first": [
+          [
+            "WebGL2",
+            "8/71/15",
+            1,
+            1,
+            3,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/71/15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 785152,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 25.3,
+        "p50Ms": 5.5,
+        "p95Ms": 9.2,
+        "wasmBytes": 1966080,
+        "rssKiB": 816752,
+        "first": [
+          [
+            "WebGL2",
+            "8/71/15",
+            1,
+            1,
+            3,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/71/15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 785152,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "box",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "frames": 6,
+      "digest": "f612b2afe1a80e7514adfa20ca1225d5d677ac6d1a83d2b62fc5beaafd274f83",
+      "before": {
+        "coldMs": 283.4,
+        "p50Ms": 159.5,
+        "p95Ms": 161.8,
+        "wasmBytes": 34471936,
+        "rssKiB": 812016,
+        "first": [
+          [
+            "WASM",
+            "71",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "71",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "paramsCold": 0,
+        "paramsEdit": 0
+      },
+      "after": {
+        "coldMs": 251,
+        "p50Ms": 139.8,
+        "p95Ms": 140.4,
+        "wasmBytes": 34471936,
+        "rssKiB": 813360,
+        "first": [
+          [
+            "WASM",
+            "71",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "71",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "paramsCold": 0,
+        "paramsEdit": 0
+      }
+    },
+    {
+      "case": "bookends",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "frames": 6,
+      "digest": "e7a4371585282eab2da4977fdb07ddf885cbc518e23afa35c10644025b81d2eb",
+      "before": {
+        "coldMs": 186.1,
+        "p50Ms": 5,
+        "p95Ms": 5.3,
+        "wasmBytes": 17825792,
+        "rssKiB": 860016,
+        "first": [
+          [
+            "WebGL2",
+            "8",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WASM",
+            "63/44",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            44,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 181.9,
+        "p50Ms": 5,
+        "p95Ms": 5.1,
+        "wasmBytes": 17825792,
+        "rssKiB": 851168,
+        "first": [
+          [
+            "WebGL2",
+            "8",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WASM",
+            "63/44",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            44,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "group",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "frames": 6,
+      "digest": "761d029ee71e24cc4fead0a9af66836b709925cdaf2151ccaca549187bbc57ae",
+      "before": {
+        "coldMs": 115.7,
+        "p50Ms": 5.7,
+        "p95Ms": 8.3,
+        "wasmBytes": 17825792,
+        "rssKiB": 849360,
+        "first": [
+          [
+            "WebGL2",
+            "8/15",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WASM",
+            "group",
+            0,
+            0,
+            0,
+            24883200
+          ],
+          [
+            "WebGL2",
+            "7",
+            1,
+            1,
+            1,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            "group",
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "7",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 24,
+        "p50Ms": 6.1,
+        "p95Ms": 9.5,
+        "wasmBytes": 3211264,
+        "rssKiB": 809168,
+        "first": [
+          [
+            "WebGL2",
+            "group/7",
+            1,
+            1,
+            2,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "group/7",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 1966848,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "first",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "frames": 6,
+      "digest": "6d3a7f0e5d14766398ae7e7a671eacbebfd88a7dc995b4ea548b80c3f31757c2",
+      "before": {
+        "coldMs": 32.4,
+        "p50Ms": 8.1,
+        "p95Ms": 11.6,
+        "wasmBytes": 1179648,
+        "rssKiB": 809488,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            4,
+            8294400
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 1536
+      },
+      "after": {
+        "coldMs": 24.3,
+        "p50Ms": 7,
+        "p95Ms": 7.5,
+        "wasmBytes": 1179648,
+        "rssKiB": 816832,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            4,
+            8294400
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 1536
+      }
+    },
+    {
+      "case": "tone",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "frames": 6,
+      "digest": "e2f4db20a5ad637036247c892d0cb557e861fbc7165dc8ca6f3bee426780001a",
+      "before": {
+        "coldMs": 25,
+        "p50Ms": 6.6,
+        "p95Ms": 7.3,
+        "wasmBytes": 1179648,
+        "rssKiB": 815200,
+        "first": [
+          [
+            "WebGL2",
+            "8/3/5/15",
+            1,
+            1,
+            1,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/3/5/15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 768,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 21.3,
+        "p50Ms": 6,
+        "p95Ms": 9,
+        "wasmBytes": 1179648,
+        "rssKiB": 825136,
+        "first": [
+          [
+            "WebGL2",
+            "8/3/5/15",
+            1,
+            1,
+            1,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/3/5/15",
+            0,
+            1,
+            1,
+            8294400
+          ]
+        ],
+        "paramsCold": 768,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "tail",
+      "width": 3840,
+      "height": 2160,
+      "input": "750430efd9775e5b4f9d934f0e8497cfa39717e0c5f94b24b77c8241a5411cb3",
+      "frames": 6,
+      "digest": "b01ffd8f4818377341c447795dd357e9e6621305886634a4208bb7b181a780a1",
+      "before": {
+        "coldMs": 67.5,
+        "p50Ms": 17.1,
+        "p95Ms": 20.4,
+        "wasmBytes": 1179648,
+        "rssKiB": 1052784,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 58.3,
+        "p50Ms": 16.2,
+        "p95Ms": 18,
+        "wasmBytes": 1179648,
+        "rssKiB": 1053888,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "soft",
+      "width": 3840,
+      "height": 2160,
+      "input": "750430efd9775e5b4f9d934f0e8497cfa39717e0c5f94b24b77c8241a5411cb3",
+      "frames": 6,
+      "digest": "d20a8d5c420645f922dac530b4009ca6c17a5bde27ababb3a6b6d06053d2f16a",
+      "before": {
+        "coldMs": 67.6,
+        "p50Ms": 17.3,
+        "p95Ms": 18.3,
+        "wasmBytes": 1966080,
+        "rssKiB": 1020368,
+        "first": [
+          [
+            "WebGL2",
+            "8/71/15",
+            1,
+            1,
+            3,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/71/15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 785152,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 59,
+        "p50Ms": 16.3,
+        "p95Ms": 18.3,
+        "wasmBytes": 1966080,
+        "rssKiB": 1051984,
+        "first": [
+          [
+            "WebGL2",
+            "8/71/15",
+            1,
+            1,
+            3,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/71/15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 785152,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "box",
+      "width": 3840,
+      "height": 2160,
+      "input": "750430efd9775e5b4f9d934f0e8497cfa39717e0c5f94b24b77c8241a5411cb3",
+      "frames": 6,
+      "digest": "b503b5e14ed5031e5dc46522631e03d23377e69a35e6fd94170125adbdb9458f",
+      "before": {
+        "coldMs": 1052.8,
+        "p50Ms": 558.6,
+        "p95Ms": 623.4,
+        "wasmBytes": 134086656,
+        "rssKiB": 1079088,
+        "first": [
+          [
+            "WASM",
+            "71",
+            0,
+            0,
+            0,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "71",
+            0,
+            0,
+            0,
+            66355200
+          ]
+        ],
+        "paramsCold": 0,
+        "paramsEdit": 0
+      },
+      "after": {
+        "coldMs": 990.8,
+        "p50Ms": 561.7,
+        "p95Ms": 617.6,
+        "wasmBytes": 134086656,
+        "rssKiB": 1078640,
+        "first": [
+          [
+            "WASM",
+            "71",
+            0,
+            0,
+            0,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "71",
+            0,
+            0,
+            0,
+            66355200
+          ]
+        ],
+        "paramsCold": 0,
+        "paramsEdit": 0
+      }
+    },
+    {
+      "case": "bookends",
+      "width": 3840,
+      "height": 2160,
+      "input": "750430efd9775e5b4f9d934f0e8497cfa39717e0c5f94b24b77c8241a5411cb3",
+      "frames": 6,
+      "digest": "299db5c0e38a032dad45dfb08916394ce6ea47f7b67bd6418a4da55b957fc935",
+      "before": {
+        "coldMs": 748.1,
+        "p50Ms": 16.4,
+        "p95Ms": 17.1,
+        "wasmBytes": 67633152,
+        "rssKiB": 1154176,
+        "first": [
+          [
+            "WebGL2",
+            "8",
+            1,
+            1,
+            1,
+            66355200
+          ],
+          [
+            "WASM",
+            "63/44",
+            0,
+            0,
+            0,
+            66355200
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            44,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 646.3,
+        "p50Ms": 15.4,
+        "p95Ms": 16.4,
+        "wasmBytes": 67633152,
+        "rssKiB": 1153664,
+        "first": [
+          [
+            "WebGL2",
+            "8",
+            1,
+            1,
+            1,
+            66355200
+          ],
+          [
+            "WASM",
+            "63/44",
+            0,
+            0,
+            0,
+            66355200
+          ],
+          [
+            "WebGL2",
+            "15",
+            1,
+            1,
+            1,
+            66355200
+          ]
+        ],
+        "warm": [
+          [
+            "cache",
+            44,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            "WebGL2",
+            "15",
+            0,
+            1,
+            1,
+            33177600
+          ]
+        ],
+        "paramsCold": 1536,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "tail",
+      "width": 6000,
+      "height": 4000,
+      "input": "c6eee06fb4c083c62cb262ad28e11474f1cb541199ecd1781b01c3e43e9355d6",
+      "frames": 6,
+      "digest": "b0c0ce5f01860311ab7dede4cf8eaae740037bf2f5ee9dc1c7a8eefb9d09ad7b",
+      "before": {
+        "coldMs": 157.4,
+        "p50Ms": 43.7,
+        "p95Ms": 43.9,
+        "wasmBytes": 1179648,
+        "rssKiB": 1594896,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            192000000
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            1,
+            96000000
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 140,
+        "p50Ms": 43.5,
+        "p95Ms": 44.3,
+        "wasmBytes": 1179648,
+        "rssKiB": 1513024,
+        "first": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            1,
+            1,
+            4,
+            192000000
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/33/47/15",
+            0,
+            1,
+            1,
+            96000000
+          ]
+        ],
+        "paramsCold": 22540,
+        "paramsEdit": 768
+      }
+    },
+    {
+      "case": "soft",
+      "width": 6000,
+      "height": 4000,
+      "input": "c6eee06fb4c083c62cb262ad28e11474f1cb541199ecd1781b01c3e43e9355d6",
+      "frames": 6,
+      "digest": "aa446a49e58d2cc3087a1f3a4a152a5b2afddd57a1add1310a6339524d56bfc4",
+      "before": {
+        "coldMs": 165.3,
+        "p50Ms": 43.4,
+        "p95Ms": 44.3,
+        "wasmBytes": 1966080,
+        "rssKiB": 1587152,
+        "first": [
+          [
+            "WebGL2",
+            "8/71/15",
+            1,
+            1,
+            3,
+            192000000
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/71/15",
+            0,
+            1,
+            1,
+            96000000
+          ]
+        ],
+        "paramsCold": 785152,
+        "paramsEdit": 768
+      },
+      "after": {
+        "coldMs": 129,
+        "p50Ms": 38.2,
+        "p95Ms": 41.3,
+        "wasmBytes": 1966080,
+        "rssKiB": 1489680,
+        "first": [
+          [
+            "WebGL2",
+            "8/71/15",
+            1,
+            1,
+            3,
+            192000000
+          ]
+        ],
+        "warm": [
+          [
+            "WebGL2",
+            "8/71/15",
+            0,
+            1,
+            1,
+            96000000
+          ]
+        ],
+        "paramsCold": 785152,
+        "paramsEdit": 768
+      }
+    }
+  ],
+  "presets": [
+    {
+      "case": "teal and peach",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "graph": "a49d5d76c0d04074d7f18d2d039d40c1a0f3aacd090ecd7c4d36442539aa2b15",
+      "frames": 6,
+      "digest": "1fa480983d53c1bfb164a800989607fb77076d43d57a823ad37876836f4b068f",
+      "before": {
+        "coldMs": 799.1,
+        "p50Ms": 344.6,
+        "p95Ms": 367.8,
+        "first": [
+          [
+            "WASM",
+            "2/72/2/20",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "61",
+            0,
+            0,
+            0,
+            29940600
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "2/72/2/20",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "61",
+            0,
+            0,
+            0,
+            29940600
+          ]
+        ],
+        "paramsCold": 0,
+        "paramsEdit": 0
+      },
+      "after": {
+        "coldMs": 741.8,
+        "p50Ms": 328.2,
+        "p95Ms": 358.6,
+        "first": [
+          [
+            "WASM",
+            "2/72/2/20",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "61",
+            0,
+            0,
+            0,
+            29940600
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "2/72/2/20",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "61",
+            0,
+            0,
+            0,
+            29940600
+          ]
+        ],
+        "paramsCold": 0,
+        "paramsEdit": 0
+      }
+    },
+    {
+      "case": "amber print",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "graph": "a5ebf0a9723290cc0a27854fac1dbe188fb5415b17265289f4766ab7fd76ea39",
+      "frames": 6,
+      "digest": "e8fda03a3f1d261bd41f10bdebf0e817b5498fc7b77e36278de2ab77c4bc8d19",
+      "before": {
+        "coldMs": 1131.2,
+        "p50Ms": 652.4,
+        "p95Ms": 668.1,
+        "first": [
+          [
+            "WASM",
+            "72/2",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "2/72/20",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "72/2",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "2/72/20",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "paramsCold": 0,
+        "paramsEdit": 0
+      },
+      "after": {
+        "coldMs": 970.1,
+        "p50Ms": 557.3,
+        "p95Ms": 594.4,
+        "first": [
+          [
+            "WASM",
+            "72/2",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "2/72/20",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "72/2",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "2/72/20",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "paramsCold": 0,
+        "paramsEdit": 0
+      }
+    },
+    {
+      "case": "twilight",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "graph": "6ee52308bad46c7f688893affa4f07356378400de38323b789ee054cf3c967dc",
+      "frames": 6,
+      "digest": "21b9c0e739122569ad8ff966e0facadf2220a4bc447b8f62b6c527ef6037a742",
+      "before": {
+        "coldMs": 3105.5,
+        "p50Ms": 2395.1,
+        "p95Ms": 2449.3,
+        "first": [
+          [
+            "WASM",
+            "72/72/0/20/2",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "72/72/0/20/2",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "paramsCold": 0,
+        "paramsEdit": 0
+      },
+      "after": {
+        "coldMs": 2552.7,
+        "p50Ms": 2100.5,
+        "p95Ms": 2511.1,
+        "first": [
+          [
+            "WASM",
+            "72/72/0/20/2",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "72/72/0/20/2",
+            0,
+            0,
+            0,
+            16588800
+          ]
+        ],
+        "paramsCold": 0,
+        "paramsEdit": 0
+      }
+    },
+    {
+      "case": "mixed media",
+      "width": 1920,
+      "height": 1080,
+      "input": "a6a54e31d41dc2b3e32ff7f8ec203b362ac4a73789935c47e8b36fb90dc3ee79",
+      "graph": "e478bd483aaeea5ac4b97e0b3da06cd06a5dd13b0dec256d711b86afef1ef68c",
+      "frames": 6,
+      "digest": "f7820cef647f42bbe21d95285a94a816ddb8fb1acc13b2379a605b201ca6d2f5",
+      "before": {
+        "coldMs": 880.7,
+        "p50Ms": 426.9,
+        "p95Ms": 451.1,
+        "first": [
+          [
+            "WASM",
+            "18",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "2",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WASM",
+            "60/57",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "61",
+            0,
+            0,
+            0,
+            29940600
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "18",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "2",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WASM",
+            "60/57",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "61",
+            0,
+            0,
+            0,
+            29940600
+          ]
+        ],
+        "paramsCold": 768,
+        "paramsEdit": 0
+      },
+      "after": {
+        "coldMs": 838.5,
+        "p50Ms": 415.1,
+        "p95Ms": 437,
+        "first": [
+          [
+            "WASM",
+            "18",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "2",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WASM",
+            "60/57",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "61",
+            0,
+            0,
+            0,
+            29940600
+          ]
+        ],
+        "warm": [
+          [
+            "WASM",
+            "18",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WebGL2",
+            "2",
+            1,
+            1,
+            1,
+            16588800
+          ],
+          [
+            "WASM",
+            "60/57",
+            0,
+            0,
+            0,
+            16588800
+          ],
+          [
+            "WASM",
+            "61",
+            0,
+            0,
+            0,
+            29940600
+          ]
+        ],
+        "paramsCold": 768,
+        "paramsEdit": 0
+      }
+    }
+  ],
+  "notes": "Chrome, cold + five uncached unique edits or five forced-cold source Worker renders. p95 is max of five. Profile = [backend,logical IDs,uploads,reads,actual draws,frame transfer bytes]. RSS is sampled browser tree, WASM is linear memory capacity. Immutable input. No vendor comparison.",
+  "pairedFrames": 156,
+  "mixed": [
+    {
+      "name": "table-cell",
+      "previousSessionP50": 12.600000001490116,
+      "p50": 9.400000005960464,
+      "p95": 9.800000011920929,
+      "before": [
+        [
+          "WebGL2",
+          "8/33/47/15",
+          1,
+          1,
+          4,
+          16588800
+        ]
+      ],
+      "after": [
+        [
+          "WebGL2",
+          "8/33/47/15",
+          1,
+          1,
+          4,
+          16588800
+        ]
+      ]
+    },
+    {
+      "name": "spatial",
+      "previousSessionP50": 224.70000000298023,
+      "p50": 248.79999999701977,
+      "p95": 255.09999999403954,
+      "before": [
+        [
+          "WASM",
+          "40/28",
+          0,
+          0,
+          0,
+          16588800
+        ],
+        [
+          "WebGL2",
+          "13",
+          1,
+          1,
+          1,
+          16588800
+        ]
+      ],
+      "after": [
+        [
+          "WASM",
+          "40/28",
+          0,
+          0,
+          0,
+          16588800
+        ],
+        [
+          "WebGL2",
+          "13",
+          1,
+          1,
+          1,
+          16588800
+        ]
+      ]
+    },
+    {
+      "name": "projection",
+      "previousSessionP50": 120.39999999850988,
+      "p50": 120.1000000089407,
+      "p95": 122,
+      "before": [
+        [
+          "WASM",
+          "8/63/44/15",
+          0,
+          0,
+          0,
+          16588800
+        ]
+      ],
+      "after": [
+        [
+          "WASM",
+          "8/63/44/15",
+          0,
+          0,
+          0,
+          16588800
+        ]
+      ]
+    }
+  ],
+  "stageReceipts": 32,
+  "local": [
+    {
+      "step": 1,
+      "command": "cargo test --locked -p raster-core",
+      "status": 0,
+      "seconds": 1.99
+    },
+    {
+      "step": 2,
+      "command": "npm ci",
+      "status": 0,
+      "seconds": 1.46
+    },
+    {
+      "step": 3,
+      "command": "npm run build",
+      "status": 0,
+      "seconds": 8.89
+    },
+    {
+      "step": 4,
+      "command": "node scripts/release.js verify .private/engine188/phase2.sha",
+      "status": 0,
+      "seconds": 0.15
+    },
+    {
+      "step": 5,
+      "command": "google-chrome --version",
+      "status": 0,
+      "seconds": 0.04
+    },
+    {
+      "step": 6,
+      "command": "node tests/wasm156.js",
+      "status": 0,
+      "seconds": 12.88
+    },
+    {
+      "step": 7,
+      "command": "npm run e2e",
+      "status": 0,
+      "seconds": 24.24
+    },
+    {
+      "step": 8,
+      "command": "npm run offline",
+      "status": 0,
+      "seconds": 21.37
+    },
+    {
+      "step": 9,
+      "command": "node tests/editor.js --offline --keys",
+      "status": 0,
+      "seconds": 6.11
+    },
+    {
+      "step": 10,
+      "command": "node tests/editor.js --offline",
+      "status": 0,
+      "seconds": 15.47
+    },
+    {
+      "step": 11,
+      "command": "node tests/watch101.js",
+      "status": 0,
+      "seconds": 9.46
+    },
+    {
+      "step": 12,
+      "command": "node tests/reopen101.js",
+      "status": 0,
+      "seconds": 12.31
+    },
+    {
+      "step": 13,
+      "command": "node tests/crop10.js",
+      "status": 0,
+      "seconds": 2.27
+    },
+    {
+      "step": 14,
+      "command": "npm run test:prepared",
+      "status": 0,
+      "seconds": 333.69
+    },
+    {
+      "step": 15,
+      "command": "node tests/profile6.js",
+      "status": 0,
+      "seconds": 120.68
+    },
+    {
+      "step": 16,
+      "command": "node tests/mediaHardening.js Raster.html .private/engine188/media-final",
+      "status": 0,
+      "seconds": 7.52
+    },
+    {
+      "step": 17,
+      "command": "node scripts/release.js verify .private/engine188/phase2.sha",
+      "status": 0,
+      "seconds": 0.18
+    },
+    {
+      "step": 18,
+      "command": "npm run qa:full",
+      "status": 0,
+      "seconds": 1386.46
+    },
+    {
+      "step": 19,
+      "command": "node scripts/core101.js",
+      "status": 0,
+      "seconds": 0.23
+    },
+    {
+      "step": 20,
+      "command": "node tests/profile8.js",
+      "status": 0,
+      "seconds": 11.35
+    },
+    {
+      "step": 21,
+      "command": "node tests/polish7.js",
+      "status": 0,
+      "seconds": 5.09
+    },
+    {
+      "step": 22,
+      "command": "node tests/night7.js",
+      "status": 0,
+      "seconds": 16.34
+    },
+    {
+      "step": 23,
+      "command": "node tests/scan7.js",
+      "status": 0,
+      "seconds": 2.29
+    },
+    {
+      "step": 24,
+      "command": "node tests/latency7.js",
+      "status": 0,
+      "seconds": 19.88
+    },
+    {
+      "step": 25,
+      "command": "node scripts/release.js verify .private/engine188/phase2.sha",
+      "status": 0,
+      "seconds": 0.18
+    },
+    {
+      "step": 26,
+      "command": "shasum -a 256 --check --quiet .private/engine188/Raster.sha256",
+      "status": 0,
+      "seconds": 0.49
+    },
+    {
+      "step": 27,
+      "command": "node .private/engine188/consumers.mjs",
+      "status": 0,
+      "seconds": 21.51
+    },
+    {
+      "step": 28,
+      "command": "node .private/engine188/consumers.mjs --textures",
+      "status": 0,
+      "seconds": 19.6
+    },
+    {
+      "step": 29,
+      "command": "node tests/export162.js --finish186 --engine188",
+      "status": 0,
+      "seconds": 94.7
+    }
+  ],
+  "totalSeconds": 2156.83,
+  "run": "p188-1798683044-full"
+}

@@ -155,6 +155,11 @@ const processJob = async ({
         reused: true,
       });
     if (decodedSource || source) {
+      // A new source invalidates *both* caches before decoding. Otherwise
+      // a draft-only switch can keep the previous full-size session alive.
+      fullCache.release();
+      draftCache.release();
+      executor?.releaseSource();
       last = small = null;
       last = decodedSource ?? (await pixels(source));
     }

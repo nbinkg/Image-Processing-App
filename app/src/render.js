@@ -444,9 +444,12 @@ export function render(
         ? src
         : crop(src, g.crop),
     maskPreview;
-  const safeBase = cache
+  // Accelerator paths check alpha themselves. Materialize the normalized
+  // source only when a fallback or a base-dependent operator reads it.
+  let normalizedBase;
+  const safeBase = () => cache
     ? (cache.safe ??= visibleData(base))
-    : visibleData(base);
+    : (normalizedBase ??= visibleData(base));
   // Find reusable prefixes before a single cache write. Otherwise a cold
   // early layer can evict the only useful checkpoint later in the group.
   const keys = new WeakMap();
@@ -524,7 +527,7 @@ export function render(
       }
     if (pilot && list === g.layers && first === 0) {
       const start = ctx.profile && performance.now();
-      const result = pilot.run(safeBase, w, h, list);
+      const result = pilot.run(safeBase(), w, h, list);
       if (result) {
         ctx.profile?.push({
           id: "2/72/2",
@@ -555,7 +558,7 @@ export function render(
         }
       }
       if (!frame && !activeLayer(l)) continue;
-      if (executor && !l.layers) {
+      if (executor && (!l.layers || frame)) {
         const batch = executor.run(
           list,
           j,
@@ -634,7 +637,7 @@ export function render(
             points[1][1] === 100
           );
         });
-      const safe = identityCurve ? d : d === base ? safeBase : visibleData(d);
+      const safe = identityCurve ? d : d === base ? safeBase() : visibleData(d);
       const gpu =
         ctx.gpu &&
         !l.layers &&
@@ -668,7 +671,7 @@ export function render(
       let top = l.layers
         ? compose(l.layers, d, ref + ".", oldPrefix)
         : layout
-          ? draw(l.id, safe, w, h, active.params, safeBase, assets, layout)
+          ? draw(l.id, safe, w, h, active.params, safeBase(), assets, layout)
           : wrapped?.data ||
             gpu ||
             run(
@@ -676,7 +679,7 @@ export function render(
               safe,
               w,
               h,
-              safeBase,
+              safeBase(),
               assets,
               l.id === 30 && ctx.palettes && l.uid
                 ? (colors) => publishPalette(l, oldPrefix, key, colors)

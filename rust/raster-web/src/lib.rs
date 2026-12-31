@@ -24,6 +24,17 @@ pub fn cpu(data: &mut [u8], chain: &[f64], field: &[u8], gates: &[u8]) -> Result
         let n = header[1] as usize;
         rest = &rest[2..];
         let (args, next) = rest.split_at_checked(n).ok_or("descriptor length")?;
+        if header[0] == 101. {
+            let table = session::column_table(args).ok_or("column table")?;
+            for (x, pixel) in data.chunks_exact_mut(4).enumerate() {
+                let base = x % (args[0] as usize) * 1024;
+                for c in 0..3 {
+                    pixel[c] = table[base + 4 * pixel[c] as usize + c];
+                }
+            }
+            rest = next;
+            continue;
+        }
         if header[0] == 258. {
             if !raster_core::batch::riso(data, args, field, gates) {
                 return Err("invalid registered plates".into());
@@ -191,6 +202,7 @@ pub struct Device {
     width: i32,
     height: i32,
     side: usize,
+    checkpoint: Option<(usize, Vec<f64>)>,
     // One compiled program and one current parameter texture per structural variant.
     passes: std::collections::BTreeMap<u32, Pass>,
 }
@@ -208,17 +220,79 @@ impl Device {
             width: 0,
             height: 0,
             side: 0,
+            checkpoint: None,
             passes: Default::default(),
         })
     }
     pub fn retire(&mut self, w: i32, h: i32) {
+        // This is the only variable-size LUT. Retain its program across
+        // source switches, but retire oversized texture storage immediately.
+        if let Some(pass) = self.passes.get_mut(&((101 * 256 + 1) * 2)) {
+            if pass.last.first().is_some_and(|&old| old > 2. * w as f64) {
+                self.gl.delete_texture(pass.lookup.take().as_ref());
+                pass.last.clear();
+            }
+        }
         if self.width as i64 * self.height as i64 > 2 * w as i64 * h as i64 {
             for t in self.images.drain(..) {
                 self.gl.delete_texture(Some(&t));
             }
+            self.checkpoint = None;
             self.width = 0;
             self.height = 0;
         }
+    }
+    // Source identity is checked by the host against an immutable buffer. Check
+    // every logical pass before the edited draw in Rust, before touching GL.
+    pub fn resume_prefix(&mut self, segment: &session::Segment, count: usize, tail: bool) -> bool {
+        let Some((side, prior)) = self.checkpoint.as_ref() else {
+            return false;
+        };
+        if !self.matches(segment)
+            || (!tail && *side != 2)
+            || (*side == 2 && !segment.can_spare())
+            || segment.prefix(count) != Some(prior.as_slice())
+        {
+            return false;
+        }
+        self.side = *side;
+        self.gl.bind_framebuffer(Gl::FRAMEBUFFER, Some(&self.fbo));
+        self.gl.viewport(0, 0, self.width, self.height);
+        true
+    }
+
+    // Ping-pong already keeps the penultimate result live. For a longer suffix
+    // rotate its input into a spare slot only when the working set allows it.
+    pub fn pin_prefix(
+        &mut self,
+        segment: &session::Segment,
+        count: usize,
+        tail: bool,
+    ) -> Result<bool> {
+        if !self.matches(segment) {
+            return Ok(false);
+        }
+        let Some(prefix) = segment.prefix(count) else {
+            return Ok(false);
+        };
+        if !tail {
+            if !segment.can_spare() {
+                return Ok(false);
+            }
+            if self.images.len() == 2 {
+                self.gl.active_texture(Gl::TEXTURE0);
+                self.images
+                    .push(texture(&self.gl, Gl::RGBA8, self.width, self.height)?);
+                verify(&self.gl)?;
+            }
+            self.images.swap(self.side, 2);
+            self.side = 2;
+        }
+        self.checkpoint = Some((self.side, prefix.to_vec()));
+        Ok(true)
+    }
+    pub fn surface_count(&self) -> usize {
+        self.images.len()
     }
     pub fn begin(&mut self, w: i32, h: i32, src: &Uint8Array) -> Result<u32> {
         if w < 1
@@ -231,6 +305,10 @@ impl Device {
         let gl = &self.gl;
         gl.active_texture(Gl::TEXTURE0);
         gl.bind_framebuffer(Gl::FRAMEBUFFER, Some(&self.fbo));
+        self.checkpoint = None;
+        if self.images.len() == 3 {
+            gl.delete_texture(self.images.pop().as_ref());
+        }
         let allocate = self.width != w || self.height != h;
         if allocate {
             for t in self.images.drain(..) {
@@ -259,13 +337,23 @@ impl Device {
         verify(gl)?;
         Ok(if allocate { 2 } else { 0 })
     }
-    pub fn draw(&mut self, id: u32, revision: u32, p: &[f64]) -> Result<u32> {
+    pub fn draw(
+        &mut self,
+        id: u32,
+        revision: u32,
+        segment: &session::Segment,
+        index: usize,
+    ) -> Result<u32> {
+        let p = segment.params(index).ok_or("invalid draw")?;
         let gl = &self.gl;
-        if self.images.len() != 2 {
+        if self.images.len() < 2 {
             return Err("missing input".into());
         }
         gl.active_texture(Gl::TEXTURE1);
         let (shader, format, rows) = match (id, revision) {
+            (101, 1) if p.first() == Some(&(self.width as f64)) => {
+                (include_str!("column.glsl"), Gl::RGBA8UI, self.width)
+            }
             (247, 1) if p.len() == 5 && p[2] >= 1. && (0.0..=100.0).contains(&p[3]) => {
                 (include_str!("cubify.glsl"), Gl::R8UI, 0)
             }
@@ -281,6 +369,14 @@ impl Device {
             (71, 2) if p == [self.width as f64, self.height as f64, -1., 2.] => {
                 (include_str!("soften.glsl"), Gl::R8UI, 0)
             }
+            (71, 2)
+                if p.len() == 4
+                    && p.starts_with(&[self.width as f64, self.height as f64])
+                    && p[2] < 0.
+                    && (0.0..=2.0).contains(&p[3]) =>
+            {
+                (include_str!("soft_mix.glsl"), Gl::R8UI, 3061)
+            }
             (11, 2) if p.starts_with(&[0., 1.]) => (GRADIENT, Gl::RGBA32I, 4),
             (14, 2) => (MONO, Gl::RGBA32I, 6),
             (7, 2) if p.get(5) == Some(&1.) => (include_str!("levels.glsl"), Gl::R8UI, 1021),
@@ -292,7 +388,8 @@ impl Device {
         };
         // Format and variant are fixed by the admitted (id, revision).
         let mut changed = 0;
-        let key = (id * 256 + revision) * 2 + u32::from(rows == 1021);
+        let key = (id * 256 + revision) * 2
+            + u32::from((id == 7 && rows == 1021) || (id == 71 && rows == 3061));
         if let std::collections::btree_map::Entry::Vacant(e) = self.passes.entry(key) {
             e.insert(Pass {
                 program: program(gl, shader, rows != 0, id == 75)?,
@@ -306,6 +403,11 @@ impl Device {
             changed |= 1;
         }
         let pass = self.passes.get_mut(&key).unwrap();
+        if id == 101 && (pass.lookup.is_none() || (!pass.last.is_empty() && pass.last[0] != p[0])) {
+            gl.delete_texture(pass.lookup.take().as_ref());
+            pass.lookup = Some(texture(gl, format, 256, rows)?);
+            pass.last.clear();
+        }
         gl.use_program(Some(&pass.program));
         gl.bind_texture(TEX, pass.lookup.as_ref());
         if id == 247 && pass.last != p {
@@ -319,8 +421,22 @@ impl Device {
             changed |= 2;
         }
         if rows != 0 && (pass.last != p || p.is_empty()) {
-            if matches!(id, 233 | 213 | 235) {
+            if id == 101 {
+                let bytes = session::column_table(p).ok_or("column table")?;
+                gl.tex_sub_image_2d_with_i32_and_i32_and_u32_and_type_and_opt_u8_array(
+                    TEX,
+                    0,
+                    0,
+                    0,
+                    256,
+                    rows,
+                    Gl::RGBA_INTEGER,
+                    Gl::UNSIGNED_BYTE,
+                    Some(&bytes),
+                )?;
+            } else if matches!(id, 71 | 233 | 213 | 235) {
                 let t = match id {
+                    71 => Some(raster_core::soft_table(-p[2] * (p[3] / 2.))),
                     213 => raster_core::batch::fill_table(p),
                     235 => raster_core::batch::grid_table(p),
                     _ => raster_core::batch::pixel_table(p),
@@ -402,7 +518,14 @@ impl Device {
         }
         gl.active_texture(Gl::TEXTURE0);
         gl.bind_texture(TEX, self.images.get(self.side));
-        self.side ^= 1;
+        self.side = if self.side == 2 { 0 } else { self.side ^ 1 };
+        if self
+            .checkpoint
+            .as_ref()
+            .is_some_and(|(pos, _)| *pos == self.side)
+        {
+            self.checkpoint = None;
+        }
         gl.framebuffer_texture_2d(
             Gl::FRAMEBUFFER,
             Gl::COLOR_ATTACHMENT0,
@@ -431,6 +554,11 @@ impl Device {
             Some(out),
         )?;
         verify(&self.gl)
+    }
+}
+impl Device {
+    fn matches(&self, segment: &session::Segment) -> bool {
+        segment.shape() == (self.width as usize, self.height as usize) && self.images.len() >= 2
     }
 }
 impl Drop for Device {

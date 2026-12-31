@@ -7,9 +7,10 @@ use wasm_bindgen::prelude::*;
 #[derive(Default)]
 struct Node {
     group: bool,
+    passthrough: bool,
     enabled: bool,
     children: Vec<u32>,
-    position: u32,
+
     prefix: String,
     reusable: bool,
     opacity: f64,
@@ -72,7 +73,7 @@ impl RenderSession {
     pub fn node(
         &mut self,
         parent: u32,
-        pos: u32,
+
         id: i32,
         enabled: bool,
         opacity: f64,
@@ -82,8 +83,9 @@ impl RenderSession {
         let slot = self.nodes.len() as u32;
         let active = self.nodes[parent as usize].enabled && enabled && opacity > 0. && id != 37;
         self.nodes.push(Node {
-            position: pos,
             group: id < 0,
+            // -2 has a mask stack, possibly all disabled. Preserve its alpha boundary.
+            passthrough: id == -1 && opacity == 1. && mode == 0 && masks.is_empty(),
             enabled: active,
             opacity,
             mode,
@@ -101,19 +103,28 @@ impl RenderSession {
     pub fn seal(&mut self) {
         for i in (0..self.nodes.len()).rev() {
             let mut order = std::mem::take(&mut self.nodes[i].children);
-            order.retain(|&k| self.nodes[k as usize].enabled);
-            if self.nodes[i].group && order.is_empty() {
+            // A plain group has no compositing boundary. Splice child
+            // slots in place, without rewriting the saved or editor graph.
+            let mut children = Vec::with_capacity(order.len());
+            for k in order.drain(..) {
+                let n = &self.nodes[k as usize];
+                if !n.enabled {
+                    continue;
+                }
+                if n.passthrough {
+                    children.extend_from_slice(&n.children);
+                } else {
+                    children.push(k);
+                }
+            }
+            if self.nodes[i].group && children.is_empty() {
                 self.nodes[i].enabled = false;
             }
-            self.nodes[i].children = order;
+            self.nodes[i].children = children;
         }
     }
     pub fn order(&self, group: u32) -> Vec<u32> {
-        self.nodes[group as usize]
-            .children
-            .iter()
-            .map(|&i| self.nodes[i as usize].position)
-            .collect()
+        self.nodes[group as usize].children.clone()
     }
     pub fn bind(&mut self, id: u32, prefix: String, reusable: bool) {
         let node = &mut self.nodes[id as usize];
@@ -166,11 +177,22 @@ impl RenderSession {
     pub fn used(&self) -> usize {
         self.bytes
     }
-    pub fn merge(&self, id: u32, data: &mut [u8], top: &[u8], width: usize, height: usize) -> bool {
+    pub fn merge(
+        &self,
+        id: u32,
+        base: &js_sys::Uint8Array,
+        top: &[u8],
+        width: usize,
+        height: usize,
+    ) -> Option<Uint8ClampedArray> {
+        // Never mutate the cached host frame. Borrowing it as &mut [u8] in
+        // wasm-bindgen would require a second host copy for atomic failure.
+        let mut data = base.to_vec();
         let n = &self.nodes[id as usize];
         raster_core::batch::mask::masked(
-            data, top, width, height, &n.masks, n.opacity, n.mode, n.overlay,
+            &mut data, top, width, height, &n.masks, n.opacity, n.mode, n.overlay,
         )
+        .then(|| Uint8ClampedArray::from(&data[..]))
     }
 }
 
@@ -244,6 +266,7 @@ pub struct Segment {
     edge: usize,
     budget: usize,
     ordered: usize,
+    columns: usize,
     slab: usize,
     scan_peak: usize,
     field_bytes: usize,
@@ -251,7 +274,37 @@ pub struct Segment {
     chain: Vec<f64>,
     first: usize,
     sealed: bool,
+    cpu_kernel: bool,
+    offsets: Vec<usize>,
+    folded: std::collections::BTreeMap<usize, Vec<f64>>,
+    focus: Option<usize>,
 }
+impl Segment {
+    pub(crate) fn prefix(&self, count: usize) -> Option<&[f64]> {
+        // Field contents have their own residency and invalidation. Never
+        // export a tile, a CPU result or a scan as an editable GPU prefix.
+        if self.fields != 0 || self.slab != self.width * self.height {
+            return None;
+        }
+        self.chain.get(..*self.offsets.get(count)?)
+    }
+    pub(crate) fn params(&self, index: usize) -> Option<&[f64]> {
+        if let Some(lut) = self.folded.get(&index) {
+            return Some(lut);
+        }
+        let offset = *self.offsets.get(index)?;
+        self.chain
+            .get(offset + 2..offset + 2 + self.chain[offset + 1] as usize)
+    }
+    pub(crate) fn shape(&self) -> (usize, usize) {
+        (self.width, self.height)
+    }
+    pub(crate) fn can_spare(&self) -> bool {
+        // slab policy accounts for two textures plus input/output staging.
+        self.slab * 20 + self.columns + self.ordered + 2 * 1024 * 1024 <= self.budget
+    }
+}
+
 #[wasm_bindgen]
 impl Segment {
     #[wasm_bindgen(constructor)]
@@ -289,6 +342,8 @@ impl Segment {
         field_bytes: usize,
         working: usize,
         fence: bool,
+        coalesce: bool,
+        following_id: i32,
     ) -> u32 {
         if self.sealed {
             return 0;
@@ -299,13 +354,36 @@ impl Segment {
         } else {
             self.ordered
         };
+        // Two scratch arrays, a GL parameter texture and upload staging.
+        let columns = if code == 101 {
+            self.width * 4096
+        } else {
+            self.columns
+        };
         let peak = if field {
             self.scan_peak.max(working.saturating_add(self.field_bytes))
         } else {
             self.scan_peak
         };
+        // A single channel LUT around a forced CPU kernel doesn't warrant
+        // a GPU round trip. Don't take a table from a longer GPU chain, or
+        // cross an interactive checkpoint, a scan field or an alpha fence.
+        let cpu_kernel = !gpu && matches!(code, 72 | 220 | 244 | 263);
+        let join = coalesce && !field && self.fields == 0 && !pin;
+        let absorb_head = join
+            && cpu_kernel
+            && self.first > 0
+            && self.chain.len() == self.first
+            && matches!(self.chain[0] as u32, 2 | 100);
+        let absorb_tail = join
+            && matches!(following_id, -1 | 20 | 72)
+            && matches!(code, 2 | 100)
+            && self.slab == 0
+            && self.cpu_kernel;
         let can_gpu = gpu
-            && peak.saturating_add(ordered) <= self.budget
+            && !absorb_tail
+            && peak.saturating_add(ordered).saturating_add(columns) <= self.budget
+            && (code != 71 || self.edge >= 3061 || p.ends_with(&[-1., 2.]))
             && (code != 30 || self.edge >= 385)
             && (code != 213 || self.edge >= 518)
             && (code != 75 || self.edge >= 4081);
@@ -315,14 +393,18 @@ impl Segment {
                 self.height,
                 self.edge,
                 self.budget,
-                ordered + 2 * 1024 * 1024,
+                ordered + columns + 2 * 1024 * 1024,
                 point,
             )
         } else {
             0
         };
+        if code == 101 && slab == 0 {
+            return 0;
+        }
         if !self.chain.is_empty()
-            && (slab != self.slab || slab == 0 && (pin || field && self.fields > 0))
+            && ((slab != self.slab && !absorb_head)
+                || slab == 0 && (pin || field && self.fields > 0))
         {
             return 0;
         }
@@ -331,7 +413,13 @@ impl Segment {
             self.field_bytes = self.field_bytes.saturating_add(field_bytes);
             self.scan_peak = peak
         }
+        if pin {
+            self.focus = Some(self.offsets.len());
+        }
+        self.offsets.push(self.chain.len());
         self.sealed = fence;
+        self.cpu_kernel = cpu_kernel;
+        self.columns = columns;
         self.ordered = ordered;
         self.slab = slab;
         self.chain.extend([code as f64, p.len() as f64]);
@@ -348,19 +436,20 @@ impl Segment {
     // Displacement coefficients are final only after the asset field has
     // been decoded. Bind them before either device executes or retries.
     pub fn bind_map(&mut self, index: usize, values: &[f64]) -> Result<(), JsValue> {
-        let mut at = 0;
-        for _ in 0..index {
-            if at + 2 > self.chain.len() {
-                return Err("missing pass".into());
-            }
-            at += 2 + self.chain[at + 1] as usize;
-        }
+        let at = *self.offsets.get(index).ok_or("missing pass")?;
         if self.chain.get(at) != Some(&44.) {
             return Err("expected displacement".into());
         }
         let end = at + 2 + self.chain[at + 1] as usize;
         self.chain[at + 1] = values.len() as f64;
         self.chain.splice(at + 2..end, values.iter().copied());
+        let new_end = at + 2 + values.len();
+        for offset in &mut self.offsets[index + 1..] {
+            *offset = *offset - end + new_end;
+        }
+        if index == 0 {
+            self.first = new_end;
+        }
         Ok(())
     }
     pub fn slab(&self) -> usize {
@@ -371,7 +460,23 @@ impl Segment {
     }
     pub fn first_only(&mut self) {
         self.chain.truncate(self.first);
+        self.offsets.truncate(1);
         self.slab = 0
+    }
+    // Copy immutable input into linear memory once. Only publish new
+    // output on success. No JS-side clone followed by mutable copy-back.
+    pub fn run_pixels(
+        &self,
+        source: &js_sys::Uint8Array,
+        field: &[u8],
+        gates: &[u8],
+    ) -> Result<js_sys::Uint8Array, JsValue> {
+        if source.length() as usize != self.width * self.height * 4 {
+            return Err("frame length".into());
+        }
+        let mut data = source.to_vec();
+        self.execute(&mut data, field, gates)?;
+        Ok(js_sys::Uint8Array::from(&data[..]))
     }
     pub fn execute(&self, data: &mut [u8], field: &[u8], gates: &[u8]) -> Result<(), JsValue> {
         if self.chain.is_empty() {
@@ -414,9 +519,31 @@ pub fn wrapped_table(code: u32, args: &[f64], opacity: f64, mode: u32) -> Option
 impl Segment {
     // [first draw, draw count, 3*256 entries] per fold. Index through
     // each rounded result. Do not multiply matrices or combine gammas.
-    pub fn folds(&self) -> Vec<f64> {
+    pub fn draw_plan(&mut self, modern: bool) -> Vec<u32> {
+        // Return only indices into the JS metadata list. Descriptors and
+        // combined LUTs stay in this segment until the final GPU draw.
+        // The leading word points to the editable draw (or u32::MAX).
+        let mut plan = vec![0];
+        plan.extend(0..self.offsets.len() as u32);
+        if !modern {
+            plan[0] = u32::MAX;
+            return plan;
+        }
+        if self.offsets.len() > 1 {
+            self.fold_tables(&mut plan);
+        }
+        plan[0] = u32::MAX;
+        if let Some(focus) = self.focus {
+            if self.prefix(focus).is_some() {
+                plan[0] = plan[1..].partition_point(|&start| start <= focus as u32) as u32 - 1;
+            }
+        }
+        plan
+    }
+}
+impl Segment {
+    fn fold_tables(&mut self, plan: &mut Vec<u32>) {
         let mut items = &self.chain[..];
-        let mut out = vec![];
         let mut i = 0;
         let mut start = 0;
         let mut table: Option<Box<[u8; 768]>> = None;
@@ -445,8 +572,9 @@ impl Segment {
                 }
             } else if let Some(t) = table.take() {
                 if i > start + 1 {
-                    out.extend([start as f64, (i - start) as f64]);
-                    out.extend(t.iter().map(|&v| v as f64));
+                    self.folded
+                        .insert(start, t.iter().map(|&v| v as f64).collect());
+                    plan[start + 2..=i].fill(u32::MAX);
                 }
             }
             if done {
@@ -454,6 +582,63 @@ impl Segment {
             }
             i += 1;
         }
-        out
+        plan.retain(|&v| v != u32::MAX);
     }
+}
+
+// Compile a sequence of separable byte operators, including the existing
+// integer boundary of each layer. No channel-independent representation
+// exists for a coupled transform, so such a group must be split as before.
+#[wasm_bindgen]
+pub fn group_table(
+    mut ops: &[f64],
+    opacity: f64,
+    mode: u32,
+    masks: &[f64],
+    width: usize,
+) -> Option<Vec<f64>> {
+    if mode > 20 || !(0.0..=1.0).contains(&opacity) || ops.is_empty() {
+        return None;
+    }
+    let mut table = [0u8; 768];
+    for (i, v) in table.iter_mut().enumerate() {
+        *v = i as u8;
+    }
+    while !ops.is_empty() {
+        let code = *ops.first()? as u32;
+        let len = *ops.get(1)? as usize;
+        let (p, rest) = ops.get(2..)?.split_at_checked(len)?;
+        let super::Op::Table(t) = super::compile(code, p)? else {
+            return None;
+        };
+        for (j, x) in table.iter_mut().enumerate() {
+            *x = t[j / 256 * 256 + *x as usize];
+        }
+        ops = rest;
+    }
+    let values = table.map(f64::from);
+    if masks.is_empty() {
+        return wrapped_table(100, &values, opacity, mode);
+    }
+    if width == 0
+        || width > 16384
+        || masks.len() % 32 != 0
+        || !masks.chunks_exact(32).all(|m| m[0] == 2. && m[7] == 0.)
+    {
+        return None;
+    }
+    // A horizontal gradient has the same coverage in every row. All
+    // coverage, blend, opacity and byte rounding stay in the Rust compositor.
+    let mut out = vec![width as f64, opacity, mode as f64];
+    out.extend(values);
+    out.extend_from_slice(masks);
+    Some(out)
+}
+
+pub(crate) fn column_table(p: &[f64]) -> Option<Vec<u8>> {
+    let w = *p.first()? as usize;
+    if !(1..=16384).contains(&w) || p.len() < 771 {
+        return None;
+    }
+    raster_core::batch::mask::horizontal_table(w, &p[771..], p[1], p[2] as u32, &p[3..771])
 }

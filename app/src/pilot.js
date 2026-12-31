@@ -12,6 +12,7 @@ import { modes, extension, stockRows } from "./migration.js";
 import {
   working_budget,
   wrapped_table,
+  group_table,
   Segment,
   RenderSession,
   prism,
@@ -189,7 +190,7 @@ export function supports(
       revision,
       values: [width, height, p.Strength, p.Radius],
       variant: "soften",
-      wasmOnly: p.Strength !== -1 || p.Radius !== 2,
+      wasmOnly: !modern && (p.Strength !== -1 || p.Radius !== 2),
     };
   if (
     ratio === 1 &&
@@ -488,23 +489,67 @@ function maskState(masks, w, h) {
   }
   return Float64Array.from(v, (n) => n ?? 0);
 }
+// Limit fusion to opaque, independent RGB byte functions. A horizontal
+// gradient is constant down each column. The Rust compositor is the sole
+// source of both mask coverage and the exact rounded channel transform.
+function compositeTable(node, width, height, active, max, budgetLimit) {
+  const mode = modes.indexOf(node.blend);
+  if (mode < 0 || mode > 20 || node.archived || node.legacy9 || node.legacy10)
+    return null;
+  const masks = maskState(node.masks, width, height);
+  if (
+    masks.length &&
+    (width > max ||
+      height > max ||
+      height < 256 ||
+      node.masks.some(
+        (m) => m.enabled !== false && (m.type !== "Gradient" || m.angle !== 0),
+      ))
+  )
+    return null;
+  let focus = node.uid === active;
+  const chain = [];
+  for (const l of node.layers ?? [node]) {
+    if (!l.enabled || l.opacity === 0) continue;
+    if (l.layers || ![2, 3, 5, 7, 8, 15].includes(l.id)) return null;
+    const op = supports(
+      node.layers ? l : { ...l, masks: [], blend: "Normal", opacity: 1 },
+      { width, height, max, budgetLimit, modern: true },
+    );
+    if (!op || op.wasmOnly || op.variant === "luma") return null;
+    chain.push(op.code ?? op.id, op.values.length, ...op.values);
+    if (l.uid === active) focus = true;
+  }
+  if (!chain.length) return null;
+  const values = group_table(chain, node.opacity, mode, masks, width);
+  return values
+    ? {
+        code: masks.length ? 101 : 100,
+        id: node.id ?? "group",
+        variant: "wrapper",
+        values,
+        focus,
+      }
+    : null;
+}
 function compileFrame(layers, w, h, cache, session, budget) {
   session.begin(Math.min(cache?.limit ?? 0, budget));
-  const ids = new WeakMap(),
+  const nodes = [null],
+    ids = new WeakMap(),
     groups = new WeakMap(),
     ordered = new WeakMap();
   function visit(list, parent) {
     groups.set(list, parent);
-    list.forEach((l, i) => {
+    list.forEach((l) => {
       const slot = session.node(
         parent,
-        i,
-        l.layers ? -1 : l.id,
+        l.layers ? (l.masks.length ? -2 : -1) : l.id,
         !!l.enabled,
         l.opacity,
         modes.indexOf(l.blend),
         maskState(l.masks, w, h),
       );
+      nodes[slot] = l;
       ids.set(l, slot);
       if (l.layers) visit(l.layers, slot);
     });
@@ -514,7 +559,10 @@ function compileFrame(layers, w, h, cache, session, budget) {
   return {
     order(list) {
       if (!ordered.has(list)) {
-        const seq = Array.from(session.order(groups.get(list)), (i) => list[i]);
+        const seq = Array.from(
+          session.order(groups.get(list)),
+          (i) => nodes[i],
+        );
         ordered.set(list, seq);
         groups.set(seq, groups.get(list));
       }
@@ -529,19 +577,17 @@ function compileFrame(layers, w, h, cache, session, budget) {
       cache.bytes = session.used();
     },
     merge(l, d, top, profile) {
-      const t = performance.now(),
-        out = d.slice();
+      const t = performance.now();
+      let out;
       try {
-        if (
-          !session.merge(
-            ids.get(l),
-            new Uint8Array(out.buffer),
-            new Uint8Array(top.buffer, top.byteOffset, top.byteLength),
-            w,
-            h,
-          )
-        )
-          return null;
+        out = session.merge(
+          ids.get(l),
+          new Uint8Array(d.buffer, d.byteOffset, d.byteLength),
+          new Uint8Array(top.buffer, top.byteOffset, top.byteLength),
+          w,
+          h,
+        );
+        if (!out) return null;
       } catch (error) {
         profile?.push({
           stage: "composite",
@@ -584,7 +630,10 @@ export function pilot(mode) {
     prepare = fieldCache();
   // Units 2 and 3 are private to this executor. The device only flips
   // the image pair on unit 0 and owns the point tables on unit 1.
-  let resident,
+  // Only frames managed by the immutable prefix cache may skip a new alpha scan.
+  const opaqueFrames = new WeakSet();
+  let pinnedInput,
+    resident,
     orderedResident = false;
   function releaseScan() {
     if (!resident) return;
@@ -623,6 +672,7 @@ export function pilot(mode) {
     gl.activeTexture(gl.TEXTURE0);
   }
   function invalidate() {
+    pinnedInput = undefined;
     releaseScan();
     device?.free();
     device = null;
@@ -783,6 +833,12 @@ export function pilot(mode) {
       poll();
       return { supported: !!timer, ms: times.splice(0) };
     },
+    releaseSource() {
+      pinnedInput = undefined;
+      device?.retire(0, 0);
+      releaseScan();
+      prepare.release();
+    },
     begin(assets) {
       if (!assets || !Object.keys(assets).length) {
         prepare.release();
@@ -832,22 +888,27 @@ export function pilot(mode) {
             node.masks.length === 0 &&
             (node.opacity !== 1 || node.blend !== "Normal") &&
             [2, 3, 5, 7, 8, 15].includes(node.id);
-          op = supports(
-            wrapper ? { ...node, blend: "Normal", opacity: 1 } : node,
-            {
-              width,
-              height,
-              max: modern ? 16384 : max,
-              budgetLimit,
-              // Worker-scaled lengths already describe the draft frame. Keep
-              // material-coordinate/registration routes on their own policy.
-              ratio:
-                modern && ![44, 58, 59, 65, 75].includes(node.id) ? 1 : ratio,
-              assets,
-              modern,
-              data: i === index ? data : undefined,
-            },
-          );
+          op =
+            modern && gpu && (node.layers || node.masks.length)
+              ? compositeTable(node, width, height, active, max, budgetLimit)
+              : supports(
+                  wrapper ? { ...node, blend: "Normal", opacity: 1 } : node,
+                  {
+                    width,
+                    height,
+                    max: modern ? 16384 : max,
+                    budgetLimit,
+                    // Worker-scaled lengths already describe the draft frame. Keep
+                    // material-coordinate/registration routes on their own policy.
+                    ratio:
+                      modern && ![44, 58, 59, 65, 75].includes(node.id)
+                        ? 1
+                        : ratio,
+                    assets,
+                    modern,
+                    data: i === index ? data : undefined,
+                  },
+                );
           if (wrapper && op) {
             const mode = modes.indexOf(node.blend);
             if (mode < 0 || mode > 20 || op.wasmOnly || op.variant === "luma")
@@ -875,11 +936,13 @@ export function pilot(mode) {
           op.code ?? op.id,
           op.values,
           gpu && !op.wasmOnly && (!modern || !gl.isContextLost()),
-          !!active && list[i].uid === active,
+          !!active && (list[i].uid === active || !!op.focus),
           !!op.scan,
           op.fieldBudget ?? 0,
           op.budget ?? 0,
           fence,
+          modern && !active,
+          list[i + 1]?.id ?? -1,
         );
         if (!route) break;
         useGL = route === 2;
@@ -1205,8 +1268,11 @@ export function pilot(mode) {
           return null;
         }
       }
-      for (let i = 3; i < data.length; i += 4)
+      const knownOpaque = active && opaqueFrames.has(data);
+      let opaque = true;
+      for (let i = knownOpaque ? data.length : 3; i < data.length; i += 4)
         if (data[i] !== 255) {
+          opaque = false;
           // Intermediate invisible RGB must be normalized again. At
           // each layer boundary hidden color must be cleared again.
           const op = passes[0];
@@ -1240,16 +1306,20 @@ export function pilot(mode) {
             if (!data[j]) data.fill(0, j - 3, j);
           break;
         }
+      if (active && opaque && !knownOpaque) opaqueFrames.add(data);
       let q;
       function executeCpu() {
-        const out = data.slice(),
-          scan = passes.find((p) => p.field);
-        segment.execute(
-          new Uint8Array(out.buffer, out.byteOffset, out.byteLength),
+        const scan = passes.find((p) => p.field);
+        const out = segment.run_pixels(
+          new Uint8Array(data.buffer, data.byteOffset, data.byteLength),
           scan?.field ?? new Uint8Array(),
           scan?.gates ?? new Uint8Array(),
         );
-        return out;
+        return new Uint8ClampedArray(
+          out.buffer,
+          out.byteOffset,
+          out.byteLength,
+        );
       }
       const n = data.byteLength;
       const stats = {
@@ -1310,16 +1380,10 @@ export function pilot(mode) {
           }
           // Keep logical passes intact for inspector metadata and CPU retry.
           // Only adjacent opaque single-channel transforms can collapse.
-          const draws = passes.slice();
-          if (modern && passes.length > 1) {
-            const folds = segment.folds();
-            for (let i = folds.length - 770; i >= 0; i -= 770) {
-              draws.splice(folds[i], folds[i + 1], {
-                code: 100,
-                values: folds.subarray(i + 2, i + 770),
-              });
-            }
-          }
+          const plan = segment.draw_plan(modern);
+          const pin =
+            typeof WeakRef === "function" && !resident ? plan[0] | 0 : -1;
+          const draws = plan.subarray(1);
           stats.draws = 0;
           stats.surfaceAllocations = 0;
           let rowWidth = width;
@@ -1329,45 +1393,76 @@ export function pilot(mode) {
           stats.textureBytes = slab * 8;
           for (let offset = 0; offset < n; offset += 4 * slab) {
             const size = Math.min(4 * slab, n - offset);
-            stats.surfaceAllocations += device.begin(
-              rowWidth,
-              size / (4 * rowWidth),
-              new Uint8Array(data.buffer, data.byteOffset + offset, size),
-            );
-            stats.uploads++;
-            stats.transferBytes += size;
-            for (const p of draws) {
+            // An active layer may be inside a folded draw. Its entire draw
+            // must run again. Rust checks the exact prefix before rebinding.
+            const tail = pin === draws.length - 1;
+            const reuse =
+              pin >= 0 &&
+              pinnedInput?.deref() === data &&
+              device.resume_prefix(segment, draws[pin], tail);
+            if (reuse) {
+              stats.resident = true;
+              stats.reusedDraws = pin;
+            } else {
+              pinnedInput = undefined;
+              stats.surfaceAllocations += device.begin(
+                rowWidth,
+                size / (4 * rowWidth),
+                new Uint8Array(data.buffer, data.byteOffset + offset, size),
+              );
+              stats.uploads++;
+              stats.transferBytes += size;
+            }
+            for (let j = reuse ? pin : 0; j < draws.length; j++) {
+              const start = draws[j];
+              const fused = (draws[j + 1] ?? passes.length) > start + 1;
+              const p = fused ? { code: 100 } : passes[start];
+              if (j === pin && !reuse) {
+                const count = device.surface_count();
+                if (device.pin_prefix(segment, start, tail))
+                  pinnedInput = new WeakRef(data);
+                stats.surfaceAllocations += device.surface_count() - count;
+              }
               stats.draws++;
               if (p.field) bindScan(p, width, height, stats);
               const flags = device.draw(
                 p.code ?? p.id,
                 p.code ? 1 : p.revision,
-                new Float64Array(p.values),
+                segment,
+                start,
               );
               if (p.id === 30) orderedResident = true;
               stats.compiles += flags & 1;
               if (flags & 2)
                 stats.paramsBytes +=
-                  p.code === 213
-                    ? 256 * 518
-                    : p.code === 235
-                      ? 256 * 6
-                      : p.code === 247
-                        ? 12
-                        : p.code === 233
-                          ? 256 * (1 + p.values[2] ** 2)
-                          : p.id === 30
-                            ? orderedBytes
-                            : p.id === 11
-                              ? 16384
-                              : p.id === 14
-                                ? 24576
-                                : p.id === 6
-                                  ? 49152
-                                  : p.variant === "luma"
-                                    ? 261376
-                                    : 768;
+                  p.code === 101
+                    ? 1024 * width
+                    : p.id === 71
+                      ? 256 * 3061
+                      : p.code === 213
+                        ? 256 * 518
+                        : p.code === 235
+                          ? 256 * 6
+                          : p.code === 247
+                            ? 12
+                            : p.code === 233
+                              ? 256 * (1 + p.values[2] ** 2)
+                              : p.id === 30
+                                ? orderedBytes
+                                : p.id === 11
+                                  ? 16384
+                                  : p.id === 14
+                                    ? 24576
+                                    : p.id === 6
+                                      ? 49152
+                                      : p.variant === "luma"
+                                        ? 261376
+                                        : 768;
             }
+            stats.textureBytes = Math.max(
+              stats.textureBytes,
+              device.surface_count() * size,
+            );
             device.finish(new Uint8Array(result.buffer, offset, size));
             stats.reads++;
             stats.transferBytes += size;

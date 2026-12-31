@@ -1,4 +1,14 @@
-# Bàn giao Raster Still · Engineering Hardening
+# Bàn giao Raster Still · CAP188
+
+Bản local trên main `158a51a` bao gồm cả patch CAP187 chưa commit. [Báo cáo và lệnh tái lập](../../qa/v101/capture188.md) · [Ledger](../../qa/v101/ledger188.json). Build offline 98.416.711 byte và web đã qua cùng 29 bước, khóa nguồn `c7965591`. Đối chiếu CAP187 bằng manifest trước khi dùng lại số đo. Biên nhận nằm tại `.private/engine188` và `.private/stages/p188-1798683044-full`. Không có thay đổi format project hoặc backend mặc định.
+
+Group đục tách kênh và Gradient ngang có thể giữ kết quả trên GPU. Hãy kiểm số lần upload, readback và draw riêng khi thử graph mới. Shape, Range, Gradient xoay, alpha và nhánh không hỗ trợ vẫn có ranh giới xử lý riêng. Chưa đo thiết bị thứ hai hay chuyển ảnh có effect với cùng benchmark. Không suy tốc độ mọi graph từ ca 24 MP. Chưa commit, push hoặc phát hành.
+
+## Mốc CAP187
+
+Bản local trên `158a51a` đã qua 29 bước kiểm. Xem [benchmark, quy trình chạy lại và giới hạn](../../qa/v101/capture187.md) và [các hash](../../qa/v101/ledger187.json). Bản offline 98.402.669 byte dùng cùng nguồn với web. Không đổi phiên bản tài liệu. Chưa push hoặc phát hành. Khi được phép đẩy lên GitHub, kiểm CI đúng SHA, xác minh artifact và thử thêm GPU khác trước khi suy rộng kết quả hiệu năng.
+
+## Mốc Engineering Hardening trước đó
 
 Baseline được khóa ở `28828d1`, CI #94 thành công. Bản bảo trì dùng cùng phiên bản project và giữ nguyên thuật toán xuất. Xem [kết quả và SHA](../../qa/v101/hardening.md), [kiến trúc](../engineering/ARCHITECTURE.md), [trạng thái](../engineering/IMPLEMENTATION_STATUS.md).
 

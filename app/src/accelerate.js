@@ -11,6 +11,16 @@ export class PrefixCache {
     this.revision = 0;
     this.bytes = 0;
   }
+  release() {
+    this.session?.free();
+    this.session = null;
+    this.entries.clear();
+    this.palettes.clear();
+    this.refs.clear();
+    this.bytes = 0;
+    this.safe = null;
+    this.src = this.base = this.assets = this.pin = null;
+  }
   scopeKey(src, g, ratio = 1) {
     return JSON.stringify([g.renderer, ratio, g.crop, src.width, src.height]);
   }
@@ -22,13 +32,7 @@ export class PrefixCache {
       this.compiled !== compiled
     ) {
       this.compiled = compiled;
-      this.session?.free();
-      this.session = null;
-      this.entries.clear();
-      this.palettes.clear();
-      this.refs.clear();
-      this.bytes = 0;
-      this.safe = null;
+      this.release();
       this.src = src;
       this.scope = scope;
 

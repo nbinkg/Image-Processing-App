@@ -3,6 +3,7 @@ pub mod batch;
 mod curves;
 pub mod disc;
 mod neighborhood;
+pub use neighborhood::soft_table;
 pub mod noise;
 pub mod ordered;
 pub mod scan;

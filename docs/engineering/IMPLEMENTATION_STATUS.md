@@ -1,5 +1,9 @@
 # Raster Still · Trạng thái đã kiểm
 
+**31/12/2026 · CAP188** — [Báo cáo](../../qa/v101/capture188.md) và [ledger](../../qa/v101/ledger188.json). Rust lập thứ tự qua group lồng và biên dịch bảng tra cho các group tách kênh đủ điều kiện. Graph Screen + Gradient 24 MP có một đoạn WebGL2, sửa cuối một draw và không upload lại ảnh. Đổi 4K/24 MP với graph trống 392 → 83 ms trên Chrome M3 Max. Local 29/29 bước, 396 Node, 12 Rust, 32 tác vụ release, 145 graph, 89 texture, 144 Worker và 16 cặp PNG đúng đối chứng. Graph hỗn hợp vẫn cần WASM hoặc Canvas. Chưa xác minh phần cứng khác hay CI cho patch này.
+
+**30/12/2026 · Renderer P0/P1** — [Kết quả](../../qa/v101/capture187.md) và [ledger](../../qa/v101/ledger187.json). So với `158a51a`, 78 frame chỉnh layer và 24 lần chạy preset 1080p giữ SHA RGBA. Kiểm riêng 145 graph, 144 preset Worker, 89 slot stock, 16 cặp PNG web/offline. Local qua 29 bước, gồm 32/32 stage QA. M3 Max, Chrome 159. Chưa kiểm máy thứ hai hay CI cho patch.
+
 **30/12/2026 · Engineering Hardening** — [Hồ sơ kiểm](../../qa/v101/hardening.md). Đã kiểm Crop sớm, Undo/Redo, chuyển 4 ảnh 4K/24 MP, ZIP và 12 lượt tải PNG trên hai build. 144 preset Worker khớp baseline CAP186. Bản mới chưa chạy trên GitHub.
 
 ## Lịch sử kiểm thử

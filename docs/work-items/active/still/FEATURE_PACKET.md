@@ -458,3 +458,15 @@ Bảo trì đúng phạm vi trên CAP167. [Kết quả và ảnh](../../../../qa
 [Evidence](../../../../qa/v101/hardening.md). Baseline 28828d1 and CAP186. Crop during decode, repeated 4K/24 MP media changes, history, batch ZIP and cancellation verified. One candidate per workflow with checksum validation and separate regression, unit and release gates. Fixed-source M3 Max comparisons cover 1080p, 4K and 24 MP, unavailable WebGL2, tile failure, recovery and 144 Worker presets. Existing evidence retained. No new operator, migration, fidelity or publishing work.
 
 Final local verification passed 29 sequential commands including Rust 11/11, Node 394/394, qa:full 32/32, web/offline editor, 145 graph and 89 texture comparisons, and 16 decoded export pairs against CAP186. [Hashes and raw measurements](../../../../qa/v101/hardening.json). Hosted duration and other physical devices remain unverified. No release or merge.
+
+## Renderer P0/P1 · 2026-12-30
+
+Maintenance on `158a51a`. [Measured results](../../../../qa/v101/capture187.md) and [ledger](../../../../qa/v101/ledger187.json). Rust schedules folded draws and CPU boundaries. Eligible GPU edits reuse the prefix with source and descriptor checks. Worker releases both caches on a new source. No change to schema, operator defaults, palettes or golden images.
+
+Local checks passed for 12 Rust and 394 Node tests, 32 QA stages, 145 reopened graphs, 144 Worker presets, 89 texture slots and 16 decoded web/offline download pairs. Actual hardware evidence is limited to M3 Max Chrome. The local build is pending user review.
+
+## CAP188 · 2026-12-31
+
+Maintenance on the uncommitted CAP187 baseline. [Measurements and reproduction](../../../../qa/v101/capture188.md) and [evidence](../../../../qa/v101/ledger188.json). Rust flattens eligible groups and compiles independent byte transforms with horizontal mask coverage. The 24 MP Gradient example went from three GL segments and one WASM composite to one GL segment. WASM Gaussian now uses rolling horizontal rows. Empty previews avoid Worker copies and large plain RGBA PNGs decode into a bounded buffer.
+
+Verified locally on Apple M3 Max in Chrome. All 29 commands including 32 serial release tasks passed. 396 Node and 12 Rust tests passed. The 156 benchmark frames, 145 reopened graphs, 89 stock slots, 144 Worker presets and 16 web/offline PNG pairs retained their baseline RGBA. Warm edits did not improve in every case. No new generic GPU eligibility for arbitrary masks or alpha. Hosted CI and other physical GPUs remain unverified.

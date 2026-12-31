@@ -1232,6 +1232,100 @@ fn curve_mix(d: &mut [u8], p: &[f64]) -> bool {
     true
 }
 
+// Three separable passes. Keep just the horizontal rows that can still
+// contribute to a vertical window. The destination overwrites a source
+// row only after its horizontal pass. Preserve all six f32 store points.
+fn box_plane(a: &mut [f32], w: usize, h: usize, r: f64) {
+    let n = r.floor() as usize;
+    let f = r.fract();
+    let denom = 2. * r + 1.;
+    let depth = (2 * n + 3).min(h);
+    let mut rows = vec![0f32; depth * w];
+    let mut sums = vec![0f64; w];
+    for _ in 0..3 {
+        let mut ready = 0;
+        for y in 0..h {
+            let tail = (y + n + 1).min(h - 1);
+            while ready <= tail {
+                let src = &a[ready * w..][..w];
+                let dst = &mut rows[(ready % depth) * w..][..w];
+                let mut sum = 0.;
+                for j in 0..=2 * n {
+                    sum += src[j.saturating_sub(n).min(w - 1)] as f64;
+                }
+                for x in 0..w {
+                    let next = src[(x + n + 1).min(w - 1)] as f64;
+                    dst[x] =
+                        ((sum + f * (next + src[x.saturating_sub(n + 1)] as f64)) / denom) as f32;
+                    sum += next - src[x.saturating_sub(n)] as f64;
+                }
+                ready += 1;
+            }
+            let row = |j: usize| &rows[(j % depth) * w..][..w];
+            if y == 0 {
+                sums.fill(0.);
+                for j in 0..=2 * n {
+                    for (acc, v) in sums.iter_mut().zip(row(j.saturating_sub(n).min(h - 1))) {
+                        *acc += *v as f64;
+                    }
+                }
+            }
+            let head = row(y.saturating_sub(n + 1));
+            let leaving = row(y.saturating_sub(n));
+            let next = row(tail);
+            let dest = &mut a[y * w..][..w];
+            for x in 0..w {
+                dest[x] = ((sums[x] + f * (next[x] as f64 + head[x] as f64)) / denom) as f32;
+                sums[x] += next[x] as f64 - leaving[x] as f64;
+            }
+        }
+    }
+}
+
+#[test]
+fn rolling_rows_preserve_every_plane_bit() {
+    // Independent CAP186 scalar recurrence, contiguous rows then strided columns.
+    for (w, h) in [(1, 1), (1, 19), (23, 1), (27, 35), (66, 33), (11, 269)] {
+        for r in [0.001_f64, 0.45, 1., 1.5, 2., 4., 5.125, 32.7, 128., 256.] {
+            let mut src: Vec<f32> = (0..w * h)
+                .map(|i| ((i * 131 % 256) as f64 * ((i * 313 % 256) as f64 / 255.)) as f32)
+                .collect();
+            let mut got = src.clone();
+            box_plane(&mut got, w, h, r);
+            let n = r.floor() as usize;
+            let mut tmp = src.clone();
+            for _ in 0..3 {
+                for (lines, len, stride) in [(h, w, 1), (w, h, w)] {
+                    for k in 0..lines {
+                        let at = |x: usize| {
+                            (if stride == 1 && len == w { k * w } else { k })
+                                + x.min(len - 1) * stride
+                        };
+                        let mut sum = 0.;
+                        for x in 0..=2 * n {
+                            sum += src[at(x.saturating_sub(n))] as f64;
+                        }
+                        for x in 0..len {
+                            let tail = src[at(x + n + 1)] as f64;
+                            tmp[at(x)] = ((sum
+                                + r.fract() * (tail + src[at(x.saturating_sub(n + 1))] as f64))
+                                / (2. * r + 1.)) as f32;
+                            sum += tail - src[at(x.saturating_sub(n))] as f64;
+                        }
+                    }
+                    std::mem::swap(&mut src, &mut tmp)
+                }
+            }
+            assert!(
+                src.iter()
+                    .zip(&got)
+                    .all(|(a, b)| a.to_bits() == b.to_bits()),
+                "{w} {h} {r}"
+            );
+        }
+    }
+}
+
 fn boxes(src: &[u8], w: usize, h: usize, r: f64) -> Vec<u8> {
     if r == 0. {
         return src.to_vec();
@@ -1246,9 +1340,6 @@ fn boxes(src: &[u8], w: usize, h: usize, r: f64) -> Vec<u8> {
     };
     let mut out = src.to_vec();
     let mut a = vec![0f32; w * h];
-    let mut b = a.clone();
-    let n = r.floor() as usize;
-    let f = r.fract();
     for c in (0..(if translucent { 4 } else { 3 })).rev() {
         for (i, px) in src.chunks_exact(4).enumerate() {
             a[i] = if translucent && c != 3 {
@@ -1257,29 +1348,7 @@ fn boxes(src: &[u8], w: usize, h: usize, r: f64) -> Vec<u8> {
                 px[c] as f32
             }
         }
-        for _ in 0..3 {
-            for (count, len, step) in [(h, w, 1), (w, h, w)] {
-                for line in 0..count {
-                    let start = if step == 1 && len == w {
-                        line * w
-                    } else {
-                        line
-                    };
-                    let at = |j: usize| start + j.min(len - 1) * step;
-                    let mut sum = 0.;
-                    for j in 0..=2 * n {
-                        sum += a[at(j.saturating_sub(n))] as f64
-                    }
-                    for j in 0..len {
-                        let tail = a[at(j + n + 1)] as f64;
-                        b[at(j)] = ((sum + f * (tail + a[at(j.saturating_sub(n + 1))] as f64))
-                            / (2. * r + 1.)) as f32;
-                        sum += tail - a[at(j.saturating_sub(n))] as f64;
-                    }
-                }
-                std::mem::swap(&mut a, &mut b)
-            }
-        }
+        box_plane(&mut a, w, h, r);
         for (i, v) in a.iter().enumerate() {
             out[i * 4 + c] = if c == 3 {
                 alpha[i] = *v;
